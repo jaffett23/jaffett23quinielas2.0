@@ -1,6 +1,6 @@
 # Etapa 1 · Paso 2 — Proveedores de datos deportivos y base de datos
 
-Estado: **pendiente de validación**. Precios consultados el 28 de noviembre de 2026.
+Estado: **validado el 28 de noviembre de 2026** (opción C y base nueva). Precios consultados el 28 de noviembre de 2026.
 Los marcados con (*) vienen de sitios de terceros y hay que confirmarlos en la página
 oficial del proveedor antes de contratar.
 
