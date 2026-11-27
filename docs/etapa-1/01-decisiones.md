@@ -86,10 +86,12 @@ Pendiente de definir en la etapa de gamificación: precio y tope de vidas compra
 
 - Sin límite de grupos por usuario. Máximo 100 jugadores por grupo.
 - El ranking de país no tiene límite y es independiente de los grupos.
-- Pozo Social: el administrador define cuota y porcentajes, marca quién pagó y la app
-  calcula el reparto. La liquidación ocurre fuera de la app.
-- **Plan B aceptado:** si Apple o Google lo objetan, el pozo pasa a moneda virtual o a
-  montos informativos sin símbolo de divisa.
+- Pozo Social **en moneda virtual**: cada miembro aporta monedas y la app reparte por
+  porcentajes al cierre. No se manejan montos en dinero (decidido en el Paso 3).
+- La moneda comprada, cuando exista, sirve solo para cosméticos y vidas.
+- Lanzamiento en América; la Unión Europea después.
+- Ingresos por anuncios, venta de moneda y suscripción. El dinero real queda como
+  exploración posterior.
 
 ## 6. Rival de IA
 

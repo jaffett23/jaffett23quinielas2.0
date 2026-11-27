@@ -1,6 +1,6 @@
 # Etapa 1 · Paso 3 — Viabilidad legal, fiscal y de tiendas
 
-Estado: **pendiente de validación**. Consultado el 28 de noviembre de 2026.
+Estado: **validado el 28 de noviembre de 2026** (sí a las cuatro decisiones). Consultado el 28 de noviembre de 2026.
 
 Esto es un análisis de producto, no asesoría legal. Las conclusiones sobre la Fase 2
 con dinero real deben confirmarse con un abogado de juegos y sorteos y un contador
