@@ -1,6 +1,6 @@
 # Etapa 2 · Paso 2 — Modelo de datos y plan de migración
 
-Estado: **pendiente de validación**.
+Estado: **validado el 28 de noviembre de 2026**, con las decisiones de la sección 4.
 
 Este paso define tablas, relaciones y reglas de seguridad. El SQL se escribe cuando se
 valide. Los nombres van en español, como en la v1.
@@ -129,27 +129,25 @@ crean hasta que toque.
 | Imágenes | Suben a un almacén privado, pasan por filtro y luego se publican |
 | Administración | Rol verificado en el servidor; cada acción queda en auditoría |
 
-## 4. Reglas que tomo de la v1 y difieren de lo hablado
+## 4. Reglas decididas el 28 de noviembre de 2026
 
-Al leer la v1 encontré reglas ya decididas por ti que no coinciden con mis supuestos
-de la Etapa 1. Propongo adoptar las de la v1:
-
-| Tema | Lo que dije | Lo que la v1 ya decidió | Propuesta |
-|---|---|---|---|
-| Cierre | Al inicio del partido | 5 minutos antes | 5 minutos antes |
-| Aplazado en Último en pie | No lo tratamos | La elección se anula sin costo | Igual que la v1 |
-| Alta tardía en Último en pie | Llega con su estado | Cada jornada sin elegir cuesta una vida | Igual que la v1 |
-| Últimos en pie caen juntos | No pasa nada | Siguen todos esa jornada | Igual que la v1 |
-| Desempate en Último en pie | No definido | Más vidas; luego diferencia de goles de los equipos elegidos | Igual que la v1 |
-| Ranking por estado | Solo país | País y estado | Pendiente: decides tú |
-| Cuenta del rival de IA | Marcada | Compite sin marca y gana coronas | Marcada: la v2 necesita "Tú vs. IA", y que la IA no ocupe podios ni cobre monedas |
+| Tema | Decisión |
+|---|---|
+| Cierre de pronósticos | **Al inicio del partido** (la v1 cerraba 5 minutos antes) |
+| Aplazado en Último en pie | La elección se anula sin costo y el equipo vuelve a estar disponible |
+| Alta tardía en Último en pie | Cada jornada sin elegir cuesta una vida |
+| Los últimos en pie pierden su última vida en la misma jornada | **No hay excepción:** cada quien cae al terminar su partido (la v1 los dejaba seguir) |
+| Desempate en Último en pie | Más vidas; luego diferencia de goles de los equipos elegidos |
+| Ranking por estado | **No.** Solo país |
+| Cuenta del rival de IA | **Marcada**, compite en tablas y podios. Si ocupa un puesto con recompensa, la cobra: esas monedas y objetos salen de circulación ("te los roba") |
+| Usuarios de la v1 | Insignia de fundador y saldo inicial de moneda según sus coronas |
 
 ## 5. Migración desde la v1
 
 | Dato de la v1 | Destino | Nota |
 |---|---|---|
 | Cuentas y contraseñas | Auth de la base nueva | Mismo identificador de usuario; nadie se registra de nuevo |
-| `perfiles` | `perfiles` | Estado se conserva si decides mantener ese ranking |
+| `perfiles` | `perfiles` | El estado no se migra: el ranking es solo por país |
 | `predicciones`, `puntajes_*` | Mismas tablas | Se recalifican con el motor nuevo y se compara contra la v1 |
 | `grupos`, `grupo_miembros` | Mismas tablas | Modalidad: quiniela |
 | `amistades`, `bloqueos`, `reportes` | Igual | |
@@ -169,10 +167,3 @@ Orden del relevo:
 
 Regalo de bienvenida propuesto: quienes vengan de la v1 reciben una insignia de
 fundador y un saldo inicial de moneda según sus coronas.
-
-## 6. Decisiones que se piden
-
-1. ¿Adoptar las reglas de la v1 de la tabla de la sección 4?
-2. ¿Se mantiene el ranking por estado además del de país?
-3. ¿La cuenta del rival de IA va marcada y fuera de podios y recompensas?
-4. ¿Insignia de fundador y saldo inicial para los usuarios de la v1?

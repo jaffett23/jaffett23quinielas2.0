@@ -59,7 +59,7 @@ y 5 ligas de América Latina, jugada a jugada con campo gráfico y curva de prob
 | Regla | Decisión |
 |---|---|
 | Puntos por partido | 1 por resultado + 1 por goles exactos del local + 1 por goles exactos del visitante. Máximo 3, sin bono. |
-| Cierre | Cada partido cierra a su inicio. Editable hasta el cierre. |
+| Cierre | Cada partido cierra a su inicio (confirmado el 28 de noviembre). Editable hasta el cierre. |
 | Alcance | Una quiniela por liga y jornada; cuenta en el ranking de país y en todos los grupos del usuario. |
 | NFL | Mismas reglas. El marcador exacto da una insignia especial y una recompensa alta en moneda virtual. |
 | Champions (eliminatorias) | Puntúa el marcador al final de la prórroga. Los penales solo definen el ganador para el punto de resultado. |
