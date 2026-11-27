@@ -1,6 +1,6 @@
 # Etapa 2 · Paso 1 — Stack y estrategia de compilaciones
 
-Estado: **pendiente de validación**. Versiones consultadas el 28 de noviembre de 2026.
+Estado: **validado el 28 de noviembre de 2026**. Versiones consultadas el 28 de noviembre de 2026.
 
 ## 1. La decisión de fondo: dejar de envolver la web
 
