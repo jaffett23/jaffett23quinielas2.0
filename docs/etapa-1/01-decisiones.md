@@ -1,6 +1,6 @@
 # Etapa 1 · Paso 1 — Decisiones de alcance y reglas de negocio
 
-Estado: **pendiente de validación**. Fuente: respuestas de descubrimiento del 27 y 28 de
+Estado: **validado el 28 de noviembre de 2026**. Fuente: respuestas de descubrimiento del 27 y 28 de
 noviembre de 2026 y revisión de la v1 (repositorio `jaffett23/jaffett23` y base
 `quinielas.jaffett23`).
 
@@ -97,7 +97,7 @@ Pendiente de definir en la etapa de gamificación: precio y tope de vidas compra
   la etapa de marca. "Claudini" queda como nombre de trabajo.
 - Pronostica con un LLM real que recibe datos y momios cada jornada.
 - Personalidad: nerd de estadística y chistoso. El personaje visual se diseña desde cero.
-- Pendiente: si sus pronósticos se muestran antes o después del cierre.
+- Sus pronósticos se muestran **después del cierre** de cada partido.
 
 ## 7. Blobatar y moneda virtual
 
