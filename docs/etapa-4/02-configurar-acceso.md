@@ -68,8 +68,10 @@ ya usa la v1):
 En **Authentication → URL Configuration**:
 
 - **Site URL:** `https://jaffett23.com`
-- **Redirect URLs:** agregar `jaffett23://**` (la app) y `http://localhost:8081/**`
-  (pruebas en el navegador).
+- **Redirect URLs:** agregar `jaffett23://**` (la app), `http://localhost:8081/**`
+  (pruebas en el navegador) y `exp://**` (pruebas en el teléfono con Expo Go). Sin
+  la última, Google y Apple devuelven a la Site URL, que hoy es la v1.
+  `exp://**` se quita antes del lanzamiento.
 
 ## 4. Google
 

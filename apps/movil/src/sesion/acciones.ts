@@ -61,7 +61,7 @@ export async function cambiarContrasena(correo: string, codigo: string, nueva: s
 /** Entrar con Google o Apple. En el teléfono abre el navegador del sistema y recoge la sesión al volver. */
 export async function entrarCon(proveedor: "google" | "apple"): Promise<ClaveAviso | null> {
   if (Platform.OS === "web") {
-    const { error } = await supabase.auth.signInWithOAuth({ provider: proveedor, options: { redirectTo: window.location.origin } });
+    const { error } = await supabase.auth.signInWithOAuth({ provider: proveedor, options: { redirectTo: `${window.location.origin}/` } });
     return error ? avisoDeAuth(error) : null;
   }
   const vuelta = Linking.createURL("/");
