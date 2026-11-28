@@ -29,13 +29,16 @@ desde los datos ya no, porque la cuenta existe.
 Por código, sin enlaces: «Recuperar contraseña» envía un código de 6 dígitos; en la misma
 hoja se escribe el código y la contraseña nueva, y la sesión queda abierta.
 
-### Pendiente para que el acceso funcione de punta a punta
+### Probado de punta a punta (28 de noviembre de 2026)
 
-Los pasos están en `02-configurar-acceso.md`. Se hacen en el panel de Supabase:
+| Camino | Resultado |
+|---|---|
+| Registro por correo con código | Funciona (cuenta real de Braulio) |
+| Google y Apple en el navegador | Funciona; la primera vez pide «Un dato más» |
+| Google y Apple en el iPhone con Expo Go | Vuelve a la app |
+| Recuperar contraseña | Probado con un código falso; falta con un correo real |
 
-- Plantillas de correo con el código, y el servidor de envío.
-- Direcciones permitidas.
-- Alta de Google y de Apple.
-
-Además, los enlaces de términos y aviso de privacidad aún no abren nada; los textos se
+Configuración en `02-configurar-acceso.md`. Antes del lanzamiento: quitar `exp://**` y
+las direcciones de Expo Go de la lista de Supabase, y renovar la clave de Apple cada 6
+meses. Los enlaces de términos y aviso de privacidad aún no abren nada; los textos se
 redactan en la Etapa 5.
