@@ -1,8 +1,6 @@
 /**
- * Home, todavía sin diseñar: solo confirma quién entró y deja salir.
- * La pantalla real es la siguiente de la Etapa 4.
+ * Yo, todavía sin diseñar: quién entró y la salida.
  */
-import { Redirect } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useSesion } from "@/sesion/Sesion";
@@ -11,12 +9,8 @@ import { t } from "@/textos";
 import { Boton } from "@/ui/Boton";
 import { Luces } from "@/ui/Luces";
 
-export default function Home() {
-  const { estado, perfil, salir } = useSesion();
-  if (estado === "cargando") return <View style={e.pantalla} />;
-  if (estado === "sin_sesion") return <Redirect href="/acceso" />;
-  if (estado === "sin_perfil") return <Redirect href="/completar" />;
-
+export default function Yo() {
+  const { perfil, salir } = useSesion();
   return (
     <SafeAreaView style={e.pantalla}>
       <Luces />

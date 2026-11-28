@@ -1,0 +1,116 @@
+/**
+ * La barra de abajo: cuatro iconos y el 23 en medio. La lámpara se desliza a la
+ * pestaña activa y se oculta bajo el 23. Lo seleccionado se pinta de azul.
+ */
+import type { Tabs } from "expo-router";
+import { type ComponentProps, useEffect, useState } from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import Svg, { Circle, Defs, LinearGradient, Path, Rect, Stop } from "react-native-svg";
+import { asentar, color, fuente } from "@/tema";
+import { t } from "@/textos";
+import { Vidrio } from "./Vidrio";
+
+type BottomTabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>["tabBar"]>>[0];
+
+const ORDEN = ["vivo", "grupos", "index", "pronos", "yo"] as const;
+type Ruta = (typeof ORDEN)[number];
+
+function Icono({ ruta, activo }: { ruta: Ruta; activo: boolean }) {
+  const tinta = activo ? color.azul : color.tinta2;
+  const acento = activo ? color.azul : color.magenta;
+  const tenue = { fill: tinta, opacity: 0.2 };
+  switch (ruta) {
+    case "vivo": return (
+      <Svg width={24} height={24} viewBox="0 0 24 24">
+        <Rect x={2.5} y={5.5} width={19} height={14} rx={4.5} {...tenue} />
+        <Path d="M10 9.7v5.6c0 .5.56.8.98.52l4.2-2.8a.62.62 0 0 0 0-1.04l-4.2-2.8a.63.63 0 0 0-.98.52z" fill={tinta} />
+        <Circle cx={19.6} cy={5.2} r={2.4} fill={acento} />
+      </Svg>);
+    case "grupos": return (
+      <Svg width={24} height={24} viewBox="0 0 24 24">
+        <Circle cx={5} cy={6.5} r={2.1} fill={acento} /><Rect x={9} y={4.9} width={12} height={3.2} rx={1.6} fill={tinta} />
+        <Circle cx={5} cy={12} r={2.1} fill={tinta} /><Rect x={9} y={10.4} width={9} height={3.2} rx={1.6} fill={tinta} />
+        <Circle cx={5} cy={17.5} r={2.1} {...tenue} /><Rect x={9} y={15.9} width={6} height={3.2} rx={1.6} {...tenue} />
+      </Svg>);
+    case "pronos": return (
+      <Svg width={24} height={24} viewBox="0 0 24 24" fill="none">
+        <Rect x={4.5} y={8.5} width={15} height={10.5} rx={4.5} stroke={tinta} strokeWidth={1.8} />
+        <Circle cx={9.5} cy={13.5} r={1.25} fill={tinta} /><Circle cx={14.5} cy={13.5} r={1.25} fill={tinta} />
+        <Path d="M12 8.5V6" stroke={tinta} strokeWidth={1.8} strokeLinecap="round" /><Circle cx={12} cy={4.3} r={1.8} fill={acento} />
+      </Svg>);
+    default: return (
+      <Svg width={24} height={24} viewBox="0 0 24 24">
+        <Path d="M12 4c4.4 0 7.5 2.8 7.5 7.2 0 4.9-3 8.8-7.5 8.8s-7.5-3.9-7.5-8.8C4.5 6.8 7.6 4 12 4z" {...tenue} />
+        <Circle cx={9.5} cy={11.3} r={1.35} fill={tinta} /><Circle cx={14.5} cy={11.3} r={1.35} fill={tinta} />
+        <Path d="M9.8 15c1.3 1.05 3.1 1.05 4.4 0" fill="none" stroke={tinta} strokeWidth={1.8} strokeLinecap="round" />
+        <Circle cx={17.8} cy={5.8} r={1.7} fill={acento} />
+      </Svg>);
+  }
+}
+
+const ROTULO: Record<Ruta, string> = { vivo: t.nav.vivo, grupos: t.nav.grupos, index: t.nav.home, pronos: t.nav.pronos, yo: t.nav.yo };
+
+export function BarraInferior({ state, navigateToTab }: BottomTabBarProps) {
+  const margen = useSafeAreaInsets();
+  const [ancho, setAncho] = useState(0);
+  const activa = state.routes[state.index]?.name as Ruta;
+  const indice = Math.max(0, ORDEN.indexOf(activa));
+  const tramo = ancho / ORDEN.length;
+  const x = useSharedValue(0);
+  const luz = useSharedValue(0);
+  useEffect(() => {
+    x.value = withSpring(indice * tramo, asentar);
+    luz.value = withTiming(activa === "index" ? 0 : 1, { duration: 200 });
+  }, [indice, tramo, activa, x, luz]);
+  const lampara = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }], opacity: luz.value }));
+
+  const ir = (ruta: Ruta) => {
+    const destino = state.routes.find((r: { name: string }) => r.name === ruta);
+    if (destino) navigateToTab(destino.key);
+  };
+
+  return (
+    <View style={[e.contenedor, { paddingBottom: 10 + margen.bottom }]} pointerEvents="box-none">
+      <Vidrio style={e.barra}>
+        <View style={e.fila} onLayout={(ev) => setAncho(ev.nativeEvent.layout.width)}>
+          {tramo > 0 && (
+            <Animated.View style={[e.lampara, { width: tramo }, lampara]} pointerEvents="none">
+              <View style={e.filete} />
+              <Svg width={56} height={44} style={e.haz}>
+                <Defs><LinearGradient id="haz" x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor={color.magenta} stopOpacity={0.26} /><Stop offset="1" stopColor={color.magenta} stopOpacity={0} /></LinearGradient></Defs>
+                <Path d="M15.7 0h24.6L56 44H0z" fill="url(#haz)" />
+              </Svg>
+            </Animated.View>
+          )}
+          {ORDEN.map((ruta) => ruta === "index" ? (
+            <Pressable key={ruta} style={e.centro} onPress={() => ir(ruta)} accessibilityRole="tab" accessibilityLabel={ROTULO[ruta]} accessibilityState={{ selected: activa === ruta }} testID="tab-home">
+              <View style={e.sello}><Text style={e.selloTexto}>23</Text></View>
+            </Pressable>
+          ) : (
+            <Pressable key={ruta} style={e.pestana} onPress={() => ir(ruta)} accessibilityRole="tab" accessibilityState={{ selected: activa === ruta }} testID={`tab-${ruta}`}>
+              <Icono ruta={ruta} activo={activa === ruta} />
+              <Text style={[e.rotulo, activa === ruta && e.rotuloActivo]}>{ROTULO[ruta]}</Text>
+            </Pressable>
+          ))}
+        </View>
+      </Vidrio>
+    </View>
+  );
+}
+
+const e = StyleSheet.create({
+  contenedor: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 12, alignItems: "center" },
+  barra: { width: "100%", maxWidth: 520, borderRadius: 30 },
+  fila: { flexDirection: "row", alignItems: "center", paddingVertical: 8 },
+  pestana: { flex: 1, alignItems: "center", gap: 3, paddingVertical: 4 },
+  rotulo: { fontFamily: fuente.textoFuerte, fontSize: 10, color: color.tinta2 },
+  rotuloActivo: { color: color.azul },
+  centro: { flex: 1, alignItems: "center", marginTop: -26 },
+  sello: { width: 54, height: 54, borderRadius: 27, backgroundColor: color.magenta, alignItems: "center", justifyContent: "center", shadowColor: color.magenta, shadowOpacity: 0.55, shadowRadius: 12, shadowOffset: { width: 0, height: 8 }, elevation: 8 },
+  selloTexto: { fontFamily: fuente.titulo, fontSize: 23, color: "#fff", letterSpacing: -1.2 },
+  lampara: { position: "absolute", top: -8, height: 52, alignItems: "center" },
+  filete: { width: 26, height: 3, borderBottomLeftRadius: 4, borderBottomRightRadius: 4, backgroundColor: color.magenta },
+  haz: { position: "absolute", top: 0 },
+});

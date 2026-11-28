@@ -1,0 +1,28 @@
+/** Las cinco pestañas. Solo entra quien tiene sesión y perfil. */
+import { Redirect, Tabs } from "expo-router";
+import { View } from "react-native";
+import { useSesion } from "@/sesion/Sesion";
+import { color } from "@/tema";
+import { BarraInferior } from "@/ui/BarraInferior";
+
+export const unstable_settings = { initialRouteName: "index" };
+
+export default function Pestanas() {
+  const { estado } = useSesion();
+  if (estado === "cargando") return <View style={{ flex: 1, backgroundColor: color.fondo }} />;
+  if (estado === "sin_sesion") return <Redirect href="/acceso" />;
+  if (estado === "sin_perfil") return <Redirect href="/completar" />;
+
+  return (
+    <Tabs
+      tabBar={(props) => <BarraInferior {...props} />}
+      screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: color.fondo } }}
+    >
+      <Tabs.Screen name="vivo" />
+      <Tabs.Screen name="grupos" />
+      <Tabs.Screen name="index" />
+      <Tabs.Screen name="pronos" />
+      <Tabs.Screen name="yo" />
+    </Tabs>
+  );
+}

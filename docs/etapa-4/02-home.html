@@ -381,7 +381,7 @@ const CASCO = {
   facemask: "M 18.8 15.3 H 26.8 C 27.7 15.3 28.2 16.0 28.0 16.9 L 26.8 23.3 C 26.6 24.0 26.0 24.5 25.2 24.5 H 20.6 M 21.4 19.9 H 27.4"
 };
 const cascoSvg = (c1, c2) => `<svg viewBox="0 0 32 32"><path d="${CASCO.shell}" fill="${c1}"/><path d="${CASCO.stripe}" fill="${c2}"/><circle cx="14.200" cy="20.200" r="1.350" fill="${c2}"/><path d="${CASCO.shell}" fill="none" stroke="#000" stroke-opacity=".2"/><path d="${CASCO.facemask}" fill="none" stroke="#6B6B76" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const corazon = (lleno) => `<svg viewBox="0 0 24 24"><path d="M12 20.500S3.500 15.500 3.500 9.300A4.800 4.800 0 0 1 12 6.500a4.800 4.800 0 0 1 8.500 2.800c0 6.200-8.500 11.200-8.500 11.200z" fill="${lleno ? "#EF3093" : "none"}" stroke="${lleno ? "#EF3093" : "#C9C5D0"}" stroke-width="1.800"/></svg>`;
+const corazon = (lleno) => `<svg viewBox="0 0 24 24"><path d="M12 20.500S3.500 15.500 3.500 9.300A4.800 4.800 0 0 1 12 6.500a4.800 4.800 0 0 1 8.500 2.800c0 6.200-8.500 11.200-8.500 11.200z" fill="${lleno ? "#E5484D" : "none"}" stroke="${lleno ? "#E5484D" : "#C9C5D0"}" stroke-width="1.800"/></svg>`;
 const vidas = (n) => `<span class="vidas" role="img" aria-label="${n} de 5 vidas">${[1, 2, 3, 4, 5].map((i) => corazon(i <= n)).join("")}</span>`;
 const MAS = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
 

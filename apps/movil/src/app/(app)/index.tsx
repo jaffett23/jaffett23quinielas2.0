@@ -1,0 +1,91 @@
+/**
+ * JAFFETT23 · Home · variante «Lo urgente primero»
+ * ---------------------------------------------------------------------------
+ * Arriba, el selector de juego con lo que cierra pronto en cada uno. Debajo, en
+ * Quinielas, la tira de partidos que cierran en menos de 30 minutos y las ligas
+ * en filas compactas; en Último en pie, tus vidas y tu elección por liga.
+ */
+import { useState } from "react";
+import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import Animated, { FadeIn, useReducedMotion } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { AgregarLiga } from "@/home/AgregarLiga";
+import { useCierranPronto, useResumenHome } from "@/home/datos";
+import { FilaQuiniela, FilaUltimoEnPie } from "@/home/FilaLiga";
+import { type Juego, SelectorJuego } from "@/home/SelectorJuego";
+import { TiraUrgente } from "@/home/TiraUrgente";
+import { useSesion } from "@/sesion/Sesion";
+import { color, fuente, radio } from "@/tema";
+import { t } from "@/textos";
+import { Cierre } from "@/ui/Cierre";
+import { Luces } from "@/ui/Luces";
+import { useAhora } from "@/ui/reloj";
+import { Vidrio } from "@/ui/Vidrio";
+
+const MEDIA_HORA = 30 * 60_000;
+
+export default function Home() {
+  const { sesion } = useSesion();
+  const margen = useSafeAreaInsets();
+  const quieto = useReducedMotion();
+  const ahora = useAhora();
+  const [juego, setJuego] = useState<Juego>("quiniela");
+  const resumen = useResumenHome();
+  const pronto = useCierranPronto();
+
+  const ligas = resumen.data ?? [];
+  const conUep = ligas.filter((l) => l.modalidades.includes("ultimo_en_pie"));
+  const urgentes = (pronto.data ?? []).filter((p) => new Date(p.inicia_en).getTime() > ahora);
+  const uepUrgentes = conUep.filter((l) => !l.uep_equipo && (l.uep_vidas ?? 5) > 0 && l.uep_cierra_en && new Date(l.uep_cierra_en).getTime() - ahora < MEDIA_HORA).length;
+
+  const recargar = () => { void resumen.refetch(); void pronto.refetch(); };
+
+  return (
+    <View style={e.pantalla}>
+      <Luces />
+      <ScrollView
+        contentContainerStyle={[e.contenido, { paddingTop: margen.top + 12, paddingBottom: margen.bottom + 110 }]}
+        refreshControl={<RefreshControl refreshing={resumen.isRefetching} onRefresh={recargar} tintColor={color.magenta} />}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={e.columna}>
+          <SelectorJuego
+            valor={juego}
+            alCambiar={setJuego}
+            opciones={[
+              { valor: "quiniela", rotulo: t.home.quinielas, cuenta: urgentes.length },
+              { valor: "uep", rotulo: t.home.ultimoEnPie, cuenta: uepUrgentes },
+              { valor: "fantasy", rotulo: t.home.fantasy, apagada: true },
+            ]}
+          />
+
+          <Animated.View key={juego} entering={quieto ? undefined : FadeIn.duration(260)} style={e.lista}>
+            {juego === "quiniela" && (
+              <>
+                <TiraUrgente partidos={urgentes} />
+                {ligas.map((l) => <FilaQuiniela key={l.liga_id} liga={l} alTocar={() => {}} />)}
+              </>
+            )}
+            {juego === "uep" && conUep.map((l) => <FilaUltimoEnPie key={l.liga_id} liga={l} alTocar={() => {}} />)}
+            {juego === "fantasy" && (
+              <Vidrio style={e.fantasy}>
+                <Text style={e.fantasyTitulo}>{t.home.fantasy}</Text>
+                <Cierre texto={t.home.pronto} />
+              </Vidrio>
+            )}
+            {juego !== "fantasy" && !resumen.isPending && <AgregarLiga usuarioId={sesion?.user.id} juego={ligas.map((l) => l.liga_id)} />}
+          </Animated.View>
+        </View>
+      </ScrollView>
+    </View>
+  );
+}
+
+const e = StyleSheet.create({
+  pantalla: { flex: 1, backgroundColor: color.fondo },
+  contenido: { paddingHorizontal: 14, alignItems: "center" },
+  columna: { width: "100%", maxWidth: 520, gap: 12 },
+  lista: { gap: 8 },
+  fantasy: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: 22, borderRadius: radio.tarjeta },
+  fantasyTitulo: { fontFamily: fuente.titulo, fontSize: 21, color: color.tinta },
+});
