@@ -29,12 +29,13 @@ test("NFL: mismas reglas con marcadores altos", () => {
   assert.equal(calificar(27, 24, 27, 24).exacto, true);
 });
 
-test("penales: el marcador es el empate y el ganador sale de la tanda", () => {
-  // 1-1 tras la prórroga, gana el local por penales.
-  assert.equal(calificar(1, 1, 2, 1, "local").total, 2, "acertó visitante y ganador");
-  assert.equal(calificar(1, 1, 1, 1, "local").total, 2, "clavó el marcador pero dijo empate");
+test("penales: el marcador es el empate; acierta quien dijo empate o al que pasó", () => {
+  // 1-1 tras la prórroga, pasa el local por penales.
+  assert.equal(calificar(1, 1, 1, 1, "local").total, 3, "el empate exacto vale 3");
   assert.equal(calificar(1, 1, 1, 1, "local").exacto, true);
-  assert.equal(calificar(1, 1, 0, 2, "local").resultado, 0);
+  assert.equal(calificar(1, 1, 0, 0, "local").total, 1, "dijo empate, sin los goles");
+  assert.equal(calificar(1, 1, 2, 1, "local").total, 2, "acertó visitante y al que pasó");
+  assert.equal(calificar(1, 1, 0, 2, "local").resultado, 0, "dijo al que quedó fuera");
 });
 
 test("sin penales, un empate real premia a quien dijo empate", () => {
@@ -53,6 +54,7 @@ test("en vivo: el resultado no se resuelve hasta el final", () => {
   assert.equal(estadoResultado(1, 0, 2, 0, false), "vivo");
   assert.equal(estadoResultado(1, 0, 2, 0, true), "logrado");
   assert.equal(estadoResultado(1, 1, 2, 0, true, "visitante"), "perdido");
+  assert.equal(estadoResultado(1, 1, 0, 0, true, "visitante"), "logrado");
   assert.equal(estadoResultado(1, 0, null, 0, true), "pendiente");
 });
 

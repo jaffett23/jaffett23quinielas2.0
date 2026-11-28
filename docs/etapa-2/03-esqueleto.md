@@ -1,6 +1,6 @@
 # Etapa 2 · Paso 3 — Base nueva y esqueleto del repositorio
 
-Estado: **pendiente de validación**. Hecho el 28 de noviembre de 2026.
+Estado: **validado el 28 de noviembre de 2026**. Hecho el 28 de noviembre de 2026.
 
 ## Qué existe
 
@@ -44,8 +44,8 @@ Estado: **pendiente de validación**. Hecho el 28 de noviembre de 2026.
 - Cuenta de Expo y primera app de desarrollo (gasta 1 compilación de iOS).
 - Llave de API-Sports para medir Liga MX y escribir la ingesta.
 
-## Regla a confirmar
+## Regla confirmada
 
-En una eliminatoria decidida por penales, el marcador puntuable es el empate y los
-penales solo definen el punto de resultado. Quien pronosticó ese empate exacto obtiene
-2 puntos, no 3, porque no nombró ganador.
+En una eliminatoria decidida por penales, el marcador puntuable es el empate. El punto
+de resultado lo gana quien pronosticó empate o quien pronosticó que ganaba el equipo
+que pasó en la tanda. El empate exacto vale 3.

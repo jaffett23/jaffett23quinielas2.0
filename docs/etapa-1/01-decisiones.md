@@ -62,7 +62,7 @@ y 5 ligas de América Latina, jugada a jugada con campo gráfico y curva de prob
 | Cierre | Cada partido cierra a su inicio (confirmado el 28 de noviembre). Editable hasta el cierre. |
 | Alcance | Una quiniela por liga y jornada; cuenta en el ranking de país y en todos los grupos del usuario. |
 | NFL | Mismas reglas. El marcador exacto da una insignia especial y una recompensa alta en moneda virtual. |
-| Champions (eliminatorias) | Puntúa el marcador al final de la prórroga. Los penales solo definen el ganador para el punto de resultado. |
+| Champions (eliminatorias) | Puntúa el marcador al final de la prórroga. Si deciden los penales, el punto de resultado lo gana quien dijo empate o quien dijo al que pasó; el empate exacto vale 3. |
 | Cancelado | Se anula. |
 | Pospuesto | Se puntúa cuando se juegue. |
 | Desempate en tablas | Más marcadores exactos, luego más resultados acertados, luego quien envió antes. |
