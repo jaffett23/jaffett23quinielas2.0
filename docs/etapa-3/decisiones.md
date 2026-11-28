@@ -38,3 +38,18 @@ Artefacto: `05-rival-y-moneda.html`.
 | Moneda gratuita | **Chispas**. Se gana jugando; sirve para accesorios, vidas y cuotas de grupo |
 | Moneda de pago | **Coin**. El mismo icono de Chispas en dorado. Se compra; sirve para accesorios y vidas |
 | Restricción | Coin **no** puede usarse en cuotas de grupo ni en pozos (confirmado) |
+
+## Paso 4 · Blobatar (validado el 28 de noviembre de 2026)
+
+Artefacto: `06-blobatar.html`.
+
+- Silueta orgánica de gelatina con brillo y ojos de la variante Gota.
+- Contorno oscuro de la variante Slime.
+- Manos y pies de línea curva, mismo grosor y remate redondeado.
+- El ADN (un número por usuario) decide silueta, color, ojos, boca y ritmo. No cambia.
+- Accesorios de muestra: corona de racha, gorra, lentes, marco y efecto.
+
+## Paso 5 · Logo animado (en curso)
+
+Artefacto: `07-logo-animado.html`. Tres variantes: Latido, Trazo y Gelatina.
+El trazo del 23 es el del logo de la v1 (`recursos/veintitres.svg`).
