@@ -53,7 +53,7 @@ corazones de Último en pie en rojo (`#E5484D`).
 | Selector | Quinielas · Último en pie · Fantasy, con el número de lo que cierra en menos de 30 minutos |
 | Tira de urgentes | Partidos que cierran en menos de 30 minutos sin marcador; si no hay, no aparece |
 | Ligas | Filas compactas: anillo de avance, jornada y cuenta atrás, puntos y puesto en tu país |
-| Último en pie | Vidas en corazones rojos, cuántos siguen en pie en tu país, equipo elegido o cuenta atrás; fuera, atenuada con tu puesto |
+| Último en pie | Vidas en corazones: las 5 de la temporada en rojo y las compradas en azul, después de ellas (la primera que se pierde es la última comprada), cuántos siguen en pie en tu país, equipo elegido o cuenta atrás; fuera, atenuada con tu puesto |
 | Fantasy | Una tarjeta con «Pronto» |
 | Agregar liga | Tarjeta punteada que abre la lista de ligas que aún no juegas |
 | Barra inferior | En vivo, Grupos, el 23, Pronos y Yo; las otras cuatro pestañas aún son de relleno |

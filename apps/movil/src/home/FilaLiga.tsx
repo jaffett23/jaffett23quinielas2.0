@@ -42,7 +42,7 @@ export function FilaUltimoEnPie({ liga, alTocar }: { liga: LigaHome; alTocar: ()
         <View style={e.medio}>
           <Text style={e.nombre} numberOfLines={1}>{liga.nombre}</Text>
           <Text style={e.detalle} numberOfLines={1}>{[liga.jornada ?? t.home.sinJornada, pie].filter(Boolean).join(" · ")}</Text>
-          <View style={e.corazones}><Corazones vidas={vidas} /></View>
+          <View style={e.corazones}><Corazones vidas={vidas} compradas={liga.uep_vidas_compradas ?? 0} /></View>
         </View>
         {fuera ? (
           <Cierre texto={`${t.home.fuera} · ${ordinal(liga.uep_puesto)}`} />
