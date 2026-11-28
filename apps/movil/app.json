@@ -6,10 +6,25 @@
     "orientation": "portrait",
     "scheme": "jaffett23",
     "userInterfaceStyle": "light",
-    "ios": { "bundleIdentifier": "com.jaffett23.app", "supportsTablet": true },
-    "android": { "package": "com.jaffett23.app", "predictiveBackGestureEnabled": false },
-    "web": { "output": "single", "bundler": "metro" },
-    "plugins": ["expo-router"],
-    "experiments": { "typedRoutes": true, "reactCompiler": true }
+    "ios": {
+      "bundleIdentifier": "com.jaffett23.app",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.jaffett23.app",
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "single",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-web-browser"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
   }
 }

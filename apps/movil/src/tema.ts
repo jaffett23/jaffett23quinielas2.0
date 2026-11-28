@@ -1,0 +1,32 @@
+/** Los valores del sistema de diseño. Decididos en docs/etapa-3/decisiones.md. */
+export const color = {
+  magenta: "#EF3093",
+  magentaTinta: "#C81F78",
+  tinta: "#0C0B12",
+  tinta2: "#5F5C6B",
+  tinta3: "#8E8B99",
+  fondo: "#FFFFFF",
+  azul: "#1F86EA",
+  hielo: "#5CB0FF",
+  lima: "#D8FF5E",
+  limaTinta: "#24330A",
+  rojo: "#E5484D",
+  rojoTinta: "#B42318",
+  verde: "#18A058",
+  linea: "rgba(20, 10, 40, 0.10)",
+  velo: "rgba(20, 10, 40, 0.07)",
+} as const;
+
+export const radio = { casilla: 10, boton: 14, campo: 14, tarjeta: 24, hoja: 30, pildora: 999 } as const;
+
+export const fuente = {
+  titulo: "BricolageGrotesque_800ExtraBold",
+  texto: "DMSans_400Regular",
+  textoMedio: "DMSans_500Medium",
+  textoFuerte: "DMSans_600SemiBold",
+  textoNegro: "DMSans_700Bold",
+} as const;
+
+/** El resorte de «gelatina», más lento que el del catálogo: unos 800 ms. */
+export const gelatina = { damping: 9, stiffness: 120, mass: 1 } as const;
+export const asentar = { damping: 16, stiffness: 160, mass: 1 } as const;

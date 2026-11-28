@@ -1,57 +1,38 @@
 /**
- * Pantalla de arranque del esqueleto. NO es la pantalla de acceso: enseña el
- * logo animado sobre la app real y comprueba que hay conexión con la base.
- * La sustituye el flujo de acceso de la Etapa 4.
+ * Home, todavía sin diseñar: solo confirma quién entró y deja salir.
+ * La pantalla real es la siguiente de la Etapa 4.
  */
-import { calificar } from "@jaffett23/reglas";
-import { useQuery } from "@tanstack/react-query";
-import { useEffect } from "react";
-import { StyleSheet, Text } from "react-native";
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withTiming } from "react-native-reanimated";
+import { Redirect } from "expo-router";
+import { StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { supabase } from "@/datos";
-import { Logo23, TIEMPOS_LOGO } from "@/marca/Logo23";
+import { useSesion } from "@/sesion/Sesion";
+import { color, fuente } from "@/tema";
+import { t } from "@/textos";
+import { Boton } from "@/ui/Boton";
+import { Luces } from "@/ui/Luces";
 
-type Liga = { clave: string; nombre: string; por_defecto: boolean };
-
-export default function Arranque() {
-  const quieto = useReducedMotion();
-  const visible = useSharedValue(quieto ? 1 : 0);
-  useEffect(() => {
-    if (!quieto) visible.value = withDelay(TIEMPOS_LOGO.aparece, withTiming(1, { duration: 600 }));
-  }, [quieto, visible]);
-  const aparece = useAnimatedStyle(() => ({ opacity: visible.value, transform: [{ translateY: (1 - visible.value) * 18 }] }));
-
-  const ligas = useQuery({
-    queryKey: ["ligas"],
-    queryFn: async (): Promise<Liga[]> => {
-      const { data, error } = await supabase.from("ligas").select("clave, nombre, por_defecto").eq("activa", true).order("orden");
-      if (error) throw error;
-      return data as Liga[];
-    },
-  });
+export default function Home() {
+  const { estado, perfil, salir } = useSesion();
+  if (estado === "cargando") return <View style={e.pantalla} />;
+  if (estado === "sin_sesion") return <Redirect href="/acceso" />;
+  if (estado === "sin_perfil") return <Redirect href="/completar" />;
 
   return (
     <SafeAreaView style={e.pantalla}>
-      <Logo23 />
-      <Animated.View style={[e.panel, aparece]} testID="panel">
-        <Text style={e.titulo}>Jaffett23 · v2</Text>
-        <Text style={e.linea} testID="reglas">Reglas compartidas: {calificar(2, 1, 4, 1).total} pts</Text>
-        {ligas.isPending && <Text style={e.linea}>Conectando…</Text>}
-        {ligas.isError && <Text style={e.error}>Sin conexión con la base</Text>}
-        {ligas.data?.map((l) => (
-          <Text key={l.clave} style={e.liga}>{l.nombre}{l.por_defecto ? " ·" : ""}</Text>
-        ))}
-      </Animated.View>
+      <Luces />
+      <View style={e.centro}>
+        <Text style={e.usuario} testID="usuario-actual">{perfil?.usuario}</Text>
+        <Text style={e.pais}>{perfil?.pais_codigo}</Text>
+        <View style={e.boton}><Boton papel="claro" texto={t.acceso.salir} alPulsar={() => void salir()} testID="salir" /></View>
+      </View>
     </SafeAreaView>
   );
 }
 
 const e = StyleSheet.create({
-  pantalla: { flex: 1, backgroundColor: "#FFFFFF" },
-  panel: { position: "absolute", left: 0, right: 0, top: "38%", alignItems: "center", gap: 6 },
-  titulo: { fontSize: 20, fontWeight: "600", color: "#0C0B12", marginBottom: 6 },
-  linea: { fontSize: 14, color: "#5F5C6B" },
-  error: { fontSize: 14, color: "#C0392B" },
-  liga: { fontSize: 16, color: "#0C0B12" },
+  pantalla: { flex: 1, backgroundColor: color.fondo },
+  centro: { flex: 1, alignItems: "center", justifyContent: "center", gap: 6 },
+  usuario: { fontFamily: fuente.titulo, fontSize: 32, color: color.tinta },
+  pais: { fontFamily: fuente.texto, fontSize: 15, color: color.tinta2 },
+  boton: { marginTop: 18, minWidth: 180 },
 });

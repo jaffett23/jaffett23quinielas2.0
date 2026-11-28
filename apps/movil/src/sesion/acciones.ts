@@ -1,0 +1,70 @@
+/** Lo que el acceso le pide a Supabase. Cada función devuelve la clave del aviso si falla, o null. */
+import * as Linking from "expo-linking";
+import * as WebBrowser from "expo-web-browser";
+import { Platform } from "react-native";
+import { supabase } from "@/datos";
+import { idioma, type ClaveAviso } from "@/textos";
+import { avisoDeAuth, avisoDePerfil } from "./errores";
+
+export type DatosPerfil = { usuario: string; pais: string; fechaNacimiento: string; aceptaCorreos: boolean; aceptaAvisos: boolean };
+
+export async function entrar(correo: string, contrasena: string): Promise<ClaveAviso | null> {
+  const { error } = await supabase.auth.signInWithPassword({ email: correo.trim(), password: contrasena });
+  return error ? avisoDeAuth(error) : null;
+}
+
+/** Devuelve si hace falta confirmar el correo con un código antes de seguir. */
+export async function registrar(correo: string, contrasena: string): Promise<{ aviso: ClaveAviso } | { faltaCodigo: boolean }> {
+  const { data, error } = await supabase.auth.signUp({ email: correo.trim(), password: contrasena });
+  if (error) return { aviso: avisoDeAuth(error) };
+  // Con la confirmación de correo encendida, un correo ya registrado contesta sin error y sin identidades.
+  if (data.user && data.user.identities?.length === 0) return { aviso: "yaRegistrado" };
+  return { faltaCodigo: !data.session };
+}
+
+export async function confirmarCodigo(correo: string, codigo: string): Promise<ClaveAviso | null> {
+  const { error } = await supabase.auth.verifyOtp({ email: correo.trim(), token: codigo.trim(), type: "signup" });
+  return error ? avisoDeAuth(error) : null;
+}
+
+export async function crearPerfil(d: DatosPerfil): Promise<ClaveAviso | null> {
+  const { error } = await supabase.rpc("crear_perfil", {
+    p_usuario: d.usuario,
+    p_pais: d.pais,
+    p_fecha_nacimiento: d.fechaNacimiento,
+    p_zona_horaria: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    p_idioma: idioma,
+    p_acepta_email: d.aceptaCorreos,
+    p_acepta_push: d.aceptaAvisos,
+  });
+  return error ? avisoDePerfil(error) : null;
+}
+
+export async function recuperar(correo: string): Promise<ClaveAviso | null> {
+  const { error } = await supabase.auth.resetPasswordForEmail(correo.trim());
+  return error ? avisoDeAuth(error) : null;
+}
+
+/** Entrar con Google o Apple. En el teléfono abre el navegador del sistema y recoge la sesión al volver. */
+export async function entrarCon(proveedor: "google" | "apple"): Promise<ClaveAviso | null> {
+  if (Platform.OS === "web") {
+    const { error } = await supabase.auth.signInWithOAuth({ provider: proveedor, options: { redirectTo: window.location.origin } });
+    return error ? avisoDeAuth(error) : null;
+  }
+  const vuelta = Linking.createURL("/");
+  const { data, error } = await supabase.auth.signInWithOAuth({ provider: proveedor, options: { redirectTo: vuelta, skipBrowserRedirect: true } });
+  if (error || !data.url) return avisoDeAuth(error);
+  const resultado = await WebBrowser.openAuthSessionAsync(data.url, vuelta);
+  if (resultado.type !== "success") return null;
+  const parametros = new URLSearchParams(resultado.url.split("#")[1] ?? "");
+  const access_token = parametros.get("access_token");
+  const refresh_token = parametros.get("refresh_token");
+  if (!access_token || !refresh_token) return "algoFallo";
+  const { error: fallo } = await supabase.auth.setSession({ access_token, refresh_token });
+  return fallo ? avisoDeAuth(fallo) : null;
+}
+
+export const hoyLocal = (): string => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
