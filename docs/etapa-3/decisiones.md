@@ -68,3 +68,9 @@ colocado y quieto. El trazo del 23 está en `apps/movil/src/marca/veintitres.ts`
 
 Pendiente: que la pantalla de arranque del sistema muestre el 23 quieto y centrado, para
 que el relevo con la animación no se note. Requiere compilar la app.
+
+## Paso 6 · Catálogo de componentes (en curso)
+
+Artefacto: `08-catalogo.html`. Siete familias con tres variantes cada una: botones,
+estados, formularios, tablas, navegación (pestañas), modales y animaciones. La barra
+inferior y la barra de jornadas ya están decididas y no tienen variantes.
