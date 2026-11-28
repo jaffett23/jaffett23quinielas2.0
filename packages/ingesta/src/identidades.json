@@ -1,0 +1,1371 @@
+{
+ "champions:1012": {
+  "nombre": "FC Thun",
+  "corto": "FC Thun",
+  "abrev": "THUN",
+  "c1": "#ff0900",
+  "c2": "#fcd116"
+ },
+ "champions:10124": {
+  "nombre": "Riga",
+  "corto": "Riga",
+  "abrev": "RIG",
+  "c1": null,
+  "c2": null
+ },
+ "champions:1026": {
+  "nombre": "Lask Linz",
+  "corto": "LASK Linz",
+  "abrev": "LAS",
+  "c1": "#ffffff",
+  "c2": "#000000"
+ },
+ "champions:116": {
+  "nombre": "Lens",
+  "corto": "Lens",
+  "abrev": "RCL",
+  "c1": "#e91514",
+  "c2": "#004c37"
+ },
+ "champions:1165": {
+  "nombre": "KuPS",
+  "corto": "KuPS",
+  "abrev": "KUP",
+  "c1": null,
+  "c2": null
+ },
+ "champions:1393": {
+  "nombre": "Union St. Gilloise",
+  "corto": "Union SG",
+  "abrev": "USG",
+  "c1": "#fcee33",
+  "c2": "#ffffff"
+ },
+ "champions:13976": {
+  "nombre": "Sabah FA",
+  "corto": "Sabah",
+  "abrev": "SAB",
+  "c1": "#000000",
+  "c2": "#ff1493"
+ },
+ "champions:14281": {
+  "nombre": "Drita",
+  "corto": "Drita",
+  "abrev": "DRI",
+  "c1": null,
+  "c2": null
+ },
+ "champions:157": {
+  "nombre": "Bayern München",
+  "corto": "Bayern",
+  "abrev": "MUN",
+  "c1": "#dc052d",
+  "c2": "#1a1a1a"
+ },
+ "champions:15847": {
+  "nombre": "Atert Bissen",
+  "corto": "Atert Bissen",
+  "abrev": "ATE",
+  "c1": null,
+  "c2": null
+ },
+ "champions:165": {
+  "nombre": "Borussia Dortmund",
+  "corto": "Dortmund",
+  "abrev": "DOR",
+  "c1": "#ffee00",
+  "c2": "#272726"
+ },
+ "champions:172": {
+  "nombre": "VfB Stuttgart",
+  "corto": "Stuttgart",
+  "abrev": "VFB",
+  "c1": "#ffffff",
+  "c2": "#da0308"
+ },
+ "champions:173": {
+  "nombre": "RB Leipzig",
+  "corto": "RB Leipzig",
+  "abrev": "RBL",
+  "c1": "#ffffff",
+  "c2": "#740c14"
+ },
+ "champions:197": {
+  "nombre": "PSV Eindhoven",
+  "corto": "PSV",
+  "abrev": "PSV",
+  "c1": "#ef2f24",
+  "c2": "#000000"
+ },
+ "champions:209": {
+  "nombre": "Feyenoord",
+  "corto": "Feyenoord",
+  "abrev": "FEY",
+  "c1": "#ef2f24",
+  "c2": "#000000"
+ },
+ "champions:212": {
+  "nombre": "FC Porto",
+  "corto": "FC Porto",
+  "abrev": "FCP",
+  "c1": "#0000dd",
+  "c2": "#ffa000"
+ },
+ "champions:2240": {
+  "nombre": "Mjallby AIF",
+  "corto": "Mjallby AIF",
+  "abrev": "MJA",
+  "c1": null,
+  "c2": null
+ },
+ "champions:2260": {
+  "nombre": "Tre Fiori",
+  "corto": "Tre Fiori",
+  "abrev": "TRE",
+  "c1": null,
+  "c2": null
+ },
+ "champions:2271": {
+  "nombre": "Petrocub",
+  "corto": "Petrocub",
+  "abrev": "PET",
+  "c1": null,
+  "c2": null
+ },
+ "champions:228": {
+  "nombre": "Sporting CP",
+  "corto": "Sporting",
+  "abrev": "SCP",
+  "c1": "#008127",
+  "c2": "#ffffff"
+ },
+ "champions:2402": {
+  "nombre": "Gyori ETO FC",
+  "corto": "Gyori ETO FC",
+  "abrev": "GYO",
+  "c1": null,
+  "c2": null
+ },
+ "champions:247": {
+  "nombre": "Celtic",
+  "corto": "Celtic",
+  "abrev": "CEL",
+  "c1": "#009921",
+  "c2": "#f9e900"
+ },
+ "champions:254": {
+  "nombre": "Heart Of Midlothian",
+  "corto": "Hearts",
+  "abrev": "HOM",
+  "c1": "#8e003b",
+  "c2": "#ead6b7"
+ },
+ "champions:278": {
+  "nombre": "Vikingur Reykjavik",
+  "corto": "Vikingur Reykjavik",
+  "abrev": "VIK",
+  "c1": null,
+  "c2": null
+ },
+ "champions:327": {
+  "nombre": "Bodo/Glimt",
+  "corto": "Bodo/Glimt",
+  "abrev": "BODO",
+  "c1": "#fcee33",
+  "c2": "#ffffff"
+ },
+ "champions:33": {
+  "nombre": "Manchester United",
+  "corto": "Man Utd",
+  "abrev": "MAN",
+  "c1": "#da020e",
+  "c2": "#4169e1"
+ },
+ "champions:3327": {
+  "nombre": "Egnatia Rrogozhinë",
+  "corto": "Egnatia Rrogozhinë",
+  "abrev": "EGN",
+  "c1": null,
+  "c2": null
+ },
+ "champions:3342": {
+  "nombre": "Inter Club d'Escaldes",
+  "corto": "Inter Club d'Escaldes",
+  "abrev": "INT",
+  "c1": null,
+  "c2": null
+ },
+ "champions:3364": {
+  "nombre": "Borac Banja Luka",
+  "corto": "Borac Banja Luka",
+  "abrev": "BOR",
+  "c1": null,
+  "c2": null
+ },
+ "champions:340": {
+  "nombre": "Gornik Zabrze",
+  "corto": "Gornik Zabrze",
+  "abrev": "GOR",
+  "c1": null,
+  "c2": null
+ },
+ "champions:3402": {
+  "nombre": "Omonia Nicosia",
+  "corto": "Omonia Nicosia",
+  "abrev": "OMO",
+  "c1": null,
+  "c2": null
+ },
+ "champions:347": {
+  "nombre": "Lech Poznan",
+  "corto": "Lech Poznan",
+  "abrev": "LEC",
+  "c1": null,
+  "c2": null
+ },
+ "champions:3502": {
+  "nombre": "FC Iberia 1999",
+  "corto": "FC Iberia 1999",
+  "abrev": "FC ",
+  "c1": null,
+  "c2": null
+ },
+ "champions:354": {
+  "nombre": "The New Saints",
+  "corto": "The New Saints",
+  "abrev": "TNS",
+  "c1": null,
+  "c2": null
+ },
+ "champions:3683": {
+  "nombre": "Ararat-Armenia",
+  "corto": "Ararat-Armenia",
+  "abrev": "ARA",
+  "c1": null,
+  "c2": null
+ },
+ "champions:3872": {
+  "nombre": "Kauno Žalgiris",
+  "corto": "Kauno Žalgiris",
+  "abrev": "SPY",
+  "c1": null,
+  "c2": null
+ },
+ "champions:40": {
+  "nombre": "Liverpool",
+  "corto": "Liverpool",
+  "abrev": "LIV",
+  "c1": "#d11317",
+  "c2": "#ffffff"
+ },
+ "champions:406": {
+  "nombre": "Aarhus",
+  "corto": "Aarhus",
+  "abrev": "AAR",
+  "c1": null,
+  "c2": null
+ },
+ "champions:413": {
+  "nombre": "NEC Nijmegen",
+  "corto": "NEC",
+  "abrev": "NEC",
+  "c1": "#ef2f24",
+  "c2": "#84aee7"
+ },
+ "champions:42": {
+  "nombre": "Arsenal",
+  "corto": "Arsenal",
+  "abrev": "ARS",
+  "c1": "#e20520",
+  "c2": "#003399"
+ },
+ "champions:4360": {
+  "nombre": "Celje",
+  "corto": "Celje",
+  "abrev": "CEL",
+  "c1": null,
+  "c2": null
+ },
+ "champions:4625": {
+  "nombre": "Floriana",
+  "corto": "Floriana",
+  "abrev": "FLO",
+  "c1": null,
+  "c2": null
+ },
+ "champions:492": {
+  "nombre": "Napoli",
+  "corto": "Napoli",
+  "abrev": "NAP",
+  "c1": "#0677d2",
+  "c2": "#ffffff"
+ },
+ "champions:497": {
+  "nombre": "AS Roma",
+  "corto": "AS Roma",
+  "abrev": "ROMA",
+  "c1": "#990a2c",
+  "c2": "#f5f3e5"
+ },
+ "champions:50": {
+  "nombre": "Manchester City",
+  "corto": "Man City",
+  "abrev": "MNC",
+  "c1": "#99c5ea",
+  "c2": "#000000"
+ },
+ "champions:505": {
+  "nombre": "Inter",
+  "corto": "Inter Milan",
+  "abrev": "INT",
+  "c1": "#00239c",
+  "c2": "#ffffff"
+ },
+ "champions:529": {
+  "nombre": "Barcelona",
+  "corto": "Barcelona",
+  "abrev": "BAR",
+  "c1": "#990000",
+  "c2": "#fce38a"
+ },
+ "champions:530": {
+  "nombre": "Atletico Madrid",
+  "corto": "Atlético",
+  "abrev": "ATM",
+  "c1": "#ca3624",
+  "c2": "#000000"
+ },
+ "champions:533": {
+  "nombre": "Villarreal",
+  "corto": "Villarreal",
+  "abrev": "VIL",
+  "c1": "#ffff00",
+  "c2": "#6cace4"
+ },
+ "champions:5354": {
+  "nombre": "Larne",
+  "corto": "Larne",
+  "abrev": "LAR",
+  "c1": null,
+  "c2": null
+ },
+ "champions:541": {
+  "nombre": "Real Madrid",
+  "corto": "Real Madrid",
+  "abrev": "RMA",
+  "c1": "#ffffff",
+  "c2": "#1b4d3e"
+ },
+ "champions:543": {
+  "nombre": "Real Betis",
+  "corto": "Betis",
+  "abrev": "BET",
+  "c1": "#288a00",
+  "c2": "#0a422d"
+ },
+ "champions:550": {
+  "nombre": "Shakhtar Donetsk",
+  "corto": "Shakhtar",
+  "abrev": "SHK",
+  "c1": "#ff5900",
+  "c2": "#1a1a1a"
+ },
+ "champions:553": {
+  "nombre": "Olympiakos Piraeus",
+  "corto": "Olympiacos",
+  "abrev": "OLY",
+  "c1": "#d01729",
+  "c2": "#0202fb"
+ },
+ "champions:560": {
+  "nombre": "Slavia Praha",
+  "corto": "Slavia Prague",
+  "abrev": "SLP",
+  "c1": "#dc1f26",
+  "c2": "#81c0ff"
+ },
+ "champions:563": {
+  "nombre": "Hapoel Beer Sheva",
+  "corto": "Hapoel Beer Sheva",
+  "abrev": "HAP",
+  "c1": null,
+  "c2": null
+ },
+ "champions:569": {
+  "nombre": "Club Brugge KV",
+  "corto": "Club Brugge",
+  "abrev": "BRU",
+  "c1": "#0081ff",
+  "c2": "#ffffff"
+ },
+ "champions:574": {
+  "nombre": "Vardar Skopje",
+  "corto": "Vardar Skopje",
+  "abrev": "VAR",
+  "c1": null,
+  "c2": null
+ },
+ "champions:575": {
+  "nombre": "AEK Athens FC",
+  "corto": "AEK Athens",
+  "abrev": "AEK",
+  "c1": "#ffff00",
+  "c2": "#000000"
+ },
+ "champions:598": {
+  "nombre": "FK Crvena Zvezda",
+  "corto": "FK Crvena Zvezda",
+  "abrev": "CRV",
+  "c1": null,
+  "c2": null
+ },
+ "champions:611": {
+  "nombre": "Fenerbahçe",
+  "corto": "Fenerbahce",
+  "abrev": "FEN",
+  "c1": "#ffff00",
+  "c2": "#ffffff"
+ },
+ "champions:620": {
+  "nombre": "Dinamo Zagreb",
+  "corto": "Dinamo Zagreb",
+  "abrev": "ZAG",
+  "c1": null,
+  "c2": null
+ },
+ "champions:628": {
+  "nombre": "Sparta Praha",
+  "corto": "Slavia Prague",
+  "abrev": "SLP",
+  "c1": "#dc1f26",
+  "c2": "#81c0ff"
+ },
+ "champions:632": {
+  "nombre": "Universitatea Craiova",
+  "corto": "Universitatea Craiova",
+  "abrev": "UNI",
+  "c1": null,
+  "c2": null
+ },
+ "champions:637": {
+  "nombre": "Sturm Graz",
+  "corto": "Sturm Graz",
+  "abrev": "STG",
+  "c1": "#ffffff",
+  "c2": "#000000"
+ },
+ "champions:645": {
+  "nombre": "Galatasaray",
+  "corto": "Galatasaray",
+  "abrev": "GAL",
+  "c1": "#aa0031",
+  "c2": "#ffffff"
+ },
+ "champions:646": {
+  "nombre": "Levski Sofia",
+  "corto": "Levski Sofia",
+  "abrev": "LEV",
+  "c1": null,
+  "c2": null
+ },
+ "champions:652": {
+  "nombre": "Shamrock Rovers",
+  "corto": "Shamrock Rovers",
+  "abrev": "SHA",
+  "c1": null,
+  "c2": null
+ },
+ "champions:656": {
+  "nombre": "Slovan Bratislava",
+  "corto": "S Bratislava",
+  "abrev": "SLB",
+  "c1": "#81c0ff",
+  "c2": "#1a1a1a"
+ },
+ "champions:66": {
+  "nombre": "Aston Villa",
+  "corto": "Aston Villa",
+  "abrev": "AVL",
+  "c1": "#660e36",
+  "c2": "#000000"
+ },
+ "champions:664": {
+  "nombre": "Kairat Almaty",
+  "corto": "Kairat Almaty",
+  "abrev": "KAI",
+  "c1": null,
+  "c2": null
+ },
+ "champions:667": {
+  "nombre": "Lincoln Red Imps FC",
+  "corto": "Lincoln Red Imps FC",
+  "abrev": "LIN",
+  "c1": null,
+  "c2": null
+ },
+ "champions:673": {
+  "nombre": "Sutjeska",
+  "corto": "Sutjeska",
+  "abrev": "SUT",
+  "c1": null,
+  "c2": null
+ },
+ "champions:687": {
+  "nombre": "Flora Tallinn",
+  "corto": "Flora Tallinn",
+  "abrev": "FLO",
+  "c1": null,
+  "c2": null
+ },
+ "champions:701": {
+  "nombre": "KI Klaksvik",
+  "corto": "KI Klaksvik",
+  "abrev": "KI ",
+  "c1": null,
+  "c2": null
+ },
+ "champions:759": {
+  "nombre": "Viking",
+  "corto": "Viking FK",
+  "abrev": "VFK",
+  "c1": "#000080",
+  "c2": "#ffffff"
+ },
+ "champions:7808": {
+  "nombre": "ML Vitebsk",
+  "corto": "ML Vitebsk",
+  "abrev": "ML ",
+  "c1": null,
+  "c2": null
+ },
+ "champions:79": {
+  "nombre": "Lille",
+  "corto": "Lille",
+  "abrev": "LILL",
+  "c1": "#c2051b",
+  "c2": "#e2d3d7"
+ },
+ "champions:80": {
+  "nombre": "Lyon",
+  "corto": "Lyon",
+  "abrev": "LYON",
+  "c1": "#ffffff",
+  "c2": "#1a1a1a"
+ },
+ "champions:85": {
+  "nombre": "Paris Saint Germain",
+  "corto": "PSG",
+  "abrev": "PSG",
+  "c1": "#011f68",
+  "c2": "#ffffff"
+ },
+ "champions:895": {
+  "nombre": "Como",
+  "corto": "Como",
+  "abrev": "COMO",
+  "c1": "#4169e1",
+  "c2": "#ffffff"
+ },
+ "laliga:4665": {
+  "nombre": "Racing Santander",
+  "corto": "Racing",
+  "abrev": "RAC",
+  "c1": "#ffffff",
+  "c2": "#3b6c1a"
+ },
+ "laliga:529": {
+  "nombre": "Barcelona",
+  "corto": "Barcelona",
+  "abrev": "BAR",
+  "c1": "#990000",
+  "c2": "#fce38a"
+ },
+ "laliga:530": {
+  "nombre": "Atletico Madrid",
+  "corto": "Atlético",
+  "abrev": "ATM",
+  "c1": "#ca3624",
+  "c2": "#000000"
+ },
+ "laliga:531": {
+  "nombre": "Athletic Club",
+  "corto": "Athletic",
+  "abrev": "ATH",
+  "c1": "#c8142f",
+  "c2": "#000000"
+ },
+ "laliga:532": {
+  "nombre": "Valencia",
+  "corto": "Valencia",
+  "abrev": "VAL",
+  "c1": "#ffffff",
+  "c2": "#ff6f00"
+ },
+ "laliga:533": {
+  "nombre": "Villarreal",
+  "corto": "Villarreal",
+  "abrev": "VIL",
+  "c1": "#ffff00",
+  "c2": "#6cace4"
+ },
+ "laliga:535": {
+  "nombre": "Malaga",
+  "corto": "Málaga",
+  "abrev": "MCF",
+  "c1": "#b9e8f0",
+  "c2": "#d19ca4"
+ },
+ "laliga:536": {
+  "nombre": "Sevilla",
+  "corto": "Sevilla",
+  "abrev": "SEV",
+  "c1": "#ffffff",
+  "c2": "#d81022"
+ },
+ "laliga:538": {
+  "nombre": "Celta Vigo",
+  "corto": "Celta Vigo",
+  "abrev": "CEL",
+  "c1": "#6cace4",
+  "c2": "#004996"
+ },
+ "laliga:539": {
+  "nombre": "Levante",
+  "corto": "Levante",
+  "abrev": "LEV",
+  "c1": "#c8142f",
+  "c2": "#000000"
+ },
+ "laliga:540": {
+  "nombre": "Espanyol",
+  "corto": "Espanyol",
+  "abrev": "ESP",
+  "c1": "#3366cc",
+  "c2": "#c8142f"
+ },
+ "laliga:541": {
+  "nombre": "Real Madrid",
+  "corto": "Real Madrid",
+  "abrev": "RMA",
+  "c1": "#ffffff",
+  "c2": "#1b4d3e"
+ },
+ "laliga:542": {
+  "nombre": "Alaves",
+  "corto": "Alavés",
+  "abrev": "ALA",
+  "c1": "#0000ff",
+  "c2": "#ffc0cb"
+ },
+ "laliga:543": {
+  "nombre": "Real Betis",
+  "corto": "Betis",
+  "abrev": "BET",
+  "c1": "#288a00",
+  "c2": "#0a422d"
+ },
+ "laliga:544": {
+  "nombre": "Deportivo La Coruna",
+  "corto": "Deportivo",
+  "abrev": "DEP",
+  "c1": "#3366cc",
+  "c2": "#000000"
+ },
+ "laliga:546": {
+  "nombre": "Getafe",
+  "corto": "Getafe",
+  "abrev": "GET",
+  "c1": "#0000ff",
+  "c2": "#7f1734"
+ },
+ "laliga:548": {
+  "nombre": "Real Sociedad",
+  "corto": "Real Sociedad",
+  "abrev": "RSO",
+  "c1": "#3366cc",
+  "c2": "#000000"
+ },
+ "laliga:727": {
+  "nombre": "Osasuna",
+  "corto": "Osasuna",
+  "abrev": "OSA",
+  "c1": "#cd0000",
+  "c2": "#ffffff"
+ },
+ "laliga:728": {
+  "nombre": "Rayo Vallecano",
+  "corto": "Rayo",
+  "abrev": "RAY",
+  "c1": "#ffffff",
+  "c2": "#cd0000"
+ },
+ "laliga:797": {
+  "nombre": "Elche",
+  "corto": "Elche",
+  "abrev": "ELC",
+  "c1": "#288a00",
+  "c2": "#4b2b67"
+ },
+ "liga-mx:2278": {
+  "nombre": "Guadalajara Chivas",
+  "corto": "Guadalajara",
+  "abrev": "GDL",
+  "c1": "#ef0107",
+  "c2": "#104e8a"
+ },
+ "liga-mx:2279": {
+  "nombre": "Tigres UANL",
+  "corto": "Tigres",
+  "abrev": "UANL",
+  "c1": "#ffd011",
+  "c2": "#0000ff"
+ },
+ "liga-mx:2280": {
+  "nombre": "Club Tijuana",
+  "corto": "Tijuana",
+  "abrev": "TIJ",
+  "c1": "#ef0107",
+  "c2": "#e1e1e1"
+ },
+ "liga-mx:2281": {
+  "nombre": "Toluca",
+  "corto": "Toluca",
+  "abrev": "TOL",
+  "c1": "#ef0107",
+  "c2": "#ffffff"
+ },
+ "liga-mx:2282": {
+  "nombre": "Monterrey",
+  "corto": "Monterrey",
+  "abrev": "MTY",
+  "c1": "#001c58",
+  "c2": "#ffffff"
+ },
+ "liga-mx:2283": {
+  "nombre": "Atlas",
+  "corto": "Atlas",
+  "abrev": "ATS",
+  "c1": "#ef0107",
+  "c2": "#e1e1e1"
+ },
+ "liga-mx:2285": {
+  "nombre": "Santos Laguna",
+  "corto": "Santos",
+  "abrev": "SAN",
+  "c1": "#15926d",
+  "c2": "#00331b"
+ },
+ "liga-mx:2286": {
+  "nombre": "U.N.A.M. - Pumas",
+  "corto": "UNAM",
+  "abrev": "UNAM",
+  "c1": "#ffffff",
+  "c2": "#060040"
+ },
+ "liga-mx:2287": {
+  "nombre": "Club America",
+  "corto": "América",
+  "abrev": "AME",
+  "c1": "#ffff91",
+  "c2": "#001c58"
+ },
+ "liga-mx:2288": {
+  "nombre": "Necaxa",
+  "corto": "Necaxa",
+  "abrev": "NCX",
+  "c1": "#ef0107",
+  "c2": "#000000"
+ },
+ "liga-mx:2289": {
+  "nombre": "Leon",
+  "corto": "León",
+  "abrev": "LEO",
+  "c1": "#008000",
+  "c2": "#fff61b"
+ },
+ "liga-mx:2290": {
+  "nombre": "Club Queretaro",
+  "corto": "Queretaro",
+  "abrev": "QRO",
+  "c1": "#212121",
+  "c2": "#02b0d0"
+ },
+ "liga-mx:2291": {
+  "nombre": "Puebla",
+  "corto": "Puebla",
+  "abrev": "PUE",
+  "c1": "#ffffff",
+  "c2": "#0032a8"
+ },
+ "liga-mx:2292": {
+  "nombre": "CF Pachuca",
+  "corto": "Pachuca",
+  "abrev": "PAC",
+  "c1": "#001c58",
+  "c2": "#02b0d0"
+ },
+ "liga-mx:2295": {
+  "nombre": "Cruz Azul",
+  "corto": "Cruz Azul",
+  "abrev": "CAZ",
+  "c1": "#0000ff",
+  "c2": "#ffffff"
+ },
+ "liga-mx:2298": {
+  "nombre": "FC Juarez",
+  "corto": "Juárez",
+  "abrev": "JUA",
+  "c1": "#89f442",
+  "c2": "#ffffff"
+ },
+ "liga-mx:2312": {
+  "nombre": "Atlante FC",
+  "corto": "Atlante",
+  "abrev": "ATL",
+  "c1": "#022789",
+  "c2": "#022789"
+ },
+ "liga-mx:2314": {
+  "nombre": "Atletico San Luis",
+  "corto": "Atl. San Luis",
+  "abrev": "ASL",
+  "c1": "#ef0107",
+  "c2": "#dfa829"
+ },
+ "nfl:1": {
+  "nombre": "Las Vegas Raiders",
+  "corto": "Raiders",
+  "abrev": "LV",
+  "c1": "#000000",
+  "c2": "#a5acaf",
+  "division": "AFC Oeste"
+ },
+ "nfl:10": {
+  "nombre": "Cincinnati Bengals",
+  "corto": "Bengals",
+  "abrev": "CIN",
+  "c1": "#fb4f14",
+  "c2": "#000000",
+  "division": "AFC Norte"
+ },
+ "nfl:11": {
+  "nombre": "Arizona Cardinals",
+  "corto": "Cardinals",
+  "abrev": "ARI",
+  "c1": "#a40227",
+  "c2": "#ffffff",
+  "division": "NFC Oeste"
+ },
+ "nfl:12": {
+  "nombre": "Philadelphia Eagles",
+  "corto": "Eagles",
+  "abrev": "PHI",
+  "c1": "#06424d",
+  "c2": "#000000",
+  "division": "NFC Este"
+ },
+ "nfl:13": {
+  "nombre": "New York Jets",
+  "corto": "Jets",
+  "abrev": "NYJ",
+  "c1": "#115740",
+  "c2": "#ffffff",
+  "division": "AFC Este"
+ },
+ "nfl:14": {
+  "nombre": "San Francisco 49ers",
+  "corto": "49ers",
+  "abrev": "SF",
+  "c1": "#aa0000",
+  "c2": "#b3995d",
+  "division": "NFC Oeste"
+ },
+ "nfl:15": {
+  "nombre": "Green Bay Packers",
+  "corto": "Packers",
+  "abrev": "GB",
+  "c1": "#204e32",
+  "c2": "#ffb612",
+  "division": "NFC Norte"
+ },
+ "nfl:16": {
+  "nombre": "Chicago Bears",
+  "corto": "Bears",
+  "abrev": "CHI",
+  "c1": "#0b1c3a",
+  "c2": "#e64100",
+  "division": "NFC Norte"
+ },
+ "nfl:17": {
+  "nombre": "Kansas City Chiefs",
+  "corto": "Chiefs",
+  "abrev": "KC",
+  "c1": "#e31837",
+  "c2": "#ffb612",
+  "division": "AFC Oeste"
+ },
+ "nfl:18": {
+  "nombre": "Washington Commanders",
+  "corto": "Commanders",
+  "abrev": "WSH",
+  "c1": "#5a1414",
+  "c2": "#ffb612",
+  "division": "NFC Este"
+ },
+ "nfl:19": {
+  "nombre": "Carolina Panthers",
+  "corto": "Panthers",
+  "abrev": "CAR",
+  "c1": "#0085ca",
+  "c2": "#000000",
+  "division": "NFC Sur"
+ },
+ "nfl:2": {
+  "nombre": "Jacksonville Jaguars",
+  "corto": "Jaguars",
+  "abrev": "JAX",
+  "c1": "#007487",
+  "c2": "#d7a22a",
+  "division": "AFC Sur"
+ },
+ "nfl:20": {
+  "nombre": "Buffalo Bills",
+  "corto": "Bills",
+  "abrev": "BUF",
+  "c1": "#00338d",
+  "c2": "#d50a0a",
+  "division": "AFC Este"
+ },
+ "nfl:21": {
+  "nombre": "Indianapolis Colts",
+  "corto": "Colts",
+  "abrev": "IND",
+  "c1": "#003b75",
+  "c2": "#ffffff",
+  "division": "AFC Sur"
+ },
+ "nfl:22": {
+  "nombre": "Pittsburgh Steelers",
+  "corto": "Steelers",
+  "abrev": "PIT",
+  "c1": "#000000",
+  "c2": "#ffb612",
+  "division": "AFC Norte"
+ },
+ "nfl:23": {
+  "nombre": "Seattle Seahawks",
+  "corto": "Seahawks",
+  "abrev": "SEA",
+  "c1": "#002a5c",
+  "c2": "#69be28",
+  "division": "NFC Oeste"
+ },
+ "nfl:24": {
+  "nombre": "Tampa Bay Buccaneers",
+  "corto": "Buccaneers",
+  "abrev": "TB",
+  "c1": "#bd1c36",
+  "c2": "#3e3a35",
+  "division": "NFC Sur"
+ },
+ "nfl:25": {
+  "nombre": "Miami Dolphins",
+  "corto": "Dolphins",
+  "abrev": "MIA",
+  "c1": "#008e97",
+  "c2": "#fc4c02",
+  "division": "AFC Este"
+ },
+ "nfl:26": {
+  "nombre": "Houston Texans",
+  "corto": "Texans",
+  "abrev": "HOU",
+  "c1": "#021018",
+  "c2": "#eb0028",
+  "division": "AFC Sur"
+ },
+ "nfl:27": {
+  "nombre": "New Orleans Saints",
+  "corto": "Saints",
+  "abrev": "NO",
+  "c1": "#d3bc8d",
+  "c2": "#000000",
+  "division": "NFC Sur"
+ },
+ "nfl:28": {
+  "nombre": "Denver Broncos",
+  "corto": "Broncos",
+  "abrev": "DEN",
+  "c1": "#0a2343",
+  "c2": "#fc4c02",
+  "division": "AFC Oeste"
+ },
+ "nfl:29": {
+  "nombre": "Dallas Cowboys",
+  "corto": "Cowboys",
+  "abrev": "DAL",
+  "c1": "#002a5c",
+  "c2": "#b0b7bc",
+  "division": "NFC Este"
+ },
+ "nfl:3": {
+  "nombre": "New England Patriots",
+  "corto": "Patriots",
+  "abrev": "NE",
+  "c1": "#002a5c",
+  "c2": "#c60c30",
+  "division": "AFC Este"
+ },
+ "nfl:30": {
+  "nombre": "Los Angeles Chargers",
+  "corto": "Chargers",
+  "abrev": "LAC",
+  "c1": "#0080c6",
+  "c2": "#ffc20e",
+  "division": "AFC Oeste"
+ },
+ "nfl:31": {
+  "nombre": "Los Angeles Rams",
+  "corto": "Rams",
+  "abrev": "LAR",
+  "c1": "#003594",
+  "c2": "#ffd100",
+  "division": "NFC Oeste"
+ },
+ "nfl:32": {
+  "nombre": "Minnesota Vikings",
+  "corto": "Vikings",
+  "abrev": "MIN",
+  "c1": "#4f2683",
+  "c2": "#ffc62f",
+  "division": "NFC Norte"
+ },
+ "nfl:4": {
+  "nombre": "New York Giants",
+  "corto": "Giants",
+  "abrev": "NYG",
+  "c1": "#003c7f",
+  "c2": "#c9243f",
+  "division": "NFC Este"
+ },
+ "nfl:5": {
+  "nombre": "Baltimore Ravens",
+  "corto": "Ravens",
+  "abrev": "BAL",
+  "c1": "#29126f",
+  "c2": "#000000",
+  "division": "AFC Norte"
+ },
+ "nfl:6": {
+  "nombre": "Tennessee Titans",
+  "corto": "Titans",
+  "abrev": "TEN",
+  "c1": "#4495d2",
+  "c2": "#001532",
+  "division": "AFC Sur"
+ },
+ "nfl:7": {
+  "nombre": "Detroit Lions",
+  "corto": "Lions",
+  "abrev": "DET",
+  "c1": "#0076b6",
+  "c2": "#bbbbbb",
+  "division": "NFC Norte"
+ },
+ "nfl:8": {
+  "nombre": "Atlanta Falcons",
+  "corto": "Falcons",
+  "abrev": "ATL",
+  "c1": "#a71930",
+  "c2": "#000000",
+  "division": "NFC Sur"
+ },
+ "nfl:9": {
+  "nombre": "Cleveland Browns",
+  "corto": "Browns",
+  "abrev": "CLE",
+  "c1": "#472a08",
+  "c2": "#ff3c00",
+  "division": "AFC Norte"
+ },
+ "premier:1346": {
+  "nombre": "Coventry",
+  "corto": "Coventry",
+  "abrev": "COV",
+  "c1": "#87cced",
+  "c2": "#ffffff"
+ },
+ "premier:33": {
+  "nombre": "Manchester United",
+  "corto": "Man Utd",
+  "abrev": "MAN",
+  "c1": "#da020e",
+  "c2": "#4169e1"
+ },
+ "premier:34": {
+  "nombre": "Newcastle",
+  "corto": "Newcastle",
+  "abrev": "NEW",
+  "c1": "#000000",
+  "c2": "#0b1b3d"
+ },
+ "premier:35": {
+  "nombre": "Bournemouth",
+  "corto": "Bournemouth",
+  "abrev": "BOU",
+  "c1": "#f42727",
+  "c2": "#b57edc"
+ },
+ "premier:36": {
+  "nombre": "Fulham",
+  "corto": "Fulham",
+  "abrev": "FUL",
+  "c1": "#ffffff",
+  "c2": "#cc0000"
+ },
+ "premier:40": {
+  "nombre": "Liverpool",
+  "corto": "Liverpool",
+  "abrev": "LIV",
+  "c1": "#d11317",
+  "c2": "#ffffff"
+ },
+ "premier:42": {
+  "nombre": "Arsenal",
+  "corto": "Arsenal",
+  "abrev": "ARS",
+  "c1": "#e20520",
+  "c2": "#003399"
+ },
+ "premier:45": {
+  "nombre": "Everton",
+  "corto": "Everton",
+  "abrev": "EVE",
+  "c1": "#0606fa",
+  "c2": "#ffffff"
+ },
+ "premier:47": {
+  "nombre": "Tottenham",
+  "corto": "Spurs",
+  "abrev": "TOT",
+  "c1": "#ffffff",
+  "c2": "#0b1426"
+ },
+ "premier:49": {
+  "nombre": "Chelsea",
+  "corto": "Chelsea",
+  "abrev": "CHE",
+  "c1": "#144992",
+  "c2": "#ffffff"
+ },
+ "premier:50": {
+  "nombre": "Manchester City",
+  "corto": "Man City",
+  "abrev": "MNC",
+  "c1": "#99c5ea",
+  "c2": "#000000"
+ },
+ "premier:51": {
+  "nombre": "Brighton",
+  "corto": "Brighton",
+  "abrev": "BHA",
+  "c1": "#0606fa",
+  "c2": "#005f60"
+ },
+ "premier:52": {
+  "nombre": "Crystal Palace",
+  "corto": "C Palace",
+  "abrev": "CRY",
+  "c1": "#0202fb",
+  "c2": "#000000"
+ },
+ "premier:55": {
+  "nombre": "Brentford",
+  "corto": "Brentford",
+  "abrev": "BRE",
+  "c1": "#f42727",
+  "c2": "#0f1c3f"
+ },
+ "premier:57": {
+  "nombre": "Ipswich",
+  "corto": "Ipswich",
+  "abrev": "IPS",
+  "c1": "#0000fa",
+  "c2": "#f5f2dc"
+ },
+ "premier:63": {
+  "nombre": "Leeds",
+  "corto": "Leeds",
+  "abrev": "LEE",
+  "c1": "#ffffff",
+  "c2": "#ffcd00"
+ },
+ "premier:64": {
+  "nombre": "Hull City",
+  "corto": "Hull",
+  "abrev": "HUL",
+  "c1": "#f28800",
+  "c2": "#ffffff"
+ },
+ "premier:65": {
+  "nombre": "Nottingham Forest",
+  "corto": "Nottm Forest",
+  "abrev": "NFO",
+  "c1": "#c8102e",
+  "c2": "#1b3624"
+ },
+ "premier:66": {
+  "nombre": "Aston Villa",
+  "corto": "Aston Villa",
+  "abrev": "AVL",
+  "c1": "#660e36",
+  "c2": "#000000"
+ },
+ "premier:746": {
+  "nombre": "Sunderland",
+  "corto": "Sunderland",
+  "abrev": "SUN",
+  "c1": "#eb172b",
+  "c2": "#ffb6c1"
+ },
+ "serie-a:1579": {
+  "nombre": "Monza",
+  "corto": "Monza",
+  "abrev": "MON",
+  "c1": "#c8142f",
+  "c2": "#ffffff"
+ },
+ "serie-a:487": {
+  "nombre": "Lazio",
+  "corto": "Lazio",
+  "abrev": "LAZ",
+  "c1": "#74bde7",
+  "c2": "#ffffff"
+ },
+ "serie-a:488": {
+  "nombre": "Sassuolo",
+  "corto": "Sassuolo",
+  "abrev": "SAS",
+  "c1": "#0fa653",
+  "c2": "#adaeb0"
+ },
+ "serie-a:489": {
+  "nombre": "AC Milan",
+  "corto": "Milan",
+  "abrev": "MIL",
+  "c1": "#e4002b",
+  "c2": "#ffffff"
+ },
+ "serie-a:490": {
+  "nombre": "Cagliari",
+  "corto": "Cagliari",
+  "abrev": "CAG",
+  "c1": "#282846",
+  "c2": "#ffffff"
+ },
+ "serie-a:492": {
+  "nombre": "Napoli",
+  "corto": "Napoli",
+  "abrev": "NAP",
+  "c1": "#0677d2",
+  "c2": "#ffffff"
+ },
+ "serie-a:494": {
+  "nombre": "Udinese",
+  "corto": "Udinese",
+  "abrev": "UDI",
+  "c1": "#19161d",
+  "c2": "#0f1c3f"
+ },
+ "serie-a:495": {
+  "nombre": "Genoa",
+  "corto": "Genoa",
+  "abrev": "GEN",
+  "c1": "#08305d",
+  "c2": "#ffffff"
+ },
+ "serie-a:496": {
+  "nombre": "Juventus",
+  "corto": "Juventus",
+  "abrev": "JUV",
+  "c1": "#000000",
+  "c2": "#e8a2b0"
+ },
+ "serie-a:497": {
+  "nombre": "AS Roma",
+  "corto": "AS Roma",
+  "abrev": "ROMA",
+  "c1": "#990a2c",
+  "c2": "#f5f3e5"
+ },
+ "serie-a:499": {
+  "nombre": "Atalanta",
+  "corto": "Atalanta",
+  "abrev": "ATA",
+  "c1": "#1157bf",
+  "c2": "#ffffff"
+ },
+ "serie-a:500": {
+  "nombre": "Bologna",
+  "corto": "Bologna",
+  "abrev": "BOL",
+  "c1": "#04043d",
+  "c2": "#ffffff"
+ },
+ "serie-a:502": {
+  "nombre": "Fiorentina",
+  "corto": "Fiorentina",
+  "abrev": "FIO",
+  "c1": "#4c1d84",
+  "c2": "#ffffff"
+ },
+ "serie-a:503": {
+  "nombre": "Torino",
+  "corto": "Torino",
+  "abrev": "TOR",
+  "c1": "#9f0000",
+  "c2": "#ffffff"
+ },
+ "serie-a:505": {
+  "nombre": "Inter",
+  "corto": "Inter Milan",
+  "abrev": "INT",
+  "c1": "#00239c",
+  "c2": "#ffffff"
+ },
+ "serie-a:512": {
+  "nombre": "Frosinone",
+  "corto": "Frosinone",
+  "abrev": "FRO",
+  "c1": "#facf08",
+  "c2": "#ffffff"
+ },
+ "serie-a:517": {
+  "nombre": "Venezia",
+  "corto": "Venezia",
+  "abrev": "VEN",
+  "c1": "#000000",
+  "c2": "#ffffff"
+ },
+ "serie-a:523": {
+  "nombre": "Parma",
+  "corto": "Parma",
+  "abrev": "PAR",
+  "c1": "#19161d",
+  "c2": "#ffdd30"
+ },
+ "serie-a:867": {
+  "nombre": "Lecce",
+  "corto": "Lecce",
+  "abrev": "LEC",
+  "c1": "#fced0b",
+  "c2": "#08305d"
+ },
+ "serie-a:895": {
+  "nombre": "Como",
+  "corto": "Como",
+  "abrev": "COMO",
+  "c1": "#4169e1",
+  "c2": "#ffffff"
+ }
+}
