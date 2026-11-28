@@ -1,0 +1,51 @@
+/**
+ * Una corrida de la ingesta: qué ligas, pedirlas, aplicarlas, calificar y
+ * dejarlo anotado. La llaman la CLI y la tarea programada de Vercel.
+ *
+ * - `vivo`: solo las ligas que Postgres dice que tienen algo en juego.
+ * - `completo`: todas, para que un cambio de horario o un aplazado llegue
+ *   aunque no haya partido cerca.
+ * - `manual`: las que se pidan por nombre.
+ *
+ * Una liga que falla no detiene a las demás: queda su error en la bitácora y
+ * la corrida sigue. Calificar va al final y solo si algo cambió.
+ */
+import { rpc, type Base } from "./base.ts";
+import { cargaDe } from "./cargar.ts";
+import { LIGAS } from "./ligas.ts";
+
+export type Modo = "vivo" | "completo" | "manual";
+export type ResultadoLiga = { liga: string; partidos?: number; cambios?: number; ms: number; error?: string };
+export type Resultado = { modo: Modo; ligas: ResultadoLiga[]; calificados: number; ms: number };
+
+type Respuesta = { partidos: number; cambios: number };
+
+export async function correr(base: Base, modo: Modo, pedidas: string[] = [], ahora = new Date()): Promise<Resultado> {
+  const t0 = Date.now();
+  let claves: string[];
+  if (modo === "vivo") claves = (await rpc<{ clave: string }[]>(base, "ligas_por_ingerir")).map((f) => f.clave);
+  else if (modo === "manual" && pedidas.length) claves = pedidas;
+  else claves = LIGAS.map((l) => l.clave);
+
+  const desconocidas = claves.filter((c) => !LIGAS.some((l) => l.clave === c));
+  if (modo === "manual" && desconocidas.length) throw new Error(`Liga desconocida: ${desconocidas.join(", ")}. Hay: ${LIGAS.map((l) => l.clave).join(", ")}`);
+
+  const ligas: ResultadoLiga[] = [];
+  for (const liga of LIGAS.filter((l) => claves.includes(l.clave))) {
+    const t = Date.now();
+    let fila: ResultadoLiga;
+    try {
+      const r = await rpc<Respuesta>(base, "ingesta_liga", { p: await cargaDe(liga, ahora) });
+      fila = { liga: liga.clave, partidos: r.partidos, cambios: r.cambios, ms: Date.now() - t };
+    } catch (e) {
+      fila = { liga: liga.clave, ms: Date.now() - t, error: e instanceof Error ? e.message : String(e) };
+    }
+    ligas.push(fila);
+    // La bitácora nunca tumba la corrida.
+    await rpc(base, "registrar_ingesta", { p_liga: fila.liga, p_modo: modo, p_duro_ms: fila.ms, p_partidos: fila.partidos ?? null, p_cambios: fila.cambios ?? null, p_error: fila.error ?? null }).catch(() => {});
+  }
+
+  let calificados = 0;
+  if (ligas.some((l) => (l.cambios ?? 0) > 0)) calificados = (await rpc<{ partidos: number }>(base, "calificar")).partidos;
+  return { modo, ligas, calificados, ms: Date.now() - t0 };
+}
