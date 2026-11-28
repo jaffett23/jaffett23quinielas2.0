@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { consumoDe } from "./consumo.ts";
 import { detalleAmericano, detalleFutbol, previos, type FixtureDetalle } from "./detalle.ts";
 
 const base = (o: Partial<FixtureDetalle> = {}): FixtureDetalle => ({
@@ -62,4 +63,11 @@ test("americano: anotaciones con su marcador y los datos con la ortografía del 
   assert.deepEqual(d.datos.find((x) => x.c === "posesion"), { c: "posesion", l: "26:08", v: "33:52" });
   assert.deepEqual(d.datos.find((x) => x.c === "terceras"), { c: "terceras", l: "6-13", v: "4-12" });
   assert.equal(d.datos.some((x) => x.c === "pase"), false, "lo que no llega no se inventa");
+});
+
+test("consumo: lo que dice /status, y nada si viene incompleto", () => {
+  assert.deepEqual(consumoDe("futbol", { response: { subscription: { plan: "Pro", end: "2026-12-28T20:06:29+00:00" }, requests: { current: 183, limit_day: 7500 } } }),
+    { api: "futbol", usadas: 183, limite: 7500, plan: "Pro", vence: "2026-12-28T20:06:29+00:00" });
+  assert.equal(consumoDe("americano", { response: {} }), null);
+  assert.equal(consumoDe("americano", {}), null);
 });

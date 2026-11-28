@@ -3,10 +3,11 @@
  * alineaciones y enfrentamientos previos en el futbol; anotaciones por cuarto y
  * datos del partido en la NFL. Solo nombres y números: ni fotos ni escudos.
  */
+import { traducirAnotacion, traducirTipoAnotacion } from "@jaffett23/reglas";
 import { StyleSheet, Text, View } from "react-native";
 import Svg, { Circle, Path } from "react-native-svg";
 import { color, fuente } from "@/tema";
-import { t } from "@/textos";
+import { idioma, t } from "@/textos";
 import { Prenda } from "@/ui/Prenda";
 import type { Alineacion, Anotacion, Dato, Estadistica, Evento, Partido, Previo } from "./datos";
 
@@ -163,6 +164,9 @@ export function Previos({ previos, p }: { previos: Previo[]; p: Partido }) {
 
 // ── NFL ────────────────────────────────────────────────────────────────────
 
+// El proveedor escribe las anotaciones en inglés; en español se traducen por sus partes.
+const enEspanol = idioma === "es";
+
 export function Anotaciones({ anotaciones, p, deporte }: Equipos & { anotaciones: Anotacion[] }) {
   if (anotaciones.length === 0) return null;
   const cuartos = t.liga.cuartos as readonly string[];
@@ -175,10 +179,10 @@ export function Anotaciones({ anotaciones, p, deporte }: Equipos & { anotaciones
             {i === 0 || a.cuarto !== anotaciones[i - 1]!.cuarto ? <Text style={e.cuarto}>{cuartos[a.cuarto] ?? ""}</Text> : null}
             <View style={[e.evento, e.linea]}>
               <Text style={e.minuto}>{a.reloj ?? ""}</Text>
-              <View style={e.tipoAnotacion}><Text style={e.tipoTexto}>{a.tipo}</Text></View>
+              <View style={e.tipoAnotacion}><Text style={e.tipoTexto}>{enEspanol ? traducirTipoAnotacion(a.tipo) : a.tipo}</Text></View>
               <View style={e.eventoTexto}>
                 <Text style={e.eventoNombre} numberOfLines={1}>{a.jugador ?? "—"}</Text>
-                {a.texto ? <Text style={e.tenue} numberOfLines={2}>{a.texto}</Text> : null}
+                {a.texto ? <Text style={e.tenue} numberOfLines={3}>{enEspanol ? traducirAnotacion(a.texto) : a.texto}</Text> : null}
               </View>
               <View style={e.eventoEquipo}>{prenda(p, deporte, a.lado === "local", 16)}{a.ml != null ? <Text style={e.abrev}>{a.ml}–{a.mv}</Text> : null}</View>
             </View>

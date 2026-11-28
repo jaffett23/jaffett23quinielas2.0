@@ -112,6 +112,18 @@ export const en: Textos = {
     sinDetalleAun: "Match data shows up at kickoff.",
     tablaVacia: "No points in this league yet.",
   },
+  admin: {
+    consultas: "Today's requests",
+    reinicia: "Resets in",
+    futbol: "Soccer",
+    americano: "NFL",
+    de: "of",
+    ritmo: "At this pace",
+    maximo: "Busiest day",
+    historia: "Last fourteen days",
+    plan: "Plan",
+    vence: "ends",
+  },
   nav: { vivo: "Live", grupos: "Groups", home: "Home", pronos: "Pronos", yo: "Me" },
   aviso: {
     correoInvalido: "Enter a valid email.",

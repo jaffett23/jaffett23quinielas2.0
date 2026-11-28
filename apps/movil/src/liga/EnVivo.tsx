@@ -1,9 +1,10 @@
 /** El minuto de un partido en juego, con el punto que late. */
+import { traducirReloj } from "@jaffett23/reglas";
 import { useEffect } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
 import { color, fuente } from "@/tema";
-import { t } from "@/textos";
+import { idioma, t } from "@/textos";
 
 export function EnVivo({ minuto }: { minuto: string | null }) {
   const quieto = useReducedMotion();
@@ -13,7 +14,7 @@ export function EnVivo({ minuto }: { minuto: string | null }) {
   return (
     <View style={e.fila}>
       <Animated.View style={[e.punto, punto]} />
-      <Text style={e.texto}>{minuto ?? t.liga.enJuego}</Text>
+      <Text style={e.texto}>{(idioma === "es" ? traducirReloj(minuto) : minuto) ?? t.liga.enJuego}</Text>
     </View>
   );
 }

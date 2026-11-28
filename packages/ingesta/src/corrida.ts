@@ -14,12 +14,13 @@
  */
 import { rpc, type Base } from "./base.ts";
 import { cargaDe } from "./cargar.ts";
+import { registrarConsumo, type Consumo } from "./consumo.ts";
 import { correrDetalles, type ResultadoDetalles } from "./detalles.ts";
 import { LIGAS } from "./ligas.ts";
 
 export type Modo = "vivo" | "completo" | "manual";
 export type ResultadoLiga = { liga: string; partidos?: number; cambios?: number; ms: number; error?: string };
-export type Resultado = { modo: Modo; ligas: ResultadoLiga[]; calificados: number; detalles: ResultadoDetalles; ms: number };
+export type Resultado = { modo: Modo; ligas: ResultadoLiga[]; calificados: number; detalles: ResultadoDetalles; consumo: Consumo[]; ms: number };
 
 type Respuesta = { partidos: number; cambios: number };
 
@@ -54,5 +55,7 @@ export async function correr(base: Base, modo: Modo, pedidas: string[] = [], aho
   let detalles: ResultadoDetalles;
   try { detalles = await correrDetalles(base); }
   catch (e) { detalles = { pedidos: 0, guardados: 0, errores: [e instanceof Error ? e.message : String(e)] }; }
-  return { modo, ligas, calificados, detalles, ms: Date.now() - t0 };
+  // Al final, lo que el proveedor dice que llevamos hoy: es lo que lee el medidor.
+  const consumo = await registrarConsumo(base);
+  return { modo, ligas, calificados, detalles, consumo, ms: Date.now() - t0 };
 }

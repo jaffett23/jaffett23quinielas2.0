@@ -111,6 +111,18 @@ export const es = {
     sinDetalleAun: "Los datos del partido aparecen cuando empieza.",
     tablaVacia: "Aún no hay puntos en esta liga.",
   },
+  admin: {
+    consultas: "Consultas de hoy",
+    reinicia: "Reinicia en",
+    futbol: "Futbol",
+    americano: "NFL",
+    de: "de",
+    ritmo: "A este ritmo",
+    maximo: "Día más cargado",
+    historia: "Últimos catorce días",
+    plan: "Plan",
+    vence: "vence el",
+  },
   nav: { vivo: "En vivo", grupos: "Grupos", home: "Home", pronos: "Pronos", yo: "Yo" },
   aviso: {
     correoInvalido: "Escribe un correo válido.",

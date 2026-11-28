@@ -135,3 +135,32 @@ Lo que enseñaron los datos (comprobado contra API-Sports, plan Pro):
 
 Pendiente: los partidos terminados antes de este cambio no tienen detalle (solo se pide lo
 de las últimas 8 horas); la banca se guarda pero no se pinta; lesionados no se piden.
+
+## Herramientas de administración (28 de noviembre de 2026)
+
+### El medidor de consultas
+
+Futbol y NFL son dos suscripciones de API-Sports con cupos separados (hoy, plan Pro: 7,500
+al día cada una; se reinician a las 00:00 UTC). La ingesta anota en cada pasada lo que el
+propio proveedor dice que llevamos (`/status`) en `consumo_api` (migración 013), y la
+pestaña «Yo» enseña el medidor a quien administra: lo gastado hoy contra el cupo, el ritmo
+al que cerraría el día, el día más cargado de las últimas dos semanas y cuándo vence el
+plan. Azul por debajo del 60 %, ámbar desde el 60 % y rojo desde el 85 % (de lo gastado o
+del ritmo). La cuenta vive en `packages/reglas/src/consumo.ts`, con pruebas.
+
+Sin verificar: los cupos de los demás planes de API-Sports (su sitio rechaza las consultas
+automáticas). El medidor usa el cupo real que reporta el proveedor, así que al cambiar de
+plan se ajusta solo.
+
+### La NFL en español
+
+Las anotaciones llegan en inglés y se traducen por sus partes en
+`packages/reglas/src/nfl-texto.ts` (jugada, yardas y lo que pasó tras el touchdown), con
+pruebas sobre 274 anotaciones reales de 2026: todas se traducen. Lo que no se reconozca se
+muestra como llegó. También el reloj en juego («3C 08:12», «MT», «TE») y la etiqueta «GC».
+Con el idioma en inglés se deja el texto original.
+
+### Lo que hay en los proveedores
+
+`docs/proveedores/datos-disponibles.pdf`: todo lo que se puede consultar en API-Football y
+API American-Football, y lo que ESPN tiene y ellos no, comprobado con peticiones reales.
