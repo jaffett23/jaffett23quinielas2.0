@@ -69,8 +69,18 @@ colocado y quieto. El trazo del 23 está en `apps/movil/src/marca/veintitres.ts`
 Pendiente: que la pantalla de arranque del sistema muestre el 23 quieto y centrado, para
 que el relevo con la animación no se note. Requiere compilar la app.
 
-## Paso 6 · Catálogo de componentes (en curso)
+## Paso 6 · Catálogo de componentes (validado el 28 de noviembre de 2026)
 
-Artefacto: `08-catalogo.html`. Siete familias con tres variantes cada una: botones,
-estados, formularios, tablas, navegación (pestañas), modales y animaciones. La barra
-inferior y la barra de jornadas ya están decididas y no tienen variantes.
+Artefacto: `08-catalogo.html`.
+
+| Familia | Variante elegida |
+|---|---|
+| Botones | B · Redondeado (radio de 14) |
+| Estados | A · Tinte |
+| Formularios | A · Vidrio |
+| Tablas | B · Densa |
+| Pestañas | A · Píldora |
+| Modales | C · Flotante |
+| Animaciones | C · Gelatina, más lentas que en el catálogo (se sube de 620 a unos 800 ms) |
+
+La barra inferior y la barra de jornadas ya estaban decididas. Con esto se cierra la Etapa 3.
