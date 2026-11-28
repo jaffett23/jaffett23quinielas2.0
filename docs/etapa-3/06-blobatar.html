@@ -100,7 +100,7 @@ body { background: var(--pagina); color: var(--tinta); font-family: var(--pagina
 @media (prefers-reduced-motion: reduce) { .lampara, .pest, .pest.centro .sello { transition: none; } }
 
 
-/* ── Cambios de la segunda ronda ─────────────────────────────────────────── */
+/* ── Cambios de la tercera ronda ─────────────────────────────────────────── */
 /* Partidos de dos en dos: cada equipo en su renglón, con su casilla a la derecha. */
 .partidos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .partido { display: flex; flex-direction: column; gap: 6px; padding: 10px; }
@@ -344,10 +344,10 @@ body { background: var(--pagina); color: var(--tinta); font-family: var(--pagina
 <div class="pagina">
   <header class="cabecera">
     <div>
-      <p class="etapa">Etapa 3 · Paso 4 · segunda ronda</p>
+      <p class="etapa">Etapa 3 · Paso 4 · tercera ronda</p>
       <h1><b>23</b> · Blobatar</h1>
     </div>
-    <p>La silueta de Gota con el contorno, los ojos y las manos de Slime, y pies. Cada uno nace de un número: forma, color y cara salen de ese ADN y no cambian.</p>
+    <p>La silueta y los ojos de Gota con el contorno de Slime; manos y pies de línea. Cada uno nace de un número: forma, color y cara salen de ese ADN y no cambian.</p>
   </header>
 
   <div class="mandos">
@@ -443,7 +443,7 @@ BLOBS.final = (d, act) => {
   const tope = Math.min(...pts.map((q) => q[1])), fondo = Math.max(...pts.map((q) => q[1]));
   const izq = Math.min(...pts.map((q) => q[0])), der = Math.max(...pts.map((q) => q[0]));
   const a = accesorios(act, tope);
-  return `<svg viewBox="0 0 120 120">${DEFS}<defs><radialGradient id="${id}" cx=".35" cy=".28" r=".9"><stop offset="0" stop-color="${claro(d.color, 45)}"/><stop offset=".55" stop-color="${d.color}"/><stop offset="1" stop-color="${oscuro(d.color, 80)}"/></radialGradient></defs>${a.detras}<ellipse cx="60" cy="106" rx="27" ry="4" fill="${T}" opacity=".1"/><g class="gel" style="--t:${d.t}s"><ellipse cx="47" cy="${fondo + 3}" rx="9" ry="5.500" fill="${oscuro(d.color, 78)}" stroke="${T}" stroke-width="3"/><ellipse cx="73" cy="${fondo + 3}" rx="9" ry="5.500" fill="${oscuro(d.color, 78)}" stroke="${T}" stroke-width="3"/><path class="mano-i" d="M${izq + 3} 70c-9 0-12 4-12 9" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/><path class="mano-d" d="M${der - 3} 70c9 0 12 4 12 9" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/><path d="${ruta}Z" fill="url(#${id})" stroke="${T}" stroke-width="3" stroke-linejoin="round"/><path d="M${izq + 11} ${tope + 20}q3-11 15-13" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".7"/>${mejillas(d, 71)}${ojos(d, 60, "caricatura")}${boca(d, 72)}${a.delante.replace(/translate\(0 [-\d.]+\)/, "translate(0 -2)")}</g></svg>`;
+  return `<svg viewBox="0 0 120 120">${DEFS}<defs><radialGradient id="${id}" cx=".35" cy=".28" r=".9"><stop offset="0" stop-color="${claro(d.color, 45)}"/><stop offset=".55" stop-color="${d.color}"/><stop offset="1" stop-color="${oscuro(d.color, 80)}"/></radialGradient></defs>${a.detras}<ellipse cx="60" cy="106" rx="27" ry="4" fill="${T}" opacity=".1"/><g class="gel" style="--t:${d.t}s"><path d="M50 ${fondo - 2}v5c0 5-4 6-9 6" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/><path d="M70 ${fondo - 2}v5c0 5 4 6 9 6" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/><path class="mano-i" d="M${izq + 3} 70c-9 0-12 4-12 9" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/><path class="mano-d" d="M${der - 3} 70c9 0 12 4 12 9" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/><path d="${ruta}Z" fill="url(#${id})" stroke="${T}" stroke-width="3" stroke-linejoin="round"/><path d="M${izq + 11} ${tope + 20}q3-11 15-13" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".7"/>${mejillas(d, 71)}${ojos(d, 61)}${boca(d, 72)}${a.delante.replace(/translate\(0 [-\d.]+\)/, "translate(0 -2)")}</g></svg>`;
 };
 
 const VARIANTES = [
