@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaffett23 · Datos disponibles</title>
+<style>
+/* Documento de consulta para imprimir en carta. Una columna, tablas de cuatro columnas
+   que no parten sus filas entre páginas. */
+:root { --magenta: #EF3093; --magenta-tinta: #C81F78; --tinta: #0C0B12; --tinta-2: #5F5C6B; --linea: #E4E0E8; --velo: #F6F4F8; --verde: #18794E; --rojo: #C2362F; --ambar: #9A6700; }
+@page { size: Letter; margin: 16mm 14mm 17mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: Inter, "Helvetica Neue", Arial, sans-serif; font-size: 9.6pt; line-height: 1.45; color: var(--tinta); background: #fff; }
+@media screen { body { max-width: 860px; margin: 0 auto; padding: 28px 18px 60px; } }
+h1 { font-size: 27pt; line-height: 1.02; letter-spacing: -.03em; font-weight: 800; margin: 0 0 6pt; }
+h1 b { color: var(--magenta); }
+h2 { font-size: 16pt; letter-spacing: -.02em; font-weight: 800; margin: 0 0 4pt; padding-top: 4pt; break-after: avoid; }
+h2 small { display: block; font-size: 8.4pt; letter-spacing: .08em; text-transform: uppercase; color: var(--magenta-tinta); font-weight: 700; margin-bottom: 3pt; }
+h3 { font-size: 11pt; font-weight: 700; margin: 12pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 6pt; }
+.entrada { font-size: 10.6pt; color: var(--tinta-2); max-width: 62ch; }
+.seccion { break-before: page; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt 18pt; }
+@media screen and (max-width: 640px) { .dos { grid-template-columns: 1fr; } }
+.caja { background: var(--velo); border-radius: 10pt; padding: 10pt 12pt; break-inside: avoid; }
+.caja h3 { margin-top: 0; }
+ul, ol { margin: 0; padding-left: 15pt; } li { margin-bottom: 3pt; }
+ol.top { padding-left: 0; list-style: none; counter-reset: n; display: grid; gap: 6pt; }
+ol.top li { counter-increment: n; display: grid; grid-template-columns: 20pt 1fr; gap: 8pt; margin: 0; padding: 7pt 10pt; border: 1px solid var(--linea); border-radius: 9pt; break-inside: avoid; }
+ol.top li::before { content: counter(n); font-weight: 800; font-size: 13pt; color: var(--magenta); line-height: 1.1; }
+ol.top b { display: block; }
+ol.top span { color: var(--tinta-2); }
+.tabla-marco { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 8.5pt; line-height: 1.38; margin: 4pt 0 10pt; }
+th { text-align: left; font-size: 7.4pt; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2); font-weight: 700; padding: 5pt 6pt; border-bottom: 1.5px solid var(--tinta); }
+td { padding: 6pt; border-bottom: 1px solid var(--linea); vertical-align: top; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+td:first-child { width: 21%; } td:nth-child(2) { width: 37%; } td:nth-child(3) { width: 16%; } td:nth-child(4) { width: 26%; }
+code { font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 7.7pt; background: var(--velo); padding: .5pt 3pt; border-radius: 3pt; word-break: break-word; }
+td:first-child code { background: none; padding: 0; font-weight: 700; font-size: 8pt; color: var(--tinta); }
+.ej { display: block; color: var(--tinta-2); margin-top: 2pt; }
+.si, .no, .par, .uso, .nv { display: inline-block; font-weight: 700; font-size: 7.4pt; padding: 1pt 5pt; border-radius: 99px; white-space: nowrap; }
+.si { background: #E3F4EC; color: var(--verde); } .no { background: #FBE9E7; color: var(--rojo); } .par { background: #FFF3D6; color: var(--ambar); }
+.uso { background: var(--tinta); color: #fff; } .nv { background: #EDE9F1; color: var(--tinta-2); }
+.matriz td, .matriz th { text-align: center; width: auto !important; } .matriz td:first-child, .matriz th:first-child { text-align: left; font-weight: 600; }
+.nota { font-size: 8.4pt; color: var(--tinta-2); }
+.pie { margin-top: 10pt; padding-top: 8pt; border-top: 1px solid var(--linea); font-size: 8pt; color: var(--tinta-2); }
+.portada-meta { display: flex; flex-wrap: wrap; gap: 4pt 14pt; font-size: 8.6pt; color: var(--tinta-2); margin: 8pt 0 14pt; }
+.portada-meta b { color: var(--tinta); }
+</style>
+</head>
+<body>
+
+<p style="font-size:8.4pt;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-2);margin:0 0 6pt">Jaffett23 v2 · Proveedores de datos</p>
+<h1>Qué datos <b>podemos usar</b></h1>
+<p class="entrada">Todo lo que contestan API-Football y API American-Football con el plan Pro, y lo que la API pública de ESPN tiene y API-Sports no. Cada renglón se comprobó con una petición real a nuestras ligas; lo que no se pudo comprobar está marcado.</p>
+<div class="portada-meta">
+  <span><b>Comprobado:</b> 28 de noviembre de 2026</span>
+  <span><b>Plan:</b> Pro en las dos API, 7,500 peticiones al día cada una</span>
+  <span><b>Ligas:</b> NFL, Liga MX, LaLiga, Premier, Serie A, Champions · temporada 2026</span>
+</div>
+
+<div class="dos">
+  <div class="caja">
+    <h3>Lo que ya usamos</h3>
+    <ul>
+      <li><b>Calendario y marcadores</b> de las seis ligas, cada 5 minutos con algo en juego.</li>
+      <li><b>Futbol:</b> eventos, estadísticas del partido, alineaciones y enfrentamientos previos.</li>
+      <li><b>NFL:</b> anotaciones por cuarto y estadísticas por equipo.</li>
+      <li><b>ESPN:</b> solo los dos colores de cada equipo, cargados una vez.</li>
+    </ul>
+  </div>
+  <div class="caja">
+    <h3>Cómo leer las tablas</h3>
+    <p><span class="si">Con datos</span> contestó con información de nuestras ligas en 2026. <span class="par">Parcial</span> falta en alguna liga o viene incompleto. <span class="no">Vacío</span> el endpoint existe pero no trae nada para lo nuestro. <span class="uso">En uso</span> ya lo consume la app. <span class="nv">Sin verificar</span> no se probó.</p>
+  </div>
+</div>
+
+<h3 style="margin-top:14pt">Las diez oportunidades sin usar, por valor para la app</h3>
+<ol class="top">
+  <li><div><b>Jugadas de la NFL en español (ESPN)</b><span>Con <code>lang=es&amp;region=mx</code> ESPN devuelve cada anotación y cada jugada ya traducidas («43 Yd Gol de Campo», «pase corto a la izquierda hasta C. Watson para 6 yardas»). API-Sports solo las da en inglés. Resuelve la traducción sin escribir un traductor.</span></div></li>
+  <li><div><b>Predicciones y comparación de equipos (API-Football)</b><span>Ganador probable, porcentajes local/empate/visitante y comparativa de forma, ataque y defensa. Con datos en las cinco ligas, Liga MX incluida. Materia prima para Pronos y para la pestaña «Previa».</span></div></li>
+  <li><div><b>Tabla de posiciones oficial (ambas API)</b><span>Puesto, puntos, diferencia, racha y la zona a la que clasifica; en la NFL, por división con récord en casa, de visita y racha. Hoy la calculamos nosotros: con esto se valida o se sustituye.</span></div></li>
+  <li><div><b>Lesionados y suspendidos</b><span>Futbol: por partido, con motivo, en LaLiga, Premier, Serie A y Champions; en la Liga MX no hay. NFL: por equipo con estatus y fecha de regreso. Va en «Previa» y alimenta a Pronos.</span></div></li>
+  <li><div><b>Probabilidad de victoria en vivo de la NFL (ESPN)</b><span>Un porcentaje por jugada (180 puntos en el partido probado) y, antes del partido, la proyección de ESPN. API-Sports no tiene nada parecido.</span></div></li>
+  <li><div><b>Línea del mercado, anónima</b><span>API-Sports da 1X2, más/menos y hándicap de varias casas; ESPN da una sola línea con spread y total. Solo como «favorito y por cuánto», sin nombre de casa ni enlaces, como en la v1.</span></div></li>
+  <li><div><b>Goleadores, asistencias y tarjetas</b><span>Los 20 primeros de cada liga, Liga MX incluida. En la NFL, líderes por partido y por temporada. Sirve para una pestaña de liga y para retos.</span></div></li>
+  <li><div><b>Canales de transmisión (ESPN)</b><span>Dónde se ve cada partido. Ojo: son los de Estados Unidos (Netflix, ESPN Deportes, Paramount+), no los de México.</span></div></li>
+  <li><div><b>Clima del estadio en la NFL (ESPN)</b><span>Temperatura, ráfagas y probabilidad de lluvia antes del partido. No aparece en el futbol.</span></div></li>
+  <li><div><b>Calificación y estadísticas por jugador en cada partido (API-Football)</b><span>Minutos, tiros, pases, duelos y una calificación de 0 a 10. Base para Fantasy cuando llegue.</span></div></li>
+</ol>
+
+<section class="seccion">
+<h2><small>Sección 2</small>API-Football v3</h2>
+<p class="nota">Base: <code>https://v3.football.api-sports.io</code>. Todos contestaron sin error. «LaLiga» en los ejemplos es la liga 140; el equipo 541 es el Real Madrid.</p>
+
+<h3>Calendario y partidos</h3>
+<div class="tabla-marco"><table>
+<thead><tr><th>Endpoint</th><th>Qué devuelve</th><th>Nuestras ligas</th><th>Para la app</th></tr></thead>
+<tbody>
+<tr><td><code>/fixtures</code><br>por <code>league+season</code>, <code>id</code>, <code>ids</code>, <code>date</code>, <code>round</code>, <code>live=all</code></td><td>Fecha, estadio y ciudad, árbitro, estatus con minuto, ronda, equipos, goles, y el marcador por tiempo, prórroga y penales.<span class="ej">Everton–Liverpool, «Regular Season - 12», árbitro Michael Oliver. <code>live=all</code> trajo 26 partidos de todo el mundo.</span></td><td><span class="si">Con datos</span></td><td><span class="uso">En uso</span> Es la ingesta. Sin usar: el árbitro y el marcador al medio tiempo.</td></tr>
+<tr><td><code>/fixtures?id=</code> o <code>?ids=</code></td><td>Lo anterior más eventos, alineaciones, estadísticas y jugadores en la misma respuesta. Hasta 20 partidos por petición.</td><td><span class="si">Con datos</span></td><td><span class="uso">En uso</span> Es el detalle de la ficha.</td></tr>
+<tr><td><code>/fixtures/rounds</code></td><td>La lista de rondas de la temporada; con <code>current=true</code>, la que toca.<span class="ej">Liga MX: 18 rondas, de «Apertura - 1» a «Quarter-finals». LaLiga hoy: «Regular Season - 14».</span></td><td><span class="si">Con datos</span></td><td>Comprobar nuestra «jornada en curso» contra la del proveedor.</td></tr>
+<tr><td><code>/fixtures/headtohead</code></td><td>Los partidos entre dos equipos, con el mismo formato que <code>/fixtures</code>.</td><td><span class="si">Con datos</span></td><td><span class="uso">En uso</span> «Entre ellos» en la previa.</td></tr>
+<tr><td><code>/fixtures/events</code></td><td>Minuto y agregado, equipo, jugador, asistencia, tipo y detalle (gol, tarjeta, cambio, VAR) y un comentario breve («Foul»).<span class="ej">Levante–Racing: 17 eventos.</span></td><td><span class="si">Con datos</span></td><td><span class="uso">En uso</span></td></tr>
+<tr><td><code>/fixtures/lineups</code></td><td>Formación, técnico, once titular con dorsal, posición y lugar en la cancha (<code>grid</code>), y suplentes.</td><td><span class="si">Con datos</span></td><td><span class="uso">En uso</span> Los suplentes se guardan y aún no se pintan.</td></tr>
+<tr><td><code>/fixtures/statistics</code></td><td>17 cifras por equipo: posesión, tiros (total, a puerta, fuera, bloqueados, dentro y fuera del área), goles esperados, pases, esquinas, faltas, fueras de lugar, atajadas, tarjetas. Con <code>half=true</code> las separa por tiempo.</td><td><span class="si">Con datos</span></td><td><span class="uso">En uso</span> Pintamos 7 de las 17. El desglose por tiempo está sin usar.</td></tr>
+<tr><td><code>/fixtures/players</code></td><td>Por jugador y partido: minutos, calificación, tiros, goles, asistencias, pases y precisión, entradas, duelos, regates, faltas, tarjetas, penales.<span class="ej">Un suplente con 11 minutos: calificación 6.54, 1 tiro a puerta.</span></td><td><span class="si">Con datos</span></td><td>Figura del partido en la ficha; base de Fantasy.</td></tr>
+</tbody></table></div>
+
+<h3>Ligas, equipos y tablas</h3>
+<div class="tabla-marco"><table>
+<thead><tr><th>Endpoint</th><th>Qué devuelve</th><th>Nuestras ligas</th><th>Para la app</th></tr></thead>
+<tbody>
+<tr><td><code>/leagues</code></td><td>Nombre, país, fechas de la temporada y la matriz <code>coverage</code>: qué datos existen para esa liga (ver sección 5).</td><td><span class="si">Con datos</span></td><td>Saber qué prometer por liga antes de activar una nueva.</td></tr>
+<tr><td><code>/standings</code></td><td>Puesto, puntos, diferencia de goles, forma de los últimos cinco, si subió o bajó, a qué clasifica, y el desglose total, en casa y de visita.<span class="ej">Barcelona 1.º con 36 puntos, «Promotion - Champions League». Liga MX: un grupo de 18; Champions: uno de 36.</span></td><td><span class="si">Con datos</span></td><td>Tabla de posiciones de equipos; hoy la posición la calculamos con nuestros partidos.</td></tr>
+<tr><td><code>/teams</code></td><td>Nombre, código de tres letras, país, año de fundación, y su estadio con dirección, capacidad y superficie.</td><td><span class="si">Con datos</span></td><td><span class="uso">En uso</span> para el catálogo. No trae colores.</td></tr>
+<tr><td><code>/teams/statistics</code></td><td>La temporada de un equipo: forma completa, partidos y goles en casa y de visita, goles por tramo de 15 minutos, mayor racha, porterías en cero, penales y formaciones usadas.<span class="ej">Real Madrid: forma «WWWLWWLWWWWWW», 4-2-3-1 en 12 de 13 partidos.</span></td><td><span class="si">Con datos</span></td><td>Contexto para la previa y para Pronos («anota más después del minuto 75»).</td></tr>
+<tr><td><code>/venues</code></td><td>Estadio: nombre, ciudad, capacidad, superficie.</td><td><span class="si">Con datos</span></td><td>Poco: el nombre y la ciudad ya vienen en el partido.</td></tr>
+<tr><td><code>/coachs</code></td><td>Técnico: edad, nacionalidad y su carrera equipo por equipo con fechas.</td><td><span class="si">Con datos</span></td><td>No aporta hoy.</td></tr>
+<tr><td><code>/leagues/seasons</code>, <code>/teams/seasons</code>, <code>/teams/countries</code>, <code>/countries</code>, <code>/timezone</code></td><td>Listas de apoyo: temporadas disponibles (2008 a 2028), países, zonas horarias.</td><td><span class="si">Con datos</span></td><td>No aporta: son catálogos.</td></tr>
+</tbody></table></div>
+
+<h3>Jugadores</h3>
+<div class="tabla-marco"><table>
+<thead><tr><th>Endpoint</th><th>Qué devuelve</th><th>Nuestras ligas</th><th>Para la app</th></tr></thead>
+<tbody>
+<tr><td><code>/players/topscorers</code>, <code>/topassists</code>, <code>/topyellowcards</code>, <code>/topredcards</code></td><td>Los 20 primeros de la liga con su equipo y sus cifras de la temporada.<span class="ej">Liga MX: S. Rondón (Pachuca) 17 goles, H. Martín (América) 11, J. Brunetta (Tigres) 10.</span></td><td><span class="si">Con datos</span></td><td>Goleadores por liga; retos del tipo «¿quién anota primero?».</td></tr>
+<tr><td><code>/players</code></td><td>Estadísticas de la temporada de cada jugador de un equipo o liga, paginadas de 20 en 20, con la bandera <code>injured</code>.</td><td><span class="si">Con datos</span></td><td>Base de Fantasy. Costoso: dos páginas por equipo.</td></tr>
+<tr><td><code>/players/squads</code></td><td>La plantilla actual: nombre, edad, dorsal y posición.</td><td><span class="si">Con datos</span></td><td>Fantasy; enlazar nombres de eventos y alineaciones por id.</td></tr>
+<tr><td><code>/players/profiles</code>, <code>/players/teams</code>, <code>/players/seasons</code></td><td>Ficha del jugador (nacimiento, estatura, posición) y los equipos por los que pasó.</td><td><span class="si">Con datos</span></td><td>No aporta hoy.</td></tr>
+<tr><td><code>/injuries</code></td><td>Quién se pierde un partido y por qué: «Missing Fixture» o «Questionable», con el motivo.<span class="ej">Deportivo–Barcelona: 7 bajas; por ejemplo A. Balde (tobillo) y F. López (tarjeta roja). LaLiga lleva 1,111 registros en la temporada.</span></td><td><span class="par">Parcial</span> Liga MX: 0 registros.</td><td>Bloque de bajas en la previa; dato para Pronos.</td></tr>
+<tr><td><code>/sidelined</code>, <code>/transfers</code>, <code>/trophies</code></td><td>Historial de lesiones, fichajes y títulos de un jugador o equipo.</td><td><span class="si">Con datos</span></td><td>No aporta hoy.</td></tr>
+</tbody></table></div>
+
+<h3>Predicciones y momios</h3>
+<div class="tabla-marco"><table>
+<thead><tr><th>Endpoint</th><th>Qué devuelve</th><th>Nuestras ligas</th><th>Para la app</th></tr></thead>
+<tbody>
+<tr><td><code>/predictions</code></td><td>Ganador probable, porcentaje local/empate/visitante, consejo en texto, y una comparación de forma, ataque, defensa, Poisson y enfrentamientos; además los últimos cinco y la temporada de cada equipo.<span class="ej">Deportivo–Barcelona: 10 % / 45 % / 45 %, «Winner : Barcelona», total 27 % contra 73 %. Liga MX (Toluca): «Combo Double chance : Toluca or draw and +1.5 goals».</span></td><td><span class="si">Con datos</span> incluida la Liga MX</td><td>Insumo de Pronos y barra de «quién llega mejor» en la previa. Los porcentajes vienen redondeados y el texto en inglés.</td></tr>
+<tr><td><code>/odds</code></td><td>Momios previos de varias casas y decenas de mercados: 1X2, más/menos, ambos anotan, marcador exacto.<span class="ej">Deportivo–Barcelona: 9 casas y 33 mercados; 1X2 en 10.00 / 6.50 / 1.22.</span></td><td><span class="si">Con datos</span> incluida la Liga MX</td><td>«Línea del mercado» anónima: favorito y por cuánto. Nunca el nombre de la casa.</td></tr>
+<tr><td><code>/odds/live</code>, <code>/odds/live/bets</code></td><td>Momios durante el partido.<span class="ej">41 partidos en ese momento, ninguno de nuestras ligas.</span></td><td><span class="nv">Sin verificar</span> para lo nuestro</td><td>No aporta: es producto de apuestas.</td></tr>
+<tr><td><code>/odds/bookmakers</code>, <code>/odds/bets</code>, <code>/odds/mapping</code></td><td>Catálogos: 33 casas, 338 mercados, y qué partidos tienen momios.</td><td><span class="si">Con datos</span></td><td>Solo para elegir de qué mercado sale la línea.</td></tr>
+<tr><td><code>/status</code></td><td>Plan, vencimiento y peticiones del día.<span class="ej">Pro, vence el 28 de diciembre de 2026; 183 de 7,500 al momento de probar.</span></td><td><span class="si">Con datos</span></td><td>Es el dato para el medidor de consultas.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="seccion">
+<h2><small>Sección 3</small>API American-Football v1</h2>
+<p class="nota">Base: <code>https://v1.american-football.api-sports.io</code>. Cubre NFL (liga 1) y NCAA (liga 2). El juego 21680 es Steelers 27–5 Broncos.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th>Endpoint</th><th>Qué devuelve</th><th>NFL 2026</th><th>Para la app</th></tr></thead>
+<tbody>
+<tr><td><code>/games</code><br>por <code>league+season</code>, <code>id</code>, <code>date</code>, <code>live=all</code></td><td>Etapa y semana, fecha, estadio, estatus con reloj, y los puntos por cuarto y tiempo extra.<span class="ej">29 de noviembre: 9 juegos. <code>live=all</code> mezcla NFL y NCAA: trajo 30, todos colegiales.</span></td><td><span class="si">Con datos</span></td><td><span class="uso">En uso</span> Sin usar: los puntos por cuarto.</td></tr>
+<tr><td><code>/games/events</code></td><td>Solo las anotaciones: cuarto, reloj, equipo, jugador, tipo (TD, FG, Safety), descripción y el marcador que deja.<span class="ej">«DK Metcalf 22 Yd pass from Mason Rudolph (Chris Boswell Kick)», 14–0.</span></td><td><span class="si">Con datos</span> en inglés</td><td><span class="uso">En uso</span> No hay jugada por jugada ni series ofensivas.</td></tr>
+<tr><td><code>/games/statistics/teams</code></td><td>Primeros downs, terceras y cuartas oportunidades, jugadas, yardas totales, por pase y por carrera, zona roja, castigos, balones perdidos, posesión, capturas.</td><td><span class="si">Con datos</span></td><td><span class="uso">En uso</span> Pintamos 7 cifras.</td></tr>
+<tr><td><code>/games/statistics/players</code></td><td>Líderes del juego en diez grupos: pase, carrera, recepción, balones sueltos, intercepciones, defensa, regresos, patadas y despejes.<span class="ej">Mason Rudolph: 9/15, 142 yardas.</span></td><td><span class="si">Con datos</span></td><td>Figuras del juego en la ficha; Fantasy.</td></tr>
+<tr><td><code>/standings</code></td><td>Por equipo: conferencia, división, posición, ganados, perdidos, empatados, puntos a favor y en contra, récord en casa, de visita, en conferencia y en división, y racha.<span class="ej">Bills 10-1, racha W7, 5-1 en casa.</span></td><td><span class="si">Con datos</span> 32 equipos</td><td>Posiciones por división; hoy mostramos el récord que calculamos.</td></tr>
+<tr><td><code>/standings/conferences</code>, <code>/standings/divisions</code></td><td>Los nombres de las 2 conferencias y las 8 divisiones.</td><td><span class="si">Con datos</span></td><td>No aporta: ya lo tenemos.</td></tr>
+<tr><td><code>/teams</code></td><td>Nombre, código, ciudad, entrenador, dueño, estadio y año de fundación.</td><td><span class="si">Con datos</span></td><td><span class="uso">En uso</span> para el catálogo. No trae colores.</td></tr>
+<tr><td><code>/players</code></td><td>Plantilla: edad, estatura, peso, universidad, posición, dorsal, experiencia y grupo (activo o escuadra de práctica).<span class="ej">Steelers: 81 jugadores.</span></td><td><span class="si">Con datos</span></td><td>Fantasy.</td></tr>
+<tr><td><code>/players/statistics</code></td><td>La temporada de un jugador por grupos (pase, carrera…).</td><td><span class="si">Con datos</span></td><td>Fantasy; líderes.</td></tr>
+<tr><td><code>/injuries</code></td><td>Por equipo o jugador: fecha, estatus y descripción con el regreso esperado.<span class="ej">Steelers: 11 registros; «Questionable for Week 12», «Expected Return - Week 13».</span></td><td><span class="si">Con datos</span> en inglés</td><td>Bajas en la previa; dato para Pronos.</td></tr>
+<tr><td><code>/odds</code></td><td>Momios previos por juego: ganador, hándicap, más/menos, totales por equipo.<span class="ej">Juego del domingo: 7 casas. Ganador 2.30 / 1.64 en el juego probado.</span></td><td><span class="si">Con datos</span></td><td>Línea del mercado anónima (spread y total).</td></tr>
+<tr><td><code>/odds/bets</code>, <code>/odds/bookmakers</code></td><td>Catálogos: 361 mercados y 24 casas.</td><td><span class="si">Con datos</span></td><td>Solo para elegir el mercado.</td></tr>
+<tr><td><code>/leagues</code>, <code>/seasons</code>, <code>/timezone</code>, <code>/status</code></td><td>Cobertura de la liga, temporadas (17), zonas horarias y cuenta.<span class="ej">Pro; 17 de 7,500 al momento de probar.</span></td><td><span class="si">Con datos</span></td><td><code>/status</code> alimenta el medidor.</td></tr>
+</tbody></table></div>
+<p class="nota"><b>Lo que esta API no tiene:</b> alineaciones, jugada por jugada, series ofensivas, probabilidad de victoria, clima ni canales. Las descripciones llegan solo en inglés.</p>
+</section>
+
+<section class="seccion">
+<h2><small>Sección 4</small>Lo que ESPN tiene y API-Sports no</h2>
+<p>ESPN contestó sin llave desde este entorno en los 29 intentos. Bases: <code>site.api.espn.com/apis/site/v2/sports/…</code> y <code>sports.core.api.espn.com/v2/sports/…</code>. Ligas probadas: <code>nfl</code>, <code>mex.1</code>, <code>esp.1</code>, <code>uefa.champions</code>.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th>Dato</th><th>Qué devuelve ESPN</th><th>Comprobado en</th><th>Para la app</th></tr></thead>
+<tbody>
+<tr><td><b>Todo en español</b><br><code>?lang=es&amp;region=mx</code></td><td>Las mismas respuestas traducidas.<span class="ej">Anotación: «Brandon McManus 43 Yd Gol de Campo». Serie: «3 jugadas, 6 yardas, 1:01». Jugada: «(Posición Escopeta) J.Love pase corto a la izquierda hasta C.Watson hasta GB 29 para 6 yardas». Noticias: «Atlas, contra la historia por una remontada en Liguilla».</span></td><td><span class="si">NFL y Liga MX</span></td><td>La forma más corta de tener la NFL en español.</td></tr>
+<tr><td><b>Jugada por jugada y series de la NFL</b><br><code>summary</code> → <code>drives</code>; <code>…/plays</code></td><td>Cada serie con equipo, inicio, fin, yardas, resultado y sus jugadas con reloj y texto; 180 jugadas en el partido probado.</td><td><span class="si">NFL</span></td><td>El «minuto a minuto» que la NFL no tiene en API-Sports.</td></tr>
+<tr><td><b>Probabilidad de victoria</b><br><code>winprobability</code>, <code>predictor</code></td><td>En vivo, un porcentaje por jugada. Antes del partido, la proyección de ESPN.<span class="ej">Saints en Bengals: 19.1 % contra 80.7 %.</span></td><td><span class="si">NFL</span>. En futbol no apareció.</td><td>Gráfica en la ficha; insumo de Pronos.</td></tr>
+<tr><td><b>Narración del futbol</b><br><code>summary</code> → <code>commentary</code>, <code>keyEvents</code></td><td>Texto jugada a jugada: 116 líneas y 28 eventos clave con hora real.<span class="ej">«Corner, Real Betis. Conceded by Adrià Pedrosa.»</span></td><td><span class="si">LaLiga</span>. En el partido de Liga MX aún sin empezar no venía.</td><td>El minuto a minuto en texto que API-Football no ofrece.</td></tr>
+<tr><td><b>Una sola línea de mercado</b><br><code>pickcenter</code>, <code>odds</code></td><td>Favorito, spread, total, momio de cada lado y el empate, con la línea de apertura y la actual.<span class="ej">Bengals −9.5, total 48.5. Betis −175, empate +340, total 3.5.</span></td><td><span class="si">NFL, LaLiga, Liga MX</span></td><td>Más simple que elegir entre nueve casas. Trae el nombre y los enlaces de la casa: se descartan, como en la v1.</td></tr>
+<tr><td><b>Canales</b><br><code>broadcasts</code>, <code>geoBroadcasts</code></td><td>Canal o plataforma y si es nacional.<span class="ej">Netflix, Prime Video, ESPN Deportes, Paramount+.</span></td><td><span class="par">Parcial</span> Son de Estados Unidos; el partido de Liga MX venía vacío.</td><td>«Dónde verlo», solo si se consigue la versión de México.</td></tr>
+<tr><td><b>Clima</b><br><code>gameInfo.weather</code></td><td>Temperatura (°F), ráfagas y probabilidad de lluvia.<span class="ej">Cincinnati: 49 °F, ráfagas de 29, lluvia 49 %.</span></td><td><span class="si">NFL</span> antes del juego. En futbol no apareció.</td><td>Dato de la previa y de Pronos.</td></tr>
+<tr><td><b>Colores de equipo</b><br><code>teams</code></td><td>Color primario y alterno en hexadecimal, en todas las ligas.<span class="ej">Rams 003594 / ffd100; Atlas EF0107 / e1e1e1.</span></td><td><span class="si">NFL y futbol</span></td><td><span class="uso">En uso</span> API-Sports no trae colores.</td></tr>
+<tr><td><b>Serie de ida y vuelta</b><br><code>series</code>, <code>notes</code></td><td>El global de la eliminatoria y una nota en texto.<span class="ej">«2nd Leg - Toluca lead 2-0 on aggregate».</span></td><td><span class="si">Liga MX</span></td><td>El global en la Liguilla y la Champions sin calcularlo.</td></tr>
+<tr><td><b>Noticias, crónica y video</b><br><code>news</code>, <code>article</code>, <code>videos</code></td><td>Titulares con resumen y fecha; previa y crónica de cada partido; resúmenes en video.</td><td><span class="si">NFL, LaLiga, Liga MX</span></td><td>Titulares enlazados. El texto y el video son de ESPN: no se copian.</td></tr>
+<tr><td><b>Lesionados con explicación</b><br><code>injuries</code></td><td>Estatus y un comentario redactado por jugador, para toda la liga.</td><td><span class="si">NFL</span> La respuesta completa pesa 8.8 MB.</td><td>API-Sports ya da el estatus; ESPN añade el contexto.</td></tr>
+<tr><td><b>Tabla, plantillas, calendario y líderes</b><br><code>standings</code>, <code>roster</code>, <code>schedule</code>, <code>leaders</code></td><td>Lo mismo que API-Sports, con más cifras en la NFL (siembra de playoffs, porcentaje).</td><td><span class="si">NFL y Liga MX</span></td><td>No aporta: ya está en la API de paga.</td></tr>
+</tbody></table></div>
+
+<div class="dos">
+  <div class="caja">
+    <h3>Lo que API-Sports tiene y ESPN no</h3>
+    <ul>
+      <li>Contrato y cupo: es de paga, con límites conocidos.</li>
+      <li>El número de jornada del futbol («Regular Season - 14»). ESPN no lo publica (comprobado en la v1).</li>
+      <li>Goles esperados y calificación por jugador.</li>
+      <li>Predicciones para el futbol.</li>
+      <li>Momios de varias casas y muchos mercados.</li>
+    </ul>
+  </div>
+  <div class="caja">
+    <h3>El riesgo de ESPN</h3>
+    <ul>
+      <li>No es oficial ni tiene contrato: puede cambiar o cerrarse sin aviso.</li>
+      <li>En la v1 dejó de aceptar rangos de fechas de un día para otro.</li>
+      <li>Sus términos no contemplan uso comercial; conviene dejarlo fuera de lo que se monetice.</li>
+      <li>Recomendación: usarlo solo para lo que no existe en otro lado y con respaldo: si falla, ese bloque no se pinta y lo demás sigue.</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section class="seccion">
+<h2><small>Sección 5</small>Cobertura por liga</h2>
+<p>La matriz <code>coverage</code> que devuelve <code>/leagues</code> para la temporada 2026, tal cual.</p>
+<div class="tabla-marco"><table class="matriz">
+<thead><tr><th>Dato</th><th>Liga MX</th><th>LaLiga</th><th>Premier</th><th>Serie A</th><th>Champions</th></tr></thead>
+<tbody>
+<tr><td>Eventos</td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td></tr>
+<tr><td>Alineaciones</td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td></tr>
+<tr><td>Estadísticas del partido</td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td></tr>
+<tr><td>Estadísticas por jugador</td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td></tr>
+<tr><td>Tabla de posiciones</td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td></tr>
+<tr><td>Jugadores</td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td></tr>
+<tr><td>Goleadores, asistencias, tarjetas</td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td></tr>
+<tr><td>Lesionados</td><td><span class="no">No</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td></tr>
+<tr><td>Predicciones</td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td></tr>
+<tr><td>Momios</td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td><td><span class="si">Sí</span></td></tr>
+<tr><td>Temporada</td><td>17 jul – 30 nov 2026</td><td>15 ago 2026 – 30 may 2027</td><td>21 ago 2026 – 30 may 2027</td><td>22 ago 2026 – 30 may 2027</td><td>7 jul 2026 – 27 ene 2027</td></tr>
+</tbody></table></div>
+<p class="nota">La Liga MX marca fin el 30 de noviembre porque el proveedor aún no publica semifinales ni final; el Clausura no aparece todavía. La Champions marca fin en enero: las eliminatorias se agregan cuando se sortean. <b>NFL 2026</b> (7 ago 2026 – 14 feb 2027): eventos, estadísticas por equipo y por jugador, jugadores, lesionados y tabla, todo en «sí».</p>
+
+<div style="break-inside:avoid">
+<h2 style="margin-top:16pt"><small>Sección 6</small>Notas de la comprobación</h2>
+<div class="dos">
+  <div class="caja">
+    <h3>Límites y gasto</h3>
+    <ul>
+      <li><b>API-Football:</b> Pro, 7,500 al día, vence el 28 de diciembre de 2026. Esta revisión gastó 53 peticiones.</li>
+      <li><b>API American-Football:</b> Pro, 7,500 al día, mismo vencimiento. Esta revisión gastó 22.</li>
+      <li>Son dos cupos separados: lo que gasta la NFL no le quita al futbol.</li>
+      <li><b>ESPN:</b> 29 peticiones, sin llave ni cupo publicado.</li>
+    </ul>
+  </div>
+  <div class="caja">
+    <h3>Lo que quedó sin verificar</h3>
+    <ul>
+      <li>Momios en vivo para nuestras ligas (no había partido nuestro con momios en ese momento).</li>
+      <li>Probabilidad de victoria y clima de ESPN en el futbol: no aparecieron en dos partidos; no se probaron más.</li>
+      <li>Canales de ESPN para México.</li>
+      <li>Con cuánta anticipación se publican las alineaciones.</li>
+      <li>ESPN para Premier y Serie A (se probaron Liga MX, LaLiga y Champions).</li>
+      <li>Si las predicciones de API-Football aciertan: no se midió.</li>
+    </ul>
+  </div>
+</div>
+</div>
+<div class="caja" style="margin-top:12pt">
+  <h3>Reglas del proyecto que aplican a todo lo anterior</h3>
+  <p style="margin:0">Las dos API mandan fotos de jugadores, escudos y logotipos de liga en casi todas las respuestas: no se usan. La identidad de un equipo sigue siendo su jersey o su casco con sus dos colores. La línea del mercado se muestra solo como información y sin el nombre de la casa. Nada de esto abre la puerta a premios ni a apuestas.</p>
+</div>
+<p class="pie">Jaffett23 v2 · docs/proveedores/datos-disponibles.pdf · Respuestas guardadas durante la revisión del 28 de noviembre de 2026; los ejemplos son de esa fecha y cambian con la temporada.</p>
+</section>
+</body>
+</html>
