@@ -116,3 +116,15 @@ test("armarCarga: numera por fecha y elige la temporada vigente", () => {
   assert.equal(c.temporadas.find((t) => t.vigente)!.clave, "apertura-2026");
   assert.equal(c.equipos.length, 2, "solo los equipos que juegan");
 });
+
+test("armarCarga: un partido adelantado no cuela su jornada entre las demás", () => {
+  const l = liga("laliga");
+  const mk = (ronda: string, fecha: string, id: number) => { const r = rondaFutbol(l, ronda)!; return { ronda: r, partido: partidoFutbol(fixture({ id, ronda, fecha, corto: "NS" }), r) }; };
+  const c = armarCarga(l, [
+    mk("Regular Season - 14", "2026-11-28T20:00:00+00:00", 1),
+    mk("Regular Season - 23", "2026-12-02T20:00:00+00:00", 2),
+    mk("Regular Season - 15", "2026-12-05T20:00:00+00:00", 3),
+    mk("Regular Season - 9", "2026-10-05T20:00:00+00:00", 4),
+  ], [equipo("laliga", 2288, "A"), equipo("laliga", 2312, "B")], new Date("2026-11-28T00:00:00Z"));
+  assert.deepEqual(c.jornadas.map((j) => j.nombre), ["Jornada 9", "Jornada 14", "Jornada 15", "Jornada 23"]);
+});

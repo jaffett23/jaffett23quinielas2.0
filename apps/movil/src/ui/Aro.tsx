@@ -26,7 +26,7 @@ export function Aro({ hechos, total, tamano = 46 }: Props) {
         )}
       </Svg>
       <View style={[StyleSheet.absoluteFill, e.centro]}>
-        <Text style={[e.cifra, { fontSize: tamano * 0.27 }]}>{total > 0 ? `${hechos}/${total}` : "—"}</Text>
+        <Text style={[e.cifra, { fontSize: tamano * (hechos >= 10 && total >= 10 ? 0.23 : 0.27) }]}>{total > 0 ? `${hechos}/${total}` : "—"}</Text>
       </View>
     </View>
   );

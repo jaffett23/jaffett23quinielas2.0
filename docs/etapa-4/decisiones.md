@@ -75,6 +75,31 @@ flotante)** y **tabla A (Podio)**.
 | Ficha | Hoja flotante sobre la jornada: tu marcador, desglose de puntos, últimos cinco, y los pronósticos de Pronos y amigos desde el cierre |
 | Tabla | Podio de tres con Blobatar, lista densa debajo y tu fila fija al pie; ámbitos México · Amigos · Grupos |
 
+### Implementado (28 de noviembre de 2026)
+
+`apps/movil/src/app/(app)/liga/[clave].tsx` y `src/liga/`, con cuatro lecturas en la base
+(migración 011): `liga_abierta`, `jornada_partidos`, `ficha_partido` y `tabla_liga`.
+
+- **Marcadores:** las casillas abiertas son campos numéricos. Se guarda solo cuando los dos
+  lados tienen número; la pantalla lo enseña al instante y lo deshace si Postgres contesta
+  que el partido ya cerró. Tras el primer dígito el foco pasa al visitante (dos en la NFL).
+- **Ficha:** se abre tocando el nombre de un equipo o el pie de la celda, no la casilla.
+  Los marcadores de Pronos y de los amigos los suelta Postgres cuando el partido empieza;
+  antes solo dice cuántos llenaron. El reparto local/empate/visitante es del país.
+- **Tabla:** ámbitos «Mi país» y «Amigos»; «Grupos» entra cuando existan los grupos. Tocar
+  la columna de la jornada o la de total cambia el orden. La fila propia se fija al pie
+  cuando la tabla es larga y no estás en el podio.
+- **Blobatar:** versión chica de lista (`src/ui/Blobatar.tsx`); la grande con accesorios
+  llega con la pantalla «Yo».
+- **Ingesta:** las jornadas regulares se numeran por su número y no por la fecha del primer
+  partido: un partido adelantado de la Jornada 23 se colaba entre la 14 y la 15.
+
+Probado en el navegador con cinco cuentas temporales (borradas al terminar): llenar un
+marcador, fichas en los tres estados, podio, amigos y NFL. Falta probarlo en el iPhone.
+
+Pendiente: no hay forma de BORRAR un marcador ya guardado (solo cambiarlo); las pantallas
+de amigos aún no existen, así que «Amigos» hoy enseña solo a Pronos y a ti.
+
 ### Pendiente de decidir: el detalle del partido en la ficha
 
 Comprobado contra API-Sports el 28 de noviembre de 2026 (plan Pro):

@@ -5,6 +5,7 @@
  * Quinielas, la tira de partidos que cierran en menos de 30 minutos y las ligas
  * en filas compactas; en Último en pie, tus vidas y tu elección por liga.
  */
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import Animated, { FadeIn, useReducedMotion } from "react-native-reanimated";
@@ -26,6 +27,7 @@ const MEDIA_HORA = 30 * 60_000;
 
 export default function Home() {
   const { sesion } = useSesion();
+  const router = useRouter();
   const margen = useSafeAreaInsets();
   const quieto = useReducedMotion();
   const ahora = useAhora();
@@ -63,7 +65,7 @@ export default function Home() {
             {juego === "quiniela" && (
               <>
                 <TiraUrgente partidos={urgentes} />
-                {ligas.map((l) => <FilaQuiniela key={l.liga_id} liga={l} alTocar={() => {}} />)}
+                {ligas.map((l) => <FilaQuiniela key={l.liga_id} liga={l} alTocar={() => router.navigate(`/liga/${l.clave}`)} />)}
               </>
             )}
             {juego === "uep" && conUep.map((l) => <FilaUltimoEnPie key={l.liga_id} liga={l} alTocar={() => {}} />)}

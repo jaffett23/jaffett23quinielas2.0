@@ -154,8 +154,8 @@ export function equipo(liga: string, id: number, nombre: string, codigo?: string
 // ── La carga completa ──────────────────────────────────────────────────────
 
 /**
- * Junta rondas y partidos en la carga de una liga. Las jornadas se numeran por
- * la fecha de su primer partido; la temporada vigente es la del próximo partido
+ * Junta rondas y partidos en la carga de una liga. Las jornadas se numeran con
+ * `porOrden`; la temporada vigente es la del próximo partido
  * sin terminar (o la última, si ya no queda ninguno).
  */
 export function armarCarga(liga: LigaApi, filas: { ronda: Ronda; partido: PartidoIngesta }[], equipos: EquipoIngesta[], ahora: Date): Carga {
@@ -171,7 +171,7 @@ export function armarCarga(liga: LigaApi, filas: { ronda: Ronda; partido: Partid
   }
   const jornadas: JornadaIngesta[] = [];
   for (const t of temporadas.values()) {
-    [...rondas.values()].filter((r) => r.ronda.temporada === t.clave).sort((a, b) => a.primero.localeCompare(b.primero))
+    [...rondas.values()].filter((r) => r.ronda.temporada === t.clave).sort(porOrden)
       .forEach((r, i) => jornadas.push({ clave: r.ronda.clave, temporada: t.clave, numero: i + 1, nombre: r.ronda.nombre, tipo: r.ronda.tipo, cuenta_para_tabla: r.ronda.cuentaParaTabla }));
   }
   const pendientes = filas.filter((f) => f.partido.estatus !== "final" && f.partido.estatus !== "cancelado" && new Date(f.partido.inicia_en) >= new Date(ahora.getTime() - 6 * 3600_000))
@@ -180,6 +180,20 @@ export function armarCarga(liga: LigaApi, filas: { ronda: Ronda; partido: Partid
   for (const t of temporadas.values()) t.vigente = t.clave === vigente;
   const usados = new Set(filas.flatMap((f) => [f.partido.local, f.partido.visitante]));
   return { liga: liga.clave, proveedor: "api-sports", temporadas: [...temporadas.values()], jornadas, equipos: equipos.filter((e) => usados.has(e.id)), partidos: filas.map((f) => f.partido) };
+}
+
+/**
+ * El orden de las jornadas: pretemporada, fase regular y eliminatorias. La fase
+ * regular va por su número y no por la fecha: un partido adelantado de la
+ * Jornada 23 no la cuela entre la 14 y la 15. Lo demás, por fecha.
+ */
+const FASE = { pretemporada: 0, regular: 1, eliminatoria: 2 } as const;
+const numeroDe = (clave: string) => Number(clave.match(/(\d+)$/)?.[1] ?? NaN);
+function porOrden(a: { ronda: Ronda; primero: string }, b: { ronda: Ronda; primero: string }): number {
+  if (a.ronda.tipo !== b.ronda.tipo) return FASE[a.ronda.tipo] - FASE[b.ronda.tipo];
+  const na = numeroDe(a.ronda.clave), nb = numeroDe(b.ronda.clave);
+  if (a.ronda.tipo === "regular" && !Number.isNaN(na) && !Number.isNaN(nb) && na !== nb) return na - nb;
+  return a.primero.localeCompare(b.primero);
 }
 
 /** Para la Liga MX: a qué torneo pertenece una fase final, por la fecha. */

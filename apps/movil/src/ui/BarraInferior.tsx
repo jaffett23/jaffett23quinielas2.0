@@ -56,14 +56,16 @@ export function BarraInferior({ state, navigateToTab }: BottomTabBarProps) {
   const margen = useSafeAreaInsets();
   const [ancho, setAncho] = useState(0);
   const activa = state.routes[state.index]?.name as Ruta;
-  const indice = Math.max(0, ORDEN.indexOf(activa));
+  // Una pantalla que no es pestaña (una liga abierta) deja la lámpara apagada, bajo el 23.
+  const enBarra = ORDEN.includes(activa);
+  const indice = enBarra ? ORDEN.indexOf(activa) : ORDEN.indexOf("index");
   const tramo = ancho / ORDEN.length;
   const x = useSharedValue(0);
   const luz = useSharedValue(0);
   useEffect(() => {
     x.value = withSpring(indice * tramo, asentar);
-    luz.value = withTiming(activa === "index" ? 0 : 1, { duration: 200 });
-  }, [indice, tramo, activa, x, luz]);
+    luz.value = withTiming(!enBarra || activa === "index" ? 0 : 1, { duration: 200 });
+  }, [indice, tramo, activa, enBarra, x, luz]);
   const lampara = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }], opacity: luz.value }));
 
   const ir = (ruta: Ruta) => {

@@ -1,0 +1,105 @@
+/** Lo que lee una liga por dentro: una llamada por pantalla (migración 011). */
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/datos";
+
+export type JornadaCorta = { id: number; numero: number; nombre: string; tipo: "regular" | "eliminatoria" | "pretemporada" };
+export type LigaAbierta = {
+  liga_id: number; clave: string; nombre: string; deporte: string; marcador_max: number;
+  temporada: string | null; en_curso: number | null; jornadas: JornadaCorta[]; puntos: number; puesto: number | null;
+};
+export type Estatus = "programado" | "en_curso" | "final" | "pospuesto" | "cancelado";
+export type Partido = {
+  partido_id: number; inicia_en: string; estatus: Estatus;
+  goles_local: number | null; goles_visitante: number | null; penales: "local" | "visitante" | null; minuto: string | null;
+  local: string; local_nombre: string; local_color1: string | null; local_color2: string | null; local_patron: string | null;
+  visitante: string; visitante_nombre: string; visitante_color1: string | null; visitante_color2: string | null; visitante_patron: string | null;
+  mi_local: number | null; mi_visitante: number | null; puntos: number | null;
+};
+export type LadoFicha = { puesto: number | null; g: number; e: number; p: number; forma: string };
+export type OtroPronostico = { usuario: string; es_ia: boolean; semilla: number | null; local: number; visitante: number; puntos: number | null };
+export type Ficha = {
+  cerrado: boolean; estadio: string | null; ciudad: string | null;
+  equipos: { local?: LadoFicha; visitante?: LadoFicha };
+  otros: OtroPronostico[] | { llenaron: number } | null;
+  reparto: { local: number; empate: number; visitante: number } | null;
+  desglose: { local: number; visitante: number; resultado: number } | null;
+};
+export type FilaTabla = {
+  puesto: number; usuario_id: string; usuario: string; es_ia: boolean; semilla: number | null;
+  jornada: number; total: number; soy_yo: boolean; jugadores: number;
+};
+export type Ambito = "pais" | "amigos";
+export type Orden = "temporada" | "jornada";
+
+/** Un partido admite marcador mientras no empieza: lo confirma Postgres al guardar. */
+export const abierto = (p: Pick<Partido, "estatus" | "inicia_en">, ahora: number) =>
+  (p.estatus === "programado" || p.estatus === "pospuesto") && new Date(p.inicia_en).getTime() > ahora;
+
+export function useLiga(clave: string) {
+  return useQuery({
+    queryKey: ["liga", clave],
+    queryFn: async (): Promise<LigaAbierta | null> => {
+      const { data, error } = await supabase.rpc("liga_abierta", { p_liga: clave });
+      if (error) throw error;
+      return (data as LigaAbierta | null) ?? null;
+    },
+  });
+}
+
+export function useJornada(id: number | null) {
+  return useQuery({
+    queryKey: ["jornada", id],
+    enabled: id != null,
+    // Con un partido en juego se pregunta cada medio minuto; sin ninguno, cada minuto.
+    refetchInterval: (q) => ((q.state.data as Partido[] | undefined)?.some((p) => p.estatus === "en_curso") ? 30_000 : 60_000),
+    queryFn: async (): Promise<Partido[]> => {
+      const { data, error } = await supabase.rpc("jornada_partidos", { p_jornada: id });
+      if (error) throw error;
+      return (data ?? []) as Partido[];
+    },
+  });
+}
+
+export function useFicha(partidoId: number | null) {
+  return useQuery({
+    queryKey: ["ficha", partidoId],
+    enabled: partidoId != null,
+    queryFn: async (): Promise<Ficha> => {
+      const { data, error } = await supabase.rpc("ficha_partido", { p_partido: partidoId });
+      if (error) throw error;
+      return data as Ficha;
+    },
+  });
+}
+
+export function useTabla(clave: string, jornadaId: number | null, ambito: Ambito, orden: Orden, activa: boolean) {
+  return useQuery({
+    queryKey: ["tabla", clave, jornadaId, ambito, orden],
+    enabled: activa && jornadaId != null,
+    queryFn: async (): Promise<FilaTabla[]> => {
+      const { data, error } = await supabase.rpc("tabla_liga", { p_liga: clave, p_jornada: jornadaId, p_ambito: ambito, p_orden: orden });
+      if (error) throw error;
+      return (data ?? []) as FilaTabla[];
+    },
+  });
+}
+
+/** Guardar un marcador. La pantalla lo enseña al instante y lo deshace si Postgres dice que no. */
+export function useGuardar(jornadaId: number | null) {
+  const consultas = useQueryClient();
+  const llave = ["jornada", jornadaId];
+  return useMutation({
+    mutationFn: async (v: { partido: number; local: number; visitante: number }) => {
+      const { error } = await supabase.rpc("guardar_prediccion", { p_partido: v.partido, p_local: v.local, p_visitante: v.visitante });
+      if (error) throw error;
+    },
+    onMutate: async (v) => {
+      await consultas.cancelQueries({ queryKey: llave });
+      const antes = consultas.getQueryData<Partido[]>(llave);
+      consultas.setQueryData<Partido[]>(llave, (lista) => lista?.map((p) => (p.partido_id === v.partido ? { ...p, mi_local: v.local, mi_visitante: v.visitante } : p)));
+      return { antes };
+    },
+    onError: (_e, _v, contexto) => { if (contexto?.antes) consultas.setQueryData(llave, contexto.antes); },
+    onSettled: () => { void consultas.invalidateQueries({ queryKey: ["home"] }); },
+  });
+}
