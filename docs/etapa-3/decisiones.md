@@ -49,7 +49,22 @@ Artefacto: `06-blobatar.html`.
 - El ADN (un número por usuario) decide silueta, color, ojos, boca y ritmo. No cambia.
 - Accesorios de muestra: corona de racha, gorra, lentes, marco y efecto.
 
-## Paso 5 · Logo animado (en curso)
+## Paso 5 · Logo animado (validado el 28 de noviembre de 2026)
 
-Artefacto: `07-logo-animado.html`. Tres variantes: Latido, Trazo y Gelatina.
-El trazo del 23 es el del logo de la v1 (`recursos/veintitres.svg`).
+Artefacto: `07-logo-animado.html`. Variante elegida: **C, Gelatina**.
+
+| Momento | Qué pasa |
+|---|---|
+| 0.0 s | El 23 cae desde arriba |
+| 0.6 s | Toca, se aplasta (1.28 de ancho, 0.68 de alto) y rebota |
+| 1.8 s | Queda quieto al centro |
+| 2.2 s | Sube al 18 % del alto de la pantalla y se encoge al 62 % |
+| 2.5 s | Empieza a aparecer lo que va debajo |
+| Bucle | Tiembla como gelatina cada 2.8 s |
+
+Implementado en `apps/movil/src/marca/Logo23.tsx` con Reanimated y react-native-svg: el
+mismo código en iOS, Android y web, sin Lottie. Con «reducir movimiento» aparece ya
+colocado y quieto. El trazo del 23 está en `apps/movil/src/marca/veintitres.ts`.
+
+Pendiente: que la pantalla de arranque del sistema muestre el 23 quieto y centrado, para
+que el relevo con la animación no se note. Requiere compilar la app.
