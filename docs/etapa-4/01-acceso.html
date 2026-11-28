@@ -1,0 +1,206 @@
+<title>Jaffett23 · Acceso</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Unbounded:wght@800;900&display=swap">
+<style>
+/* Layout: tres teléfonos en fila, uno por variante de la pantalla de acceso,
+   y debajo un cuarto con el paso obligatorio tras Google o Apple. En el
+   teléfono se apilan. Un solo tema: el producto es Light Mode sobre blanco. */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78; --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99; --linea: #ECE8EE;
+  --azul: #1F86EA; --rojo: #E5484D;
+  --titulo: "Bricolage Grotesque", system-ui, sans-serif; --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --marca: "Unbounded", "Arial Black", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: #fff; color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+.pagina { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.cabecera { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; margin-bottom: 36px; }
+.cabecera h1 { font-family: var(--marca); font-weight: 900; font-size: clamp(26px, 4.400vw, 40px); line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
+.cabecera h1 b { color: var(--magenta); }
+.cabecera p { margin: 0; color: var(--tinta-2); max-width: 48ch; }
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; }
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 980px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 52px; } }
+.variante { display: grid; gap: 18px; min-width: 0; }
+.cab { display: flex; align-items: baseline; gap: 10px; }
+.letra { font-family: var(--marca); font-weight: 900; font-size: 15px; color: var(--magenta); }
+.variante h2 { font-size: 22px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+.idea { margin: 4px 0 0; color: var(--tinta-2); font-size: 14px; }
+.rasgos { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
+.rasgos li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; }
+.rasgos b { font-weight: 600; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-2); padding-top: 2px; }
+
+/* Teléfono */
+.tel { position: relative; width: 100%; max-width: 340px; margin: 0 auto; aspect-ratio: 340 / 720; border-radius: 44px; background: #fff; border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30, 10, 40, .28); overflow: hidden; isolation: isolate; }
+.tel::before, .tel::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(50px); pointer-events: none; }
+.tel::before { width: 260px; height: 260px; left: -80px; top: -40px; background: rgba(239, 48, 147, .30); }
+.tel::after { width: 280px; height: 280px; right: -100px; bottom: 60px; background: rgba(92, 176, 255, .34); }
+.logo { position: absolute; left: 50%; top: 17%; width: 31%; transform: translate(-50%, -50%); }
+.logo svg { display: block; width: 100%; height: auto; transform-origin: 50% 100%; animation: gel 3.400s ease-in-out infinite; }
+.logo path { fill: var(--magenta); }
+@keyframes gel { 0%, 100% { transform: scale(1, 1); } 25% { transform: scale(1.05, .95); } 55% { transform: scale(.97, 1.04); } 78% { transform: scale(1.015, .99); } }
+.panel { position: absolute; display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 16px; overflow-y: auto; scrollbar-width: none; background: linear-gradient(160deg, rgba(255, 255, 255, .84), rgba(255, 255, 255, .58)); border: 1px solid rgba(255, 255, 255, .95); box-shadow: 0 -8px 40px -18px rgba(40, 20, 70, .3), 0 0 0 .5px rgba(20, 10, 40, .06); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); }
+.panel::-webkit-scrollbar { display: none; }
+.panel.hoja { left: 0; right: 0; bottom: 0; top: 33.300%; border-radius: 30px 30px 0 0; border-bottom: 0; }
+.panel.flota { left: 12px; right: 12px; bottom: 12px; top: 33.300%; border-radius: 28px; }
+.cuerpo { display: flex; flex-direction: column; gap: 11px; animation: entra .5s cubic-bezier(.3, 1.500, .5, 1); }
+@keyframes entra { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* Selector Entrar / Registrarse */
+.seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: rgba(20, 10, 40, .07); flex: none; }
+.seg button { position: relative; z-index: 1; border: 0; background: none; height: 36px; font-weight: 600; font-size: 13.500px; color: var(--tinta-2); cursor: pointer; transition: color .2s; }
+.seg button[aria-pressed="true"] { color: var(--tinta); }
+.seg i { position: absolute; top: 4px; left: 4px; width: calc(50% - 4px); height: 36px; border-radius: 999px; background: #fff; box-shadow: 0 2px 8px rgba(30, 10, 50, .14); transition: transform .5s cubic-bezier(.3, 1.500, .5, 1); }
+.seg[data-modo="registro"] i { transform: translateX(100%); }
+
+/* Campos */
+.caja { display: flex; align-items: center; height: 46px; border-radius: 14px; background: rgba(255, 255, 255, .86); box-shadow: 0 0 0 1px rgba(20, 10, 40, .1) inset; flex: none; }
+.caja:focus-within { box-shadow: 0 0 0 2px var(--azul) inset; }
+.caja input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; padding: 0 14px; font: inherit; font-size: 16px; color: var(--tinta); outline: none; }
+.caja input::placeholder { color: var(--tinta-3); }
+.caja.elige { justify-content: space-between; padding: 0 12px 0 14px; font-size: 16px; }
+.caja svg, .ojo svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.800; stroke-linecap: round; stroke-linejoin: round; }
+.ojo { border: 0; background: none; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; color: var(--tinta-2); }
+.caja, .fecha, .dos > * { min-width: 0; }
+.caja input { width: 100%; }
+.fila .marca span, .fila .enlace { white-space: nowrap; font-size: 12.500px; }
+.panel.flota { padding-inline: 13px; }
+.panel.flota .fila .marca span, .panel.flota .fila .enlace { font-size: 11.500px; }
+.panel.flota .fila .marca { gap: 6px; }
+.fecha { display: grid; grid-template-columns: 1fr 1fr 1.400fr; gap: 6px; }
+.fecha .caja input { text-align: center; padding: 0 4px; }
+.dos { display: grid; grid-template-columns: 1.300fr 1fr; gap: 8px; }
+.rot { font-size: 11.500px; font-weight: 600; color: var(--tinta-2); margin: 2px 0 -5px; }
+.fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; }
+.enlace { border: 0; background: none; padding: 0; color: var(--magenta-tinta); font-weight: 600; font-size: 13px; cursor: pointer; }
+.marca { display: flex; align-items: center; gap: 9px; cursor: pointer; font-size: 13px; }
+.marca input { position: absolute; opacity: 0; width: 0; height: 0; }
+.casilla { flex: none; width: 21px; height: 21px; border-radius: 7px; box-shadow: 0 0 0 1.500px rgba(20, 10, 40, .3) inset; background: #fff; display: grid; place-items: center; }
+.casilla svg { width: 12px; height: 12px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.marca input:checked + .casilla { background: var(--magenta); box-shadow: none; } .marca input:checked + .casilla svg { opacity: 1; }
+.palanca { flex: none; width: 42px; height: 26px; border-radius: 13px; background: rgba(20, 10, 40, .16); position: relative; transition: background .18s; }
+.palanca::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0, 0, 0, .25); transition: transform .4s cubic-bezier(.3, 1.500, .5, 1); }
+.marca input:checked + .palanca { background: var(--magenta); } .marca input:checked + .palanca::after { transform: translateX(16px); }
+.marca input:focus-visible + .casilla, .marca input:focus-visible + .palanca { outline: 2px solid var(--azul); outline-offset: 2px; }
+
+/* Botones: redondeados, radio de 14 */
+.btn { border: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 18px; border-radius: 14px; font-weight: 700; font-size: 15px; flex: none; transition: transform .5s cubic-bezier(.3, 1.900, .4, .9); }
+.btn:active { transform: scale(1.04, .94); }
+.btn.primario { background: var(--magenta); color: #fff; }
+.btn.claro { background: rgba(255, 255, 255, .86); box-shadow: 0 0 0 1px rgba(20, 10, 40, .12) inset; }
+.btn.oscuro { background: var(--tinta); color: #fff; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.pares { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.raya { display: flex; align-items: center; gap: 10px; color: var(--tinta-3); font-size: 12px; }
+.raya::before, .raya::after { content: ""; flex: 1; height: 1px; background: rgba(20, 10, 40, .12); }
+.pasos { display: flex; align-items: center; gap: 6px; }
+.pasos i { height: 5px; flex: 1; border-radius: 3px; background: rgba(20, 10, 40, .12); transition: background .3s; }
+.pasos i.ok { background: var(--magenta); }
+.atras { border: 0; background: rgba(20, 10, 40, .07); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; flex: none; margin-right: 4px; }
+.atras svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.200; stroke-linecap: round; stroke-linejoin: round; }
+.atras[hidden] { display: none; }
+.empuja { margin-top: auto; }
+
+/* Paso obligatorio tras Google o Apple */
+.aparte { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--linea); display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 40px; align-items: center; }
+@media (max-width: 860px) { .aparte { grid-template-columns: minmax(0, 1fr); } }
+.aparte h2 { font-family: var(--marca); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; margin: 0 0 8px; }
+.aparte p { margin: 0 0 10px; color: var(--tinta-2); max-width: 52ch; }
+.cortina { position: absolute; inset: 0; background: rgba(12, 11, 18, .3); }
+.modal { position: absolute; left: 14px; right: 14px; bottom: 14px; padding: 20px 18px 18px; border-radius: 28px; background: linear-gradient(160deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .82)); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); box-shadow: 0 30px 60px -20px rgba(30, 10, 50, .5); display: grid; gap: 12px; }
+.modal h3 { margin: 0; font-family: var(--titulo); font-weight: 800; font-size: 21px; letter-spacing: -0.01em; }
+@media (prefers-reduced-motion: reduce) { .logo svg, .cuerpo { animation: none; } .seg i, .btn, .palanca::after { transition: none; } }
+</style>
+
+<div class="pagina">
+  <header class="cabecera">
+    <div><p class="etapa">Etapa 4 · Pantalla 1</p><h1><b>23</b> · Acceso</h1></div>
+    <p>Tres maneras de resolver el tercio superior con el logo y los dos tercios de acceso. Cambia entre Entrar y Registrarse en cada teléfono.</p>
+  </header>
+  <main class="tres" id="variantes"></main>
+  <section class="aparte">
+    <div class="tel" id="tel-oauth"></div>
+    <div>
+      <h2>Primera vez con Google o Apple</h2>
+      <p>Quien llega por Google o Apple no ha dado su fecha de nacimiento ni su país. Antes de entrar aparece este paso, que no se puede cerrar: sin esos dos datos no se puede comprobar la mayoría de edad ni asignar el ranking de país.</p>
+      <p>Es igual en las tres variantes. Los términos se aceptan aquí porque el botón de Google o Apple no los mostró.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+const TRAZO = "M569 0L41 0L41-160L304-325Q320-335 337-348Q354-361 368.5-378Q383-395 392-415.5Q401-436 401-461Q401-487 389.5-505Q378-523 356.5-532.5Q335-542 304-542Q269-542 247.5-531Q226-520 214.5-500.5Q203-481 199-456Q195-431 195-404L40-437Q38-512 70-565.5Q102-619 162.5-648Q223-677 307-677Q381-677 438.5-654Q496-631 528.5-585.5Q561-540 561-472Q561-422 544-381.5Q527-341 500-310Q473-279 440.5-255.5Q408-232 378-215L231-133L231-124L569-130M847 14Q780 14 730.5 1Q681-12 648-36.5Q615-61 596.5-97Q578-133 573-178L718-224Q720-197 729.5-175.5Q739-154 756-139Q773-124 797-116.5Q821-109 851-109Q886-109 912.5-119.5Q939-130 953.5-151.5Q968-173 968-205Q968-245 939.5-271.5Q911-298 852-308Q793-318 702-308L702-397L921-526L921-535L608-532L608-661L1084-661L1084-514L878-385L878-375Q973-382 1027.5-358Q1082-334 1105.5-291Q1129-248 1129-199Q1129-133 1098.5-85.5Q1068-38 1005.5-12Q943 14 847 14";
+const LOGO = `<div class="logo"><svg viewBox="39 -677 1090 691" aria-hidden="true"><path d="${TRAZO}"/></svg></div>`;
+const OJO = `<button class="ojo" type="button" aria-label="Mostrar contraseña"><svg viewBox="0 0 24 24"><path d="M2.500 12s3.500-6.500 9.500-6.500S21.500 12 21.500 12s-3.500 6.500-9.500 6.500S2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></svg></button>`;
+const PALOMA = `<span class="casilla"><svg viewBox="0 0 16 16"><path d="M3 8.500l3.200 3L13 4.500"/></svg></span>`;
+const FLECHA = `<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>`;
+const APPLE = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.400 12.600c0-2.300 1.900-3.400 2-3.500-1.100-1.600-2.800-1.800-3.400-1.800-1.400-.1-2.800.9-3.500.9s-1.800-.8-3-.8c-1.500 0-3 .9-3.800 2.300-1.600 2.800-.4 7 1.200 9.300.8 1.100 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7 2-1.100 2.800-2.300c.9-1.300 1.200-2.500 1.300-2.600-.1 0-2.500-1-2.500-3.800zM14.100 5.800c.6-.8 1.100-1.900.9-3-.9 0-2.100.6-2.700 1.400-.6.700-1.100 1.800-1 2.800 1 .1 2.100-.5 2.800-1.200z"/></svg>`;
+const GOOGLE = `<svg viewBox="0 0 24 24"><path fill="#4285F4" d="M21.600 12.200c0-.7-.1-1.400-.2-2H12v3.800h5.400a4.600 4.600 0 0 1-2 3v2.500h3.200c1.900-1.700 3-4.300 3-7.300z"/><path fill="#34A853" d="M12 22c2.700 0 5-.9 6.600-2.400l-3.200-2.500c-.9.600-2 1-3.400 1-2.600 0-4.800-1.800-5.600-4.100H3.100v2.600A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.400 14c-.2-.6-.3-1.300-.3-2s.1-1.400.3-2V7.400H3.100a10 10 0 0 0 0 9.200z"/><path fill="#EA4335" d="M12 5.900c1.500 0 2.800.5 3.800 1.500l2.900-2.900A10 10 0 0 0 3.100 7.400L6.400 10c.8-2.300 3-4.100 5.600-4.100z"/></svg>`;
+let serie = 0;
+const id = () => "c" + serie++;
+const campo = (tipo, marcador, valor = "") => `<div class="caja"><input type="${tipo}" placeholder="${marcador}" value="${valor}" aria-label="${marcador}" autocomplete="off">${tipo === "password" ? OJO : ""}</div>`;
+const fecha = () => `<div class="fecha">${[["DD", 2], ["MM", 2], ["AAAA", 4]].map(([m, n]) => `<div class="caja"><input inputmode="numeric" maxlength="${n}" placeholder="${m}" aria-label="${m}"></div>`).join("")}</div>`;
+const pais = () => `<button class="caja elige" type="button" style="border:0;cursor:pointer;width:100%"><span>México</span>${FLECHA}</button>`;
+const marca = (texto, puesta, palanca) => { const i = id(); return `<label class="marca" for="${i}"><input type="checkbox" id="${i}"${puesta ? " checked" : ""}>${palanca ? '<span class="palanca"></span>' : PALOMA}<span>${texto}</span></label>`; };
+const terminos = `Acepto los <button class="enlace" type="button">términos</button> y el <button class="enlace" type="button">aviso de privacidad</button>`;
+const oauthPar = `<div class="pares"><button class="btn claro" type="button">${GOOGLE}Google</button><button class="btn oscuro" type="button">${APPLE}Apple</button></div>`;
+const oauthPila = `<button class="btn oscuro" type="button">${APPLE}Continuar con Apple</button><button class="btn claro" type="button">${GOOGLE}Continuar con Google</button>`;
+const seg = (modo) => `<div class="seg" data-modo="${modo}"><i></i><button type="button" data-modo="entrar" aria-pressed="${modo === "entrar"}">Entrar</button><button type="button" data-modo="registro" aria-pressed="${modo === "registro"}">Registrarse</button></div>`;
+
+const PANTALLAS = {
+  a: (e) => e.modo === "entrar"
+    ? `${campo("email", "Correo")}${campo("password", "Contraseña")}<div class="fila">${marca("Mantener sesión", true, true)}<button class="enlace" type="button">Recuperar contraseña</button></div><button class="btn primario" type="button">Entrar</button><div class="raya">o</div>${oauthPar}`
+    : `${campo("email", "Correo")}${campo("password", "Contraseña")}${campo("text", "Usuario")}<p class="rot">Fecha de nacimiento</p>${fecha()}${pais()}${marca("Soy mayor de 18 años", false)}${marca(terminos, false)}${marca("Recibir correos", false, true)}${marca("Recibir notificaciones", true, true)}<button class="btn primario" type="button">Registrarse</button><div class="raya">o</div>${oauthPar}`,
+  b: (e) => {
+    if (e.modo === "entrar") return `${campo("email", "Correo")}${campo("password", "Contraseña")}<div class="fila">${marca("Mantener sesión", true, true)}<button class="enlace" type="button">Recuperar contraseña</button></div><button class="btn primario" type="button">Entrar</button><div class="raya">o</div>${oauthPar}`;
+    const barra = `<div class="pasos"><button class="atras" type="button" data-paso="-1" aria-label="Paso anterior"${e.paso === 1 ? " hidden" : ""}><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>${[1, 2, 3].map((n) => `<i class="${n <= e.paso ? "ok" : ""}"></i>`).join("")}</div>`;
+    const pasos = {
+      1: `${campo("email", "Correo")}${campo("password", "Contraseña")}${campo("text", "Usuario")}<button class="btn primario empuja" type="button" data-paso="1">Siguiente</button><div class="raya">o</div>${oauthPar}`,
+      2: `<p class="rot">Fecha de nacimiento</p>${fecha()}${pais()}${marca("Soy mayor de 18 años", false)}${marca(terminos, false)}<button class="btn primario empuja" type="button" data-paso="1">Siguiente</button>`,
+      3: `${marca("Recibir correos", false, true)}${marca("Recibir notificaciones", true, true)}<button class="btn primario empuja" type="button">Registrarse</button>`
+    };
+    return barra + pasos[e.paso];
+  },
+  c: (e) => e.modo === "entrar"
+    ? `${oauthPila}<div class="raya">o con correo</div>${campo("email", "Correo")}${campo("password", "Contraseña")}<div class="fila">${marca("Mantener sesión", true, true)}<button class="enlace" type="button">Recuperar contraseña</button></div><button class="btn primario" type="button">Entrar</button>`
+    : `${oauthPila}<div class="raya">o con correo</div>${campo("email", "Correo")}<div class="dos">${campo("password", "Contraseña")}${campo("text", "Usuario")}</div><p class="rot">Fecha de nacimiento y país</p><div class="dos">${fecha()}${pais()}</div>${marca("Soy mayor de 18 años", false)}${marca(terminos, false)}<div class="fila">${marca("Correos", false, true)}${marca("Notificaciones", true, true)}</div><button class="btn primario" type="button">Registrarse</button>`
+};
+
+const VARIANTES = [
+  { clave: "a", letra: "A", nombre: "Hoja", idea: "Una hoja de vidrio que sube desde abajo. El registro es un solo formulario que se desliza.", panel: "hoja",
+    rasgos: [["A favor", "Todo a la vista; es la más directa y la que pide tu brief al pie de la letra."], ["En contra", "El registro son once controles seguidos: hay que deslizar para llegar al botón."]] },
+  { clave: "b", letra: "B", nombre: "Pasos", idea: "La misma hoja, con el registro partido en tres pasos cortos que caben sin deslizar.", panel: "hoja",
+    rasgos: [["A favor", "Cada paso cabe en pantalla y el teclado no tapa el botón. La v1 ya registra por pasos."], ["En contra", "Tres toques más para terminar el registro."]] },
+  { clave: "c", letra: "C", nombre: "Tarjeta", idea: "Una tarjeta flotante, con Apple y Google primero y el correo como segunda opción.", panel: "flota",
+    rasgos: [["A favor", "Lleva a la entrada más rápida, y la tarjeta flotante es el modal que elegiste."], ["En contra", "El registro por correo queda más apretado: campos en dos columnas."]] }
+];
+const estado = { a: { modo: "entrar", paso: 1 }, b: { modo: "entrar", paso: 1 }, c: { modo: "entrar", paso: 1 } };
+
+function pintar(clave) {
+  const v = VARIANTES.find((x) => x.clave === clave), e = estado[clave];
+  document.getElementById("tel-" + clave).innerHTML = `${LOGO}<div class="panel ${v.panel}">${seg(e.modo)}<div class="cuerpo">${PANTALLAS[clave](e)}</div></div>`;
+  document.querySelector(`#tel-${clave} .cuerpo`).style.flex = "1";
+}
+document.getElementById("variantes").innerHTML = VARIANTES.map((v) => `
+  <article class="variante">
+    <div><div class="cab"><span class="letra">${v.letra}</span><h2>${v.nombre}</h2></div><p class="idea">${v.idea}</p></div>
+    <div class="tel" id="tel-${v.clave}" data-clave="${v.clave}"></div>
+    <ul class="rasgos">${v.rasgos.map(([k, t]) => `<li><b>${k}</b><span>${t}</span></li>`).join("")}</ul>
+  </article>`).join("");
+VARIANTES.forEach((v) => pintar(v.clave));
+
+document.getElementById("variantes").addEventListener("click", (ev) => {
+  const tel = ev.target.closest(".tel"); if (!tel) return;
+  const clave = tel.dataset.clave, e = estado[clave];
+  const modo = ev.target.closest(".seg button");
+  if (modo) { if (e.modo !== modo.dataset.modo) { e.modo = modo.dataset.modo; e.paso = 1; pintar(clave); } return; }
+  const paso = ev.target.closest("[data-paso]");
+  if (paso) { e.paso = Math.max(1, Math.min(3, e.paso + Number(paso.dataset.paso))); pintar(clave); return; }
+  const ojo = ev.target.closest(".ojo");
+  if (ojo) { const c = ojo.parentElement.querySelector("input"); c.type = c.type === "password" ? "text" : "password"; }
+});
+
+document.getElementById("tel-oauth").innerHTML = `${LOGO}<div class="cortina"></div><div class="modal" role="dialog" aria-label="Completa tu cuenta"><h3>Un dato más</h3><p class="rot">Fecha de nacimiento</p>${fecha()}${pais()}${marca("Soy mayor de 18 años", false)}${marca(terminos, false)}<button class="btn primario" type="button">Entrar</button></div>`;
+</script>
