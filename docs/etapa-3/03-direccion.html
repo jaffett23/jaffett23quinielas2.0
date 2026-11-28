@@ -289,8 +289,9 @@ body { background: var(--pagina); color: var(--tinta); font-family: var(--pagina
 .contenido.entra { animation: entra .32s cubic-bezier(.2, .8, .2, 1); }
 @keyframes entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .contenido.entra { animation: none; } }
-.salir { align-self: flex-start; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer; color: var(--f-tinta); }
-.salir svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.liga.anillo { position: relative; }
+.salir { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(20, 10, 40, .07); display: grid; place-items: center; padding: 0; cursor: pointer; color: var(--f-tinta); }
+.salir svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 .salir:focus-visible, .liga[role="button"]:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
 .liga[role="button"] { cursor: pointer; text-align: left; font: inherit; color: inherit; width: 100%; }
 .agregar { border: 1.5px dashed rgba(20, 10, 40, .22); border-radius: var(--f-radio); padding: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--f-tinta-2); }
@@ -318,7 +319,7 @@ body { background: var(--pagina); color: var(--tinta); font-family: var(--pagina
         <ul class="hecho">
           <li>El aro de avance queda de hielo a magenta.</li>
           <li>El 23 vuelve al círculo magenta de la primera propuesta, con la cifra más grande.</li>
-          <li>Dentro de una liga desaparece el selector de arriba: queda solo la X, que regresa a Home.</li>
+          <li>Dentro de una liga desaparece el selector de arriba: la X va dentro del recuadro de la liga, arriba a la derecha, y regresa a Home.</li>
           <li>Home muestra el selector de juegos y tus ligas; tocar una liga entra en ella.</li>
         </ul>
       </section>
@@ -413,18 +414,19 @@ function partido([l, l1, l2, gl, v, v1, v2, gv, hora]) {
 const ICONOS = { vivo: FAMILIAS.duotono.iconos.vivo, grupos: FAMILIAS.marcador.iconos.grupos, ia: FAMILIAS.cancha.iconos.ia, yo: FAMILIAS.duotono.iconos.yo };
 
 const DATOS = {
-  mx: { nombre: "Liga MX", jornada: "Jornada 3 · Clausura", avance: "6/9", grados: 66.6, cierre: "02:14:36", pts: "27", puesto: "4.º", ia: "24", partidos: PARTIDOS },
-  nfl: { nombre: "NFL", jornada: "Semana 14", avance: "2/4", grados: 50, cierre: "1 d 05:20", pts: "41", puesto: "2.º", ia: "38", partidos: [
+  mx: { nombre: "Liga MX", jornada: "Jornada 3 · Clausura", avance: "6/9", grados: 66.6, cierre: "02:14:36", pts: "27", puesto: "4.º", ia: "24", partidos: PARTIDOS.concat([["PUE", "#1E3A8A", "#FFFFFF", "0", "LEO", "#0B7A3B", "#FFFFFF", "2", "Dom 19:00"], ["SAN", "#0B7A3B", "#FFFFFF", "", "NEC", "#D4002A", "#FFFFFF", "", "Lun 21:00"]]) },
+  nfl: { nombre: "NFL", jornada: "Semana 14", avance: "3/6", grados: 50, cierre: "1 d 05:20", pts: "41", puesto: "2.º", ia: "38", partidos: [
     ["KC", "#E31837", "#FFB81C", "27", "BUF", "#00338D", "#C60C30", "24", "Dom 12:00"],
     ["DAL", "#041E42", "#869397", "", "PHI", "#004C54", "#A5ACAF", "", "Dom 15:25"],
     ["SF", "#AA0000", "#B3995D", "20", "SEA", "#002244", "#69BE28", "17", "Dom 19:20"],
-    ["GB", "#203731", "#FFB612", "", "DET", "#0076B6", "#B0B7BC", "", "Lun 19:15"]] }
+    ["GB", "#203731", "#FFB612", "", "DET", "#0076B6", "#B0B7BC", "", "Lun 19:15"], ["MIA", "#008E97", "#FC4C02", "", "NYJ", "#125740", "#FFFFFF", "", "Dom 12:00"], ["BAL", "#241773", "#9E7C0C", "23", "CIN", "#FB4F14", "#000000", "20", "Jue 19:15"]] }
 };
 
+const BOTON_SALIR = `<button class="salir" type="button" aria-label="Salir de la liga"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
 const tarjetaLiga = (clave, comoBoton) => {
   const d = DATOS[clave];
   const atributos = comoBoton ? ` role="button" tabindex="0" data-liga="${clave}"` : "";
-  return `<section class="liga anillo vidrio"${atributos}>
+  return `<section class="liga anillo vidrio"${atributos}>${comoBoton ? "" : BOTON_SALIR}
       <div class="aro" style="background:conic-gradient(from 0deg, var(--aro-a) 0%, var(--magenta) ${d.grados}%, var(--f-barra-fondo) ${d.grados}% 100%)" role="img" aria-label="${d.avance} partidos llenos"><b>${d.avance}<small>partidos</small></b></div>
       <div class="anillo-info">
         <div><h3 class="liga-nombre">${d.nombre}</h3><p class="liga-jornada">${d.jornada}</p></div>
@@ -444,7 +446,6 @@ const VISTAS = {
     ${tarjetaLiga("nfl", true)}
     <div class="agregar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Agregar liga</div>`,
   liga: (clave) => `
-    <button class="salir vidrio" type="button" aria-label="Salir de la liga"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     ${tarjetaLiga(clave, false)}
     <div class="partidos">${DATOS[clave].partidos.map(partido).join("")}</div>
     <section class="duelo vidrio"><span class="duelo-lado">Tú<b>${DATOS[clave].pts}</b></span><div class="duelo-barra"><span></span></div><span class="duelo-lado"><b>${DATOS[clave].ia}</b> IA</span></section>`
