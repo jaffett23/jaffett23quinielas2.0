@@ -90,7 +90,7 @@ En **Authentication → URL Configuration**:
 Requiere la cuenta de Apple Developer.
 
 1. **Identifiers → App IDs:** en `com.jaffett23.app`, activar **Sign in with Apple**.
-2. **Identifiers → Services IDs:** crear uno. `com.jaffett23.app.web` no está disponible; se usa `com.jaffett23.signin`,
+2. **Identifiers → Services IDs:** crear uno: `com.jaffett23.app.web`,
    activar Sign in with Apple y poner como dominio `wsqazxvtfuopzsoalkyt.supabase.co` y
    como URL de retorno `https://wsqazxvtfuopzsoalkyt.supabase.co/auth/v1/callback`.
 3. **Keys:** crear una llave con Sign in with Apple y descargar el archivo `.p8`.
