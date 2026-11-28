@@ -1,0 +1,13 @@
+{
+  "name": "@jaffett23/reglas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "node --test \"src/**/*.test.ts\"",
+    "tipos": "tsc -p ."
+  },
+  "devDependencies": { "typescript": "~6.0.3", "@types/node": "^22" }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "jaffett23",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "movil": "npm run start -w @jaffett23/movil",
+    "web": "npm run web -w @jaffett23/movil",
+    "sitio": "npm run dev -w @jaffett23/sitio",
+    "test": "npm run test -w @jaffett23/reglas",
+    "tipos": "npm run tipos --workspaces --if-present"
+  },
+  "engines": { "node": ">=22.18" }
+}

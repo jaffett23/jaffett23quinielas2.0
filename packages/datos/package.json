@@ -1,0 +1,11 @@
+{
+  "name": "@jaffett23/datos",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": { "tipos": "tsc -p ." },
+  "dependencies": { "@supabase/supabase-js": "^2.119.2" },
+  "devDependencies": { "typescript": "~6.0.3" }
+}
