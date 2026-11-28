@@ -45,6 +45,14 @@ export async function recuperar(correo: string): Promise<ClaveAviso | null> {
   return error ? avisoDeAuth(error) : null;
 }
 
+/** Cambia la contraseña con el código que llegó por correo. Al terminar, la sesión queda abierta. */
+export async function cambiarContrasena(correo: string, codigo: string, nueva: string): Promise<ClaveAviso | null> {
+  const { error } = await supabase.auth.verifyOtp({ email: correo.trim(), token: codigo.trim(), type: "recovery" });
+  if (error) return avisoDeAuth(error);
+  const { error: fallo } = await supabase.auth.updateUser({ password: nueva });
+  return fallo ? avisoDeAuth(fallo) : null;
+}
+
 /** Entrar con Google o Apple. En el teléfono abre el navegador del sistema y recoge la sesión al volver. */
 export async function entrarCon(proveedor: "google" | "apple"): Promise<ClaveAviso | null> {
   if (Platform.OS === "web") {

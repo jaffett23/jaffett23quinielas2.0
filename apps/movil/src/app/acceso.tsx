@@ -13,7 +13,7 @@ import Animated, { FadeInDown, useAnimatedStyle, useReducedMotion, useSharedValu
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
 import { Logo23, TIEMPOS_LOGO } from "@/marca/Logo23";
-import { confirmarCodigo, crearPerfil, entrar, entrarCon, hoyLocal, recuperar, registrar } from "@/sesion/acciones";
+import { cambiarContrasena, confirmarCodigo, crearPerfil, entrar, entrarCon, hoyLocal, recuperar, registrar } from "@/sesion/acciones";
 import { useSesion } from "@/sesion/Sesion";
 import { asentar, color, fuente, radio } from "@/tema";
 import { t, type ClaveAviso } from "@/textos";
@@ -39,6 +39,8 @@ export default function Acceso() {
   const [modo, setModo] = useState<Modo>("entrar");
   const [paso, setPaso] = useState(1);
   const [faltaCodigo, setFaltaCodigo] = useState(false);
+  const [recuperando, setRecuperando] = useState(false);
+  const [nueva, setNueva] = useState("");
   const [ocupado, setOcupado] = useState(false);
   const [aviso, setAviso] = useState<Aviso>(null);
   const [malos, setMalos] = useState<string[]>([]);
@@ -63,7 +65,7 @@ export default function Acceso() {
 
   const falla = (clave: ClaveAviso, campos: string[] = []) => { setAviso({ clave, tono: "error" }); setMalos(campos); return false; };
   const limpia = () => { setAviso(null); setMalos([]); };
-  const cambiarModo = (m: Modo) => { setModo(m); setPaso(1); setFaltaCodigo(false); limpia(); };
+  const cambiarModo = (m: Modo) => { setModo(m); setPaso(1); setFaltaCodigo(false); setRecuperando(false); setCodigo(""); limpia(); };
 
   const cuentaValida = () => {
     if (!correoValido(correo)) return falla("correoInvalido", ["correo"]);
@@ -120,7 +122,15 @@ export default function Acceso() {
   const alRecuperar = async () => {
     if (!correoValido(correo)) return void falla("escribeCorreo", ["correo"]);
     const fallo = await recuperar(correo);
-    if (fallo) falla(fallo); else { setMalos([]); setAviso({ clave: "recuperacionEnviada", tono: "info" }); }
+    if (fallo) return void falla(fallo);
+    setMalos([]); setCodigo(""); setNueva(""); setRecuperando(true); setAviso({ clave: "recuperacionEnviada", tono: "info" });
+  };
+  const alCambiar = async () => {
+    if (!contrasenaValida(nueva)) return void falla("contrasenaCorta", ["nueva"]);
+    limpia(); setOcupado(true);
+    const fallo = await cambiarContrasena(correo, codigo, nueva);
+    setOcupado(false);
+    if (fallo) falla(fallo, fallo === "codigoInvalido" ? ["codigo"] : []);
   };
   const alProveedor = async (p: "google" | "apple") => { limpia(); const fallo = await entrarCon(p); if (fallo) falla(fallo); };
 
@@ -143,7 +153,17 @@ export default function Acceso() {
   );
 
   let cuerpo;
-  if (modo === "entrar") {
+  if (modo === "entrar" && recuperando) {
+    cuerpo = (
+      <>
+        <Campo centrado placeholder={t.acceso.codigo} value={codigo} error={malos.includes("codigo")} keyboardType="number-pad" maxLength={6} textContentType="oneTimeCode" autoComplete="one-time-code" onChangeText={(x) => setCodigo(x.replace(/\D/g, ""))} testID="codigo" />
+        <Campo clave placeholder={t.acceso.nuevaContrasena} value={nueva} error={malos.includes("nueva")} onChangeText={setNueva} autoComplete="new-password" textContentType="newPassword" testID="nueva" />
+        <LineaAviso aviso={aviso} />
+        <Boton texto={t.acceso.cambiar} alPulsar={() => void alCambiar()} ocupado={ocupado} deshabilitado={codigo.length !== 6} testID="cambiar" />
+        <View style={e.centro}><Pressable onPress={() => { setRecuperando(false); limpia(); }} hitSlop={8} accessibilityRole="button" testID="volver"><Text style={e.enlace}>{t.acceso.volver}</Text></Pressable></View>
+      </>
+    );
+  } else if (modo === "entrar") {
     cuerpo = (
       <>
         {cuenta}
@@ -226,6 +246,7 @@ const e = StyleSheet.create({
   contenido: { padding: 16, paddingTop: 14, gap: 12 },
   cuerpo: { gap: 12 },
   derecha: { alignItems: "flex-end" },
+  centro: { alignItems: "center" },
   enlace: { fontFamily: fuente.textoFuerte, fontSize: 13, color: color.magentaTinta },
   rotulo: { fontFamily: fuente.textoFuerte, fontSize: 12, color: color.tinta2, marginBottom: -6 },
   raya: { flexDirection: "row", alignItems: "center", gap: 10 },

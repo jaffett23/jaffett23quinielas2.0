@@ -30,6 +30,9 @@ export const es = {
     codigo: "Código de 6 dígitos",
     confirmar: "Confirmar",
     salir: "Cerrar sesión",
+    nuevaContrasena: "Nueva contraseña",
+    cambiar: "Cambiar contraseña",
+    volver: "Volver",
   },
   aviso: {
     correoInvalido: "Escribe un correo válido.",
@@ -46,7 +49,7 @@ export const es = {
     sinConexion: "No hay conexión. Inténtalo de nuevo.",
     codigoEnviado: "Te enviamos un código a tu correo.",
     codigoInvalido: "El código no coincide o ya venció.",
-    recuperacionEnviada: "Te enviamos un correo para cambiar la contraseña.",
+    recuperacionEnviada: "Te enviamos un código para cambiar la contraseña.",
     escribeCorreo: "Escribe tu correo primero.",
     proveedorNoDisponible: "Esa forma de entrar aún no está disponible.",
     algoFallo: "Algo falló. Inténtalo de nuevo.",

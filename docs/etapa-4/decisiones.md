@@ -18,12 +18,18 @@ Artefacto: `01-acceso.html`. Variante elegida: **B, Pasos**.
 Implementado en `apps/movil/src/app/acceso.tsx` y `completar.tsx`, con la conexión real
 a Supabase. Las validaciones viven en `packages/reglas/src/registro.ts`, con pruebas.
 
+### Recuperar contraseña
+
+Por código, sin enlaces: «Recuperar contraseña» envía un código de 6 dígitos; en la misma
+hoja se escribe el código y la contraseña nueva, y la sesión queda abierta.
+
 ### Pendiente para que el acceso funcione de punta a punta
 
-- **Correo de confirmación:** el registro espera un código de 6 dígitos. Hay que poner el
-  código en la plantilla de correo de Supabase y conectar el envío (la v1 usa Resend).
-- **Google y Apple:** los botones están; falta dar de alta los dos proveedores en
-  Supabase con sus credenciales.
-- **Términos y aviso de privacidad:** los enlaces aún no abren nada; los textos se
-  redactan en la Etapa 5.
-- **Recuperar contraseña:** envía el correo; falta la pantalla donde se escribe la nueva.
+Los pasos están en `02-configurar-acceso.md`. Se hacen en el panel de Supabase:
+
+- Plantillas de correo con el código, y el servidor de envío.
+- Direcciones permitidas.
+- Alta de Google y de Apple.
+
+Además, los enlaces de términos y aviso de privacidad aún no abren nada; los textos se
+redactan en la Etapa 5.

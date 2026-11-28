@@ -31,6 +31,9 @@ export const en: Textos = {
     codigo: "6-digit code",
     confirmar: "Confirm",
     salir: "Sign out",
+    nuevaContrasena: "New password",
+    cambiar: "Change password",
+    volver: "Back",
   },
   aviso: {
     correoInvalido: "Enter a valid email.",
@@ -47,7 +50,7 @@ export const en: Textos = {
     sinConexion: "No connection. Try again.",
     codigoEnviado: "We sent a code to your email.",
     codigoInvalido: "The code doesn't match or has expired.",
-    recuperacionEnviada: "We sent you an email to change your password.",
+    recuperacionEnviada: "We sent you a code to change your password.",
     escribeCorreo: "Enter your email first.",
     proveedorNoDisponible: "That sign-in option isn't available yet.",
     algoFallo: "Something went wrong. Try again.",
