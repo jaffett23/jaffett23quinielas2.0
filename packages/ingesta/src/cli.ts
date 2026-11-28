@@ -21,8 +21,9 @@ if (args.includes("--aplicar") || args.includes("--vivo")) {
   const r = await correr(baseDelEntorno(), args.includes("--vivo") ? "vivo" : pedidas.length ? "manual" : "completo", pedidas);
   for (const l of r.ligas) console.log(`${l.liga.padEnd(10)} ${l.error ? `ERROR ${l.error}` : `${l.partidos} partidos · ${l.cambios} cambios`} · ${l.ms} ms`);
   if (!r.ligas.length) console.log("Nada en juego ahora mismo.");
-  console.log(`calificados ${r.calificados} · ${r.ms} ms`);
-  if (r.ligas.some((l) => l.error)) process.exitCode = 1;
+  console.log(`calificados ${r.calificados} · detalle: ${r.detalles.guardados} partidos en ${r.detalles.pedidos} peticiones · ${r.ms} ms`);
+  for (const err of r.detalles.errores) console.log(`  ERROR detalle ${err}`);
+  if (r.ligas.some((l) => l.error) || r.detalles.errores.length) process.exitCode = 1;
 } else {
   const ligas = pedidas.length ? LIGAS.filter((l) => pedidas.includes(l.clave)) : LIGAS;
   if (salida) await mkdir(salida, { recursive: true });

@@ -100,14 +100,38 @@ marcador, fichas en los tres estados, podio, amigos y NFL. Falta probarlo en el 
 Pendiente: no hay forma de BORRAR un marcador ya guardado (solo cambiarlo); las pantallas
 de amigos aún no existen, así que «Amigos» hoy enseña solo a Pronos y a ti.
 
-### Pendiente de decidir: el detalle del partido en la ficha
+### La ficha ampliada (validada e implementada el 28 de noviembre de 2026)
 
-Comprobado contra API-Sports el 28 de noviembre de 2026 (plan Pro):
+Artefacto: `05-ficha-ampliada.html`. Variante elegida: **A, Pestañas**. La hoja no cambia
+de alto.
 
-- Futbol, las cinco ligas: eventos (goles, tarjetas, cambios, VAR), alineaciones con
-  formación y técnico, estadísticas del partido (posesión, tiros, xG, pases) y por jugador.
-  Todo llega en UNA petición (`/fixtures?id=`). En la previa viene vacío: las alineaciones
-  aparecen poco antes del inicio. Lesionados: en las cuatro europeas, no en la Liga MX.
-- NFL: anotaciones con cuarto, reloj y descripción, estadísticas por equipo y por jugador.
-  No hay alineaciones.
-- No hay narración minuto a minuto en texto: lo que existe es la lista de eventos.
+| Pestaña | Qué trae |
+|---|---|
+| Tu marcador | Tu marcador y su desglose, Pronos y amigos (desde el cierre), el reparto del país y el estadio |
+| Partido (o «Previa» mientras está abierto) | Futbol: eventos con lo último arriba, estadísticas enfrentadas, últimos cinco y los enfrentamientos anteriores. NFL: anotaciones por cuarto con el marcador que dejan y los datos del partido |
+| Alineaciones | Solo futbol: titulares por líneas, formación y técnico. En la NFL la pestaña no existe |
+
+**Datos:** `partido_detalle` guarda un JSON por partido (migración 012). La ingesta de cada
+5 minutos pide el detalle de lo que está en juego, de lo que empieza en menos de una hora
+(alineaciones) y de lo recién terminado; los enfrentamientos anteriores, una sola vez, a los
+partidos de las próximas 48 horas. El mapeo vive en `packages/ingesta/src/detalle.ts`, con
+pruebas.
+
+**Costo en API-Sports:** futbol, una petición por cada 20 partidos más una por partido para
+sus enfrentamientos; NFL, dos por partido en cada pasada. Un domingo con 13 partidos de NFL
+a la vez ronda las 1,100 peticiones solo de detalle (el plan da 7,500 al día).
+
+Lo que enseñaron los datos (comprobado contra API-Sports, plan Pro):
+
+- Futbol, las cinco ligas: eventos, alineaciones, estadísticas. Todo llega en una petición
+  (`/fixtures?ids=`, hasta 20). En la previa viene vacío.
+- En un cambio, `player` es quien sale y `assist` quien entra. Una tarjeta sin id de
+  jugador es del cuerpo técnico.
+- Los nombres no coinciden entre alineación y eventos («A. Tchouaméni» y «Aurelien
+  Tchouameni»): cada bloque pinta el suyo; cruzarlos pide el id del jugador.
+- NFL: anotaciones y estadísticas por equipo; no hay alineaciones. La descripción de cada
+  anotación llega en inglés y así se muestra.
+- No hay narración minuto a minuto en texto.
+
+Pendiente: los partidos terminados antes de este cambio no tienen detalle (solo se pide lo
+de las últimas 8 horas); la banca se guarda pero no se pinta; lesionados no se piden.

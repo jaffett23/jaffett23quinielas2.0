@@ -4,6 +4,7 @@
  * Pronos y tus amigos. Postgres decide cuándo se abren los marcadores ajenos.
  */
 import { calificar } from "@jaffett23/reglas";
+import { useState } from "react";
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import Animated, { SlideInDown, useReducedMotion } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -14,13 +15,16 @@ import { Blobatar } from "@/ui/Blobatar";
 import { Cierre } from "@/ui/Cierre";
 import { Prenda } from "@/ui/Prenda";
 import { Puntos } from "@/ui/Puntos";
+import { Segmento } from "@/ui/Segmento";
 import { useAhora } from "@/ui/reloj";
 import { CasillaCampo, CasillaFija } from "./Casilla";
-import { abierto, type LadoFicha, type Partido, useFicha } from "./datos";
+import { abierto, type LadoFicha, type Partido, useDetalle, useFicha } from "./datos";
+import { Alineaciones, Anotaciones, Datos, Estadisticas, Eventos, Previos, Vacio } from "./DetallePartido";
 import { EnVivo } from "./EnVivo";
 import { textoDia, textoHora } from "./fechas";
 import { useMarcador } from "./usoMarcador";
 
+type Pestana = "tuya" | "partido" | "alineaciones";
 type Props = { partido: Partido | null; deporte: string; max: number; guardar: (v: { partido: number; local: number; visitante: number }) => void; alCerrar: () => void };
 
 export function FichaPartido({ partido, deporte, max, guardar, alCerrar }: Props) {
@@ -44,9 +48,11 @@ export function FichaPartido({ partido, deporte, max, guardar, alCerrar }: Props
 function Cuerpo({ p, deporte, max, guardar }: { p: Partido; deporte: string; max: number; guardar: Props["guardar"] }) {
   const ahora = useAhora();
   const ficha = useFicha(p.partido_id);
+  const [pestana, setPestana] = useState<Pestana>("tuya");
   const seEscribe = abierto(p, ahora);
   const m = useMarcador(p, max, guardar);
   const vivo = p.estatus === "en_curso", final = p.estatus === "final";
+  const detalle = useDetalle(p.partido_id, vivo);
   const conMarcador = (vivo || final) && p.goles_local != null && p.goles_visitante != null;
   const tengo = p.mi_local != null && p.mi_visitante != null;
   const d = conMarcador && tengo ? calificar(p.goles_local!, p.goles_visitante!, p.mi_local!, p.mi_visitante!, p.penales) : null;
@@ -87,92 +93,131 @@ function Cuerpo({ p, deporte, max, guardar }: { p: Partido; deporte: string; max
     <View style={e.leyenda}><View style={[e.leyendaPunto, { backgroundColor: fondo }]} /><Text style={e.tenue}>{rotulo} <Text style={e.leyendaCifra}>{Math.round((n / votos) * 100)}%</Text></Text></View>
   );
 
+  const d2 = detalle.data;
+  const hayPartido = !!d2 && ((d2.eventos?.length ?? 0) > 0 || (d2.estadisticas?.length ?? 0) > 0 || (d2.anotaciones?.length ?? 0) > 0 || (d2.datos?.length ?? 0) > 0);
+  const cargando = <ActivityIndicator color={color.magenta} style={{ marginVertical: 18 }} />;
+  const sinRed = <Text style={e.tenue}>{t.aviso.sinConexion}</Text>;
+  const pestanas: [Pestana, string][] = [["tuya", t.liga.pestanaTuya], ["partido", seEscribe ? t.liga.pestanaPrevia : t.liga.pestanaPartido]];
+  if (esFutbol) pestanas.push(["alineaciones", t.liga.alineaciones]);
+
   return (
-    <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={e.cuerpo} keyboardShouldPersistTaps="handled">
+    <>
+      <View style={e.cabeza}>
       <View style={e.duelo}>
-        {equipo(p.local_nombre, p.local_color1, p.local_color2, p.local_patron, f?.equipos.local)}
-        <View style={e.centro}>
-          {conMarcador ? <Text style={e.marcador}>{p.goles_local}–{p.goles_visitante}</Text> : <Text style={e.hora}>{textoHora(p.inicia_en)}</Text>}
-          {vivo ? <EnVivo minuto={p.minuto} /> : <Text style={e.tenue}>{final ? t.liga.final : p.estatus === "cancelado" ? t.liga.cancelado : p.estatus === "pospuesto" ? t.liga.pospuesto : textoDia(p.inicia_en)}</Text>}
-        </View>
-        {equipo(p.visitante_nombre, p.visitante_color1, p.visitante_color2, p.visitante_patron, f?.equipos.visitante)}
-      </View>
-
-      <View style={e.bloque}>
-        <View style={e.titulo}>
-          <Text style={e.rotulo}>{t.liga.tuMarcador}</Text>
-          {seEscribe ? <Cierre hasta={p.inicia_en} /> : d ? <Puntos puntos={p.puntos ?? d.total} provisional={vivo} /> : null}
-        </View>
-        <View style={e.tuyo}>
-          <Prenda deporte={deporte} c1={p.local_color1} c2={p.local_color2} patron={p.local_patron} tamano={22} />
-          {seEscribe
-            ? <CasillaCampo tamano="grande" valor={m.local} alCambiar={m.cambiarLocal} digitos={m.digitos} etiqueta={p.local_nombre} alTerminar={() => m.campoVisitante.current?.focus()} testID="ficha-local" />
-            : <CasillaFija tamano="grande" valor={p.mi_local} tipo="mia" />}
-          <Text style={e.guion}>–</Text>
-          {seEscribe
-            ? <CasillaCampo ref={m.campoVisitante} tamano="grande" valor={m.visitante} alCambiar={m.cambiarVisitante} digitos={m.digitos} etiqueta={p.visitante_nombre} testID="ficha-visitante" />
-            : <CasillaFija tamano="grande" valor={p.mi_visitante} tipo="mia" />}
-          <Prenda deporte={deporte} c1={p.visitante_color1} c2={p.visitante_color2} patron={p.visitante_patron} tamano={22} />
-        </View>
-        {d ? (
-          <View style={e.puntos}>
-            {punto(d.local, `${esFutbol ? t.liga.goles : t.liga.puntos} ${p.local}`)}
-            {punto(d.resultado, t.liga.resultado)}
-            {punto(d.visitante, `${esFutbol ? t.liga.goles : t.liga.puntos} ${p.visitante}`)}
+          {equipo(p.local_nombre, p.local_color1, p.local_color2, p.local_patron, f?.equipos.local)}
+          <View style={e.centro}>
+            {conMarcador ? <Text style={e.marcador}>{p.goles_local}–{p.goles_visitante}</Text> : <Text style={e.hora}>{textoHora(p.inicia_en)}</Text>}
+            {vivo ? <EnVivo minuto={p.minuto} /> : <Text style={e.tenue}>{final ? t.liga.final : p.estatus === "cancelado" ? t.liga.cancelado : p.estatus === "pospuesto" ? t.liga.pospuesto : textoDia(p.inicia_en)}</Text>}
           </View>
-        ) : null}
-      </View>
+          {equipo(p.visitante_nombre, p.visitante_color1, p.visitante_color2, p.visitante_patron, f?.equipos.visitante)}
+        </View>
 
-      {ficha.isPending ? <ActivityIndicator color={color.magenta} style={{ marginVertical: 18 }} /> : f ? (
-        <>
-          {(f.equipos.local?.forma || f.equipos.visitante?.forma) ? (
+        <Segmento<Pestana> opciones={pestanas} valor={pestana} alCambiar={setPestana} />
+      </View>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={e.cuerpo} keyboardShouldPersistTaps="handled">
+        {pestana === "tuya" ? (
+          <>
             <View style={e.bloque}>
-              <View style={e.titulo}><Text style={e.rotulo}>{t.liga.ultimosCinco}</Text><Text style={e.tenue}>{t.liga.recientePrimero}</Text></View>
-              {racha(p.local_nombre, f.equipos.local?.forma ?? "")}
-              {racha(p.visitante_nombre, f.equipos.visitante?.forma ?? "")}
+              <View style={e.titulo}>
+                <Text style={e.rotulo}>{t.liga.tuMarcador}</Text>
+                {seEscribe ? <Cierre hasta={p.inicia_en} /> : d ? <Puntos puntos={p.puntos ?? d.total} provisional={vivo} /> : null}
+              </View>
+              <View style={e.tuyo}>
+                <Prenda deporte={deporte} c1={p.local_color1} c2={p.local_color2} patron={p.local_patron} tamano={22} />
+                {seEscribe
+                  ? <CasillaCampo tamano="grande" valor={m.local} alCambiar={m.cambiarLocal} digitos={m.digitos} etiqueta={p.local_nombre} alTerminar={() => m.campoVisitante.current?.focus()} testID="ficha-local" />
+                  : <CasillaFija tamano="grande" valor={p.mi_local} tipo="mia" />}
+                <Text style={e.guion}>–</Text>
+                {seEscribe
+                  ? <CasillaCampo ref={m.campoVisitante} tamano="grande" valor={m.visitante} alCambiar={m.cambiarVisitante} digitos={m.digitos} etiqueta={p.visitante_nombre} testID="ficha-visitante" />
+                  : <CasillaFija tamano="grande" valor={p.mi_visitante} tipo="mia" />}
+                <Prenda deporte={deporte} c1={p.visitante_color1} c2={p.visitante_color2} patron={p.visitante_patron} tamano={22} />
+              </View>
+              {d ? (
+                <View style={e.puntos}>
+                  {punto(d.local, `${esFutbol ? t.liga.goles : t.liga.puntos} ${p.local}`)}
+                  {punto(d.resultado, t.liga.resultado)}
+                  {punto(d.visitante, `${esFutbol ? t.liga.goles : t.liga.puntos} ${p.visitante}`)}
+                </View>
+              ) : null}
             </View>
-          ) : null}
 
-          <View style={e.bloque}>
-            <View style={e.titulo}><Text style={e.rotulo}>{t.liga.pronosYAmigos}</Text></View>
-            {!f.cerrado ? (
-              <View style={e.candado}>
-                <Svg width={15} height={15} viewBox="0 0 24 24" fill="none"><Rect x={5} y={11} width={14} height={9} rx={3} stroke={color.tinta2} strokeWidth={1.8} /><Path d="M8 11V8a4 4 0 0 1 8 0v3" stroke={color.tinta2} strokeWidth={1.8} strokeLinecap="round" /></Svg>
-                <Text style={e.candadoTexto}>{llenaron > 0 ? `${t.liga.yaLlenaron} ${llenaron}. ` : ""}{t.liga.seAbren} {textoDia(p.inicia_en)}, {textoHora(p.inicia_en)}.</Text>
-              </View>
-            ) : otros && otros.length > 0 ? (
-              <View>
-                {otros.map((o, i) => (
-                  <View key={o.usuario} style={[e.otro, i > 0 && e.otroLinea]}>
-                    <Blobatar usuario={o.usuario} semilla={o.semilla} esIa={o.es_ia} tamano={24} />
-                    <Text style={e.otroNombre} numberOfLines={1}>{o.usuario}</Text>
-                    {o.es_ia ? <View style={e.ia}><Text style={e.iaTexto}>IA</Text></View> : null}
-                    <View style={{ flex: 1 }} />
-                    <Text style={e.otroMarcador}>{o.local}–{o.visitante}</Text>
-                    {conMarcador ? <Puntos puntos={o.puntos ?? calificar(p.goles_local!, p.goles_visitante!, o.local, o.visitante, p.penales).total} provisional={vivo} /> : null}
-                  </View>
-                ))}
-              </View>
-            ) : <Text style={e.tenue}>{t.liga.nadieLleno}</Text>}
-            {f.cerrado && votos > 0 ? (
+            {ficha.isPending ? cargando : f ? (
               <>
-                <View style={e.reparto}>{tramo(f.reparto!.local, color.azul)}{tramo(f.reparto!.empate, color.tinta3)}{tramo(f.reparto!.visitante, color.magenta)}</View>
-                <View style={e.repartoPie}>{leyenda(f.reparto!.local, color.azul, p.local)}{esFutbol ? leyenda(f.reparto!.empate, color.tinta3, t.liga.empate) : null}{leyenda(f.reparto!.visitante, color.magenta, p.visitante)}</View>
-              </>
-            ) : null}
-          </View>
+                <View style={e.bloque}>
+                  <View style={e.titulo}><Text style={e.rotulo}>{t.liga.pronosYAmigos}</Text></View>
+                  {!f.cerrado ? (
+                    <View style={e.candado}>
+                      <Svg width={15} height={15} viewBox="0 0 24 24" fill="none"><Rect x={5} y={11} width={14} height={9} rx={3} stroke={color.tinta2} strokeWidth={1.8} /><Path d="M8 11V8a4 4 0 0 1 8 0v3" stroke={color.tinta2} strokeWidth={1.8} strokeLinecap="round" /></Svg>
+                      <Text style={e.candadoTexto}>{llenaron > 0 ? `${t.liga.yaLlenaron} ${llenaron}. ` : ""}{t.liga.seAbren} {textoDia(p.inicia_en)}, {textoHora(p.inicia_en)}.</Text>
+                    </View>
+                  ) : otros && otros.length > 0 ? (
+                    <View>
+                      {otros.map((o, i) => (
+                        <View key={o.usuario} style={[e.otro, i > 0 && e.otroLinea]}>
+                          <Blobatar usuario={o.usuario} semilla={o.semilla} esIa={o.es_ia} tamano={24} />
+                          <Text style={e.otroNombre} numberOfLines={1}>{o.usuario}</Text>
+                          {o.es_ia ? <View style={e.ia}><Text style={e.iaTexto}>IA</Text></View> : null}
+                          <View style={{ flex: 1 }} />
+                          <Text style={e.otroMarcador}>{o.local}–{o.visitante}</Text>
+                          {conMarcador ? <Puntos puntos={o.puntos ?? calificar(p.goles_local!, p.goles_visitante!, o.local, o.visitante, p.penales).total} provisional={vivo} /> : null}
+                        </View>
+                      ))}
+                    </View>
+                  ) : <Text style={e.tenue}>{t.liga.nadieLleno}</Text>}
+                  {f.cerrado && votos > 0 ? (
+                    <>
+                      <View style={e.reparto}>{tramo(f.reparto!.local, color.azul)}{tramo(f.reparto!.empate, color.tinta3)}{tramo(f.reparto!.visitante, color.magenta)}</View>
+                      <View style={e.repartoPie}>{leyenda(f.reparto!.local, color.azul, p.local)}{esFutbol ? leyenda(f.reparto!.empate, color.tinta3, t.liga.empate) : null}{leyenda(f.reparto!.visitante, color.magenta, p.visitante)}</View>
+                    </>
+                  ) : null}
+                </View>
 
-          {f.estadio ? <Text style={e.sede}><Text style={e.sedeFuerte}>{f.estadio}</Text>{f.ciudad ? ` · ${f.ciudad}` : ""}</Text> : null}
-        </>
-      ) : <Text style={e.tenue}>{t.aviso.sinConexion}</Text>}
-    </ScrollView>
+                {f.estadio ? <Text style={e.sede}><Text style={e.sedeFuerte}>{f.estadio}</Text>{f.ciudad ? ` · ${f.ciudad}` : ""}</Text> : null}
+              </>
+            ) : sinRed}
+          </>
+        ) : pestana === "partido" ? (
+          detalle.isPending || ficha.isPending ? cargando : (
+            <>
+              {esFutbol ? (
+                <>
+                  <Eventos eventos={d2?.eventos ?? []} p={p} deporte={deporte} vivo={vivo} />
+                  <Estadisticas estadisticas={d2?.estadisticas ?? []} p={p} />
+                </>
+              ) : (
+                <>
+                  <Anotaciones anotaciones={d2?.anotaciones ?? []} p={p} deporte={deporte} />
+                  <Datos datos={d2?.datos ?? []} p={p} />
+                </>
+              )}
+              {!hayPartido && !seEscribe ? <Vacio texto={vivo ? t.liga.sinDetalleAun : t.liga.sinDetalle} /> : null}
+              {f ? (
+                <>
+                  {(f.equipos.local?.forma || f.equipos.visitante?.forma) ? (
+                    <View style={e.bloque}>
+                      <View style={e.titulo}><Text style={e.rotulo}>{t.liga.ultimosCinco}</Text><Text style={e.tenue}>{t.liga.recientePrimero}</Text></View>
+                      {racha(p.local_nombre, f.equipos.local?.forma ?? "")}
+                      {racha(p.visitante_nombre, f.equipos.visitante?.forma ?? "")}
+                    </View>
+                  ) : null}
+
+                </>
+              ) : null}
+              <Previos previos={d2?.previos ?? []} p={p} />
+            </>
+          )
+        ) : detalle.isPending ? cargando : <Alineaciones alineaciones={d2?.alineaciones} p={p} deporte={deporte} />}
+      </ScrollView>
+    </>
   );
 }
 
 const e = StyleSheet.create({
   fondo: { flex: 1, backgroundColor: "rgba(12,11,18,0.32)", justifyContent: "flex-end", alignItems: "center", paddingHorizontal: 10 },
-  hoja: { width: "100%", maxWidth: 500, maxHeight: "86%", borderRadius: radio.hoja, backgroundColor: "#fff", paddingTop: 10, shadowColor: "#140A28", shadowOpacity: 0.4, shadowRadius: 30, shadowOffset: { width: 0, height: 20 }, elevation: 24, overflow: "hidden" },
+  hoja: { width: "100%", maxWidth: 500, height: "82%", maxHeight: 720, borderRadius: radio.hoja, backgroundColor: "#fff", paddingTop: 10, shadowColor: "#140A28", shadowOpacity: 0.4, shadowRadius: 30, shadowOffset: { width: 0, height: 20 }, elevation: 24, overflow: "hidden" },
   asa: { alignSelf: "center", width: 36, height: 4, borderRadius: 2, backgroundColor: color.linea, marginBottom: 6 },
+  cabeza: { paddingHorizontal: 16, paddingBottom: 12, gap: 12 },
   cuerpo: { paddingHorizontal: 16, paddingBottom: 18, gap: 14 },
   duelo: { flexDirection: "row", alignItems: "center", gap: 8 },
   equipo: { flex: 1, alignItems: "center", gap: 3 },

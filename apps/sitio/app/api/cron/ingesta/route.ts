@@ -20,8 +20,9 @@ export async function GET(req: Request) {
   try {
     const r = await correr(baseDelEntorno(), modo);
     const fallas = r.ligas.filter((l) => l.error);
+    const sinDetalle = r.detalles.errores.length > 0;
     // Un 500 deja la corrida marcada en el registro de Vercel; los detalles van en la bitácora.
-    return Response.json(r, { status: fallas.length ? 500 : 200 });
+    return Response.json(r, { status: fallas.length || sinDetalle ? 500 : 200 });
   } catch (e) {
     return Response.json({ modo, error: e instanceof Error ? e.message : String(e) }, { status: 500 });
   }

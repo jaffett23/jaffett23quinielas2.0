@@ -24,6 +24,17 @@ export type Ficha = {
   reparto: { local: number; empate: number; visitante: number } | null;
   desglose: { local: number; visitante: number; resultado: number } | null;
 };
+export type Evento = { m: number; x: number | null; tipo: "gol" | "penal" | "autogol" | "penal_fallado" | "amarilla" | "roja" | "cambio" | "var"; lado: "local" | "visitante"; jugador: string | null; otro: string | null; dt: boolean };
+export type Estadistica = { c: string; l: number; v: number; u: "" | "%" };
+export type Alineacion = { formacion: string | null; dt: string | null; once: { n: number | null; nombre: string; pos: string | null; fila: number | null }[]; banca: { n: number | null; nombre: string }[] };
+export type Previo = { fecha: string; cruzado: boolean; gl: number; gv: number };
+export type Anotacion = { cuarto: number; reloj: string | null; tipo: string; lado: "local" | "visitante"; jugador: string | null; texto: string | null; ml: number | null; mv: number | null };
+export type Dato = { c: string; l: string; v: string };
+/** Lo que guarda la ingesta de un partido (migración 012). Todo es opcional: llega cuando existe. */
+export type Detalle = {
+  eventos?: Evento[]; estadisticas?: Estadistica[]; alineaciones?: { local: Alineacion; visitante: Alineacion } | null; previos?: Previo[];
+  anotaciones?: Anotacion[]; datos?: Dato[];
+};
 export type FilaTabla = {
   puesto: number; usuario_id: string; usuario: string; es_ia: boolean; semilla: number | null;
   jornada: number; total: number; soy_yo: boolean; jugadores: number;
@@ -68,6 +79,19 @@ export function useFicha(partidoId: number | null) {
       const { data, error } = await supabase.rpc("ficha_partido", { p_partido: partidoId });
       if (error) throw error;
       return data as Ficha;
+    },
+  });
+}
+
+export function useDetalle(partidoId: number | null, vivo: boolean) {
+  return useQuery({
+    queryKey: ["detalle", partidoId],
+    enabled: partidoId != null,
+    refetchInterval: vivo ? 30_000 : false,
+    queryFn: async (): Promise<Detalle> => {
+      const { data, error } = await supabase.rpc("detalle_partido", { p_partido: partidoId });
+      if (error) throw error;
+      return (data ?? {}) as Detalle;
     },
   });
 }

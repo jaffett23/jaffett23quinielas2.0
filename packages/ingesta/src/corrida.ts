@@ -8,15 +8,18 @@
  * - `manual`: las que se pidan por nombre.
  *
  * Una liga que falla no detiene a las demás: queda su error en la bitácora y
- * la corrida sigue. Calificar va al final y solo si algo cambió.
+ * la corrida sigue. Calificar va después y solo si algo cambió. Al final se
+ * pide el detalle (eventos, estadísticas, alineaciones) de lo que está en
+ * juego, por empezar o recién terminado.
  */
 import { rpc, type Base } from "./base.ts";
 import { cargaDe } from "./cargar.ts";
+import { correrDetalles, type ResultadoDetalles } from "./detalles.ts";
 import { LIGAS } from "./ligas.ts";
 
 export type Modo = "vivo" | "completo" | "manual";
 export type ResultadoLiga = { liga: string; partidos?: number; cambios?: number; ms: number; error?: string };
-export type Resultado = { modo: Modo; ligas: ResultadoLiga[]; calificados: number; ms: number };
+export type Resultado = { modo: Modo; ligas: ResultadoLiga[]; calificados: number; detalles: ResultadoDetalles; ms: number };
 
 type Respuesta = { partidos: number; cambios: number };
 
@@ -47,5 +50,9 @@ export async function correr(base: Base, modo: Modo, pedidas: string[] = [], aho
 
   let calificados = 0;
   if (ligas.some((l) => (l.cambios ?? 0) > 0)) calificados = (await rpc<{ partidos: number }>(base, "calificar")).partidos;
-  return { modo, ligas, calificados, ms: Date.now() - t0 };
+  // El detalle va después del calendario: así ya se sabe qué empezó y qué terminó.
+  let detalles: ResultadoDetalles;
+  try { detalles = await correrDetalles(base); }
+  catch (e) { detalles = { pedidos: 0, guardados: 0, errores: [e instanceof Error ? e.message : String(e)] }; }
+  return { modo, ligas, calificados, detalles, ms: Date.now() - t0 };
 }
