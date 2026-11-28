@@ -164,3 +164,25 @@ Con el idioma en inglés se deja el texto original.
 
 `docs/proveedores/datos-disponibles.pdf`: todo lo que se puede consultar en API-Football y
 API American-Football, y lo que ESPN tiene y ellos no, comprobado con peticiones reales.
+
+## Pantalla 4 · Último en pie por dentro (28 de noviembre de 2026)
+
+Artefacto: `06-ultimo-en-pie.html`. Variante elegida: **A, Por partidos**.
+
+| Tema | Decisión |
+|---|---|
+| Estructura | Cabecera con la liga y tus vidas, tu situación, y tres pestañas: Elegir · En pie · Historial |
+| Elegir | Los partidos de la jornada, cada uno con sus dos equipos tocables (local o visita, posición y últimos cinco). Tocar un equipo lo elige; se cambia hasta que empieza su partido. Los ya usados se apagan con su jornada |
+| En pie | Tu país, ordenado por vidas y diferencia de goles. La elección ajena sale cuando su partido empieza; antes, un candado con el día |
+| Fase regular terminada | Solo En pie e Historial, con tu puesto final |
+| Comprar vidas | Se podrá también estando fuera (decidido por Braulio). El precio está por definir; hasta entonces no hay botón |
+| Cobro por no elegir | Sigue al empezar el último partido de la jornada (sin cambio pedido) |
+
+Implementado en `apps/movil/src/app/(app)/uep/[clave].tsx` y `src/uep/`, con dos lecturas en
+la base (migración 014): `uep_liga` y `uep_tabla`. La 014 también hace el reinicio de equipos
+que pedían las reglas y faltaba: si ya usaste todos los equipos que pueden jugar esa jornada,
+se abre un ciclo nuevo. Probado en el navegador con cinco cuentas temporales (borradas).
+
+Pendiente de decidir: la entrada tardía. Propuesta en `07-entrada-tardia-y-datos.html`
+(ediciones por vuelta, espectador entre ediciones y grupos que arrancan cuando quieran). Si
+se aprueba, las tablas de Último en pie pasan a contarse por edición; hoy están vacías.

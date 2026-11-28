@@ -1,0 +1,393 @@
+<title>Entrada tardía y datos nuevos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Layout: un documento de decisión en una columna de lectura; las opciones van
+   lado a lado en pantallas anchas y apiladas en el teléfono; los nueve datos
+   son fichas iguales con los mismos seis renglones. Un solo tema claro a
+   propósito, como todos los documentos del proyecto. */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78; --magenta-velo: #FDEAF4;
+  --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --fondo: #FFFFFF; --papel: #F7F5F9; --linea: rgba(20, 10, 40, .10);
+  --azul: #1F86EA; --azul-velo: #E6F1FD; --lima: #D8FF5E; --lima-tinta: #24330A;
+  --ambar: #B87400; --ambar-velo: #FFF3DC; --verde: #138A4B; --verde-velo: #E3F5EA;
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--fondo); color: var(--tinta); font-family: var(--texto); font-size: 15.5px; line-height: 1.55; }
+.pagina { max-width: 1060px; margin: 0 auto; padding-block: 44px 90px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--magenta-tinta); }
+:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+h1 b { color: var(--magenta); }
+.entrada { color: var(--tinta-2); max-width: 64ch; margin: 0; }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.indice a { display: inline-block; padding: 7px 14px; border-radius: 99px; background: var(--papel); color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+.indice a:hover { background: var(--magenta-velo); color: var(--magenta-tinta); }
+
+.ya { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 760px) { .ya { grid-template-columns: minmax(0, 1fr); } }
+.ya div { padding: 13px 15px; border-radius: 16px; background: var(--papel); font-size: 14px; }
+.ya b { display: block; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-3); margin-bottom: 3px; }
+.ya .pend { background: var(--ambar-velo); }
+.ya .pend b { color: var(--ambar); }
+
+section { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--linea); }
+h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(24px, 3.6vw, 34px); letter-spacing: -.025em; line-height: 1.05; margin: 0 0 10px; text-wrap: balance; }
+h3 { font-family: var(--titulo); font-weight: 700; font-size: 20px; letter-spacing: -.015em; margin: 0 0 6px; }
+section > p, .prosa p { max-width: 68ch; margin: 0 0 14px; }
+.tenue { color: var(--tinta-2); }
+
+.ejemplo { margin: 22px 0 26px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .ejemplo { grid-template-columns: minmax(0, 1fr); } }
+.ejemplo div { padding: 16px 18px; border-radius: 18px; border: 1px solid var(--linea); }
+.ejemplo h4 { margin: 0 0 6px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-3); }
+.ejemplo p { margin: 0; font-size: 14.5px; }
+.ejemplo .num { font-family: var(--titulo); font-weight: 800; font-size: 28px; letter-spacing: -.02em; display: block; line-height: 1.1; margin-bottom: 4px; }
+
+.opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
+@media (max-width: 860px) { .opciones { grid-template-columns: minmax(0, 1fr); } }
+.opcion { padding: 20px; border-radius: 22px; background: var(--papel); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.opcion .letra { font-family: var(--titulo); font-weight: 800; color: var(--magenta); font-size: 15px; }
+.opcion > p { margin: 0; font-size: 14.5px; }
+.lista { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 14px; }
+.lista li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; }
+.lista li::before { content: "+"; font-weight: 700; color: var(--verde); }
+.lista li.menos::before { content: "–"; color: #C4323A; }
+.lista li.dato::before { content: "·"; color: var(--tinta-3); font-weight: 800; }
+.mini { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-3); font-weight: 700; margin: 4px 0 -4px; }
+
+.reco { margin-top: 26px; padding: 22px; border-radius: 22px; border: 2px solid var(--magenta); display: grid; gap: 14px; }
+.reco h3 { color: var(--magenta-tinta); }
+.reco > p { margin: 0; max-width: 70ch; }
+.capas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 860px) { .capas { grid-template-columns: minmax(0, 1fr); } }
+.capa { padding: 14px 16px; border-radius: 16px; background: var(--magenta-velo); font-size: 14px; }
+.capa b { display: block; font-family: var(--titulo); font-size: 16px; margin-bottom: 4px; }
+
+.ediciones { overflow-x: auto; margin: 4px 0 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-3); font-weight: 700; }
+td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.linea-tiempo { display: flex; gap: 2px; min-width: 260px; }
+.linea-tiempo i { height: 12px; flex: 1; border-radius: 2px; background: var(--magenta); opacity: .85; }
+.linea-tiempo i.b { background: var(--azul); }
+.linea-tiempo i.x { background: var(--linea); }
+
+.preguntas { margin-top: 22px; padding: 18px 20px; border-radius: 18px; background: var(--ambar-velo); }
+.preguntas h3 { color: var(--ambar); font-size: 17px; }
+.preguntas ol { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 6px; max-width: 72ch; }
+
+/* Los nueve datos */
+.mapa { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 22px 0 30px; }
+@media (max-width: 860px) { .mapa { grid-template-columns: minmax(0, 1fr); } }
+.mapa div { padding: 16px; border-radius: 18px; border: 1px solid var(--linea); }
+.mapa h4 { margin: 0 0 8px; font-family: var(--titulo); font-size: 16px; }
+.mapa p { margin: 0; font-size: 13.5px; color: var(--tinta-2); }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: var(--tinta); color: #fff; font-size: 11.5px; font-weight: 700; margin-right: 3px; vertical-align: 1px; }
+
+.datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 860px) { .datos { grid-template-columns: minmax(0, 1fr); } }
+.dato { padding: 18px; border-radius: 22px; background: var(--papel); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.dato-cab { display: flex; align-items: flex-start; gap: 12px; }
+.dato-num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--tinta); color: #fff; display: grid; place-items: center; font-family: var(--titulo); font-weight: 800; font-size: 16px; }
+.dato-cab h3 { font-size: 18px; margin: 4px 0 0; line-height: 1.15; }
+.sellos { display: flex; flex-wrap: wrap; gap: 6px; }
+.sello { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: #fff; border: 1px solid var(--linea); color: var(--tinta-2); }
+.sello.api { background: var(--azul-velo); border-color: transparent; color: #0F5FAE; }
+.sello.espn { background: var(--ambar-velo); border-color: transparent; color: var(--ambar); }
+.sello.cero { background: var(--verde-velo); border-color: transparent; color: var(--verde); }
+.sello.decidir { background: var(--magenta-velo); border-color: transparent; color: var(--magenta-tinta); }
+dl { margin: 0; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 7px 12px; font-size: 13.8px; }
+dt { color: var(--tinta-3); font-weight: 700; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding-top: 2px; }
+dd { margin: 0; min-width: 0; }
+code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; background: #fff; padding: 1px 5px; border-radius: 5px; border: 1px solid var(--linea); overflow-wrap: anywhere; }
+.cuidado { padding: 10px 12px; border-radius: 12px; background: #fff; font-size: 13.5px; border-left: 3px solid var(--ambar); }
+
+.costos { overflow-x: auto; margin-top: 10px; }
+.costos table { min-width: 620px; }
+.costos tfoot td { font-weight: 700; border-bottom: 0; }
+.barra { height: 10px; border-radius: 5px; background: var(--linea); overflow: hidden; min-width: 120px; }
+.barra span { display: block; height: 100%; background: var(--azul); border-radius: 5px; }
+
+.fases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
+@media (max-width: 860px) { .fases { grid-template-columns: minmax(0, 1fr); } }
+.fase { padding: 18px; border-radius: 20px; border: 1px solid var(--linea); display: flex; flex-direction: column; gap: 8px; }
+.fase h3 { font-size: 17px; margin: 0; }
+.fase p { margin: 0; font-size: 14px; color: var(--tinta-2); }
+.fase .cuales { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
+
+.cierre { margin-top: 56px; padding: 24px; border-radius: 24px; background: var(--tinta); color: #fff; }
+.cierre h2 { color: #fff; font-size: 24px; }
+.cierre ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; max-width: 72ch; }
+.cierre b { color: var(--lima); }
+</style>
+
+<div class="pagina">
+  <p class="etapa">Etapa 4 · Para decidir · 28 de noviembre de 2026</p>
+  <h1>Quién entra tarde a <b>Último en pie</b>, y qué hacemos con el PDF</h1>
+  <p class="entrada">Dos estudios que pediste: las dos formas de que alguien que llega con la temporada empezada juegue Último en pie, con mi recomendación, y cómo meteríamos en la app los nueve datos nuevos de los proveedores. Lo que hay que decidir está al final de cada parte.</p>
+  <ul class="indice">
+    <li><a href="#tarde">1 · Entrada tardía</a></li>
+    <li><a href="#datos">2 · Los nueve datos</a></li>
+    <li><a href="#decidir">Qué decidir</a></li>
+  </ul>
+
+  <div class="ya">
+    <div><b>Decidido</b>Último en pie se construye con la variante A, por partidos.</div>
+    <div><b>Decidido</b>Se puede comprar una vida estando fuera. El precio está por definir.</div>
+    <div class="pend"><b>Sigue como está</b>La vida por no elegir se cobra cuando empieza el último partido de la jornada. Si quieres que sea al terminar, dímelo.</div>
+  </div>
+
+  <section id="tarde">
+    <h2>1 · Quién entra tarde a Último en pie</h2>
+    <p>Hoy LaLiga va en la Jornada 14 de 38. Las dos reglas posibles con lo que tenemos son injustas, en sentidos opuestos:</p>
+    <div class="ejemplo">
+      <div>
+        <h4>Lo que hace hoy la base</h4>
+        <span class="num">5 vidas y 20 equipos</span>
+        <p>Quien llega en la Jornada 14 empieza completo. Quien juega desde la 1 ya gastó trece equipos, casi siempre los más fuertes, y quizá un par de vidas. El que llega tarde tiene ventaja.</p>
+      </div>
+      <div>
+        <h4>Lo que dice el documento de reglas</h4>
+        <span class="num">13 vidas menos</span>
+        <p>Cada jornada sin elegir cuesta una vida, así que quien llega en la Jornada 6 o después ya está fuera antes de jugar. No es una regla de entrada: es una puerta cerrada.</p>
+      </div>
+    </div>
+
+    <div class="opciones">
+      <article class="opcion">
+        <div><span class="letra">Opción 1</span><h3>Una edición por jornada</h3></div>
+        <p>Cada jornada arranca un Último en pie nuevo. Quien llega entra a la edición que empieza en la siguiente jornada, y todos los de esa edición empiezan iguales: 5 vidas y todos los equipos.</p>
+        <p class="mini">A favor</p>
+        <ul class="lista">
+          <li>Igualdad real: dentro de cada edición nadie lleva ventaja.</li>
+          <li>Siempre hay algo a lo que entrar, a cualquier altura de la temporada.</li>
+        </ul>
+        <p class="mini">En contra</p>
+        <ul class="lista">
+          <li class="menos">LaLiga tendría 38 ediciones y 38 podios. Con pocos jugadores al principio, cada edición queda casi vacía y un podio de tres personas no reconoce nada.</li>
+          <li class="menos">Las últimas ediciones no funcionan: la que empieza en la Jornada 35 dura cuatro jornadas con cinco vidas, así que nadie cae y todos empatan.</li>
+          <li class="menos">Hay que explicar en qué edición estás, y quien juega varias ve varias tablas.</li>
+        </ul>
+      </article>
+      <article class="opcion">
+        <div><span class="letra">Opción 2</span><h3>Entrar como espectador</h3></div>
+        <p>Quien llega con la temporada empezada juega igual (elige, tiene sus 5 vidas, ve sus resultados), pero va marcado y no cuenta para el podio ni para los reconocimientos.</p>
+        <p class="mini">A favor</p>
+        <ul class="lista">
+          <li>Una sola tabla y un solo podio por liga, fáciles de entender.</li>
+          <li>Es barato: una marca por jugador y un filtro en el podio.</li>
+        </ul>
+        <p class="mini">En contra</p>
+        <ul class="lista">
+          <li class="menos">Jugar sin poder ganar motiva poco, sobre todo si faltan 24 jornadas para la temporada siguiente.</li>
+          <li class="menos">En la tabla conviven dos clases de jugadores; hay que distinguirlos sin que el espectador se sienta de segunda.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="reco">
+      <h3>Mi recomendación: una mezcla de las dos, en tres capas</h3>
+      <p>La opción 1 tiene razón en que cada quien merece empezar parejo, y la 2 en que una liga debe tener un podio que signifique algo. Se pueden tener las dos cosas si las ediciones son pocas y grandes, y si los grupos privados hacen el trabajo fino.</p>
+      <div class="capas">
+        <div class="capa"><b>Pocas ediciones grandes</b>El Último en pie del país arranca dos veces por temporada en las ligas largas, al inicio de cada vuelta. En la Liga MX ya pasa solo: cada torneo es su propia temporada. Cada edición tiene su podio.</div>
+        <div class="capa"><b>Espectador entre ediciones</b>Quien llega con una edición empezada juega como espectador hasta que arranque la siguiente: elige, ve su suerte y sale en la tabla marcado, sin entrar al podio. Como mucho espera media temporada.</div>
+        <div class="capa"><b>Los grupos arrancan cuando quieran</b>Un grupo privado de Último en pie empieza en la jornada que elija quien lo crea. Amigos que llegan tarde arman su grupo y juegan parejo entre ellos desde ese día.</div>
+      </div>
+      <div class="ediciones">
+        <table>
+          <thead><tr><th>Liga</th><th>Ediciones por temporada</th><th>Jornadas</th><th>La temporada, en jornadas</th></tr></thead>
+          <tbody>
+            <tr><td>LaLiga, Premier, Serie A</td><td>2 (ida y vuelta)</td><td class="n">1–19 · 20–38</td><td><div class="linea-tiempo" aria-label="Dos ediciones de 19 jornadas">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i></div></td></tr>
+            <tr><td>Liga MX</td><td>1 por torneo (ya es así)</td><td class="n">1–17</td><td><div class="linea-tiempo" aria-label="Una edición de 17 jornadas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></div></td></tr>
+            <tr><td>NFL</td><td>1 o 2, a decidir</td><td class="n">1–18 · o 1–9 y 10–18</td><td><div class="linea-tiempo" aria-label="Una o dos ediciones en 18 semanas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tenue">Por qué la mitad y no cada jornada: con 19 jornadas, cinco vidas y veinte equipos sin repetir, la edición alcanza a separar a los que eligen bien de los que no. Con menos de diez jornadas casi nadie cae y el podio se decide por diferencia de goles.</p>
+      <p class="tenue"><b>Cuándo se entra como oficial:</b> hasta que cierra la primera jornada de la edición. Quien llega después juega como espectador hasta la siguiente.</p>
+      <p class="tenue"><b>Qué cambia en la base:</b> una tabla de ediciones (liga, temporada, primera y última jornada) y que las vidas, las elecciones y los equipos usados se cuenten por edición, más una marca de «oficial». Hoy esas tablas están vacías, así que el cambio no cuesta nada; después del lanzamiento sería una migración con datos. La app no cambia: pregunta a la base «¿cómo voy en esta liga?» y la base decide en qué edición estás.</p>
+    </div>
+
+    <div class="preguntas">
+      <h3>Para decidir</h3>
+      <ol>
+        <li>¿Aceptas la mezcla (ediciones por vuelta, espectador entre ediciones y grupos que arrancan cuando quieran)? ¿O prefieres la opción 1 o la 2 tal cual?</li>
+        <li>NFL: ¿una edición de 18 semanas o dos de 9?</li>
+        <li>¿El espectador sale en la misma tabla con una marca, o en una lista aparte debajo del podio?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="datos">
+    <h2>2 · Los nueve datos del PDF, en la app</h2>
+    <p>Van en el orden en que te los resumí en el chat. El PDF los ordena un poco distinto: su número 1, las jugadas de la NFL en español de ESPN, aquí es parte del 7. Los canales de transmisión, el décimo, se quedan fuera porque ESPN solo tiene los de Estados Unidos.</p>
+
+    <h3>Dónde aparece cada uno</h3>
+    <div class="mapa">
+      <div><h4>Ficha del partido · Previa</h4><p><span class="chip">1</span><span class="chip">3</span><span class="chip">5</span><span class="chip">8</span> Quién llega mejor, las bajas, la línea del mercado (si se aprueba) y el clima en la NFL.</p></div>
+      <div><h4>Ficha del partido · Partido</h4><p><span class="chip">4</span><span class="chip">7</span><span class="chip">9</span> Probabilidad de victoria en la NFL, la jugada a jugada en español y la figura del partido.</p></div>
+      <div><h4>Dentro de la liga · pestaña nueva «Liga»</h4><p><span class="chip">2</span><span class="chip">6</span> Las posiciones de los equipos y los líderes. «Tabla» se queda para los jugadores de la quiniela; «Liga» es de los equipos.</p></div>
+    </div>
+    <p class="tenue">Además, 1, 3, 5 y 8 alimentan a Pronos: son exactamente lo que necesita el rival de IA para pronosticar mejor que un humano distraído.</p>
+
+    <div class="datos">
+      <article class="dato">
+        <div class="dato-cab"><span class="dato-num">1</span><h3>Predicciones y comparación de equipos</h3></div>
+        <div class="sellos"><span class="sello api">API-Football</span><span class="sello">Esfuerzo medio</span></div>
+        <dl>
+          <dt>Qué ves</dt><dd>En la Previa, una barra de «quién llega mejor» (forma, ataque, defensa) y la probabilidad local, empate y visitante, por ejemplo Deportivo 10 % · empate 45 % · Barcelona 45 %.</dd>
+          <dt>De dónde</dt><dd><code>/predictions?fixture=</code>, con datos en las cinco ligas, Liga MX incluida. En la NFL no existe; ahí lo cubre la proyección de ESPN del punto 4.</dd>
+          <dt>Cuándo</dt><dd>Una vez a 48 horas del partido y otra a 2 horas. Se guarda en el detalle del partido, como los eventos.</dd>
+          <dt>Costo</dt><dd>2 peticiones por partido: unas 110 a la semana, con días pico de unas 45.</dd>
+        </dl>
+        <p class="cuidado">El proveedor añade un «consejo» en inglés y en lenguaje de apuestas («Double chance: Toluca or draw»). Ese texto no se enseña: solo los porcentajes y la comparación.</p>
+      </article>
+
+      <article class="dato">
+        <div class="dato-cab"><span class="dato-num">2</span><h3>Tabla de posiciones oficial</h3></div>
+        <div class="sellos"><span class="sello api">API-Football y American-Football</span><span class="sello">Esfuerzo medio</span></div>
+        <dl>
+          <dt>Qué ves</dt><dd>En la pestaña «Liga», las posiciones con puntos, diferencia, últimos cinco y a qué clasifica cada uno. En la NFL, las ocho divisiones con récord, en casa, de visita y racha.</dd>
+          <dt>De dónde</dt><dd><code>/standings</code> en las dos API.</dd>
+          <dt>Cuándo</dt><dd>Cada 6 horas y al terminar el último partido de cada día. Una tabla nueva de posiciones por liga.</dd>
+          <dt>Costo</dt><dd>Futbol, unas 25 al día; NFL, unas 5.</dd>
+        </dl>
+        <p class="cuidado">Hoy el puesto que enseña la ficha lo calculamos nosotros. La tabla oficial trae los desempates de cada liga, que la nuestra no sabe; la nuestra se queda de respaldo si el proveedor falla.</p>
+      </article>
+
+      <article class="dato">
+        <div class="dato-cab"><span class="dato-num">3</span><h3>Lesionados y suspendidos</h3></div>
+        <div class="sellos"><span class="sello api">API-Football y American-Football</span><span class="sello">Esfuerzo bajo</span></div>
+        <dl>
+          <dt>Qué ves</dt><dd>En la Previa, un bloque «Bajas» por equipo: quién no juega, quién está en duda y por qué (tobillo, tarjeta roja).</dd>
+          <dt>De dónde</dt><dd>Futbol: <code>/injuries?fixture=</code> en LaLiga, Premier, Serie A y Champions; la Liga MX no tiene datos. NFL: <code>/injuries?team=</code>.</dd>
+          <dt>Cuándo</dt><dd>Futbol: a 24 horas y a 1 hora del partido. NFL: una vez al día, solo de los equipos que juegan en los siguientes tres días.</dd>
+          <dt>Costo</dt><dd>Futbol, unas 100 a la semana; NFL, hasta 32 al día.</dd>
+        </dl>
+        <p class="cuidado">La NFL llega en inglés. Los estados se traducen con una lista corta («Questionable» es «En duda», «Out» es «Fuera»), igual que hicimos con las anotaciones; la descripción libre de la lesión puede quedar en inglés si no se reconoce.</p>
+      </article>
+
+      <article class="dato">
+        <div class="dato-cab"><span class="dato-num">4</span><h3>Probabilidad de victoria en vivo, NFL</h3></div>
+        <div class="sellos"><span class="sello espn">ESPN</span><span class="sello">Esfuerzo medio</span><span class="sello cero">No gasta cupo</span></div>
+        <dl>
+          <dt>Qué ves</dt><dd>En la pestaña Partido, una gráfica de la probabilidad de cada equipo jugada a jugada (180 puntos en el partido que probamos). Antes del juego, la proyección: «Bengals 80.7 %».</dd>
+          <dt>De dónde</dt><dd>El resumen del juego de ESPN (<code>summary</code>), que trae <code>winprobability</code> y <code>predictor</code>.</dd>
+          <dt>Cuándo</dt><dd>Cada 5 minutos mientras el juego está en curso, en la misma pasada que ya corre.</dd>
+          <dt>Costo</dt><dd>Cero en API-Sports. Unas 45 llamadas a ESPN por juego.</dd>
+        </dl>
+        <p class="cuidado">Es la primera vez que dependeríamos de ESPN para algo que se ve en vivo. Hay que ligar cada juego nuestro con el de ESPN por fecha y equipos (se hace una vez y sirve para 4, 7 y 8). Como la API no es oficial, si cambia sin avisar la gráfica simplemente no aparece y el resto de la ficha sigue igual.</p>
+      </article>
+
+      <article class="dato">
+        <div class="dato-cab"><span class="dato-num">5</span><h3>Línea del mercado, anónima</h3></div>
+        <div class="sellos"><span class="sello api">API-Football</span><span class="sello espn">ESPN para NFL</span><span class="sello decidir">Necesita tu decisión</span></div>
+        <dl>
+          <dt>Qué ves</dt><dd>En la Previa, solo «favorito y por cuánto»: «El mercado ve a Barcelona con 76 %», o «Bengals −9.5» en la NFL. Nunca el nombre de la casa ni enlaces.</dd>
+          <dt>De dónde</dt><dd>Futbol: <code>/odds?fixture=</code>, el promedio de las casas convertido en probabilidad. NFL: la línea única de ESPN, que ya llega en el resumen del punto 4.</dd>
+          <dt>Cuándo</dt><dd>A 24 horas y a 2 horas del partido. Se guarda en <code>partido_contexto</code>, que ya existe con esas columnas.</dd>
+          <dt>Costo</dt><dd>Futbol, unas 110 a la semana; NFL, cero.</dd>
+        </dl>
+        <p class="cuidado">El proyecto se sostiene sobre no tener apuestas. Enseñar la línea, aunque sea anónima, obliga en la App Store a declarar «información relacionada con apuestas»; así lo tuvo que hacer la v1. Propongo usarla ya dentro de Pronos, donde no se ve, y decidir aparte si se enseña.</p>
+      </article>
+
+      <article class="dato">
+        <div class="dato-cab"><span class="dato-num">6</span><h3>Goleadores, asistencias y tarjetas</h3></div>
+        <div class="sellos"><span class="sello api">API-Football</span><span class="sello espn">ESPN para NFL</span><span class="sello">Esfuerzo bajo</span></div>
+        <dl>
+          <dt>Qué ves</dt><dd>En la pestaña «Liga», debajo de las posiciones, los cinco primeros de cada lista con su equipo (por ejemplo, Liga MX: Rondón 17, Martín 11, Brunetta 10) y la lista completa al tocar. En la NFL, líderes de pase, carrera y recepción.</dd>
+          <dt>De dónde</dt><dd>Futbol: <code>/players/topscorers</code>, <code>topassists</code>, <code>topyellowcards</code> y <code>topredcards</code>. NFL: los líderes de ESPN.</dd>
+          <dt>Cuándo</dt><dd>Una vez al día, de madrugada.</dd>
+          <dt>Costo</dt><dd>Futbol, 20 al día; NFL, cero.</dd>
+        </dl>
+        <p class="cuidado">Solo nombres, equipo y cifra; sin fotos de jugadores. Sirve también para retos del tipo «¿quién anota primero?», si llegan.</p>
+      </article>
+
+      <article class="dato">
+        <div class="dato-cab"><span class="dato-num">7</span><h3>Jugada a jugada en español</h3></div>
+        <div class="sellos"><span class="sello espn">ESPN</span><span class="sello">Esfuerzo medio</span><span class="sello cero">No gasta cupo</span></div>
+        <dl>
+          <dt>Qué ves</dt><dd>En la pestaña Partido, la NFL serie por serie con cada jugada ya en español («pase corto a la izquierda hasta C. Watson para 6 yardas»), y en el futbol la narración en texto («Tiro de esquina, Betis»).</dd>
+          <dt>De dónde</dt><dd>El mismo resumen de ESPN del punto 4, pedido con <code>lang=es&amp;region=mx</code>.</dd>
+          <dt>Cuándo</dt><dd>Cada 5 minutos con el partido en juego, y una vez al terminar.</dd>
+          <dt>Costo</dt><dd>Cero en API-Sports.</dd>
+        </dl>
+        <p class="cuidado">La narración del futbol solo está comprobada en LaLiga. Se guardan como mucho las últimas 250 líneas por partido. Si ESPN falla, la ficha vuelve a lo de hoy: anotaciones traducidas por nosotros y eventos de API-Football.</p>
+      </article>
+
+      <article class="dato">
+        <div class="dato-cab"><span class="dato-num">8</span><h3>Clima del estadio, NFL</h3></div>
+        <div class="sellos"><span class="sello espn">ESPN</span><span class="sello">Esfuerzo bajo</span><span class="sello cero">No gasta cupo</span></div>
+        <dl>
+          <dt>Qué ves</dt><dd>En la Previa, una línea: «9 °C · ráfagas de 47 km/h · 49 % de lluvia». ESPN lo da en Fahrenheit y millas; se convierte.</dd>
+          <dt>De dónde</dt><dd>El resumen de ESPN antes del juego (<code>gameInfo.weather</code>).</dd>
+          <dt>Cuándo</dt><dd>A 24 horas y a 2 horas del juego.</dd>
+          <dt>Costo</dt><dd>Cero en API-Sports.</dd>
+        </dl>
+        <p class="cuidado">Solo NFL: en el futbol ESPN no trae clima. Open-Meteo, que usaba la v1, solo permite uso no comercial, así que no sirve si la app se monetiza.</p>
+      </article>
+
+      <article class="dato">
+        <div class="dato-cab"><span class="dato-num">9</span><h3>Estadísticas por jugador en cada partido</h3></div>
+        <div class="sellos"><span class="sello api">API-Football y American-Football</span><span class="sello">Esfuerzo bajo</span><span class="sello cero">Futbol: ya lo pedimos</span></div>
+        <dl>
+          <dt>Qué ves</dt><dd>En la pestaña Partido, la figura del partido: el jugador con mejor calificación (de 0 a 10) y sus cifras. En la NFL, el líder de pase, carrera y recepción del juego.</dd>
+          <dt>De dónde</dt><dd>Futbol: ya viene en la misma respuesta que usamos para el detalle; hoy la tiramos. NFL: <code>/games/statistics/players</code>.</dd>
+          <dt>Cuándo</dt><dd>Futbol, en cada pasada del detalle; NFL, una vez al terminar el juego.</dd>
+          <dt>Costo</dt><dd>Futbol, cero; NFL, unas 16 a la semana.</dd>
+        </dl>
+        <p class="cuidado">Es la base de Fantasy. Conviene guardarlo desde ya, aunque hoy solo se enseñe la figura, para tener historia cuando llegue.</p>
+      </article>
+    </div>
+
+    <h3 style="margin-top:36px">Lo que costaría en el cupo diario</h3>
+    <p>Estimaciones: dependen de cuántos partidos haya ese día. El medidor de la pestaña «Yo» dirá los números reales. ESPN no tiene cupo y no cuenta aquí.</p>
+    <div class="costos">
+      <table>
+        <thead><tr><th>Dato</th><th>Futbol, día pico</th><th>NFL, domingo</th><th>Fuente</th></tr></thead>
+        <tbody>
+          <tr><td>1 · Predicciones</td><td class="n">45</td><td class="n">0</td><td>API-Football</td></tr>
+          <tr><td>2 · Posiciones</td><td class="n">25</td><td class="n">5</td><td>Las dos</td></tr>
+          <tr><td>3 · Bajas</td><td class="n">40</td><td class="n">32</td><td>Las dos</td></tr>
+          <tr><td>4 · Probabilidad NFL</td><td class="n">0</td><td class="n">0</td><td>ESPN</td></tr>
+          <tr><td>5 · Línea del mercado</td><td class="n">45</td><td class="n">0</td><td>API-Football · ESPN</td></tr>
+          <tr><td>6 · Líderes</td><td class="n">20</td><td class="n">0</td><td>API-Football · ESPN</td></tr>
+          <tr><td>7 · Jugada a jugada</td><td class="n">0</td><td class="n">0</td><td>ESPN</td></tr>
+          <tr><td>8 · Clima</td><td class="n">0</td><td class="n">0</td><td>ESPN</td></tr>
+          <tr><td>9 · Por jugador</td><td class="n">0</td><td class="n">16</td><td>Las dos</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td>Total nuevo</td><td class="n">≈ 175 de 7,500</td><td class="n">≈ 53 de 7,500</td><td><div class="barra" aria-label="Menos del 3 % del cupo"><span style="width:2.4%"></span></div></td></tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="tenue">Lo que más gasta hoy sigue siendo seguir los partidos en vivo cada 5 minutos, no esto. Ni sumando los nueve se acerca al 10 % de ningún cupo.</p>
+
+    <h3 style="margin-top:36px">En qué orden</h3>
+    <div class="fases">
+      <div class="fase"><h3>Fase 1 · solo API-Sports</h3><span class="cuales">2 · 6 · 9 · 3 · 1</span><p>No necesita decisiones ni proveedores nuevos. Arranca con la pestaña «Liga» (posiciones y líderes) y la figura del partido, que es gratis; luego bajas y predicciones en la Previa.</p></div>
+      <div class="fase"><h3>Fase 2 · ESPN para la NFL</h3><span class="cuales">4 · 7 · 8</span><p>Primero se ligan los juegos con ESPN, una sola vez. Después los tres salen de la misma llamada: probabilidad, jugada a jugada en español y clima.</p></div>
+      <div class="fase"><h3>Fase 3 · con tu decisión</h3><span class="cuales">5</span><p>La línea entra a Pronos en cuanto exista Pronos. Enseñarla en la ficha espera a que decidas lo de la App Store.</p></div>
+    </div>
+  </section>
+
+  <section class="cierre" id="decidir">
+    <h2>Qué decidir</h2>
+    <ol>
+      <li><b>Entrada tardía:</b> ¿la mezcla de tres capas, o la opción 1 o la 2 tal cual?</li>
+      <li><b>NFL:</b> ¿una edición de Último en pie por temporada, o dos de 9 semanas?</li>
+      <li><b>El espectador:</b> ¿en la misma tabla con una marca, o en una lista aparte?</li>
+      <li><b>Los nueve datos:</b> ¿empiezo la fase 1 después de Último en pie?</li>
+      <li><b>Línea del mercado:</b> ¿solo para Pronos, o también visible en la ficha, sabiendo que obliga a declararlo en la App Store?</li>
+    </ol>
+  </section>
+</div>

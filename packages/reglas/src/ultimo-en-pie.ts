@@ -82,3 +82,17 @@ export function sigueEnPie(fila: Pick<FilaUep, "vidas">): boolean {
 export function temporadaTerminada(filas: Pick<FilaUep, "vidas">[]): boolean {
   return filas.length > 0 && filas.every((f) => f.vidas === 0);
 }
+
+/**
+ * Cómo va una elección, para la tarjeta de tu situación y el historial. El
+ * resultado guardado manda; mientras no hay, se deduce del marcador: en juego,
+ * solo ir ganando te deja tranquilo (empatar ya es perder la vida).
+ */
+export type MarchaEleccion = "anulada" | "por_jugar" | "va_ganando" | "en_riesgo" | "gano" | "fallo";
+export function marchaEleccion(e: { estatus: string; mios: number | null; suyos: number | null; resultado?: "gano" | "fallo" | null; anulada?: boolean }): MarchaEleccion {
+  if (e.anulada || e.estatus === "cancelado" || e.estatus === "pospuesto") return "anulada";
+  if (e.resultado) return e.resultado;
+  if (e.mios == null || e.suyos == null || e.estatus === "programado") return "por_jugar";
+  if (e.estatus === "final") return resultadoEleccion(e.mios, e.suyos);
+  return e.mios > e.suyos ? "va_ganando" : "en_riesgo";
+}

@@ -57,3 +57,14 @@ test("si caen todos no hay excepción: la temporada termina y queda el podio", (
   assert.equal(sigueEnPie(f("a", 0)), false);
   assert.equal(ordenarUep(filas)[0]?.usuarioId, "a");
 });
+
+test("marchaEleccion: el resultado guardado manda; en juego, empatar ya es riesgo", async () => {
+  const { marchaEleccion } = await import("./ultimo-en-pie.ts");
+  assert.equal(marchaEleccion({ estatus: "programado", mios: null, suyos: null }), "por_jugar");
+  assert.equal(marchaEleccion({ estatus: "en_curso", mios: 1, suyos: 0 }), "va_ganando");
+  assert.equal(marchaEleccion({ estatus: "en_curso", mios: 1, suyos: 1 }), "en_riesgo");
+  assert.equal(marchaEleccion({ estatus: "final", mios: 2, suyos: 2 }), "fallo");
+  assert.equal(marchaEleccion({ estatus: "final", mios: 0, suyos: 1, resultado: "gano" }), "gano");
+  assert.equal(marchaEleccion({ estatus: "pospuesto", mios: null, suyos: null }), "anulada");
+  assert.equal(marchaEleccion({ estatus: "final", mios: 3, suyos: 0, anulada: true }), "anulada");
+});

@@ -68,7 +68,7 @@ export default function Home() {
                 {ligas.map((l) => <FilaQuiniela key={l.liga_id} liga={l} alTocar={() => router.navigate(`/liga/${l.clave}`)} />)}
               </>
             )}
-            {juego === "uep" && conUep.map((l) => <FilaUltimoEnPie key={l.liga_id} liga={l} alTocar={() => {}} />)}
+            {juego === "uep" && conUep.map((l) => <FilaUltimoEnPie key={l.liga_id} liga={l} alTocar={() => router.navigate(`/uep/${l.clave}`)} />)}
             {juego === "fantasy" && (
               <Vidrio style={e.fantasy}>
                 <Text style={e.fantasyTitulo}>{t.home.fantasy}</Text>
