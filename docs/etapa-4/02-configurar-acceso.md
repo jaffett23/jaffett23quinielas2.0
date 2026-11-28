@@ -73,12 +73,16 @@ En **Authentication → URL Configuration**:
 
 ## 4. Google
 
-1. En Google Cloud Console → **APIs y servicios → Credenciales → Crear credenciales →
-   ID de cliente de OAuth**, tipo **Aplicación web**.
-2. En **URI de redireccionamiento autorizados** poner
+1. En **Google Auth Platform → Información de la marca**: página principal
+   `https://jaffett23.com`, política de privacidad `https://jaffett23.com/privacidad`,
+   condiciones `https://jaffett23.com/terminos` y dominio autorizado `jaffett23.com`. Sin
+   logotipo: subir uno obliga a la verificación de marca de Google. Con eso se habilita
+   **Público → Publicar app**.
+2. En **Clientes → Crear cliente**, tipo **Aplicación web**.
+3. En **URI de redireccionamiento autorizados** poner
    `https://wsqazxvtfuopzsoalkyt.supabase.co/auth/v1/callback`.
-3. Copiar el **ID de cliente** y el **secreto**.
-4. En Supabase → **Authentication → Sign In / Providers → Google**: activarlo y pegar
+4. Copiar el **ID de cliente** y el **secreto**.
+5. En Supabase → **Authentication → Sign In / Providers → Google**: activarlo y pegar
    los dos valores.
 
 ## 5. Apple
@@ -86,7 +90,7 @@ En **Authentication → URL Configuration**:
 Requiere la cuenta de Apple Developer.
 
 1. **Identifiers → App IDs:** en `com.jaffett23.app`, activar **Sign in with Apple**.
-2. **Identifiers → Services IDs:** crear uno (por ejemplo `com.jaffett23.app.web`),
+2. **Identifiers → Services IDs:** crear uno. `com.jaffett23.app.web` no está disponible; se usa `com.jaffett23.signin`,
    activar Sign in with Apple y poner como dominio `wsqazxvtfuopzsoalkyt.supabase.co` y
    como URL de retorno `https://wsqazxvtfuopzsoalkyt.supabase.co/auth/v1/callback`.
 3. **Keys:** crear una llave con Sign in with Apple y descargar el archivo `.p8`.
@@ -100,3 +104,10 @@ Apple exige ofrecer su botón si la app ofrece el de Google; por eso van los dos
 1. Registrarte en la app con tu correo: debe llegar el código y dejarte entrar.
 2. Cerrar sesión y usar «Recuperar contraseña»: debe llegar otro código.
 3. Entrar con Google y con Apple: la primera vez debe aparecer «Un dato más».
+
+## Pendiente de mantenimiento
+
+- La clave secreta de Apple en Supabase vence cada 6 meses y hay que generarla de nuevo
+  a partir del `.p8`.
+- Las páginas de privacidad y términos que ve Google son las de la v1. Se reemplazan con
+  los textos de la v2 en la Etapa 5.
