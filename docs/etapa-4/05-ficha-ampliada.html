@@ -1,0 +1,511 @@
+<title>Jaffett23 · Ficha ampliada</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Layout: un conmutador de estado arriba y tres teléfonos lado a lado con la
+   misma hoja organizada de tres formas, cada uno con su ficha debajo.
+   En el teléfono las columnas se apilan. Un solo tema a propósito: el producto
+   es Light Mode sobre blanco puro (docs/etapa-3/decisiones.md). */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78;
+  --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --fondo: #FFFFFF; --azul: #1F86EA; --hielo: #5CB0FF;
+  --lima: #D8FF5E; --lima-tinta: #24330A;
+  --rojo: #E5484D; --verde: #18A058;
+  --linea: rgba(20, 10, 40, .10); --velo: rgba(20, 10, 40, .06);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vidrio: linear-gradient(140deg, rgba(255,255,255,.82), rgba(255,255,255,.52));
+  --vidrio-sombra: 0 10px 30px -14px rgba(40,20,70,.22), 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 .5px rgba(20,10,40,.07);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--fondo); color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pagina { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+h1 b { color: var(--magenta); }
+.entrada { color: var(--tinta-2); max-width: 62ch; margin: 0; }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.indice a { display: inline-block; padding: 7px 14px; border-radius: 99px; background: var(--velo); color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+.indice a:hover { background: color-mix(in srgb, var(--magenta) 12%, white); color: var(--magenta-tinta); }
+
+.seccion { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--linea); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -.025em; line-height: 1.05; margin: 0 0 8px; }
+.seccion > p { color: var(--tinta-2); max-width: 66ch; margin: 0 0 22px; }
+.conmutador { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--velo); margin: 0 0 26px; }
+.conmutador button { border: 0; background: none; padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--tinta-2); }
+.conmutador button[aria-pressed="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 1000px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+.var { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.var-cab { display: flex; align-items: baseline; gap: 10px; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 20px; letter-spacing: -.015em; margin: 0; }
+.var-idea { margin: 2px 0 0; color: var(--tinta-2); font-size: 14px; min-height: 3em; }
+.notas { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--tinta-2); max-width: 340px; margin-inline: auto; width: 100%; }
+.notas li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; }
+.notas li::before { content: "+"; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo); }
+
+/* ── El teléfono ─────────────────────────────────────────────────────────── */
+.tel { position: relative; width: 100%; max-width: 340px; height: 700px; margin: 0 auto; border-radius: 44px; background: #fff; border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30,10,40,.28); overflow: hidden; isolation: isolate; display: flex; flex-direction: column; font-size: 13px; line-height: 1.3; }
+.tel::before, .tel::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(50px); pointer-events: none; }
+.tel::before { width: 240px; height: 240px; left: -80px; top: 40px; background: rgba(239,48,147,.26); }
+.tel::after { width: 270px; height: 270px; right: -100px; bottom: 90px; background: rgba(92,176,255,.32); }
+.pant { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 12px 14px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none; }
+.pant::-webkit-scrollbar { display: none; }
+.vidrio { background: var(--vidrio); border: 1px solid rgba(255,255,255,.9); border-radius: 22px; box-shadow: var(--vidrio-sombra); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); }
+.num { font-family: var(--titulo); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.tenue { color: var(--tinta-2); }
+
+/* Recuadro de la liga: anillo, jornada, cierre y la X que vuelve a Home */
+.liga { position: relative; display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 12px; padding: 12px 34px 12px 12px; }
+.aro { position: relative; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; }
+.aro::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: rgba(255,255,255,.94); }
+.aro b { position: relative; font-size: 17px; line-height: 1; text-align: center; }
+.aro small { display: block; font-family: var(--texto); font-weight: 500; font-size: 9px; letter-spacing: 0; color: var(--tinta-2); margin-top: 2px; }
+.liga h3 { font-family: var(--titulo); font-weight: 800; font-size: 20px; letter-spacing: -.02em; line-height: 1; margin: 0; }
+.liga-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 7px; }
+.cierre { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cierre i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.equis { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--velo); display: grid; place-items: center; padding: 0; }
+.equis svg { width: 10px; height: 10px; stroke: var(--tinta-2); stroke-width: 2; stroke-linecap: round; }
+.liga.corta { padding-block: 9px; }
+.liga.corta .aro { width: 46px; height: 46px; } .liga.corta .aro::before { inset: 5px; } .liga.corta .aro b { font-size: 13px; }
+
+/* Barra de jornadas y pestañas de píldora */
+.jornadas { display: flex; align-items: center; gap: 4px; }
+.jornadas button { border: 0; background: none; padding: 6px 0; flex: 1; border-radius: 99px; font-size: 12px; font-weight: 600; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.jornadas button[aria-current="true"] { background: var(--tinta); color: #fff; flex: none; padding-inline: 11px; white-space: nowrap; }
+.jornadas .fl { flex: none; width: 26px; color: var(--tinta-2); }
+.pildoras { display: flex; gap: 4px; padding: 4px; border-radius: 99px; }
+.pildoras button { flex: 1; border: 0; background: none; padding: 7px 4px; border-radius: 99px; font-size: 12px; font-weight: 600; color: var(--tinta-2); white-space: nowrap; }
+.pildoras button[aria-pressed="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+.rot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 600; color: var(--tinta-2); padding: 4px 4px 0; }
+.rot b { color: var(--tinta); font-weight: 700; }
+
+/* Casillas de marcador */
+.caja { width: 32px; height: 30px; border-radius: 10px; border: 1px solid rgba(255,255,255,.95); background: rgba(255,255,255,.9); box-shadow: 0 0 0 .5px rgba(20,10,40,.1); display: grid; place-items: center; font-size: 16px; padding: 0; flex: none; }
+.caja.vacia { border: 1.5px dashed #BDB8C6; background: transparent; box-shadow: none; color: var(--tinta-3); }
+.caja.real { background: var(--tinta); color: #fff; border-color: var(--tinta); box-shadow: none; }
+.caja.vivo { background: #fff; color: var(--magenta-tinta); border: 1.5px solid var(--magenta); box-shadow: none; }
+.caja.fija { background: var(--velo); border-color: transparent; box-shadow: none; }
+button.caja:active { transform: scale(.92); }
+.caja.gr { width: 54px; height: 58px; border-radius: 16px; font-size: 30px; }
+.pts { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 18px; padding: 0 6px; border-radius: 99px; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--velo); color: var(--tinta-2); }
+.pts.p1, .pts.p2 { background: color-mix(in srgb, var(--azul) 14%, white); color: #0F5FAE; }
+.pts.p3 { background: var(--magenta); color: #fff; }
+.late { display: inline-flex; align-items: center; gap: 4px; color: var(--magenta-tinta); font-weight: 700; font-size: 11px; font-variant-numeric: tabular-nums; }
+.late i { width: 6px; height: 6px; border-radius: 50%; background: var(--magenta); animation: late 1.6s ease-in-out infinite; }
+@keyframes late { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .late i { animation: none; } button.caja:active { transform: none; } }
+
+/* A · Rejilla de dos en dos */
+.rej { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.cel { padding: 9px 9px 8px; display: grid; gap: 5px; border-radius: 18px; text-align: left; }
+.cel .eq { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.cel .eq > span:first-child { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12.5px; min-width: 0; }
+.cel-pie { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 10.5px; color: var(--tinta-2); padding-top: 1px; font-variant-numeric: tabular-nums; min-height: 18px; }
+
+/* B · Filas por estado */
+.fila { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 8px; padding: 9px 10px; border-radius: 18px; }
+.fila .lado { display: flex; align-items: center; gap: 7px; font-weight: 700; min-width: 0; }
+.fila .lado.v { flex-direction: row-reverse; }
+.fila .medio { display: flex; align-items: center; gap: 5px; }
+.fila .sub { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10.5px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.guion { color: var(--tinta-3); font-size: 11px; }
+
+/* C · Uno a la vez */
+.foco { padding: 16px 14px 14px; display: grid; gap: 14px; border-radius: 26px; }
+.foco-cab { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.foco-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center; }
+.foco-eq b { display: block; font-family: var(--titulo); font-weight: 800; font-size: 17px; letter-spacing: -.02em; line-height: 1.1; margin-top: 6px; }
+.foco-eq small { font-size: 11px; color: var(--tinta-2); }
+.paso { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
+.paso button.mm { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--velo); font-size: 18px; font-weight: 600; line-height: 1; padding: 0; }
+.boton { border: 0; border-radius: 14px; background: var(--magenta); color: #fff; font-weight: 700; font-size: 14px; padding: 12px; width: 100%; box-shadow: 0 10px 20px -10px rgba(239,48,147,.7); }
+.boton.sec { background: var(--velo); color: var(--tinta); box-shadow: none; }
+.tira { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.tira button { border: 0; padding: 6px 2px 5px; border-radius: 12px; background: rgba(255,255,255,.7); box-shadow: 0 0 0 .5px rgba(20,10,40,.1); display: grid; justify-items: center; gap: 2px; font-size: 9.5px; font-weight: 600; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.tira button[aria-current="true"] { box-shadow: 0 0 0 1.5px var(--magenta); background: #fff; color: var(--tinta); }
+.tira button.falta { background: transparent; box-shadow: none; outline: 1.5px dashed #BDB8C6; outline-offset: -1.5px; }
+
+/* Ficha del partido */
+.cortina { position: absolute; inset: 0; background: rgba(12,11,18,.28); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); z-index: 3; }
+.hoja { position: absolute; left: 10px; right: 10px; bottom: 12px; z-index: 4; max-height: 86%; overflow-y: auto; padding: 14px 14px 16px; border-radius: 30px; background: linear-gradient(160deg, rgba(255,255,255,.97), rgba(255,255,255,.9)); box-shadow: 0 30px 60px -20px rgba(20,10,40,.5), 0 0 0 .5px rgba(20,10,40,.08); display: grid; gap: 12px; scrollbar-width: none; }
+.asa { width: 36px; height: 4px; border-radius: 4px; background: var(--linea); margin: 0 auto -2px; }
+.duelo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; text-align: center; }
+.duelo b { display: block; font-family: var(--titulo); font-weight: 800; font-size: 15px; letter-spacing: -.02em; line-height: 1.1; margin-top: 4px; }
+.duelo small { font-size: 10.5px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.duelo .centro { display: grid; justify-items: center; gap: 3px; }
+.duelo .centro .num { font-size: 30px; line-height: 1; }
+.duelo .centro .hora { font-size: 20px; }
+.bloque { display: grid; gap: 7px; }
+.bloque h4 { margin: 0; font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-3); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.bloque h4 span { letter-spacing: 0; text-transform: none; font-weight: 600; color: var(--tinta-2); font-size: 11px; }
+.tuyo { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px; border-radius: 16px; background: var(--velo); }
+.tres-pts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tres-pts div { padding: 6px 4px; border-radius: 12px; background: var(--velo); text-align: center; font-size: 10.5px; color: var(--tinta-2); }
+.tres-pts div b { display: block; font-size: 14px; color: var(--tinta-3); }
+.tres-pts div.si { background: color-mix(in srgb, var(--azul) 12%, white); color: #0F5FAE; } .tres-pts div.si b { color: #0F5FAE; }
+.tres-pts div.duda b { color: var(--tinta-2); }
+.forma { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 10px; font-weight: 700; font-size: 12px; }
+.forma div { display: flex; gap: 4px; justify-content: flex-end; }
+.forma i { width: 20px; height: 20px; border-radius: 7px; display: grid; place-items: center; font-style: normal; font-size: 10px; font-weight: 700; color: #fff; }
+.forma i.G { background: var(--verde); } .forma i.E { background: var(--tinta-3); } .forma i.P { background: var(--rojo); }
+.otros { display: grid; gap: 2px; }
+.otro { display: grid; grid-template-columns: 24px minmax(0,1fr) auto auto; align-items: center; gap: 8px; padding: 5px 2px; font-size: 12.5px; }
+.otro + .otro { border-top: 1px solid var(--linea); }
+.otro b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.otro .num { font-size: 14px; }
+.ia { font-size: 9px; font-weight: 700; letter-spacing: .05em; padding: 1px 5px; border-radius: 5px; background: var(--lima); color: var(--lima-tinta); margin-left: 5px; vertical-align: 1px; }
+.candado { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 14px; border: 1.5px dashed #BDB8C6; font-size: 12px; color: var(--tinta-2); }
+.candado svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.reparto { display: flex; height: 22px; border-radius: 8px; overflow: hidden; font-size: 10.5px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.reparto span { display: grid; place-items: center; min-width: 0; }
+.reparto-pie { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--tinta-2); }
+.sede { font-size: 12px; color: var(--tinta-2); }
+.sede b { color: var(--tinta); font-weight: 600; }
+.atras { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 12.5px; color: var(--tinta-2); }
+.atras button { width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--velo); display: grid; place-items: center; padding: 0; }
+.atras svg { width: 12px; height: 12px; fill: none; stroke: var(--tinta); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.abierta { padding: 12px; border-radius: 22px; display: grid; gap: 11px; box-shadow: var(--vidrio-sombra), 0 0 0 1.5px var(--magenta); }
+.opaco { opacity: .5; }
+
+/* Tabla */
+.t-fila { display: grid; grid-template-columns: 22px 26px minmax(0,1fr) 30px 38px; align-items: center; gap: 7px; padding: 6px 8px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.t-fila + .t-fila { border-top: 1px solid var(--linea); }
+.t-fila .p { text-align: right; color: var(--tinta-2); font-weight: 600; font-size: 11.5px; }
+.t-fila .n { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t-fila .j { text-align: right; color: var(--tinta-2); }
+.t-fila .t { text-align: right; font-size: 14px; }
+.t-fila.yo { background: color-mix(in srgb, var(--magenta) 9%, white); border-radius: 12px; border-top-color: transparent; }
+.t-fila.yo + .t-fila { border-top-color: transparent; }
+.t-fila.yo .p, .t-fila.yo .n { color: var(--magenta-tinta); font-weight: 700; }
+.t-cab { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-3); padding-block: 2px 4px; }
+.t-cab span:nth-child(n+3) { text-align: right; }
+.lista { padding: 6px 4px; }
+.corte { text-align: center; color: var(--tinta-3); font-size: 11px; padding: 3px 0; letter-spacing: .3em; }
+.pegada { margin-top: auto; position: sticky; bottom: 0; padding: 4px; border-radius: 16px; }
+.podio { display: grid; grid-template-columns: 1fr 1.15fr 1fr; align-items: end; gap: 6px; padding: 4px 2px 0; text-align: center; }
+.podio div { display: grid; justify-items: center; gap: 3px; padding: 10px 4px 8px; border-radius: 18px; font-size: 11px; }
+.podio div b { font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; }
+.podio div .num { font-size: 17px; line-height: 1; }
+.podio .medalla { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 10.5px; font-weight: 700; color: #fff; background: var(--tinta-3); margin-bottom: -2px; }
+.podio .uno { padding-top: 16px; } .podio .uno .medalla { background: var(--magenta); }
+.vecino { padding: 14px; border-radius: 24px; display: grid; gap: 10px; }
+.vecino-cifra { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.vecino-cifra .num { font-size: 46px; line-height: .85; letter-spacing: -.04em; }
+.vecino-cifra .num sup { font-size: 18px; vertical-align: top; position: relative; top: 2px; letter-spacing: 0; }
+.vecino-cifra div:last-child { text-align: right; }
+.vecino-cifra div:last-child .num { font-size: 26px; }
+.alcance { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.alcance div { padding: 7px 9px; border-radius: 12px; background: var(--velo); font-size: 11px; color: var(--tinta-2); }
+.alcance div b { display: block; font-size: 12.5px; color: var(--tinta); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Barra inferior */
+.nav { flex: none; margin: 0 8px 10px; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 7px 4px 6px; border-radius: 28px; }
+.pest { display: grid; justify-items: center; gap: 2px; font-size: 9.5px; font-weight: 600; color: var(--tinta-2); }
+.pest svg { width: 22px; height: 22px; }
+.pest.centro { margin-top: -24px; }
+.sello { width: 48px; height: 48px; border-radius: 50%; background: var(--magenta); color: #fff; display: grid; place-items: center; font-family: var(--titulo); font-weight: 800; font-size: 21px; letter-spacing: -.05em; box-shadow: 0 10px 18px -8px rgba(239,48,147,.7); }
+
+.decide { margin-top: 64px; padding: 24px; border-radius: 24px; background: var(--velo); }
+.decide h2 { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; margin: 0 0 10px; }
+.decide ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 70ch; }
+.decide p { margin: 14px 0 0; color: var(--tinta-2); font-size: 13.5px; max-width: 70ch; }
+
+/* ── Ficha ampliada ──────────────────────────────────────────────────────── */
+.hoja { transition: max-height .35s cubic-bezier(.3, 1.1, .4, 1); }
+.hoja.fija { height: 80%; max-height: none; align-content: start; }
+.hoja.corta { max-height: 60%; }
+.hoja.larga { max-height: 93%; }
+@media (prefers-reduced-motion: reduce) { .hoja { transition: none; } }
+.hoja .pildoras { background: var(--velo); border: 0; box-shadow: none; }
+.indice-hoja { position: sticky; top: -14px; z-index: 2; display: flex; gap: 4px; margin: 0 -14px; padding: 8px 14px; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--linea); overflow-x: auto; scrollbar-width: none; }
+.indice-hoja button { flex: none; border: 0; background: var(--velo); padding: 5px 10px; border-radius: 99px; font-size: 11px; font-weight: 600; color: var(--tinta-2); white-space: nowrap; }
+.ev { display: grid; grid-template-columns: 44px 22px minmax(0,1fr) auto; align-items: center; gap: 8px; padding: 6px 2px; font-size: 12.5px; }
+.ev + .ev { border-top: 1px solid var(--linea); }
+.ev-m { font-variant-numeric: tabular-nums; color: var(--tinta-2); font-weight: 600; font-size: 11.5px; }
+.ev-i { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; font-size: 9px; font-weight: 700; color: #fff; }
+.ev-i.gol { background: var(--tinta); border-radius: 50%; }
+.ev-i.gol::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+.ev-i.am::before, .ev-i.ro::before { content: ""; width: 10px; height: 14px; border-radius: 2.5px; background: #F5C400; }
+.ev-i.ro::before { background: var(--rojo); }
+.ev-i.cam { background: var(--velo); color: var(--tinta-2); font-size: 12px; }
+.ev-i.td { background: var(--magenta); } .ev-i.sf { background: var(--tinta-3); }
+.ev-t { min-width: 0; } .ev-t b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ev-t small { display: block; font-size: 10.5px; color: var(--tinta-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ev .eq-ab { font-size: 10.5px; font-weight: 700; color: var(--tinta-2); display: flex; align-items: center; gap: 4px; }
+.est { display: grid; gap: 7px; }
+.est-f { display: grid; grid-template-columns: 34px minmax(0,1fr) 34px; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; font-size: 12.5px; }
+.est-f b:last-child { text-align: right; }
+.est-f b { font-weight: 700; }
+.est-m { display: grid; gap: 3px; }
+.est-m span { text-align: center; font-size: 10.5px; color: var(--tinta-2); line-height: 1; }
+.est-b { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; height: 6px; }
+.est-b i { background: var(--velo); border-radius: 99px; overflow: hidden; display: flex; }
+.est-b i:first-child { justify-content: flex-end; }
+.est-b em { display: block; height: 100%; border-radius: 99px; background: var(--tinta-3); }
+.est-b em.mas { background: var(--azul); }
+.once { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.once-c { display: grid; gap: 3px; align-content: start; min-width: 0; }
+.once-cab { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12.5px; margin-bottom: 3px; }
+.once-cab span { font-family: var(--titulo); font-weight: 800; font-size: 12px; padding: 1px 7px; border-radius: 99px; background: var(--velo); letter-spacing: -.01em; }
+.once-j { display: grid; grid-template-columns: 18px minmax(0,1fr); gap: 5px; font-size: 11.5px; line-height: 1.35; }
+.once-j i { font-style: normal; text-align: right; color: var(--tinta-3); font-variant-numeric: tabular-nums; font-weight: 600; }
+.once-j span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.once-j.linea { margin-top: 4px; }
+.once-dt { font-size: 10.5px; color: var(--tinta-2); margin-top: 5px; }
+.h2h { display: grid; grid-template-columns: 34px minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 8px; padding: 5px 2px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.h2h + .h2h { border-top: 1px solid var(--linea); }
+.h2h i { font-style: normal; color: var(--tinta-3); font-size: 11px; font-weight: 600; }
+.h2h span { font-weight: 600; } .h2h span:first-of-type { text-align: right; } .h2h span.gano { color: var(--tinta); font-weight: 700; } .h2h span.perdio { color: var(--tinta-3); }
+.h2h b { font-size: 13.5px; }
+.ultimo { display: grid; grid-template-columns: 44px 22px minmax(0,1fr); align-items: center; gap: 8px; padding: 8px 10px; border-radius: 14px; background: var(--velo); font-size: 12.5px; }
+.estirar { border: 0; background: none; padding: 4px; font-size: 12px; font-weight: 700; color: var(--magenta-tinta); display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; }
+.estirar svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nfl { max-width: 400px; padding: 8px 14px; border-radius: 22px; background: var(--velo); }
+.nfl .ev { grid-template-columns: 62px 26px minmax(0,1fr) auto; }
+.nfl .ev-i { width: 26px; }
+</style>
+
+<div class="pagina">
+  <p class="etapa">Etapa 4 · Pantalla 3 · La ficha, ampliada · 28 de noviembre de 2026</p>
+  <h1>La ficha con <b>el partido dentro</b></h1>
+  <p class="entrada">La hoja flotante ya está elegida. Ahora lleva también lo que pasa en la cancha: eventos, estadísticas, alineaciones y enfrentamientos anteriores. Lo que hay que decidir es cómo se acomoda todo eso en una hoja. Los datos del partido son los reales de API-Sports: Deportivo–Barcelona (por jugarse), Real Madrid–Alavés (capturado al minuto 46, recién empezado el segundo tiempo) y Levante 1–3 Racing (terminado). Tus marcadores y los de Pronos y tus amigos son de ejemplo.</p>
+  <div class="conmutador" role="group" aria-label="Estado del partido" style="margin-top:22px;margin-bottom:0">
+    <button type="button" data-estado="abierto" aria-pressed="false">Abierto</button>
+    <button type="button" data-estado="vivo" aria-pressed="true">En juego</button>
+    <button type="button" data-estado="final" aria-pressed="false">Terminado</button>
+  </div>
+
+  <section class="seccion" style="margin-top:36px">
+    <div class="tres">
+      <div class="var">
+        <div><div class="var-cab"><span class="var-letra">A</span><h3 class="var-nombre">Pestañas</h3></div>
+          <p class="var-idea">Tres pestañas dentro de la hoja: tu marcador, el partido y las alineaciones. La hoja no cambia de alto.</p></div>
+        <div class="tel" id="v-a"></div>
+        <ul class="notas"><li>Cada cosa tiene su sitio fijo; la hoja nunca se vuelve una lista interminable.</li><li>Tu marcador y tus puntos quedan solos en la primera pestaña, sin competir con las estadísticas.</li><li class="menos">Lo que pasa en el partido queda a un toque: al abrir no ves el último gol.</li><li class="menos">En la previa, «Alineaciones» es una pestaña casi vacía hasta poco antes del inicio.</li></ul>
+      </div>
+      <div class="var">
+        <div><div class="var-cab"><span class="var-letra">B</span><h3 class="var-nombre">Una columna</h3></div>
+          <p class="var-idea">Todo en una sola hoja que se desplaza. El orden cambia con el estado y un índice pegado arriba salta a cada bloque.</p></div>
+        <div class="tel" id="v-b"></div>
+        <ul class="notas"><li>Lo importante de cada momento sale primero: en juego, los eventos; al terminar, tus puntos y los de tus amigos.</li><li>Nada escondido: con el pulgar recorres todo sin cambiar de vista.</li><li class="menos">Es la hoja más larga; las alineaciones quedan muy abajo.</li><li class="menos">El orden cambia según el estado: un bloque no está siempre en el mismo lugar.</li></ul>
+      </div>
+      <div class="var">
+        <div><div class="var-cab"><span class="var-letra">C</span><h3 class="var-nombre">Dos alturas</h3></div>
+          <p class="var-idea">Abre corta, con lo esencial: marcador, tu pronóstico y lo último que pasó. Se estira a casi toda la pantalla para ver el resto.</p></div>
+        <div class="tel" id="v-c"></div>
+        <ul class="notas"><li>La mayoría de las veces basta la hoja corta: se abre y se cierra rápido, y la jornada sigue visible detrás.</li><li>Quien quiere el detalle lo tiene completo, sin pestañas.</li><li class="menos">Son dos gestos que aprender: abrir y estirar.</li><li class="menos">La hoja larga hereda el problema de B: mucho desplazamiento.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <h2>En la NFL</h2>
+    <p>La misma hoja, con dos diferencias que vienen de los datos: en lugar de eventos minuto a minuto hay anotaciones por cuarto, y no existen alineaciones, así que ese bloque (o esa pestaña) desaparece. Las estadísticas son yardas, primeros downs y terceras oportunidades. Ejemplo real, Steelers–Broncos:</p>
+    <div class="nfl">
+      <div class="ev"><span class="ev-m">1Q 6:03</span><span class="ev-i td">TD</span><span class="ev-t"><b>T.J. Watt</b><small>Balón suelto recuperado en la zona de anotación</small></span><span class="num">7–0</span></div>
+      <div class="ev"><span class="ev-m">1Q 1:40</span><span class="ev-i td">TD</span><span class="ev-t"><b>DK Metcalf</b><small>Pase de 22 yardas de Mason Rudolph</small></span><span class="num">14–0</span></div>
+      <div class="ev"><span class="ev-m">2Q 11:10</span><span class="ev-i sf">SF</span><span class="ev-t"><b>Alex Singleton</b><small>Safety</small></span><span class="num">14–2</span></div>
+    </div>
+  </section>
+
+  <section class="decide">
+    <h2>Qué decidir</h2>
+    <ol>
+      <li><b>La organización:</b> A, B o C. Se pueden mezclar: la hoja corta de C que al estirarse muestre las pestañas de A.</li>
+      <li><b>Qué entra:</b> eventos, estadísticas, alineaciones y enfrentamientos anteriores. Si algo sobra, dilo y se quita.</li>
+    </ol>
+    <p>Mi recomendación: C al abrir y las pestañas de A al estirar. La hoja corta resuelve lo de todos los días (cómo voy en este partido) y las pestañas evitan la columna interminable.</p>
+    <p>Tres cosas que vienen de los datos: la tarjeta del minuto 45+1 del Madrid es para el técnico, no para un jugador, y por eso las estadísticas marcan cero amarillas; los nombres no coinciden entre la alineación («A. Tchouaméni») y los eventos («Aurelien Tchouameni»); y el último Deportivo–Barcelona que conoce la API es de 2018.</p>
+  </section>
+</div>
+
+<script>
+/* Datos reales de API-Sports (28 de noviembre de 2026). Pronósticos de ejemplo. */
+const eq = (ab, n, c1, c2, pos, f) => ({ ab, n, c1, c2, pos, f });
+const M = {
+  abierto: { e: "abierto", L: eq("DEP", "Deportivo", "#3366cc", "#000000", 10, "PEGPE"), V: eq("BAR", "Barcelona", "#990000", "#fce38a", 1, "GGGPG"),
+    dia: "dom 29", hora: "09:15", cierra: "18 h", est: "Estadio de Riazor", c: "La Coruña", tuyo: [0, 3], oi: 6, ev: [], st: null, al: null,
+    h2h: [["2018", "DEP", 2, 4, "BAR"], ["2017", "BAR", 4, 0, "DEP"], ["2017", "DEP", 2, 1, "BAR"], ["2016", "BAR", 4, 0, "DEP"], ["2016", "DEP", 0, 8, "BAR"]] },
+  vivo: { e: "vivo", L: eq("RMA", "Real Madrid", "#ffffff", "#1b4d3e", 3, "GGGGG"), V: eq("ALA", "Alavés", "#0000ff", "#ffc0cb", 9, "GEPEP"),
+    gl: 0, gv: 1, min: "46'", est: "Santiago Bernabéu", c: "Madrid", tuyo: [2, 0], oi: 4,
+    ev: [["22'", 1, "gol", "Toni Martínez", ""], ["45+1'", 0, "am", "José Mourinho", "Técnico"], ["45'", 0, "cam", "Bernardo Silva", "Sale A. Tchouaméni"], ["45'", 0, "cam", "Yan Diomande", "Sale Brahim Díaz"]],
+    st: [["Posesión", 75, 25, "%"], ["Tiros", 11, 5], ["A puerta", 3, 1], ["Goles esperados", 0.99, 0.22], ["Pases", 354, 122], ["Tiros de esquina", 5, 0]],
+    al: [{ f: "4-2-3-1", dt: "José Mourinho", xi: [[[1, "T. Courtois"]], [[8, "F. Valverde"], [16, "I. Konaté"], [4, "D. Huijsen"], [17, "Marc Cucurella"]], [[15, "A. Güler"], [14, "A. Tchouaméni"]], [[21, "Brahim Díaz"], [5, "J. Bellingham"], [7, "Vinícius Júnior"]], [[10, "Kylian Mbappé"]]] },
+         { f: "5-3-2", dt: "Quique Sánchez Flores", xi: [[[1, "Sivera"]], [[7, "Ángel Pérez"], [14, "N. Tenaglia"], [16, "V. Koski"], [17, "Jonny"], [21, "A. Rebbach"]], [[19, "Pablo Ibáñez"], [8, "Antonio Blanco"], [4, "Denis Suárez"]], [[11, "Toni Martínez"], [9, "M. Díaz"]]] }] },
+  final: { e: "final", L: eq("LEV", "Levante", "#c8142f", "#000000", 16, "PEEPP"), V: eq("RAC", "Racing", "#ffffff", "#3b6c1a", 6, "GGGPG"),
+    gl: 1, gv: 3, est: "Estadio Ciudad de Valencia", c: "Valencia", tuyo: [1, 2], oi: 0,
+    ev: [["25'", 1, "am", "Pedro Felipe", ""], ["42'", 0, "gol", "Iván Romero", "Asistencia de Oriol Rey"], ["57'", 0, "am", "Reque", ""], ["66'", 1, "gol", "Pablo García", "Asistencia de André Almeida"], ["74'", 1, "am", "Iker Luque", ""], ["81'", 1, "gol", "Yassir Zabiri", "Asistencia de Iñigo Vicente"], ["90+3'", 0, "am", "Jon Ander Olasagasti", ""], ["90+5'", 1, "gol", "Pablo García", "Asistencia de Jorge Salinas"]],
+    st: [["Posesión", 56, 44, "%"], ["Tiros", 23, 15], ["A puerta", 3, 8], ["Goles esperados", 1.42, 1.81], ["Pases", 447, 363], ["Tiros de esquina", 9, 5]],
+    al: [{ f: "4-3-3", dt: "Luís Castro", xi: [[[13, "M. Ryan"]], [[29, "Nacho Pérez"], [2, "A. Mandi"], [4, "Dela"], [33, "M. Santos"]], [[8, "J. A. Olasagasti"], [20, "Oriol Rey"], [6, "Reque"]], [[17, "Víctor García"], [9, "Iván Romero"], [24, "T. Fernández"]]] },
+         { f: "4-2-3-1", dt: "José Alberto López", xi: [[[13, "J. Agirrezabala"]], [[5, "Pablo Ramón"], [22, "Pedro Felipe"], [24, "J. Belocian"], [17, "Jorge Salinas"]], [[18, "M. Prati"], [23, "Iván Martín"]], [[19, "Iker Luque"], [20, "Sergio Canales"], [10, "Iñigo Vicente"]], [[21, "M. Zabiri"]]] }] },
+};
+const OTROS = [
+  { n: "Pronos23", ia: true, adn: 0, m: { 6: [1, 3], 4: [3, 0], 0: [1, 1] } },
+  { n: "lachiva_gdl", adn: 3, m: { 6: [0, 2], 4: [2, 1], 0: [0, 2] } },
+  { n: "memo.ochoa13", adn: 5, m: { 6: [1, 2], 4: [1, 1], 0: [2, 1] } },
+  { n: "sofi_rmz", adn: 7, m: { 6: [0, 4], 4: [4, 0], 0: [1, 3] } },
+];
+const S = { estado: "vivo", pestana: "tuyo", alto: "corta" };
+
+let serie = 0;
+const JERSEY = "M11 4L3.5 8l2.7 6.3 3.3-1.3V28h13V13l3.3 1.3L28.5 8 21 4c-.9 2.1-2.7 3.1-5 3.1S11.9 6.1 11 4z";
+const MANGAS = "M3.5 8l2.7 6.3 3.3-1.3V8.2L11 4zM28.5 8l-2.7 6.3-3.3-1.3V8.2L21 4z";
+function prenda(c1, c2, t = 22) {
+  const id = "j" + serie++;
+  return `<svg width="${t}" height="${t}" viewBox="0 0 32 32" aria-hidden="true" style="flex:none"><defs><clipPath id="${id}"><path d="${JERSEY}"/></clipPath></defs><g clip-path="url(#${id})"><rect width="32" height="32" fill="${c1}"/><path d="${MANGAS}" fill="${c2}"/></g><path d="${JERSEY}" fill="none" stroke="rgba(10,0,20,.28)" stroke-width="1"/></svg>`;
+}
+const pr = (t, n) => prenda(t.c1, t.c2, n);
+const TONOS = ["#D8FF5E", "#EF3093", "#5CB0FF", "#FFB23E", "#8E7CFF", "#3ED6A6", "#FF7A6B", "#1F86EA"];
+function blob(adn, t = 22) {
+  if (adn === 0) return `<svg width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12.5" rx="5" fill="#D8FF5E" stroke="#0C0B12" stroke-width="1.3"/><circle cx="9" cy="13.5" r="1.5" fill="#0C0B12"/><circle cx="15" cy="13.5" r="1.5" fill="#0C0B12"/><path d="M12 7.5V5" stroke="#0C0B12" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="3.8" r="1.7" fill="#EF3093"/></svg>`;
+  return `<svg width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c4.7 0 8 3 8 7.6 0 5.2-3.2 9.4-8 9.4s-8-4.2-8-9.4c0-4.6 3.3-7.6 8-7.6z" fill="${TONOS[adn % TONOS.length]}" stroke="#0C0B12" stroke-width="1.3"/><circle cx="9.3" cy="11" r="1.35" fill="#0C0B12"/><circle cx="14.7" cy="11" r="1.35" fill="#0C0B12"/><path d="M9.8 14.8c1.3 1 3.1 1 4.4 0" fill="none" stroke="#0C0B12" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+}
+/* +1 goles del local, +1 goles del visitante, +1 resultado. Máximo 3. */
+function puntos(par, m) {
+  const [a, b] = par;
+  if (a == null || b == null || m.gl == null) return null;
+  const l = a === m.gl ? 1 : 0, v = b === m.gv ? 1 : 0, r = Math.sign(a - b) === Math.sign(m.gl - m.gv) ? 1 : 0;
+  return { l, v, r, t: l + v + r };
+}
+const chip = (n) => `<span class="pts p${n}">+${n}</span>`;
+const txt = (v) => (v == null ? "–" : v);
+const m = () => M[S.estado];
+
+function caja(k) {
+  const x = m(), v = x.tuyo[k];
+  if (x.e !== "abierto") return `<span class="caja num fija">${txt(v)}</span>`;
+  return `<button type="button" class="caja num ${v == null ? "vacia" : ""}" data-caja="${k}" aria-label="Goles de ${k ? x.V.n : x.L.n}: ${v == null ? "sin llenar" : v}. Toca para sumar uno.">${v == null ? "" : v}</button>`;
+}
+const B = {
+  duelo() {
+    const x = m();
+    const centro = x.e === "abierto" ? `<span class="num hora">${x.hora}</span><small>${x.dia} nov</small>`
+      : `<span class="num">${x.gl}–${x.gv}</span>${x.e === "vivo" ? `<span class="late"><i></i>${x.min}</span>` : `<small>Final</small>`}`;
+    return `<div class="duelo"><div>${pr(x.L, 44)}<b>${x.L.n}</b><small>${x.L.pos}.º</small></div><div class="centro">${centro}</div><div>${pr(x.V, 44)}<b>${x.V.n}</b><small>${x.V.pos}.º</small></div></div>`;
+  },
+  tuyo() {
+    const x = m(), pt = puntos(x.tuyo, x), ab = x.e === "abierto";
+    const marca = (ok, rot) => `<div class="${ok ? "si" : x.e === "final" ? "" : "duda"}"><b>${ok ? "+1" : x.e === "final" ? "0" : "·"}</b>${rot}</div>`;
+    return `<div class="bloque" data-b="tuyo"><h4>Tu marcador${ab ? `<span class="cierre"><i></i>Cierra en ${x.cierra}</span>` : pt ? chip(pt.t) : ""}</h4>
+      <div class="tuyo">${pr(x.L, 20)}${caja(0)}<span class="guion">–</span>${caja(1)}${pr(x.V, 20)}</div>
+      ${!ab && pt ? `<div class="tres-pts">${marca(pt.l, `Goles ${x.L.ab}`)}${marca(pt.r, "Resultado")}${marca(pt.v, `Goles ${x.V.ab}`)}</div>` : ""}</div>`;
+  },
+  evento(e, corto) {
+    const x = m(), t = e[1] ? x.V : x.L, ic = e[2] === "cam" ? "⇄" : "";
+    return `<div class="${corto ? "ultimo" : "ev"}"><span class="ev-m">${e[0]}</span><span class="ev-i ${e[2]}">${ic}</span><span class="ev-t"><b>${e[3]}</b>${e[4] ? `<small>${e[4]}</small>` : ""}</span>${corto ? "" : `<span class="eq-ab">${pr(t, 16)}${t.ab}</span>`}</div>`;
+  },
+  eventos() {
+    const x = m();
+    if (!x.ev.length) return "";
+    const lista = x.ev.slice().reverse();
+    return `<div class="bloque" data-b="eventos"><h4>Eventos<span>${x.e === "vivo" ? "lo último arriba" : `${x.ev.filter((e) => e[2] === "gol").length} goles`}</span></h4><div>${lista.map((e) => B.evento(e)).join("")}</div></div>`;
+  },
+  stats() {
+    const x = m();
+    if (!x.st) return "";
+    return `<div class="bloque" data-b="stats"><h4>Estadísticas<span>${x.L.ab} · ${x.V.ab}</span></h4><div class="est">${x.st.map(([r, a, b, u = ""]) => {
+      const tot = a + b || 1;
+      return `<div class="est-f"><b>${a}${u}</b><div class="est-m"><span>${r}</span><div class="est-b"><i><em class="${a > b ? "mas" : ""}" style="width:${(a / tot) * 100}%"></em></i><i><em class="${b > a ? "mas" : ""}" style="width:${(b / tot) * 100}%"></em></i></div></div><b>${b}${u}</b></div>`;
+    }).join("")}</div></div>`;
+  },
+  aline() {
+    const x = m();
+    if (!x.al) return `<div class="bloque" data-b="aline"><h4>Alineaciones</h4><div class="candado"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Aún no se publican. Suelen salir poco antes del inicio (${x.dia}, ${x.hora}).</span></div></div>`;
+    const col = (t, a) => `<div class="once-c"><div class="once-cab">${pr(t, 18)}${t.ab}<span>${a.f}</span></div>${a.xi.map((linea, i) => linea.map(([n, j], k) => `<div class="once-j ${i && !k ? "linea" : ""}"><i>${n}</i><span>${j}</span></div>`).join("")).join("")}<div class="once-dt">DT ${a.dt}</div></div>`;
+    return `<div class="bloque" data-b="aline"><h4>Alineaciones<span>titulares</span></h4><div class="once">${col(x.L, x.al[0])}${col(x.V, x.al[1])}</div></div>`;
+  },
+  forma() {
+    const x = m(), racha = (f) => `<div>${f.split("").map((c) => `<i class="${c}">${c}</i>`).join("")}</div>`;
+    return `<div class="bloque" data-b="forma"><h4>Últimos cinco<span>el más reciente primero</span></h4><div class="forma"><span>${x.L.n}</span>${racha(x.L.f)}<span>${x.V.n}</span>${racha(x.V.f)}</div></div>`;
+  },
+  h2h() {
+    const x = m();
+    if (!x.h2h) return "";
+    const gana = x.h2h.filter(([, l, a, b]) => (l === "BAR" ? a > b : b > a)).length;
+    return `<div class="bloque" data-b="h2h"><h4>Entre ellos<span>Barcelona ganó ${gana} de ${x.h2h.length}</span></h4><div>${x.h2h.map(([y, l, a, b, v]) => `<div class="h2h"><i>${y}</i><span class="${a > b ? "gano" : "perdio"}">${l}</span><b class="num">${a}–${b}</b><span class="${b > a ? "gano" : "perdio"}">${v}</span></div>`).join("")}</div></div>`;
+  },
+  otros() {
+    const x = m();
+    if (x.e === "abierto") return `<div class="bloque" data-b="otros"><h4>Pronos y tus amigos</h4><div class="candado"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Ya llenaron 4. Sus marcadores se abren el ${x.dia} a las ${x.hora}.</span></div></div>`;
+    const rep = [0, 0, 0];
+    OTROS.map((o) => o.m[x.oi]).concat([x.tuyo]).forEach(([a, b]) => rep[1 - Math.sign(a - b)]++);
+    const pc = rep.map((n) => Math.round((n / 5) * 100)), col = ["var(--azul)", "var(--tinta-3)", "var(--magenta)"];
+    return `<div class="bloque" data-b="otros"><h4>Pronos y tus amigos</h4><div class="otros">${OTROS.map((o) => { const q = puntos(o.m[x.oi], x); return `<div class="otro">${blob(o.adn)}<b>${o.n}${o.ia ? `<span class="ia">IA</span>` : ""}</b><span class="num">${o.m[x.oi][0]}–${o.m[x.oi][1]}</span>${q ? chip(q.t) : ""}</div>`; }).join("")}</div>
+      <div class="reparto">${pc.map((p, i) => (p ? `<span style="flex:${p};background:${col[i]}">${p}%</span>` : "")).join("")}</div>
+      <div class="reparto-pie"><span>Gana ${x.L.ab}</span><span>Empate</span><span>Gana ${x.V.ab}</span></div></div>`;
+  },
+  sede() { const x = m(); return `<div class="sede"><b>${x.est}</b> · ${x.c}</div>`; },
+};
+const ORDEN = {
+  abierto: ["tuyo", "forma", "h2h", "otros", "aline", "sede"],
+  vivo: ["tuyo", "eventos", "stats", "otros", "aline", "forma", "sede"],
+  final: ["tuyo", "otros", "eventos", "stats", "aline", "sede"],
+};
+const ROT = { tuyo: "Tu marcador", eventos: "Eventos", stats: "Estadísticas", otros: "Pronósticos", aline: "Alineaciones", forma: "Últimos cinco", h2h: "Entre ellos" };
+const bloques = (lista) => lista.map((k) => B[k]()).join("");
+
+/* La jornada que queda detrás de la hoja. */
+const NAV = `<div class="vidrio nav"><div class="pest"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="14" rx="4.5" fill="#5F5C6B" opacity=".2"/><path d="M10 9.7v5.6c0 .5.56.8.98.52l4.2-2.8a.62.62 0 0 0 0-1.04l-4.2-2.8a.63.63 0 0 0-.98.52z" fill="#5F5C6B"/></svg>En vivo</div><div class="pest"><svg viewBox="0 0 24 24"><circle cx="5" cy="6.5" r="2.1" fill="#EF3093"/><rect x="9" y="4.9" width="12" height="3.2" rx="1.6" fill="#5F5C6B"/><circle cx="5" cy="12" r="2.1" fill="#5F5C6B"/><rect x="9" y="10.4" width="9" height="3.2" rx="1.6" fill="#5F5C6B"/></svg>Grupos</div><div class="pest centro"><span class="sello">23</span></div><div class="pest"><svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="8.5" width="15" height="10.5" rx="4.5" stroke="#5F5C6B" stroke-width="1.8"/><circle cx="9.5" cy="13.5" r="1.25" fill="#5F5C6B"/><circle cx="14.5" cy="13.5" r="1.25" fill="#5F5C6B"/></svg>Pronos</div><div class="pest"><svg viewBox="0 0 24 24"><path d="M12 4c4.4 0 7.5 2.8 7.5 7.2 0 4.900-3 8.800-7.5 8.800s-7.5-3.900-7.5-8.800C4.500 6.800 7.600 4 12 4z" fill="#5F5C6B" opacity=".2"/><circle cx="9.5" cy="11.3" r="1.35" fill="#5F5C6B"/><circle cx="14.5" cy="11.3" r="1.35" fill="#5F5C6B"/></svg>Yo</div></div>`;
+function fondo() {
+  const cel = (x, pie) => `<div class="vidrio cel"><div class="eq"><span>${pr(x.L)}${x.L.ab}</span><span class="caja num ${x.e === "vivo" ? "vivo" : x.e === "final" ? "real" : "fija"}">${txt(x.e === "abierto" ? x.tuyo[0] : x.gl)}</span></div><div class="eq"><span>${pr(x.V)}${x.V.ab}</span><span class="caja num ${x.e === "vivo" ? "vivo" : x.e === "final" ? "real" : "fija"}">${txt(x.e === "abierto" ? x.tuyo[1] : x.gv)}</span></div><div class="cel-pie"><span>${pie}</span></div></div>`;
+  return `<div class="pant" aria-hidden="true"><div class="vidrio liga"><div class="aro" style="background:conic-gradient(var(--magenta) 0 70%, var(--velo) 70% 100%)"><b class="num">7<small>de 10</small></b></div><div><h3>LaLiga</h3><div class="liga-pie"><span class="cierre"><i></i>Cierra en 20 h</span><span class="tenue" style="font-size:11.5px"><b class="num" style="color:var(--tinta);font-size:14px">4</b> pts · 7.º en México</span></div></div></div>
+    <div class="jornadas"><button type="button" tabindex="-1">J12</button><button type="button" tabindex="-1">J13</button><button type="button" tabindex="-1" aria-current="true">Jornada 14</button><button type="button" tabindex="-1">J15</button><button type="button" tabindex="-1">J16</button></div>
+    <div class="rej">${cel(M.final, "Tú 1–2")}${cel(M.vivo, "46'")}${cel(M.abierto, "dom 29 · 09:15")}${cel(M.final, "Tú 1–2")}</div></div>${NAV}<div class="cortina"></div>`;
+}
+const asa = `<div class="asa"></div>`;
+
+function varA() {
+  const x = m();
+  const partes = { tuyo: ["tuyo", "otros", "sede"], partido: x.e === "abierto" ? ["forma", "h2h"] : ["eventos", "stats", "forma"], aline: ["aline"] }[S.pestana];
+  const tabs = [["tuyo", "Tu marcador"], ["partido", x.e === "abierto" ? "Previa" : "Partido"], ["aline", "Alineaciones"]];
+  return fondo() + `<div class="hoja fija" role="dialog" aria-label="Ficha del partido">${asa}${B.duelo()}<div class="pildoras">${tabs.map(([k, r]) => `<button type="button" data-pestana="${k}" aria-pressed="${k === S.pestana}">${r}</button>`).join("")}</div>${bloques(partes)}</div>`;
+}
+function varB() {
+  const o = ORDEN[S.estado];
+  return fondo() + `<div class="hoja larga" role="dialog" aria-label="Ficha del partido">${asa}${B.duelo()}<div class="indice-hoja">${o.filter((k) => ROT[k]).map((k) => `<button type="button" data-ir="${k}">${ROT[k]}</button>`).join("")}</div>${bloques(o)}</div>`;
+}
+function varC() {
+  const x = m(), larga = S.alto === "larga", ult = x.ev[x.ev.length - 1];
+  const flecha = `<svg viewBox="0 0 12 12"><path d="${larga ? "M2 4l4 4 4-4" : "M2 8l4-4 4 4"}"/></svg>`;
+  const boton = `<button type="button" class="estirar" data-alto="${larga ? "corta" : "larga"}">${flecha}${larga ? "Menos" : x.e === "abierto" ? "Previa y alineaciones" : "Partido completo"}</button>`;
+  const corto = B.tuyo() + (ult ? `<div class="bloque"><h4>${x.e === "vivo" ? "Lo último" : "Último evento"}</h4>${B.evento(ult, true)}</div>` : B.forma());
+  return fondo() + `<div class="hoja ${S.alto}" role="dialog" aria-label="Ficha del partido">${asa}${B.duelo()}${larga ? boton + bloques(ORDEN[S.estado]) : corto + boton}</div>`;
+}
+
+const VISTAS = { "v-a": varA, "v-b": varB, "v-c": varC };
+function pintar(arriba) {
+  for (const [id, f] of Object.entries(VISTAS)) {
+    const el = document.getElementById(id), y = arriba ? 0 : (el.querySelector(".hoja")?.scrollTop ?? 0);
+    el.innerHTML = f();
+    el.querySelector(".hoja").scrollTop = y;
+  }
+  document.querySelectorAll("[data-estado]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.estado === S.estado));
+}
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("button");
+  if (!b) return;
+  const d = b.dataset;
+  let arriba = false;
+  if (d.caja) { const k = Number(d.caja), v = m().tuyo[k]; m().tuyo[k] = v == null ? 0 : v >= 9 ? null : v + 1; }
+  else if (d.estado) { S.estado = d.estado; arriba = true; }
+  else if (d.pestana) S.pestana = d.pestana;
+  else if (d.alto) { S.alto = d.alto; arriba = true; }
+  else if (d.ir) {
+    const hoja = b.closest(".hoja"), destino = hoja.querySelector(`[data-b="${d.ir}"]`);
+    if (destino) hoja.scrollTo({ top: destino.offsetTop - 48, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    return;
+  } else return;
+  pintar(arriba);
+});
+pintar(true);
+</script>
