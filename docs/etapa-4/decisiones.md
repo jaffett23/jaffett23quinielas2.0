@@ -63,3 +63,26 @@ Implementado en `apps/movil/src/app/(app)/index.tsx` y `src/home/`, con los dato
 
 Pendiente: el conteo de «en pie» es por país; el brief lo pide por grupo favorito, y se
 cambia cuando existan los grupos. Tocar una liga aún no abre nada: es la siguiente pantalla.
+
+## Pantalla 3 · Dentro de una liga (validada el 28 de noviembre de 2026)
+
+Artefacto: `04-liga.html`. Variantes elegidas: **jornada A (Rejilla)**, **ficha A (Hoja
+flotante)** y **tabla A (Podio)**.
+
+| Pantalla | Decisión |
+|---|---|
+| Jornada | Recuadro de la liga con anillo, barra de jornadas, pestañas Partidos · Tabla y los partidos de dos en dos por día. Terminado: marcador real, «Tú x–y» y puntos. En juego: marcador en magenta y minuto |
+| Ficha | Hoja flotante sobre la jornada: tu marcador, desglose de puntos, últimos cinco, y los pronósticos de Pronos y amigos desde el cierre |
+| Tabla | Podio de tres con Blobatar, lista densa debajo y tu fila fija al pie; ámbitos México · Amigos · Grupos |
+
+### Pendiente de decidir: el detalle del partido en la ficha
+
+Comprobado contra API-Sports el 28 de noviembre de 2026 (plan Pro):
+
+- Futbol, las cinco ligas: eventos (goles, tarjetas, cambios, VAR), alineaciones con
+  formación y técnico, estadísticas del partido (posesión, tiros, xG, pases) y por jugador.
+  Todo llega en UNA petición (`/fixtures?id=`). En la previa viene vacío: las alineaciones
+  aparecen poco antes del inicio. Lesionados: en las cuatro europeas, no en la Liga MX.
+- NFL: anotaciones con cuarto, reloj y descripción, estadísticas por equipo y por jugador.
+  No hay alineaciones.
+- No hay narración minuto a minuto en texto: lo que existe es la lista de eventos.
