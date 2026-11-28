@@ -19,9 +19,12 @@ export function avisoDeAuth(fallo: Fallo): ClaveAviso {
 
 export function avisoDePerfil(fallo: Fallo): ClaveAviso {
   const mensaje = fallo?.message ?? "";
+  // En desarrollo, el detalle va a la consola: «Algo falló» solo no dice qué.
+  if (__DEV__) console.warn("crear_perfil", fallo);
   if (mensaje.includes("menor_de_edad")) return "menorDeEdad";
   if (mensaje.includes("pais_no_disponible")) return "faltaPais";
   if (fallo?.code === "23505") return "usuarioOcupado";
   if (fallo?.code === "23514") return "usuarioInvalido";
+  if (/fetch|network|lock/i.test(mensaje)) return "sinConexion";
   return "algoFallo";
 }
