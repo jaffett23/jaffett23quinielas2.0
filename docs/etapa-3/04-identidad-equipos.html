@@ -364,10 +364,16 @@ const FORMA_CASCO = "M4.500 18.500C4.500 10 10.500 5 17.500 5c6 0 10.200 4.300 1
 const FORMA_ESCUDO = "M16 3l11 3.500V15c0 6.500-4.500 11.500-11 14-6.500-2.500-11-7.500-11-14V6.500z";
 const FORMA_BALON = "M2.500 16C7.500 6.500 24.500 6.500 29.500 16 24.500 25.500 7.500 25.500 2.500 16z";
 
+// El casco que eligió Braulio (variante angular), en docs/etapa-3/recursos/casco.svg.
+const CASCO = {
+  shell: "M 4.2 19.6 L 3.4 15.2 C 3.1 12.2 4.6 9.0 7.8 7.1 C 10.0 5.8 12.6 5.4 15.2 5.6 C 19.2 5.9 22.1 8.0 23.6 11.4 C 23.9 12.0 23.5 12.7 22.8 12.8 L 19.4 13.3 C 18.7 13.4 18.2 14.0 18.2 14.7 L 18.0 17.5 C 18.0 18.2 18.5 18.8 19.2 19.0 L 22.4 19.8 C 23.1 20.0 23.5 20.6 23.3 21.3 L 22.4 24.4 C 22.0 25.6 20.9 26.3 19.6 26.3 L 14.6 26.3 C 13.2 26.3 12.0 25.6 11.3 24.4 L 9.8 21.9 C 9.4 21.2 8.7 20.8 7.9 20.8 L 5.4 20.7 C 4.7 20.7 4.3 20.2 4.2 19.6 Z",
+  stripe: "M 4.2 19.6 L 3.4 15.2 C 3.1 12.2 4.6 9.0 7.8 7.1 C 10.0 5.8 12.6 5.4 15.2 5.6 C 19.2 5.9 22.1 8.0 23.6 11.4 C 23.9 12.0 23.5 12.7 22.8 12.8 L 21.0 13.1 C 19.8 9.9 17.6 8.3 14.9 8.1 C 11.2 7.9 7.8 9.6 6.4 13.0 C 5.8 14.5 5.8 16.0 6.1 17.7 L 6.7 20.7 L 5.4 20.7 C 4.7 20.7 4.3 20.2 4.2 19.6 Z",
+  facemask: "M 18.8 15.3 H 26.8 C 27.7 15.3 28.2 16.0 28.0 16.9 L 26.8 23.3 C 26.6 24.0 26.0 24.5 25.2 24.5 H 20.6 M 21.4 19.9 H 27.4"
+};
 const CONCEPTOS = {
   prenda: ([, c1, c2, pat, dep]) => {
     const id = "c" + serie++;
-    if (dep === "a") return `<svg viewBox="0 0 32 32"><path d="${FORMA_CASCO}" fill="${c1}"${borde(c1)}/><path d="M9 9.200c2.300-2.400 5.300-3.700 8.800-3.700" stroke="${c2}" stroke-width="2.600" fill="none" stroke-linecap="round"/><path d="M20.500 17.500h8M21 21h6.800M28 16v7.500M24.500 17.500v5.500M20.500 23.500h7.500" stroke="${claro(c2) ? "#6B6B76" : c2}" stroke-width="1.500" fill="none" stroke-linecap="round"/><circle cx="12.500" cy="16.500" r="1.600" fill="${c2}"/></svg>`;
+    if (dep === "a") return `<svg viewBox="0 0 32 32"><path d="${CASCO.shell}" fill="${c1}"/><path d="${CASCO.stripe}" fill="${c2}"/><circle cx="14.200" cy="20.200" r="1.350" fill="${c2}"/><path d="${CASCO.shell}" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="1" stroke-linejoin="round"/><path d="${CASCO.facemask}" fill="none" stroke="#6B6B76" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     const cuerpo = pat === "liso"
       ? `<path d="${FORMA_JERSEY}" fill="${c1}"/><path d="M3.500 8l2.700 6.300 3.300-1.300V8.200L11 4zM28.500 8l-2.700 6.300-3.300-1.300V8.200L21 4z" fill="${c2}"/>`
       : `<clipPath id="${id}"><path d="${FORMA_JERSEY}"/></clipPath><g clip-path="url(#${id})"><rect width="32" height="32" fill="${c1}"/>${patron(pat, c2)}</g>`;
@@ -391,7 +397,7 @@ const CONCEPTOS = {
 
 const FICHAS = [
   { clave: "prenda", letra: "A", nombre: "Prenda", idea: "Jersey para el futbol y casco para la NFL, con los colores y el patrón del equipo.",
-    rasgos: [["A favor", "Se entiende el deporte sin leer. Es lo que la gente ya asocia con su equipo."], ["En contra", "Dos siluetas distintas que mantener; el casco pierde detalle por debajo de 20 px."]] },
+    rasgos: [["A favor", "Se entiende el deporte sin leer. Es lo que la gente ya asocia con su equipo."], ["En contra", "Dos siluetas distintas que mantener."], ["Casco", "Ya es el que elegiste, la variante angular."]] },
   { clave: "escudo", letra: "B", nombre: "Emblema", idea: "Un escudo con campos de color para el futbol y un balón ovalado para la NFL.",
     rasgos: [["A favor", "La forma más compacta y limpia; aguanta tamaños muy pequeños."], ["En contra", "Es la más abstracta: dos equipos con colores parecidos se confunden más."]] },
   { clave: "monograma", letra: "C", nombre: "Monograma", idea: "La abreviatura dentro de una ficha con los colores del equipo.",
