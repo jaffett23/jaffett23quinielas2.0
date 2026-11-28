@@ -11,12 +11,18 @@ Artefacto: `01-acceso.html`. Variante elegida: **B, Pasos**.
 | Estructura | El 23 en el tercio superior; una hoja de vidrio en los dos tercios de abajo |
 | Entrar | Correo, contraseña con ojo, «Recuperar contraseña», botón y Google / Apple |
 | Sesión | Siempre se guarda en el aparato. No hay interruptor de «mantener sesión» |
-| Registro | Tres pasos: cuenta (correo, contraseña, usuario), datos (fecha, país, términos) y avisos (correos, notificaciones) |
+| Registro | Cuatro pasos: cuenta (correo y contraseña), código del correo, datos (usuario, fecha, país, términos) y avisos. El correo se confirma antes de pedir lo demás (cambio pedido por Braulio el 28 de noviembre) |
 | Mayoría de edad | Se calcula con la fecha de nacimiento. No hay casilla |
 | Tras Google o Apple | Paso obligatorio con usuario, fecha de nacimiento, país y términos |
 
 Implementado en `apps/movil/src/app/acceso.tsx` y `completar.tsx`, con la conexión real
 a Supabase. Las validaciones viven en `packages/reglas/src/registro.ts`, con pruebas.
+
+### Código del correo
+
+Se aceptan códigos de 6 a 8 dígitos, porque el largo lo decide la configuración de
+Supabase. Hay botón para reenviarlo. Desde el código se puede volver a corregir el correo;
+desde los datos ya no, porque la cuenta existe.
 
 ### Recuperar contraseña
 

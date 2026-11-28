@@ -2,7 +2,8 @@
  * JAFFETT23 · Acceso · variante «Pasos»
  * ---------------------------------------------------------------------------
  * Un tercio arriba para el 23, dos tercios abajo para entrar o registrarse.
- * El registro va en tres pasos que caben sin deslizar: cuenta, datos y avisos.
+ * El registro va en cuatro pasos que caben sin deslizar: cuenta, código del
+ * correo, datos y avisos. El correo se confirma antes de pedir lo demás.
  * La sesión se guarda siempre; la mayoría de edad sale de la fecha de nacimiento.
  */
 import { componerFecha, contrasenaValida, correoValido, type PartesFecha, usuarioSugerido, usuarioValido, validarNacimiento } from "@jaffett23/reglas";
@@ -13,7 +14,7 @@ import Animated, { FadeInDown, useAnimatedStyle, useReducedMotion, useSharedValu
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
 import { Logo23, TIEMPOS_LOGO } from "@/marca/Logo23";
-import { cambiarContrasena, confirmarCodigo, crearPerfil, entrar, entrarCon, hoyLocal, recuperar, registrar } from "@/sesion/acciones";
+import { cambiarContrasena, confirmarCodigo, crearPerfil, entrar, entrarCon, hoyLocal, recuperar, reenviarCodigo, registrar } from "@/sesion/acciones";
 import { useSesion } from "@/sesion/Sesion";
 import { asentar, color, fuente, radio } from "@/tema";
 import { t, type ClaveAviso } from "@/textos";
@@ -29,7 +30,10 @@ import { Vidrio } from "@/ui/Vidrio";
 
 type Modo = "entrar" | "registro";
 const MODOS = [["entrar", t.acceso.entrar], ["registro", t.acceso.registrarse]] as const satisfies readonly [Modo, string][];
-const PASOS = 3;
+const PASOS = 4;
+/** Supabase puede mandar códigos de 6 a 8 dígitos según su configuración. */
+const CODIGO_MIN = 6;
+const CODIGO_MAX = 8;
 
 export default function Acceso() {
   const { estado, recargarPerfil } = useSesion();
@@ -38,7 +42,6 @@ export default function Acceso() {
 
   const [modo, setModo] = useState<Modo>("entrar");
   const [paso, setPaso] = useState(1);
-  const [faltaCodigo, setFaltaCodigo] = useState(false);
   const [recuperando, setRecuperando] = useState(false);
   const [nueva, setNueva] = useState("");
   const [ocupado, setOcupado] = useState(false);
@@ -61,11 +64,12 @@ export default function Acceso() {
   const estiloPanel = useAnimatedStyle(() => ({ opacity: Math.min(1, sube.value * 1.4), transform: [{ translateY: (1 - sube.value) * 40 }] }));
 
   if (estado === "listo") return <Redirect href="/" />;
-  if (estado === "sin_perfil" && !ocupado) return <Redirect href="/completar" />;
+  // Con el correo ya confirmado, el registro sigue aquí; fuera del registro, el perfil se completa aparte.
+  if (estado === "sin_perfil" && !ocupado && !(modo === "registro" && paso >= 3)) return <Redirect href="/completar" />;
 
   const falla = (clave: ClaveAviso, campos: string[] = []) => { setAviso({ clave, tono: "error" }); setMalos(campos); return false; };
   const limpia = () => { setAviso(null); setMalos([]); };
-  const cambiarModo = (m: Modo) => { setModo(m); setPaso(1); setFaltaCodigo(false); setRecuperando(false); setCodigo(""); limpia(); };
+  const cambiarModo = (m: Modo) => { setModo(m); setPaso(1); setRecuperando(false); setCodigo(""); limpia(); };
 
   const cuentaValida = () => {
     if (!correoValido(correo)) return falla("correoInvalido", ["correo"]);
@@ -88,35 +92,46 @@ export default function Acceso() {
     if (fallo) falla(fallo);
   };
 
-  const alSiguiente = () => {
-    if (paso === 1) {
-      if (!cuentaValida()) return;
-      if (!usuarioValido(usuario)) return void falla("usuarioInvalido", ["usuario"]);
-    }
-    if (paso === 2 && !datosValidos()) return;
-    limpia(); setPaso((p) => Math.min(PASOS, p + 1));
-  };
-
-  const terminarPerfil = async () => {
-    const fallo = await crearPerfil({ usuario, pais: pais?.codigo ?? "", fechaNacimiento: componerFecha(fecha) ?? "", aceptaCorreos: correos, aceptaAvisos: avisos });
-    if (fallo) { setOcupado(false); falla(fallo, fallo === "usuarioOcupado" ? ["usuario"] : []); if (fallo === "usuarioOcupado") setPaso(1); return; }
-    await recargarPerfil();
-    setOcupado(false);
-  };
-
-  const alRegistrarse = async () => {
+  // Paso 1: la cuenta se crea en cuanto el correo y la contraseña son válidos.
+  const alCrearCuenta = async () => {
+    if (!cuentaValida()) return;
     limpia(); setOcupado(true);
     const resultado = await registrar(correo, contrasena);
-    if ("aviso" in resultado) { setOcupado(false); falla(resultado.aviso, resultado.aviso === "yaRegistrado" ? ["correo"] : []); if (resultado.aviso === "yaRegistrado") setPaso(1); return; }
-    if (resultado.faltaCodigo) { setOcupado(false); setFaltaCodigo(true); setAviso({ clave: "codigoEnviado", tono: "info" }); return; }
-    await terminarPerfil();
+    setOcupado(false);
+    if ("aviso" in resultado) return void falla(resultado.aviso, resultado.aviso === "yaRegistrado" ? ["correo"] : []);
+    setCodigo("");
+    if (resultado.faltaCodigo) { setPaso(2); setAviso({ clave: "codigoEnviado", tono: "info" }); }
+    else setPaso(3);
+    if (!usuario) setUsuario(usuarioSugerido(correo));
   };
 
+  // Paso 2: el código del correo.
   const alConfirmar = async () => {
     limpia(); setOcupado(true);
     const fallo = await confirmarCodigo(correo, codigo);
-    if (fallo) { setOcupado(false); falla(fallo, ["codigo"]); return; }
-    await terminarPerfil();
+    setOcupado(false);
+    if (fallo) return void falla(fallo, ["codigo"]);
+    setPaso(3);
+  };
+  const alReenviar = async () => {
+    const fallo = await reenviarCodigo(correo);
+    if (fallo) falla(fallo); else { setCodigo(""); setMalos([]); setAviso({ clave: "codigoEnviado", tono: "info" }); }
+  };
+
+  // Paso 3: usuario y datos.
+  const alSiguiente = () => {
+    if (!usuarioValido(usuario)) return void falla("usuarioInvalido", ["usuario"]);
+    if (!datosValidos()) return;
+    limpia(); setPaso(4);
+  };
+
+  // Paso 4: avisos, y el perfil se crea.
+  const alRegistrarse = async () => {
+    limpia(); setOcupado(true);
+    const fallo = await crearPerfil({ usuario, pais: pais?.codigo ?? "", fechaNacimiento: componerFecha(fecha) ?? "", aceptaCorreos: correos, aceptaAvisos: avisos });
+    if (fallo) { setOcupado(false); falla(fallo, fallo === "usuarioOcupado" ? ["usuario"] : []); if (fallo === "usuarioOcupado") setPaso(3); return; }
+    await recargarPerfil();
+    setOcupado(false);
   };
 
   const alRecuperar = async () => {
@@ -156,10 +171,10 @@ export default function Acceso() {
   if (modo === "entrar" && recuperando) {
     cuerpo = (
       <>
-        <Campo centrado placeholder={t.acceso.codigo} value={codigo} error={malos.includes("codigo")} keyboardType="number-pad" maxLength={6} textContentType="oneTimeCode" autoComplete="one-time-code" onChangeText={(x) => setCodigo(x.replace(/\D/g, ""))} testID="codigo" />
+        <Campo centrado placeholder={t.acceso.codigo} value={codigo} error={malos.includes("codigo")} keyboardType="number-pad" maxLength={CODIGO_MAX} textContentType="oneTimeCode" autoComplete="one-time-code" onChangeText={(x) => setCodigo(x.replace(/\D/g, ""))} testID="codigo" />
         <Campo clave placeholder={t.acceso.nuevaContrasena} value={nueva} error={malos.includes("nueva")} onChangeText={setNueva} autoComplete="new-password" textContentType="newPassword" testID="nueva" />
         <LineaAviso aviso={aviso} />
-        <Boton texto={t.acceso.cambiar} alPulsar={() => void alCambiar()} ocupado={ocupado} deshabilitado={codigo.length !== 6} testID="cambiar" />
+        <Boton texto={t.acceso.cambiar} alPulsar={() => void alCambiar()} ocupado={ocupado} deshabilitado={codigo.length < CODIGO_MIN} testID="cambiar" />
         <View style={e.centro}><Pressable onPress={() => { setRecuperando(false); limpia(); }} hitSlop={8} accessibilityRole="button" testID="volver"><Text style={e.enlace}>{t.acceso.volver}</Text></Pressable></View>
       </>
     );
@@ -173,19 +188,13 @@ export default function Acceso() {
         {proveedores}
       </>
     );
-  } else if (faltaCodigo) {
-    cuerpo = (
-      <>
-        <Campo centrado placeholder={t.acceso.codigo} value={codigo} error={malos.includes("codigo")} keyboardType="number-pad" maxLength={6} textContentType="oneTimeCode" autoComplete="one-time-code" onChangeText={(x) => setCodigo(x.replace(/\D/g, ""))} testID="codigo" />
-        <LineaAviso aviso={aviso} />
-        <Boton texto={t.acceso.confirmar} alPulsar={() => void alConfirmar()} ocupado={ocupado} deshabilitado={codigo.length !== 6} testID="confirmar" />
-      </>
-    );
   } else {
+    // Solo se puede volver del código a la cuenta (para corregir el correo) y de los avisos a los datos.
+    const puedeVolver = paso === 2 || paso === 4;
     cuerpo = (
       <>
         <View style={e.pasos} accessibilityRole="progressbar" accessibilityValue={{ min: 1, max: PASOS, now: paso }}>
-          {paso > 1 && (
+          {puedeVolver && (
             <Pressable style={e.atras} onPress={() => { limpia(); setPaso((p) => p - 1); }} accessibilityRole="button" accessibilityLabel={t.acceso.atras} testID="atras">
               <Svg width={14} height={14} viewBox="0 0 24 24" fill="none"><Path d="M15 6l-6 6 6 6" stroke={color.tinta} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" /></Svg>
             </Pressable>
@@ -193,9 +202,16 @@ export default function Acceso() {
           {Array.from({ length: PASOS }, (_, i) => <View key={i} style={[e.tramo, i < paso && e.tramoHecho]} />)}
         </View>
         <Animated.View key={paso} entering={quieto ? undefined : FadeInDown.springify().damping(14).stiffness(140)} style={e.cuerpo}>
-          {paso === 1 && (<>{cuenta}<Campo placeholder={t.acceso.usuario} value={usuario} error={malos.includes("usuario")} onChangeText={setUsuario} autoComplete="username-new" maxLength={20} testID="usuario" /></>)}
+          {paso === 1 && cuenta}
           {paso === 2 && (
             <>
+              <Text style={e.correoEnviado} testID="correo-enviado">{correo.trim()}</Text>
+              <Campo centrado placeholder={t.acceso.codigo} value={codigo} error={malos.includes("codigo")} keyboardType="number-pad" maxLength={CODIGO_MAX} textContentType="oneTimeCode" autoComplete="one-time-code" onChangeText={(x) => setCodigo(x.replace(/\D/g, ""))} testID="codigo" />
+            </>
+          )}
+          {paso === 3 && (
+            <>
+              <Campo placeholder={t.acceso.usuario} value={usuario} error={malos.includes("usuario")} onChangeText={setUsuario} autoComplete="username-new" maxLength={20} testID="usuario" />
               <Text style={e.rotulo}>{t.acceso.fechaNacimiento}</Text>
               <FechaNacimiento valor={fecha} alCambiar={setFecha} error={malos.includes("fecha")} />
               <SelectorPais valor={pais} alCambiar={setPais} error={malos.includes("pais")} />
@@ -204,7 +220,7 @@ export default function Acceso() {
               </Casilla>
             </>
           )}
-          {paso === 3 && (
+          {paso === 4 && (
             <>
               <Interruptor marcada={correos} alCambiar={setCorreos} testID="correos">{t.acceso.recibirCorreos}</Interruptor>
               <Interruptor marcada={avisos} alCambiar={setAvisos} testID="avisos">{t.acceso.recibirAvisos}</Interruptor>
@@ -212,9 +228,15 @@ export default function Acceso() {
           )}
         </Animated.View>
         <LineaAviso aviso={aviso} />
-        {paso < PASOS
-          ? <Boton texto={t.acceso.siguiente} alPulsar={alSiguiente} testID="siguiente" />
-          : <Boton texto={t.acceso.registrarse} alPulsar={() => void alRegistrarse()} ocupado={ocupado} testID="registrarse" />}
+        {paso === 1 && <Boton texto={t.acceso.siguiente} alPulsar={() => void alCrearCuenta()} ocupado={ocupado} testID="siguiente" />}
+        {paso === 2 && (
+          <>
+            <Boton texto={t.acceso.confirmar} alPulsar={() => void alConfirmar()} ocupado={ocupado} deshabilitado={codigo.length < CODIGO_MIN} testID="confirmar" />
+            <View style={e.centro}><Pressable onPress={() => void alReenviar()} hitSlop={8} accessibilityRole="button" testID="reenviar"><Text style={e.enlace}>{t.acceso.reenviar}</Text></Pressable></View>
+          </>
+        )}
+        {paso === 3 && <Boton texto={t.acceso.siguiente} alPulsar={alSiguiente} testID="siguiente" />}
+        {paso === 4 && <Boton texto={t.acceso.registrarse} alPulsar={() => void alRegistrarse()} ocupado={ocupado} testID="registrarse" />}
         {paso === 1 && proveedores}
       </>
     );
@@ -247,6 +269,7 @@ const e = StyleSheet.create({
   cuerpo: { gap: 12 },
   derecha: { alignItems: "flex-end" },
   centro: { alignItems: "center" },
+  correoEnviado: { fontFamily: fuente.textoFuerte, fontSize: 14, color: color.tinta, textAlign: "center" },
   enlace: { fontFamily: fuente.textoFuerte, fontSize: 13, color: color.magentaTinta },
   rotulo: { fontFamily: fuente.textoFuerte, fontSize: 12, color: color.tinta2, marginBottom: -6 },
   raya: { flexDirection: "row", alignItems: "center", gap: 10 },

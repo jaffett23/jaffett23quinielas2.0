@@ -28,11 +28,12 @@ export const en: Textos = {
     ocultar: "Hide password",
     atras: "Previous step",
     unDatoMas: "One more thing",
-    codigo: "6-digit code",
+    codigo: "Code from the email",
     confirmar: "Confirm",
     salir: "Sign out",
     nuevaContrasena: "New password",
     cambiar: "Change password",
+    reenviar: "Resend code",
     volver: "Back",
   },
   aviso: {

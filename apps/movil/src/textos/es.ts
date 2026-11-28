@@ -27,11 +27,12 @@ export const es = {
     ocultar: "Ocultar contraseña",
     atras: "Paso anterior",
     unDatoMas: "Un dato más",
-    codigo: "Código de 6 dígitos",
+    codigo: "Código del correo",
     confirmar: "Confirmar",
     salir: "Cerrar sesión",
     nuevaContrasena: "Nueva contraseña",
     cambiar: "Cambiar contraseña",
+    reenviar: "Reenviar código",
     volver: "Volver",
   },
   aviso: {

@@ -27,6 +27,11 @@ export async function confirmarCodigo(correo: string, codigo: string): Promise<C
   return error ? avisoDeAuth(error) : null;
 }
 
+export async function reenviarCodigo(correo: string): Promise<ClaveAviso | null> {
+  const { error } = await supabase.auth.resend({ type: "signup", email: correo.trim() });
+  return error ? avisoDeAuth(error) : null;
+}
+
 export async function crearPerfil(d: DatosPerfil): Promise<ClaveAviso | null> {
   const { error } = await supabase.rpc("crear_perfil", {
     p_usuario: d.usuario,
