@@ -1,0 +1,302 @@
+<title>Jaffett23 · Direcciones visuales</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@800;900&display=swap">
+<style>
+/* Layout: una cabecera corta y tres columnas iguales, una por dirección; cada
+   columna es un teléfono con la misma pantalla y, debajo, su ficha. En el
+   teléfono las columnas se apilan. La página es de un solo tema a propósito:
+   el producto es Light Mode sobre blanco puro. */
+:root {
+  --magenta: #EF3093;
+  --magenta-tinta: #C81F78;
+  --pagina: #FFFFFF;
+  --tinta: #0C0A10;
+  --tinta-2: #66606E;
+  --linea: #ECE8EE;
+  --marca: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --pagina-fuente: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--pagina); color: var(--tinta); font-family: var(--pagina-fuente); font-size: 15px; line-height: 1.5; }
+.pagina { max-width: 1180px; margin: 0 auto; padding-block: 40px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.cabecera { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; margin-bottom: 36px; }
+.cabecera h1 { font-family: var(--marca); font-weight: 900; font-size: clamp(26px, 4.4vw, 40px); line-height: 1.05; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.cabecera h1 b { color: var(--magenta); }
+.cabecera p { margin: 0; color: var(--tinta-2); max-width: 46ch; }
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; }
+
+.direcciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 980px) { .direcciones { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+
+.dir { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.dir-cab { display: flex; align-items: baseline; gap: 10px; }
+.dir-letra { font-family: var(--marca); font-weight: 900; font-size: 15px; color: var(--magenta); }
+.dir-nombre { font-size: 22px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+.dir-idea { margin: 4px 0 0; color: var(--tinta-2); font-size: 14px; }
+
+/* ── El teléfono ─────────────────────────────────────────────────────────── */
+.tel { position: relative; width: 100%; max-width: 330px; margin: 0 auto; aspect-ratio: 330 / 660; border-radius: 44px; background: var(--f-fondo); border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30, 10, 40, .28), 0 2px 0 #fff inset; overflow: hidden; isolation: isolate; font-family: var(--f-cuerpo); color: var(--f-tinta); }
+.tel::before, .tel::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(46px); pointer-events: none; }
+.tel::before { width: 240px; height: 240px; left: -70px; top: 60px; background: var(--f-luz-1); }
+.tel::after { width: 260px; height: 260px; right: -90px; bottom: 80px; background: var(--f-luz-2); }
+.pant { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 22px 14px 0; gap: 12px; }
+
+.vidrio { background: var(--f-vidrio); border: var(--f-borde); border-radius: var(--f-radio); box-shadow: var(--f-sombra); -webkit-backdrop-filter: var(--f-desenfoque); backdrop-filter: var(--f-desenfoque); }
+
+/* Selector de modalidad */
+.modos { display: flex; gap: 4px; padding: 4px; border-radius: var(--f-radio-pildora); }
+.modo { flex: 1; min-width: 0; position: relative; padding: 8px 4px; border: 0; background: none; border-radius: var(--f-radio-pildora); font: inherit; font-family: var(--f-rotulo); font-size: var(--f-rotulo-t); font-weight: 600; letter-spacing: var(--f-rotulo-e); text-transform: var(--f-rotulo-caja); color: var(--f-tinta-2); white-space: nowrap; }
+.modo[aria-pressed="true"] { background: var(--f-modo-activo); color: var(--f-modo-activo-tinta); box-shadow: var(--f-modo-sombra); }
+.modo[disabled] { opacity: .45; }
+.cuenta { position: absolute; top: -5px; right: 2px; min-width: 17px; height: 17px; padding: 0 5px; border-radius: 9px; background: var(--magenta); color: #fff; font-family: var(--f-cuerpo); font-size: 10.5px; font-weight: 700; line-height: 17px; letter-spacing: 0; }
+
+/* Tarjeta de liga */
+.liga { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.liga-fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.liga-nombre { font-family: var(--f-titulo); font-weight: var(--f-titulo-p); font-size: var(--f-titulo-t); letter-spacing: var(--f-titulo-e); text-transform: var(--f-titulo-caja); line-height: 1; margin: 0; }
+.liga-jornada { font-size: 12px; color: var(--f-tinta-2); margin: 3px 0 0; }
+.cierre { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: var(--f-radio-pildora); background: var(--f-cierre-fondo); color: var(--f-cierre-tinta); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cierre i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.barra { height: var(--f-barra-alto); border-radius: 99px; background: var(--f-barra-fondo); overflow: hidden; }
+.barra span { display: block; height: 100%; width: 66.6%; border-radius: inherit; background: var(--f-barra-llena); }
+.cifras { display: flex; align-items: end; justify-content: space-between; gap: 8px; }
+.cifra b { display: block; font-family: var(--f-numero); font-weight: var(--f-numero-p); font-size: var(--f-numero-t); line-height: .95; letter-spacing: var(--f-numero-e); font-variant-numeric: tabular-nums; }
+.cifra span { font-size: 11px; color: var(--f-tinta-2); }
+.cifra.der { text-align: right; }
+
+/* Partido */
+.partido { padding: 12px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
+.eq { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.eq.vis { flex-direction: row-reverse; }
+.ficha { flex: none; width: 30px; height: 30px; border-radius: var(--f-ficha-radio); background: linear-gradient(135deg, var(--c1) 0 50%, var(--c2) 50% 100%); box-shadow: 0 0 0 1px rgba(0, 0, 0, .08) inset; }
+.eq b { font-family: var(--f-rotulo); font-size: 13px; font-weight: 700; letter-spacing: var(--f-rotulo-e); }
+.marc { display: flex; align-items: center; gap: 6px; }
+.gol { width: 38px; height: 42px; border-radius: var(--f-gol-radio); border: var(--f-gol-borde); background: var(--f-gol-fondo); display: grid; place-items: center; font-family: var(--f-numero); font-weight: var(--f-numero-p); font-size: 22px; font-variant-numeric: tabular-nums; }
+.gol.vacio { color: var(--f-tinta-2); border-style: dashed; background: transparent; }
+.marc em { font-style: normal; color: var(--f-tinta-2); font-size: 12px; }
+.hora { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: 11px; color: var(--f-tinta-2); }
+
+/* Tú contra la IA */
+.duelo { padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
+.duelo-lado { font-size: 12px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.duelo-lado b { font-family: var(--f-numero); font-weight: var(--f-numero-p); font-size: 16px; margin-left: 4px; }
+.duelo-barra { flex: 1; height: 6px; border-radius: 99px; background: var(--f-ia); overflow: hidden; }
+.duelo-barra span { display: block; height: 100%; width: 53%; background: var(--magenta); border-radius: 99px; }
+
+/* Barra inferior con la lámpara */
+.nav { margin: auto -4px 10px; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 8px 4px; border-radius: var(--f-nav-radio); }
+.pest { position: relative; z-index: 1; border: 0; background: none; padding: 6px 0 4px; display: grid; justify-items: center; gap: 3px; font: inherit; font-size: 9.5px; font-weight: 600; color: var(--f-tinta-2); cursor: pointer; transition: color .25s ease; }
+.pest svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pest[aria-current="page"] { color: var(--f-nav-activo); }
+.pest:focus-visible, .modo:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pest.centro { margin-top: -22px; }
+.pest.centro .sello { width: 50px; height: 50px; border-radius: var(--f-sello-radio); background: var(--magenta); color: #fff; display: grid; place-items: center; font-family: var(--marca); font-weight: 900; font-size: 16px; letter-spacing: -0.04em; box-shadow: var(--f-sello-sombra); transition: transform .3s cubic-bezier(.2, .9, .3, 1.2); }
+.pest.centro[aria-current="page"] .sello { transform: translateY(-2px) scale(1.04); }
+.lampara { position: absolute; top: 0; left: 4px; width: calc((100% - 8px) / 5); height: 100%; pointer-events: none; transition: transform .42s cubic-bezier(.3, 1.2, .4, 1); }
+.lampara::before { content: ""; position: absolute; top: 0; left: 50%; width: 26px; height: 3px; margin-left: -13px; border-radius: 0 0 4px 4px; background: var(--magenta); }
+.lampara::after { content: ""; position: absolute; top: 0; left: 50%; width: 56px; height: 44px; margin-left: -28px; background: linear-gradient(to bottom, color-mix(in srgb, var(--magenta) var(--f-haz), transparent), transparent); clip-path: polygon(28% 0, 72% 0, 100% 100%, 0 100%); }
+@media (prefers-reduced-motion: reduce) { .lampara, .pest, .pest.centro .sello { transition: none; } }
+
+/* ── A · Cristal ─────────────────────────────────────────────────────────── */
+.a {
+  --f-fondo: #FFFFFF; --f-tinta: #0C0B12; --f-tinta-2: #6C6A78;
+  --f-luz-1: rgba(239, 48, 147, .30); --f-luz-2: rgba(92, 176, 255, .34);
+  --f-cuerpo: "Plus Jakarta Sans", system-ui, sans-serif; --f-rotulo: var(--f-cuerpo); --f-titulo: var(--f-cuerpo); --f-numero: var(--f-cuerpo);
+  --f-rotulo-t: 11.5px; --f-rotulo-e: 0; --f-rotulo-caja: none;
+  --f-titulo-t: 19px; --f-titulo-p: 800; --f-titulo-e: -0.02em; --f-titulo-caja: none;
+  --f-numero-t: 30px; --f-numero-p: 800; --f-numero-e: -0.03em;
+  --f-vidrio: linear-gradient(140deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .46));
+  --f-borde: 1px solid rgba(255, 255, 255, .9); --f-radio: 24px; --f-radio-pildora: 99px;
+  --f-sombra: 0 10px 30px -14px rgba(40, 20, 70, .22), 0 1px 0 rgba(255, 255, 255, .9) inset, 0 0 0 .5px rgba(20, 10, 40, .06);
+  --f-desenfoque: blur(22px) saturate(180%);
+  --f-modo-activo: #fff; --f-modo-activo-tinta: var(--f-tinta); --f-modo-sombra: 0 2px 8px rgba(30, 10, 50, .12);
+  --f-cierre-fondo: rgba(239, 48, 147, .12); --f-cierre-tinta: var(--magenta-tinta);
+  --f-barra-alto: 6px; --f-barra-fondo: rgba(20, 10, 40, .08); --f-barra-llena: linear-gradient(90deg, #FF7AC0, var(--magenta));
+  --f-ficha-radio: 50%; --f-gol-radio: 14px; --f-gol-borde: 1px solid rgba(255, 255, 255, .95); --f-gol-fondo: rgba(255, 255, 255, .8);
+  --f-ia: rgba(92, 176, 255, .45);
+  --f-nav-radio: 30px; --f-nav-activo: var(--f-tinta); --f-sello-radio: 50%; --f-sello-sombra: 0 10px 22px -6px rgba(239, 48, 147, .6), 0 1px 0 rgba(255, 255, 255, .5) inset; --f-haz: 26%;
+}
+/* ── B · Estadio ─────────────────────────────────────────────────────────── */
+.b {
+  --f-fondo: #FFFFFF; --f-tinta: #050505; --f-tinta-2: #666466;
+  --f-luz-1: transparent; --f-luz-2: transparent;
+  --f-cuerpo: "Barlow", system-ui, sans-serif; --f-rotulo: "Barlow Condensed", "Arial Narrow", sans-serif; --f-titulo: var(--f-rotulo); --f-numero: var(--f-rotulo);
+  --f-rotulo-t: 14px; --f-rotulo-e: .04em; --f-rotulo-caja: uppercase;
+  --f-titulo-t: 30px; --f-titulo-p: 800; --f-titulo-e: 0; --f-titulo-caja: uppercase;
+  --f-numero-t: 46px; --f-numero-p: 700; --f-numero-e: -0.01em;
+  --f-vidrio: #FFFFFF; --f-borde: 1px solid #E6E3E6; --f-radio: 10px; --f-radio-pildora: 6px;
+  --f-sombra: none; --f-desenfoque: none;
+  --f-modo-activo: #050505; --f-modo-activo-tinta: #fff; --f-modo-sombra: none;
+  --f-cierre-fondo: var(--magenta); --f-cierre-tinta: #fff;
+  --f-barra-alto: 4px; --f-barra-fondo: #EDEAED; --f-barra-llena: #050505;
+  --f-ficha-radio: 6px; --f-gol-radio: 6px; --f-gol-borde: 1.5px solid #050505; --f-gol-fondo: #fff;
+  --f-ia: #D9D6D9;
+  --f-nav-radio: 14px; --f-nav-activo: #050505; --f-sello-radio: 12px; --f-sello-sombra: 0 6px 0 -2px rgba(5, 5, 5, .9); --f-haz: 14%;
+}
+.b .nav { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); background: rgba(255, 255, 255, .86); }
+.b .cifra b { color: var(--f-tinta); }
+.b .cifra.der b { color: var(--magenta); }
+/* ── C · Pulso ───────────────────────────────────────────────────────────── */
+.c {
+  --f-fondo: #FFFFFF; --f-tinta: #1B1030; --f-tinta-2: #72698A;
+  --f-luz-1: rgba(239, 48, 147, .26); --f-luz-2: rgba(120, 76, 255, .26);
+  --f-cuerpo: "DM Sans", system-ui, sans-serif; --f-rotulo: var(--f-cuerpo); --f-titulo: "Bricolage Grotesque", system-ui, sans-serif; --f-numero: var(--f-titulo);
+  --f-rotulo-t: 11.5px; --f-rotulo-e: 0; --f-rotulo-caja: none;
+  --f-titulo-t: 22px; --f-titulo-p: 800; --f-titulo-e: -0.02em; --f-titulo-caja: none;
+  --f-numero-t: 34px; --f-numero-p: 800; --f-numero-e: -0.03em;
+  --f-vidrio: linear-gradient(160deg, rgba(255, 255, 255, .86), rgba(250, 242, 255, .7));
+  --f-borde: 1.5px solid rgba(120, 76, 255, .16); --f-radio: 22px; --f-radio-pildora: 99px;
+  --f-sombra: 0 8px 0 -4px rgba(120, 76, 255, .12), 0 16px 28px -18px rgba(90, 40, 160, .35);
+  --f-desenfoque: blur(14px) saturate(150%);
+  --f-modo-activo: var(--magenta); --f-modo-activo-tinta: #fff; --f-modo-sombra: 0 6px 14px -6px rgba(239, 48, 147, .7);
+  --f-cierre-fondo: #D8FF5E; --f-cierre-tinta: #24330A;
+  --f-barra-alto: 10px; --f-barra-fondo: rgba(120, 76, 255, .12); --f-barra-llena: linear-gradient(90deg, #7A4CFF, var(--magenta));
+  --f-ficha-radio: 11px; --f-gol-radio: 14px; --f-gol-borde: 1.5px solid rgba(120, 76, 255, .22); --f-gol-fondo: #fff;
+  --f-ia: rgba(120, 76, 255, .35);
+  --f-nav-radio: 26px; --f-nav-activo: #7A4CFF; --f-sello-radio: 18px; --f-sello-sombra: 0 6px 0 -1px #B4126A, 0 14px 20px -8px rgba(239, 48, 147, .6); --f-haz: 30%;
+}
+.c .cuenta { background: #7A4CFF; }
+.c .modo[aria-pressed="true"] .cuenta { background: #1B1030; }
+
+/* ── Ficha de cada dirección ─────────────────────────────────────────────── */
+.ficha-dir { display: grid; gap: 18px; }
+.tonos { display: flex; gap: 6px; }
+.tono { flex: 1; min-width: 0; }
+.tono i { display: block; height: 40px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(10, 0, 20, .08) inset; }
+.tono span { display: block; margin-top: 6px; font-size: 10.5px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.muestra { border-top: 1px solid var(--linea); padding-top: 16px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.muestra b { font-size: 40px; line-height: 1; }
+.muestra span { font-size: 13px; color: var(--tinta-2); text-align: right; }
+.rasgos { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
+.rasgos li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; }
+.rasgos dt, .rasgos li > b { font-weight: 600; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-2); padding-top: 2px; }
+
+.cierre-pag { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--linea); display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px 40px; color: var(--tinta-2); font-size: 14px; }
+.cierre-pag b { color: var(--tinta); display: block; margin-bottom: 4px; font-size: 15px; }
+.cierre-pag p { margin: 0; }
+</style>
+
+<div class="pagina">
+  <header class="cabecera">
+    <div>
+      <p class="etapa">Etapa 3 · Paso 1</p>
+      <h1><b>23</b> · Tres direcciones</h1>
+    </div>
+    <p>La misma pantalla de Home, dibujada tres veces. Blanco puro y magenta en las tres; cambian el material, la tipografía y el carácter. Toca la barra inferior de cada teléfono.</p>
+  </header>
+
+  <main class="direcciones" id="direcciones"></main>
+
+  <footer class="cierre-pag">
+    <p><b>Qué se decide aquí</b>Material de las superficies, familia tipográfica, forma de los controles y cuánto color acompaña al magenta.</p>
+    <p><b>Qué no se decide aún</b>La identidad de los equipos (aquí son fichas neutras de dos colores), el personaje del rival de IA y el Blobatar. Cada uno tendrá sus propias tres variantes.</p>
+    <p><b>Se pueden mezclar</b>Por ejemplo, el material de una con la tipografía de otra.</p>
+  </footer>
+</div>
+
+<script>
+const ICONOS = {
+  vivo: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/></svg>',
+  grupos: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14.4c1.9.6 3.1 2.200 3.500 4.600"/></svg>',
+  ia: '<svg viewBox="0 0 24 24"><rect x="4.500" y="7.500" width="15" height="11" rx="3.500"/><path d="M12 7.500V4.500M9.300 12.500v1.500M14.700 12.500v1.500M2.500 12v3M21.500 12v3"/><circle cx="12" cy="3.600" r=".9"/></svg>',
+  yo: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="3.600"/><path d="M4.800 19.500c.9-3.700 3.700-5.500 7.200-5.500s6.300 1.800 7.200 5.500"/></svg>'
+};
+
+const DIRECCIONES = [
+  { clase: "a", letra: "A", nombre: "Cristal", idea: "Liquid Glass de lleno: superficies translúcidas sobre luz de color.",
+    tonos: [["#FFFFFF", "Fondo"], ["#0C0B12", "Tinta"], ["#EF3093", "Magenta"], ["#5CB0FF", "Hielo"], ["#6C6A78", "Gris"]],
+    fuente: "'Plus Jakarta Sans', system-ui, sans-serif", peso: 800, rotulo: "Plus Jakarta Sans",
+    rasgos: [["Material", "Vidrio esmerilado con borde de luz y desenfoque real."], ["Carácter", "Sereno y premium; el más cercano a iOS 26."], ["Riesgo", "En Android y web el vidrio se imita; con tablas densas puede bajar el contraste."]] },
+  { clase: "b", letra: "B", nombre: "Estadio", idea: "Marcador deportivo: tipografía condensada, negro, líneas finas.",
+    tonos: [["#FFFFFF", "Fondo"], ["#050505", "Tinta"], ["#EF3093", "Magenta"], ["#E6E3E6", "Línea"], ["#666466", "Gris"]],
+    fuente: "'Barlow Condensed', 'Arial Narrow', sans-serif", peso: 700, rotulo: "Barlow Condensed + Barlow",
+    rasgos: [["Material", "Superficies planas con filete; vidrio solo en la barra inferior."], ["Carácter", "Directo y competitivo; las cifras mandan."], ["Riesgo", "Se aleja de Liquid Glass y deja menos lugar a la gamificación."]] },
+  { clase: "c", letra: "C", nombre: "Pulso", idea: "Juego antes que tablero: formas blandas, violeta y lima junto al magenta.",
+    tonos: [["#FFFFFF", "Fondo"], ["#1B1030", "Tinta"], ["#EF3093", "Magenta"], ["#7A4CFF", "Violeta"], ["#D8FF5E", "Lima"]],
+    fuente: "'Bricolage Grotesque', system-ui, sans-serif", peso: 800, rotulo: "Bricolage Grotesque + DM Sans",
+    rasgos: [["Material", "Vidrio teñido con sombra de color y controles con volumen."], ["Carácter", "Cercano y juguetón; hecho para rachas, monedas y Blobatar."], ["Riesgo", "Tres colores piden disciplina; puede sentirse menos sobrio en En Vivo."]] }
+];
+
+const PESTANAS = [["vivo", "En vivo"], ["grupos", "Grupos"], ["centro", "Home"], ["ia", "IA"], ["yo", "Yo"]];
+
+function telefono(d) {
+  const nav = PESTANAS.map(([clave, nombre], i) => clave === "centro"
+    ? `<button class="pest centro" type="button" data-i="${i}" aria-current="page" aria-label="${nombre}"><span class="sello">23</span></button>`
+    : `<button class="pest" type="button" data-i="${i}">${ICONOS[clave]}<span>${nombre}</span></button>`).join("");
+  return `
+  <div class="tel ${d.clase}" role="group" aria-label="Home en la dirección ${d.nombre}">
+    <div class="pant">
+      <div class="modos vidrio">
+        <button class="modo" type="button" aria-pressed="true">Quinielas<span class="cuenta">3</span></button>
+        <button class="modo" type="button" aria-pressed="false">Último en pie</button>
+        <button class="modo" type="button" aria-pressed="false" disabled>Fantasy</button>
+      </div>
+      <section class="liga vidrio">
+        <div class="liga-fila">
+          <div><h3 class="liga-nombre">Liga MX</h3><p class="liga-jornada">Jornada 3 · Clausura</p></div>
+          <span class="cierre"><i></i>02:14:36</span>
+        </div>
+        <div class="barra" aria-label="6 de 9 partidos llenos"><span></span></div>
+        <div class="cifras">
+          <div class="cifra"><b>6/9</b><span>partidos</span></div>
+          <div class="cifra der"><b>27</b><span>pts · puesto 4</span></div>
+        </div>
+      </section>
+      <section class="partido vidrio">
+        <div class="eq" style="--c1:#B3122D;--c2:#F2F2F2"><span class="ficha"></span><b>TOL</b></div>
+        <div class="marc"><span class="gol">2</span><em>–</em><span class="gol">1</span></div>
+        <div class="eq vis" style="--c1:#C8102E;--c2:#111111"><span class="ficha"></span><b>ATL</b></div>
+        <div class="hora"><span>Hoy 19:00</span><span>Nemesio Diez</span></div>
+      </section>
+      <section class="partido vidrio">
+        <div class="eq" style="--c1:#F5D130;--c2:#1B2A57"><span class="ficha"></span><b>AME</b></div>
+        <div class="marc"><span class="gol vacio">–</span><em>–</em><span class="gol vacio">–</span></div>
+        <div class="eq vis" style="--c1:#D4002A;--c2:#FFFFFF"><span class="ficha"></span><b>CHI</b></div>
+        <div class="hora"><span>Sáb 21:05</span><span>Ciudad de los Deportes</span></div>
+      </section>
+      <section class="duelo vidrio">
+        <span class="duelo-lado">Tú<b>27</b></span>
+        <div class="duelo-barra"><span></span></div>
+        <span class="duelo-lado"><b>24</b> IA</span>
+      </section>
+      <nav class="nav vidrio" aria-label="Navegación"><span class="lampara" style="transform:translateX(200%)"></span>${nav}</nav>
+    </div>
+  </div>`;
+}
+
+function ficha(d) {
+  return `
+  <div class="ficha-dir">
+    <div class="tonos">${d.tonos.map(([hex, n]) => `<div class="tono"><i style="background:${hex}"></i><span>${n}<br>${hex}</span></div>`).join("")}</div>
+    <div class="muestra"><b style="font-family:${d.fuente};font-weight:${d.peso};${d.clase === "b" ? "text-transform:uppercase" : "letter-spacing:-0.03em"}">27 pts</b><span>${d.rotulo}</span></div>
+    <ul class="rasgos">${d.rasgos.map(([k, v]) => `<li><b>${k}</b><span>${v}</span></li>`).join("")}</ul>
+  </div>`;
+}
+
+document.getElementById("direcciones").innerHTML = DIRECCIONES.map((d) => `
+  <article class="dir">
+    <div><div class="dir-cab"><span class="dir-letra">${d.letra}</span><h2 class="dir-nombre">${d.nombre}</h2></div><p class="dir-idea">${d.idea}</p></div>
+    ${telefono(d)}
+    ${ficha(d)}
+  </article>`).join("");
+
+document.querySelectorAll(".nav").forEach((nav) => {
+  const lampara = nav.querySelector(".lampara");
+  nav.addEventListener("click", (ev) => {
+    const boton = ev.target.closest(".pest");
+    if (!boton) return;
+    nav.querySelectorAll(".pest").forEach((b) => b.removeAttribute("aria-current"));
+    boton.setAttribute("aria-current", "page");
+    lampara.style.transform = `translateX(${boton.dataset.i * 100}%)`;
+  });
+});
+document.querySelectorAll(".modos").forEach((grupo) => {
+  grupo.addEventListener("click", (ev) => {
+    const boton = ev.target.closest(".modo:not([disabled])");
+    if (!boton) return;
+    grupo.querySelectorAll(".modo").forEach((b) => b.setAttribute("aria-pressed", String(b === boton)));
+  });
+});
+</script>
