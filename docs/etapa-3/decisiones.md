@@ -27,12 +27,14 @@ Artefacto: `04-identidad-equipos.html`.
 - El casco es el que aportó Braulio, variante angular: `recursos/casco.svg`. Carcasa en el
   color primario, franja y orificio en el secundario, barra gris.
 
-## Paso 3 · Rival de IA y moneda (en curso)
+## Paso 3 · Rival de IA y moneda (validado el 28 de noviembre de 2026)
 
 Artefacto: `05-rival-y-moneda.html`.
 
-- Personaje: versión A, Continuidad. El robot de los videos de la v1, redibujado en vector.
-- Nombre: pendiente.
-- Moneda gratuita: **Chispas**. Se gana jugando; sirve para accesorios, vidas y cuotas de grupo.
-- Moneda de pago: pendiente de nombre. Solo para accesorios y vidas; no entra en cuotas
-  ni pozos (decisión del Paso 3 de la Etapa 1).
+| Tema | Decisión |
+|---|---|
+| Personaje | Versión A, Continuidad: el robot de los videos de la v1, redibujado en vector |
+| Nombre | **Pronos** (usuario `Pronos23`). Sin verificar en el IMPI ni en las tiendas |
+| Moneda gratuita | **Chispas**. Se gana jugando; sirve para accesorios, vidas y cuotas de grupo |
+| Moneda de pago | **Coin**. El mismo icono de Chispas en dorado. Se compra; sirve para accesorios y vidas |
+| Restricción | Coin **no** puede usarse en cuotas de grupo ni en pozos (confirmado) |

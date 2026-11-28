@@ -1,0 +1,460 @@
+<title>Jaffett23 · Blobatar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Sans:wght@400;500;600;700&family=Unbounded:wght@700;800;900&display=swap">
+<style>
+/* Layout: una cabecera corta y tres columnas iguales, una por dirección; cada
+   columna es un teléfono con la misma pantalla y, debajo, su ficha. En el
+   teléfono las columnas se apilan. La página es de un solo tema a propósito:
+   el producto es Light Mode sobre blanco puro. */
+:root {
+  --magenta: #EF3093;
+  --magenta-tinta: #C81F78;
+  --pagina: #FFFFFF;
+  --tinta: #0C0A10;
+  --tinta-2: #66606E;
+  --linea: #ECE8EE;
+  --marca: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --pagina-fuente: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--pagina); color: var(--tinta); font-family: var(--pagina-fuente); font-size: 15px; line-height: 1.5; }
+.pagina { max-width: 1180px; margin: 0 auto; padding-block: 40px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.cabecera { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; margin-bottom: 36px; }
+.cabecera h1 { font-family: var(--marca); font-weight: 900; font-size: clamp(26px, 4.4vw, 40px); line-height: 1.05; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.cabecera h1 b { color: var(--magenta); }
+.cabecera p { margin: 0; color: var(--tinta-2); max-width: 46ch; }
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; }
+
+.direcciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 980px) { .direcciones { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+
+.dir { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.dir-cab { display: flex; align-items: baseline; gap: 10px; }
+.dir-letra { font-family: var(--marca); font-weight: 900; font-size: 15px; color: var(--magenta); }
+.dir-nombre { font-size: 22px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+.dir-idea { margin: 4px 0 0; color: var(--tinta-2); font-size: 14px; }
+
+/* ── El teléfono ─────────────────────────────────────────────────────────── */
+.tel { position: relative; width: 100%; max-width: 330px; margin: 0 auto; aspect-ratio: 330 / 660; border-radius: 44px; background: var(--f-fondo); border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30, 10, 40, .28), 0 2px 0 #fff inset; overflow: hidden; isolation: isolate; font-family: var(--f-cuerpo); color: var(--f-tinta); }
+.tel::before, .tel::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(46px); pointer-events: none; }
+.tel::before { width: 240px; height: 240px; left: -70px; top: 60px; background: var(--f-luz-1); }
+.tel::after { width: 260px; height: 260px; right: -90px; bottom: 80px; background: var(--f-luz-2); }
+.pant { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 22px 14px 0; gap: 12px; }
+
+.vidrio { background: var(--f-vidrio); border: var(--f-borde); border-radius: var(--f-radio); box-shadow: var(--f-sombra); -webkit-backdrop-filter: var(--f-desenfoque); backdrop-filter: var(--f-desenfoque); }
+
+/* Selector de modalidad */
+.modos { display: flex; gap: 4px; padding: 4px; border-radius: var(--f-radio-pildora); }
+.modo { flex: 1; min-width: 0; position: relative; padding: 8px 4px; border: 0; background: none; border-radius: var(--f-radio-pildora); font: inherit; font-family: var(--f-rotulo); font-size: var(--f-rotulo-t); font-weight: 600; letter-spacing: var(--f-rotulo-e); text-transform: var(--f-rotulo-caja); color: var(--f-tinta-2); white-space: nowrap; }
+.modo[aria-pressed="true"] { background: var(--f-modo-activo); color: var(--f-modo-activo-tinta); box-shadow: var(--f-modo-sombra); }
+.modo[disabled] { opacity: .45; }
+.cuenta { position: absolute; top: -5px; right: 2px; min-width: 17px; height: 17px; padding: 0 5px; border-radius: 9px; background: var(--magenta); color: #fff; font-family: var(--f-cuerpo); font-size: 10.5px; font-weight: 700; line-height: 17px; letter-spacing: 0; }
+
+/* Tarjeta de liga */
+.liga { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.liga-fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.liga-nombre { font-family: var(--f-titulo); font-weight: var(--f-titulo-p); font-size: var(--f-titulo-t); letter-spacing: var(--f-titulo-e); text-transform: var(--f-titulo-caja); line-height: 1; margin: 0; }
+.liga-jornada { font-size: 12px; color: var(--f-tinta-2); margin: 3px 0 0; }
+.cierre { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: var(--f-radio-pildora); background: var(--f-cierre-fondo); color: var(--f-cierre-tinta); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cierre i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.barra { height: var(--f-barra-alto); border-radius: 99px; background: var(--f-barra-fondo); overflow: hidden; }
+.barra span { display: block; height: 100%; width: 66.6%; border-radius: inherit; background: var(--f-barra-llena); }
+.cifras { display: flex; align-items: end; justify-content: space-between; gap: 8px; }
+.cifra b { display: block; font-family: var(--f-numero); font-weight: var(--f-numero-p); font-size: var(--f-numero-t); line-height: .95; letter-spacing: var(--f-numero-e); font-variant-numeric: tabular-nums; }
+.cifra span { font-size: 11px; color: var(--f-tinta-2); }
+.cifra.der { text-align: right; }
+
+/* Partido */
+.partido { padding: 12px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
+.eq { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.eq.vis { flex-direction: row-reverse; }
+.ficha { flex: none; width: 30px; height: 30px; border-radius: var(--f-ficha-radio); background: linear-gradient(135deg, var(--c1) 0 50%, var(--c2) 50% 100%); box-shadow: 0 0 0 1px rgba(0, 0, 0, .08) inset; }
+.eq b { font-family: var(--f-rotulo); font-size: 13px; font-weight: 700; letter-spacing: var(--f-rotulo-e); }
+.marc { display: flex; align-items: center; gap: 6px; }
+.gol { width: 38px; height: 42px; border-radius: var(--f-gol-radio); border: var(--f-gol-borde); background: var(--f-gol-fondo); display: grid; place-items: center; font-family: var(--f-numero); font-weight: var(--f-numero-p); font-size: 22px; font-variant-numeric: tabular-nums; }
+.gol.vacio { color: var(--f-tinta-2); border-style: dashed; background: transparent; }
+.marc em { font-style: normal; color: var(--f-tinta-2); font-size: 12px; }
+.hora { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: 11px; color: var(--f-tinta-2); }
+
+/* Tú contra la IA */
+.duelo { padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
+.duelo-lado { font-size: 12px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.duelo-lado b { font-family: var(--f-numero); font-weight: var(--f-numero-p); font-size: 16px; margin-left: 4px; }
+.duelo-barra { flex: 1; height: 6px; border-radius: 99px; background: var(--f-ia); overflow: hidden; }
+.duelo-barra span { display: block; height: 100%; width: 53%; background: var(--magenta); border-radius: 99px; }
+
+/* Barra inferior con la lámpara */
+.nav { margin: auto -4px 10px; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 8px 4px; border-radius: var(--f-nav-radio); }
+.pest { position: relative; z-index: 1; border: 0; background: none; padding: 6px 0 4px; display: grid; justify-items: center; gap: 3px; font: inherit; font-size: 9.5px; font-weight: 600; color: var(--f-tinta-2); cursor: pointer; transition: color .25s ease; }
+.pest svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pest[aria-current="page"] { color: var(--f-nav-activo); }
+.pest:focus-visible, .modo:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pest.centro { margin-top: -22px; }
+.pest.centro .sello { width: 50px; height: 50px; border-radius: var(--f-sello-radio); background: var(--magenta); color: #fff; display: grid; place-items: center; font-family: var(--marca); font-weight: 900; font-size: 16px; letter-spacing: -0.04em; box-shadow: var(--f-sello-sombra); transition: transform .3s cubic-bezier(.2, .9, .3, 1.2); }
+.pest.centro[aria-current="page"] .sello { transform: translateY(-2px) scale(1.04); }
+.lampara { transition-property: transform, opacity; position: absolute; top: 0; left: 4px; width: calc((100% - 8px) / 5); height: 100%; pointer-events: none; transition: transform .42s cubic-bezier(.3, 1.2, .4, 1); }
+.lampara::before { content: ""; position: absolute; top: 0; left: 50%; width: 26px; height: 3px; margin-left: -13px; border-radius: 0 0 4px 4px; background: var(--magenta); }
+.lampara::after { content: ""; position: absolute; top: 0; left: 50%; width: 56px; height: 44px; margin-left: -28px; background: linear-gradient(to bottom, color-mix(in srgb, var(--magenta) var(--f-haz), transparent), transparent); clip-path: polygon(28% 0, 72% 0, 100% 100%, 0 100%); }
+@media (prefers-reduced-motion: reduce) { .lampara, .pest, .pest.centro .sello { transition: none; } }
+
+
+/* ── Cambios de la segunda ronda ─────────────────────────────────────────── */
+/* Partidos de dos en dos: cada equipo en su renglón, con su casilla a la derecha. */
+.partidos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.partido { display: flex; flex-direction: column; gap: 6px; padding: 10px; }
+.eq-fila { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.eq-fila .eq { gap: 7px; }
+.ficha { width: 24px; height: 24px; }
+.gol { width: 34px; height: 30px; font-size: 17px; border-radius: var(--f-gol-radio); }
+.hora { font-size: 10.5px; padding-top: 2px; }
+
+/* El 23 del centro: círculo blanco, contorno y cifra en magenta. */
+.pest.centro .sello { border-radius: 50%; background: #FFFFFF; color: var(--magenta); border: 2.5px solid var(--magenta); box-shadow: 0 8px 18px -8px rgba(239, 48, 147, .55); }
+
+/* Iconos: tres familias. */
+.pest svg .ac, .fam svg .ac { fill: var(--magenta); stroke: none; }
+.pest svg .pt, .fam svg .pt, .pest svg .s, .fam svg .s { fill: currentColor; stroke: none; }
+.pest svg .t, .fam svg .t { fill: currentColor; opacity: .2; stroke: none; }
+.pest svg.rel, .fam svg.rel { stroke: none; }
+.pest svg .l, .fam svg .l { fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+/* Recuadro de liga · opción "Anillo" */
+.liga.anillo { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; }
+.aro { position: relative; width: 78px; height: 78px; border-radius: 50%; background: conic-gradient(var(--f-aro) 0 66.6%, var(--f-barra-fondo) 66.6% 100%); display: grid; place-items: center; }
+.aro::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--f-aro-centro); }
+.aro b { position: relative; font-family: var(--f-numero); font-weight: var(--f-numero-p); font-size: 20px; letter-spacing: var(--f-numero-e); line-height: 1; font-variant-numeric: tabular-nums; }
+.aro b small { display: block; font-family: var(--f-cuerpo); font-weight: 500; font-size: 9.5px; letter-spacing: 0; color: var(--f-tinta-2); margin-top: 3px; text-align: center; }
+.anillo-info { display: grid; gap: 8px; min-width: 0; }
+.anillo-pie { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.puesto { font-size: 12px; color: var(--f-tinta-2); font-variant-numeric: tabular-nums; }
+.puesto b { font-family: var(--f-numero); font-weight: var(--f-numero-p); font-size: 17px; color: var(--f-tinta); margin-right: 3px; }
+
+/* Recuadro de liga · opción "Franja" */
+.liga.franja { gap: 10px; }
+.franja-pts { text-align: right; font-size: 11px; color: var(--f-tinta-2); line-height: 1.1; }
+.franja-pts b { display: block; font-family: var(--f-numero); font-weight: var(--f-numero-p); font-size: var(--f-numero-t); letter-spacing: var(--f-numero-e); color: var(--f-tinta); line-height: .95; font-variant-numeric: tabular-nums; }
+.puntos9 { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
+.puntos9 i { height: 8px; border-radius: 99px; background: var(--f-barra-fondo); }
+.puntos9 i.ok { background: var(--f-barra-llena); }
+.franja-pie { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--f-tinta-2); }
+
+/* ── 1 · Cristal + tipografía de Pulso + lima ────────────────────────────── */
+.m1 {
+  --f-fondo: #FFFFFF; --f-tinta: #0C0B12; --f-tinta-2: #5F5C6B;
+  --f-luz-1: rgba(239, 48, 147, .30); --f-luz-2: rgba(92, 176, 255, .34);
+  --f-cuerpo: "DM Sans", system-ui, sans-serif; --f-rotulo: var(--f-cuerpo); --f-titulo: "Bricolage Grotesque", system-ui, sans-serif; --f-numero: var(--f-titulo);
+  --f-rotulo-t: 11.5px; --f-rotulo-e: 0; --f-rotulo-caja: none;
+  --f-titulo-t: 21px; --f-titulo-p: 800; --f-titulo-e: -0.02em; --f-titulo-caja: none;
+  --f-numero-t: 32px; --f-numero-p: 800; --f-numero-e: -0.03em;
+  --f-vidrio: linear-gradient(140deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .46));
+  --f-borde: 1px solid rgba(255, 255, 255, .9); --f-radio: 24px; --f-radio-pildora: 99px;
+  --f-sombra: 0 10px 30px -14px rgba(40, 20, 70, .22), 0 1px 0 rgba(255, 255, 255, .9) inset, 0 0 0 .5px rgba(20, 10, 40, .06);
+  --f-desenfoque: blur(22px) saturate(180%);
+  --f-modo-activo: #fff; --f-modo-activo-tinta: var(--f-tinta); --f-modo-sombra: 0 2px 8px rgba(30, 10, 50, .12);
+  --f-cierre-fondo: #D8FF5E; --f-cierre-tinta: #24330A;
+  --f-barra-alto: 6px; --f-barra-fondo: rgba(20, 10, 40, .08); --f-barra-llena: var(--magenta);
+  --f-aro: var(--magenta); --f-aro-centro: rgba(255, 255, 255, .92);
+  --f-ficha-radio: 50%; --f-gol-radio: 11px; --f-gol-borde: 1px solid rgba(255, 255, 255, .95); --f-gol-fondo: rgba(255, 255, 255, .85);
+  --f-ia: #D8FF5E;
+  --f-nav-radio: 30px; --f-nav-activo: var(--f-tinta); --f-haz: 26%;
+}
+.m1 .gol.vacio { border: 1.5px dashed #A9D62B; background: rgba(216, 255, 94, .25); color: #4B6410; }
+
+/* ── 2 · Pulso con hielo en lugar de violeta ─────────────────────────────── */
+.m2 {
+  --f-fondo: #FFFFFF; --f-tinta: #0F172B; --f-tinta-2: #63708A;
+  --f-luz-1: rgba(239, 48, 147, .26); --f-luz-2: rgba(92, 176, 255, .38);
+  --f-cuerpo: "DM Sans", system-ui, sans-serif; --f-rotulo: var(--f-cuerpo); --f-titulo: "Bricolage Grotesque", system-ui, sans-serif; --f-numero: var(--f-titulo);
+  --f-rotulo-t: 11.5px; --f-rotulo-e: 0; --f-rotulo-caja: none;
+  --f-titulo-t: 22px; --f-titulo-p: 800; --f-titulo-e: -0.02em; --f-titulo-caja: none;
+  --f-numero-t: 34px; --f-numero-p: 800; --f-numero-e: -0.03em;
+  --f-vidrio: linear-gradient(160deg, rgba(255, 255, 255, .88), rgba(240, 248, 255, .72));
+  --f-borde: 1.5px solid rgba(92, 176, 255, .30); --f-radio: 22px; --f-radio-pildora: 99px;
+  --f-sombra: 0 8px 0 -4px rgba(92, 176, 255, .22), 0 16px 28px -18px rgba(30, 90, 170, .38);
+  --f-desenfoque: blur(14px) saturate(150%);
+  --f-modo-activo: var(--magenta); --f-modo-activo-tinta: #fff; --f-modo-sombra: 0 6px 14px -6px rgba(239, 48, 147, .7);
+  --f-cierre-fondo: #D8FF5E; --f-cierre-tinta: #24330A;
+  --f-barra-alto: 10px; --f-barra-fondo: rgba(92, 176, 255, .22); --f-barra-llena: linear-gradient(90deg, #5CB0FF, var(--magenta));
+  --f-aro: var(--magenta); --f-aro-centro: #fff;
+  --f-ficha-radio: 9px; --f-gol-radio: 11px; --f-gol-borde: 1.5px solid rgba(92, 176, 255, .45); --f-gol-fondo: #fff;
+  --f-ia: rgba(92, 176, 255, .55);
+  --f-nav-radio: 26px; --f-nav-activo: #1670C8; --f-haz: 30%;
+}
+.m2 .cuenta { background: #1670C8; }
+.m2 .modo[aria-pressed="true"] .cuenta { background: #0F172B; }
+.m2 .puntos9 i.ok { background: var(--magenta); }
+
+/* ── 3 · Marca: la tipografía del 23, vidrio claro y un solo color ───────── */
+.m3 {
+  --f-fondo: #FFFFFF; --f-tinta: #0C0A10; --f-tinta-2: #6A6470;
+  --f-luz-1: rgba(239, 48, 147, .30); --f-luz-2: rgba(255, 150, 205, .30);
+  --f-cuerpo: "Instrument Sans", system-ui, sans-serif; --f-rotulo: var(--f-cuerpo); --f-titulo: "Unbounded", "Arial Black", sans-serif; --f-numero: var(--f-titulo);
+  --f-rotulo-t: 11.5px; --f-rotulo-e: 0; --f-rotulo-caja: none;
+  --f-titulo-t: 17px; --f-titulo-p: 800; --f-titulo-e: -0.03em; --f-titulo-caja: none;
+  --f-numero-t: 26px; --f-numero-p: 800; --f-numero-e: -0.05em;
+  --f-vidrio: linear-gradient(150deg, rgba(255, 255, 255, .82), rgba(255, 255, 255, .5));
+  --f-borde: 1px solid rgba(255, 255, 255, .95); --f-radio: 20px; --f-radio-pildora: 99px;
+  --f-sombra: 0 12px 28px -16px rgba(120, 10, 70, .28), 0 0 0 .5px rgba(60, 0, 40, .08);
+  --f-desenfoque: blur(20px) saturate(170%);
+  --f-modo-activo: #0C0A10; --f-modo-activo-tinta: #fff; --f-modo-sombra: none;
+  --f-cierre-fondo: #0C0A10; --f-cierre-tinta: #D8FF5E;
+  --f-barra-alto: 5px; --f-barra-fondo: rgba(12, 10, 16, .1); --f-barra-llena: #0C0A10;
+  --f-aro: #0C0A10; --f-aro-centro: #fff;
+  --f-ficha-radio: 7px; --f-gol-radio: 9px; --f-gol-borde: 1px solid rgba(12, 10, 16, .14); --f-gol-fondo: #fff;
+  --f-ia: rgba(12, 10, 16, .16);
+  --f-nav-radio: 28px; --f-nav-activo: var(--magenta-tinta); --f-haz: 24%;
+}
+.m3 .gol { font-size: 14px; }
+.m3 .cifra.der b, .m3 .franja-pts b { color: var(--magenta); }
+
+/* ── Secciones bajo los teléfonos ────────────────────────────────────────── */
+.bloque { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--linea); }
+.bloque h2 { font-family: var(--marca); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; margin: 0 0 6px; }
+.bloque > p { margin: 0 0 24px; color: var(--tinta-2); max-width: 62ch; }
+.familias { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 980px) { .familias { grid-template-columns: minmax(0, 1fr); } }
+.fam { border: 1px solid var(--linea); border-radius: 20px; padding: 20px; display: grid; gap: 16px; }
+.fam h3 { margin: 0; font-size: 16px; }
+.fam h3 span { color: var(--magenta); font-family: var(--marca); font-size: 12px; margin-right: 8px; }
+.fam p { margin: 0; font-size: 13.5px; color: var(--tinta-2); }
+.fam-fila { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.fam-ico { display: grid; justify-items: center; gap: 8px; font-size: 11.5px; color: var(--tinta-2); }
+.fam-ico svg { width: 44px; height: 44px; fill: none; stroke: var(--tinta); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; color: var(--tinta); }
+.pedido { position: relative; border: 1px solid var(--linea); border-radius: 16px; background: #FBF9FC; padding: 18px 18px 18px; }
+.pedido pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--tinta); }
+.copiar { margin-top: 14px; border: 0; border-radius: 99px; background: var(--tinta); color: #fff; font: 600 13px var(--pagina-fuente); padding: 9px 16px; cursor: pointer; }
+.copiar:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+/* ── Ficha de cada dirección ─────────────────────────────────────────────── */
+.ficha-dir { display: grid; gap: 18px; }
+.tonos { display: flex; gap: 6px; }
+.tono { flex: 1; min-width: 0; }
+.tono i { display: block; height: 40px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(10, 0, 20, .08) inset; }
+.tono span { display: block; margin-top: 6px; font-size: 10.5px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.muestra { border-top: 1px solid var(--linea); padding-top: 16px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.muestra b { font-size: 40px; line-height: 1; }
+.muestra span { font-size: 13px; color: var(--tinta-2); text-align: right; }
+.rasgos { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
+.rasgos li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; }
+.rasgos dt, .rasgos li > b { font-weight: 600; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-2); padding-top: 2px; }
+
+.cierre-pag { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--linea); display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px 40px; color: var(--tinta-2); font-size: 14px; }
+.cierre-pag b { color: var(--tinta); display: block; margin-bottom: 4px; font-size: 15px; }
+.cierre-pag p { margin: 0; }
+
+/* ── Tercera ronda: una sola dirección ───────────────────────────────────── */
+.escena { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 56px; align-items: start; }
+@media (max-width: 900px) { .escena { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+.escena .tel { max-width: 360px; }
+.panel { display: grid; gap: 32px; min-width: 0; }
+.panel h2 { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 12px; }
+.hecho { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.hecho li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; }
+.hecho li::before { content: ""; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--magenta); }
+.opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.opcion { border: 1px solid var(--linea); background: #fff; border-radius: 99px; padding: 8px 14px 8px 10px; font: 600 13px var(--pagina-fuente); color: var(--tinta); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.opcion i { width: 18px; height: 18px; border-radius: 50%; }
+.opcion[aria-pressed="true"] { border-color: var(--tinta); box-shadow: 0 0 0 1px var(--tinta); }
+.opcion:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.estados { display: grid; grid-template-columns: auto repeat(4, minmax(0, 64px)); gap: 14px 18px; align-items: center; font-size: 12px; color: var(--tinta-2); }
+.estados svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; display: block; margin: 0 auto; }
+.estados .ac { fill: var(--magenta); stroke: none; }
+.estados .pt, .estados .s { fill: currentColor; stroke: none; }
+.estados .t { fill: currentColor; opacity: .2; stroke: none; }
+.estados svg.rel { stroke: none; }
+.estados .l { fill: none; stroke: currentColor; stroke-width: 1.8; }
+.estados .n { color: #5F5C6B; } .estados .a { color: var(--azul); }
+.estados .rot { text-align: center; }
+.sello-grande { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.sello-grande p { margin: 0; color: var(--tinta-2); max-width: 34ch; font-size: 14px; }
+
+/* El 23: más grande que su círculo y ligeramente inclinado. */
+:root { --azul: #1F86EA; }
+.sello23 { position: relative; display: block; width: var(--d, 38px); height: var(--d, 38px); border-radius: 50%; background: #fff; border: calc(var(--d, 38px) * .07) solid var(--magenta); box-shadow: 0 8px 18px -8px rgba(239, 48, 147, .55); }
+.sello23 b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%) rotate(-9deg); font-family: var(--marca); font-weight: 900; font-size: calc(var(--d, 38px) * .74); letter-spacing: -0.05em; line-height: 1; color: var(--magenta); white-space: nowrap; text-shadow: 0 0 0 #fff, 2px 0 #fff, -2px 0 #fff, 0 2px #fff, 0 -2px #fff, 1.5px 1.5px #fff, -1.5px 1.5px #fff, 1.5px -1.5px #fff, -1.5px -1.5px #fff; }
+.pest.centro { margin-top: -18px; }
+.pest.centro .sello23 { transition: transform .3s cubic-bezier(.2, .9, .3, 1.2); }
+.pest.centro[aria-current="page"] .sello23 { transform: translateY(-2px) scale(1.05); }
+
+.m1 { --aro-a: #7A4CFF; --f-nav-activo: var(--azul); }
+.m1 .aro { background: conic-gradient(from 0deg, var(--aro-a) 0%, var(--magenta) 66.6%, var(--f-barra-fondo) 66.6% 100%); }
+.m1 .gol.vacio { border: 1.5px dashed rgba(20, 10, 40, .24); background: transparent; color: var(--f-tinta-2); }
+.m1 .gol { cursor: pointer; user-select: none; }
+.m1 .pest[aria-current="page"] .ac { fill: var(--azul); }
+
+/* ── Cuarta ronda ────────────────────────────────────────────────────────── */
+.m1 { --aro-a: #5CB0FF; }
+.contenido { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.contenido.entra { animation: entra .32s cubic-bezier(.2, .8, .2, 1); }
+@keyframes entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .contenido.entra { animation: none; } }
+.liga.anillo { position: relative; }
+.salir { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(20, 10, 40, .07); display: grid; place-items: center; padding: 0; cursor: pointer; color: var(--f-tinta); }
+.salir svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.salir:focus-visible, .liga[role="button"]:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.liga[role="button"] { cursor: pointer; text-align: left; font: inherit; color: inherit; width: 100%; }
+.agregar { border: 1.5px dashed rgba(20, 10, 40, .22); border-radius: var(--f-radio); padding: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--f-tinta-2); }
+.agregar svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+/* El 23 vuelve al círculo magenta de A, con la cifra más grande. */
+.pest.centro { margin-top: -22px; }
+.pest.centro .sello { width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--magenta); color: #fff; font-size: 22px; letter-spacing: -0.06em; box-shadow: 0 10px 22px -6px rgba(239, 48, 147, .6), 0 1px 0 rgba(255, 255, 255, .5) inset; }
+.sello-muestra { width: 92px; height: 92px; border-radius: 50%; background: var(--magenta); color: #fff; display: grid; place-items: center; font-family: var(--marca); font-weight: 900; font-size: 39px; letter-spacing: -0.06em; box-shadow: 0 16px 30px -12px rgba(239, 48, 147, .6); }
+.estados-tel { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ── Blobatar ────────────────────────────────────────────────────────────── */
+.mandos { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-bottom: 32px; padding: 16px 18px; border: 1px solid var(--linea); border-radius: 20px; }
+.mandos h2 { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2); }
+.mandos .opciones { flex: 1; min-width: 0; }
+.opcion { padding: 8px 14px; }
+.nuevo { border: 0; border-radius: 99px; background: var(--magenta); color: #fff; font: 700 14px var(--pagina-fuente); padding: 10px 18px; cursor: pointer; }
+.nuevo:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 980px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 48px; } }
+.variante { display: grid; gap: 18px; min-width: 0; }
+.escenario { border: 1px solid var(--linea); border-radius: 26px; padding: 16px; display: grid; justify-items: center; gap: 10px; background: radial-gradient(110% 80% at 50% 100%, rgba(92, 176, 255, .14), transparent 60%), #fff; }
+.escenario > svg { width: min(100%, 230px); height: auto; overflow: visible; }
+.fila5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.fila5 svg { width: 100%; height: auto; overflow: visible; }
+.gel { transform-box: fill-box; transform-origin: 50% 100%; animation: gel var(--t, 2.6s) ease-in-out infinite; }
+@keyframes gel { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(1.045, .955); } 62% { transform: scale(.965, 1.04); } 82% { transform: scale(1.012, .99); } }
+.ojos { transform-box: fill-box; transform-origin: 50% 50%; animation: parpadeo var(--p, 4.2s) infinite; }
+@keyframes parpadeo { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
+.mano-i, .mano-d { transform-box: fill-box; animation: saludo var(--t, 2.6s) ease-in-out infinite; }
+.mano-i { transform-origin: 100% 50%; } .mano-d { transform-origin: 0% 50%; animation-delay: -.4s; }
+@keyframes saludo { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(14deg); } }
+.destello { transform-box: fill-box; transform-origin: 50% 50%; animation: destello 1.8s ease-in-out infinite; }
+.destello:nth-of-type(2n) { animation-delay: -.6s; } .destello:nth-of-type(3n) { animation-delay: -1.1s; }
+@keyframes destello { 0%, 100% { transform: scale(.5); opacity: .3; } 50% { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .gel, .ojos, .mano-i, .mano-d, .destello { animation: none; } }
+</style>
+
+<div class="pagina">
+  <header class="cabecera">
+    <div>
+      <p class="etapa">Etapa 3 · Paso 4</p>
+      <h1><b>23</b> · Blobatar</h1>
+    </div>
+    <p>Tres maneras de dibujar el avatar. Cada uno nace de un número: forma, color y cara salen de ese ADN y no cambian. Los accesorios sí.</p>
+  </header>
+
+  <div class="mandos">
+    <h2>Accesorios</h2>
+    <div class="opciones" id="accesorios"></div>
+    <button class="nuevo" type="button" id="otros">Otros ADN</button>
+  </div>
+
+  <main class="tres" id="variantes"></main>
+
+  <footer class="cierre-pag">
+    <p><b>ADN</b>Un número por usuario decide la silueta, el color, los ojos, la boca y el ritmo del movimiento. Se guarda una vez y no se puede cambiar.</p>
+    <p><b>Movimiento</b>El cuerpo se aplasta y se estira, los ojos parpadean y las manos saludan. Cada blob lleva su propio ritmo.</p>
+    <p><b>Accesorios</b>Aquí hay cinco de muestra. El catálogo de lanzamiento serán 30 a 40, entre tienda, rachas y logros.</p>
+  </footer>
+</div>
+
+<script>
+const COLORES = ["#FF7AB6", "#7C5CFF", "#5CB0FF", "#2ED3B7", "#9BE15D", "#FFC53D", "#FF8A4C", "#FF5D5D", "#B78CFF", "#41D1FF"];
+const azar = (semilla) => () => { let t = (semilla += 0x6D2B79F5); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const oscuro = (c, p = 62) => `color-mix(in srgb, ${c} ${p}%, #1B1030)`;
+const claro = (c, p = 55) => `color-mix(in srgb, ${c} ${p}%, #fff)`;
+let serie = 0;
+
+function adn(semilla) {
+  const r = azar(semilla);
+  return { color: COLORES[Math.floor(r() * COLORES.length)], ojos: Math.floor(r() * 4), boca: Math.floor(r() * 4), radios: Array.from({ length: 8 }, () => .86 + r() * .28),
+    ancho: 58 + r() * 18, alto: 58 + r() * 20, redondez: 18 + r() * 12, orejas: r() > .55, gotas: Array.from({ length: 4 }, () => 6 + r() * 16), mejillas: r() > .5, t: (2.2 + r() * 1.2).toFixed(2), p: (3.4 + r() * 2.4).toFixed(2) };
+}
+
+function ojos(d, y, estilo) {
+  const tinta = "#1B1030";
+  if (estilo === "caricatura") {
+    const r = [7.500, 9, 6.500, 8][d.ojos];
+    return `<g class="ojos" style="--p:${d.p}s"><circle cx="49" cy="${y}" r="${r}" fill="#fff" stroke="${tinta}" stroke-width="2"/><circle cx="71" cy="${y}" r="${r}" fill="#fff" stroke="${tinta}" stroke-width="2"/><circle cx="${50.500 + d.ojos % 2}" cy="${y + 1}" r="${r * .45}" fill="${tinta}"/><circle cx="${72.500 + d.ojos % 2}" cy="${y + 1}" r="${r * .45}" fill="${tinta}"/></g>`;
+  }
+  const forma = [
+    `<circle cx="49" cy="${y}" r="4.200" fill="${tinta}"/><circle cx="71" cy="${y}" r="4.200" fill="${tinta}"/>`,
+    `<ellipse cx="49" cy="${y}" rx="4" ry="6" fill="${tinta}"/><ellipse cx="71" cy="${y}" rx="4" ry="6" fill="${tinta}"/><circle cx="50.300" cy="${y - 2.200}" r="1.500" fill="#fff"/><circle cx="72.300" cy="${y - 2.200}" r="1.500" fill="#fff"/>`,
+    `<path d="M44 ${y + 1}q5-7 10 0M66 ${y + 1}q5-7 10 0" fill="none" stroke="${tinta}" stroke-width="3" stroke-linecap="round"/>`,
+    `<circle cx="49" cy="${y}" r="6" fill="${tinta}"/><circle cx="71" cy="${y}" r="6" fill="${tinta}"/><circle cx="51" cy="${y - 2}" r="2.200" fill="#fff"/><circle cx="73" cy="${y - 2}" r="2.200" fill="#fff"/>`
+  ][d.ojos];
+  return `<g class="ojos" style="--p:${d.p}s">${forma}</g>`;
+}
+function boca(d, y) {
+  const tinta = "#1B1030";
+  return [
+    `<path d="M53 ${y}q7 7 14 0" fill="none" stroke="${tinta}" stroke-width="3" stroke-linecap="round"/>`,
+    `<path d="M53 ${y}h14a7 7 0 0 1-14 0z" fill="${tinta}"/><path d="M57 ${y + 4.500}a3.500 3 0 0 1 6 0z" fill="#FF7AB6"/>`,
+    `<path d="M55 ${y + 2}h10" fill="none" stroke="${tinta}" stroke-width="3" stroke-linecap="round"/>`,
+    `<ellipse cx="60" cy="${y + 2.500}" rx="4" ry="5" fill="${tinta}"/>`
+  ][d.boca];
+}
+const mejillas = (d, y) => d.mejillas ? `<ellipse cx="40" cy="${y}" rx="5" ry="3" fill="#FF5D8F" opacity=".35"/><ellipse cx="80" cy="${y}" rx="5" ry="3" fill="#FF5D8F" opacity=".35"/>` : "";
+
+function accesorios(activos, tope) {
+  let detras = "", delante = "";
+  if (activos.has("marco")) detras += `<circle cx="60" cy="62" r="55" fill="none" stroke="url(#aro)" stroke-width="5"/>`;
+  if (activos.has("efecto")) detras += [[14, 26, 5], [104, 34, 4], [100, 92, 5], [18, 88, 4], [60, 8, 4.500]].map(([x, y, r]) => `<path class="destello" d="M${x} ${y - r}l${r * .28} ${r * .72} ${r * .72} ${r * .28}-${r * .72} ${r * .28}-${r * .28} ${r * .72}-${r * .28}-${r * .72}-${r * .72}-${r * .28} ${r * .72}-${r * .28}z" fill="#EF3093"/>`).join("");
+  if (activos.has("corona")) delante += `<path d="M44 ${tope + 4}l-3-15 9 7 10-12 10 12 9-7-3 15z" fill="#FFC53D" stroke="#B8860B" stroke-width="1.500" stroke-linejoin="round"/><circle cx="60" cy="${tope - 1}" r="2.200" fill="#EF3093"/>`;
+  else if (activos.has("gorra")) delante += `<path d="M40 ${tope + 8}c0-14 9-20 20-20s20 6 20 20z" fill="#EF3093"/><path d="M58 ${tope + 8}h34c0-5-6-8-14-8z" fill="#C81F78"/><circle cx="60" cy="${tope - 12}" r="2.400" fill="#C81F78"/>`;
+  if (activos.has("lentes")) delante += `<g transform="translate(0 ${tope - 30})"><rect x="38" y="56" width="20" height="13" rx="5" fill="#1B1030"/><rect x="62" y="56" width="20" height="13" rx="5" fill="#1B1030"/><path d="M58 61h4" stroke="#1B1030" stroke-width="2.500"/><path d="M42 59l5 0" stroke="#fff" stroke-width="1.600" stroke-linecap="round" opacity=".6"/><path d="M66 59l5 0" stroke="#fff" stroke-width="1.600" stroke-linecap="round" opacity=".6"/></g>`;
+  return { detras, delante };
+}
+const DEFS = `<defs><linearGradient id="aro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5CB0FF"/><stop offset="1" stop-color="#EF3093"/></linearGradient></defs>`;
+
+const BLOBS = {
+  gota: (d, act) => {
+    const id = "g" + serie++, pts = d.radios.map((k, i) => { const a = (i / 8) * Math.PI * 2 - Math.PI / 2, r = 34 * k * (Math.sin(a) > .3 ? .92 : 1); return [60 + Math.cos(a) * r * 1.04, 64 + Math.sin(a) * r]; });
+    let ruta = ""; for (let i = 0; i < 8; i++) { const p0 = pts[(i + 7) % 8], p1 = pts[i], p2 = pts[(i + 1) % 8], p3 = pts[(i + 2) % 8]; if (i === 0) ruta += `M${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`; ruta += `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`; }
+    const tope = Math.min(...pts.map((p) => p[1])), a = accesorios(act, tope + 30 - 30 + 0);
+    return `<svg viewBox="0 0 120 120">${DEFS}<defs><radialGradient id="${id}" cx=".35" cy=".28" r=".9"><stop offset="0" stop-color="${claro(d.color, 45)}"/><stop offset=".55" stop-color="${d.color}"/><stop offset="1" stop-color="${oscuro(d.color, 78)}"/></radialGradient></defs>${a.detras}<ellipse cx="60" cy="104" rx="26" ry="4" fill="#1B1030" opacity=".1"/><g class="gel" style="--t:${d.t}s"><ellipse cx="48" cy="99" rx="8" ry="4.500" fill="${oscuro(d.color, 72)}"/><ellipse cx="72" cy="99" rx="8" ry="4.500" fill="${oscuro(d.color, 72)}"/><circle class="mano-i" cx="25" cy="70" r="6" fill="${oscuro(d.color, 82)}"/><circle class="mano-d" cx="95" cy="70" r="6" fill="${oscuro(d.color, 82)}"/><path d="${ruta}Z" fill="url(#${id})"/><ellipse cx="45" cy="${tope + 12}" rx="9" ry="5" fill="#fff" opacity=".5" transform="rotate(-24 45 ${tope + 12})"/>${mejillas(d, 72)}${ojos(d, 62)}${boca(d, 72)}${accesorios(act, tope).delante.replace(/translate\(0 [-\d.]+\)/, "translate(0 0)")}</g></svg>`;
+  },
+  gomita: (d, act) => {
+    const x = 60 - d.ancho / 2, y = 100 - d.alto, a = accesorios(act, y);
+    const orejas = d.orejas ? `<circle cx="${x + 12}" cy="${y + 4}" r="9" fill="${d.color}"/><circle cx="${x + d.ancho - 12}" cy="${y + 4}" r="9" fill="${d.color}"/>` : "";
+    const cy = y + d.alto * .46;
+    return `<svg viewBox="0 0 120 120">${DEFS}${a.detras}<ellipse cx="60" cy="104" rx="${d.ancho / 2}" ry="4" fill="#1B1030" opacity=".1"/><g class="gel" style="--t:${d.t}s"><rect x="${x + 8}" y="96" width="14" height="8" rx="4" fill="${oscuro(d.color, 72)}"/><rect x="${x + d.ancho - 22}" y="96" width="14" height="8" rx="4" fill="${oscuro(d.color, 72)}"/><rect class="mano-i" x="${x - 9}" y="${cy + 4}" width="13" height="9" rx="4.500" fill="${oscuro(d.color, 82)}"/><rect class="mano-d" x="${x + d.ancho - 4}" y="${cy + 4}" width="13" height="9" rx="4.500" fill="${oscuro(d.color, 82)}"/>${orejas}<rect x="${x}" y="${y}" width="${d.ancho}" height="${d.alto}" rx="${d.redondez}" fill="${d.color}"/><rect x="${x + 5}" y="${y + 5}" width="${d.ancho - 10}" height="${d.alto - 10}" rx="${d.redondez - 4}" fill="${claro(d.color, 72)}" opacity=".7"/><path d="M${x + 12} ${y + 16}q2-8 12-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>${mejillas(d, cy + 9)}${ojos(d, cy)}${boca(d, cy + 10)}<g transform="translate(0 ${cy - 62})">${accesorios(act, y - (cy - 62)).delante.replace(/translate\(0 [-\d.]+\)/, "translate(0 0)")}</g></g></svg>`;
+  },
+  slime: (d, act) => {
+    const g = d.gotas, w = d.ancho + 8, x = 60 - w / 2, tope = 34 + (78 - d.alto) * .4, base = 84, a = accesorios(act, tope);
+    const paso = w / 4; let fondo = ""; for (let i = 3; i >= 0; i--) { const x1 = x + paso * (i + 1), x0 = x + paso * i; fondo += `L${x1.toFixed(1)} ${base}C${x1.toFixed(1)} ${(base + g[i] * 1.3).toFixed(1)} ${x0.toFixed(1)} ${(base + g[i] * 1.3).toFixed(1)} ${x0.toFixed(1)} ${base}`; }
+    const ruta = `M${x} ${base}C${x} ${tope - 12} ${x + w} ${tope - 12} ${x + w} ${base}${fondo.replace(/^L[\d.]+ [\d.]+/, "")}Z`;
+    const cy = tope + 24;
+    return `<svg viewBox="0 0 120 120">${DEFS}${a.detras}<ellipse cx="60" cy="106" rx="${w / 2 + 4}" ry="5" fill="${d.color}" opacity=".3"/><g class="gel" style="--t:${d.t}s"><path class="mano-i" d="M${x + 2} ${cy + 10}c-9 0-12 4-12 9" fill="none" stroke="#1B1030" stroke-width="3" stroke-linecap="round"/><path class="mano-d" d="M${x + w - 2} ${cy + 10}c9 0 12 4 12 9" fill="none" stroke="#1B1030" stroke-width="3" stroke-linecap="round"/><path d="${ruta}" fill="${d.color}" stroke="#1B1030" stroke-width="3" stroke-linejoin="round"/><path d="M${x + 12} ${cy - 8}q4-12 16-13" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".7"/>${mejillas(d, cy + 10)}${ojos(d, cy, "caricatura")}${boca(d, cy + 12)}<g transform="translate(0 ${cy - 62})">${accesorios(act, tope - (cy - 62)).delante.replace(/translate\(0 [-\d.]+\)/, "translate(0 0)")}</g></g></svg>`;
+  }
+};
+
+const VARIANTES = [
+  { clave: "gota", letra: "A", nombre: "Gota", idea: "Gelatina brillante de silueta orgánica: ninguna forma se repite.",
+    rasgos: [["A favor", "La más gelatinosa y la que mejor acompaña al vidrio de la app."], ["En contra", "Las siluetas se parecen entre sí; distingue más el color que la forma."]] },
+  { clave: "gomita", letra: "B", nombre: "Gomita", idea: "Gomita translúcida de bloque redondeado: alta, ancha, con o sin orejas.",
+    rasgos: [["A favor", "Siluetas muy distintas y fáciles de leer en la tabla, incluso a 24 px."], ["En contra", "Menos blob: se acerca más a un personaje de caramelo."]] },
+  { clave: "slime", letra: "C", nombre: "Slime", idea: "Caricatura de contorno grueso que escurre, con ojos grandes.",
+    rasgos: [["A favor", "La más expresiva y divertida; los ojos dan mucho carácter."], ["En contra", "El contorno negro choca con la estética de vidrio del resto."]] }
+];
+const ACCESORIOS = [["corona", "Corona de racha"], ["gorra", "Gorra"], ["lentes", "Lentes"], ["marco", "Marco"], ["efecto", "Efecto"]];
+const activos = new Set(["corona"]);
+let base = 23;
+
+function pintar() {
+  serie = 0;
+  document.getElementById("variantes").innerHTML = VARIANTES.map((v, i) => `
+    <article class="variante">
+      <div><div class="dir-cab"><span class="dir-letra">${v.letra}</span><h2 class="dir-nombre">${v.nombre}</h2></div><p class="dir-idea">${v.idea}</p></div>
+      <div class="escenario">${BLOBS[v.clave](adn(base + i * 7), activos)}
+        <div class="fila5">${[1, 2, 3, 4, 5].map((n) => BLOBS[v.clave](adn(base * 31 + n * 101 + i), activos)).join("")}</div>
+      </div>
+      <ul class="rasgos">${v.rasgos.map(([k, t]) => `<li><b>${k}</b><span>${t}</span></li>`).join("")}</ul>
+    </article>`).join("");
+}
+document.getElementById("accesorios").innerHTML = ACCESORIOS.map(([c, n]) => `<button class="opcion" type="button" data-acc="${c}" aria-pressed="${activos.has(c)}">${n}</button>`).join("");
+document.getElementById("accesorios").addEventListener("click", (ev) => {
+  const b = ev.target.closest(".opcion"); if (!b) return;
+  const c = b.dataset.acc;
+  if (activos.has(c)) activos.delete(c); else { activos.add(c); if (c === "corona") activos.delete("gorra"); if (c === "gorra") activos.delete("corona"); }
+  document.querySelectorAll("#accesorios .opcion").forEach((o) => o.setAttribute("aria-pressed", String(activos.has(o.dataset.acc))));
+  pintar();
+});
+document.getElementById("otros").addEventListener("click", () => { base = (base * 7 + 13) % 9973; pintar(); });
+pintar();
+</script>
