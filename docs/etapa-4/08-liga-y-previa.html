@@ -1,0 +1,406 @@
+<title>Jaffett23 · Liga y previa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Layout: dos secciones (la pestaña «Liga» y la previa de la ficha); en cada una,
+   tres teléfonos lado a lado con la misma pantalla resuelta de tres formas y su
+   ficha de pros y contras debajo. En el teléfono las columnas se apilan. Un solo
+   tema a propósito: el producto es Light Mode sobre blanco puro. */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78;
+  --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --fondo: #FFFFFF; --azul: #1F86EA; --hielo: #5CB0FF;
+  --lima: #D8FF5E; --lima-tinta: #24330A;
+  --rojo: #E5484D; --verde: #18A058; --ambar: #E8A100;
+  --linea: rgba(20, 10, 40, .10); --velo: rgba(20, 10, 40, .06);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vidrio: linear-gradient(140deg, rgba(255,255,255,.82), rgba(255,255,255,.52));
+  --vidrio-sombra: 0 10px 30px -14px rgba(40,20,70,.22), 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 .5px rgba(20,10,40,.07);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--fondo); color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pagina { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+h1 b { color: var(--magenta); }
+.entrada { color: var(--tinta-2); max-width: 66ch; margin: 0; }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.indice a { display: inline-block; padding: 7px 14px; border-radius: 99px; background: var(--velo); color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+.seccion { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--linea); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -.025em; line-height: 1.05; margin: 0 0 8px; }
+.seccion > p { color: var(--tinta-2); max-width: 68ch; margin: 0 0 20px; }
+.conmutador { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--velo); margin: 0 0 26px; }
+.conmutador button { border: 0; background: none; padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--tinta-2); }
+.conmutador button[aria-pressed="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 1000px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+.var { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.var-cab { display: flex; align-items: baseline; gap: 10px; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 20px; letter-spacing: -.015em; margin: 0; }
+.var-idea { margin: 2px 0 0; color: var(--tinta-2); font-size: 14px; min-height: 3em; }
+.notas { margin: 0 auto; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--tinta-2); max-width: 340px; width: 100%; }
+.notas li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; }
+.notas li::before { content: "+"; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo); }
+
+/* El teléfono */
+.tel { position: relative; width: 100%; max-width: 340px; height: 700px; margin: 0 auto; border-radius: 44px; background: #fff; border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30,10,40,.28); overflow: hidden; isolation: isolate; display: flex; flex-direction: column; font-size: 13px; line-height: 1.3; }
+.tel::before, .tel::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(50px); pointer-events: none; }
+.tel::before { width: 240px; height: 240px; left: -80px; top: 40px; background: rgba(239,48,147,.26); }
+.tel::after { width: 270px; height: 270px; right: -100px; bottom: 90px; background: rgba(92,176,255,.32); }
+.pant { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 12px 14px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none; }
+.pant::-webkit-scrollbar, .hoja::-webkit-scrollbar { display: none; }
+.pant > * { flex: none; }
+.vidrio { background: var(--vidrio); border: 1px solid rgba(255,255,255,.9); border-radius: 22px; box-shadow: var(--vidrio-sombra); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); }
+.num { font-family: var(--titulo); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.tenue { color: var(--tinta-2); }
+.liga { position: relative; display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 12px; padding: 9px 34px 9px 12px; }
+.aro { position: relative; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--magenta) 0 70%, var(--velo) 70% 100%); }
+.aro::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: rgba(255,255,255,.94); }
+.aro b { position: relative; font-size: 13px; }
+.liga h3 { font-family: var(--titulo); font-weight: 800; font-size: 20px; letter-spacing: -.02em; line-height: 1; margin: 0; }
+.liga small { display: block; margin-top: 5px; font-size: 11.5px; color: var(--tinta-2); }
+.equis { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--velo); display: grid; place-items: center; padding: 0; }
+.equis svg { width: 10px; height: 10px; stroke: var(--tinta-2); stroke-width: 2; stroke-linecap: round; }
+.pildoras { display: flex; gap: 4px; padding: 4px; border-radius: 99px; }
+.pildoras button { flex: 1; border: 0; background: none; padding: 7px 4px; border-radius: 99px; font-size: 12px; font-weight: 600; color: var(--tinta-2); white-space: nowrap; }
+.pildoras button[aria-pressed="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+.pildoras.plana { background: var(--velo); }
+.chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 1px; }
+.chips button { flex: none; border: 0; padding: 6px 11px; border-radius: 99px; background: rgba(255,255,255,.7); box-shadow: 0 0 0 .5px rgba(20,10,40,.12); font-size: 11.5px; font-weight: 600; color: var(--tinta-2); }
+.chips button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+.rot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 600; color: var(--tinta-2); padding: 4px 4px 0; }
+.rot b { color: var(--tinta); font-weight: 700; }
+.lista { padding: 6px 4px; }
+.nav { flex: none; margin: 0 8px 10px; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 7px 4px 6px; border-radius: 28px; }
+.pest { display: grid; justify-items: center; gap: 2px; font-size: 9.5px; font-weight: 600; color: var(--tinta-2); }
+.pest svg { width: 22px; height: 22px; }
+.pest.centro { margin-top: -24px; }
+.sello { width: 48px; height: 48px; border-radius: 50%; background: var(--magenta); color: #fff; display: grid; place-items: center; font-family: var(--titulo); font-weight: 800; font-size: 21px; letter-spacing: -.05em; box-shadow: 0 10px 18px -8px rgba(239,48,147,.7); }
+
+/* Posiciones */
+.pf { display: grid; align-items: center; gap: 6px; padding: 5px 8px 5px 4px; font-size: 12.5px; font-variant-numeric: tabular-nums; border-left: 3px solid transparent; }
+.pf + .pf { border-top: 1px solid var(--linea); }
+.pf.cab { font-size: 9.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-3); padding-block: 2px 4px; border-top: 0; }
+.pf .p { text-align: right; color: var(--tinta-2); font-weight: 600; font-size: 11.5px; }
+.pf .e { display: flex; align-items: center; gap: 6px; font-weight: 600; min-width: 0; }
+.pf .e span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf .c { text-align: right; color: var(--tinta-2); }
+.pf .pts { text-align: right; font-size: 14px; }
+.futA { grid-template-columns: 18px minmax(0,1fr) 22px 28px 26px 46px; }
+.futC { grid-template-columns: 18px minmax(0,1fr) 46px 28px 14px; }
+.nflA { grid-template-columns: 14px minmax(0,1fr) 44px 30px 30px 30px; }
+.nflC { grid-template-columns: 14px minmax(0,1fr) 44px 30px 14px; }
+.pf.ch { border-left-color: var(--azul); } .pf.eu { border-left-color: var(--ambar); } .pf.co { border-left-color: var(--verde); } .pf.de { border-left-color: var(--rojo); }
+.f5 { display: inline-flex; gap: 2.5px; justify-content: flex-end; }
+.f5 i { width: 6px; height: 6px; border-radius: 50%; }
+.f5 i.G { background: var(--verde); } .f5 i.E { background: var(--tinta-3); } .f5 i.P { background: var(--rojo); }
+.zonas { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 2px 6px 0; font-size: 10.5px; color: var(--tinta-2); }
+.zonas span { display: inline-flex; align-items: center; gap: 5px; }
+.zonas i { width: 8px; height: 3px; border-radius: 2px; }
+.racha { text-align: right; font-weight: 700; font-size: 11.5px; }
+.racha.G { color: var(--verde); } .racha.P { color: var(--rojo); }
+button.pf { width: 100%; background: none; border-width: 0 0 0 3px; border-style: solid; text-align: left; }
+button.pf + .mas, .mas + button.pf, button.pf + button.pf { border-top: 1px solid var(--linea); }
+.mas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px 8px 9px 25px; font-size: 10.5px; color: var(--tinta-2); }
+.mas b { display: block; font-size: 12.5px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.chev { color: var(--tinta-3); font-size: 11px; text-align: right; }
+
+/* Líderes */
+.lf { display: grid; grid-template-columns: 18px minmax(0,1fr) auto 26px; align-items: center; gap: 7px; padding: 5px 8px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.lf + .lf { border-top: 1px solid var(--linea); }
+.lf .p { text-align: right; color: var(--tinta-2); font-weight: 600; font-size: 11.5px; }
+.lf .n { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lf .q { display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: var(--tinta-2); }
+.lf .v { text-align: right; font-size: 14.5px; }
+.verm { border: 0; background: none; width: 100%; padding: 7px; font-size: 12px; font-weight: 700; color: var(--magenta-tinta); border-top: 1px solid var(--linea); }
+.carril { display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; scroll-snap-type: x mandatory; }
+.carril > * { scroll-snap-align: start; }
+.carril .lista h4 { margin: 2px 8px 4px; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-3); }
+.pend { padding: 10px 12px; border-radius: 14px; border: 1.5px dashed #BDB8C6; font-size: 12px; color: var(--tinta-2); }
+
+/* Ficha */
+.cortina { position: absolute; inset: 0; background: rgba(12,11,18,.28); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); z-index: 3; }
+.hoja { position: absolute; left: 10px; right: 10px; bottom: 12px; z-index: 4; height: 84%; overflow-y: auto; padding: 14px 14px 16px; border-radius: 30px; background: #fff; box-shadow: 0 30px 60px -20px rgba(20,10,40,.5), 0 0 0 .5px rgba(20,10,40,.08); display: grid; gap: 12px; align-content: start; scrollbar-width: none; }
+.asa { width: 36px; height: 4px; border-radius: 4px; background: var(--linea); margin: 0 auto -2px; }
+.duelo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; text-align: center; }
+.duelo b { display: block; font-family: var(--titulo); font-weight: 800; font-size: 15px; letter-spacing: -.02em; line-height: 1.1; margin-top: 4px; }
+.duelo small { font-size: 10.5px; color: var(--tinta-2); }
+.duelo .centro { display: grid; justify-items: center; gap: 3px; }
+.duelo .centro .num { font-size: 28px; line-height: 1; }
+.bloque { display: grid; gap: 7px; }
+.bloque h4 { margin: 0; font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-3); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.bloque h4 span { letter-spacing: 0; text-transform: none; font-weight: 600; color: var(--tinta-2); font-size: 11px; }
+.prob { display: flex; height: 26px; border-radius: 9px; overflow: hidden; gap: 2px; font-size: 11px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.prob span { display: grid; place-items: center; min-width: 30px; }
+.prob-pie { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--tinta-2); }
+.cmp { display: grid; grid-template-columns: 30px minmax(0,1fr) 30px; align-items: center; gap: 8px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.cmp b { font-weight: 700; } .cmp b:last-child { text-align: right; }
+.cmp div { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10.5px; line-height: 1.2; color: var(--tinta-2); }
+.cmp .bar { display: flex; gap: 2px; width: 100%; height: 6px; flex: none; }
+.cmp .bar i { display: block; height: 6px; border-radius: 3px; background: var(--tinta-3); }
+.cmp .bar i.mas { background: var(--azul); } .cmp .bar i.mas.v { background: var(--magenta); }
+.bajas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bajas h5 { margin: 0 0 4px; font-size: 12px; display: flex; align-items: center; gap: 5px; }
+.baja { padding: 4px 0; font-size: 12px; font-weight: 600; }
+.baja + .baja { border-top: 1px solid var(--linea); }
+.baja small { display: block; font-weight: 400; font-size: 10.5px; color: var(--tinta-2); }
+.baja small.roja { color: #B42318; }
+.forma { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 10px; font-weight: 700; font-size: 12px; }
+.forma div { display: flex; gap: 4px; justify-content: flex-end; }
+.forma i { width: 20px; height: 20px; border-radius: 7px; display: grid; place-items: center; font-style: normal; font-size: 10px; font-weight: 700; color: #fff; }
+.forma i.G { background: var(--verde); } .forma i.E { background: var(--tinta-3); } .forma i.P { background: var(--rojo); }
+.h2h { display: grid; grid-template-columns: 34px minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 8px; padding: 5px 2px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.h2h + .h2h { border-top: 1px solid var(--linea); }
+.h2h i { font-style: normal; color: var(--tinta-3); font-size: 11px; font-weight: 600; }
+.h2h span { font-weight: 600; color: var(--tinta-3); } .h2h span:first-of-type { text-align: right; } .h2h span.gano { color: var(--tinta); font-weight: 700; }
+.cara { display: grid; grid-template-columns: minmax(0,1fr) 84px minmax(0,1fr); align-items: center; gap: 6px; padding: 7px 2px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.cara + .cara, .cara + .caramas, .caramas + .cara { border-top: 1px solid var(--linea); }
+.cara > :first-child { font-weight: 700; } .cara > :last-child { font-weight: 700; text-align: right; display: flex; justify-content: flex-end; }
+.cara > span:nth-child(2) { text-align: center; font-size: 10.5px; color: var(--tinta-2); }
+.cara .gana { color: var(--tinta); } .cara .pierde { color: var(--tinta-3); font-weight: 600; }
+button.cara { width: 100%; border: 0; background: none; text-align: left; }
+.caramas { padding: 2px 2px 8px; }
+.acorde { border-radius: 16px; background: var(--velo); }
+.acorde > button { width: 100%; border: 0; background: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; text-align: left; }
+.acorde > button span { font-weight: 600; font-size: 11.5px; color: var(--tinta-2); }
+.acorde > div { padding: 0 12px 12px; display: grid; gap: 8px; }
+.titular { display: grid; gap: 8px; padding: 12px; border-radius: 18px; background: var(--velo); }
+.titular p { margin: 0; font-family: var(--titulo); font-weight: 800; font-size: 17px; letter-spacing: -.02em; line-height: 1.15; }
+.figura { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; background: var(--velo); }
+.figura b { display: block; font-size: 13.5px; }
+.figura small { font-size: 11px; color: var(--tinta-2); }
+.nota10 { min-width: 40px; padding: 5px 8px; border-radius: 10px; background: var(--tinta); color: #fff; text-align: center; font-size: 15px; }
+.nota10.oro { background: var(--lima); color: var(--lima-tinta); }
+.figchip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 5px; border-radius: 99px; background: var(--velo); font-size: 11.5px; font-weight: 600; margin: 0 auto; }
+.figchip .nota10 { min-width: 0; padding: 2px 6px; font-size: 11.5px; border-radius: 99px; }
+.cifras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.cifras div { padding: 6px 4px; border-radius: 12px; background: var(--velo); text-align: center; font-size: 10.5px; color: var(--tinta-2); }
+.cifras b { display: block; font-size: 14px; color: var(--tinta); }
+.ev { display: grid; grid-template-columns: 38px 14px minmax(0,1fr) auto; align-items: center; gap: 8px; padding: 6px 0; font-size: 12.5px; }
+.ev + .ev { border-top: 1px solid var(--linea); }
+.ev > span:first-child { font-weight: 700; color: var(--tinta-2); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.ev i { width: 12px; height: 12px; border-radius: 50%; background: var(--tinta); box-shadow: inset 0 0 0 4px var(--tinta), inset 0 0 0 6px #fff; }
+.ev b { font-weight: 600; } .ev small { display: block; font-size: 10.5px; color: var(--tinta-2); font-weight: 400; }
+.ev .q { display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; }
+
+.decide { margin-top: 64px; padding: 24px; border-radius: 24px; background: var(--velo); }
+.decide h2 { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; margin: 0 0 10px; }
+.decide ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 72ch; }
+.decide p { margin: 14px 0 0; color: var(--tinta-2); font-size: 13.5px; max-width: 72ch; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<div class="pagina">
+  <p class="etapa">Etapa 4 · Fase 1 de datos · 28 de noviembre de 2026</p>
+  <h1>La pestaña <b>Liga</b> y la previa del partido</h1>
+  <p class="entrada">Lo que la fase 1 de datos agrega a la app: una pestaña nueva con las posiciones de los equipos y los líderes de la liga, y tres bloques en la ficha del partido (quién llega mejor, bajas y la figura). Tres variantes de cada parte. Las posiciones, los líderes, los porcentajes, las bajas y las calificaciones son los reales de API-Sports al 28 de noviembre; lo demás de la pantalla (tu avance, tus puntos) es de ejemplo.</p>
+  <ul class="indice">
+    <li><a href="#liga">1 · La pestaña Liga</a></li>
+    <li><a href="#previa">2 · La previa y la figura</a></li>
+    <li><a href="#decidir">Qué decidir</a></li>
+  </ul>
+
+  <section class="seccion" id="liga">
+    <h2>1 · La pestaña «Liga»</h2>
+    <p>«Tabla» sigue siendo la de los jugadores de la quiniela. «Liga» es la de los equipos: posiciones y, en el futbol, goleadores, asistencias y tarjetas. En la NFL son ocho divisiones de cuatro con récord, casa, visita y racha; sus líderes llegan en la fase 2 y por eso el bloque no aparece.</p>
+    <div class="conmutador" role="group" aria-label="Deporte">
+      <button type="button" data-dep="fut" aria-pressed="true">Futbol · LaLiga</button>
+      <button type="button" data-dep="nfl" aria-pressed="false">NFL</button>
+    </div>
+    <div class="tres">
+      <div class="var">
+        <div><div class="var-cab"><span class="var-letra">A</span><h3 class="var-nombre">Una columna</h3></div>
+          <p class="var-idea">Las posiciones completas y, debajo, los cuatro grupos de líderes con sus cinco primeros.</p></div>
+        <div class="tel" id="l-a"></div>
+        <ul class="notas"><li>Todo está a la vista con solo desplazar; la tabla trae PJ, diferencia, puntos y últimos cinco sin tocar nada.</li><li>La zona de cada equipo se lee en el filo de color y en la leyenda.</li><li class="menos">Los líderes quedan después de veinte filas (o de ocho divisiones): muchos no llegarán.</li></ul>
+      </div>
+      <div class="var">
+        <div><div class="var-cab"><span class="var-letra">B</span><h3 class="var-nombre">Dos vistas</h3></div>
+          <p class="var-idea">Dentro de Liga, un segundo selector: Posiciones o Líderes. En la NFL, AFC o NFC.</p></div>
+        <div class="tel" id="l-b"></div>
+        <ul class="notas"><li>Los líderes quedan a un toque y con los veinte completos, sin botón de «ver más».</li><li>Cada vista cabe casi entera en la pantalla.</li><li class="menos">Son dos filas de selectores seguidas (Partidos · Tabla · Liga y debajo Posiciones · Líderes): pesa arriba.</li></ul>
+      </div>
+      <div class="var">
+        <div><div class="var-cab"><span class="var-letra">C</span><h3 class="var-nombre">Compacta</h3></div>
+          <p class="var-idea">Los líderes en un carril lateral arriba; la tabla solo con puntos y racha, y cada fila se abre con el detalle.</p></div>
+        <div class="tel" id="l-c"></div>
+        <ul class="notas"><li>Lo más vistoso (quién va de goleador) abre la pantalla y la tabla respira.</li><li>El detalle de casa y visita cabe sin apretar columnas.</li><li class="menos">Comparar la diferencia de goles entre equipos pide abrir fila por fila.</li><li class="menos">El carril lateral esconde tres de las cuatro listas hasta que deslizas.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="previa">
+    <h2>2 · La previa y la figura del partido</h2>
+    <p>Tres bloques nuevos en la hoja del partido. En «Previa»: quién llega mejor (probabilidad y comparación de forma, ataque y defensa) y las bajas de cada equipo. En «Partido»: la figura, el jugador mejor calificado. No se muestran el consejo de apuestas del proveedor ni momios. En la Liga MX el proveedor no tiene bajas: el bloque no aparece.</p>
+    <div class="conmutador" role="group" aria-label="Estado del partido">
+      <button type="button" data-est="abierto" aria-pressed="true">Abierto · Previa</button>
+      <button type="button" data-est="final" aria-pressed="false">Terminado · Partido</button>
+    </div>
+    <div class="tres">
+      <div class="var">
+        <div><div class="var-cab"><span class="var-letra">A</span><h3 class="var-nombre">Bloques apilados</h3></div>
+          <p class="var-idea">Cada dato en su bloque, en orden: quién llega mejor, bajas, últimos cinco, entre ellos. La figura abre «Partido».</p></div>
+        <div class="tel" id="p-a"></div>
+        <ul class="notas"><li>Igual que el resto de la ficha: nada nuevo que aprender.</li><li>La figura con sus cifras se ve antes que los eventos.</li><li class="menos">La previa se alarga: son cuatro bloques y hay que desplazar para llegar a «Entre ellos».</li></ul>
+      </div>
+      <div class="var">
+        <div><div class="var-cab"><span class="var-letra">B</span><h3 class="var-nombre">Cara a cara</h3></div>
+          <p class="var-idea">Una sola tabla con un equipo a cada lado y el dato en medio: posición, forma, ataque, defensa, bajas. La figura va bajo el marcador.</p></div>
+        <div class="tel" id="p-b"></div>
+        <ul class="notas"><li>Se compara de un vistazo, renglón por renglón; es la que menos espacio ocupa.</li><li>La figura queda visible en las tres pestañas, pegada al marcador.</li><li class="menos">Los nombres de las bajas quedan detrás de un toque; la figura pierde sus cifras.</li></ul>
+      </div>
+      <div class="var">
+        <div><div class="var-cab"><span class="var-letra">C</span><h3 class="var-nombre">Titular y desplegables</h3></div>
+          <p class="var-idea">Arriba, la conclusión en una frase con la barra de probabilidad; el resto se abre por secciones. En «Partido», las tres mejores calificaciones.</p></div>
+        <div class="tel" id="p-c"></div>
+        <ul class="notas"><li>Quien no quiere analizar se lleva la respuesta en una línea.</li><li>Las tres calificaciones dan más conversación que una sola figura.</li><li class="menos">La frase es una afirmación nuestra sobre un número del proveedor que aún no sabemos qué tanto acierta.</li><li class="menos">Casi todo queda cerrado: más toques para ver lo mismo.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="decide" id="decidir">
+    <h2>Qué decidir</h2>
+    <ol>
+      <li><b>La pestaña Liga:</b> A, B o C. Se pueden mezclar: la tabla de A con el carril de líderes de C arriba.</li>
+      <li><b>La previa:</b> A, B o C, y dónde va la figura (bloque con cifras, chip bajo el marcador o las tres mejores).</li>
+      <li><b>Los nombres de las pestañas:</b> «Partidos · Tabla · Liga» caben, pero «Tabla» y «Liga» se confunden: las dos son tablas. Propongo <b>Partidos · Jugadores · Equipos</b>, que dice de quién es cada una.</li>
+    </ol>
+    <p>Mi recomendación: Liga A con los líderes en el carril de C debajo de las pestañas, y previa B con la figura como bloque de A en «Partido». La tabla completa es lo que se viene a consultar y no debe pedir toques; el cara a cara aprovecha que una previa es, justamente, comparar dos equipos.</p>
+    <p>Dos avisos de los datos: los porcentajes del proveedor vienen redondeados y a veces no suman cien entre fuentes (aquí 10 · 45 · 45 da ganador a Barcelona con el mismo 45 % que el empate), así que conviene enseñarlos como «probabilidad según el proveedor» y medir cuánto aciertan antes de darles más peso. Y la figura del Levante–Racing jugó 29 minutos: la calificación más alta no siempre es de quien jugó todo el partido.</p>
+  </section>
+</div>
+
+<script>
+const T={"LEV": ["Levante", "#c8142f", "#000000"], "RAC": ["Racing", "#ffffff", "#3b6c1a"], "BET": ["Betis", "#288a00", "#0a422d"], "RAY": ["Rayo", "#ffffff", "#cd0000"], "MCF": ["Málaga", "#b9e8f0", "#d19ca4"], "ATH": ["Athletic", "#c8142f", "#000000"], "ELC": ["Elche", "#288a00", "#4b2b67"], "ATM": ["Atlético", "#ca3624", "#000000"], "RMA": ["Real Madrid", "#ffffff", "#1b4d3e"], "ALA": ["Alavés", "#0000ff", "#ffc0cb"], "VAL": ["Valencia", "#ffffff", "#ff6f00"], "OSA": ["Osasuna", "#cd0000", "#ffffff"], "DEP": ["Deportivo", "#3366cc", "#000000"], "BAR": ["Barcelona", "#990000", "#fce38a"], "CEL": ["Celta", "#6cace4", "#004996"], "VIL": ["Villarreal", "#ffff00", "#6cace4"], "RSO": ["Real Sociedad", "#3366cc", "#000000"], "SEV": ["Sevilla", "#ffffff", "#d81022"], "ESP": ["Espanyol", "#3366cc", "#c8142f"], "GET": ["Getafe", "#0000ff", "#7f1734"]};
+const POS=[["BAR", 13, 12, 0, 1, 51, 15, 36, 36, "GGGPG", "ch", "6-0-1", "6-0-0"], ["ATM", 14, 11, 1, 2, 29, 12, 17, 34, "GGPGG", "ch", "4-1-1", "7-0-1"], ["RMA", 14, 11, 0, 3, 34, 13, 21, 33, "PGGGG", "ch", "6-0-1", "5-0-2"], ["BET", 14, 8, 3, 3, 21, 17, 4, 27, "PEGGE", "ch", "5-0-2", "3-3-1"], ["RSO", 13, 7, 1, 5, 23, 23, 0, 22, "PGPGG", "eu", "4-1-1", "3-0-4"], ["RAC", 14, 6, 2, 6, 23, 33, -10, 20, "GGGPG", "co", "4-2-1", "2-0-5"], ["ATH", 13, 5, 4, 4, 19, 15, 4, 19, "GPEGG", "", "3-2-2", "2-2-2"], ["ALA", 14, 5, 4, 5, 20, 19, 1, 19, "GGEPE", "", "4-1-2", "1-3-3"], ["SEV", 13, 5, 4, 4, 18, 20, -2, 19, "EEPGP", "", "3-2-2", "2-2-2"], ["VIL", 13, 4, 3, 6, 19, 18, 1, 15, "PGPGE", "", "2-1-3", "2-2-3"], ["ESP", 13, 4, 3, 6, 14, 14, 0, 15, "GEGPP", "", "1-2-3", "3-1-3"], ["DEP", 13, 3, 6, 4, 16, 17, -1, 15, "PEGPE", "", "2-3-1", "1-3-3"], ["RAY", 13, 4, 3, 6, 16, 22, -6, 15, "GPPGP", "", "3-1-2", "1-2-4"], ["OSA", 13, 4, 3, 6, 13, 23, -10, 15, "GEPPG", "", "3-3-1", "1-0-5"], ["CEL", 13, 2, 7, 4, 11, 12, -1, 13, "PEPEG", "", "2-3-2", "0-4-2"], ["LEV", 14, 2, 6, 6, 18, 25, -7, 12, "PEEPP", "", "2-2-3", "0-4-3"], ["VAL", 13, 3, 3, 7, 9, 20, -11, 12, "GPGPE", "", "0-2-5", "3-1-2"], ["GET", 13, 3, 3, 7, 8, 21, -13, 12, "PPGPE", "de", "3-3-1", "0-0-6"], ["ELC", 14, 2, 5, 7, 17, 24, -7, 11, "PEPPG", "de", "0-1-6", "2-4-1"], ["MCF", 14, 0, 5, 9, 12, 28, -16, 5, "PPPPE", "de", "0-3-4", "0-2-5"]];
+const LID={"goles": [["Raphinha", "BAR", 15, 12], ["Kylian Mbappé", "RMA", 13, 13], ["M. Zabiri", "RAC", 12, 14], ["Lamine Yamal", "BAR", 10, 13], ["A. Budimir", "OSA", 9, 13], ["Fermín", "BAR", 8, 12], ["Sergio Camello", "RAY", 7, 13], ["Roberto Fernández", "ESP", 7, 13], ["Álex Baena", "ATM", 6, 13], ["L. Boyé", "ALA", 6, 12], ["Fer Niño", "ELC", 6, 13], ["J. Bellingham", "RMA", 5, 13], ["P. Aubameyang", "DEP", 5, 10], ["Brugui", "LEV", 5, 13], ["Adrián Niño Heredia", "MCF", 5, 9], ["Álex Grimaldo", "ATM", 5, 12], ["M. Díaz", "ALA", 4, 13], ["G. Simeone", "ATM", 4, 13], ["Iván Romero", "LEV", 4, 14], ["Pablo García", "RAC", 4, 13]], "asist": [["Lamine Yamal", "BAR", 9, 13], ["Javier Hernandez", "ESP", 6, 13], ["Fermín", "BAR", 5, 12], ["Alberto Moleiro", "VIL", 5, 13], ["M. Díaz", "ALA", 4, 13], ["Álex Berenguer", "ATH", 4, 13], ["A. Güler", "RMA", 4, 13], ["A. Gordon", "BAR", 4, 12], ["Angel Pérez", "ALA", 4, 12], ["J. Álvarez", "ATM", 4, 9], ["Iñigo Vicente", "RAC", 4, 14], ["Raphinha", "BAR", 3, 12], ["Kylian Mbappé", "RMA", 3, 13], ["Álex Baena", "ATM", 3, 13], ["J. Bellingham", "RMA", 3, 13], ["Ayoze Pérez", "VIL", 3, 13], ["Pedri", "BAR", 3, 13], ["Unai López", "RAY", 3, 13], ["Dani Olmo", "BAR", 3, 10], ["Y. Fofana", "SEV", 3, 10]], "amar": [["P. Ciss", "RAY", 6, 12], ["Mario Martín", "GET", 5, 9], ["Isaac", "SEV", 5, 11], ["Jorge Salinas", "RAC", 5, 13], ["Yoel Lago", "CEL", 5, 12], ["Roger Hinojo", "ESP", 5, 11], ["J. Mojica", "GET", 5, 11], ["N. Gudelj", "GET", 5, 10], ["C. Riedel", "ESP", 5, 9], ["D. Dakonam", "GET", 4, 12], ["Catena", "OSA", 4, 12], ["L. Amatucci", "DEP", 4, 11], ["F. Redondo", "ELC", 4, 10], ["M. Zabiri", "RAC", 4, 14], ["Iñigo Vicente", "RAC", 4, 14], ["Álex Baena", "ATM", 4, 13], ["Sergio Camello", "RAY", 4, 13], ["Chupe", "MCF", 4, 13], ["A. Rebbach", "ALA", 4, 13], ["Moncayola", "OSA", 4, 13]], "rojas": [["D. Dakonam", "GET", 2, 12], ["Mario Martín", "GET", 1, 9], ["Catena", "OSA", 1, 12], ["L. Amatucci", "DEP", 1, 11], ["F. Redondo", "ELC", 1, 10], ["Fermín", "BAR", 1, 12], ["Yuri", "ATH", 1, 11], ["Angel Pérez", "ALA", 1, 12], ["P. Gueye", "VIL", 1, 12], ["O. El Hilali", "ESP", 1, 12], ["Jon Martín", "RSO", 1, 11], ["D. Huijsen", "RMA", 1, 11], ["Kike Salas", "SEV", 1, 11], ["Marcos Alonso", "CEL", 1, 10], ["Kiko Femenía", "GET", 1, 9], ["Vinícius Júnior", "RMA", 1, 9], ["F. Bernal", "BET", 1, 8], ["Robin Le Normand", "ATM", 1, 8], ["Pau Navarro", "VIL", 1, 7], ["Adam Aznou Ben Cheikh", "MCF", 1, 5]]};
+const NFL={"AFC East": [["BUF", "Bills", "#00338d", "#d50a0a", 1, 10, 1, 0, "5-1", "5-0", "W7", 108], ["NE", "Patriots", "#002a5c", "#c60c30", 2, 5, 5, 0, "3-1", "2-4", "L2", -21], ["NYJ", "Jets", "#115740", "#ffffff", 3, 3, 8, 0, "1-4", "2-4", "W1", -57], ["MIA", "Dolphins", "#008e97", "#fc4c02", 4, 1, 9, 0, "0-4", "1-5", "L4", -93]], "AFC North": [["CIN", "Bengals", "#fb4f14", "#000000", 1, 7, 3, 0, "3-1", "4-2", "L1", 83], ["PIT", "Steelers", "#000000", "#ffb612", 2, 7, 4, 0, "5-0", "2-4", "W1", 35], ["CLE", "Browns", "#472a08", "#ff3c00", 3, 6, 4, 0, "4-0", "2-4", "W1", -32], ["BAL", "Ravens", "#29126f", "#000000", 4, 4, 7, 0, "1-4", "3-3", "L6", -52]], "AFC South": [["JAX", "Jaguars", "#007487", "#d7a22a", 1, 7, 3, 0, "4-1", "3-2", "L1", 120], ["HOU", "Texans", "#021018", "#eb0028", 2, 4, 6, 0, "1-4", "3-2", "W1", 37], ["IND", "Colts", "#003b75", "#ffffff", 3, 3, 8, 0, "2-3", "1-5", "L1", -86], ["TEN", "Titans", "#4495d2", "#001532", 4, 1, 9, 0, "0-5", "1-4", "L4", -93]], "AFC West": [["DEN", "Broncos", "#0a2343", "#fc4c02", 1, 8, 3, 0, "5-0", "3-3", "L1", 4], ["KC", "Chiefs", "#e31837", "#ffb612", 2, 8, 3, 0, "5-0", "3-3", "L1", 105], ["LV", "Raiders", "#000000", "#a5acaf", 3, 4, 7, 0, "1-4", "3-3", "L3", -52], ["LAC", "Chargers", "#0080c6", "#ffc20e", 4, 1, 9, 0, "0-5", "1-4", "L1", -98]], "NFC East": [["NYG", "Giants", "#003c7f", "#c9243f", 1, 6, 3, 1, "4-2", "2-1-1", "W1", 12], ["WSH", "Commanders", "#5a1414", "#ffb612", 2, 4, 5, 1, "3-2-1", "1-3", "W2", -25], ["DAL", "Cowboys", "#002a5c", "#b0b7bc", 3, 5, 7, 0, "2-5", "3-2", "L1", 24], ["PHI", "Eagles", "#06424d", "#000000", 4, 4, 7, 0, "2-4", "2-3", "W2", -69]], "NFC North": [["CHI", "Bears", "#0b1c3a", "#e64100", 1, 9, 2, 0, "5-1", "4-1", "W6", 69], ["DET", "Lions", "#0076b6", "#bbbbbb", 2, 8, 3, 0, "6-1", "2-2", "L1", 64], ["MIN", "Vikings", "#4f2683", "#ffc62f", 3, 7, 3, 0, "3-1", "4-2", "L1", 25], ["GB", "Packers", "#204e32", "#ffb612", 4, 6, 5, 0, "3-2", "3-3", "L2", -8]], "NFC South": [["CAR", "Panthers", "#0085ca", "#000000", 1, 5, 5, 0, "2-3", "3-2", "W2", -15], ["TB", "Buccaneers", "#bd1c36", "#3e3a35", 2, 3, 7, 0, "1-4", "2-3", "L2", 14], ["ATL", "Falcons", "#a71930", "#000000", 3, 3, 7, 0, "1-5", "2-2", "L3", -57], ["NO", "Saints", "#d3bc8d", "#000000", 4, 3, 7, 0, "1-5", "2-2", "L2", -42]], "NFC West": [["SF", "49ers", "#aa0000", "#b3995d", 1, 9, 1, 0, "6-0", "3-1", "W3", 110], ["LAR", "Rams", "#003594", "#ffd100", 2, 7, 4, 0, "3-3", "4-1", "W5", 74], ["SEA", "Seahawks", "#002a5c", "#69be28", 3, 6, 4, 0, "4-2", "2-2", "W2", 48], ["ARI", "Cardinals", "#a40227", "#ffffff", 4, 3, 8, 0, "0-4", "3-4", "L3", -132]]};
+const FIG=[[8.99, "Pablo García", "RAC", 29, 2, 0, 2, 2, 5, 1, 4, "F"], [7.99, "M. Zabiri", "RAC", 89, 1, 0, 6, 3, 9, 2, 4, "F"], [7.55, "Iván Romero", "LEV", 75, 1, 0, 4, 1, 8, 3, 10, "F"]];
+
+const PRED = { l: 10, e: 45, v: 45, cmp: [["Forma", 29, 71], ["Ataque", 19, 81], ["Defensa", 57, 43]] };
+const BAJAS = { DEP: [["B. Ede", "Lesión de isquiotibiales"]], BAR: [["A. Balde", "Lesión de tobillo"], ["R. Bardghji", "Lesión de rodilla"], ["M. Bernal", "Lesión"], ["X. Espart", "Lesión de tobillo"], ["F. López", "Tarjeta roja", 1]] };
+const H2H = [["2018", "DEP", 2, 4, "BAR"], ["2017", "BAR", 4, 0, "DEP"], ["2017", "DEP", 2, 1, "BAR"], ["2016", "BAR", 4, 0, "DEP"], ["2016", "DEP", 0, 8, "BAR"]];
+const GOLES = [["42'", "LEV", "Iván Romero", "Oriol Rey"], ["66'", "RAC", "Pablo García", "André Almeida"], ["81'", "RAC", "Yassir Zabiri", "Iñigo Vicente"], ["90+5'", "RAC", "Pablo García", "Jorge Salinas"]];
+const ZONA = { ch: ["Champions", "var(--azul)"], eu: ["Europa League", "var(--ambar)"], co: ["Conference", "var(--verde)"], de: ["Descenso", "var(--rojo)"] };
+const GRUPOS = [["goles", "Goles"], ["asist", "Asistencias"], ["amar", "Amarillas"], ["rojas", "Rojas"]];
+const DIV = { "AFC East": "AFC Este", "AFC North": "AFC Norte", "AFC South": "AFC Sur", "AFC West": "AFC Oeste", "NFC East": "NFC Este", "NFC North": "NFC Norte", "NFC South": "NFC Sur", "NFC West": "NFC Oeste" };
+const S = { dep: "fut", est: "abierto", vistaB: "pos", conf: "AFC", grupo: "goles", veinte: {}, abierta: null, acorde: "cmp", carab: false, pest: null };
+
+let serie = 0;
+const JERSEY = "M11 4L3.5 8l2.7 6.3 3.3-1.3V28h13V13l3.3 1.3L28.5 8 21 4c-.9 2.1-2.7 3.1-5 3.1S11.9 6.1 11 4z", MANGAS = "M3.5 8l2.7 6.3 3.3-1.3V8.2L11 4zM28.5 8l-2.7 6.3-3.3-1.3V8.2L21 4z";
+const CASCO = ["M4.2 19.6L3.4 15.2C3.1 12.2 4.6 9 7.8 7.1 10 5.8 12.6 5.4 15.2 5.6c4 .3 6.9 2.4 8.4 5.8.3.6-.1 1.3-.8 1.4l-3.4.5c-.7.1-1.2.7-1.2 1.4L18 17.5c0 .7.5 1.3 1.2 1.5l3.2.8c.7.2 1.1.8.9 1.5l-.9 3.1c-.4 1.2-1.5 1.9-2.8 1.9h-5c-1.4 0-2.6-.7-3.3-1.9L9.8 21.9c-.4-.7-1.1-1.1-1.9-1.1l-2.5-.1c-.7 0-1.1-.5-1.2-1.1z", "M4.2 19.6L3.4 15.2C3.1 12.2 4.6 9 7.8 7.1 10 5.8 12.6 5.4 15.2 5.6c4 .3 6.9 2.4 8.4 5.8.3.6-.1 1.3-.8 1.4l-1.8.3c-1.2-3.2-3.4-4.8-6.1-5-3.7-.2-7.1 1.500-8.5 4.9-.6 1.500-.6 3-.3 4.700l.6 3h-1.3c-.7 0-1.1-.5-1.2-1.1z", "M18.8 15.3h8c.9 0 1.4.7 1.2 1.6l-1.2 6.4c-.2.7-.8 1.2-1.6 1.2h-4.6M21.4 19.9h6"];
+function jersey(c1, c2, t = 20) { const id = "j" + serie++;
+  return `<svg width="${t}" height="${t}" viewBox="0 0 32 32" aria-hidden="true" style="flex:none"><defs><clipPath id="${id}"><path d="${JERSEY}"/></clipPath></defs><g clip-path="url(#${id})"><rect width="32" height="32" fill="${c1}"/><path d="${MANGAS}" fill="${c2}"/></g><path d="${JERSEY}" fill="none" stroke="rgba(10,0,20,.28)" stroke-width="1"/></svg>`; }
+const pr = (ab, t) => jersey(T[ab][1], T[ab][2], t);
+const casco = (c1, c2, t = 20) => `<svg width="${t}" height="${t}" viewBox="0 0 32 32" aria-hidden="true" style="flex:none"><path d="${CASCO[0]}" fill="${c1}"/><path d="${CASCO[1]}" fill="${c2}"/><circle cx="14.2" cy="20.2" r="1.35" fill="${c2}"/><path d="${CASCO[0]}" fill="none" stroke="#000" stroke-opacity=".2"/><path d="${CASCO[2]}" fill="none" stroke="#6B6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const f5 = (f) => `<span class="f5" role="img" aria-label="Últimos cinco: ${f.split("").join(" ")}">${f.split("").map((x) => `<i class="${x}"></i>`).join("")}</span>`;
+const dg = (n) => (n > 0 ? `+${n}` : `${n}`);
+const NAV = `<div class="vidrio nav" aria-hidden="true"><div class="pest"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="14" rx="4.5" fill="#5F5C6B" opacity=".2"/><path d="M10 9.700v5.600c0 .5.560.8.980.520l4.200-2.800a.620.620 0 0 0 0-1.040l-4.200-2.800a.630.630 0 0 0-.980.520z" fill="#5F5C6B"/><circle cx="19.600" cy="5.200" r="2.400" fill="#EF3093"/></svg>En vivo</div><div class="pest"><svg viewBox="0 0 24 24"><circle cx="5" cy="6.500" r="2.100" fill="#EF3093"/><rect x="9" y="4.900" width="12" height="3.200" rx="1.600" fill="#5F5C6B"/><circle cx="5" cy="12" r="2.100" fill="#5F5C6B"/><rect x="9" y="10.400" width="9" height="3.200" rx="1.600" fill="#5F5C6B"/><circle cx="5" cy="17.500" r="2.100" fill="#5F5C6B" opacity=".2"/><rect x="9" y="15.900" width="6" height="3.200" rx="1.600" fill="#5F5C6B" opacity=".2"/></svg>Grupos</div><div class="pest centro"><span class="sello">23</span></div><div class="pest"><svg viewBox="0 0 24 24" fill="none"><rect x="4.500" y="8.500" width="15" height="10.500" rx="4.500" stroke="#5F5C6B" stroke-width="1.800"/><circle cx="9.500" cy="13.500" r="1.250" fill="#5F5C6B"/><circle cx="14.500" cy="13.500" r="1.250" fill="#5F5C6B"/><path d="M12 8.500V6" stroke="#5F5C6B" stroke-width="1.800" stroke-linecap="round"/><circle cx="12" cy="4.300" r="1.800" fill="#EF3093"/></svg>Pronos</div><div class="pest"><svg viewBox="0 0 24 24"><path d="M12 4c4.400 0 7.500 2.800 7.500 7.200 0 4.900-3 8.800-7.500 8.800s-7.500-3.900-7.500-8.800C4.500 6.800 7.600 4 12 4z" fill="#5F5C6B" opacity=".2"/><circle cx="9.500" cy="11.300" r="1.350" fill="#5F5C6B"/><circle cx="14.500" cy="11.300" r="1.350" fill="#5F5C6B"/><path d="M9.800 15c1.300 1.050 3.100 1.050 4.400 0" fill="none" stroke="#5F5C6B" stroke-width="1.800" stroke-linecap="round"/></svg>Yo</div></div>`;
+const cabLiga = () => `<div class="vidrio liga"><div class="aro"><b class="num">7/10</b></div><div><h3>${S.dep === "fut" ? "LaLiga" : "NFL"}</h3><small>${S.dep === "fut" ? "Jornada 14" : "Semana 12"} · 4 pts · 7.º</small></div><button type="button" class="equis" aria-label="Volver a Home"><svg viewBox="0 0 10 10"><path d="M1 1l8 8M9 1L1 9"/></svg></button></div>`;
+const tres = () => `<div class="vidrio pildoras"><button type="button" aria-pressed="false">Partidos</button><button type="button" aria-pressed="false">Tabla</button><button type="button" aria-pressed="true">Liga</button></div>`;
+const zonas = () => `<div class="zonas">${Object.values(ZONA).map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join("")}</div>`;
+
+/* ── Parte 1 ── */
+function posFut(compacta) {
+  if (!compacta) return `<div class="vidrio lista"><div class="pf cab futA"><span></span><span>Equipo</span><span class="c">PJ</span><span class="c">DG</span><span class="c">Pts</span><span class="c">Últ. 5</span></div>${POS.map((r, i) => `<div class="pf futA ${r[10]}"><span class="p">${i + 1}</span><span class="e">${pr(r[0])}<span>${T[r[0]][0]}</span></span><span class="c">${r[1]}</span><span class="c">${dg(r[7])}</span><span class="pts num">${r[8]}</span>${f5(r[9])}</div>`).join("")}</div>${zonas()}`;
+  return `<div class="vidrio lista">${POS.map((r, i) => { const ab = S.abierta === "f" + i;
+    return `<button type="button" class="pf futC ${r[10]}" data-abrir="f${i}" aria-expanded="${ab}"><span class="p">${i + 1}</span><span class="e">${pr(r[0])}<span>${T[r[0]][0]}</span></span>${f5(r[9])}<span class="pts num">${r[8]}</span><span class="chev">${ab ? "–" : "+"}</span></button>${ab ? `<div class="mas"><div><b>${r[1]}</b>jugados</div><div><b>${r[2]}-${r[3]}-${r[4]}</b>G-E-P</div><div><b>${r[5]}:${r[6]}</b>goles</div><div><b>${dg(r[7])}</b>diferencia</div><div><b>${r[11]}</b>en casa</div><div><b>${r[12]}</b>de visita</div>${r[10] ? `<div style="grid-column:span 2"><b>${ZONA[r[10]][0]}</b>zona</div>` : ""}</div>` : ""}`; }).join("")}</div>${zonas()}`;
+}
+const rachaEs = (s) => `<span class="racha ${s[0] === "W" ? "G" : "P"}">${s[0] === "W" ? "G" : s[0] === "L" ? "P" : "E"}${s.slice(1)}</span>`;
+const rec = (r) => `${r[5]}-${r[6]}${r[7] ? `-${r[7]}` : ""}`;
+function division(d, compacta) {
+  const filas = NFL[d];
+  if (!compacta) return `<div class="rot"><span><b>${DIV[d]}</b></span></div><div class="vidrio lista"><div class="pf cab nflA"><span></span><span>Equipo</span><span class="c">G-P-E</span><span class="c">Casa</span><span class="c">Visita</span><span class="c">Racha</span></div>${filas.map((r) => `<div class="pf nflA"><span class="p">${r[4]}</span><span class="e">${casco(r[2], r[3])}<span>${r[1]}</span></span><span class="c" style="color:var(--tinta);font-weight:700">${rec(r)}</span><span class="c">${r[8]}</span><span class="c">${r[9]}</span>${rachaEs(r[10])}</div>`).join("")}</div>`;
+  return `<div class="rot"><span><b>${DIV[d]}</b></span></div><div class="vidrio lista">${filas.map((r) => { const k = "n" + r[0], ab = S.abierta === k;
+    return `<button type="button" class="pf nflC" data-abrir="${k}" aria-expanded="${ab}"><span class="p">${r[4]}</span><span class="e">${casco(r[2], r[3])}<span>${r[1]}</span></span><span class="c" style="color:var(--tinta);font-weight:700">${rec(r)}</span>${rachaEs(r[10])}<span class="chev">${ab ? "–" : "+"}</span></button>${ab ? `<div class="mas"><div><b>${r[8]}</b>en casa</div><div><b>${r[9]}</b>de visita</div><div><b>${dg(r[11])}</b>dif. puntos</div><div><b>${r[10][0] === "W" ? "Ganó" : "Perdió"} ${r[10].slice(1)}</b>racha</div></div>` : ""}`; }).join("")}</div>`;
+}
+const lfila = (x, i) => `<div class="lf"><span class="p">${i + 1}</span><span class="n">${x[0]}</span><span class="q">${pr(x[1], 16)}${x[1]}</span><span class="v num">${x[2]}</span></div>`;
+function lideres(k, n, conBoton) {
+  const todos = S.veinte[k];
+  return `<div class="vidrio lista">${LID[k].slice(0, todos ? 20 : n).map(lfila).join("")}${conBoton ? `<button type="button" class="verm" data-veinte="${k}">${todos ? "Ver menos" : "Ver los 20"}</button>` : ""}</div>`;
+}
+function ligaA() {
+  if (S.dep === "nfl") return cabLiga() + tres() + Object.keys(NFL).map((d) => division(d)).join("");
+  return cabLiga() + tres() + `<div class="rot"><span><b>Posiciones</b></span><span>20 equipos</span></div>` + posFut() + GRUPOS.map(([k, r]) => `<div class="rot"><span><b>${r}</b></span></div>${lideres(k, 5, true)}`).join("");
+}
+function ligaB() {
+  if (S.dep === "nfl") return cabLiga() + tres() + `<div class="pildoras plana"><button type="button" data-conf="AFC" aria-pressed="${S.conf === "AFC"}">AFC</button><button type="button" data-conf="NFC" aria-pressed="${S.conf === "NFC"}">NFC</button></div>` + Object.keys(NFL).filter((d) => d.startsWith(S.conf)).map((d) => division(d)).join("");
+  const sel = `<div class="pildoras plana"><button type="button" data-vistab="pos" aria-pressed="${S.vistaB === "pos"}">Posiciones</button><button type="button" data-vistab="lid" aria-pressed="${S.vistaB === "lid"}">Líderes</button></div>`;
+  if (S.vistaB === "pos") return cabLiga() + tres() + sel + posFut();
+  return cabLiga() + tres() + sel + `<div class="chips">${GRUPOS.map(([k, r]) => `<button type="button" data-grupo="${k}" aria-pressed="${S.grupo === k}">${r}</button>`).join("")}</div><div class="vidrio lista">${LID[S.grupo].map(lfila).join("")}</div>`;
+}
+function ligaC() {
+  if (S.dep === "nfl") return cabLiga() + tres() + Object.keys(NFL).map((d) => division(d, true)).join("");
+  return cabLiga() + tres() + `<div class="carril">${GRUPOS.map(([k, r]) => `<div class="vidrio lista"><h4>${r}</h4>${LID[k].slice(0, S.veinte[k] ? 20 : 3).map(lfila).join("")}<button type="button" class="verm" data-veinte="${k}">${S.veinte[k] ? "Ver menos" : "Ver los 20"}</button></div>`).join("")}</div><div class="rot"><span><b>Posiciones</b></span><span>toca un equipo</span></div>` + posFut(true);
+}
+
+/* ── Parte 2 ── */
+const P = () => (S.est === "abierto" ? { l: "DEP", v: "BAR", lp: 12, vp: 1, lf: "PEGPE", vf: "GGGPG" } : { l: "LEV", v: "RAC", lp: 16, vp: 6, lf: "PEEPP", vf: "GGGPG" });
+function duelo(conChip) { const p = P(), ab = S.est === "abierto";
+  return `<div class="duelo"><div>${pr(p.l, 44)}<b>${T[p.l][0]}</b><small>${p.lp}.º</small></div><div class="centro">${ab ? `<span class="num" style="font-size:20px">09:15</span><small>dom 29 nov</small>` : `<span class="num">1–3</span><small>Final</small>`}</div><div>${pr(p.v, 44)}<b>${T[p.v][0]}</b><small>${p.vp}.º</small></div></div>${conChip && !ab ? `<span class="figchip"><span class="nota10 oro num">${FIG[0][0].toFixed(1)}</span>Figura: ${FIG[0][1]} · ${FIG[0][2]}</span>` : ""}`; }
+const pest = (def) => { const ab = S.est === "abierto", act = S.pest ?? def;
+  return `<div class="pildoras plana">${[["tuya", "Tu marcador"], ["mid", ab ? "Previa" : "Partido"], ["ali", "Alineaciones"]].map(([k, r]) => `<button type="button" aria-pressed="${k === "mid"}" tabindex="-1">${r}</button>`).join("")}</div>`; };
+const prob = () => `<div class="prob" role="img" aria-label="Deportivo 10 por ciento, empate 45, Barcelona 45"><span style="flex:${PRED.l};background:var(--azul)">${PRED.l}%</span><span style="flex:${PRED.e};background:var(--tinta-3)">${PRED.e}%</span><span style="flex:${PRED.v};background:var(--magenta)">${PRED.v}%</span></div><div class="prob-pie"><span>Gana DEP</span><span>Empate</span><span>Gana BAR</span></div>`;
+const cmp = () => PRED.cmp.map(([r, a, b]) => `<div class="cmp"><b>${a}%</b><div>${r}<span class="bar"><i class="${a > b ? "mas" : ""}" style="flex:${a}"></i><i class="${b > a ? "mas v" : ""}" style="flex:${b}"></i></span></div><b>${b}%</b></div>`).join("");
+const bajasCols = () => `<div class="bajas">${["DEP", "BAR"].map((t) => `<div><h5>${pr(t, 16)}${T[t][0]}</h5>${BAJAS[t].map((b) => `<div class="baja">${b[0]}<small class="${b[2] ? "roja" : ""}">${b[1]}</small></div>`).join("")}</div>`).join("")}</div>`;
+const forma = () => { const p = P(), ra = (f) => `<div>${f.split("").map((x) => `<i class="${x}">${x}</i>`).join("")}</div>`; return `<div class="forma"><span>${T[p.l][0]}</span>${ra(p.lf)}<span>${T[p.v][0]}</span>${ra(p.vf)}</div>`; };
+const h2h = () => H2H.map(([y, l, a, b, v]) => `<div class="h2h"><i>${y}</i><span class="${a > b ? "gano" : ""}">${l}</span><b class="num">${a}–${b}</b><span class="${b > a ? "gano" : ""}">${v}</span></div>`).join("");
+const goles = () => `<div class="bloque"><h4>Eventos<span>4 goles</span></h4><div>${GOLES.slice().reverse().map((g) => `<div class="ev"><span>${g[0]}</span><i></i><b>${g[2]}<small>Asistencia de ${g[3]}</small></b><span class="q">${pr(g[1], 16)}${g[1]}</span></div>`).join("")}</div></div>`;
+const figCifras = (f) => `<div class="cifras"><div><b>${f[3]}'</b>minutos</div><div><b>${f[4]}</b>goles</div><div><b>${f[7]} de ${f[6]}</b>tiros a puerta</div><div><b>${f[8]}</b>pases</div></div>`;
+const figura = (f, oro) => `<div class="figura">${pr(f[2], 30)}<div><b>${f[1]}</b><small>${T[f[2]][0]} · ${f[3]} minutos${f[4] ? ` · ${f[4]} ${f[4] === 1 ? "gol" : "goles"}` : ""}</small></div><span class="nota10 ${oro ? "oro" : ""} num">${f[0].toFixed(1)}</span></div>`;
+const fondo = () => `<div class="pant" aria-hidden="true">${cabLiga()}</div>${NAV}<div class="cortina"></div>`;
+const hoja = (c) => fondo() + `<div class="hoja" role="dialog" aria-label="Ficha del partido"><div class="asa"></div>${c}</div>`;
+function previaA() {
+  if (S.est === "abierto") return hoja(duelo() + pest() + `<div class="bloque"><h4>Quién llega mejor<span>según el proveedor</span></h4>${prob()}${cmp()}</div><div class="bloque"><h4>Bajas<span>1 · 5</span></h4>${bajasCols()}</div><div class="bloque"><h4>Últimos cinco<span>el más reciente primero</span></h4>${forma()}</div><div class="bloque"><h4>Entre ellos</h4><div>${h2h()}</div></div>`);
+  return hoja(duelo() + pest() + `<div class="bloque"><h4>Figura del partido<span>calificación de 0 a 10</span></h4>${figura(FIG[0], true)}${figCifras(FIG[0])}</div>` + goles());
+}
+function previaB() {
+  const p = P();
+  if (S.est !== "abierto") return hoja(duelo(true) + pest() + goles() + `<div class="bloque"><h4>Últimos cinco<span>el más reciente primero</span></h4>${forma()}</div>`);
+  const fila = (a, r, b, mayorGana = true) => { const ga = mayorGana ? a > b : a < b, gb = mayorGana ? b > a : b < a; return `<div class="cara"><span class="${ga ? "gana" : gb ? "pierde" : ""}">${a}${r[1] ?? ""}</span><span>${r[0]}</span><span class="${gb ? "gana" : ga ? "pierde" : ""}">${b}${r[1] ?? ""}</span></div>`; };
+  return hoja(duelo() + pest() + `<div class="bloque"><h4>Cara a cara<span>${T[p.l][0]} · ${T[p.v][0]}</span></h4><div>
+    ${fila(p.lp, ["Posición", ".º"], p.vp, false)}
+    <div class="cara"><span>${f5(p.lf)}</span><span>Últimos cinco</span><span>${f5(p.vf)}</span></div>
+    ${PRED.cmp.map(([r, a, b]) => fila(a, [r, "%"], b)).join("")}
+    <button type="button" class="cara" data-carab="1" aria-expanded="${S.carab}"><span class="pierde">${BAJAS.DEP.length}</span><span>Bajas ${S.carab ? "–" : "+"}</span><span class="pierde">${BAJAS.BAR.length}</span></button>${S.carab ? `<div class="caramas">${bajasCols()}</div>` : ""}
+    </div></div><div class="bloque"><h4>Probabilidad<span>según el proveedor</span></h4>${prob()}</div><div class="bloque"><h4>Entre ellos</h4><div>${h2h()}</div></div>`);
+}
+function previaC() {
+  if (S.est !== "abierto") return hoja(duelo() + pest() + `<div class="bloque"><h4>Los mejores del partido<span>calificación de 0 a 10</span></h4>${FIG.map((f, i) => figura(f, i === 0)).join("")}</div>` + goles());
+  const sec = (k, titulo, resumen, cuerpo) => `<div class="acorde"><button type="button" data-acorde="${k}" aria-expanded="${S.acorde === k}">${titulo}<span>${resumen} ${S.acorde === k ? "–" : "+"}</span></button>${S.acorde === k ? `<div>${cuerpo}</div>` : ""}</div>`;
+  return hoja(duelo() + pest() + `<div class="titular"><p>Barcelona llega mejor: gana o empata en 9 de cada 10 escenarios.</p>${prob()}</div>` +
+    sec("cmp", "Comparación", "forma, ataque, defensa", cmp()) + sec("bajas", "Bajas", "DEP 1 · BAR 5", bajasCols()) + sec("forma", "Últimos cinco", "PEGPE · GGGPG", forma()) + sec("h2h", "Entre ellos", "BAR ganó 4 de 5", `<div>${h2h()}</div>`));
+}
+
+const VISTAS = { "l-a": () => `<div class="pant">${ligaA()}</div>${NAV}`, "l-b": () => `<div class="pant">${ligaB()}</div>${NAV}`, "l-c": () => `<div class="pant">${ligaC()}</div>${NAV}`, "p-a": previaA, "p-b": previaB, "p-c": previaC };
+function pintar() {
+  for (const [id, f] of Object.entries(VISTAS)) {
+    const el = document.getElementById(id), a = el.querySelector(".pant")?.scrollTop ?? 0, h = el.querySelector(".hoja")?.scrollTop ?? 0;
+    el.innerHTML = f();
+    el.querySelector(".pant").scrollTop = a; if (el.querySelector(".hoja")) el.querySelector(".hoja").scrollTop = h;
+  }
+  document.querySelectorAll("[data-dep]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.dep === S.dep));
+  document.querySelectorAll("[data-est]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.est === S.est));
+}
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.dep) { S.dep = d.dep; S.abierta = null; document.querySelectorAll("#liga .pant").forEach((p) => (p.scrollTop = 0)); }
+  else if (d.est) S.est = d.est;
+  else if (d.vistab) S.vistaB = d.vistab;
+  else if (d.conf) S.conf = d.conf;
+  else if (d.grupo) S.grupo = d.grupo;
+  else if (d.veinte) S.veinte[d.veinte] = !S.veinte[d.veinte];
+  else if (d.abrir) S.abierta = S.abierta === d.abrir ? null : d.abrir;
+  else if (d.acorde) S.acorde = S.acorde === d.acorde ? null : d.acorde;
+  else if (d.carab) S.carab = !S.carab;
+  else return;
+  pintar();
+});
+pintar();
+</script>
