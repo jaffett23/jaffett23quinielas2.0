@@ -15,6 +15,9 @@ import { Prenda } from "@/ui/Prenda";
 import { Vidrio } from "@/ui/Vidrio";
 import type { FilaEnPie, PasoHistorial } from "./datos";
 
+/** «Jornada 14» → «J14», «Semana 12» → «S12». */
+const corta = (nombre: string) => nombre.match(/^(\S)\S*\s+(\d+)$/)?.slice(1).join("") ?? nombre.slice(0, 3);
+
 const TONO_MARCHA = { va_ganando: color.verde, gano: color.verde, en_riesgo: color.rojo, fallo: color.rojo, por_jugar: color.tinta3, anulada: color.tinta3 } as const;
 
 function Candado() {
@@ -42,12 +45,28 @@ function Eleccion({ f, deporte }: { f: FilaEnPie; deporte: string }) {
 
 export function EnPie({ filas, cargando, deporte }: { filas: FilaEnPie[] | undefined; cargando: boolean; deporte: string }) {
   if (cargando) return <ActivityIndicator color={color.magenta} style={{ marginTop: 30 }} />;
-  const lista = filas ?? [];
+  const todas = filas ?? [];
+  const oficiales = todas.filter((f) => f.oficial), espectadores = todas.filter((f) => !f.oficial);
+  // Dos listas: los oficiales, con puesto y podio, y aparte quienes entraron con la edición empezada.
+  return (
+    <View style={e.grupos}>
+      {oficiales.length > 0 ? <Grupo lista={oficiales} deporte={deporte} /> : <Text style={e.vacio}>{t.uep.sinOficiales}</Text>}
+      {espectadores.length > 0 ? (
+        <>
+          <View style={e.rotulo}><Text style={e.rotuloTexto}>{t.uep.espectadores}</Text><Text style={e.oculta}>{t.uep.sinPodio}</Text></View>
+          <Grupo lista={espectadores} deporte={deporte} sinPuesto />
+        </>
+      ) : null}
+    </View>
+  );
+}
+
+function Grupo({ lista, deporte, sinPuesto }: { lista: FilaEnPie[]; deporte: string; sinPuesto?: boolean }) {
   return (
     <Vidrio style={e.lista}>
       {lista.map((f, i) => (
         <View key={f.usuario} style={[e.fila, f.soy_yo && e.yo, i > 0 && !f.soy_yo && !lista[i - 1]!.soy_yo && e.linea, f.vidas === 0 && e.caido]} testID={f.soy_yo ? "uep-yo" : undefined}>
-          <Text style={[e.puesto, f.soy_yo && e.textoYo]}>{f.puesto}</Text>
+          <Text style={[e.puesto, f.soy_yo && e.textoYo]}>{sinPuesto ? "" : f.puesto}</Text>
           <Blobatar usuario={f.usuario} semilla={f.semilla} esIa={f.es_ia} tamano={24} />
           <View style={e.nombreCaja}>
             <Text style={[e.nombre, f.soy_yo && e.textoYo]} numberOfLines={1}>{f.usuario}</Text>
@@ -70,7 +89,7 @@ export function Historial({ pasos, deporte }: { pasos: PasoHistorial[]; deporte:
         const res = marcha === "gano" ? t.uep.gano : marcha === "fallo" ? t.uep.menosUna : marcha === "anulada" ? t.uep.anuladaCorta : marcha === "por_jugar" ? t.uep.elegido : (h.minuto ?? t.liga.enJuego);
         return (
           <View key={`${h.jornada}-${h.equipo.id}-${i}`} style={[e.fila, i > 0 && e.linea]}>
-            <Text style={e.jornada}>{t.uep.j}{h.jornada}</Text>
+            <Text style={e.jornada}>{corta(h.jornada_nombre)}</Text>
             <Prenda deporte={deporte} c1={h.equipo.c1} c2={h.equipo.c2} patron={h.equipo.patron} tamano={20} />
             <View style={e.nombreCaja}>
               <Text style={e.nombre} numberOfLines={1}>{h.equipo.nombre} <Text style={e.oculta}>{h.local ? t.uep.vs : t.uep.en} {h.rival}</Text></Text>
@@ -87,6 +106,9 @@ export function Historial({ pasos, deporte }: { pasos: PasoHistorial[]; deporte:
 }
 
 const e = StyleSheet.create({
+  grupos: { gap: 10 },
+  rotulo: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", paddingHorizontal: 6, paddingTop: 4 },
+  rotuloTexto: { fontFamily: fuente.textoNegro, fontSize: 12, color: color.tinta },
   lista: { paddingVertical: 6, paddingHorizontal: 4, borderRadius: 20 },
   fila: { flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 7, paddingHorizontal: 8 },
   linea: { borderTopWidth: 1, borderTopColor: color.linea },

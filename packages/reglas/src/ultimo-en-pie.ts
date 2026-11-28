@@ -4,7 +4,7 @@
  * REGLAS (v2, noviembre de 2026)
  *   · Cada jornada eliges UN equipo. Si gana, sigues igual. Si empata o
  *     pierde, pierdes una vida. Sin elegir, también.
- *   · Cinco vidas por temporada; se pueden comprar más con moneda virtual.
+ *   · Cinco vidas por edición; se pueden comprar más con moneda virtual.
  *   · La vida se cobra cuando TERMINA el partido de tu equipo, no al cierre
  *     de la jornada.
  *   · No se repite equipo. Si ya usaste todos los elegibles, se reinician.
@@ -12,6 +12,12 @@
  *     vuelve a estar disponible.
  *   · Si todos se quedan sin vidas no hay excepción: la tabla queda como
  *     terminó, se reconoce a los tres primeros y vuelve la temporada siguiente.
+ *   · La temporada se juega en EDICIONES (dos por temporada en LaLiga, Premier
+ *     y Serie A, una por vuelta; una en la NFL y en cada torneo de la Liga MX).
+ *     Vidas, equipos usados y podio son por edición.
+ *   · Quien hace su primera elección después de la primera jornada de la
+ *     edición juega como ESPECTADOR: elige y tiene vidas, pero no entra al
+ *     podio y va en una lista aparte. En la edición siguiente entra como oficial.
  *   · Orden: más vidas; después, mayor diferencia de goles sumada de los
  *     equipos elegidos. Entre eliminados, quien cayó más tarde va arriba.
  */

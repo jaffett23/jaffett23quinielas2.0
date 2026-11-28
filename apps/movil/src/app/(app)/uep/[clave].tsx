@@ -46,7 +46,7 @@ function Pantalla({ clave }: { clave: string }) {
 
   // Con la fase regular terminada no hay nada que elegir: se abre en «En pie».
   const vista: Pestana = !d?.jornada && pestana === "elegir" ? "pie" : pestana;
-  const usados = useMemo(() => new Map((d?.usados ?? []).map((u) => [u.equipo_id, u.jornada])), [d?.usados]);
+  const usados = useMemo(() => new Map((d?.usados ?? []).map((u) => [u.equipo_id, u.nombre])), [d?.usados]);
   // Lo abierto primero, después lo que se juega y al final lo terminado.
   const partidos = useMemo(() => {
     const rango = (estatus: string, inicia: string) => (estatus === "programado" && new Date(inicia).getTime() > ahora ? 0 : estatus === "en_curso" ? 1 : 2);
@@ -84,7 +84,7 @@ function Pantalla({ clave }: { clave: string }) {
               {d.jornada || d.historial.length > 0 ? <Corazones vidas={d.yo.vidas} compradas={d.yo.compradas} tamano={18} /> : null}
             </View>
             <View style={e.cabezaFila}>
-              <Text style={e.sub}>{d.jornada ? `${d.jornada.nombre} · ` : ""}{t.home.ultimoEnPie}</Text>
+              <Text style={e.sub}>{d.jornada ? `${d.jornada.nombre} · ` : ""}{d.edicion.de > 1 ? `${t.uep.vuelta} ${d.edicion.numero} ${t.uep.de} ${d.edicion.de}` : t.home.ultimoEnPie}</Text>
               {d.yo.jugadores > 0 ? <Text style={e.sub}><Text style={e.subFuerte}>{d.yo.en_pie} {t.uep.de} {d.yo.jugadores}</Text> {t.uep.enPie}{d.yo.puesto ? ` · ${d.yo.puesto}.º` : ""}</Text> : null}
             </View>
             <Pressable onPress={() => router.navigate("/")} hitSlop={12} style={e.equis} accessibilityRole="button" accessibilityLabel={t.liga.volver} testID="uep-cerrar">
@@ -93,6 +93,12 @@ function Pantalla({ clave }: { clave: string }) {
           </Vidrio>
 
           <Situacion d={d} />
+          {!d.yo.oficial && d.jornada ? (
+            <View style={e.espectador} testID="uep-espectador">
+              <Text style={e.espectadorTitulo}>{t.uep.espectador}</Text>
+              <Text style={e.espectadorTexto}>{t.uep.espectadorPorque} {d.edicion.primera}. {d.edicion.siguiente ? `${t.uep.espectadorHasta} ${d.edicion.siguiente}.` : t.uep.espectadorFin}</Text>
+            </View>
+          ) : null}
           {aviso ? <Text style={e.aviso} accessibilityLiveRegion="polite">{aviso}</Text> : null}
 
           <Segmento<Pestana> opciones={d.jornada ? [["elegir", t.uep.elegir], ["pie", t.uep.pestanaEnPie], ["historial", t.uep.historial]] : [["pie", t.uep.pestanaEnPie], ["historial", t.uep.historial]]} valor={vista} alCambiar={setPestana} />
@@ -122,6 +128,9 @@ const e = StyleSheet.create({
   sub: { fontFamily: fuente.texto, fontSize: 12, color: color.tinta2, fontVariant: ["tabular-nums"] },
   subFuerte: { fontFamily: fuente.textoNegro, color: color.tinta },
   equis: { position: "absolute", top: 9, right: 9, width: 26, height: 26, borderRadius: 13, backgroundColor: color.velo, alignItems: "center", justifyContent: "center" },
+  espectador: { paddingVertical: 10, paddingHorizontal: 14, borderRadius: 16, backgroundColor: "#E6F1FD", gap: 2 },
+  espectadorTitulo: { fontFamily: fuente.textoNegro, fontSize: 12.5, color: "#0F5FAE" },
+  espectadorTexto: { fontFamily: fuente.texto, fontSize: 12.5, color: color.tinta2 },
   aviso: { fontFamily: fuente.textoFuerte, fontSize: 12.5, color: color.rojoTinta, textAlign: "center" },
   vacio: { fontFamily: fuente.texto, fontSize: 13, color: color.tinta2, textAlign: "center", marginTop: 24 },
 });

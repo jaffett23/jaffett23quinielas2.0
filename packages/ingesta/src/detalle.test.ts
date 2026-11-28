@@ -1,7 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { consumoDe } from "./consumo.ts";
-import { detalleAmericano, detalleFutbol, previos, type FixtureDetalle } from "./detalle.ts";
+import { unir } from "./detalles.ts";
+import { bajas, detalleAmericano, detalleFutbol, figuras, lideresJuego, prediccion, previos, type FixtureDetalle } from "./detalle.ts";
+import { divisionEs, lideres, posicionesAmericano, posicionesFutbol, rachaEs, zonaDe } from "./liga-datos.ts";
 
 const base = (o: Partial<FixtureDetalle> = {}): FixtureDetalle => ({
   fixture: { id: 1, date: "2026-11-28T20:00:00+00:00", status: { short: "2H" } },
@@ -70,4 +72,77 @@ test("consumo: lo que dice /status, y nada si viene incompleto", () => {
     { api: "futbol", usadas: 183, limite: 7500, plan: "Pro", vence: "2026-12-28T20:06:29+00:00" });
   assert.equal(consumoDe("americano", { response: {} }), null);
   assert.equal(consumoDe("americano", {}), null);
+});
+
+test("figura: la mejor calificación entre quienes jugaron al menos 45 minutos", () => {
+  const j = (name: string, rating: string | null, minutes: number) => ({ player: { name }, statistics: [{ games: { minutes, rating }, shots: { total: 2 }, goals: { total: 1, assists: null }, passes: { total: 30 } }] });
+  const f = base({ players: [{ team: { id: 541 }, players: [j("Suplente", "8.99", 29), j("Titular", "7.80", 90), j("Sin nota", null, 90)] }, { team: { id: 542 }, players: [j("Rival", "8.10", 77)] }] });
+  const r = figuras(f);
+  assert.deepEqual(r.map((x) => [x.nombre, x.lado]), [["Rival", "visitante"], ["Titular", "local"]]);
+  assert.equal(r[0]!.calificacion, 8.1);
+  assert.equal(figuras(base()).length, 0);
+});
+
+test("predicción: porcentajes en texto a números; sin porcentajes no hay predicción", () => {
+  const par = (h: string, a: string) => ({ home: h, away: a });
+  const p = prediccion({ predictions: { percent: { home: "10%", draw: "45%", away: "45%" } }, comparison: { form: par("27%", "73%"), att: par("30.0%", "70.0%"), def: par("40%", "60%"), total: par("27.0%", "73.0%") } });
+  assert.deepEqual(p, { local: 10, empate: 45, visitante: 45, forma: [27, 73], ataque: [30, 70], defensa: [40, 60], total: [27, 73] });
+  assert.equal(prediccion(undefined), null);
+});
+
+test("bajas: por equipo, y «Questionable» es duda", () => {
+  const b = (id: number, name: string, type: string, reason: string) => ({ team: { id }, player: { name, type, reason } });
+  const r = bajas([b(541, "A", "Missing Fixture", "Ankle Injury"), b(542, "B", "Questionable", "Knock"), b(542, "C", "Missing Fixture", "Red Card")], 541);
+  assert.deepEqual(r.local, [{ jugador: "A", duda: false, motivo: "Ankle Injury" }]);
+  assert.deepEqual(r.visitante.map((x) => [x.jugador, x.duda]), [["B", true], ["C", false]]);
+});
+
+test("líderes del juego de la NFL: el de más yardas de cada grupo", () => {
+  const jug = (name: string, st: Record<string, string>) => ({ player: { name }, statistics: Object.entries(st).map(([n, value]) => ({ name: n, value })) });
+  const r = lideresJuego([{ team: { id: 22 }, groups: [
+    { name: "Passing", players: [jug("Mason Rudolph", { "comp att": "9/15", yards: "142", "passing touch downs": "1" })] },
+    { name: "Rushing", players: [jug("A", { "total rushes": "5", yards: "20", "rushing touch downs": "0" }), jug("B", { "total rushes": "11", yards: "71", "rushing touch downs": "0" })] },
+  ] }], 22);
+  assert.deepEqual(r, [
+    { grupo: "pase", jugador: "Mason Rudolph", lado: "local", linea: "9/15 · 142 yd · 1 TD" },
+    { grupo: "carrera", jugador: "B", lado: "local", linea: "11 acarreos · 71 yd · 0 TD" },
+  ]);
+});
+
+test("zonas: cada liga escribe la suya y todas caen en la misma clave", () => {
+  assert.equal(zonaDe("Promotion - Champions League (League phase)", "laliga"), "champions");
+  assert.equal(zonaDe("Champions League league stage", "serie-a"), "champions");
+  assert.equal(zonaDe("Promotion - Europa League (League phase)", "premier"), "europa");
+  assert.equal(zonaDe("Promotion - Conference League (Qualification)", "laliga"), "conference");
+  assert.equal(zonaDe("Relegation - LaLiga2", "laliga"), "descenso");
+  assert.equal(zonaDe("Relegation", "serie-a"), "descenso");
+  assert.equal(zonaDe("Promotion - Liga MX (Apertura - Play Offs: Quarter-finals)", "liga-mx"), "liguilla");
+  assert.equal(zonaDe("Promotion - Champions League (Play Offs: 1/8-finals)", "champions"), "directo");
+  assert.equal(zonaDe("Promotion - Champions League (Play Offs: 1/16-finals)", "champions"), "playoff");
+  assert.equal(zonaDe("Play-offs", "serie-a"), "playoff");
+  assert.equal(zonaDe(null, "laliga"), null);
+});
+
+test("posiciones: futbol plano; NFL por división, con división y racha traducibles", () => {
+  const tramo = (w: number, d: number, l: number) => ({ played: w + d + l, win: w, draw: d, lose: l, goals: { for: 20, against: 9 } });
+  const f = posicionesFutbol([{ league: { standings: [[{ rank: 1, team: { id: 529 }, points: 36, goalsDiff: 11, description: "Promotion - Champions League (League phase)", all: tramo(11, 3, 0), home: tramo(6, 1, 0), away: tramo(5, 2, 0) }]] } }], "laliga");
+  assert.deepEqual(f[0], { equipo: "529", puesto: 1, pts: 36, pj: 14, g: 11, e: 3, p: 0, gf: 20, gc: 9, dif: 11, zona: "champions", casa: "6-1-0", visita: "5-2-0" });
+  const n = (division: string, position: number, id: number) => ({ conference: "x", division, position, team: { id }, won: 10, lost: 1, ties: 0, points: { for: 326, against: 218 }, records: { home: "5-1", road: "5-0" }, streak: "W7" });
+  const a = posicionesAmericano([n("NFC West", 1, 3), n("AFC East", 2, 2), n("AFC East", 1, 20)]);
+  assert.deepEqual(a.map((x) => [x.conferencia, x.division, x.puesto, x.equipo]), [["AFC", "AFC East", 1, "20"], ["AFC", "AFC East", 2, "2"], ["NFC", "NFC West", 1, "3"]]);
+  assert.equal(divisionEs("AFC East"), "AFC Este");
+  assert.equal(rachaEs("W7"), "G7");
+  assert.equal(rachaEs("L2"), "P2");
+});
+
+test("líderes: la cifra según la lista, sin ceros", () => {
+  const j = (name: string, total: number | null, yellow: number) => ({ player: { name }, statistics: [{ team: { id: 7 }, games: { appearences: 14 }, goals: { total, assists: 3 }, cards: { yellow, red: 0 } }] });
+  assert.deepEqual(lideres([j("S. Rondón", 17, 2), j("Otro", null, 1)], "goles"), [{ jugador: "S. Rondón", equipo: "7", cifra: 17, pj: 14 }]);
+  assert.deepEqual(lideres([j("S. Rondón", 17, 2)], "amarillas")[0]!.cifra, 2);
+  assert.equal(lideres([j("S. Rondón", 17, 2)], "rojas").length, 0);
+});
+
+test("unir: lo de un mismo partido va en una fila; cerrado si alguna lo dice", () => {
+  const r = unir([{ partido_id: 1, datos: { previos: [] }, cerrado: false }, { partido_id: 2, datos: { a: 1 }, cerrado: false }, { partido_id: 1, datos: { prediccion: { local: 10 } }, cerrado: true }]);
+  assert.deepEqual(r, [{ partido_id: 1, datos: { previos: [], prediccion: { local: 10 } }, cerrado: true }, { partido_id: 2, datos: { a: 1 }, cerrado: false }]);
 });

@@ -5,20 +5,23 @@ import { supabase } from "@/datos";
 export type EquipoUep = { id: number; abrev: string; nombre: string; c1: string | null; c2: string | null; patron: string | null; puesto: number | null; g: number; e: number; p: number; forma: string };
 export type PartidoUep = { partido_id: number; inicia_en: string; estatus: string; goles_local: number | null; goles_visitante: number | null; minuto: string | null; local: EquipoUep; visitante: EquipoUep };
 export type PasoHistorial = {
-  jornada: number; equipo: EquipoUep; rival: string; local: boolean; mios: number | null; suyos: number | null;
+  jornada: number; jornada_nombre: string; equipo: EquipoUep; rival: string; local: boolean; mios: number | null; suyos: number | null;
   estatus: string; minuto: string | null; inicia_en: string; resultado: "gano" | "fallo" | null; anulada: boolean;
 };
 export type Uep = {
   liga_id: number; clave: string; nombre: string; deporte: string; temporada_id: number;
   jornada: { id: number; numero: number; nombre: string } | null; cierra_en: string | null;
-  yo: { vidas: number; compradas: number; ciclo: number; diferencia: number; fuera: boolean; puesto: number | null; en_pie: number; jugadores: number };
+  /** La edición en juego: en las ligas largas hay dos por temporada, una por vuelta. */
+  edicion: { numero: number; de: number; primera: string | null; ultima: string | null; siguiente: string | null };
+  /** `oficial` falso: juegas como espectador, sin puesto ni podio, hasta la siguiente edición. */
+  yo: { vidas: number; compradas: number; ciclo: number; diferencia: number; fuera: boolean; oficial: boolean; puesto: number | null; en_pie: number; jugadores: number };
   eleccion: { partido_id: number; equipo_id: number } | null;
-  usados: { equipo_id: number; jornada: number }[];
+  usados: { equipo_id: number; jornada: number; nombre: string }[];
   partidos: PartidoUep[];
   historial: PasoHistorial[];
 };
 export type FilaEnPie = {
-  puesto: number; usuario: string; es_ia: boolean; semilla: number | null; vidas: number; compradas: number; soy_yo: boolean; jugadores: number;
+  puesto: number; usuario: string; es_ia: boolean; semilla: number | null; vidas: number; compradas: number; soy_yo: boolean; oficial: boolean; jugadores: number;
   eligio: boolean; juega_en: string | null; equipo: string | null; equipo_c1: string | null; equipo_c2: string | null; equipo_patron: string | null;
   estatus: string | null; mios: number | null; suyos: number | null; minuto: string | null;
 };

@@ -135,7 +135,8 @@ crean hasta que toque.
 |---|---|
 | Cierre de pronósticos | **Al inicio del partido** (la v1 cerraba 5 minutos antes) |
 | Aplazado en Último en pie | La elección se anula sin costo y el equipo vuelve a estar disponible |
-| Alta tardía en Último en pie | Cada jornada sin elegir cuesta una vida |
+| Alta tardía en Último en pie | Juega como espectador (lista aparte, sin podio) hasta la siguiente edición; ahí entra como oficial. Decidido el 28 de noviembre de 2026, ver `docs/etapa-4/decisiones.md` |
+| Ediciones de Último en pie | Dos por temporada en LaLiga, Premier y Serie A (una por vuelta); una en la NFL y en cada torneo de la Liga MX. Vidas, equipos usados y podio son por edición |
 | Los últimos en pie pierden su última vida en la misma jornada | **No hay excepción:** cada quien cae al terminar su partido (la v1 los dejaba seguir) |
 | Desempate en Último en pie | Más vidas; luego diferencia de goles de los equipos elegidos |
 | Ranking por estado | **No.** Solo país |

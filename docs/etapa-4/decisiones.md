@@ -186,3 +186,45 @@ se abre un ciclo nuevo. Probado en el navegador con cinco cuentas temporales (bo
 Pendiente de decidir: la entrada tardía. Propuesta en `07-entrada-tardia-y-datos.html`
 (ediciones por vuelta, espectador entre ediciones y grupos que arrancan cuando quieran). Si
 se aprueba, las tablas de Último en pie pasan a contarse por edición; hoy están vacías.
+
+## Entrada tardía a Último en pie (decidida e implementada el 28 de noviembre de 2026)
+
+Estudio: `07-entrada-tardia-y-datos.html`. Braulio eligió **la mezcla de tres capas**:
+
+| Capa | Decisión | Estado |
+|---|---|---|
+| Pocas ediciones grandes | Dos por temporada en LaLiga, Premier y Serie A (Jornadas 1–19 y 20–38); **una** en la NFL; una por torneo en la Liga MX. Lo dice `ligas.uep_ediciones` | Hecho (015) |
+| Espectador entre ediciones | Quien hace su primera elección después de la primera jornada de la edición juega sin podio, en una **lista aparte** | Hecho (015 y la app) |
+| Grupos que arrancan cuando quieran | Un grupo privado de Último en pie empieza en la jornada que elija quien lo crea | Pendiente: llega con los grupos |
+
+Vidas, equipos usados, historial y podio se cuentan por edición. La app no cambió de forma:
+pregunta `uep_liga` y la base decide en qué edición estás y si eres oficial. Consecuencia
+hoy: LaLiga, Premier y Serie A van a media primera vuelta, así que **todos los que entren
+ahora juegan como espectadores hasta la Jornada 20**; la NFL (una sola edición) hasta la
+temporada siguiente.
+
+## Datos nuevos de los proveedores
+
+Plan en `07-entrada-tardia-y-datos.html`. Decidido: se hace la fase 1; la línea del mercado
+es **solo para Pronos**, nunca visible.
+
+### Fase 1 · la ingesta (hecha el 28 de noviembre de 2026)
+
+| Dato | Dónde se guarda | Cuándo se pide |
+|---|---|---|
+| Posiciones oficiales (seis ligas) | `liga_datos` (016) | Cada 5 horas, o cada hora si la liga tuvo movimiento |
+| Goleadores, asistencias, amarillas y rojas (futbol) | `liga_datos` | Una vez al día |
+| Predicción del partido (futbol) | `partido_detalle.prediccion` | A menos de 48 h y otra vez a menos de 2 h |
+| Bajas (futbol, sin Liga MX) | `partido_detalle.bajas` | A menos de 24 h y otra vez a menos de 1 h |
+| Los tres mejor calificados (futbol) | `partido_detalle.figuras` | Con el detalle; no cuesta peticiones. Mínimo 45 minutos jugados |
+| Líderes del juego (NFL) | `partido_detalle.lideres` | Una vez, al terminar |
+
+La zona de cada puesto llega como texto libre distinto en cada liga y se reduce a una clave
+(`zonaDe`); los últimos cinco de la tabla los calculamos nosotros, porque el proveedor no
+dice en qué orden van los suyos. El «consejo» de apuestas del proveedor no se guarda.
+Pendiente de la fase 1: las bajas de la NFL (llegan en inglés por equipo; van con la fase 2).
+
+### Fase 1 · las pantallas (por decidir)
+
+Artefacto: `08-liga-y-previa.html`, con tres variantes de la pestaña de equipos y de la
+previa con los bloques nuevos.

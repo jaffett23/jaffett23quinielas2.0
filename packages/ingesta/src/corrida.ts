@@ -17,10 +17,11 @@ import { cargaDe } from "./cargar.ts";
 import { registrarConsumo, type Consumo } from "./consumo.ts";
 import { correrDetalles, type ResultadoDetalles } from "./detalles.ts";
 import { LIGAS } from "./ligas.ts";
+import { correrLigaDatos, type ResultadoLigaDatos } from "./ligas-datos.ts";
 
 export type Modo = "vivo" | "completo" | "manual";
 export type ResultadoLiga = { liga: string; partidos?: number; cambios?: number; ms: number; error?: string };
-export type Resultado = { modo: Modo; ligas: ResultadoLiga[]; calificados: number; detalles: ResultadoDetalles; consumo: Consumo[]; ms: number };
+export type Resultado = { modo: Modo; ligas: ResultadoLiga[]; calificados: number; detalles: ResultadoDetalles; ligaDatos: ResultadoLigaDatos; consumo: Consumo[]; ms: number };
 
 type Respuesta = { partidos: number; cambios: number };
 
@@ -55,7 +56,12 @@ export async function correr(base: Base, modo: Modo, pedidas: string[] = [], aho
   let detalles: ResultadoDetalles;
   try { detalles = await correrDetalles(base); }
   catch (e) { detalles = { pedidos: 0, guardados: 0, errores: [e instanceof Error ? e.message : String(e)] }; }
+  // Posiciones y líderes, cuando toca. Y las ediciones de Último en pie, por si llegó una temporada nueva.
+  let ligaDatos: ResultadoLigaDatos;
+  try { ligaDatos = await correrLigaDatos(base, ligas.filter((l) => (l.cambios ?? 0) > 0).map((l) => l.liga), ahora.getTime()); }
+  catch (e) { ligaDatos = { pedidos: 0, guardados: 0, errores: [e instanceof Error ? e.message : String(e)] }; }
+  if (modo !== "vivo") await rpc(base, "uep_asegurar_todas").catch(() => {});
   // Al final, lo que el proveedor dice que llevamos hoy: es lo que lee el medidor.
   const consumo = await registrarConsumo(base);
-  return { modo, ligas, calificados, detalles, consumo, ms: Date.now() - t0 };
+  return { modo, ligas, calificados, detalles, ligaDatos, consumo, ms: Date.now() - t0 };
 }

@@ -16,7 +16,7 @@ import { Vidrio } from "@/ui/Vidrio";
 import type { EquipoUep, PartidoUep } from "./datos";
 
 type Props = {
-  p: PartidoUep; deporte: string; elegido: number | null; usados: Map<number, number>; bloqueado: boolean;
+  p: PartidoUep; deporte: string; elegido: number | null; usados: Map<number, string>; bloqueado: boolean;
   alElegir: (partido: number, equipo: number) => void;
 };
 
