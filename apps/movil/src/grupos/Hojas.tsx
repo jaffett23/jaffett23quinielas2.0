@@ -1,0 +1,227 @@
+/**
+ * Las tres hojas de la pestaña Grupos: crear por pasos (liga y juego; nombre y
+ * quién entra; el código para compartir), entrar con código y explorar los
+ * grupos públicos.
+ */
+import { useState } from "react";
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { color, fuente, radio } from "@/tema";
+import { t } from "@/textos";
+import { Boton } from "@/ui/Boton";
+import { Segmento } from "@/ui/Segmento";
+import { buscarPorCodigo, compartir, type Juego, useArranques, useCrearGrupo, useGruposPublicos, useLigasParaGrupo, useUnirse, type VistaGrupo } from "./datos";
+import { Hoja, Sigla } from "./Piezas";
+
+const juegoTexto = (j: Juego) => (j === "ultimo_en_pie" ? t.home.ultimoEnPie : t.grupos.quiniela);
+const falla = (err: unknown, mapa: Record<string, string>) => {
+  const m = String((err as { message?: string })?.message ?? "");
+  return mapa[Object.keys(mapa).find((k) => m.includes(k)) ?? ""] ?? t.aviso.algoFallo;
+};
+
+function Chips<T extends string | number>({ opciones, valor, alElegir }: { opciones: { valor: T; rotulo: string; apagada?: boolean }[]; valor: T | null; alElegir: (v: T) => void }) {
+  return (
+    <View style={e.chips}>
+      {opciones.map((o) => (
+        <Pressable key={String(o.valor)} disabled={o.apagada} onPress={() => alElegir(o.valor)} style={[e.chip, o.valor === valor && e.chipActivo, o.apagada && e.apagado]}
+          accessibilityRole="button" accessibilityState={{ selected: o.valor === valor, disabled: !!o.apagada }} testID={`chip-${o.valor}`}>
+          <Text style={[e.chipTexto, o.valor === valor && e.chipTextoActivo]}>{o.rotulo}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+// ── Crear, por pasos ───────────────────────────────────────────────────────
+
+export function CrearGrupo({ visible, alCerrar, alAbrirGrupo }: { visible: boolean; alCerrar: () => void; alAbrirGrupo: (id: string) => void }) {
+  const [paso, setPaso] = useState<1 | 2 | 3>(1);
+  const [liga, setLiga] = useState<string | null>(null);
+  const [juego, setJuego] = useState<Juego>("quiniela");
+  const [arranca, setArranca] = useState<number | null>(null);
+  const [nombre, setNombre] = useState("");
+  const [publico, setPublico] = useState<"privado" | "publico">("privado");
+  const [aviso, setAviso] = useState<string | null>(null);
+  const [copiado, setCopiado] = useState(false);
+  const [creado, setCreado] = useState<{ id: string; codigo: string } | null>(null);
+  const ligas = useLigasParaGrupo();
+  const crear = useCrearGrupo();
+  const elegida = ligas.data?.find((l) => l.clave === liga) ?? null;
+  const conUep = !!elegida?.modalidades.includes("ultimo_en_pie");
+  const esUep = juego === "ultimo_en_pie" && conUep;
+  const arranques = useArranques(liga, visible && esUep);
+  const arranqueElegido = arranca ?? arranques.data?.[0]?.id ?? null;
+  const nombreListo = nombre.trim().length >= 3;
+
+  const cerrar = () => { alCerrar(); setPaso(1); setLiga(null); setJuego("quiniela"); setArranca(null); setNombre(""); setPublico("privado"); setAviso(null); setCreado(null); setCopiado(false); };
+  const alCrear = () => {
+    if (!liga) return;
+    setAviso(null);
+    crear.mutate({ nombre: nombre.trim(), liga, juego: esUep ? "ultimo_en_pie" : "quiniela", publico: publico === "publico", arranca: esUep ? arranqueElegido : null }, {
+      onSuccess: (r) => { setCreado(r); setPaso(3); },
+      onError: (err) => setAviso(falla(err, { nombre_invalido: t.grupos.errNombre, arranque_invalido: t.grupos.errArranque, modalidad_no_disponible: t.grupos.errJuego })),
+    });
+  };
+
+  return (
+    <Hoja visible={visible} alCerrar={cerrar} testID="hoja-crear">
+      <View style={e.pasos}>{[1, 2, 3].map((n) => <View key={n} style={[e.pasoPunto, n <= paso && e.pasoHecho]} />)}</View>
+      {paso === 1 ? (
+        <>
+          <Text style={e.titulo}>{t.grupos.pasoLiga}</Text>
+          <Text style={e.etiqueta}>{t.grupos.liga}</Text>
+          {ligas.isPending ? <ActivityIndicator color={color.magenta} /> : <Chips opciones={(ligas.data ?? []).map((l) => ({ valor: l.clave, rotulo: l.nombre }))} valor={liga} alElegir={(v) => { setLiga(v); setArranca(null); }} />}
+          <Text style={e.etiqueta}>{t.grupos.juego}</Text>
+          <Chips<Juego> opciones={[{ valor: "quiniela", rotulo: t.grupos.quiniela }, { valor: "ultimo_en_pie", rotulo: t.home.ultimoEnPie, apagada: !!elegida && !conUep }]} valor={esUep ? "ultimo_en_pie" : "quiniela"} alElegir={setJuego} />
+          {elegida && !conUep ? <Text style={e.nota}>{elegida.nombre} {t.grupos.sinUep}</Text> : null}
+          {esUep ? (
+            <>
+              <Text style={e.etiqueta}>{t.grupos.arrancaEn}</Text>
+              {arranques.isPending ? <ActivityIndicator color={color.magenta} />
+                : (arranques.data ?? []).length === 0 ? <Text style={e.error}>{t.grupos.sinArranques}</Text>
+                : <Chips opciones={(arranques.data ?? []).map((a, i) => ({ valor: a.id, rotulo: i === 0 ? `${a.nombre} · ${t.grupos.laSiguiente}` : a.nombre }))} valor={arranqueElegido} alElegir={setArranca} />}
+              <Text style={e.nota}>{t.grupos.arrancaNota}</Text>
+            </>
+          ) : null}
+          <Boton texto={t.acceso.siguiente} alPulsar={() => setPaso(2)} deshabilitado={!liga || (esUep && arranqueElegido == null)} testID="crear-siguiente" />
+        </>
+      ) : paso === 2 ? (
+        <>
+          <Text style={e.titulo}>{t.grupos.pasoNombre}</Text>
+          <Text style={e.etiqueta}>{t.grupos.nombre}</Text>
+          <TextInput value={nombre} onChangeText={setNombre} maxLength={40} placeholder={t.grupos.nombreAyuda} placeholderTextColor={color.tinta3} style={e.campo} autoCorrect={false} accessibilityLabel={t.grupos.nombre} testID="crear-nombre" />
+          <Text style={e.etiqueta}>{t.grupos.quienEntra}</Text>
+          <Segmento<"privado" | "publico"> opciones={[["privado", t.grupos.privado], ["publico", t.grupos.publico]]} valor={publico} alCambiar={setPublico} />
+          <Text style={e.nota}>{publico === "publico" ? t.grupos.publicoNota : t.grupos.privadoNota}</Text>
+          {aviso ? <Text style={e.error} accessibilityLiveRegion="polite">{aviso}</Text> : null}
+          <View style={e.dos}>
+            <View style={e.mitad}><Boton papel="claro" texto={t.acceso.atras} alPulsar={() => setPaso(1)} /></View>
+            <View style={e.mitad}><Boton texto={t.grupos.crearGrupo} alPulsar={alCrear} ocupado={crear.isPending} deshabilitado={!nombreListo} testID="crear-confirmar" /></View>
+          </View>
+        </>
+      ) : creado ? (
+        <>
+          <Text style={e.titulo}>{nombre.trim()}</Text>
+          <Text style={e.nota}>{elegida?.nombre} · {juegoTexto(esUep ? "ultimo_en_pie" : "quiniela")} · {publico === "publico" ? t.grupos.publico.toLowerCase() : t.grupos.privado.toLowerCase()}</Text>
+          <View style={e.codigoCaja}><Text style={e.codigoRotulo}>{t.grupos.codigoDelGrupo}</Text><Text style={e.codigo} selectable testID="crear-codigo">{creado.codigo}</Text></View>
+          <Boton texto={copiado ? t.grupos.copiado : t.grupos.compartirCodigo} alPulsar={() => void compartir(`${t.grupos.mensajeInvita} ${nombre.trim()}: ${creado.codigo}`).then(setCopiado)} testID="crear-compartir" />
+          <Boton papel="claro" texto={t.grupos.irAlGrupo} alPulsar={() => { const id = creado.id; cerrar(); alAbrirGrupo(id); }} testID="crear-ir" />
+        </>
+      ) : null}
+    </Hoja>
+  );
+}
+
+// ── Entrar con código ──────────────────────────────────────────────────────
+
+export function EntrarConCodigo({ visible, alCerrar, alAbrirGrupo }: { visible: boolean; alCerrar: () => void; alAbrirGrupo: (id: string) => void }) {
+  const [codigo, setCodigo] = useState("");
+  const [vista, setVista] = useState<VistaGrupo | null>(null);
+  const [aviso, setAviso] = useState<string | null>(null);
+  const [buscando, setBuscando] = useState(false);
+  const unirse = useUnirse();
+  const cerrar = () => { alCerrar(); setCodigo(""); setVista(null); setAviso(null); };
+  const lleno = !!vista && vista.miembros >= 100;
+
+  const buscar = async (c: string) => {
+    setAviso(null); setVista(null);
+    if (c.length !== 8) return;
+    setBuscando(true);
+    try { const g = await buscarPorCodigo(c); if (g) setVista(g); else setAviso(t.grupos.errCodigo); }
+    catch { setAviso(t.aviso.sinConexion); }
+    finally { setBuscando(false); }
+  };
+  const entrar = () => unirse.mutate({ codigo }, {
+    onSuccess: (id) => { cerrar(); alAbrirGrupo(id); },
+    onError: (err) => setAviso(falla(err, { grupo_lleno: t.grupos.errLleno, grupo_no_encontrado: t.grupos.errCodigo })),
+  });
+
+  return (
+    <Hoja visible={visible} alCerrar={cerrar} testID="hoja-codigo">
+      <Text style={e.titulo}>{t.grupos.entrarConCodigo}</Text>
+      <Text style={e.etiqueta}>{t.grupos.codigoAyuda}</Text>
+      <TextInput value={codigo} onChangeText={(v) => { const c = v.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8); setCodigo(c); void buscar(c); }} maxLength={8} autoCapitalize="characters" autoCorrect={false}
+        placeholder="········" placeholderTextColor={color.tinta3} style={[e.campo, e.campoCodigo]} accessibilityLabel={t.grupos.codigoAyuda} testID="codigo-campo" />
+      {buscando ? <ActivityIndicator color={color.magenta} /> : null}
+      {vista ? (
+        <>
+          <View style={e.vista}>
+            <Sigla nombre={vista.nombre} />
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Text style={e.vistaNombre} numberOfLines={1}>{vista.nombre}</Text>
+              <Text style={e.nota} numberOfLines={2}>{vista.liga} · {juegoTexto(vista.modalidad)} · {vista.miembros} {t.uep.de} 100 · {t.grupos.administra} {vista.admin}</Text>
+            </View>
+          </View>
+          {vista.ya_soy ? <Text style={e.nota}>{t.grupos.yaEres}</Text> : lleno ? <Text style={e.error}>{t.grupos.errLleno}</Text> : !vista.juego_la_liga ? <Text style={e.nota}>{t.grupos.agregaLiga} {vista.liga} {t.grupos.aTusLigas}</Text> : null}
+          {vista.ya_soy
+            ? <Boton texto={t.grupos.irAlGrupo} alPulsar={() => { const id = vista.id; cerrar(); alAbrirGrupo(id); }} />
+            : <Boton texto={t.grupos.entrarAlGrupo} alPulsar={entrar} ocupado={unirse.isPending} deshabilitado={lleno} testID="codigo-entrar" />}
+        </>
+      ) : null}
+      {aviso ? <Text style={e.error} accessibilityLiveRegion="polite" testID="codigo-error">{aviso}</Text> : null}
+    </Hoja>
+  );
+}
+
+// ── Explorar públicos ──────────────────────────────────────────────────────
+
+export function ListaPublicos({ alAbrirGrupo, activa }: { alAbrirGrupo: (id: string) => void; activa: boolean }) {
+  const publicos = useGruposPublicos(activa);
+  const unirse = useUnirse();
+  const [aviso, setAviso] = useState<string | null>(null);
+  if (publicos.isPending) return <ActivityIndicator color={color.magenta} style={{ marginVertical: 16 }} />;
+  if ((publicos.data ?? []).length === 0) return <Text style={e.nota}>{t.grupos.sinPublicos}</Text>;
+  return (
+    <View style={{ gap: 8 }}>
+      {aviso ? <Text style={e.error}>{aviso}</Text> : null}
+      {(publicos.data ?? []).map((g) => (
+        <View key={g.id} style={e.publico} testID={`publico-${g.id}`}>
+          <Sigla nombre={g.nombre} tamano={38} />
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <Text style={e.vistaNombre} numberOfLines={1}>{g.nombre}</Text>
+            <Text style={e.nota} numberOfLines={1}>{g.liga} · {juegoTexto(g.modalidad)} · {g.miembros} {t.uep.de} 100</Text>
+          </View>
+          <Pressable style={e.entrar} accessibilityRole="button" onPress={() => unirse.mutate({ grupo: g.id }, { onSuccess: (id) => alAbrirGrupo(id), onError: (err) => setAviso(falla(err, { grupo_lleno: t.grupos.errLleno })) })}>
+            <Text style={e.entrarTexto}>{t.grupos.entrar}</Text>
+          </Pressable>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+export function Explorar({ visible, alCerrar, alAbrirGrupo }: { visible: boolean; alCerrar: () => void; alAbrirGrupo: (id: string) => void }) {
+  return (
+    <Hoja visible={visible} alCerrar={alCerrar} testID="hoja-explorar">
+      <Text style={e.titulo}>{t.grupos.publicos}</Text>
+      <ScrollView showsVerticalScrollIndicator={false}><ListaPublicos activa={visible} alAbrirGrupo={(id) => { alCerrar(); alAbrirGrupo(id); }} /></ScrollView>
+    </Hoja>
+  );
+}
+
+const e = StyleSheet.create({
+  pasos: { flexDirection: "row", gap: 6, alignSelf: "center" },
+  pasoPunto: { width: 26, height: 4, borderRadius: 2, backgroundColor: color.linea },
+  pasoHecho: { backgroundColor: color.magenta },
+  titulo: { fontFamily: fuente.titulo, fontSize: 21, color: color.tinta, letterSpacing: -0.3 },
+  etiqueta: { fontFamily: fuente.textoNegro, fontSize: 10.5, letterSpacing: 0.8, textTransform: "uppercase", color: color.tinta3, marginBottom: -4 },
+  nota: { fontFamily: fuente.texto, fontSize: 12.5, color: color.tinta2 },
+  error: { fontFamily: fuente.textoFuerte, fontSize: 12.5, color: color.rojoTinta },
+  chips: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
+  chip: { paddingHorizontal: 13, height: 36, borderRadius: radio.pildora, backgroundColor: color.velo, justifyContent: "center" },
+  chipActivo: { backgroundColor: color.tinta },
+  chipTexto: { fontFamily: fuente.textoFuerte, fontSize: 13, color: color.tinta },
+  chipTextoActivo: { color: "#fff" },
+  apagado: { opacity: 0.35 },
+  campo: { height: 48, borderRadius: radio.campo, borderWidth: 1, borderColor: color.linea, backgroundColor: "#fff", paddingHorizontal: 14, fontFamily: fuente.textoMedio, fontSize: 16, color: color.tinta },
+  campoCodigo: { fontFamily: fuente.titulo, fontSize: 24, letterSpacing: 6, textAlign: "center" },
+  dos: { flexDirection: "row", gap: 8 },
+  mitad: { flex: 1 },
+  codigoCaja: { alignItems: "center", gap: 2, paddingVertical: 16, borderRadius: 18, backgroundColor: color.velo },
+  codigoRotulo: { fontFamily: fuente.texto, fontSize: 11.5, color: color.tinta2 },
+  codigo: { fontFamily: fuente.titulo, fontSize: 30, letterSpacing: 5, color: color.tinta },
+  vista: { flexDirection: "row", alignItems: "center", gap: 12, padding: 12, borderRadius: 16, backgroundColor: color.velo },
+  vistaNombre: { fontFamily: fuente.titulo, fontSize: 15.5, color: color.tinta },
+  publico: { flexDirection: "row", alignItems: "center", gap: 10, padding: 10, borderRadius: 18, backgroundColor: "rgba(255,255,255,0.8)", borderWidth: 1, borderColor: color.linea },
+  entrar: { paddingHorizontal: 14, height: 34, borderRadius: radio.boton, backgroundColor: color.magenta, justifyContent: "center" },
+  entrarTexto: { fontFamily: fuente.textoNegro, fontSize: 13, color: "#fff" },
+});

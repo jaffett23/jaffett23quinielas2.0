@@ -1,6 +1,65 @@
+/**
+ * JAFFETT23 · Grupos · lista con las puertas arriba
+ * ---------------------------------------------------------------------------
+ * Arriba, las tres puertas: crear, entrar con código y explorar. Debajo, tus
+ * grupos en filas (los favoritos primero). Sin grupos, los públicos de tus
+ * ligas para entrar con un toque.
+ */
+import { useRouter } from "expo-router";
+import { useState } from "react";
+import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useFavorito, useMisGrupos } from "@/grupos/datos";
+import { CrearGrupo, EntrarConCodigo, Explorar, ListaPublicos } from "@/grupos/Hojas";
+import { FilaGrupo, Puertas } from "@/grupos/Piezas";
+import { color, fuente } from "@/tema";
 import { t } from "@/textos";
-import { PantallaPendiente } from "@/ui/PantallaPendiente";
+import { Luces } from "@/ui/Luces";
 
-export default function Pestana() {
-  return <PantallaPendiente titulo={t.nav.grupos} />;
+export default function Grupos() {
+  const router = useRouter();
+  const margen = useSafeAreaInsets();
+  const grupos = useMisGrupos();
+  const favorito = useFavorito();
+  const [hoja, setHoja] = useState<"crear" | "codigo" | "explorar" | null>(null);
+  const lista = grupos.data ?? [];
+  const vacio = !grupos.isPending && lista.length === 0;
+  const abrir = (id: string) => router.navigate(`/grupo/${id}`);
+
+  return (
+    <View style={e.pantalla}>
+      <Luces />
+      <ScrollView
+        contentContainerStyle={[e.contenido, { paddingTop: margen.top + 16, paddingBottom: margen.bottom + 110 }]}
+        refreshControl={<RefreshControl refreshing={grupos.isRefetching} onRefresh={() => void grupos.refetch()} tintColor={color.magenta} />}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={e.columna}>
+          <Text style={e.titulo}>{t.nav.grupos}</Text>
+          <Puertas alCrear={() => setHoja("crear")} alCodigo={() => setHoja("codigo")} alExplorar={() => setHoja("explorar")} llena={vacio} />
+          {grupos.isPending ? <ActivityIndicator color={color.magenta} style={{ marginTop: 30 }} />
+            : vacio ? (
+              <View style={e.grupo} testID="grupos-vacio">
+                <View style={e.rotulo}><Text style={e.rotuloTexto}>{t.grupos.publicosDeTusLigas}</Text><Text style={e.tenue}>{t.grupos.entraConUnToque}</Text></View>
+                <ListaPublicos activa alAbrirGrupo={abrir} />
+              </View>
+            ) : lista.map((g) => <FilaGrupo key={g.id} g={g} alAbrir={() => abrir(g.id)} alFavorito={() => favorito.mutate({ grupo: g.id, favorito: !g.favorito })} />)}
+        </View>
+      </ScrollView>
+      <CrearGrupo visible={hoja === "crear"} alCerrar={() => setHoja(null)} alAbrirGrupo={abrir} />
+      <EntrarConCodigo visible={hoja === "codigo"} alCerrar={() => setHoja(null)} alAbrirGrupo={abrir} />
+      <Explorar visible={hoja === "explorar"} alCerrar={() => setHoja(null)} alAbrirGrupo={abrir} />
+    </View>
+  );
 }
+
+const e = StyleSheet.create({
+  pantalla: { flex: 1, backgroundColor: color.fondo },
+  contenido: { paddingHorizontal: 14, alignItems: "center" },
+  columna: { width: "100%", maxWidth: 520, gap: 10 },
+  titulo: { fontFamily: fuente.titulo, fontSize: 28, color: color.tinta, letterSpacing: -0.6, paddingHorizontal: 4 },
+  grupo: { gap: 8, marginTop: 4 },
+  rotulo: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", paddingHorizontal: 6 },
+  rotuloTexto: { fontFamily: fuente.textoNegro, fontSize: 12.5, color: color.tinta },
+  tenue: { fontFamily: fuente.texto, fontSize: 11.5, color: color.tinta2 },
+});

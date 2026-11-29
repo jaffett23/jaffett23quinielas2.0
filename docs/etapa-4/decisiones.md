@@ -240,3 +240,34 @@ Artefacto: `08-liga-y-previa.html`.
 Implementado en `apps/movil/src/liga/LigaEquipos.tsx` y `Previa.tsx`. Probado en el navegador
 con una cuenta temporal (borrada): LaLiga, NFL y Champions en «Liga»; la previa del
 Deportivo–Barcelona con sus bajas; los mejores del Real Madrid–Alavés.
+
+## Pantalla 5 · Grupos (validada e implementada el 29 de noviembre de 2026)
+
+Artefacto: `09-grupos.html`.
+
+| Tema | Decisión |
+|---|---|
+| Pestaña Grupos | Variante **A con las puertas de B**: crear, código y explorar arriba; debajo, tus grupos en filas (favoritos primero). Sin grupos, la variante **B**: los públicos de tus ligas para entrar con un toque |
+| Dentro de un grupo | Variante **A**, pestañas Tabla · Jornada · Miembros, con tres cambios pedidos por Braulio: la tabla de la temporada enseña **todas las jornadas** (una columna por jornada); la de la jornada **tiene la misma forma** (una columna por partido) y, si la jornada ya terminó, **presenta el podio**; el selector de jornada es **el mismo de la liga** |
+| Último en pie de grupo | Variante A. Arranca en la jornada que elija quien lo crea. **Una sola elección** por jornada, que vale para el país y los grupos; lo del grupo son las **vidas**, contadas desde su arranque. Un equipo usado desde que arrancó cualquiera de tus grupos vivos no se repite |
+| Quien entra tarde a un Último en pie de grupo | **Espectador**: lista aparte, sin podio, con vidas desde que entró |
+| Crear | Variante **B, por pasos**: liga y juego (y arranque si es Último en pie); nombre y quién entra; el código para compartir |
+| Pronos | Está en todos los grupos; quien administra lo puede quitar del suyo |
+| Liga y juego del grupo | Fijos después de crearlo |
+
+Implementado en `apps/movil/src/app/(app)/grupos.tsx`, `grupo/[id].tsx` y `src/grupos/`, con
+la migración 017. Las ediciones de un grupo van por función (`editar_grupo`,
+`marcar_favorito`): las dos políticas de UPDATE que había dejaban cambiar la liga del grupo
+o la propia fecha de ingreso escribiendo a la tabla, y se quitaron. Quien cayó en el país
+pero sigue vivo en un grupo todavía puede elegir.
+
+Probado en el navegador con cinco cuentas temporales (borradas): pestaña vacía, entrar con
+código (uno que no existe y uno bueno), tabla de temporada, jornada en juego y terminada con
+podio, miembros, crear un Último en pie por pasos y administrar.
+
+Pendiente:
+- **Sacar a un miembro**: Braulio pidió definir en qué casos y por qué, para que no se use
+  con motivos egoístas. Propuesta entregada; sin decidir. Hoy no hay función para sacar.
+- El pozo y la imagen del grupo: después. Las invitaciones a una persona: cuando existan los amigos.
+- Revisión del nombre de un grupo público antes de salir en el catálogo: sin decidir; hoy sale directo.
+- Si un grupo de Último en pie dura más jornadas que equipos hay, el reinicio de equipos del grupo no está resuelto.

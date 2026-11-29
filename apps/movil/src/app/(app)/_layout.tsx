@@ -25,6 +25,7 @@ export default function Pestanas() {
       <Tabs.Screen name="yo" />
       <Tabs.Screen name="liga/[clave]" />
       <Tabs.Screen name="uep/[clave]" />
+      <Tabs.Screen name="grupo/[id]" />
     </Tabs>
   );
 }

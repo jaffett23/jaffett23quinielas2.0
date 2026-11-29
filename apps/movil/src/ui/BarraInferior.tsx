@@ -55,7 +55,9 @@ const ROTULO: Record<Ruta, string> = { vivo: t.nav.vivo, grupos: t.nav.grupos, i
 export function BarraInferior({ state, navigateToTab }: BottomTabBarProps) {
   const margen = useSafeAreaInsets();
   const [ancho, setAncho] = useState(0);
-  const activa = state.routes[state.index]?.name as Ruta;
+  // Dentro de un grupo sigue encendida la pestaña Grupos.
+  const nombre = state.routes[state.index]?.name ?? "";
+  const activa = (nombre.startsWith("grupo/") ? "grupos" : nombre) as Ruta;
   // Una pantalla que no es pestaña (una liga abierta) deja la lámpara apagada, bajo el 23.
   const enBarra = ORDEN.includes(activa);
   const indice = enBarra ? ORDEN.indexOf(activa) : ORDEN.indexOf("index");
