@@ -224,7 +224,19 @@ La zona de cada puesto llega como texto libre distinto en cada liga y se reduce 
 dice en qué orden van los suyos. El «consejo» de apuestas del proveedor no se guarda.
 Pendiente de la fase 1: las bajas de la NFL (llegan en inglés por equipo; van con la fase 2).
 
-### Fase 1 · las pantallas (por decidir)
+### Fase 1 · las pantallas (validadas e implementadas el 29 de noviembre de 2026)
 
-Artefacto: `08-liga-y-previa.html`, con tres variantes de la pestaña de equipos y de la
-previa con los bloques nuevos.
+Artefacto: `08-liga-y-previa.html`.
+
+| Tema | Decisión |
+|---|---|
+| Pestañas dentro de una liga | **Partidos · Tabla · Liga**. «Tabla» es de los jugadores; «Liga», de los equipos |
+| Pestaña «Liga» | Variante **A, una columna**: posiciones (PJ, DG, Pts, últimos cinco y el canto de color de la zona, con leyenda) y debajo goles, asistencias, amarillas y rojas con los 5 primeros y «Ver los 20». NFL: las ocho divisiones con G-P-E, casa, visita y racha |
+| Previa | Variante **C con el cara a cara de la B**: titular con la barra de probabilidad, tabla cara a cara (posición, últimos cinco, forma, ataque, defensa, bajas) y desplegables para las bajas y los enfrentamientos anteriores |
+| Titular | Sale de los tres porcentajes del proveedor con una regla fija (`packages/reglas/src/previa.ts`, con pruebas): «favorito» solo con 50 % o más; «llega mejor» con diez puntos de ventaja; si no, «partido parejo». Siempre dice que los números son del proveedor |
+| Partido terminado | «Los mejores del partido»: las tres calificaciones más altas entre quienes jugaron 45 minutos o más. NFL: líderes de pase, carrera y recepción |
+| Bajas | El motivo llega en inglés y se traduce por partes (`traducirMotivoBaja`); lo desconocido se deja como llegó |
+
+Implementado en `apps/movil/src/liga/LigaEquipos.tsx` y `Previa.tsx`. Probado en el navegador
+con una cuenta temporal (borrada): LaLiga, NFL y Champions en «Liga»; la previa del
+Deportivo–Barcelona con sus bajas; los mejores del Real Madrid–Alavés.

@@ -140,11 +140,11 @@ export function Alineaciones({ alineaciones, p, deporte }: Equipos & { alineacio
 
 // ── Entre ellos ────────────────────────────────────────────────────────────
 
-export function Previos({ previos, p }: { previos: Previo[]; p: Partido }) {
+export function Previos({ previos, p, sinTitulo }: { previos: Previo[]; p: Partido; sinTitulo?: boolean }) {
   if (previos.length === 0) return null;
   return (
     <View style={e.bloque}>
-      <Titulo texto={t.liga.entreEllos} />
+      {sinTitulo ? null : <Titulo texto={t.liga.entreEllos} />}
       <View>
         {previos.map((x, i) => {
           const casa = x.cruzado ? p.visitante : p.local, fuera = x.cruzado ? p.local : p.visitante;

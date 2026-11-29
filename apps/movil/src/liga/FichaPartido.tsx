@@ -20,6 +20,7 @@ import { useAhora } from "@/ui/reloj";
 import { CasillaCampo, CasillaFija } from "./Casilla";
 import { abierto, type LadoFicha, type Partido, useDetalle, useFicha } from "./datos";
 import { Alineaciones, Anotaciones, Datos, Estadisticas, Eventos, Previos, Vacio } from "./DetallePartido";
+import { LideresJuego, Mejores, Previa } from "./Previa";
 import { EnVivo } from "./EnVivo";
 import { textoDia, textoHora } from "./fechas";
 import { useMarcador } from "./usoMarcador";
@@ -178,32 +179,25 @@ function Cuerpo({ p, deporte, max, guardar }: { p: Partido; deporte: string; max
             ) : sinRed}
           </>
         ) : pestana === "partido" ? (
-          detalle.isPending || ficha.isPending ? cargando : (
+          detalle.isPending || ficha.isPending ? cargando : seEscribe ? (
+            // Previa: el titular con la probabilidad, el cara a cara y lo demás en desplegables.
+            <Previa p={p} f={f} d={d2} deporte={deporte} />
+          ) : (
             <>
               {esFutbol ? (
                 <>
+                  <Mejores figuras={d2?.figuras ?? []} p={p} deporte={deporte} />
                   <Eventos eventos={d2?.eventos ?? []} p={p} deporte={deporte} vivo={vivo} />
                   <Estadisticas estadisticas={d2?.estadisticas ?? []} p={p} />
                 </>
               ) : (
                 <>
+                  <LideresJuego lideres={d2?.lideres ?? []} p={p} deporte={deporte} />
                   <Anotaciones anotaciones={d2?.anotaciones ?? []} p={p} deporte={deporte} />
                   <Datos datos={d2?.datos ?? []} p={p} />
                 </>
               )}
-              {!hayPartido && !seEscribe ? <Vacio texto={vivo ? t.liga.sinDetalleAun : t.liga.sinDetalle} /> : null}
-              {f ? (
-                <>
-                  {(f.equipos.local?.forma || f.equipos.visitante?.forma) ? (
-                    <View style={e.bloque}>
-                      <View style={e.titulo}><Text style={e.rotulo}>{t.liga.ultimosCinco}</Text><Text style={e.tenue}>{t.liga.recientePrimero}</Text></View>
-                      {racha(p.local_nombre, f.equipos.local?.forma ?? "")}
-                      {racha(p.visitante_nombre, f.equipos.visitante?.forma ?? "")}
-                    </View>
-                  ) : null}
-
-                </>
-              ) : null}
+              {!hayPartido ? <Vacio texto={vivo ? t.liga.sinDetalleAun : t.liga.sinDetalle} /> : null}
               <Previos previos={d2?.previos ?? []} p={p} />
             </>
           )

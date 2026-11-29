@@ -34,7 +34,25 @@ export type Dato = { c: string; l: string; v: string };
 export type Detalle = {
   eventos?: Evento[]; estadisticas?: Estadistica[]; alineaciones?: { local: Alineacion; visitante: Alineacion } | null; previos?: Previo[];
   anotaciones?: Anotacion[]; datos?: Dato[];
+  figuras?: Figura[]; prediccion?: Prediccion | null; bajas?: { local: Baja[]; visitante: Baja[] }; lideres?: LiderJuego[];
 };
+export type Figura = { nombre: string; lado: "local" | "visitante"; calificacion: number; minutos: number; goles: number; asistencias: number; tiros: number; pases: number };
+export type Prediccion = { local: number; empate: number; visitante: number; forma: [number, number]; ataque: [number, number]; defensa: [number, number]; total: [number, number] };
+export type Baja = { jugador: string; duda: boolean; motivo: string | null };
+export type LiderJuego = { grupo: "pase" | "carrera" | "recepcion"; jugador: string; lado: "local" | "visitante"; linea: string };
+
+type EquipoFila = { equipo: string; abrev?: string; nombre?: string; c1?: string | null; c2?: string | null; patron?: string | null; forma?: string };
+export type Zona = "champions" | "europa" | "conference" | "descenso" | "liguilla" | "directo" | "playoff";
+export type Posicion = EquipoFila & {
+  puesto: number; g: number; e: number; p: number; casa: string | null; visita: string | null;
+  // futbol
+  pts?: number; pj?: number; gf?: number; gc?: number; dif?: number; zona?: Zona | null;
+  // NFL
+  conferencia?: "AFC" | "NFC"; division?: string; pf?: number; pc?: number; racha?: string | null;
+};
+export type Lider = EquipoFila & { jugador: string; cifra: number; pj: number | null };
+export type TipoLider = "goles" | "asistencias" | "amarillas" | "rojas";
+export type LigaEquipos = { posiciones: Posicion[]; actualizado_en: string | null; lideres: Partial<Record<TipoLider, Lider[]>> };
 export type FilaTabla = {
   puesto: number; usuario_id: string; usuario: string; es_ia: boolean; semilla: number | null;
   jornada: number; total: number; soy_yo: boolean; jugadores: number;
@@ -92,6 +110,19 @@ export function useDetalle(partidoId: number | null, vivo: boolean) {
       const { data, error } = await supabase.rpc("detalle_partido", { p_partido: partidoId });
       if (error) throw error;
       return (data ?? {}) as Detalle;
+    },
+  });
+}
+
+export function useLigaEquipos(clave: string, activa: boolean) {
+  return useQuery({
+    queryKey: ["liga", clave, "equipos"],
+    enabled: activa,
+    staleTime: 5 * 60_000,
+    queryFn: async (): Promise<LigaEquipos | null> => {
+      const { data, error } = await supabase.rpc("liga_equipos", { p_liga: clave });
+      if (error) throw error;
+      return (data as LigaEquipos | null) ?? null;
     },
   });
 }

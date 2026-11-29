@@ -4,3 +4,4 @@ export * from "./ultimo-en-pie.ts";
 export * from "./registro.ts";
 export * from "./nfl-texto.ts";
 export * from "./consumo.ts";
+export * from "./previa.ts";

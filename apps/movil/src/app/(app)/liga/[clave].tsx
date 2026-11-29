@@ -12,7 +12,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BarraJornadas } from "@/liga/BarraJornadas";
 import { CabeceraLiga } from "@/liga/CabeceraLiga";
 import { CeldaPartido, puntosDe } from "@/liga/CeldaPartido";
-import { abierto, type Ambito, type Orden, type Partido, useGuardar, useJornada, useLiga, useTabla } from "@/liga/datos";
+import { abierto, type Ambito, type Orden, type Partido, useGuardar, useJornada, useLiga, useLigaEquipos, useTabla } from "@/liga/datos";
+import { LigaEquipos } from "@/liga/LigaEquipos";
 import { llaveDia, textoDia } from "@/liga/fechas";
 import { FichaPartido } from "@/liga/FichaPartido";
 import { Fila, Tabla } from "@/liga/Tabla";
@@ -23,7 +24,7 @@ import { useAhora } from "@/ui/reloj";
 import { Segmento } from "@/ui/Segmento";
 import { Vidrio } from "@/ui/Vidrio";
 
-type Pestana = "partidos" | "tabla";
+type Pestana = "partidos" | "tabla" | "equipos";
 
 /** Cada liga arranca limpia: sin la llave, la pestaña y la jornada de una liga se quedaban al abrir otra. */
 export default function Liga() {
@@ -46,6 +47,7 @@ function Pantalla({ clave }: { clave: string }) {
   const jornadaId = elegida ?? liga.data?.en_curso ?? null;
   const jornada = useJornada(jornadaId);
   const tabla = useTabla(clave, jornadaId, ambito, orden, pestana === "tabla");
+  const equipos = useLigaEquipos(clave, pestana === "equipos");
   const guardado = useGuardar(jornadaId);
 
   const partidos = useMemo(() => jornada.data ?? [], [jornada.data]);
@@ -67,7 +69,7 @@ function Pantalla({ clave }: { clave: string }) {
     setAviso(null);
     guardado.mutate(v, { onError: (err) => setAviso(/cerrado/.test(String((err as { message?: string }).message)) ? t.liga.yaCerro : t.aviso.algoFallo) });
   };
-  const recargar = () => { void liga.refetch(); void jornada.refetch(); if (pestana === "tabla") void tabla.refetch(); };
+  const recargar = () => { void liga.refetch(); void jornada.refetch(); if (pestana === "tabla") void tabla.refetch(); if (pestana === "equipos") void equipos.refetch(); };
   const enFicha = partidos.find((p) => p.partido_id === fichaId) ?? null;
   const actual = liga.data?.jornadas.find((j) => j.id === jornadaId);
   const jornadaCorta = actual ? (actual.nombre.match(/^(\S)\S*\s+(\d+)$/)?.slice(1).join("") ?? actual.nombre.slice(0, 3)) : "J";
@@ -90,7 +92,7 @@ function Pantalla({ clave }: { clave: string }) {
           <CabeceraLiga nombre={liga.data.nombre} llenos={llenos} total={cuentan.length} cierraEn={siguiente?.inicia_en ?? null}
             puntos={puntos} puesto={liga.data.puesto} alCerrar={() => router.navigate("/")} />
           <BarraJornadas jornadas={liga.data.jornadas} valor={jornadaId} alCambiar={setElegida} />
-          <Segmento<Pestana> opciones={[["partidos", t.liga.partidos], ["tabla", t.liga.tabla]]} valor={pestana} alCambiar={setPestana} />
+          <Segmento<Pestana> opciones={[["partidos", t.liga.partidos], ["tabla", t.liga.tabla], ["equipos", t.liga.pestanaLiga]]} valor={pestana} alCambiar={setPestana} />
           {aviso ? <Text style={e.aviso} accessibilityLiveRegion="polite">{aviso}</Text> : null}
 
           {pestana === "partidos" ? (
@@ -107,6 +109,8 @@ function Pantalla({ clave }: { clave: string }) {
                 ))}
               </View>
             ))
+          ) : pestana === "equipos" ? (
+            <LigaEquipos datos={equipos.data} cargando={equipos.isPending} deporte={liga.data.deporte} />
           ) : (
             <Tabla filas={tabla.data} cargando={tabla.isPending} ambito={ambito} alAmbito={setAmbito} orden={orden} alOrden={setOrden} jornadaCorta={jornadaCorta} />
           )}
