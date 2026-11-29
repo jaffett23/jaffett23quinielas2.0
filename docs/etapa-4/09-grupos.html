@@ -1,0 +1,703 @@
+<title>Jaffett23 · Grupos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Layout: tres secciones (la pestaña, dentro de un grupo, crear y entrar); en cada una, tres teléfonos
+   lado a lado con la misma pantalla resuelta de tres formas y su ficha debajo.
+   En el teléfono las columnas se apilan. Un solo tema a propósito: el producto
+   es Light Mode sobre blanco puro (docs/etapa-3/decisiones.md). */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78;
+  --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --fondo: #FFFFFF; --azul: #1F86EA; --hielo: #5CB0FF;
+  --lima: #D8FF5E; --lima-tinta: #24330A;
+  --rojo: #E5484D; --verde: #18A058;
+  --linea: rgba(20, 10, 40, .10); --velo: rgba(20, 10, 40, .06);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vidrio: linear-gradient(140deg, rgba(255,255,255,.82), rgba(255,255,255,.52));
+  --vidrio-sombra: 0 10px 30px -14px rgba(40,20,70,.22), 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 .5px rgba(20,10,40,.07);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--fondo); color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pagina { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+h1 b { color: var(--magenta); }
+.entrada { color: var(--tinta-2); max-width: 62ch; margin: 0; }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.indice a { display: inline-block; padding: 7px 14px; border-radius: 99px; background: var(--velo); color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+.indice a:hover { background: color-mix(in srgb, var(--magenta) 12%, white); color: var(--magenta-tinta); }
+
+.seccion { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--linea); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -.025em; line-height: 1.05; margin: 0 0 8px; }
+.seccion > p { color: var(--tinta-2); max-width: 66ch; margin: 0 0 22px; }
+.conmutador { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--velo); margin: 0 0 26px; }
+.conmutador button { border: 0; background: none; padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--tinta-2); }
+.conmutador button[aria-pressed="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 1000px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+.var { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.var-cab { display: flex; align-items: baseline; gap: 10px; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 20px; letter-spacing: -.015em; margin: 0; }
+.var-idea { margin: 2px 0 0; color: var(--tinta-2); font-size: 14px; min-height: 3em; }
+.notas { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--tinta-2); max-width: 340px; margin-inline: auto; width: 100%; }
+.notas li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; }
+.notas li::before { content: "+"; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo); }
+
+/* ── El teléfono ─────────────────────────────────────────────────────────── */
+.tel { position: relative; width: 100%; max-width: 340px; height: 700px; margin: 0 auto; border-radius: 44px; background: #fff; border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30,10,40,.28); overflow: hidden; isolation: isolate; display: flex; flex-direction: column; font-size: 13px; line-height: 1.3; }
+.tel::before, .tel::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(50px); pointer-events: none; }
+.tel::before { width: 240px; height: 240px; left: -80px; top: 40px; background: rgba(239,48,147,.26); }
+.tel::after { width: 270px; height: 270px; right: -100px; bottom: 90px; background: rgba(92,176,255,.32); }
+.pant { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 12px 14px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none; }
+.pant::-webkit-scrollbar { display: none; }
+.vidrio { background: var(--vidrio); border: 1px solid rgba(255,255,255,.9); border-radius: 22px; box-shadow: var(--vidrio-sombra); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); }
+.num { font-family: var(--titulo); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.tenue { color: var(--tinta-2); }
+
+/* Recuadro de la liga: anillo, jornada, cierre y la X que vuelve a Home */
+.liga { position: relative; display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 12px; padding: 12px 34px 12px 12px; }
+.aro { position: relative; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; }
+.aro::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: rgba(255,255,255,.94); }
+.aro b { position: relative; font-size: 17px; line-height: 1; text-align: center; }
+.aro small { display: block; font-family: var(--texto); font-weight: 500; font-size: 9px; letter-spacing: 0; color: var(--tinta-2); margin-top: 2px; }
+.liga h3 { font-family: var(--titulo); font-weight: 800; font-size: 20px; letter-spacing: -.02em; line-height: 1; margin: 0; }
+.liga-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 7px; }
+.cierre { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cierre i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.equis { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--velo); display: grid; place-items: center; padding: 0; }
+.equis svg { width: 10px; height: 10px; stroke: var(--tinta-2); stroke-width: 2; stroke-linecap: round; }
+.liga.corta { padding-block: 9px; }
+.liga.corta .aro { width: 46px; height: 46px; } .liga.corta .aro::before { inset: 5px; } .liga.corta .aro b { font-size: 13px; }
+
+/* Barra de jornadas y pestañas de píldora */
+.jornadas { display: flex; align-items: center; gap: 4px; }
+.jornadas button { border: 0; background: none; padding: 6px 0; flex: 1; border-radius: 99px; font-size: 12px; font-weight: 600; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.jornadas button[aria-current="true"] { background: var(--tinta); color: #fff; flex: none; padding-inline: 11px; white-space: nowrap; }
+.jornadas .fl { flex: none; width: 26px; color: var(--tinta-2); }
+.pildoras { display: flex; gap: 4px; padding: 4px; border-radius: 99px; }
+.pildoras button { flex: 1; border: 0; background: none; padding: 7px 4px; border-radius: 99px; font-size: 12px; font-weight: 600; color: var(--tinta-2); white-space: nowrap; }
+.pildoras button[aria-pressed="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+.rot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 600; color: var(--tinta-2); padding: 4px 4px 0; }
+.rot b { color: var(--tinta); font-weight: 700; }
+
+/* Casillas de marcador */
+.caja { width: 32px; height: 30px; border-radius: 10px; border: 1px solid rgba(255,255,255,.95); background: rgba(255,255,255,.9); box-shadow: 0 0 0 .5px rgba(20,10,40,.1); display: grid; place-items: center; font-size: 16px; padding: 0; flex: none; }
+.caja.vacia { border: 1.5px dashed #BDB8C6; background: transparent; box-shadow: none; color: var(--tinta-3); }
+.caja.real { background: var(--tinta); color: #fff; border-color: var(--tinta); box-shadow: none; }
+.caja.vivo { background: #fff; color: var(--magenta-tinta); border: 1.5px solid var(--magenta); box-shadow: none; }
+.caja.fija { background: var(--velo); border-color: transparent; box-shadow: none; }
+button.caja:active { transform: scale(.92); }
+.caja.gr { width: 54px; height: 58px; border-radius: 16px; font-size: 30px; }
+.pts { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 18px; padding: 0 6px; border-radius: 99px; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--velo); color: var(--tinta-2); }
+.pts.p1, .pts.p2 { background: color-mix(in srgb, var(--azul) 14%, white); color: #0F5FAE; }
+.pts.p3 { background: var(--magenta); color: #fff; }
+.late { display: inline-flex; align-items: center; gap: 4px; color: var(--magenta-tinta); font-weight: 700; font-size: 11px; font-variant-numeric: tabular-nums; }
+.late i { width: 6px; height: 6px; border-radius: 50%; background: var(--magenta); animation: late 1.6s ease-in-out infinite; }
+@keyframes late { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .late i { animation: none; } button.caja:active { transform: none; } }
+
+/* A · Rejilla de dos en dos */
+.rej { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.cel { padding: 9px 9px 8px; display: grid; gap: 5px; border-radius: 18px; text-align: left; }
+.cel .eq { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.cel .eq > span:first-child { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12.5px; min-width: 0; }
+.cel-pie { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 10.5px; color: var(--tinta-2); padding-top: 1px; font-variant-numeric: tabular-nums; min-height: 18px; }
+
+/* B · Filas por estado */
+.fila { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 8px; padding: 9px 10px; border-radius: 18px; }
+.fila .lado { display: flex; align-items: center; gap: 7px; font-weight: 700; min-width: 0; }
+.fila .lado.v { flex-direction: row-reverse; }
+.fila .medio { display: flex; align-items: center; gap: 5px; }
+.fila .sub { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10.5px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.guion { color: var(--tinta-3); font-size: 11px; }
+
+/* C · Uno a la vez */
+.foco { padding: 16px 14px 14px; display: grid; gap: 14px; border-radius: 26px; }
+.foco-cab { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.foco-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center; }
+.foco-eq b { display: block; font-family: var(--titulo); font-weight: 800; font-size: 17px; letter-spacing: -.02em; line-height: 1.1; margin-top: 6px; }
+.foco-eq small { font-size: 11px; color: var(--tinta-2); }
+.paso { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
+.paso button.mm { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--velo); font-size: 18px; font-weight: 600; line-height: 1; padding: 0; }
+.boton { border: 0; border-radius: 14px; background: var(--magenta); color: #fff; font-weight: 700; font-size: 14px; padding: 12px; width: 100%; box-shadow: 0 10px 20px -10px rgba(239,48,147,.7); }
+.boton.sec { background: var(--velo); color: var(--tinta); box-shadow: none; }
+.tira { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.tira button { border: 0; padding: 6px 2px 5px; border-radius: 12px; background: rgba(255,255,255,.7); box-shadow: 0 0 0 .5px rgba(20,10,40,.1); display: grid; justify-items: center; gap: 2px; font-size: 9.5px; font-weight: 600; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.tira button[aria-current="true"] { box-shadow: 0 0 0 1.5px var(--magenta); background: #fff; color: var(--tinta); }
+.tira button.falta { background: transparent; box-shadow: none; outline: 1.5px dashed #BDB8C6; outline-offset: -1.5px; }
+
+/* Ficha del partido */
+.cortina { position: absolute; inset: 0; background: rgba(12,11,18,.28); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); z-index: 3; }
+.hoja { position: absolute; left: 10px; right: 10px; bottom: 12px; z-index: 4; max-height: 86%; overflow-y: auto; padding: 14px 14px 16px; border-radius: 30px; background: linear-gradient(160deg, rgba(255,255,255,.97), rgba(255,255,255,.9)); box-shadow: 0 30px 60px -20px rgba(20,10,40,.5), 0 0 0 .5px rgba(20,10,40,.08); display: grid; gap: 12px; scrollbar-width: none; }
+.asa { width: 36px; height: 4px; border-radius: 4px; background: var(--linea); margin: 0 auto -2px; }
+.duelo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; text-align: center; }
+.duelo b { display: block; font-family: var(--titulo); font-weight: 800; font-size: 15px; letter-spacing: -.02em; line-height: 1.1; margin-top: 4px; }
+.duelo small { font-size: 10.5px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.duelo .centro { display: grid; justify-items: center; gap: 3px; }
+.duelo .centro .num { font-size: 30px; line-height: 1; }
+.duelo .centro .hora { font-size: 20px; }
+.bloque { display: grid; gap: 7px; }
+.bloque h4 { margin: 0; font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-3); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.bloque h4 span { letter-spacing: 0; text-transform: none; font-weight: 600; color: var(--tinta-2); font-size: 11px; }
+.tuyo { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px; border-radius: 16px; background: var(--velo); }
+.tres-pts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tres-pts div { padding: 6px 4px; border-radius: 12px; background: var(--velo); text-align: center; font-size: 10.5px; color: var(--tinta-2); }
+.tres-pts div b { display: block; font-size: 14px; color: var(--tinta-3); }
+.tres-pts div.si { background: color-mix(in srgb, var(--azul) 12%, white); color: #0F5FAE; } .tres-pts div.si b { color: #0F5FAE; }
+.tres-pts div.duda b { color: var(--tinta-2); }
+.forma { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 10px; font-weight: 700; font-size: 12px; }
+.forma div { display: flex; gap: 4px; justify-content: flex-end; }
+.forma i { width: 20px; height: 20px; border-radius: 7px; display: grid; place-items: center; font-style: normal; font-size: 10px; font-weight: 700; color: #fff; }
+.forma i.G { background: var(--verde); } .forma i.E { background: var(--tinta-3); } .forma i.P { background: var(--rojo); }
+.otros { display: grid; gap: 2px; }
+.otro { display: grid; grid-template-columns: 24px minmax(0,1fr) auto auto; align-items: center; gap: 8px; padding: 5px 2px; font-size: 12.5px; }
+.otro + .otro { border-top: 1px solid var(--linea); }
+.otro b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.otro .num { font-size: 14px; }
+.ia { font-size: 9px; font-weight: 700; letter-spacing: .05em; padding: 1px 5px; border-radius: 5px; background: var(--lima); color: var(--lima-tinta); margin-left: 5px; vertical-align: 1px; }
+.candado { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 14px; border: 1.5px dashed #BDB8C6; font-size: 12px; color: var(--tinta-2); }
+.candado svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.reparto { display: flex; height: 22px; border-radius: 8px; overflow: hidden; font-size: 10.5px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.reparto span { display: grid; place-items: center; min-width: 0; }
+.reparto-pie { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--tinta-2); }
+.sede { font-size: 12px; color: var(--tinta-2); }
+.sede b { color: var(--tinta); font-weight: 600; }
+.atras { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 12.5px; color: var(--tinta-2); }
+.atras button { width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--velo); display: grid; place-items: center; padding: 0; }
+.atras svg { width: 12px; height: 12px; fill: none; stroke: var(--tinta); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.abierta { padding: 12px; border-radius: 22px; display: grid; gap: 11px; box-shadow: var(--vidrio-sombra), 0 0 0 1.5px var(--magenta); }
+.opaco { opacity: .5; }
+
+/* Tabla */
+.t-fila { display: grid; grid-template-columns: 22px 26px minmax(0,1fr) 30px 38px; align-items: center; gap: 7px; padding: 6px 8px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.t-fila + .t-fila { border-top: 1px solid var(--linea); }
+.t-fila .p { text-align: right; color: var(--tinta-2); font-weight: 600; font-size: 11.5px; }
+.t-fila .n { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t-fila .j { text-align: right; color: var(--tinta-2); }
+.t-fila .t { text-align: right; font-size: 14px; }
+.t-fila.yo { background: color-mix(in srgb, var(--magenta) 9%, white); border-radius: 12px; border-top-color: transparent; }
+.t-fila.yo + .t-fila { border-top-color: transparent; }
+.t-fila.yo .p, .t-fila.yo .n { color: var(--magenta-tinta); font-weight: 700; }
+.t-cab { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-3); padding-block: 2px 4px; }
+.t-cab span:nth-child(n+3) { text-align: right; }
+.lista { padding: 6px 4px; }
+.corte { text-align: center; color: var(--tinta-3); font-size: 11px; padding: 3px 0; letter-spacing: .3em; }
+.pegada { margin-top: auto; position: sticky; bottom: 0; padding: 4px; border-radius: 16px; }
+.podio { display: grid; grid-template-columns: 1fr 1.15fr 1fr; align-items: end; gap: 6px; padding: 4px 2px 0; text-align: center; }
+.podio div { display: grid; justify-items: center; gap: 3px; padding: 10px 4px 8px; border-radius: 18px; font-size: 11px; }
+.podio div b { font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; }
+.podio div .num { font-size: 17px; line-height: 1; }
+.podio .medalla { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 10.5px; font-weight: 700; color: #fff; background: var(--tinta-3); margin-bottom: -2px; }
+.podio .uno { padding-top: 16px; } .podio .uno .medalla { background: var(--magenta); }
+.vecino { padding: 14px; border-radius: 24px; display: grid; gap: 10px; }
+.vecino-cifra { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.vecino-cifra .num { font-size: 46px; line-height: .85; letter-spacing: -.04em; }
+.vecino-cifra .num sup { font-size: 18px; vertical-align: top; position: relative; top: 2px; letter-spacing: 0; }
+.vecino-cifra div:last-child { text-align: right; }
+.vecino-cifra div:last-child .num { font-size: 26px; }
+.alcance { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.alcance div { padding: 7px 9px; border-radius: 12px; background: var(--velo); font-size: 11px; color: var(--tinta-2); }
+.alcance div b { display: block; font-size: 12.5px; color: var(--tinta); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Barra inferior */
+.nav { flex: none; margin: 0 8px 10px; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 7px 4px 6px; border-radius: 28px; }
+.pest { display: grid; justify-items: center; gap: 2px; font-size: 9.5px; font-weight: 600; color: var(--tinta-2); }
+.pest svg { width: 22px; height: 22px; }
+.pest.centro { margin-top: -24px; }
+.sello { width: 48px; height: 48px; border-radius: 50%; background: var(--magenta); color: #fff; display: grid; place-items: center; font-family: var(--titulo); font-weight: 800; font-size: 21px; letter-spacing: -.05em; box-shadow: 0 10px 18px -8px rgba(239,48,147,.7); }
+
+.decide { margin-top: 64px; padding: 24px; border-radius: 24px; background: var(--velo); }
+.decide h2 { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; margin: 0 0 10px; }
+.decide ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 70ch; }
+.decide p { margin: 14px 0 0; color: var(--tinta-2); font-size: 13.5px; max-width: 70ch; }
+/* ── Grupos ─────────────────────────────────────────────────────────────── */
+code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; background: var(--velo); padding: 1px 6px; border-radius: 6px; }
+.reglas-t { font-family: var(--titulo); font-weight: 800; font-size: 18px; margin: 22px 0 8px; }
+.decide ol.reglas { font-size: 14px; }
+.pest.activa { color: var(--azul); }
+.titulo-p { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 4px; }
+.titulo-p h3 { font-family: var(--titulo); font-weight: 800; font-size: 24px; letter-spacing: -.03em; margin: 0; }
+.mas { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--magenta); color: #fff; font-size: 20px; font-weight: 600; line-height: 1; padding: 0; box-shadow: 0 8px 16px -8px rgba(239,48,147,.7); }
+.sigla { flex: none; width: 38px; height: 38px; border-radius: 13px; display: grid; place-items: center; font-family: var(--titulo); font-weight: 800; font-size: 15px; color: #fff; letter-spacing: -.02em; }
+.sigla.ch { width: 28px; height: 28px; border-radius: 10px; font-size: 12px; }
+.gf { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 10px 12px 10px 10px; border-radius: 20px; text-align: left; border: 0; width: 100%; }
+button.gf { background: var(--vidrio); border: 1px solid rgba(255,255,255,.9); box-shadow: var(--vidrio-sombra); }
+.gf b { display: block; font-family: var(--titulo); font-weight: 800; font-size: 15px; letter-spacing: -.02em; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gf small { display: block; font-size: 11px; color: var(--tinta-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gf .der { text-align: right; font-size: 11px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.gf .der .num { display: block; font-size: 17px; color: var(--tinta); line-height: 1; }
+.marca { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 700; background: var(--velo); color: var(--tinta-2); white-space: nowrap; }
+.marca.toca { background: var(--lima); color: var(--lima-tinta); }
+.marca.uep { background: #FDE7E8; color: #B42318; }
+.marca.pozo { background: #FFF3DC; color: #8A5800; }
+.marcas { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 4px; }
+.estrella { border: 0; background: none; padding: 2px; width: 24px; height: 24px; display: grid; place-items: center; }
+.estrella svg { width: 16px; height: 16px; fill: none; stroke: var(--tinta-3); stroke-width: 1.8; stroke-linejoin: round; }
+.estrella[aria-pressed="true"] svg { fill: #F5B301; stroke: #F5B301; }
+.invita { padding: 12px; border-radius: 20px; display: grid; gap: 9px; box-shadow: var(--vidrio-sombra), 0 0 0 1.5px var(--magenta); }
+.invita-f { display: flex; align-items: center; gap: 10px; }
+.invita-f div { min-width: 0; flex: 1; }
+.invita-f b { display: block; font-weight: 700; font-size: 13.5px; }
+.invita-f small { font-size: 11.5px; color: var(--tinta-2); }
+.dos-b { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.boton.ch { padding: 9px; font-size: 13px; border-radius: 12px; }
+.puertas { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+.puerta { border: 1.5px dashed #BDB8C6; background: transparent; border-radius: 16px; padding: 10px 4px; display: grid; justify-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; color: var(--tinta); }
+.puerta svg { width: 20px; height: 20px; fill: none; stroke: var(--magenta-tinta); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.puerta.llena { border: 0; background: var(--magenta); color: #fff; box-shadow: 0 10px 20px -10px rgba(239,48,147,.7); }
+.puerta.llena svg { stroke: #fff; }
+.puertas.col { grid-template-columns: minmax(0,1fr); }
+.puertas.col .puerta { grid-template-columns: auto 1fr; justify-items: start; text-align: left; padding: 14px; gap: 2px 12px; font-size: 14px; align-items: center; }
+.puertas.col .puerta small { grid-column: 2; font-weight: 400; font-size: 12px; color: var(--tinta-2); }
+.puertas.col .puerta svg { grid-row: span 2; width: 24px; height: 24px; }
+.puertas.col .puerta.llena small { color: rgba(255,255,255,.85); }
+.vacio-t { text-align: center; padding: 18px 10px 6px; }
+.vacio-t b { display: block; font-family: var(--titulo); font-weight: 800; font-size: 19px; letter-spacing: -.02em; line-height: 1.15; }
+.vacio-t p { margin: 6px 0 0; font-size: 12.5px; color: var(--tinta-2); }
+.tarjeta { padding: 12px; border-radius: 22px; display: grid; gap: 9px; text-align: left; width: 100%; border: 1px solid rgba(255,255,255,.9); background: var(--vidrio); box-shadow: var(--vidrio-sombra); }
+.tarjeta-c { display: flex; align-items: center; gap: 10px; }
+.tarjeta-c div { flex: 1; min-width: 0; }
+.tarjeta-c b { display: block; font-family: var(--titulo); font-weight: 800; font-size: 16px; letter-spacing: -.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tarjeta-c small { font-size: 11.5px; color: var(--tinta-2); }
+.minipodio { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--tinta-2); }
+.minipodio span { display: inline-flex; }
+.minipodio span svg + svg { margin-left: -6px; }
+.minipodio b { color: var(--tinta); font-weight: 700; margin-left: auto; font-variant-numeric: tabular-nums; }
+.campo { width: 100%; border: 1px solid var(--linea); background: #fff; border-radius: 14px; padding: 11px 12px; font: inherit; font-size: 14px; color: var(--tinta); }
+.campo.codigo { text-transform: uppercase; letter-spacing: .18em; text-align: center; font-family: var(--titulo); font-weight: 800; font-size: 20px; }
+.campo:focus-visible { outline: 2px solid var(--magenta); outline-offset: 1px; }
+
+/* Dentro de un grupo */
+.gcab { position: relative; padding: 12px 40px 12px 12px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 10px; align-items: center; }
+.gcab h3 { font-family: var(--titulo); font-weight: 800; font-size: 19px; letter-spacing: -.02em; margin: 0; line-height: 1.1; }
+.gcab small { font-size: 11.5px; color: var(--tinta-2); }
+.codigo-chip { display: inline-flex; align-items: center; gap: 6px; border: 0; background: var(--velo); padding: 3px 8px; border-radius: 8px; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; color: var(--tinta); }
+.codigo-chip svg { width: 11px; height: 11px; fill: none; stroke: var(--tinta-2); stroke-width: 2; }
+.pozo { padding: 10px 12px; border-radius: 18px; display: flex; align-items: center; gap: 10px; background: #FFF3DC; }
+.pozo div { flex: 1; min-width: 0; font-size: 11.5px; color: #6B4700; }
+.pozo b { display: block; font-family: var(--titulo); font-weight: 800; font-size: 16px; color: #3D2A00; letter-spacing: -.02em; }
+.pozo .boton { width: auto; padding: 8px 12px; font-size: 12.5px; border-radius: 12px; background: #3D2A00; box-shadow: none; }
+.chispa { flex: none; }
+.mfila { display: grid; grid-template-columns: 22px 26px minmax(0,1fr) auto; align-items: center; gap: 7px; padding: 6px 8px; font-size: 12.5px; }
+.mfila + .mfila { border-top: 1px solid var(--linea); }
+.mfila .n { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mfila.yo { background: color-mix(in srgb, var(--magenta) 9%, white); border-radius: 12px; border-top-color: transparent; }
+.mfila.yo + .mfila { border-top-color: transparent; }
+.mfila.yo .n, .mfila.yo .p { color: var(--magenta-tinta); font-weight: 700; }
+.mfila .p { text-align: right; color: var(--tinta-2); font-weight: 600; font-size: 11.5px; }
+.mfila .x { font-size: 11px; color: var(--tinta-3); }
+.cora { display: inline-flex; gap: 1px; }
+.elec { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-size: 11.5px; margin-right: 6px; }
+.elec.oc { color: var(--tinta-3); font-weight: 500; }
+.elec i { width: 7px; height: 7px; border-radius: 50%; }
+.jp { padding: 10px; border-radius: 18px; display: grid; gap: 8px; }
+.jp-c { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 700; }
+.jp-c span { display: inline-flex; align-items: center; gap: 6px; }
+.jp-c small { font-weight: 500; font-size: 11px; color: var(--tinta-2); }
+.picks { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 5px; }
+.pick { display: grid; justify-items: center; gap: 1px; padding: 5px 2px; border-radius: 10px; background: rgba(255,255,255,.75); font-size: 10px; color: var(--tinta-2); }
+.pick b { font-family: var(--titulo); font-weight: 800; font-size: 13px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.pick.yo { box-shadow: 0 0 0 1.5px var(--magenta); }
+.pick.p3 b { color: var(--magenta-tinta); }
+.pick.sin { opacity: .4; }
+.accesos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.acceso { border: 1px solid rgba(255,255,255,.9); background: var(--vidrio); box-shadow: var(--vidrio-sombra); border-radius: 18px; padding: 11px 12px; text-align: left; display: grid; gap: 2px; }
+.acceso b { font-weight: 700; font-size: 13px; }
+.acceso small { font-size: 11px; color: var(--tinta-2); }
+.adm { display: grid; gap: 2px; }
+.adm button { border: 0; background: none; text-align: left; padding: 10px 8px; font-size: 13px; font-weight: 600; border-top: 1px solid var(--linea); display: flex; justify-content: space-between; gap: 8px; }
+.adm button:first-child { border-top: 0; }
+.adm button span { font-weight: 400; color: var(--tinta-2); font-size: 12px; }
+.adm button.rojo { color: #B42318; }
+.hoja h4 { margin: 0; font-family: var(--titulo); font-weight: 800; font-size: 19px; letter-spacing: -.02em; }
+.hoja .rot { padding: 0; }
+.etq { font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-3); margin: 2px 0 -4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { border: 0; background: var(--velo); padding: 7px 11px; border-radius: 99px; font-size: 12.5px; font-weight: 600; color: var(--tinta-2); }
+.chips button[aria-pressed="true"] { background: var(--azul); color: #fff; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 99px; background: var(--velo); }
+.seg button { border: 0; background: none; padding: 8px 4px; border-radius: 99px; font-size: 12.5px; font-weight: 600; color: var(--tinta-2); }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+.nota-c { font-size: 11.5px; color: var(--tinta-2); margin: -4px 0 0; }
+.pasos { display: flex; gap: 5px; justify-content: center; }
+.pasos i { width: 22px; height: 4px; border-radius: 2px; background: var(--linea); }
+.pasos i.ya { background: var(--magenta); }
+.codigo-g { text-align: center; padding: 14px; border-radius: 18px; background: var(--velo); }
+.codigo-g b { display: block; font-family: var(--titulo); font-weight: 800; font-size: 30px; letter-spacing: .14em; }
+.codigo-g small { font-size: 11.5px; color: var(--tinta-2); }
+.plant { border: 1px solid var(--linea); background: #fff; border-radius: 18px; padding: 12px; text-align: left; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; width: 100%; }
+.plant[aria-pressed="true"] { border-color: var(--magenta); box-shadow: 0 0 0 1.5px var(--magenta); }
+.plant b { font-family: var(--titulo); font-weight: 800; font-size: 15px; letter-spacing: -.02em; }
+.plant small { grid-column: 2; font-size: 11.5px; color: var(--tinta-2); }
+.plant .sigla { grid-row: span 2; }
+.error { font-size: 12.5px; font-weight: 600; color: #B42318; margin: -4px 0 0; }
+.vista-g { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 16px; background: var(--velo); }
+.vista-g div { flex: 1; min-width: 0; }
+.vista-g b { display: block; font-weight: 700; font-size: 13.5px; }
+.vista-g small { font-size: 11.5px; color: var(--tinta-2); }
+.copiado { font-size: 11.5px; font-weight: 700; color: var(--verde); text-align: center; min-height: 16px; margin: -6px 0 0; }
+</style>
+
+<div class="pagina">
+  <p class="etapa">Etapa 4 · Pantalla 5 · 29 de noviembre de 2026</p>
+  <h1>Los <b>grupos</b></h1>
+  <p class="entrada">La segunda pestaña de la barra: tus grupos, lo que hay dentro de uno y cómo se crea. Tres variantes de cada pantalla. Las ligas, los equipos y los marcadores son los reales de LaLiga, Jornada 14; los grupos, sus miembros, los puntos y el pozo son de ejemplo. Un grupo es de una sola liga y un solo juego, y lo que llenas vale igual para tu país y para todos tus grupos.</p>
+  <ul class="indice">
+    <li><a href="#pestana">1 · La pestaña</a></li>
+    <li><a href="#dentro">2 · Dentro de un grupo</a></li>
+    <li><a href="#crear">3 · Crear y entrar</a></li>
+    <li><a href="#decidir">Qué decidir</a></li>
+  </ul>
+
+  <section class="seccion" id="pestana">
+    <h2>1 · La pestaña «Grupos»</h2>
+    <p>Cuatro grupos tuyos y una invitación pendiente. La pregunta es qué manda: la lista tal cual, la liga a la que pertenece cada grupo o lo que tienes pendiente. Cambia a «Sin grupos» para ver lo que encuentra quien llega por primera vez.</p>
+    <div class="conmutador" role="group" aria-label="Estado de la pestaña">
+      <button type="button" data-lleno="1" aria-pressed="true">Con grupos</button>
+      <button type="button" data-lleno="0" aria-pressed="false">Sin grupos</button>
+    </div>
+    <div class="tres">
+      <div class="var">
+        <div><div class="var-cab"><span class="var-letra">A</span><h3 class="var-nombre">Lista</h3></div>
+          <p class="var-idea">Las invitaciones arriba, tus grupos en filas como las ligas de Home y las tres puertas al pie.</p></div>
+        <div class="tel" id="g-a"></div>
+        <ul class="notas"><li>Se lee igual que Home: mismo ritmo, nada que aprender.</li><li>Caben muchos grupos por pantalla; el favorito sube al principio.</li><li class="menos">Las puertas para crear o entrar quedan al fondo cuando la lista crece.</li></ul>
+      </div>
+      <div class="var">
+        <div><div class="var-cab"><span class="var-letra">B</span><h3 class="var-nombre">Por liga</h3></div>
+          <p class="var-idea">Las puertas fijas arriba y los grupos reunidos bajo su liga, con el juego marcado en cada uno.</p></div>
+        <div class="tel" id="g-b"></div>
+        <ul class="notas"><li>Crear, entrar con código y explorar siempre a la vista.</li><li>Quien tiene varios grupos de la misma liga los compara de un vistazo.</li><li class="menos">Con uno o dos grupos, los encabezados de liga pesan más que el contenido.</li></ul>
+      </div>
+      <div class="var">
+        <div><div class="var-cab"><span class="var-letra">C</span><h3 class="var-nombre">Lo que te toca</h3></div>
+          <p class="var-idea">Primero los grupos donde tienes algo pendiente (una invitación, marcadores, tu equipo, el pozo); después, los que están al día.</p></div>
+        <div class="tel" id="g-c"></div>
+        <ul class="notas"><li>Responde a qué vine: lo pendiente arriba, igual que «lo urgente primero» de Home.</li><li>Cada tarjeta enseña el podio del grupo con sus Blobatar.</li><li class="menos">Los grupos cambian de lugar según el día; cuesta más encontrar uno fijo.</li><li class="menos">Las puertas van detrás de un botón «+».</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="dentro">
+    <h2>2 · Dentro de un grupo</h2>
+    <p>«Los del Jueves», ocho miembros, privado. Hay que acomodar la tabla, lo que puso cada quien en la jornada, los miembros y cómo invitar, el pozo y lo que puede hacer quien administra. La pregunta es qué se ve primero al entrar.</p>
+    <div class="conmutador" role="group" aria-label="Juego del grupo">
+      <button type="button" data-juego="q" aria-pressed="true">Quiniela</button>
+      <button type="button" data-juego="u" aria-pressed="false">Último en pie</button>
+    </div>
+    <div class="tres">
+      <div class="var">
+        <div><div class="var-cab"><span class="var-letra">A</span><h3 class="var-nombre">Pestañas</h3></div>
+          <p class="var-idea">La cabecera del grupo y tres pestañas: Tabla, Jornada y Miembros. El pozo va en una franja sobre ellas.</p></div>
+        <div class="tel" id="d-a"></div>
+        <ul class="notas"><li>La misma forma que una liga por dentro: quien ya usó una, ya sabe usar esta.</li><li>Cada cosa tiene su sitio; administrar vive junto a los miembros.</li><li class="menos">Lo que puso cada quien, que es lo que más se comenta en un grupo, queda a un toque.</li></ul>
+      </div>
+      <div class="var">
+        <div><div class="var-cab"><span class="var-letra">B</span><h3 class="var-nombre">La jornada primero</h3></div>
+          <p class="var-idea">Al entrar ves los partidos con lo que puso cada miembro; debajo, la tabla corta, el pozo y los miembros.</p></div>
+        <div class="tel" id="d-b"></div>
+        <ul class="notas"><li>Enseña lo que solo existe en un grupo: comparar tu marcador con el de tus amigos.</li><li>Todo en una columna, sin pestañas.</li><li class="menos">Antes de que empiecen los partidos casi todo son candados.</li><li class="menos">Con 100 miembros, cada partido necesita su propia hoja para ver a todos.</li></ul>
+      </div>
+      <div class="var">
+        <div><div class="var-cab"><span class="var-letra">C</span><h3 class="var-nombre">Podio y accesos</h3></div>
+          <p class="var-idea">El podio en grande y la tabla; la jornada, los miembros, el pozo y los ajustes se abren en hojas desde cuatro accesos.</p></div>
+        <div class="tel" id="d-c"></div>
+        <ul class="notas"><li>La pantalla principal queda limpia y el podio luce los Blobatar.</li><li>Los accesos dicen su estado sin abrirlos (cuántos llenaron, cuánto hay en el pozo).</li><li class="menos">Todo lo demás vive en hojas: más toques para lo de todos los días.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="crear">
+    <h2>3 · Crear un grupo y entrar con código</h2>
+    <p>Crear pide cuatro cosas: nombre, liga, juego y si es privado o público. Si es de Último en pie, también en qué jornada arranca, para que todos empiecen parejos. Al terminar, el código para compartir. El estado «Entrar con código» es el mismo en las tres variantes: prueba <code>JUEVES23</code>, <code>LLENO100</code> o cualquier otro.</p>
+    <div class="conmutador" role="group" aria-label="Paso">
+      <button type="button" data-paso3="form" aria-pressed="true">Crear</button>
+      <button type="button" data-paso3="listo" aria-pressed="false">Creado</button>
+      <button type="button" data-paso3="codigo" aria-pressed="false">Entrar con código</button>
+    </div>
+    <div class="tres">
+      <div class="var">
+        <div><div class="var-cab"><span class="var-letra">A</span><h3 class="var-nombre">Una hoja</h3></div>
+          <p class="var-idea">Todo en una hoja flotante, de arriba abajo, con un solo botón al final.</p></div>
+        <div class="tel" id="c-a"></div>
+        <ul class="notas"><li>Lo más rápido para quien ya sabe qué quiere: un grupo en diez segundos.</li><li>Se ve todo lo que se está decidiendo antes de confirmar.</li><li class="menos">Cinco decisiones juntas pueden abrumar a quien crea su primer grupo.</li></ul>
+      </div>
+      <div class="var">
+        <div><div class="var-cab"><span class="var-letra">B</span><h3 class="var-nombre">Por pasos</h3></div>
+          <p class="var-idea">Tres pasos: liga y juego, nombre y quién entra, y el código listo para compartir.</p></div>
+        <div class="tel" id="c-b"></div>
+        <ul class="notas"><li>Una decisión por pantalla, con espacio para explicar privado y público.</li><li>El arranque de Último en pie aparece solo cuando hace falta.</li><li class="menos">Más toques para lo mismo; quien crea varios grupos lo nota.</li></ul>
+      </div>
+      <div class="var">
+        <div><div class="var-cab"><span class="var-letra">C</span><h3 class="var-nombre">Plantillas</h3></div>
+          <p class="var-idea">Tres grupos ya armados según tus ligas; eliges uno y solo le pones nombre.</p></div>
+        <div class="tel" id="c-c"></div>
+        <ul class="notas"><li>Enseña qué se puede hacer con un grupo a quien no lo sabe.</li><li>Un toque y un nombre.</li><li class="menos">Quien quiere otra combinación tiene que desarmar la plantilla.</li><li class="menos">Las plantillas son una apuesta nuestra sobre lo que la gente quiere.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="decide" id="decidir">
+    <h2>Qué decidir</h2>
+    <ol>
+      <li><b>La pestaña:</b> A, B o C.</li>
+      <li><b>Dentro de un grupo:</b> A, B o C.</li>
+      <li><b>Crear:</b> A, B o C.</li>
+    </ol>
+    <p>Mi recomendación: pestaña A con las puertas de B arriba; por dentro A, abriendo en «Jornada» cuando hay partidos en juego; y crear con la hoja A. La lista es lo que ya se conoce de Home, las pestañas repiten la forma de una liga, y crear un grupo son cuatro datos que caben en una hoja.</p>
+    <h3 class="reglas-t">Reglas que faltan</h3>
+    <ol class="reglas">
+      <li><b>El pozo:</b> ¿entra en este primer corte o después? Hoy existen las tablas, pero no hay función para abrirlo, aportar ni repartir, y la moneda aún no se gana en ningún lado.</li>
+      <li><b>Si entra el pozo:</b> ¿es por temporada, por jornada o las dos? ¿Quién fija la cuota y el reparto? ¿Aportar es obligatorio para estar en la tabla o es aparte? ¿Qué pasa con lo aportado si alguien sale?</li>
+      <li><b>Quién invita:</b> ¿cualquier miembro puede compartir el código, o solo quien administra?</li>
+      <li><b>Grupos públicos:</b> ¿el nombre pasa por revisión antes de salir en el catálogo? ¿Qué ve quien aún no es miembro: la tabla completa o solo nombre, liga y cuántos son?</li>
+      <li><b>Cambios después de crear:</b> el nombre y público/privado se pueden cambiar. ¿La liga y el juego quedan fijos? Yo los dejaría fijos.</li>
+      <li><b>Sacar a alguien:</b> ¿puede volver a entrar con el código, o queda vetado de ese grupo?</li>
+      <li><b>Último en pie de grupo:</b> ¿quien entra con el grupo ya empezado juega como espectador, igual que en el país, o entra con las vidas que le quedarían?</li>
+      <li><b>Pronos en los grupos:</b> ¿entra solo a todos, lo invita quien administra o se puede quitar?</li>
+      <li><b>Imagen del grupo:</b> la base ya la prevé con revisión. ¿Entra ahora o después?</li>
+    </ol>
+  </section>
+</div>
+
+<script>
+/* De ejemplo: grupos, miembros, puntos y pozo. Reales: ligas, equipos y marcadores de LaLiga J14. */
+const GRUPOS = [
+  { id: "jue", n: "Los del Jueves", sig: "LJ", tono: "#EF3093", liga: "LaLiga", juego: "q", publico: false, miembros: 8, puesto: 3, lider: "andres_mty", cifra: 204, fav: true, toca: "Faltan 3 de 10", pozo: 350, podio: [1, 7, 2] },
+  { id: "sob", n: "Sobrevivientes GDL", sig: "SG", tono: "#E5484D", liga: "LaLiga", juego: "u", publico: false, miembros: 6, puesto: 2, lider: "lachiva_gdl", vidas: 4, fav: false, toca: "Elige equipo", desde: "J12", podio: [3, 2, 5] },
+  { id: "ofi", n: "Oficina Piso 4", sig: "O4", tono: "#1F86EA", liga: "Liga MX", juego: "q", publico: false, miembros: 23, puesto: 11, lider: "caro.lpz", cifra: 96, fav: false, podio: [4, 9, 6] },
+  { id: "nfl", n: "NFL México", sig: "NM", tono: "#0C0B12", liga: "NFL", juego: "q", publico: true, miembros: 87, puesto: 34, lider: "rulo_qro", cifra: 141, fav: false, podio: [10, 8, 11] },
+];
+const INVITA = { n: "Primos Robles", sig: "PR", tono: "#8E7CFF", de: "sofi_rmz", liga: "Liga MX", juego: "Quiniela", miembros: 5 };
+const MIEMBROS = [
+  { n: "andres_mty", adn: 1, t: 212, j: 9, v: 5, c: 0, pick: "ATM", ok: 1, admin: true }, { n: "sofi_rmz", adn: 7, t: 207, j: 8, v: 5, c: 1, pick: "RMA", ok: 0 },
+  { n: "brauliorobles23", adn: 2, t: 204, j: 4, v: 4, c: 0, yo: true, pick: null }, { n: "Pronos23", adn: 0, ia: true, t: 198, j: 4, v: 3, c: 0, pick: "BAR", cerrado: true },
+  { n: "lachiva_gdl", adn: 3, t: 193, j: 3, v: 3, c: 0, pick: "RAC", ok: 1 }, { n: "memo.ochoa13", adn: 5, t: 189, j: 5, v: 2, c: 0, pick: "RSO", cerrado: true },
+  { n: "caro.lpz", adn: 4, t: 184, j: 7, v: 0, c: 0, cayo: 13 }, { n: "dani_cdmx", adn: 6, t: 181, j: 2, v: 0, c: 1, cayo: 12, sinAporte: true },
+];
+const T = { LEV: ["#c8142f", "#000000"], RAC: ["#ffffff", "#3b6c1a"], RMA: ["#ffffff", "#1b4d3e"], ALA: ["#0000ff", "#ffc0cb"], DEP: ["#3366cc", "#000000"], BAR: ["#990000", "#fce38a"], ATM: ["#ca3624", "#000000"], RSO: ["#3366cc", "#000000"] };
+/* Lo que puso cada quien, en el orden de MIEMBROS. null: no llenó. */
+const JORNADA = [
+  { l: "LEV", v: "RAC", e: "final", gl: 1, gv: 3, picks: [[1, 3], [0, 2], [1, 2], [1, 1], [0, 2], [2, 1], [1, 3], null] },
+  { l: "RMA", v: "ALA", e: "vivo", gl: 0, gv: 1, min: "40'", picks: [[2, 0], [3, 1], [2, 0], [3, 0], [2, 1], [1, 1], [2, 0], [0, 1]] },
+  { l: "DEP", v: "BAR", e: "abierto", hora: "dom 09:15", picks: [[0, 2], [1, 3], [0, 3], [1, 3], null, [0, 2], null, null] },
+];
+const LIGAS = ["NFL", "Liga MX", "LaLiga", "Premier", "Serie A", "Champions"];
+const S = { lleno: true, juego: "q", pest: "tabla", hoja: null, paso3: "form", fLiga: "LaLiga", fJuego: "q", fPub: false, fDesde: "J15", fNombre: "", pasoB: 1, plant: null, codigo: "", copiado: "" };
+
+let serie = 0;
+const JERSEY = "M11 4L3.5 8l2.7 6.3 3.3-1.3V28h13V13l3.3 1.3L28.5 8 21 4c-.9 2.1-2.7 3.1-5 3.1S11.9 6.1 11 4z", MANGAS = "M3.5 8l2.7 6.3 3.3-1.3V8.2L11 4zM28.5 8l-2.7 6.3-3.3-1.3V8.2L21 4z";
+function prenda(ab, t = 18) { const id = "j" + serie++, [c1, c2] = T[ab];
+  return `<svg width="${t}" height="${t}" viewBox="0 0 32 32" aria-hidden="true" style="flex:none"><defs><clipPath id="${id}"><path d="${JERSEY}"/></clipPath></defs><g clip-path="url(#${id})"><rect width="32" height="32" fill="${c1}"/><path d="${MANGAS}" fill="${c2}"/></g><path d="${JERSEY}" fill="none" stroke="rgba(10,0,20,.28)" stroke-width="1"/></svg>`; }
+const TONOS = ["#D8FF5E", "#EF3093", "#5CB0FF", "#FFB23E", "#8E7CFF", "#3ED6A6", "#FF7A6B", "#1F86EA", "#F5D547", "#C56BFF", "#56C8E8", "#FF9BD0"];
+const SIL = ["M12 3.5c4.7 0 8 3 8 7.6 0 5.2-3.2 9.4-8 9.4s-8-4.2-8-9.4c0-4.6 3.3-7.6 8-7.6z", "M12 3c5 0 8.5 3.4 8.2 8.3-.3 4.9-3 9.2-8.2 9.2s-7.900-4.3-8.2-9.2C3.5 6.4 7 3 12 3z", "M12 4c4.4-.4 8.4 2.6 8.4 7.4 0 5-3.6 9.1-8.4 9.1s-8.4-4.1-8.4-9.1C3.6 6.6 7.6 3.6 12 4z"];
+function blob(adn, t = 24) {
+  if (adn === 0) return `<svg width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12.5" rx="5" fill="#D8FF5E" stroke="#0C0B12" stroke-width="1.3"/><circle cx="9" cy="13.5" r="1.5" fill="#0C0B12"/><circle cx="15" cy="13.5" r="1.5" fill="#0C0B12"/><path d="M12 7.5V5" stroke="#0C0B12" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="3.8" r="1.7" fill="#EF3093"/></svg>`;
+  return `<svg width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true"><path d="${SIL[adn % 3]}" fill="${TONOS[adn % TONOS.length]}" stroke="#0C0B12" stroke-width="1.3"/><circle cx="9.3" cy="11" r="1.35" fill="#0C0B12"/><circle cx="14.7" cy="11" r="1.35" fill="#0C0B12"/><path d="M9.8 14.8c1.3 1 3.1 1 4.4 0" fill="none" stroke="#0C0B12" stroke-width="1.3" stroke-linecap="round"/></svg>`; }
+const CORAZON = "M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z";
+function corazones(vidas, compradas = 0, t = 12) {
+  const perdidas = 5 + compradas - vidas, azules = Math.max(0, compradas - perdidas), rojas = 5 - Math.max(0, perdidas - compradas);
+  const uno = (lleno, tono) => `<svg width="${t}" height="${t}" viewBox="3 6 18 16"><path d="${CORAZON}" fill="${lleno ? tono : "#E4E1E8"}"/></svg>`;
+  let h = ""; for (let i = 0; i < 5; i++) h += uno(i < rojas, "#E5484D"); for (let i = 0; i < compradas; i++) h += uno(i < azules, "#1F86EA");
+  return `<span class="cora" role="img" aria-label="${vidas} vidas">${h}</span>`; }
+const chispa = (t = 22) => `<svg class="chispa" width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.4 6.3 6.6.5-5.100 4.200 1.700 6.500-5.600-3.700-5.600 3.700 1.700-6.500-5.100-4.200 6.600-.5z" fill="#F5B301" stroke="#8A5800" stroke-width="1.200" stroke-linejoin="round"/></svg>`;
+const sigla = (g, ch) => `<span class="sigla ${ch ? "ch" : ""}" style="background:${g.tono}" aria-hidden="true">${g.sig}</span>`;
+const ESTRELLA = `<svg viewBox="0 0 24 24"><path d="M12 3.500l2.600 5.500 6 .800-4.400 4.200 1.100 6-5.300-2.900-5.300 2.900 1.100-6L3.400 9.800l6-.800z"/></svg>`;
+const ICO = {
+  crear: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 8v8M8 12h8"/></svg>`,
+  codigo: `<svg viewBox="0 0 24 24"><rect x="3.500" y="7" width="17" height="10" rx="3"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>`,
+  explorar: `<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>`,
+};
+const COPIAR = `<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M4 16V6.500A2.500 2.500 0 0 1 6.500 4H16"/></svg>`;
+const EQUIS = `<button type="button" class="equis" aria-label="Volver a mis grupos"><svg viewBox="0 0 10 10"><path d="M1 1l8 8M9 1L1 9"/></svg></button>`;
+const NAV = `<div class="vidrio nav" aria-hidden="true">
+  <div class="pest"><svg viewBox="0 0 24 24"><rect x="2.500" y="5.500" width="19" height="14" rx="4.500" fill="#5F5C6B" opacity=".2"/><path d="M10 9.700v5.600c0 .5.560.8.980.520l4.200-2.800a.620.620 0 0 0 0-1.040l-4.200-2.800a.630.630 0 0 0-.980.520z" fill="#5F5C6B"/><circle cx="19.600" cy="5.200" r="2.400" fill="#EF3093"/></svg>En vivo</div>
+  <div class="pest activa"><svg viewBox="0 0 24 24"><circle cx="5" cy="6.500" r="2.100" fill="#1F86EA"/><rect x="9" y="4.900" width="12" height="3.200" rx="1.600" fill="#1F86EA"/><circle cx="5" cy="12" r="2.100" fill="#1F86EA"/><rect x="9" y="10.400" width="9" height="3.200" rx="1.600" fill="#1F86EA"/><circle cx="5" cy="17.500" r="2.100" fill="#1F86EA" opacity=".2"/><rect x="9" y="15.900" width="6" height="3.200" rx="1.600" fill="#1F86EA" opacity=".2"/></svg>Grupos</div>
+  <div class="pest centro"><span class="sello">23</span></div>
+  <div class="pest"><svg viewBox="0 0 24 24" fill="none"><rect x="4.500" y="8.500" width="15" height="10.500" rx="4.500" stroke="#5F5C6B" stroke-width="1.800"/><circle cx="9.500" cy="13.500" r="1.250" fill="#5F5C6B"/><circle cx="14.500" cy="13.500" r="1.250" fill="#5F5C6B"/><path d="M12 8.500V6" stroke="#5F5C6B" stroke-width="1.800" stroke-linecap="round"/><circle cx="12" cy="4.300" r="1.800" fill="#EF3093"/></svg>Pronos</div>
+  <div class="pest"><svg viewBox="0 0 24 24"><path d="M12 4c4.400 0 7.500 2.800 7.500 7.200 0 4.900-3 8.800-7.500 8.800s-7.500-3.900-7.500-8.800C4.500 6.800 7.600 4 12 4z" fill="#5F5C6B" opacity=".2"/><circle cx="9.500" cy="11.300" r="1.350" fill="#5F5C6B"/><circle cx="14.500" cy="11.300" r="1.350" fill="#5F5C6B"/><path d="M9.800 15c1.300 1.050 3.100 1.050 4.400 0" fill="none" stroke="#5F5C6B" stroke-width="1.800" stroke-linecap="round"/><circle cx="17.800" cy="5.800" r="1.700" fill="#EF3093"/></svg>Yo</div></div>`;
+const tel = (cuerpo, encima = "") => `<div class="pant">${cuerpo}</div>${NAV}${encima}`;
+const pild = (ops, act, dato) => `<div class="vidrio pildoras">${ops.map(([k, r]) => `<button type="button" aria-pressed="${k === act}" data-${dato}="${k}">${r}</button>`).join("")}</div>`;
+const juegoN = (j) => (j === "u" ? "Último en pie" : "Quiniela");
+const ord = (g) => GRUPOS.slice().sort((a, b) => (b.fav ? 1 : 0) - (a.fav ? 1 : 0));
+
+/* ── 1 · La pestaña ── */
+const puertas = (col, vacio) => `<div class="puertas ${col ? "col" : ""}">
+  <button type="button" class="puerta ${vacio ? "llena" : ""}">${ICO.crear}Crear grupo${col ? `<small>Tú eliges la liga y el juego</small>` : ""}</button>
+  <button type="button" class="puerta">${ICO.codigo}${col ? "Entrar con código" : "Código"}${col ? `<small>Ocho letras o números que te pasó un amigo</small>` : ""}</button>
+  <button type="button" class="puerta">${ICO.explorar}${col ? "Explorar grupos públicos" : "Explorar"}${col ? `<small>De las ligas que ya juegas</small>` : ""}</button></div>`;
+const invitacion = () => `<div class="vidrio invita"><div class="invita-f">${sigla(INVITA)}<div><b>${INVITA.n}</b><small>${INVITA.de} te invitó · ${INVITA.liga} · ${INVITA.juego} · ${INVITA.miembros} miembros</small></div></div><div class="dos-b"><button type="button" class="boton ch">Entrar</button><button type="button" class="boton sec ch">Rechazar</button></div></div>`;
+const marcas = (g) => `<div class="marcas">${g.juego === "u" && g.vidas != null ? corazones(g.vidas, 0, 12) : ""}${g.toca ? `<span class="marca toca">${g.toca}</span>` : ""}${g.pozo ? `<span class="marca pozo">Pozo ${g.pozo}</span>` : ""}${g.juego === "u" ? `<span class="marca uep">Último en pie</span>` : ""}${g.publico ? `<span class="marca">Público</span>` : ""}</div>`;
+const fila = (g, conLiga = true) => `<div class="vidrio gf">${sigla(g)}<div><b>${g.n}</b><small>${conLiga ? `${g.liga} · ` : ""}${g.miembros} miembros · va primero ${g.lider}</small>${marcas(g)}</div>
+  <div class="der">${g.juego === "u" ? "" : `<span class="num">${g.cifra}</span>`}${g.puesto}.º de ${g.miembros}<br><button type="button" class="estrella" data-fav="${g.id}" aria-pressed="${g.fav}" aria-label="Grupo favorito: ${g.n}">${ESTRELLA}</button></div></div>`;
+function pestA() {
+  if (!S.lleno) return tel(`<div class="titulo-p"><h3>Grupos</h3></div><div class="vacio-t"><b>Juega contra quien conoces</b><p>Un grupo tiene su propia tabla. Lo que llenas en tu liga cuenta igual aquí.</p></div>${puertas(true, true)}`);
+  return tel(`<div class="titulo-p"><h3>Grupos</h3></div>${invitacion()}${ord().map((g) => fila(g)).join("")}${puertas()}`);
+}
+function pestB() {
+  const arriba = `<div class="titulo-p"><h3>Grupos</h3></div>${puertas(false, !S.lleno)}`;
+  if (!S.lleno) return tel(arriba + `<div class="rot"><span><b>Públicos de tus ligas</b></span><span>entra con un toque</span></div>` +
+    [{ n: "NFL México", sig: "NM", tono: "#0C0B12", d: "NFL · Quiniela · 87 de 100" }, { n: "Liga MX Total", sig: "LT", tono: "#18A058", d: "Liga MX · Quiniela · 64 de 100" }, { n: "Último en pie MX", sig: "UP", tono: "#E5484D", d: "NFL · Último en pie · 41 de 100" }]
+      .map((g) => `<div class="vidrio gf">${sigla(g)}<div><b>${g.n}</b><small>${g.d}</small></div><button type="button" class="boton ch" style="width:auto;padding:8px 14px">Entrar</button></div>`).join(""));
+  const ligas = [...new Set(GRUPOS.map((g) => g.liga))];
+  return tel(arriba + invitacion() + ligas.map((l) => `<div class="rot"><span><b>${l}</b></span><span>${GRUPOS.filter((g) => g.liga === l).length} ${GRUPOS.filter((g) => g.liga === l).length === 1 ? "grupo" : "grupos"}</span></div>${ord().filter((g) => g.liga === l).map((g) => fila(g, false)).join("")}`).join(""));
+}
+function pestC() {
+  const cab = `<div class="titulo-p"><h3>Grupos</h3><button type="button" class="mas" aria-label="Crear o entrar a un grupo">+</button></div>`;
+  if (!S.lleno) return tel(cab + `<div class="vacio-t"><b>Aún no estás en ningún grupo</b><p>Crea el tuyo o escribe el código que te pasaron.</p></div><button type="button" class="boton">Crear grupo</button>
+    <div class="vidrio" style="padding:12px;border-radius:20px;display:grid;gap:8px"><label class="etq" for="vacio-c">¿Tienes un código?</label><input class="campo codigo" id="vacio-c" maxlength="8" placeholder="········" autocomplete="off"><button type="button" class="boton sec ch">Entrar</button></div>
+    <button type="button" class="boton sec">Explorar grupos públicos</button>`);
+  const tarjeta = (g) => `<div class="tarjeta"><div class="tarjeta-c">${sigla(g)}<div><b>${g.n}</b><small>${g.liga} · ${juegoN(g.juego)} · ${g.puesto}.º de ${g.miembros}</small></div><button type="button" class="estrella" data-fav="${g.id}" aria-pressed="${g.fav}" aria-label="Grupo favorito: ${g.n}">${ESTRELLA}</button></div>
+    ${marcas({ ...g, publico: false })}<div class="minipodio"><span>${g.podio.map((a) => blob(a, 20)).join("")}</span>va primero ${g.lider}<b>${g.juego === "u" ? `${g.vidas} vidas` : `${g.cifra} pts`}</b></div></div>`;
+  const toca = ord().filter((g) => g.toca), aldia = ord().filter((g) => !g.toca);
+  return tel(cab + `<div class="rot"><span><b>Te toca</b> · ${toca.length + 1}</span></div>${invitacion()}${toca.map(tarjeta).join("")}<div class="rot"><span><b>Al día</b> · ${aldia.length}</span></div>${aldia.map((g) => fila(g)).join("")}`);
+}
+
+/* ── 2 · Dentro de un grupo ── */
+const G = () => (S.juego === "u" ? { ...GRUPOS[1], n: "Sobrevivientes GDL", codigo: "SOBRE5GD", miembros: 8 } : { ...GRUPOS[0], codigo: "JUEVES23" });
+const orden = () => MIEMBROS.slice().sort((a, b) => (S.juego === "u" ? b.v - a.v || b.t - a.t : b.t - a.t)).map((m, i) => ({ ...m, p: i + 1 }));
+function cabGrupo() { const g = G();
+  return `<div class="vidrio gcab">${sigla(g)}<div><h3>${g.n}</h3><small>${g.liga} · ${juegoN(S.juego)}${S.juego === "u" ? " · arrancó en la J12" : ""} · 8 miembros · privado</small><br>
+    <button type="button" class="codigo-chip" data-copiar="${g.codigo}" aria-label="Copiar el código ${g.codigo}">${g.codigo}${COPIAR}</button> <span class="copiado" style="display:inline">${S.copiado === g.codigo ? "Copiado" : ""}</span></div>${EQUIS}</div>`; }
+const pozo = () => (S.juego === "u" ? "" : `<div class="pozo">${chispa()}<div><b>350 Chispas en el pozo</b>Cuota de 50 · 7 de 8 aportaron · 60 / 30 / 10 al podio</div></div>`);
+function eleccion(m) {
+  if (m.v === 0) return `<span class="elec oc">cayó J${m.cayo}</span>`;
+  if (!m.pick) return `<span class="elec oc">sin elegir</span>`;
+  if (m.cerrado && !m.yo) return `<span class="elec oc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>dom</span>`;
+  return `<span class="elec">${prenda(m.pick, 15)}${m.pick}${m.ok != null ? `<i style="background:${m.ok ? "var(--verde)" : "var(--rojo)"}"></i>` : ""}</span>`;
+}
+function tabla(max) {
+  const o = orden(), lista = max ? o.slice(0, max) : o;
+  if (S.juego === "u") return `<div class="vidrio lista">${lista.map((m) => `<div class="mfila ${m.yo ? "yo" : ""}" style="${m.v === 0 ? "opacity:.55" : ""}"><span class="p">${m.p}</span>${blob(m.adn, 24)}<span class="n">${m.n}${m.ia ? `<span class="ia">IA</span>` : ""}</span><span>${eleccion(m)}${corazones(m.v, m.c)}</span></div>`).join("")}</div>`;
+  return `<div class="vidrio lista"><div class="t-fila t-cab"><span></span><span></span><span>8 miembros</span><span>J14</span><span>Total</span></div>${lista.map((m) => `<div class="t-fila ${m.yo ? "yo" : ""}"><span class="p">${m.p}</span>${blob(m.adn, 24)}<span class="n">${m.n}${m.ia ? `<span class="ia">IA</span>` : ""}</span><span class="j">${m.j}</span><span class="t num">${m.t}</span></div>`).join("")}</div>`;
+}
+function podio() { const o = orden(), cifra = (m) => (S.juego === "u" ? corazones(m.v, m.c, 11) : `<span class="num">${m.t}</span>`);
+  const lugar = (m, cls) => `<div class="vidrio ${cls}"><span class="medalla">${m.p}</span>${blob(m.adn, cls ? 46 : 36)}<b>${m.n}</b>${cifra(m)}</div>`;
+  return `<div class="podio">${lugar(o[1], "")}${lugar(o[0], "uno")}${lugar(o[2], "")}</div>`; }
+function pts(pk, p) { if (!pk || p.gl == null) return null; return (pk[0] === p.gl ? 1 : 0) + (pk[1] === p.gv ? 1 : 0) + (Math.sign(pk[0] - pk[1]) === Math.sign(p.gl - p.gv) ? 1 : 0); }
+function jornada() {
+  if (S.juego === "u") { const o = orden();
+    return `<div class="rot"><span><b>Jornada 14</b></span><span>la elección se ve al empezar su partido</span></div><div class="vidrio lista">${o.filter((m) => m.v > 0).map((m) => `<div class="mfila ${m.yo ? "yo" : ""}"><span class="p"></span>${blob(m.adn, 24)}<span class="n">${m.n}</span><span>${eleccion(m)}</span></div>`).join("")}</div>`; }
+  return `<div class="rot"><span><b>Jornada 14</b></span><span>lo ajeno se ve al empezar el partido</span></div>` + JORNADA.map((p) => {
+    const cab = `<div class="jp-c"><span>${prenda(p.l)}${p.l} ${p.e === "abierto" ? "–" : `${p.gl}–${p.gv}`} ${p.v}${prenda(p.v)}</span>${p.e === "vivo" ? `<span class="late"><i></i>${p.min}</span>` : p.e === "final" ? `<small>Final</small>` : `<small>${p.hora}</small>`}</div>`;
+    if (p.e === "abierto") { const n = p.picks.filter(Boolean).length;
+      return `<div class="vidrio jp">${cab}<div class="minipodio"><span>${MIEMBROS.map((m, i) => `<span style="opacity:${p.picks[i] ? 1 : .25}">${blob(m.adn, 20)}</span>`).join("")}</span><b>${n} de 8 llenaron</b></div></div>`; }
+    return `<div class="vidrio jp">${cab}<div class="picks">${MIEMBROS.map((m, i) => { const pk = p.picks[i], q = pts(pk, p);
+      return `<div class="pick ${m.yo ? "yo" : ""} ${q === 3 ? "p3" : ""} ${pk ? "" : "sin"}">${blob(m.adn, 18)}<b>${pk ? `${pk[0]}–${pk[1]}` : "–"}</b>${pk ? `+${q}` : "sin"}</div>`; }).join("")}</div></div>`; }).join("");
+}
+function miembros() {
+  return `<div class="rot"><span><b>Miembros</b> · 8 de 100</span></div><div class="vidrio lista">${MIEMBROS.map((m) => `<div class="mfila ${m.yo ? "yo" : ""}"><span class="p"></span>${blob(m.adn, 24)}<span class="n">${m.n}${m.ia ? `<span class="ia">IA</span>` : ""}</span><span class="x">${m.admin ? "administra" : S.juego === "q" && m.sinAporte ? "sin aportar" : ""}</span></div>`).join("")}</div>
+    <button type="button" class="boton" data-copiar="${G().codigo}">Invitar con el código ${G().codigo}</button><p class="copiado">${S.copiado === G().codigo ? "Código copiado" : ""}</p>`;
+}
+const administrar = () => `<div class="rot"><span><b>Administrar</b></span><span>solo quien administra</span></div><div class="vidrio lista adm"><button type="button">Cambiar el nombre<span>${G().n}</span></button><button type="button">Quién puede entrar<span>Privado, con código</span></button><button type="button">Sacar a un miembro<span></span></button></div><button type="button" class="boton sec" style="color:#B42318">Salir del grupo</button>`;
+function dentroA() {
+  const cuerpo = S.pest === "jornada" ? jornada() : S.pest === "miembros" ? miembros() + administrar() : tabla();
+  return tel(cabGrupo() + pozo() + pild([["tabla", "Tabla"], ["jornada", "Jornada"], ["miembros", "Miembros"]], S.pest, "pest") + cuerpo);
+}
+function dentroB() {
+  return tel(cabGrupo() + jornada() + `<div class="rot"><span><b>Tabla</b></span><span>los 5 primeros</span></div>` + tabla(5) + pozo() + miembros() + administrar());
+}
+function dentroC() {
+  const lleno = JORNADA[2].picks.filter(Boolean).length;
+  const accesos = `<div class="accesos">
+    <button type="button" class="acceso" data-hoja="jornada"><b>Jornada 14</b><small>${S.juego === "u" ? "6 en pie · 4 eligieron" : `1 en juego · ${lleno} de 8 llenaron el siguiente`}</small></button>
+    <button type="button" class="acceso" data-hoja="miembros"><b>Miembros</b><small>8 de 100 · invitar</small></button>
+    ${S.juego === "q" ? `<button type="button" class="acceso" data-hoja="pozo"><b>Pozo</b><small>350 Chispas · 7 de 8</small></button>` : `<button type="button" class="acceso" data-hoja="reglas"><b>Arranque</b><small>Jornada 12 · 5 vidas</small></button>`}
+    <button type="button" class="acceso" data-hoja="ajustes"><b>Ajustes</b><small>Nombre, entrada, salir</small></button></div>`;
+  const h = { jornada: jornada, miembros: miembros, ajustes: administrar,
+    pozo: () => `<h4>Pozo de la temporada</h4>${pozo()}<div class="rot"><span><b>Reparto al cierre</b></span></div><div class="vidrio lista">${[["1.º", "60 %", 210], ["2.º", "30 %", 105], ["3.º", "10 %", 35]].map(([a, b, c]) => `<div class="mfila"><span class="p">${a}</span><span></span><span class="n">${b}</span><span class="num">${c}</span></div>`).join("")}</div><p class="nota-c">Solo con Chispas, la moneda que se gana jugando.</p>`,
+    reglas: () => `<h4>Cómo se juega este grupo</h4><p class="nota-c" style="margin:0">Arrancó en la Jornada 12: todos empezaron con 5 vidas y todos los equipos disponibles, sin importar cómo vayan en la tabla del país.</p>` }[S.hoja];
+  return tel(cabGrupo() + podio() + tabla().replace('<div class="vidrio lista">', '<div class="vidrio lista">') + accesos, h ? `<div class="cortina"></div><div class="hoja" role="dialog" aria-label="Detalle del grupo"><div class="asa"></div>${h()}<button type="button" class="boton sec" data-hoja="">Cerrar</button></div>` : "");
+}
+
+/* ── 3 · Crear y entrar ── */
+const fondo3 = () => `<div class="pant" aria-hidden="true"><div class="titulo-p"><h3>Grupos</h3></div>${fila(GRUPOS[0])}${fila(GRUPOS[2])}</div>${NAV}<div class="cortina"></div>`;
+const hoja3 = (c) => fondo3() + `<div class="hoja" role="dialog" aria-label="Crear o entrar a un grupo"><div class="asa"></div>${c}</div>`;
+const fLiga = () => `<p class="etq">Liga</p><div class="chips">${LIGAS.map((l) => `<button type="button" data-fliga="${l}" aria-pressed="${S.fLiga === l}">${l}</button>`).join("")}</div>`;
+const conUep = () => S.fLiga !== "Champions";
+const fJuego = () => `<p class="etq">Juego</p><div class="seg"><button type="button" data-fjuego="q" aria-pressed="${S.fJuego === "q" || !conUep()}">Quiniela</button><button type="button" data-fjuego="u" aria-pressed="${S.fJuego === "u" && conUep()}" ${conUep() ? "" : "disabled style=\"opacity:.4\""}>Último en pie</button></div>${conUep() ? "" : `<p class="nota-c">La Champions no tiene Último en pie.</p>`}`;
+const fDesde = () => (S.fJuego === "u" && conUep() ? `<p class="etq">Arranca en</p><div class="chips">${["J15", "J16", "J17", "J20"].map((j) => `<button type="button" data-fdesde="${j}" aria-pressed="${S.fDesde === j}">${j === "J15" ? "J15 · la siguiente" : j}</button>`).join("")}</div><p class="nota-c">Todos empiezan ahí con 5 vidas y todos los equipos.</p>` : "");
+const fPub = () => `<p class="etq">Quién entra</p><div class="seg"><button type="button" data-fpub="0" aria-pressed="${!S.fPub}">Privado</button><button type="button" data-fpub="1" aria-pressed="${S.fPub}">Público</button></div><p class="nota-c">${S.fPub ? "Aparece en el catálogo y entra quien quiera, hasta 100." : "Solo con el código o con tu invitación, hasta 100."}</p>`;
+const fNombre = (id) => `<label class="etq" for="${id}">Nombre</label><input class="campo" id="${id}" data-nombre="1" maxlength="40" placeholder="De 3 a 40 letras" value="${S.fNombre.replace(/"/g, "&quot;")}" autocomplete="off">`;
+const nombreOk = () => S.fNombre.trim().length >= 3;
+const listo = () => hoja3(`<h4>${S.fNombre.trim() || "Los del Jueves"}</h4><p class="nota-c" style="margin:0">${S.fLiga} · ${juegoN(conUep() ? S.fJuego : "q")}${S.fJuego === "u" && conUep() ? ` · arranca en la ${S.fDesde}` : ""} · ${S.fPub ? "público" : "privado"}</p>
+  <div class="codigo-g"><small>Código del grupo</small><b>JUEVES23</b></div><button type="button" class="boton" data-copiar="listo">Compartir el código</button><p class="copiado">${S.copiado === "listo" ? "Código copiado" : ""}</p><button type="button" class="boton sec">Ir al grupo</button>`);
+function codigo() {
+  const c = S.codigo.trim().toUpperCase();
+  let abajo = `<button type="button" class="boton" ${c.length === 8 ? "" : "disabled style=\"opacity:.4\""}>Buscar</button>`;
+  if (c.length === 8) {
+    if (c === "JUEVES23") abajo = `<div class="vista-g">${sigla(GRUPOS[0])}<div><b>Los del Jueves</b><small>LaLiga · Quiniela · 8 de 100 · administra andres_mty</small></div></div><p class="nota-c">Al entrar se agrega LaLiga a tus ligas.</p><button type="button" class="boton">Entrar al grupo</button>`;
+    else if (c === "LLENO100") abajo = `<div class="vista-g">${sigla(GRUPOS[3])}<div><b>NFL México</b><small>NFL · Quiniela · 100 de 100</small></div></div><p class="error">El grupo está lleno: ya tiene 100 miembros.</p>`;
+    else abajo = `<p class="error">Ningún grupo tiene ese código. Revisa las ocho letras y números.</p>`;
+  }
+  return hoja3(`<h4>Entrar con código</h4><label class="etq" for="cod-${serie}">Código de 8 letras o números</label><input class="campo codigo" id="cod-${serie++}" data-codigo="1" maxlength="8" value="${c}" placeholder="········" autocomplete="off">${abajo}`);
+}
+function crearA() {
+  if (S.paso3 === "listo") return listo(); if (S.paso3 === "codigo") return codigo();
+  return hoja3(`<h4>Crear grupo</h4>${fNombre("n-a")}${fLiga()}${fJuego()}${fDesde()}${fPub()}<button type="button" class="boton" data-paso3="listo" ${nombreOk() ? "" : "disabled style=\"opacity:.4\""}>Crear grupo</button>`);
+}
+function crearB() {
+  if (S.paso3 === "listo") return listo(); if (S.paso3 === "codigo") return codigo();
+  const puntos = `<div class="pasos"><i class="ya"></i><i class="${S.pasoB > 1 ? "ya" : ""}"></i><i></i></div>`;
+  if (S.pasoB === 1) return hoja3(`${puntos}<h4>¿De qué liga y qué juego?</h4>${fLiga()}${fJuego()}${fDesde()}<button type="button" class="boton" data-pasob="2">Siguiente</button>`);
+  return hoja3(`${puntos}<h4>Ponle nombre</h4>${fNombre("n-b")}${fPub()}<div class="dos-b"><button type="button" class="boton sec" data-pasob="1">Atrás</button><button type="button" class="boton" data-paso3="listo" ${nombreOk() ? "" : "disabled style=\"opacity:.4\""}>Crear grupo</button></div>`);
+}
+const PLANT = [
+  { k: "amigos", n: "Quiniela con amigos", d: "LaLiga · privado, con código", sig: "Q", tono: "#EF3093", liga: "LaLiga", juego: "q", pub: false },
+  { k: "uep", n: "Último en pie desde la J15", d: "LaLiga · privado · todos con 5 vidas", sig: "U", tono: "#E5484D", liga: "LaLiga", juego: "u", pub: false },
+  { k: "publico", n: "Grupo público de la NFL", d: "NFL · Quiniela · entra quien quiera", sig: "P", tono: "#0C0B12", liga: "NFL", juego: "q", pub: true },
+];
+function crearC() {
+  if (S.paso3 === "listo") return listo(); if (S.paso3 === "codigo") return codigo();
+  return hoja3(`<h4>Crear grupo</h4>${PLANT.map((p) => `<button type="button" class="plant" data-plant="${p.k}" aria-pressed="${S.plant === p.k}"><span class="sigla" style="background:${p.tono}">${p.sig}</span><b>${p.n}</b><small>${p.d}</small></button>`).join("")}
+    ${S.plant ? fNombre("n-c") + `<button type="button" class="boton" data-paso3="listo" ${nombreOk() ? "" : "disabled style=\"opacity:.4\""}>Crear grupo</button>` : ""}<button type="button" class="boton sec">Armarlo desde cero</button>`);
+}
+
+/* ── Pintar y escuchar ── */
+const VISTAS = { "g-a": pestA, "g-b": pestB, "g-c": pestC, "d-a": dentroA, "d-b": dentroB, "d-c": dentroC, "c-a": crearA, "c-b": crearB, "c-c": crearC };
+function pintar(solo) {
+  const foco = document.activeElement, fid = foco?.id, pos = foco?.selectionStart;
+  for (const [id, f] of Object.entries(VISTAS)) {
+    if (solo && !id.startsWith(solo)) continue;
+    const el = document.getElementById(id), a = el.querySelector(".pant")?.scrollTop ?? 0, h = el.querySelector(".hoja")?.scrollTop ?? 0;
+    el.innerHTML = f();
+    el.querySelector(".pant").scrollTop = a; if (el.querySelector(".hoja")) el.querySelector(".hoja").scrollTop = h;
+  }
+  if (fid && document.getElementById(fid)) { const n = document.getElementById(fid); n.focus(); try { n.setSelectionRange(pos, pos); } catch {} }
+  const marca = (dato, v) => document.querySelectorAll(`.conmutador [data-${dato}]`).forEach((b) => b.setAttribute("aria-pressed", b.dataset[dato] === v));
+  marca("lleno", S.lleno ? "1" : "0"); marca("juego", S.juego); marca("paso3", S.paso3);
+}
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.lleno != null) S.lleno = d.lleno === "1";
+  else if (d.juego) { S.juego = d.juego; S.hoja = null; }
+  else if (d.pest) S.pest = d.pest;
+  else if (d.hoja != null) S.hoja = d.hoja || null;
+  else if (d.fav) { const g = GRUPOS.find((x) => x.id === d.fav); g.fav = !g.fav; }
+  else if (d.copiar) { S.copiado = d.copiar; navigator.clipboard?.writeText(d.copiar === "listo" ? "JUEVES23" : d.copiar).catch(() => {}); }
+  else if (d.paso3) { S.paso3 = d.paso3; S.pasoB = 1; S.copiado = ""; }
+  else if (d.pasob) S.pasoB = Number(d.pasob);
+  else if (d.fliga) S.fLiga = d.fliga;
+  else if (d.fjuego) S.fJuego = d.fjuego;
+  else if (d.fdesde) S.fDesde = d.fdesde;
+  else if (d.fpub != null) S.fPub = d.fpub === "1";
+  else if (d.plant) { const p = PLANT.find((x) => x.k === d.plant); S.plant = p.k; S.fLiga = p.liga; S.fJuego = p.juego; S.fPub = p.pub; }
+  else return;
+  pintar();
+});
+document.addEventListener("input", (ev) => {
+  const d = ev.target.dataset;
+  if (d.nombre) { S.fNombre = ev.target.value; pintar("c-"); }
+  else if (d.codigo) { S.codigo = ev.target.value; pintar("c-"); }
+});
+pintar();
+</script>
