@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useFavorito, useMisGrupos } from "@/grupos/datos";
 import { CrearGrupo, EntrarConCodigo, Explorar, ListaPublicos } from "@/grupos/Hojas";
 import { FilaGrupo, Puertas } from "@/grupos/Piezas";
+import { AvisosExpulsion } from "@/grupos/Sacar";
 import { color, fuente } from "@/tema";
 import { t } from "@/textos";
 import { Luces } from "@/ui/Luces";
@@ -36,6 +37,7 @@ export default function Grupos() {
       >
         <View style={e.columna}>
           <Text style={e.titulo}>{t.nav.grupos}</Text>
+          <AvisosExpulsion />
           <Puertas alCrear={() => setHoja("crear")} alCodigo={() => setHoja("codigo")} alExplorar={() => setHoja("explorar")} llena={vacio} />
           {grupos.isPending ? <ActivityIndicator color={color.magenta} style={{ marginTop: 30 }} />
             : vacio ? (

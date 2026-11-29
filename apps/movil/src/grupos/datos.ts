@@ -11,12 +11,17 @@ export type MiGrupo = {
   miembros: number; puesto: number | null; puntos: number | null; vidas: number | null; oficial: boolean; lider: string | null; pendientes: number;
 };
 export type GrupoPublico = { id: string; nombre: string; liga: string; liga_clave: string; modalidad: Juego; miembros: number };
-export type VistaGrupo = { id: string; nombre: string; liga: string; liga_clave: string; modalidad: Juego; miembros: number; admin: string; ya_soy: boolean; juego_la_liga: boolean };
-export type Miembro = { usuario: string; es_ia: boolean; semilla: number | null; es_admin: boolean; soy_yo: boolean };
+export type VistaGrupo = { id: string; nombre: string; liga: string; liga_clave: string; modalidad: Juego; miembros: number; admin: string; ya_soy: boolean; vetado: boolean; juego_la_liga: boolean };
+/** `protegido` e `inactivo` solo llegan a quien administra: son los candados para sacar a alguien. */
+export type Miembro = { usuario: string; es_ia: boolean; semilla: number | null; es_admin: boolean; soy_yo: boolean; protegido: boolean | null; inactivo: boolean | null };
+export type Motivo = "sin_invitacion" | "cuenta_falsa" | "conducta" | "inactivo";
+export const MOTIVOS: Motivo[] = ["sin_invitacion", "cuenta_falsa", "conducta", "inactivo"];
+export type Movimiento = { usuario: string; por: string | null; motivo: Motivo; fecha: string; vetado: boolean };
+export type Expulsion = { id: number; grupo: string; por: string | null; motivo: Motivo; creado_en: string; reclamado: boolean; levantado: boolean };
 export type Grupo = {
   id: string; nombre: string; liga: string; liga_clave: string; deporte: string; modalidad: Juego; publico: boolean; con_ia: boolean;
   soy_miembro: boolean; soy_admin: boolean; favorito: boolean; codigo: string | null;
-  arranca: { id: number; numero: number; nombre: string } | null; en_curso: number | null; jornadas: JornadaCorta[]; miembros: Miembro[];
+  arranca: { id: number; numero: number; nombre: string } | null; en_curso: number | null; jornadas: JornadaCorta[]; miembros: Miembro[]; movimientos: Movimiento[];
 };
 export type FilaTablaGrupo = { usuario: string; es_ia: boolean; semilla: number | null; soy_yo: boolean; total: number; exactos: number; por_jornada: Record<string, [number, number]> };
 export type TablaGrupo = { jornadas: { id: number; numero: number; nombre: string; terminada: boolean }[]; filas: FilaTablaGrupo[] };
@@ -40,6 +45,7 @@ async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
 
 export const useMisGrupos = () => useQuery({ queryKey: ["grupos", "mios"], refetchInterval: 60_000, queryFn: async () => (await rpc<MiGrupo[] | null>("mis_grupos")) ?? [] });
 export const useGruposPublicos = (activa: boolean) => useQuery({ queryKey: ["grupos", "publicos"], enabled: activa, queryFn: async () => (await rpc<GrupoPublico[] | null>("grupos_publicos")) ?? [] });
+export const useMisExpulsiones = () => useQuery({ queryKey: ["grupos", "expulsiones"], queryFn: async () => (await rpc<Expulsion[] | null>("mis_expulsiones")) ?? [] });
 export const useGrupo = (id: string) => useQuery({ queryKey: ["grupo", id], queryFn: () => rpc<Grupo | null>("grupo_abierto", { p_grupo: id }) });
 export const useGrupoTabla = (id: string, activa: boolean) => useQuery({ queryKey: ["grupo", id, "tabla"], enabled: activa, refetchInterval: 60_000, queryFn: () => rpc<TablaGrupo | null>("grupo_tabla", { p_grupo: id }) });
 export const useGrupoJornada = (id: string, jornada: number | null, activa: boolean) =>
@@ -81,6 +87,11 @@ export const useSalir = () => useEscritura((grupo: string) => rpc<null>("salir_d
 export const useEditarGrupo = () => useEscritura((v: { grupo: string; nombre?: string; publico?: boolean; conIa?: boolean }) =>
   rpc<null>("editar_grupo", { p_grupo: v.grupo, p_nombre: v.nombre ?? null, p_publico: v.publico ?? null, p_con_ia: v.conIa ?? null }));
 export const useFavorito = () => useEscritura((v: { grupo: string; favorito: boolean }) => rpc<null>("marcar_favorito", { p_grupo: v.grupo, p_favorito: v.favorito }));
+
+export const useSacar = () => useEscritura((v: { grupo: string; usuario: string; motivo: Motivo }) => rpc<null>("sacar_de_grupo", { p_grupo: v.grupo, p_usuario: v.usuario, p_motivo: v.motivo }));
+export const useReadmitir = () => useEscritura((v: { grupo: string; usuario: string }) => rpc<null>("readmitir_en_grupo", { p_grupo: v.grupo, p_usuario: v.usuario }));
+export const useReclamar = () => useEscritura((v: { id: number; detalle: string }) => rpc<null>("reclamar_expulsion", { p_id: v.id, p_detalle: v.detalle || null }));
+export const useDescartar = () => useEscritura((id: number) => rpc<null>("descartar_expulsion", { p_id: id }));
 
 /** Pasar el código: la hoja de compartir del teléfono; en la web, al portapapeles. true si se copió. */
 export async function compartir(texto: string): Promise<boolean> {

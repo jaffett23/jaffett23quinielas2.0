@@ -266,8 +266,37 @@ código (uno que no existe y uno bueno), tabla de temporada, jornada en juego y 
 podio, miembros, crear un Último en pie por pasos y administrar.
 
 Pendiente:
-- **Sacar a un miembro**: Braulio pidió definir en qué casos y por qué, para que no se use
-  con motivos egoístas. Propuesta entregada; sin decidir. Hoy no hay función para sacar.
+- ~~Sacar a un miembro~~: hecho, abajo.
 - El pozo y la imagen del grupo: después. Las invitaciones a una persona: cuando existan los amigos.
 - Revisión del nombre de un grupo público antes de salir en el catálogo: sin decidir; hoy sale directo.
 - Si un grupo de Último en pie dura más jornadas que equipos hay, el reinicio de equipos del grupo no está resuelto.
+
+## Sacar a un miembro, con candados (validado e implementado el 29 de noviembre de 2026)
+
+Braulio pidió que quien administra no pueda sacar a nadie sin motivo ni por conveniencia
+propia, y aprobó seis candados. Los seis los pone Postgres (migración 018), no la pantalla:
+
+| # | Candado | Cómo se cumple |
+|---|---|---|
+| 1 | Motivo obligatorio, uno de cuatro | `sacar_de_grupo(p_grupo, p_usuario, p_motivo)`: sin invitación, cuenta falsa o duplicada, conducta ofensiva, inactivo. Otro texto → `motivo_invalido` |
+| 2 | A la vista de todo el grupo | `grupo_abierto.movimientos`: quién sacó a quién, el motivo y la fecha. Solo lo ven los miembros |
+| 3 | El podio está protegido | Quiniela: tener puntos y estar en los tres primeros. Último en pie: oficial, vivo, en los tres primeros y con una jornada del grupo ya cerrada. → `en_podio` |
+| 4 | «Inactivo» se comprueba solo | Las dos últimas jornadas completas, las dos empezadas después de que entró, sin un solo marcador (o sin elegir equipo). → `no_inactivo` |
+| 5 | El expulsado puede reclamar | Aviso en la pestaña Grupos con «Reclamar»: escribe en `reportes` (`expulsion_injusta`) contra quien lo sacó, con el retrato del momento y cuántos reclamos lleva ese administrador |
+| 6 | Veto | No vuelve con el código ni desde el catálogo (`vetado`). Quien administra puede levantarlo («Dejar volver») |
+
+Además: nadie se saca a sí mismo (para eso está salir), a Pronos se le quita con su
+interruptor, y salir expulsado no toca los puntos ni la tabla del país. Los candados
+(`protegido`, `inactivo`) solo viajan a quien administra.
+
+Lo que se decidió sin preguntar, por si se quiere cambiar:
+- **Empates en el podio**: quien comparte uno de los tres primeros puestos queda protegido.
+- **Último en pie sin vidas**: quien se quedó sin vidas no cuenta como inactivo (no elige
+  porque no puede), salvo que nunca haya elegido.
+- **Una jornada con un pospuesto** cuenta como completa para medir la inactividad.
+
+Pendiente: no hay pantalla de administración para atender los reclamos; hoy se leen en la
+tabla `reportes`. Tampoco hay tope de expulsiones por semana.
+
+Probado en el navegador con cinco cuentas temporales (ya borradas): `10-sacar-miembro.png`.
+

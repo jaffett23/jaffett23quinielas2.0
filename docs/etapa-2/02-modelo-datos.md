@@ -66,6 +66,7 @@ valide. Los nombres van en español, como en la v1.
 | `grupos` | Nombre, imagen, liga, modalidad (quiniela, último en pie, fantasy), visibilidad, código, tope de 100, administrador |
 | `grupo_miembros` | Miembro, rol, favorito, fecha de ingreso |
 | `grupo_invitaciones` | Como en la v1 |
+| `grupo_expulsiones` | Quién sacó a quién y por qué (018): motivo de cuatro, retrato del momento, veto vigente mientras no se levante, reclamo |
 | `pozos` | Pozo en moneda virtual de un grupo y temporada o jornada: cuota y porcentajes de reparto |
 | `pozo_aportes` | Quién aportó; enlazado a su asiento en el libro |
 

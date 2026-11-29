@@ -132,7 +132,7 @@ export function EntrarConCodigo({ visible, alCerrar, alAbrirGrupo }: { visible: 
   };
   const entrar = () => unirse.mutate({ codigo }, {
     onSuccess: (id) => { cerrar(); alAbrirGrupo(id); },
-    onError: (err) => setAviso(falla(err, { grupo_lleno: t.grupos.errLleno, grupo_no_encontrado: t.grupos.errCodigo })),
+    onError: (err) => setAviso(falla(err, { grupo_lleno: t.grupos.errLleno, grupo_no_encontrado: t.grupos.errCodigo, vetado: t.grupos.errVetado })),
   });
 
   return (
@@ -151,10 +151,10 @@ export function EntrarConCodigo({ visible, alCerrar, alAbrirGrupo }: { visible: 
               <Text style={e.nota} numberOfLines={2}>{vista.liga} · {juegoTexto(vista.modalidad)} · {vista.miembros} {t.uep.de} 100 · {t.grupos.administra} {vista.admin}</Text>
             </View>
           </View>
-          {vista.ya_soy ? <Text style={e.nota}>{t.grupos.yaEres}</Text> : lleno ? <Text style={e.error}>{t.grupos.errLleno}</Text> : !vista.juego_la_liga ? <Text style={e.nota}>{t.grupos.agregaLiga} {vista.liga} {t.grupos.aTusLigas}</Text> : null}
+          {vista.ya_soy ? <Text style={e.nota}>{t.grupos.yaEres}</Text> : vista.vetado ? <Text style={e.error} testID="codigo-vetado">{t.grupos.errVetado}</Text> : lleno ? <Text style={e.error}>{t.grupos.errLleno}</Text> : !vista.juego_la_liga ? <Text style={e.nota}>{t.grupos.agregaLiga} {vista.liga} {t.grupos.aTusLigas}</Text> : null}
           {vista.ya_soy
             ? <Boton texto={t.grupos.irAlGrupo} alPulsar={() => { const id = vista.id; cerrar(); alAbrirGrupo(id); }} />
-            : <Boton texto={t.grupos.entrarAlGrupo} alPulsar={entrar} ocupado={unirse.isPending} deshabilitado={lleno} testID="codigo-entrar" />}
+            : <Boton texto={t.grupos.entrarAlGrupo} alPulsar={entrar} ocupado={unirse.isPending} deshabilitado={lleno || vista.vetado} testID="codigo-entrar" />}
         </>
       ) : null}
       {aviso ? <Text style={e.error} accessibilityLiveRegion="polite" testID="codigo-error">{aviso}</Text> : null}

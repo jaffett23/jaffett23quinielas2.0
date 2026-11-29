@@ -7,15 +7,16 @@
  */
 import { calificar } from "@jaffett23/reglas";
 import { useState } from "react";
-import { ActivityIndicator, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { Blobatar } from "@/ui/Blobatar";
 import { Boton } from "@/ui/Boton";
 import { Segmento } from "@/ui/Segmento";
 import { Vidrio } from "@/ui/Vidrio";
-import { compartir, type Grupo, type JornadaGrupo, type PartidoGrupo, type TablaGrupo, useEditarGrupo, useSalir } from "./datos";
+import { compartir, type Grupo, type JornadaGrupo, type Miembro, type PartidoGrupo, type TablaGrupo, useEditarGrupo, useSalir } from "./datos";
 import { type FilaMatriz, Matriz, Podio } from "./Matriz";
+import { HojaSacar, Movimientos } from "./Sacar";
 
 const corta = (nombre: string) => nombre.match(/^(\S)\S*\s+(\d+)$/)?.slice(1).join("") ?? nombre.slice(0, 3);
 /** Puesto con empates: quien iguala la cifra comparte lugar. */
@@ -98,6 +99,7 @@ export function Miembros({ g, alSalir }: { g: Grupo; alSalir: () => void }) {
   const [copiado, setCopiado] = useState(false);
   const [confirma, setConfirma] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
+  const [aSacar, setASacar] = useState<Miembro | null>(null);
   const humanos = g.miembros.filter((m) => !m.es_ia).length;
   const hayIa = g.miembros.some((m) => m.es_ia);
   return (
@@ -111,9 +113,19 @@ export function Miembros({ g, alSalir }: { g: Grupo; alSalir: () => void }) {
             {m.es_ia ? <View style={e.ia}><Text style={e.iaTexto}>IA</Text></View> : null}
             <View style={{ flex: 1 }} />
             {m.es_admin ? <Text style={e.tenue}>{t.grupos.administra}</Text> : null}
+            {g.soy_admin && !m.es_ia && !m.soy_yo ? (
+              m.protegido
+                ? <Text style={e.tenue} testID={`protegido-${m.usuario}`}>{t.grupos.enPodio}</Text>
+                : <Pressable onPress={() => setASacar(m)} style={e.sacar} hitSlop={8} accessibilityRole="button" accessibilityLabel={`${t.grupos.sacarA} ${m.usuario}`} testID={`sacar-${m.usuario}`}>
+                    <Text style={e.sacarTexto}>{t.grupos.sacar}</Text>
+                  </Pressable>
+            ) : null}
           </View>
         ))}
       </Vidrio>
+      {g.soy_admin && g.miembros.some((m) => m.protegido && !m.soy_yo) ? <Text style={[e.tenue, { paddingHorizontal: 6 }]}>{t.grupos.podioNota}</Text> : null}
+      <Movimientos g={g} />
+      <HojaSacar g={g} miembro={aSacar} alCerrar={() => setASacar(null)} />
       {g.codigo ? <Boton texto={copiado ? t.grupos.copiado : `${t.grupos.invitarCon} ${g.codigo}`} alPulsar={() => void compartir(`${t.grupos.mensajeInvita} ${g.nombre}: ${g.codigo}`).then(setCopiado)} testID="grupo-invitar" /> : null}
 
       {g.soy_admin ? (
@@ -177,6 +189,8 @@ const e = StyleSheet.create({
   textoYo: { color: color.magentaTinta, fontFamily: fuente.textoNegro },
   ia: { paddingHorizontal: 5, paddingVertical: 1, borderRadius: 5, backgroundColor: color.lima },
   iaTexto: { fontFamily: fuente.textoNegro, fontSize: 9, color: color.limaTinta },
+  sacar: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: radio.pildora, backgroundColor: "#FDE7E8" },
+  sacarTexto: { fontFamily: fuente.textoNegro, fontSize: 11, color: color.rojoTinta },
   admin: { padding: 14, borderRadius: 20, gap: 8 },
   etiqueta: { fontFamily: fuente.textoNegro, fontSize: 10.5, letterSpacing: 0.8, textTransform: "uppercase", color: color.tinta3, marginTop: 4 },
   renglon: { flexDirection: "row", alignItems: "center", gap: 8 },
