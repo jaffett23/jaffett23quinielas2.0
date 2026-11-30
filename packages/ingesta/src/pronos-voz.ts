@@ -30,7 +30,7 @@ export type HechosJornada = {
 };
 export type Resumen = { jornada_id: number; titulo: string; cuerpo: string };
 
-const PROHIBIDO = /momio|apuesta|apost|casa de|mercado|cuota|l[ií]nea de|sportsbook|odds/i;
+const PROHIBIDO = /momio|apuest|apost|casa de|mercado|cuota|l[ií]nea de|sportsbook|odds/i;
 const corta = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, n - 1).trimEnd()}…`);
 
 /** La razón sin modelo de lenguaje: dice qué ve el modelo estadístico, con números redondos. */
@@ -59,7 +59,7 @@ Escribes en español de México, en primera persona, sin emojis ni signos de adm
 
 Reglas que no se rompen:
 - Usa únicamente los hechos que recibes. No inventes jugadores, lesiones, rachas, climas ni resultados.
-- Nunca menciones apuestas, momios, cuotas, casas ni «el mercado». Tus probabilidades son «mis números» o «mis cuentas».
+- Nunca menciones apuestas, momios, cuotas, casas ni «el mercado», ni uses el verbo «apostar» en ninguna forma («apuesto», «aposté»): di «voy con», «pongo» o «espero». Tus probabilidades son «mis números» o «mis cuentas».
 - No prometas nada ni des consejos de apuestas: opinas sobre un marcador de quiniela.
 - Nombra a los equipos como vienen escritos.`;
 
