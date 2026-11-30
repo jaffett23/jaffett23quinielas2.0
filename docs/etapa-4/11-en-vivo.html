@@ -1,0 +1,567 @@
+<title>Jaffett23 · En vivo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Layout: un conmutador de estado pegado arriba y tres teléfonos lado a lado: la misma
+   pestaña resuelta de tres formas, con su ficha debajo.
+   En el teléfono las columnas se apilan. Un solo tema a propósito: el producto
+   es Light Mode sobre blanco puro (docs/etapa-3/decisiones.md). */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78;
+  --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --fondo: #FFFFFF; --azul: #1F86EA; --hielo: #5CB0FF;
+  --lima: #D8FF5E; --lima-tinta: #24330A;
+  --rojo: #E5484D; --verde: #18A058;
+  --linea: rgba(20, 10, 40, .10); --velo: rgba(20, 10, 40, .06);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vidrio: linear-gradient(140deg, rgba(255,255,255,.82), rgba(255,255,255,.52));
+  --vidrio-sombra: 0 10px 30px -14px rgba(40,20,70,.22), 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 .5px rgba(20,10,40,.07);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--fondo); color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pagina { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+h1 b { color: var(--magenta); }
+.entrada { color: var(--tinta-2); max-width: 62ch; margin: 0; }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.indice a { display: inline-block; padding: 7px 14px; border-radius: 99px; background: var(--velo); color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+.indice a:hover { background: color-mix(in srgb, var(--magenta) 12%, white); color: var(--magenta-tinta); }
+
+.seccion { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--linea); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -.025em; line-height: 1.05; margin: 0 0 8px; }
+.seccion > p { color: var(--tinta-2); max-width: 66ch; margin: 0 0 22px; }
+.conmutador { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--velo); margin: 0 0 26px; }
+.conmutador button { border: 0; background: none; padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--tinta-2); }
+.conmutador button[aria-pressed="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 1000px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+.var { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.var-cab { display: flex; align-items: baseline; gap: 10px; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 20px; letter-spacing: -.015em; margin: 0; }
+.var-idea { margin: 2px 0 0; color: var(--tinta-2); font-size: 14px; min-height: 3em; }
+.notas { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--tinta-2); max-width: 340px; margin-inline: auto; width: 100%; }
+.notas li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; }
+.notas li::before { content: "+"; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo); }
+
+/* ── El teléfono ─────────────────────────────────────────────────────────── */
+.tel { position: relative; width: 100%; max-width: 340px; height: 700px; margin: 0 auto; border-radius: 44px; background: #fff; border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30,10,40,.28); overflow: hidden; isolation: isolate; display: flex; flex-direction: column; font-size: 13px; line-height: 1.3; }
+.tel::before, .tel::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(50px); pointer-events: none; }
+.tel::before { width: 240px; height: 240px; left: -80px; top: 40px; background: rgba(239,48,147,.26); }
+.tel::after { width: 270px; height: 270px; right: -100px; bottom: 90px; background: rgba(92,176,255,.32); }
+.pant { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 12px 14px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none; }
+.pant::-webkit-scrollbar { display: none; }
+.vidrio { background: var(--vidrio); border: 1px solid rgba(255,255,255,.9); border-radius: 22px; box-shadow: var(--vidrio-sombra); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); }
+.num { font-family: var(--titulo); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.tenue { color: var(--tinta-2); }
+
+/* Recuadro de la liga: anillo, jornada, cierre y la X que vuelve a Home */
+.liga { position: relative; display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 12px; padding: 12px 34px 12px 12px; }
+.aro { position: relative; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; }
+.aro::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: rgba(255,255,255,.94); }
+.aro b { position: relative; font-size: 17px; line-height: 1; text-align: center; }
+.aro small { display: block; font-family: var(--texto); font-weight: 500; font-size: 9px; letter-spacing: 0; color: var(--tinta-2); margin-top: 2px; }
+.liga h3 { font-family: var(--titulo); font-weight: 800; font-size: 20px; letter-spacing: -.02em; line-height: 1; margin: 0; }
+.liga-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 7px; }
+.cierre { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cierre i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.equis { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--velo); display: grid; place-items: center; padding: 0; }
+.equis svg { width: 10px; height: 10px; stroke: var(--tinta-2); stroke-width: 2; stroke-linecap: round; }
+.liga.corta { padding-block: 9px; }
+.liga.corta .aro { width: 46px; height: 46px; } .liga.corta .aro::before { inset: 5px; } .liga.corta .aro b { font-size: 13px; }
+
+/* Barra de jornadas y pestañas de píldora */
+.jornadas { display: flex; align-items: center; gap: 4px; }
+.jornadas button { border: 0; background: none; padding: 6px 0; flex: 1; border-radius: 99px; font-size: 12px; font-weight: 600; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.jornadas button[aria-current="true"] { background: var(--tinta); color: #fff; flex: none; padding-inline: 11px; white-space: nowrap; }
+.jornadas .fl { flex: none; width: 26px; color: var(--tinta-2); }
+.pildoras { display: flex; gap: 4px; padding: 4px; border-radius: 99px; }
+.pildoras button { flex: 1; border: 0; background: none; padding: 7px 4px; border-radius: 99px; font-size: 12px; font-weight: 600; color: var(--tinta-2); white-space: nowrap; }
+.pildoras button[aria-pressed="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+.rot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 600; color: var(--tinta-2); padding: 4px 4px 0; }
+.rot b { color: var(--tinta); font-weight: 700; }
+
+/* Casillas de marcador */
+.caja { width: 32px; height: 30px; border-radius: 10px; border: 1px solid rgba(255,255,255,.95); background: rgba(255,255,255,.9); box-shadow: 0 0 0 .5px rgba(20,10,40,.1); display: grid; place-items: center; font-size: 16px; padding: 0; flex: none; }
+.caja.vacia { border: 1.5px dashed #BDB8C6; background: transparent; box-shadow: none; color: var(--tinta-3); }
+.caja.real { background: var(--tinta); color: #fff; border-color: var(--tinta); box-shadow: none; }
+.caja.vivo { background: #fff; color: var(--magenta-tinta); border: 1.5px solid var(--magenta); box-shadow: none; }
+.caja.fija { background: var(--velo); border-color: transparent; box-shadow: none; }
+button.caja:active { transform: scale(.92); }
+.caja.gr { width: 54px; height: 58px; border-radius: 16px; font-size: 30px; }
+.pts { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 18px; padding: 0 6px; border-radius: 99px; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--velo); color: var(--tinta-2); }
+.pts.p1, .pts.p2 { background: color-mix(in srgb, var(--azul) 14%, white); color: #0F5FAE; }
+.pts.p3 { background: var(--magenta); color: #fff; }
+.late { display: inline-flex; align-items: center; gap: 4px; color: var(--magenta-tinta); font-weight: 700; font-size: 11px; font-variant-numeric: tabular-nums; }
+.late i { width: 6px; height: 6px; border-radius: 50%; background: var(--magenta); animation: late 1.6s ease-in-out infinite; }
+@keyframes late { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .late i { animation: none; } button.caja:active { transform: none; } }
+
+/* A · Rejilla de dos en dos */
+.rej { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.cel { padding: 9px 9px 8px; display: grid; gap: 5px; border-radius: 18px; text-align: left; }
+.cel .eq { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.cel .eq > span:first-child { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12.5px; min-width: 0; }
+.cel-pie { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 10.5px; color: var(--tinta-2); padding-top: 1px; font-variant-numeric: tabular-nums; min-height: 18px; }
+
+/* B · Filas por estado */
+.fila { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 8px; padding: 9px 10px; border-radius: 18px; }
+.fila .lado { display: flex; align-items: center; gap: 7px; font-weight: 700; min-width: 0; }
+.fila .lado.v { flex-direction: row-reverse; }
+.fila .medio { display: flex; align-items: center; gap: 5px; }
+.fila .sub { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10.5px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.guion { color: var(--tinta-3); font-size: 11px; }
+
+/* C · Uno a la vez */
+.foco { padding: 16px 14px 14px; display: grid; gap: 14px; border-radius: 26px; }
+.foco-cab { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.foco-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center; }
+.foco-eq b { display: block; font-family: var(--titulo); font-weight: 800; font-size: 17px; letter-spacing: -.02em; line-height: 1.1; margin-top: 6px; }
+.foco-eq small { font-size: 11px; color: var(--tinta-2); }
+.paso { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
+.paso button.mm { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--velo); font-size: 18px; font-weight: 600; line-height: 1; padding: 0; }
+.boton { border: 0; border-radius: 14px; background: var(--magenta); color: #fff; font-weight: 700; font-size: 14px; padding: 12px; width: 100%; box-shadow: 0 10px 20px -10px rgba(239,48,147,.7); }
+.boton.sec { background: var(--velo); color: var(--tinta); box-shadow: none; }
+.tira { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.tira button { border: 0; padding: 6px 2px 5px; border-radius: 12px; background: rgba(255,255,255,.7); box-shadow: 0 0 0 .5px rgba(20,10,40,.1); display: grid; justify-items: center; gap: 2px; font-size: 9.5px; font-weight: 600; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.tira button[aria-current="true"] { box-shadow: 0 0 0 1.5px var(--magenta); background: #fff; color: var(--tinta); }
+.tira button.falta { background: transparent; box-shadow: none; outline: 1.5px dashed #BDB8C6; outline-offset: -1.5px; }
+
+/* Ficha del partido */
+.cortina { position: absolute; inset: 0; background: rgba(12,11,18,.28); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); z-index: 3; }
+.hoja { position: absolute; left: 10px; right: 10px; bottom: 12px; z-index: 4; max-height: 86%; overflow-y: auto; padding: 14px 14px 16px; border-radius: 30px; background: linear-gradient(160deg, rgba(255,255,255,.97), rgba(255,255,255,.9)); box-shadow: 0 30px 60px -20px rgba(20,10,40,.5), 0 0 0 .5px rgba(20,10,40,.08); display: grid; gap: 12px; scrollbar-width: none; }
+.asa { width: 36px; height: 4px; border-radius: 4px; background: var(--linea); margin: 0 auto -2px; }
+.duelo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; text-align: center; }
+.duelo b { display: block; font-family: var(--titulo); font-weight: 800; font-size: 15px; letter-spacing: -.02em; line-height: 1.1; margin-top: 4px; }
+.duelo small { font-size: 10.5px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.duelo .centro { display: grid; justify-items: center; gap: 3px; }
+.duelo .centro .num { font-size: 30px; line-height: 1; }
+.duelo .centro .hora { font-size: 20px; }
+.bloque { display: grid; gap: 7px; }
+.bloque h4 { margin: 0; font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-3); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.bloque h4 span { letter-spacing: 0; text-transform: none; font-weight: 600; color: var(--tinta-2); font-size: 11px; }
+.tuyo { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px; border-radius: 16px; background: var(--velo); }
+.tres-pts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tres-pts div { padding: 6px 4px; border-radius: 12px; background: var(--velo); text-align: center; font-size: 10.5px; color: var(--tinta-2); }
+.tres-pts div b { display: block; font-size: 14px; color: var(--tinta-3); }
+.tres-pts div.si { background: color-mix(in srgb, var(--azul) 12%, white); color: #0F5FAE; } .tres-pts div.si b { color: #0F5FAE; }
+.tres-pts div.duda b { color: var(--tinta-2); }
+.forma { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 10px; font-weight: 700; font-size: 12px; }
+.forma div { display: flex; gap: 4px; justify-content: flex-end; }
+.forma i { width: 20px; height: 20px; border-radius: 7px; display: grid; place-items: center; font-style: normal; font-size: 10px; font-weight: 700; color: #fff; }
+.forma i.G { background: var(--verde); } .forma i.E { background: var(--tinta-3); } .forma i.P { background: var(--rojo); }
+.otros { display: grid; gap: 2px; }
+.otro { display: grid; grid-template-columns: 24px minmax(0,1fr) auto auto; align-items: center; gap: 8px; padding: 5px 2px; font-size: 12.5px; }
+.otro + .otro { border-top: 1px solid var(--linea); }
+.otro b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.otro .num { font-size: 14px; }
+.ia { font-size: 9px; font-weight: 700; letter-spacing: .05em; padding: 1px 5px; border-radius: 5px; background: var(--lima); color: var(--lima-tinta); margin-left: 5px; vertical-align: 1px; }
+.candado { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 14px; border: 1.5px dashed #BDB8C6; font-size: 12px; color: var(--tinta-2); }
+.candado svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.reparto { display: flex; height: 22px; border-radius: 8px; overflow: hidden; font-size: 10.5px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.reparto span { display: grid; place-items: center; min-width: 0; }
+.reparto-pie { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--tinta-2); }
+.sede { font-size: 12px; color: var(--tinta-2); }
+.sede b { color: var(--tinta); font-weight: 600; }
+.atras { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 12.5px; color: var(--tinta-2); }
+.atras button { width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--velo); display: grid; place-items: center; padding: 0; }
+.atras svg { width: 12px; height: 12px; fill: none; stroke: var(--tinta); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.abierta { padding: 12px; border-radius: 22px; display: grid; gap: 11px; box-shadow: var(--vidrio-sombra), 0 0 0 1.5px var(--magenta); }
+.opaco { opacity: .5; }
+
+/* Tabla */
+.t-fila { display: grid; grid-template-columns: 22px 26px minmax(0,1fr) 30px 38px; align-items: center; gap: 7px; padding: 6px 8px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.t-fila + .t-fila { border-top: 1px solid var(--linea); }
+.t-fila .p { text-align: right; color: var(--tinta-2); font-weight: 600; font-size: 11.5px; }
+.t-fila .n { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t-fila .j { text-align: right; color: var(--tinta-2); }
+.t-fila .t { text-align: right; font-size: 14px; }
+.t-fila.yo { background: color-mix(in srgb, var(--magenta) 9%, white); border-radius: 12px; border-top-color: transparent; }
+.t-fila.yo + .t-fila { border-top-color: transparent; }
+.t-fila.yo .p, .t-fila.yo .n { color: var(--magenta-tinta); font-weight: 700; }
+.t-cab { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-3); padding-block: 2px 4px; }
+.t-cab span:nth-child(n+3) { text-align: right; }
+.lista { padding: 6px 4px; }
+.corte { text-align: center; color: var(--tinta-3); font-size: 11px; padding: 3px 0; letter-spacing: .3em; }
+.pegada { margin-top: auto; position: sticky; bottom: 0; padding: 4px; border-radius: 16px; }
+.podio { display: grid; grid-template-columns: 1fr 1.15fr 1fr; align-items: end; gap: 6px; padding: 4px 2px 0; text-align: center; }
+.podio div { display: grid; justify-items: center; gap: 3px; padding: 10px 4px 8px; border-radius: 18px; font-size: 11px; }
+.podio div b { font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; }
+.podio div .num { font-size: 17px; line-height: 1; }
+.podio .medalla { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 10.5px; font-weight: 700; color: #fff; background: var(--tinta-3); margin-bottom: -2px; }
+.podio .uno { padding-top: 16px; } .podio .uno .medalla { background: var(--magenta); }
+.vecino { padding: 14px; border-radius: 24px; display: grid; gap: 10px; }
+.vecino-cifra { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.vecino-cifra .num { font-size: 46px; line-height: .85; letter-spacing: -.04em; }
+.vecino-cifra .num sup { font-size: 18px; vertical-align: top; position: relative; top: 2px; letter-spacing: 0; }
+.vecino-cifra div:last-child { text-align: right; }
+.vecino-cifra div:last-child .num { font-size: 26px; }
+.alcance { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.alcance div { padding: 7px 9px; border-radius: 12px; background: var(--velo); font-size: 11px; color: var(--tinta-2); }
+.alcance div b { display: block; font-size: 12.5px; color: var(--tinta); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Barra inferior */
+.nav { flex: none; margin: 0 8px 10px; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 7px 4px 6px; border-radius: 28px; }
+.pest { display: grid; justify-items: center; gap: 2px; font-size: 9.5px; font-weight: 600; color: var(--tinta-2); }
+.pest svg { width: 22px; height: 22px; }
+.pest.centro { margin-top: -24px; }
+.sello { width: 48px; height: 48px; border-radius: 50%; background: var(--magenta); color: #fff; display: grid; place-items: center; font-family: var(--titulo); font-weight: 800; font-size: 21px; letter-spacing: -.05em; box-shadow: 0 10px 18px -8px rgba(239,48,147,.7); }
+
+.decide { margin-top: 64px; padding: 24px; border-radius: 24px; background: var(--velo); }
+.decide h2 { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; margin: 0 0 10px; }
+.decide ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 70ch; }
+.decide p { margin: 14px 0 0; color: var(--tinta-2); font-size: 13.5px; max-width: 70ch; }
+
+/* ── En vivo ────────────────────────────────────────────────────────────── */
+.pant > * { flex: none; }
+.var-idea { min-height: 4.5em; }
+.pest.activa { color: var(--azul); }
+.titulo-p { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 4px; }
+.titulo-p h3 { font-family: var(--titulo); font-weight: 800; font-size: 24px; letter-spacing: -.03em; margin: 0; }
+.marca { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 700; background: var(--velo); color: var(--tinta-2); white-space: nowrap; }
+.marca.vivo { background: color-mix(in srgb, var(--magenta) 12%, white); color: var(--magenta-tinta); }
+.marca.uep { background: #FDE7E8; color: #B42318; }
+.marca.lima { background: var(--lima); color: var(--lima-tinta); }
+.cora { display: inline-flex; gap: 1px; }
+/* Los tres puntos de un partido: local, visitante y ganador */
+.pips { display: inline-flex; gap: 3px; align-items: center; }
+.pips i { width: 9px; height: 9px; border-radius: 50%; box-sizing: border-box; }
+.pips i.si { background: var(--magenta); }
+.pips i.ok { background: var(--verde); }
+.pips i.pos { border: 1.5px solid var(--tinta-3); }
+.pips i.no { width: 9px; height: 2px; border-radius: 2px; background: #C9C5D1; }
+.ley { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 0 4px; font-size: 10.5px; color: var(--tinta-2); }
+.ley span { display: inline-flex; align-items: center; gap: 4px; }
+.tuyo-l { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.tuyo-l b { color: var(--tinta); font-weight: 700; }
+.tuyo-l .der { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+
+/* A · tarjetas */
+.pv { display: grid; gap: 8px; padding: 11px 12px 10px; border-radius: 20px; border: 0; width: 100%; text-align: left; background: var(--vidrio); border: 1px solid rgba(255,255,255,.9); box-shadow: var(--vidrio-sombra); }
+.pv-m { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 8px; }
+.pv-m .lado { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 14px; min-width: 0; }
+.pv-m .lado.v { flex-direction: row-reverse; }
+.pv-m .c { display: grid; justify-items: center; gap: 1px; }
+.pv-m .c .num { font-size: 24px; line-height: 1; }
+.pv-ev { font-size: 11.5px; color: var(--tinta-2); display: flex; gap: 6px; align-items: baseline; min-width: 0; }
+.pv-ev b { color: var(--tinta); font-weight: 600; flex: none; font-variant-numeric: tabular-nums; }
+.pv-ev span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.sep { border-top: 1px solid var(--linea); padding-top: 7px; }
+.hoy { padding: 4px 10px; border-radius: 18px; }
+.hoy-f { display: grid; grid-template-columns: 46px minmax(0,1fr) auto; align-items: center; gap: 8px; padding: 8px 0; font-size: 12.5px; font-variant-numeric: tabular-nums; width: 100%; border: 0; background: none; text-align: left; }
+.hoy-f + .hoy-f { border-top: 1px solid var(--linea); }
+.hoy-f .h { font-weight: 700; font-size: 11.5px; color: var(--tinta-2); }
+.hoy-f .eqs { display: flex; align-items: center; gap: 5px; font-weight: 700; min-width: 0; }
+.hoy-f .eqs em { font-style: normal; font-weight: 500; color: var(--tinta-3); }
+.hoy-f .d { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--tinta-2); }
+.llenar { padding: 3px 9px; border-radius: 99px; background: var(--magenta); color: #fff; font-size: 11px; font-weight: 700; }
+.sigue { padding: 14px; border-radius: 24px; display: grid; gap: 10px; text-align: center; justify-items: center; }
+.sigue .cuenta { font-size: 38px; line-height: 1; letter-spacing: -.04em; }
+.sigue small { font-size: 11.5px; color: var(--tinta-2); }
+.sigue .duo { display: flex; align-items: center; gap: 10px; font-family: var(--titulo); font-weight: 800; font-size: 17px; }
+.sigue .duo em { font-style: normal; font-family: var(--texto); font-weight: 500; font-size: 12px; color: var(--tinta-3); }
+/* Noticias */
+.nota-f { display: grid; gap: 3px; padding: 10px 2px; text-decoration: none; color: inherit; }
+.nota-f + .nota-f { border-top: 1px solid var(--linea); }
+.nota-f b { font-weight: 600; font-size: 13.5px; line-height: 1.3; }
+.nota-f small { font-size: 11px; color: var(--tinta-2); display: flex; align-items: center; gap: 6px; }
+.nota-f small svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chips { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; padding: 1px; }
+.chips::-webkit-scrollbar { display: none; }
+.chips button { flex: none; border: 0; padding: 5px 11px; border-radius: 99px; background: var(--velo); font-size: 11.5px; font-weight: 600; color: var(--tinta-2); }
+.chips button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+.ver { border: 0; background: none; font-size: 12px; font-weight: 700; color: var(--magenta-tinta); padding: 6px; }
+
+/* B · escenario */
+.fichas { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+.fichas::-webkit-scrollbar { display: none; }
+.ficha { flex: none; min-width: 74px; border: 0; padding: 7px 8px 6px; border-radius: 16px; background: rgba(255,255,255,.72); box-shadow: 0 0 0 .5px rgba(20,10,40,.1); display: grid; justify-items: center; gap: 3px; font-size: 10px; font-weight: 600; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.ficha .r { display: flex; align-items: center; gap: 4px; }
+.ficha .num { font-size: 14px; color: var(--tinta); }
+.ficha[aria-pressed="true"] { background: #fff; box-shadow: 0 0 0 1.5px var(--magenta), 0 8px 16px -10px rgba(239,48,147,.6); color: var(--tinta); }
+.esc { padding: 14px 12px 12px; border-radius: 26px; display: grid; gap: 12px; }
+.esc-cab { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; color: var(--tinta-2); }
+.esc .duelo .centro .num { font-size: 40px; }
+.linea-t { display: grid; gap: 0; position: relative; }
+.linea-t::before { content: ""; position: absolute; left: 50%; top: 4px; bottom: 4px; width: 1px; background: var(--linea); }
+.ev { display: grid; grid-template-columns: minmax(0,1fr) 34px minmax(0,1fr); align-items: center; gap: 6px; padding: 4px 0; font-size: 11.5px; }
+.ev .min { position: relative; justify-self: center; min-width: 30px; text-align: center; padding: 1px 0; border-radius: 99px; background: #fff; box-shadow: 0 0 0 .5px rgba(20,10,40,.12); font-weight: 700; font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.ev .txt { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.ev .txt.l { justify-content: flex-end; text-align: right; }
+.ev .txt span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.ev .txt small { display: block; font-size: 10px; color: var(--tinta-2); }
+.ico { flex: none; width: 13px; height: 13px; border-radius: 50%; display: grid; place-items: center; }
+.ico.gol { background: var(--tinta); }
+.ico.gol::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #fff; }
+.ico.am { width: 9px; height: 12px; border-radius: 2px; background: #F5B301; }
+.ico.ro { width: 9px; height: 12px; border-radius: 2px; background: var(--rojo); }
+.ico.cam { background: color-mix(in srgb, var(--azul) 18%, white); }
+.ico.cam::after { content: "↔"; font-size: 9px; line-height: 1; color: #0F5FAE; font-weight: 700; }
+.ico.td { border-radius: 4px; background: var(--verde); }
+.stat { display: grid; grid-template-columns: 30px minmax(0,1fr) 30px; align-items: center; gap: 8px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.stat b { font-weight: 700; } .stat b:last-child { text-align: right; }
+.stat .n { grid-column: 1 / -1; text-align: center; font-size: 10.5px; color: var(--tinta-2); margin-bottom: -4px; }
+.stat .bar { display: flex; height: 6px; border-radius: 6px; overflow: hidden; gap: 2px; }
+.stat .bar i { display: block; height: 100%; border-radius: 6px; }
+
+/* C · mis puntos */
+.mio { padding: 14px; border-radius: 26px; display: grid; gap: 11px; }
+.mio-c { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.mio-c .num.g { font-size: 56px; line-height: .82; letter-spacing: -.05em; }
+.mio-c .num.g small { font-family: var(--texto); font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--tinta-2); margin-left: 4px; }
+.mio-c .der { text-align: right; font-size: 11px; color: var(--tinta-2); }
+.mio-c .der b { display: block; font-size: 13px; color: var(--tinta); }
+.tramo { display: flex; height: 10px; border-radius: 10px; overflow: hidden; gap: 2px; background: transparent; }
+.tramo i { display: block; height: 100%; border-radius: 10px; }
+.tramo .ok { background: var(--verde); } .tramo .si { background: var(--magenta); } .tramo .pos { background: repeating-linear-gradient(135deg, #D9D5E0 0 4px, #EDEAF1 4px 8px); } .tramo .no { background: #EDEAF1; }
+.tramo-l { display: flex; flex-wrap: wrap; gap: 3px 12px; font-size: 10.5px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.tramo-l span { display: inline-flex; align-items: center; gap: 4px; }
+.tramo-l i { width: 8px; height: 8px; border-radius: 3px; }
+.sube { color: var(--verde); font-weight: 700; font-size: 10.5px; } .baja { color: var(--rojo); font-weight: 700; font-size: 10.5px; }
+.cf { display: grid; grid-template-columns: 38px minmax(0,1fr) auto; align-items: center; gap: 8px; padding: 8px 0; width: 100%; border: 0; background: none; text-align: left; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.cf + .cf { border-top: 1px solid var(--linea); }
+.cf .eqs { display: flex; align-items: center; gap: 5px; font-weight: 700; min-width: 0; }
+.cf .eqs .num { font-size: 15px; padding: 0 2px; }
+.cf .sub { display: block; font-size: 10.5px; color: var(--tinta-2); font-weight: 500; margin-top: 1px; }
+.cf .d { display: grid; justify-items: end; gap: 3px; font-size: 11px; color: var(--tinta-2); font-weight: 600; }
+.estados { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; padding: 10px 0; margin: 0 0 16px; background: color-mix(in srgb, var(--fondo) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.estados .conmutador { margin: 0; max-width: 100%; overflow-x: auto; }
+.estados .conmutador button { white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+
+<div class="pagina">
+  <p class="etapa">Etapa 4 · Pantalla 6 · 30 de noviembre de 2026</p>
+  <h1>La pestaña <b>En vivo</b></h1>
+  <p class="entrada">La primera pestaña de la barra: lo que se está jugando en tus ligas, con tu marcador al lado, y las noticias. Tres formas de ordenarla. Los equipos son reales; los marcadores, los jugadores, los titulares y las fuentes son de ejemplo. En la Fase 1 hay marcador, minuto y eventos; la jugada a jugada con campo y la curva de probabilidad son de la Fase 2.</p>
+
+  <section class="seccion" id="variantes">
+    <h2>Tres variantes, tres estados</h2>
+    <p>Cambia el estado para ver las tres a la vez. «Nada en juego» es como está la pestaña la mayor parte de la semana, así que pesa tanto como el estado con partidos. En la B puedes tocar las fichas para cambiar de partido.</p>
+    <div class="estados"><div class="conmutador" role="group" aria-label="Estado de la pestaña">
+      <button type="button" data-estado="vivo" aria-pressed="true">Partidos en juego</button>
+      <button type="button" data-estado="nada" aria-pressed="false">Nada en juego</button>
+      <button type="button" data-estado="noticias" aria-pressed="false">Noticias</button>
+    </div></div>
+    <div class="tres">
+      <div class="var">
+        <div><div class="var-cab"><span class="var-letra">A</span><h3 class="var-nombre">Marcadores</h3></div>
+          <p class="var-idea">Todo lo que se juega, en tarjetas agrupadas por liga. Debajo, lo de hoy y las noticias al final.</p></div>
+        <div class="tel" id="t-a"></div>
+        <ul class="notas"><li>Se ven todos los partidos sin tocar nada: es la que mejor aguanta un domingo con seis a la vez.</li><li>Mismo ritmo que Home y Grupos; nada nuevo que aprender.</li><li class="menos">De cada partido solo cabe el último evento; el resto está en la ficha.</li><li class="menos">Las noticias quedan lejos cuando hay muchos partidos.</li></ul>
+      </div>
+      <div class="var">
+        <div><div class="var-cab"><span class="var-letra">B</span><h3 class="var-nombre">Escenario</h3></div>
+          <p class="var-idea">Un partido grande con su minuto a minuto y sus números. Una tira arriba para saltar a los demás; las noticias, en su pestaña.</p></div>
+        <div class="tel" id="t-b"></div>
+        <ul class="notas"><li>La que más se parece a «ver el partido»: goles, tarjetas y cambios en orden, sin abrir nada.</li><li>Aprovecha lo que ya guarda la ingesta: eventos y estadísticas.</li><li class="menos">Los otros partidos quedan reducidos a una ficha; seguir tres a la vez pide ir y venir.</li><li class="menos">Repite parte de la ficha del partido que ya existe.</li></ul>
+      </div>
+      <div class="var">
+        <div><div class="var-cab"><span class="var-letra">C</span><h3 class="var-nombre">Mis puntos en vivo</h3></div>
+          <p class="var-idea">Primero tú: los puntos que llevas en la jornada y tu puesto en tu grupo favorito, moviéndose. Los partidos, en filas.</p></div>
+        <div class="tel" id="t-c"></div>
+        <ul class="notas"><li>Contesta lo que nadie más contesta: cómo voy yo ahora mismo.</li><li>Da motivo para volver durante el partido: el puesto del grupo cambia con cada gol.</li><li class="menos">Necesita una función nueva en la base (el grupo en vivo) y decidir qué pasa sin grupo favorito.</li><li class="menos">Quien no llenó la jornada ve una pantalla con poco que decir.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="decide" id="decidir">
+    <h2>Qué decides</h2>
+    <ol>
+      <li><b>La variante:</b> A, B o C, o una mezcla (por ejemplo, la A con la cabecera de puntos de la C).</li>
+      <li><b>Las noticias:</b> dentro de En vivo (al final en la A, en una pestaña en la B y la C) o fuera, en otro sitio de la app.</li>
+      <li><b>El grupo favorito en vivo:</b> si se enseña tu puesto moviéndose durante los partidos. Sin favorito marcado, la propuesta es usar la tabla de tu país.</li>
+      <li><b>Al tocar un partido:</b> la propuesta es abrir la ficha que ya existe (Tu marcador · Partido · Alineaciones), sin pantalla nueva.</li>
+      <li><b>Qué partidos salen:</b> solo los de las ligas que juegas (propuesta) o los de las seis.</li>
+    </ol>
+    <h3 class="reglas-t">Cómo se leen los tres puntos</h3>
+    <ol class="reglas">
+      <li>Cada partido vale hasta 3: goles del local, goles del visitante y ganador. No hay bonus por el exacto.</li>
+      <li><b>Lo llevas</b>: si acabara ahora, ese punto es tuyo. Puede perderse con el siguiente gol.</li>
+      <li><b>Posible</b>: todavía no coincide, pero puede. <b>Perdido</b>: ya no puede (pusiste 0 y ese equipo ya anotó).</li>
+      <li><b>Asegurado</b> (verde) solo existe cuando el partido terminó.</li>
+    </ol>
+    <p>El marcador llega con el retraso de la ingesta (cada 5 minutos hoy). Si En vivo necesita ir más rápido, se sube la frecuencia solo mientras hay partidos en juego; el cupo diario lo permite. Sin logotipos, escudos ni fotos, y sin la línea del mercado, como en el resto de la app.</p>
+  </section>
+</div>
+
+<script>
+/* Equipos reales; marcadores, jugadores, puntos, grupo y noticias de ejemplo. */
+const T = { RMA: ["#ffffff", "#1b4d3e"], ALA: ["#0000ff", "#ffc0cb"], DEP: ["#3366cc", "#000000"], BAR: ["#990000", "#fce38a"], AME: ["#F7D948", "#0A2A5E"], TOL: ["#D11F2D", "#ffffff"], KC: ["#E31837", "#FFB81C"], DEN: ["#FB4F14", "#002244"], VIL: ["#F5E216", "#005187"], SEV: ["#ffffff", "#D4021D"], DAL: ["#869397", "#041E42"], PHI: ["#004C54", "#A5ACAF"], LEV: ["#c8142f", "#000000"], RAC: ["#ffffff", "#3b6c1a"], CRU: ["#0047AB", "#ffffff"], MTY: ["#0B2A6B", "#ffffff"] };
+const NFL = new Set(["KC", "DEN", "DAL", "PHI"]);
+let serie = 0;
+const JERSEY = "M11 4L3.5 8l2.7 6.3 3.3-1.3V28h13V13l3.3 1.3L28.5 8 21 4c-.9 2.1-2.7 3.1-5 3.1S11.9 6.1 11 4z", MANGAS = "M3.5 8l2.7 6.3 3.3-1.3V8.2L11 4zM28.5 8l-2.7 6.3-3.3-1.3V8.2L21 4z";
+const CASCO = "M4 17.500C4 10.600 9.400 5.500 16.200 5.500c6.600 0 11.300 4.700 11.800 10.500l-7.500 1.500v3.500h-6l-2 4H7.500c-2 0-3.500-1.500-3.500-3.500z";
+function prenda(ab, t = 18) { const id = "j" + serie++, [c1, c2] = T[ab];
+  if (NFL.has(ab)) return `<svg width="${t}" height="${t}" viewBox="0 0 32 32" aria-hidden="true" style="flex:none"><path d="${CASCO}" fill="${c1}" stroke="rgba(10,0,20,.28)" stroke-width="1"/><path d="M9 8.500c5-2.500 12-2 16.500 3" fill="none" stroke="${c2}" stroke-width="2.600" stroke-linecap="round"/><path d="M20.500 17.500l8 1.500v5h-8M24.500 18.300v5.700" fill="none" stroke="${c2}" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  return `<svg width="${t}" height="${t}" viewBox="0 0 32 32" aria-hidden="true" style="flex:none"><defs><clipPath id="${id}"><path d="${JERSEY}"/></clipPath></defs><g clip-path="url(#${id})"><rect width="32" height="32" fill="${c1}"/><path d="${MANGAS}" fill="${c2}"/></g><path d="${JERSEY}" fill="none" stroke="rgba(10,0,20,.28)" stroke-width="1"/></svg>`; }
+const TONOS = ["#D8FF5E", "#EF3093", "#5CB0FF", "#FFB23E", "#8E7CFF", "#3ED6A6", "#FF7A6B", "#1F86EA"];
+const SIL = ["M12 3.5c4.7 0 8 3 8 7.6 0 5.2-3.2 9.4-8 9.4s-8-4.2-8-9.4c0-4.600 3.300-7.600 8-7.600z", "M12 3c5 0 8.500 3.400 8.200 8.300-.300 4.900-3 9.200-8.200 9.200s-7.900-4.300-8.200-9.200C3.500 6.400 7 3 12 3z", "M12 4c4.400-.400 8.400 2.600 8.400 7.400 0 5-3.600 9.100-8.400 9.100s-8.400-4.100-8.400-9.100C3.600 6.600 7.600 3.600 12 4z"];
+function blob(adn, t = 24) {
+  if (adn === 0) return `<svg width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="7.500" width="17" height="12.500" rx="5" fill="#D8FF5E" stroke="#0C0B12" stroke-width="1.300"/><circle cx="9" cy="13.500" r="1.500" fill="#0C0B12"/><circle cx="15" cy="13.500" r="1.500" fill="#0C0B12"/><path d="M12 7.500V5" stroke="#0C0B12" stroke-width="1.300" stroke-linecap="round"/><circle cx="12" cy="3.800" r="1.700" fill="#EF3093"/></svg>`;
+  return `<svg width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true"><path d="${SIL[adn % 3]}" fill="${TONOS[adn % TONOS.length]}" stroke="#0C0B12" stroke-width="1.300"/><circle cx="9.300" cy="11" r="1.350" fill="#0C0B12"/><circle cx="14.700" cy="11" r="1.350" fill="#0C0B12"/><path d="M9.800 14.800c1.300 1 3.100 1 4.400 0" fill="none" stroke="#0C0B12" stroke-width="1.300" stroke-linecap="round"/></svg>`; }
+const CORAZON = `<svg width="11" height="10" viewBox="3 6 18 16" aria-hidden="true"><path d="M12 20.500s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.600a4.300 4.300 0 0 1 7.500 2.900c0 5.400-7.500 10-7.500 10z" fill="#E5484D"/></svg>`;
+const FUERA = `<svg viewBox="0 0 12 12"><path d="M5 2H2.500v7.500H10V7M7 2h3v3M10 2L5.500 6.500"/></svg>`;
+const NAV = `<div class="vidrio nav" aria-hidden="true">
+  <div class="pest activa"><svg viewBox="0 0 24 24"><rect x="2.500" y="5.500" width="19" height="14" rx="4.500" fill="#1F86EA" opacity=".2"/><path d="M10 9.700v5.600c0 .5.560.8.980.520l4.200-2.800a.620.620 0 0 0 0-1.040l-4.200-2.800a.630.630 0 0 0-.980.520z" fill="#1F86EA"/><circle cx="19.600" cy="5.200" r="2.400" fill="#EF3093"/></svg>En vivo</div>
+  <div class="pest"><svg viewBox="0 0 24 24"><circle cx="5" cy="6.500" r="2.100" fill="#5F5C6B"/><rect x="9" y="4.900" width="12" height="3.200" rx="1.600" fill="#5F5C6B"/><circle cx="5" cy="12" r="2.100" fill="#5F5C6B"/><rect x="9" y="10.400" width="9" height="3.200" rx="1.600" fill="#5F5C6B"/><circle cx="5" cy="17.500" r="2.100" fill="#5F5C6B" opacity=".2"/><rect x="9" y="15.900" width="6" height="3.200" rx="1.600" fill="#5F5C6B" opacity=".2"/></svg>Grupos</div>
+  <div class="pest centro"><span class="sello">23</span></div>
+  <div class="pest"><svg viewBox="0 0 24 24" fill="none"><rect x="4.500" y="8.500" width="15" height="10.500" rx="4.500" stroke="#5F5C6B" stroke-width="1.800"/><circle cx="9.500" cy="13.500" r="1.250" fill="#5F5C6B"/><circle cx="14.500" cy="13.500" r="1.250" fill="#5F5C6B"/><path d="M12 8.500V6" stroke="#5F5C6B" stroke-width="1.800" stroke-linecap="round"/><circle cx="12" cy="4.300" r="1.800" fill="#EF3093"/></svg>Pronos</div>
+  <div class="pest"><svg viewBox="0 0 24 24"><path d="M12 4c4.400 0 7.500 2.800 7.500 7.200 0 4.900-3 8.800-7.500 8.800s-7.500-3.900-7.500-8.800C4.500 6.800 7.600 4 12 4z" fill="#5F5C6B" opacity=".2"/><circle cx="9.500" cy="11.300" r="1.350" fill="#5F5C6B"/><circle cx="14.500" cy="11.300" r="1.350" fill="#5F5C6B"/><path d="M9.800 15c1.300 1.050 3.100 1.050 4.400 0" fill="none" stroke="#5F5C6B" stroke-width="1.800" stroke-linecap="round"/><circle cx="17.800" cy="5.800" r="1.700" fill="#EF3093"/></svg>Yo</div></div>`;
+
+/* p: [local, visitante, ganador] → "si" lo llevas · "pos" posible · "no" perdido · "ok" asegurado */
+const VIVOS = [
+  { id: "rma", liga: "LaLiga", l: "RMA", v: "ALA", gl: 0, gv: 1, min: "67'", yo: [2, 0], p: ["pos", "no", "pos"],
+    ult: ["58'", "Gol de Alavés · Guridi"],
+    ev: [["12'", "l", "am", "Tchouaméni"], ["34'", "v", "am", "Blanco"], ["46'", "l", "cam", "Güler", "por Ceballos"], ["58'", "v", "gol", "Guridi", "0–1 · asistencia de Vicente"], ["63'", "l", "cam", "Rodrygo", "por Brahim"]],
+    st: [["Posesión", "68 %", "32 %", 68], ["Tiros a puerta", 5, 2, 71], ["Tiros de esquina", 7, 1, 87]] },
+  { id: "dep", liga: "LaLiga", l: "DEP", v: "BAR", gl: 0, gv: 1, min: "23'", yo: [1, 3], p: ["pos", "pos", "si"], uep: "BAR",
+    ult: ["19'", "Gol de Barcelona · Yamal"],
+    ev: [["8'", "l", "am", "Villares"], ["19'", "v", "gol", "Yamal", "0–1 · asistencia de Pedri"]],
+    st: [["Posesión", "39 %", "61 %", 39], ["Tiros a puerta", 1, 3, 25], ["Tiros de esquina", 1, 2, 33]] },
+  { id: "ame", liga: "Liga MX", l: "AME", v: "TOL", gl: 2, gv: 0, min: "81'", yo: [2, 0], p: ["si", "si", "si"],
+    ult: ["74'", "Amarilla · Toluca · Gallardo"],
+    ev: [["15'", "l", "gol", "Martín", "1–0"], ["41'", "v", "am", "Ruiz"], ["52'", "l", "gol", "Zendejas", "2–0 · asistencia de Fidalgo"], ["74'", "v", "am", "Gallardo"]],
+    st: [["Posesión", "54 %", "46 %", 54], ["Tiros a puerta", 6, 3, 67], ["Tiros de esquina", 4, 5, 44]] },
+  { id: "kc", liga: "NFL", l: "KC", v: "DEN", gl: 17, gv: 14, min: "3C 8:42", yo: [27, 20], p: ["pos", "pos", "si"],
+    ult: ["3C", "Gol de campo de 42 yardas · Kansas City"],
+    ev: [["1C", "l", "td", "Touchdown", "pase de 12 yardas · 7–0"], ["2C", "v", "td", "Touchdown", "acarreo de 3 yardas · 7–7"], ["2C", "l", "td", "Touchdown", "pase de 28 yardas · 14–7"], ["2C", "v", "td", "Touchdown", "pase de 9 yardas · 14–14"], ["3C", "l", "gol", "Gol de campo", "42 yardas · 17–14"]],
+    st: [["Yardas totales", 248, 221, 53], ["Primeros intentos", 14, 12, 54], ["Entregas de balón", 0, 1, 0]] },
+];
+const POR_EMPEZAR = [{ h: "14:00", liga: "LaLiga", l: "VIL", v: "SEV", yo: [2, 1] }, { h: "19:20", liga: "NFL", l: "DAL", v: "PHI", yo: null }];
+const TERMINADOS = [{ liga: "LaLiga", l: "LEV", v: "RAC", gl: 1, gv: 3, yo: [1, 2], p: ["ok", "no", "ok"], pts: 2 }];
+const AYER = [{ liga: "LaLiga", l: "LEV", v: "RAC", gl: 1, gv: 3, yo: [1, 2], p: ["ok", "no", "ok"], pts: 2 }, { liga: "Liga MX", l: "CRU", v: "MTY", gl: 1, gv: 1, yo: [1, 1], p: ["ok", "ok", "ok"], pts: 3 }];
+const PROX = [{ h: "hoy 14:00", liga: "LaLiga", l: "VIL", v: "SEV", yo: [2, 1] }, { h: "hoy 19:20", liga: "NFL", l: "DAL", v: "PHI", yo: null }, { h: "mié 19:00", liga: "Liga MX", l: "TOL", v: "AME", yo: null }];
+const NOTAS = [
+  { liga: "Liga MX", t: "América llega a la vuelta con ventaja de dos goles", f: "Cancha Hoy", h: "hace 12 min" },
+  { liga: "LaLiga", t: "El Alavés gana en el Bernabéu por primera vez en seis años", f: "Diario Deportivo", h: "hace 40 min" },
+  { liga: "NFL", t: "Kansas City pierde a su tackle izquierdo por el resto del partido", f: "La Yarda", h: "hace 1 h" },
+  { liga: "LaLiga", t: "Así queda la tabla tras la Jornada 14", f: "Diario Deportivo", h: "hace 2 h" },
+  { liga: "NFL", t: "Semana 13: horarios y dónde quedan los comodines", f: "La Yarda", h: "hace 3 h" },
+  { liga: "Liga MX", t: "La Liguilla ya tiene fechas para la final", f: "Cancha Hoy", h: "hace 5 h" },
+];
+const GRUPO = { n: "Los del Jueves", filas: [{ p: 2, n: "sofi_rmz", adn: 7, j: 9, t: 216, m: 0 }, { p: 3, n: "brauliorobles23", adn: 2, j: 7, t: 211, m: 1, yo: true }, { p: 4, n: "Pronos23", adn: 0, j: 5, t: 203, m: -1, ia: true }, { p: 5, n: "lachiva_gdl", adn: 3, j: 4, t: 197, m: 0 }] };
+const S = { estado: "vivo", sel: "rma", pestB: "partidos", pestC: "vivo", liga: "Todas" };
+
+const NOMBRE = { si: "lo llevas", pos: "posible", no: "perdido", ok: "asegurado" };
+const pips = (p) => `<span class="pips" role="img" aria-label="Local ${NOMBRE[p[0]]}, visitante ${NOMBRE[p[1]]}, ganador ${NOMBRE[p[2]]}">${p.map((x) => `<i class="${x}"></i>`).join("")}</span>`;
+const llevas = (p) => p.filter((x) => x === "si" || x === "ok").length;
+const posibles = (p) => p.filter((x) => x === "pos").length;
+const late = (m) => `<span class="late"><i></i>${m}</span>`;
+const LEY = `<div class="ley" aria-hidden="true"><span><span class="pips"><i class="si"></i></span>lo llevas</span><span><span class="pips"><i class="pos"></i></span>posible</span><span><span class="pips"><i class="no"></i></span>perdido</span><span><span class="pips"><i class="ok"></i></span>asegurado</span></div>`;
+const tuyo = (m) => `<div class="tuyo-l"><span>Tú <b class="num">${m.yo[0]}–${m.yo[1]}</b></span><span class="der">${pips(m.p)}<span>Llevas <b>${llevas(m.p)}</b>${posibles(m.p) ? ` · ${posibles(m.p)} posible${posibles(m.p) > 1 ? "s" : ""}` : ""}</span></span></div>`;
+const uep = (m) => m.uep ? `<span class="marca uep">${CORAZON}Tu Último en pie: ${m.uep} ${(m.uep === m.l ? m.gl > m.gv : m.gv > m.gl) ? "va ganando" : "no gana"}</span>` : "";
+const porLiga = (ms) => [...new Set(ms.map((m) => m.liga))].map((l) => [l, ms.filter((m) => m.liga === l)]);
+
+function notas(n, conFiltro) {
+  const ligas = ["Todas", ...new Set(NOTAS.map((x) => x.liga))];
+  const lista = NOTAS.filter((x) => S.liga === "Todas" || !conFiltro || x.liga === S.liga).slice(0, n);
+  return `${conFiltro ? `<div class="chips" role="group" aria-label="Liga">${ligas.map((l) => `<button type="button" data-liga="${l}" aria-pressed="${S.liga === l}">${l}</button>`).join("")}</div>` : ""}
+  <div class="vidrio hoy">${lista.map((x) => `<a class="nota-f" href="#variantes"><b>${x.t}</b><small><span class="marca">${x.liga}</span>${x.f} · ${x.h} ${FUERA}</small></a>`).join("")}</div>`;
+}
+const filaHoy = (m) => `<button type="button" class="hoy-f"><span class="h">${m.h ?? "Final"}</span><span class="eqs">${prenda(m.l, 16)}${m.l}${m.gl != null ? `<span class="num">${m.gl}–${m.gv}</span>` : `<em>vs</em>`}${m.v}${prenda(m.v, 16)}</span>
+  <span class="d">${m.yo ? (m.p ? `${pips(m.p)}<span class="pts p${m.pts}">${m.pts}</span>` : `Tú ${m.yo[0]}–${m.yo[1]}`) : `<span class="llenar">Llenar</span>`}</span></button>`;
+const sigue = () => `<div class="vidrio sigue"><span class="marca lima">Sigue en tus ligas</span><div class="duo">${prenda("VIL", 30)}VIL <em>vs</em> SEV${prenda("SEV", 30)}</div><div class="num cuenta">2 h 14 min</div><small>LaLiga · Jornada 14 · hoy 14:00 · tú pusiste 2–1</small></div>`;
+
+/* A · Marcadores */
+function varA() {
+  if (S.estado === "noticias") return `<div class="titulo-p"><h3>En vivo</h3><span class="marca">Noticias</span></div>${notas(6, true)}<div class="rot"><span>Abren la fuente en el navegador</span></div>`;
+  if (S.estado === "nada") return `<div class="titulo-p"><h3>En vivo</h3><span class="marca">Nada en juego</span></div>${sigue()}
+    <div class="rot"><b>Por empezar</b><span>${PROX.length} partidos</span></div><div class="vidrio hoy">${PROX.map(filaHoy).join("")}</div>
+    <div class="rot"><b>Terminados</b><span>ayer</span></div><div class="vidrio hoy">${AYER.map(filaHoy).join("")}</div>
+    <div class="rot"><b>Noticias</b><button type="button" class="ver">Ver todas</button></div>${notas(2)}`;
+  return `<div class="titulo-p"><h3>En vivo</h3><span class="marca vivo">${late("4 en juego")}</span></div>${LEY}
+    ${porLiga(VIVOS).map(([liga, ms]) => `<div class="rot"><b>${liga}</b><span>${ms.length} en juego</span></div>${ms.map((m) => `<button type="button" class="pv" aria-label="${m.l} ${m.gl}, ${m.v} ${m.gv}. Abrir la ficha">
+      <div class="pv-m"><span class="lado">${prenda(m.l, 24)}${m.l}</span><span class="c"><span class="num">${m.gl}–${m.gv}</span>${late(m.min)}</span><span class="lado v">${prenda(m.v, 24)}${m.v}</span></div>
+      <div class="pv-ev"><b>${m.ult[0]}</b><span>${m.ult[1]}</span></div>
+      <div class="sep">${tuyo(m)}</div>${m.uep ? `<div>${uep(m)}</div>` : ""}</button>`).join("")}`).join("")}
+    <div class="rot"><b>Hoy</b><span>por empezar y terminados</span></div><div class="vidrio hoy">${[...POR_EMPEZAR, ...TERMINADOS].map(filaHoy).join("")}</div>
+    <div class="rot"><b>Noticias</b><button type="button" class="ver">Ver todas</button></div>${notas(3)}`;
+}
+
+/* B · Escenario */
+function evento(e, nfl) { const [min, lado, tipo, quien, mas] = e;
+  const cuerpo = `<span>${quien}${mas ? `<small>${mas}</small>` : ""}</span>`, ico = `<i class="ico ${tipo}"></i>`;
+  return `<div class="ev"><div class="txt l">${lado === "l" ? cuerpo + ico : ""}</div><span class="min">${min}</span><div class="txt">${lado === "v" ? ico + cuerpo : ""}</div></div>`; }
+function varB() {
+  const pest = S.estado === "noticias" ? "noticias" : S.pestB;
+  const cab = `<div class="titulo-p"><h3>En vivo</h3></div><div class="vidrio pildoras" role="group" aria-label="Sección"><button type="button" data-pestb="partidos" aria-pressed="${pest === "partidos"}">Partidos</button><button type="button" data-pestb="noticias" aria-pressed="${pest === "noticias"}">Noticias</button></div>`;
+  if (pest === "noticias") return cab + notas(6, true);
+  if (S.estado === "nada") return `${cab}
+    <div class="fichas" role="group" aria-label="Partidos">${PROX.map((m, i) => `<button type="button" class="ficha" aria-pressed="${i === 0}"><span class="r">${prenda(m.l, 15)}<span class="num" style="font-size:11px">vs</span>${prenda(m.v, 15)}</span>${m.h}</button>`).join("")}${AYER.map((m) => `<button type="button" class="ficha" aria-pressed="false"><span class="r">${prenda(m.l, 15)}<span class="num">${m.gl}–${m.gv}</span>${prenda(m.v, 15)}</span>Final</button>`).join("")}</div>
+    <div class="vidrio esc"><div class="esc-cab"><span>LaLiga · Jornada 14</span><span class="marca lima">Empieza en 2 h 14 min</span></div>
+      <div class="duelo"><div>${prenda("VIL", 46)}<b>Villarreal</b><small>4.º · 27 pts</small></div><div class="centro"><span class="num hora">14:00</span><small>hoy</small></div><div>${prenda("SEV", 46)}<b>Sevilla</b><small>11.º · 17 pts</small></div></div>
+      <div class="tuyo-l sep"><span>Tú <b class="num">2–1</b></span><span class="der">Se puede cambiar hasta las 13:55</span></div>
+      <div class="bloque"><h4>Últimos cinco</h4><div class="forma">VIL<div><i class="G">G</i><i class="G">G</i><i class="E">E</i><i class="G">G</i><i class="P">P</i></div>SEV<div><i class="P">P</i><i class="E">E</i><i class="G">G</i><i class="P">P</i><i class="E">E</i></div></div></div>
+      <button type="button" class="boton sec">Ver la previa completa</button></div>`;
+  const m = VIVOS.find((x) => x.id === S.sel), nfl = m.liga === "NFL";
+  return `${cab}
+    <div class="fichas" role="group" aria-label="Partidos en juego">${VIVOS.map((x) => `<button type="button" class="ficha" data-sel="${x.id}" aria-pressed="${x.id === S.sel}" aria-label="${x.l} ${x.gl}, ${x.v} ${x.gv}"><span class="r">${prenda(x.l, 15)}<span class="num">${x.gl}–${x.gv}</span>${prenda(x.v, 15)}</span>${late(x.min)}</button>`).join("")}</div>
+    <div class="vidrio esc">
+      <div class="esc-cab"><span>${m.liga}</span>${late(m.min)}</div>
+      <div class="duelo"><div>${prenda(m.l, 46)}<b>${m.l}</b></div><div class="centro"><span class="num">${m.gl}–${m.gv}</span></div><div>${prenda(m.v, 46)}<b>${m.v}</b></div></div>
+      <div class="sep">${tuyo(m)}</div>${m.uep ? `<div>${uep(m)}</div>` : ""}
+      <div class="bloque"><h4>${nfl ? "Anotaciones" : "Minuto a minuto"}<span>${m.ev.length} eventos</span></h4><div class="linea-t">${[...m.ev].reverse().map((e) => evento(e, nfl)).join("")}</div></div>
+      <div class="bloque"><h4>Números</h4>${m.st.map(([n, a, b, pct]) => `<div class="stat"><span class="n">${n}</span><b>${a}</b><span class="bar"><i style="width:${Math.max(pct, 4)}%;background:var(--tinta)"></i><i style="flex:1;background:#CFCBD8"></i></span><b>${b}</b></div>`).join("")}</div>
+      <button type="button" class="boton sec">Abrir la ficha: alineaciones y más</button>
+    </div>`;
+}
+
+/* C · Mis puntos en vivo */
+function varC() {
+  const pest = S.estado === "noticias" ? "noticias" : S.pestC;
+  const cab = `<div class="titulo-p"><h3>En vivo</h3></div><div class="vidrio pildoras" role="group" aria-label="Sección"><button type="button" data-pestc="vivo" aria-pressed="${pest === "vivo"}">En vivo</button><button type="button" data-pestc="noticias" aria-pressed="${pest === "noticias"}">Noticias</button></div>`;
+  if (pest === "noticias") return cab + notas(6, true);
+  const vivo = S.estado === "vivo";
+  const seg = vivo ? 2 : 5, llevo = vivo ? VIVOS.reduce((s, m) => s + llevas(m.p), 0) : 0, pos = vivo ? VIVOS.reduce((s, m) => s + posibles(m.p), 0) : 0, falta = vivo ? 6 : 6, perd = vivo ? 3 : 1;
+  const total = seg + llevo + pos + falta + perd;
+  const mio = `<div class="vidrio mio">
+    <div class="mio-c"><div><span class="marca ${vivo ? "vivo" : ""}">${vivo ? late("Tus puntos, en vivo") : "Tus puntos esta semana"}</span><div class="num g" style="margin-top:10px">${seg + llevo}<small>pts</small></div></div>
+      <div class="der"><b>${vivo ? `Hasta ${seg + llevo + pos + falta}` : `Quedan ${falta}`}</b>${vivo ? "si todo te sale" : "puntos por jugar"}</div></div>
+    <div class="tramo" role="img" aria-label="${seg} asegurados, ${llevo} que llevas, ${pos} posibles, ${falta} por jugar"><i class="ok" style="width:${seg / total * 100}%"></i>${llevo ? `<i class="si" style="width:${llevo / total * 100}%"></i>` : ""}${pos ? `<i class="pos" style="width:${pos / total * 100}%"></i>` : ""}<i class="no" style="flex:1"></i></div>
+    <div class="tramo-l"><span><i style="background:var(--verde)"></i>${seg} asegurados</span>${vivo ? `<span><i style="background:var(--magenta)"></i>${llevo} los llevas</span><span><i style="background:#D9D5E0"></i>${pos} posibles</span>` : `<span><i style="background:#EDEAF1"></i>${falta} por jugar</span>`}</div>
+  </div>`;
+  const grupo = `<div class="rot"><b>${GRUPO.n}</b><span>${vivo ? "tu grupo favorito, ahora" : "tu grupo favorito"}</span></div>
+    <div class="vidrio lista">${GRUPO.filas.map((f) => `<div class="t-fila ${f.yo ? "yo" : ""}"><span class="p">${f.p}</span>${blob(f.adn, 22)}<span class="n">${f.n}${f.ia ? `<span class="ia">IA</span>` : ""}</span><span class="j">${vivo ? (f.m > 0 ? `<span class="sube" aria-label="sube ${f.m}">▲${f.m}</span>` : f.m < 0 ? `<span class="baja" aria-label="baja ${-f.m}">▼${-f.m}</span>` : "") : ""}</span><span class="t num">${vivo ? f.t : f.t - f.j + (f.yo ? 5 : 3)}</span></div>`).join("")}</div>`;
+  if (!vivo) return `${cab}${mio}${grupo}
+    <div class="rot"><b>Sigue</b><span>VIL–SEV en 2 h 14 min</span></div><div class="vidrio hoy">${PROX.map(filaHoy).join("")}</div>
+    <div class="rot"><b>Terminados</b><span>ayer</span></div><div class="vidrio hoy">${AYER.map(filaHoy).join("")}</div>`;
+  return `${cab}${mio}${grupo}
+    <div class="rot"><b>En juego</b><span>${VIVOS.length} partidos</span></div>
+    <div class="vidrio hoy">${VIVOS.map((m) => `<button type="button" class="cf" aria-label="${m.l} ${m.gl}, ${m.v} ${m.gv}. Abrir la ficha">${late(m.min.replace(/ .*/, ""))}
+      <span><span class="eqs">${prenda(m.l, 16)}${m.l}<span class="num">${m.gl}–${m.gv}</span>${m.v}${prenda(m.v, 16)}${m.uep ? CORAZON : ""}</span><span class="sub">Tú ${m.yo[0]}–${m.yo[1]}${m.uep ? ` · Último en pie: ${m.uep}` : ""}</span></span>
+      <span class="d">${pips(m.p)}<span>Llevas ${llevas(m.p)}</span></span></button>`).join("")}</div>
+    <div class="rot"><b>Hoy</b><span>por empezar y terminados</span></div><div class="vidrio hoy">${[...POR_EMPEZAR, ...TERMINADOS].map(filaHoy).join("")}</div>`;
+}
+
+function pintar() {
+  serie = 0;
+  for (const [id, f] of [["t-a", varA], ["t-b", varB], ["t-c", varC]]) {
+    const tel = document.getElementById(id), viejo = tel.querySelector(".pant"), y = viejo ? viejo.scrollTop : 0;
+    tel.innerHTML = `<div class="pant">${f()}</div>${NAV}`;
+    tel.querySelector(".pant").scrollTop = y;
+  }
+  document.querySelectorAll("[data-estado]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.estado === S.estado)));
+}
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("button, a.nota-f"); if (!b) return;
+  if (b.matches("a.nota-f")) { ev.preventDefault(); return; }
+  const d = b.dataset;
+  if (d.estado) { S.estado = d.estado; S.pestB = "partidos"; S.pestC = "vivo"; document.querySelectorAll(".pant").forEach((p) => (p.scrollTop = 0)); }
+  else if (d.sel) S.sel = d.sel;
+  else if (d.pestb) { S.pestB = d.pestb; if (S.estado === "noticias") S.estado = "vivo"; }
+  else if (d.pestc) { S.pestC = d.pestc; if (S.estado === "noticias") S.estado = "vivo"; }
+  else if (d.liga) S.liga = d.liga;
+  else return;
+  pintar();
+});
+pintar();
+</script>
