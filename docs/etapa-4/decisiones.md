@@ -448,8 +448,41 @@ Probado en el navegador con una cuenta temporal (borrada): el resumen con histor
 pintado encima de la respuesta real (sin escribir nada), la cuenta nueva en ceros, encender y
 apagar ligas y avisos, y el aviso al intentar quitar la última liga. Sin desborde ni errores.
 
-**Segunda entrega (pendiente):** el Blobatar grande con accesorios y vestirlo, la tienda con el
-catálogo y los precios de arriba (pestaña «Tienda»), y la cuenta: cambiar usuario, descargar mis
-datos, borrar con 14 días de gracia y los textos legales. Como pantalla nueva, la tienda parte
-del artefacto ya validado.
+**Segunda entrega (hecha, migración 022).** Capturas: `18-yo-tienda-y-cuenta.png`.
+- **El Blobatar de cuerpo entero** (`ui/BlobatarGrande.tsx`) es el dibujo de la etapa 3 llevado a
+  la app. Su ADN (`packages/reglas/src/blobatar.ts`, con pruebas) sale de un número por persona
+  que ahora se guarda al nacer la cuenta (`blobatares.semilla`): cambiar de usuario no cambia la
+  cara. El Blobatar chico de las listas usa el mismo color.
+- **La tienda** (pestaña «Tienda»): cada accesorio se ve puesto sobre TU Blobatar antes de
+  comprarlo. Gorra y lentes 60, marco 250, efecto 500 Chispas. Comprar pide confirmar; el precio
+  y si alcanza los decide Postgres. En la cabeza va una sola cosa: la corona quita la gorra.
+- **La corona de racha** no se compra: la entrega la tarea programada a quien gana tres jornadas
+  seguidas a Pronos en una liga (`otorgar_coronas`).
+- **La cuenta**: cambiar el usuario una vez cada 30 días (`cambiar_usuario`; no deja nombres que
+  empiecen por pronos, jaffett, admin, soporte o ayuda), descargar mis datos (un archivo JSON en
+  la web; la hoja de compartir en el teléfono) y borrar la cuenta con 14 días de gracia, que se
+  cancela desde un aviso arriba de la pestaña. Pasado el plazo, la pasada completa de la ingesta
+  borra la cuenta; sus grupos pasan al miembro más antiguo o se borran si no queda nadie, y sus
+  puntos salen de las tablas.
+
+Dos correcciones a lo que ya había, hechas en la 022:
+- La 021 guardaba los avisos en una columna nueva cuando la 002 ya tenía `preferencias_avisos`.
+  Se quitó la columna: los cuatro interruptores escriben en la tabla (retos → `rival_ia`,
+  grupos → `social`).
+- `editar_perfil` (002) dejaba cambiar el usuario sin límite. Nadie la llamaba; se borró.
+
+Probado: las reglas en la base dentro de una transacción que se deshizo, y la pantalla en el
+navegador con una cuenta temporal (borrada): comprar gorra y lentes (185 → 125 → 65 Chispas),
+ponérselos, la corona quitando la gorra, «Te faltan N», un usuario reservado rechazado, el
+cambio bueno y el campo bloqueado hasta el 30 de diciembre, la descarga del archivo con sus 12
+secciones, y pedir y cancelar el borrado. Sin desborde ni errores de la app.
+
+Pendiente:
+- Los accesorios solo se ven en tu propia pestaña: en tablas y grupos los demás ven tu Blobatar
+  sin ellos.
+- El Blobatar grande no se mueve todavía (en el diseño tiembla y parpadea).
+- El borrado definitivo a los 14 días no se ha visto correr con una cuenta real.
+- Los textos legales (términos y privacidad) siguen sin escribirse.
+- El catálogo tiene cinco accesorios; la etapa 1 pedía de 30 a 40.
+- No se ha probado en un iPhone (la hoja de compartir de «Descargar mis datos» es de ahí).
 

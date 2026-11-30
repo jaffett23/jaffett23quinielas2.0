@@ -41,7 +41,7 @@ export function BlobatarGrande({ usuario, semilla, puestos = [], tamano = 96 }: 
   const id = `blob${serie++}`;
   const con = (a: Accesorio) => puestos.includes(a);
   return (
-    <Svg width={tamano} height={tamano} viewBox="0 0 120 120" accessible={false}>
+    <Svg width={tamano} height={tamano} viewBox="0 0 120 120">
       <Defs>
         <LinearGradient id={`${id}a`} x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#5CB0FF" /><Stop offset="1" stopColor="#EF3093" /></LinearGradient>
         <RadialGradient id={`${id}g`} cx="35%" cy="28%" r="90%">

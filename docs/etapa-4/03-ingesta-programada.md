@@ -78,3 +78,9 @@ el marcador, lo guarda, resuelve los retos y escribe los resúmenes pendientes. 
 viene en `pronos` de la respuesta. Variable nueva y opcional en Vercel: `ANTHROPIC_API_KEY`
 (sin ella, las frases salen de plantilla).
 
+## Coronas y cuentas vencidas (30 de noviembre de 2026)
+
+Después de resolver los retos se entregan las coronas de racha (`otorgar_coronas`). En la pasada
+completa, además, se borran las cuentas que pidieron borrarse hace más de 14 días
+(`cuentas_por_borrar` y el borrado del usuario de Auth). Vienen en `pronos.coronas` y `cuentas`.
+
