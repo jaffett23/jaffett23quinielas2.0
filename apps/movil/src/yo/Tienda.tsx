@@ -1,10 +1,12 @@
 /**
- * Yo · la tienda y vestir al Blobatar. Cada accesorio se ve puesto sobre TU
- * Blobatar antes de comprarlo. Cuatro casos: lo llevas puesto, lo tienes, te
- * alcanza o te faltan Chispas; y la corona, que no se compra: se gana.
+ * Yo · la tienda y vestir al Blobatar, por ranura (cabeza, cara, cuello, mano,
+ * marco, efecto y fondo): va una pieza en cada una. Cada accesorio se ve puesto
+ * sobre TU Blobatar antes de comprarlo. Cuatro casos: lo llevas puesto, lo tienes,
+ * te alcanza o te faltan Chispas; y los de logro, que no se compran: se ganan.
  * Comprar pide confirmar: las Chispas no se devuelven. El precio y si te alcanza
  * los decide Postgres; aquí solo se enseña.
  */
+import { PIEZA, RANURAS, type Ranura } from "@jaffett23/reglas";
 import { useState } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { color, fuente, radio } from "@/tema";
@@ -15,8 +17,9 @@ import { Vidrio } from "@/ui/Vidrio";
 import { type Articulo, codigoDe, useComprar, useEquipar, useTienda, type Yo } from "./datos";
 
 const nombreDe = (a: Articulo) => t.yo.articulo[a.clave as keyof typeof t.yo.articulo] ?? a.clave;
-/** Cómo se vería: lo que llevas, más este; en la cabeza va una sola cosa. */
-const vistaCon = (puestos: string[], a: Articulo) => [...puestos.filter((c) => !((a.tipo === "corona" || a.tipo === "gorra") && (c === "corona" || c === "gorra"))), a.clave];
+const comoDe = (a: Articulo) => t.yo.como[a.clave as keyof typeof t.yo.como] ?? "";
+/** Cómo se vería: lo que llevas, más este en su ranura (lo que la ocupaba se quita). */
+const vistaCon = (puestos: string[], a: Articulo) => [...puestos.filter((c) => PIEZA[c]?.ranura !== a.ranura), a.clave];
 
 export function Tienda({ y }: { y: Yo }) {
   const tienda = useTienda(true);
@@ -31,8 +34,11 @@ export function Tienda({ y }: { y: Yo }) {
   return (
     <View style={e.grupo} testID="yo-tienda">
       {aviso ? <Text style={e.error} accessibilityLiveRegion="polite" testID="tienda-aviso">{aviso}</Text> : null}
+      {RANURAS.map((r) => ({ r, lista: articulos.filter((a) => a.ranura === r) })).filter((x) => x.lista.length).map(({ r, lista }) => (
+      <View key={r} style={e.ranura} testID={`ranura-${r}`}>
+      <Text style={e.ranuraTitulo}>{t.yo.ranura[r as Ranura]}</Text>
       <View style={e.rejilla}>
-        {articulos.map((a) => {
+        {lista.map((a) => {
           const logro = a.obtencion !== "tienda", falta = a.precio != null ? a.precio - chispas : 0;
           const ocupado = (comprar.isPending && comprar.variables === a.id) || (equipar.isPending && equipar.variables?.clave === a.clave);
           return (
@@ -44,7 +50,7 @@ export function Tienda({ y }: { y: Yo }) {
                 {a.tengo ? (
                   <Boton papel={a.puesto ? "claro" : "oscuro"} texto={a.puesto ? t.yo.quitarse : t.yo.ponerse} ocupado={ocupado} testID={`equipar-${a.clave}`}
                     alPulsar={() => { setAviso(null); equipar.mutate({ clave: a.clave, puesto: !a.puesto, usuario: y.usuario }, { onSuccess: refrescar, onError: () => setAviso(t.aviso.algoFallo) }); }} />
-                ) : logro ? <Text style={e.nota}>{t.yo.comoCorona}</Text>
+                ) : logro ? <Text style={e.nota}>{comoDe(a)}</Text>
                 : falta > 0 ? <View style={e.falta}><Text style={e.faltaTexto} testID={`falta-${a.clave}`}>{t.yo.teFaltan} {falta}</Text><Text style={e.nota}>{a.precio} {t.yo.chispas}</Text></View>
                 : porComprar === a.id ? (
                   <View style={e.confirma}>
@@ -62,12 +68,16 @@ export function Tienda({ y }: { y: Yo }) {
           );
         })}
       </View>
+      </View>
+      ))}
     </View>
   );
 }
 
 const e = StyleSheet.create({
-  grupo: { gap: 10 },
+  grupo: { gap: 16 },
+  ranura: { gap: 8 },
+  ranuraTitulo: { fontFamily: fuente.textoNegro, fontSize: 12.5, color: color.tinta, paddingHorizontal: 6 },
   rejilla: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   tarjeta: { flexBasis: "47%", flexGrow: 1, borderRadius: 22, padding: 12 },
   puesta: { borderWidth: 2, borderColor: color.tinta },

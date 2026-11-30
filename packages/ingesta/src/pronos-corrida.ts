@@ -19,13 +19,13 @@ type Pendiente = {
   mercado: Mercado | null; mercado_en: string | null;
   previa: { prediccion?: { forma?: [number, number]; ataque?: [number, number]; defensa?: [number, number] }; bajas?: { local: unknown[]; visitante: unknown[] } } | null;
 };
-export type ResultadoPronos = { pendientes: number; lineas: number; llenados: number; sinLinea: number; razonesEscritas: number; retos: unknown; coronas: number; resumenes: number; errores: string[] };
+export type ResultadoPronos = { pendientes: number; lineas: number; llenados: number; sinLinea: number; razonesEscritas: number; retos: unknown; logros: Record<string, number>; resumenes: number; errores: string[] };
 
 const SEIS_HORAS = 6 * 3600_000;
 export const MODELO_MARCADOR = "estadistico-v1";
 
 export async function correrPronos(base: Base, ahora = Date.now()): Promise<ResultadoPronos> {
-  const r: ResultadoPronos = { pendientes: 0, lineas: 0, llenados: 0, sinLinea: 0, razonesEscritas: 0, retos: null, coronas: 0, resumenes: 0, errores: [] };
+  const r: ResultadoPronos = { pendientes: 0, lineas: 0, llenados: 0, sinLinea: 0, razonesEscritas: 0, retos: null, logros: {}, resumenes: 0, errores: [] };
   const intento = async (que: string, f: () => Promise<void>) => { try { await f(); } catch (e) { r.errores.push(`${que}: ${e instanceof Error ? e.message : String(e)}`); } };
 
   await intento("llenar", async () => {
@@ -72,8 +72,8 @@ export async function correrPronos(base: Base, ahora = Date.now()): Promise<Resu
   });
 
   await intento("retos", async () => { r.retos = await rpc(base, "resolver_retos"); });
-  // La corona se gana con tres jornadas seguidas ganadas a Pronos: se entrega aquí, con los retos ya resueltos.
-  await intento("coronas", async () => { r.coronas = await rpc<number>(base, "otorgar_coronas"); });
+  // Los accesorios de logro (corona, llamas, laureles…) se entregan aquí, con los retos ya resueltos.
+  await intento("logros", async () => { r.logros = await rpc<Record<string, number>>(base, "otorgar_logros"); });
 
   await intento("resúmenes", async () => {
     const jornadas = await rpc<HechosJornada[]>(base, "resumenes_pendientes");

@@ -14,7 +14,7 @@ export type Yo = {
   ajustes: { idioma: "es" | "en"; zona: string; avisos: Record<Aviso, boolean> | null; es_admin: boolean } | null;
   cuenta: { usuario_desde: string | null; borrado_el: string | null; suspendida_hasta?: string | null } | null;
 };
-export type Articulo = { id: number; clave: string; tipo: string; rareza: "comun" | "raro" | "epico" | "legendario"; precio: number | null; obtencion: "tienda" | "logro" | "racha"; tengo: boolean; puesto: boolean };
+export type Articulo = { id: number; clave: string; tipo: string; ranura: string; rareza: "comun" | "raro" | "epico" | "legendario"; precio: number | null; obtencion: "tienda" | "logro" | "racha"; tengo: boolean; puesto: boolean };
 export type Tienda = { chispas: number; articulos: Articulo[] };
 
 const LLAVE = ["yo"];
