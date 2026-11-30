@@ -8,3 +8,4 @@ export * from "./previa.ts";
 export * from "./pronos.ts";
 export * from "./duelo.ts";
 export * from "./blobatar.ts";
+export * from "./accesorios.ts";

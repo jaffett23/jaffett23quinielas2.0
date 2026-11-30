@@ -10,13 +10,14 @@
  * se queda quieto.
  *
  * Los accesorios de los demás los trae `usePuestos`; los míos puede pasarlos la
- * pantalla con `puestos`.
+ * pantalla con `puestos`. Su dibujo es el catálogo de packages/reglas/src/accesorios.ts.
  */
-import { adn, mezclar, silueta, TINTA_BLOB as T, type Adn } from "@jaffett23/reglas";
+import { adn, CAJA_CHICA, CAJA_ENTERA, capasDeAccesorios, mezclar, silueta, TINTA_BLOB as T, type Adn } from "@jaffett23/reglas";
 import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 import Animated, { useReducedMotion } from "react-native-reanimated";
-import Svg, { Circle, Defs, Ellipse, G, LinearGradient, Path, RadialGradient, Rect, Stop } from "react-native-svg";
+import { useMemo } from "react";
+import Svg, { Circle, Defs, Ellipse, Path, RadialGradient, Rect, Stop, SvgXml } from "react-native-svg";
 import { color } from "@/tema";
 import { usePuestos } from "./puestos";
 
@@ -27,7 +28,6 @@ export function semillaDe(usuario: string): number {
   return h >>> 0;
 }
 
-export type Accesorio = "gorra" | "lentes" | "marco" | "efecto" | "corona";
 type Props = { usuario: string; semilla?: number | null; esIa?: boolean; tamano?: number; puestos?: readonly string[]; quieto?: boolean };
 
 // ── El movimiento ──────────────────────────────────────────────────────────
@@ -63,34 +63,9 @@ function Boca({ d, y }: { d: Adn; y: number }) {
     default: return <Ellipse cx={60} cy={y + 2.5} rx={4} ry={5} fill={T} />;
   }
 }
-const DESTELLOS: [number, number, number][] = [[14, 26, 5], [104, 34, 4], [100, 92, 5], [18, 88, 4], [60, 8, 4.5]];
-const destello = (x: number, y: number, r: number) =>
-  `M${x} ${y - r}l${r * 0.28} ${r * 0.72} ${r * 0.72} ${r * 0.28}-${r * 0.72} ${r * 0.28}-${r * 0.28} ${r * 0.72}-${r * 0.28}-${r * 0.72}-${r * 0.72}-${r * 0.28} ${r * 0.72}-${r * 0.28}z`;
-
-/** Lo que va por delante de la cara: en la cabeza una sola cosa (la corona gana a la gorra) y los lentes. */
-function Delante({ tope, con }: { tope: number; con: (a: Accesorio) => boolean }) {
-  return (
-    <>
-      {con("corona") ? (
-        <><Path d={`M44 ${tope + 4}l-3-15 9 7 10-12 10 12 9-7-3 15z`} fill="#FFC53D" stroke="#B8860B" strokeWidth={1.5} strokeLinejoin="round" /><Circle cx={60} cy={tope - 1} r={2.2} fill="#EF3093" /></>
-      ) : con("gorra") ? (
-        <><Path d={`M40 ${tope + 8}c0-14 9-20 20-20s20 6 20 20z`} fill="#EF3093" /><Path d={`M58 ${tope + 8}h34c0-5-6-8-14-8z`} fill="#C81F78" /><Circle cx={60} cy={tope - 12} r={2.4} fill="#C81F78" /></>
-      ) : null}
-      {con("lentes") ? (
-        <G transform="translate(0 -2)">
-          <Rect x={38} y={56} width={20} height={13} rx={5} fill={T} /><Rect x={62} y={56} width={20} height={13} rx={5} fill={T} />
-          <Path d="M58 61h4" stroke={T} strokeWidth={2.5} />
-          <Path d="M42 59l5 0M66 59l5 0" stroke="#fff" strokeWidth={1.6} strokeLinecap="round" opacity={0.6} />
-        </G>
-      ) : null}
-    </>
-  );
-}
-
 let serie = 0;
-const ENTERO = "0 0 120 120";
-/** El de lista se recorta al cuerpo: cabe la corona arriba y no se pierde la cara en 24 px. */
-const RECORTE = "13 9 94 94";
+/** El de lista se recorta al cuerpo: cabe lo de la cabeza arriba y no se pierde la cara en 24 px. */
+const ENTERO = CAJA_ENTERA, RECORTE = CAJA_CHICA;
 
 function Robot({ tamano }: { tamano: number }) {
   return (
@@ -106,46 +81,46 @@ function Figura({ usuario, semilla, puestos, tamano, entero, quieto }: { usuario
   const n = Math.abs(Number(semilla ?? semillaDe(usuario)));
   const d = adn(n), f = silueta(d);
   const id = `blob${serie++}`;
-  const con = (a: Accesorio) => puestos.includes(a);
+  // Los accesorios son texto SVG del catálogo (packages/reglas/src/accesorios.ts): una capa detrás del cuerpo y otra delante.
+  const llave = puestos.join(",");
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const capas = useMemo(() => capasDeAccesorios(f, puestos, !entero), [n, llave, entero]);
   const caja = entero ? ENTERO : RECORTE, trazo = entero ? 3 : 4;
-  // El grande parpadea: los ojos van en su propia capa, y lo que los tapa (lentes, gorra) en otra encima.
+  // El grande parpadea: los ojos van en su propia capa, debajo de lo que se lleva en la cara.
   const parpadea = entero && !quieto;
+  const capa = (xml: string) => (xml ? <View pointerEvents="none" style={StyleSheet.absoluteFill}><SvgXml xml={xml} width={tamano} height={tamano} /></View> : null);
   return (
     <Gelatina n={n} ritmo={d.ritmo} quieto={quieto} tamano={tamano}>
-      <Svg width={tamano} height={tamano} viewBox={caja}>
-        <Defs>
-          <LinearGradient id={`${id}a`} x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#5CB0FF" /><Stop offset="1" stopColor="#EF3093" /></LinearGradient>
-          <RadialGradient id={`${id}g`} cx="35%" cy="28%" r="90%">
-            <Stop offset="0" stopColor={mezclar(d.color, "#ffffff", 45)} /><Stop offset="0.55" stopColor={d.color} /><Stop offset="1" stopColor={mezclar(d.color, T, 80)} />
-          </RadialGradient>
-        </Defs>
-        {con("marco") ? <Circle cx={60} cy={entero ? 62 : 56} r={entero ? 55 : 44} fill="none" stroke={`url(#${id}a)`} strokeWidth={entero ? 5 : 6} /> : null}
-        {con("efecto") ? DESTELLOS.map(([x, y, r]) => <Path key={`${x}-${y}`} d={destello(entero ? x : 60 + (x - 60) * 0.8, entero ? y : 56 + (y - 56) * 0.8, entero ? r : r * 1.3)} fill="#EF3093" />) : null}
-        {entero ? (
-          <>
-            <Ellipse cx={60} cy={106} rx={27} ry={4} fill={T} opacity={0.1} />
-            <Path d={`M50 ${f.fondo - 2}v5c0 5-4 6-9 6`} fill="none" stroke={T} strokeWidth={3} strokeLinecap="round" />
-            <Path d={`M70 ${f.fondo - 2}v5c0 5 4 6 9 6`} fill="none" stroke={T} strokeWidth={3} strokeLinecap="round" />
-            <Path d={`M${f.izq + 3} 70c-9 0-12 4-12 9`} fill="none" stroke={T} strokeWidth={3} strokeLinecap="round" />
-            <Path d={`M${f.der - 3} 70c9 0 12 4 12 9`} fill="none" stroke={T} strokeWidth={3} strokeLinecap="round" />
-          </>
-        ) : null}
-        <Path d={f.ruta} fill={`url(#${id}g)`} stroke={T} strokeWidth={trazo} strokeLinejoin="round" />
-        <Path d={`M${f.izq + 11} ${f.tope + 20}q3-11 15-13`} fill="none" stroke="#fff" strokeWidth={3.5} strokeLinecap="round" opacity={0.7} />
-        {d.mejillas ? <><Ellipse cx={40} cy={71} rx={5} ry={3} fill="#FF5D8F" opacity={0.35} /><Ellipse cx={80} cy={71} rx={5} ry={3} fill="#FF5D8F" opacity={0.35} /></> : null}
-        <Boca d={d} y={72} />
-        {parpadea ? null : <><Ojos d={d} y={61} /><Delante tope={f.tope} con={con} /></>}
-      </Svg>
+      {capa(capas.detras)}
+      <View style={StyleSheet.absoluteFill}>
+        <Svg width={tamano} height={tamano} viewBox={caja}>
+          <Defs>
+            <RadialGradient id={`${id}g`} cx="35%" cy="28%" r="90%">
+              <Stop offset="0" stopColor={mezclar(d.color, "#ffffff", 45)} /><Stop offset="0.55" stopColor={d.color} /><Stop offset="1" stopColor={mezclar(d.color, T, 80)} />
+            </RadialGradient>
+          </Defs>
+          {entero ? (
+            <>
+              <Ellipse cx={60} cy={106} rx={27} ry={4} fill={T} opacity={0.1} />
+              <Path d={`M50 ${f.fondo - 2}v5c0 5-4 6-9 6`} fill="none" stroke={T} strokeWidth={3} strokeLinecap="round" />
+              <Path d={`M70 ${f.fondo - 2}v5c0 5 4 6 9 6`} fill="none" stroke={T} strokeWidth={3} strokeLinecap="round" />
+              <Path d={`M${f.izq + 3} 70c-9 0-12 4-12 9`} fill="none" stroke={T} strokeWidth={3} strokeLinecap="round" />
+              <Path d={`M${f.der - 3} 70c9 0 12 4 12 9`} fill="none" stroke={T} strokeWidth={3} strokeLinecap="round" />
+            </>
+          ) : null}
+          <Path d={f.ruta} fill={`url(#${id}g)`} stroke={T} strokeWidth={trazo} strokeLinejoin="round" />
+          <Path d={`M${f.izq + 11} ${f.tope + 20}q3-11 15-13`} fill="none" stroke="#fff" strokeWidth={3.5} strokeLinecap="round" opacity={0.7} />
+          {d.mejillas ? <><Ellipse cx={40} cy={71} rx={5} ry={3} fill="#FF5D8F" opacity={0.35} /><Ellipse cx={80} cy={71} rx={5} ry={3} fill="#FF5D8F" opacity={0.35} /></> : null}
+          <Boca d={d} y={72} />
+          {parpadea ? null : <Ojos d={d} y={61} />}
+        </Svg>
+      </View>
       {parpadea ? (
-        <>
-          <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { transformOrigin: `50% ${((61 / 120) * 100).toFixed(1)}%`, animationName: PARPADEO, animationDuration: `${d.parpadeo.toFixed(2)}s`, animationDelay: desfase(n, d.parpadeo), animationIterationCount: "infinite", animationTimingFunction: "linear" }]}>
-            <Svg width={tamano} height={tamano} viewBox={ENTERO}><Ojos d={d} y={61} /></Svg>
-          </Animated.View>
-          <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-            <Svg width={tamano} height={tamano} viewBox={ENTERO}><Delante tope={f.tope} con={con} /></Svg>
-          </View>
-        </>
+        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { transformOrigin: `50% ${((61 / 120) * 100).toFixed(1)}%`, animationName: PARPADEO, animationDuration: `${d.parpadeo.toFixed(2)}s`, animationDelay: desfase(n, d.parpadeo), animationIterationCount: "infinite", animationTimingFunction: "linear" }]}>
+          <Svg width={tamano} height={tamano} viewBox={ENTERO}><Ojos d={d} y={61} /></Svg>
+        </Animated.View>
       ) : null}
+      {capa(capas.delante)}
     </Gelatina>
   );
 }

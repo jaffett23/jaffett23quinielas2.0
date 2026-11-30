@@ -35,7 +35,8 @@ export function mezclar(a: string, b: string, p: number): string {
 }
 
 /** La silueta: ocho puntos alrededor del centro unidos con curvas suaves. */
-export function silueta(d: Adn): { ruta: string; tope: number; fondo: number; izq: number; der: number } {
+export type Silueta = { ruta: string; tope: number; fondo: number; izq: number; der: number };
+export function silueta(d: Adn): Silueta {
   const pts = d.radios.map((k, i) => {
     const a = (i / 8) * Math.PI * 2 - Math.PI / 2, r = 33 * k * (Math.sin(a) > 0.3 ? 0.92 : 1);
     return [60 + Math.cos(a) * r * 1.04, 62 + Math.sin(a) * r] as const;
