@@ -92,7 +92,7 @@ function Interruptor({ titulo, nota, valor, alCambiar, testID }: { titulo: strin
         <Text style={e.filaNombre}>{titulo}</Text>
         {nota ? <Text style={e.tenue}>{nota}</Text> : null}
       </View>
-      <Switch value={valor} onValueChange={alCambiar} trackColor={{ true: color.tinta, false: "#CFCBD8" }} thumbColor="#fff" accessibilityLabel={titulo} testID={testID} />
+      <Switch value={valor} onValueChange={alCambiar} trackColor={{ true: color.tinta, false: "#CFCBD8" }} thumbColor="#fff" {...({ activeThumbColor: "#fff" } as object)} accessibilityLabel={titulo} testID={testID} />
     </View>
   );
 }

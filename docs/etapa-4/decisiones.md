@@ -416,3 +416,40 @@ Pendiente:
 - Los retos de Último en pie y los dos candidatos que quedaron fuera (racha de tres, contra
   la corriente).
 
+## Pantalla 8 · Yo (validada el 30 de noviembre de 2026; primera entrega implementada)
+
+Artefacto: `16-yo.html`. Capturas de la primera entrega: `17-yo.png`.
+
+| Tema | Decisión |
+|---|---|
+| La pestaña | Variante **B** (pestañas internas) con el Blobatar y el saldo de la A, en tamaño intermedio |
+| Coin | **No se enseña** en la fase 1 |
+| Precios de accesorios | Común 60, raro 250, épico 500 Chispas; los de logro no se compran |
+| Vida extra de Último en pie | **Solo con la moneda de pago (Coin).** Mientras Coin no se venda, no hay vida extra a la venta. Precio sugerido 300, una por edición |
+| Los cuatro números | Puntos de la temporada, mejor puesto en tu país, marcadores exactos y duelo con Pronos |
+| Usuario y país | El usuario se cambia una vez cada 30 días; el país no se cambia desde la app |
+| Borrar la cuenta | Con 14 días de gracia |
+| Avisos | Cuatro interruptores: antes del cierre, tu jornada, retos de Pronos y tus grupos |
+
+Va en dos entregas.
+
+**Primera entrega (hecha, migración 021):** la cabecera con el Blobatar, el usuario, el país y
+el saldo de Chispas; «Resumen» (los cuatro números, puntos y puesto por liga, y los últimos
+movimientos de Chispas) y «Ajustes» (mis ligas, los cuatro avisos, idioma de los avisos, zona
+horaria, cerrar sesión y, para quien administra, el medidor).
+- Quitar una liga no borra nada ni saca de sus grupos; siempre queda al menos una (`ultima_liga`).
+- Los interruptores de avisos guardan la preferencia (`perfiles_privado.avisos`), pero **aún no
+  se manda ningún aviso**: las notificaciones no existen. La pantalla lo dice.
+- La app sigue el idioma del teléfono; el ajuste de idioma cambia el de los avisos y el del
+  resumen de Pronos. La pantalla lo dice.
+- El duelo con Pronos suma las jornadas cerradas de todas tus ligas que jugaron los dos.
+
+Probado en el navegador con una cuenta temporal (borrada): el resumen con historial de ejemplo
+pintado encima de la respuesta real (sin escribir nada), la cuenta nueva en ceros, encender y
+apagar ligas y avisos, y el aviso al intentar quitar la última liga. Sin desborde ni errores.
+
+**Segunda entrega (pendiente):** el Blobatar grande con accesorios y vestirlo, la tienda con el
+catálogo y los precios de arriba (pestaña «Tienda»), y la cuenta: cambiar usuario, descargar mis
+datos, borrar con 14 días de gracia y los textos legales. Como pantalla nueva, la tienda parte
+del artefacto ya validado.
+
