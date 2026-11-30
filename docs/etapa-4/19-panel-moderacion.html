@@ -1,0 +1,370 @@
+<title>Panel de moderación</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Layout: tres ventanas de navegador apiladas, una por variante del panel, gobernadas por un
+   conmutador de estado y otro de ancho (escritorio / 390). Cada ventana es un contenedor: su
+   interior se reacomoda según SU ancho, no el de la página. Un solo tema a propósito: el
+   producto es Light Mode sobre blanco (docs/etapa-3/decisiones.md); aquí, más sobrio. */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #B81A6C;
+  --tinta: #0C0B12; --tinta-2: #55525F; --tinta-3: #6F6C7A;
+  --fondo: #FFFFFF; --papel: #F6F5F8; --raya: #E6E3EB; --velo: rgba(20, 10, 40, .06);
+  --lima: #D8FF5E; --lima-tinta: #24330A;
+  --rojo: #C4262B; --rojo-fondo: #FCE9EA; --ambar: #8A5A00; --ambar-fondo: #FCEFCB; --verde: #0E6B39; --verde-fondo: #DDF3E6; --azul: #0F5FAE; --azul-fondo: #E1EEFC;
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--fondo); color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pagina { max-width: 1240px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+h1 b { color: var(--magenta); }
+.entrada { color: var(--tinta-2); max-width: 66ch; margin: 0; }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.indice a { display: inline-block; padding: 7px 14px; border-radius: 99px; background: var(--velo); color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+.seccion { margin-top: 60px; padding-top: 26px; border-top: 1px solid var(--raya); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -.025em; line-height: 1.05; margin: 0 0 8px; text-wrap: balance; }
+.seccion > p { color: var(--tinta-2); max-width: 68ch; margin: 0 0 20px; }
+.mandos { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 0; margin-bottom: 18px; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--raya); }
+.conm { display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px; border-radius: 12px; background: var(--velo); }
+.conm button { border: 0; background: none; padding: 6px 11px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--tinta-2); }
+.conm button[aria-pressed="true"] { background: #fff; color: var(--tinta); box-shadow: 0 1px 5px rgba(30,10,50,.16); }
+.var { margin-top: 34px; }
+.var-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 6px; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 22px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 22px; letter-spacing: -.015em; margin: 0; }
+.var-idea { margin: 0 0 14px; color: var(--tinta-2); max-width: 70ch; }
+.notas { margin: 14px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px 22px; font-size: 13.5px; color: var(--tinta-2); }
+.notas li { display: grid; grid-template-columns: 16px 1fr; gap: 6px; }
+.notas li::before { content: "+"; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo); }
+
+/* ── La ventana del navegador ────────────────────────────────────────────── */
+.marco { overflow-x: auto; }
+.ventana { width: 100%; max-width: 1180px; margin: 0 auto; border: 1px solid #D9D5E0; border-radius: 12px; background: var(--fondo); box-shadow: 0 24px 50px -30px rgba(30,10,40,.35); overflow: hidden; container-type: inline-size; font-size: 13px; line-height: 1.35; }
+[data-ancho="390"] .ventana { max-width: 390px; }
+.cromo { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #EFEDF2; border-bottom: 1px solid #D9D5E0; }
+.cromo i { width: 9px; height: 9px; border-radius: 50%; background: #C9C4D2; flex: none; }
+.cromo span { flex: 1; min-width: 0; margin-left: 6px; padding: 3px 10px; border-radius: 7px; background: #fff; color: var(--tinta-2); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app { position: relative; min-height: 560px; display: flex; flex-direction: column; }
+.tope { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-bottom: 1px solid var(--raya); }
+.marca { font-family: var(--titulo); font-weight: 800; font-size: 15px; letter-spacing: -.02em; }
+.marca b { color: var(--magenta); }
+.tope .quien { margin-left: auto; color: var(--tinta-2); font-size: 12px; white-space: nowrap; }
+.nav { display: flex; gap: 2px; flex-wrap: wrap; }
+.nav button { border: 0; background: none; padding: 6px 10px; border-radius: 8px; font-weight: 600; font-size: 12.5px; color: var(--tinta-2); display: flex; align-items: center; gap: 6px; }
+.nav button[aria-current="page"] { background: var(--tinta); color: #fff; }
+.cuenta { min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--magenta); color: #fff; font-size: 10.5px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.p-reclamo { background: var(--rojo-fondo); color: var(--rojo); } .p-reporte { background: var(--azul-fondo); color: var(--azul); }
+.p-revisar { background: var(--ambar-fondo); color: var(--ambar); } .p-ok { background: var(--verde-fondo); color: var(--verde); } .p-gris { background: var(--velo); color: var(--tinta-2); }
+.tenue { color: var(--tinta-2); } .num { font-variant-numeric: tabular-nums; }
+.btn { border: 1px solid var(--raya); background: #fff; padding: 7px 11px; border-radius: 9px; font-weight: 600; font-size: 12.5px; min-height: 34px; }
+.btn:hover { background: var(--papel); }
+.btn.oscuro { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.btn.peligro { border-color: #E9B4B6; color: var(--rojo); }
+.btn.peligro.lleno { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.acciones { display: flex; flex-wrap: wrap; gap: 6px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--raya); vertical-align: top; }
+th { font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-3); font-weight: 700; white-space: nowrap; }
+tbody tr.toca { cursor: pointer; } tbody tr.toca:hover { background: var(--papel); }
+.desliza { overflow-x: auto; }
+h3.t { font-family: var(--titulo); font-weight: 700; font-size: 16px; letter-spacing: -.01em; margin: 0; }
+h4.r { font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-3); margin: 0 0 5px; }
+dl.ficha { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; }
+dl.ficha dt { color: var(--tinta-2); } dl.ficha dd { margin: 0; font-weight: 600; }
+blockquote.dicho { margin: 0; padding: 9px 11px; border-radius: 9px; background: var(--papel); border: 1px solid var(--raya); }
+.aviso { padding: 8px 10px; border-radius: 9px; background: var(--ambar-fondo); color: var(--ambar); font-weight: 600; }
+.vacio { flex: 1; display: grid; place-content: center; text-align: center; gap: 6px; padding: 40px 16px; color: var(--tinta-2); }
+.vacio b { font-family: var(--titulo); font-size: 20px; color: var(--tinta); letter-spacing: -.01em; }
+
+/* A · Bandeja única */
+.a-cuerpo { flex: 1; display: grid; grid-template-columns: 172px minmax(0, 1fr) minmax(0, 420px); min-height: 0; }
+.a-lado { border-right: 1px solid var(--raya); padding: 10px 8px; background: var(--papel); }
+.a-lado .nav { flex-direction: column; } .a-lado .nav button { justify-content: space-between; width: 100%; }
+.a-cola { min-width: 0; border-right: 1px solid var(--raya); }
+.a-item { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 10px; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--raya); background: none; padding: 10px 12px; }
+.a-item:hover { background: var(--papel); } .a-item[aria-current="true"] { background: #F1EEF6; box-shadow: inset 3px 0 0 var(--tinta); }
+.a-item .que { font-weight: 700; } .a-item .sub { grid-column: 2 / 4; color: var(--tinta-2); }
+.a-det { min-width: 0; padding: 14px; display: grid; gap: 12px; align-content: start; }
+@container (max-width: 860px) {
+  .a-cuerpo { grid-template-columns: minmax(0, 1fr); }
+  .a-lado { border-right: 0; border-bottom: 1px solid var(--raya); padding: 6px 8px; } .a-lado .nav { flex-direction: row; } .a-lado .nav button { width: auto; }
+  .a-cola { border-right: 0; } .abierto .a-cola { display: none; }
+}
+/* B · Por caso */
+.b-cuerpo { flex: 1; padding: 14px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.b-dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.b-parte { border: 1px solid var(--raya); border-radius: 10px; padding: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.linea { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.linea li { position: relative; padding: 14px 10px 0 0; border-top: 2px solid var(--raya); }
+.linea li::before { content: ""; position: absolute; top: -6px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--tinta); }
+.linea li.clave::before { background: var(--rojo); } .linea li b { display: block; }
+@container (max-width: 700px) {
+  .b-dos { grid-template-columns: minmax(0, 1fr); }
+  .linea { grid-template-columns: minmax(0, 1fr); } .linea li { border-top: 0; border-left: 2px solid var(--raya); padding: 0 0 12px 14px; } .linea li::before { top: 2px; left: -6px; }
+  .ocultable { display: none; }
+}
+/* C · Tablero */
+.c-cuerpo { flex: 1; padding: 14px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.cifra { border: 1px solid var(--raya); border-radius: 10px; padding: 10px 12px; }
+.cifra b { display: block; font-family: var(--titulo); font-size: 26px; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cifra.ojo { background: var(--ambar-fondo); border-color: #EAD79A; }
+.tablero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.col { background: var(--papel); border-radius: 10px; padding: 8px; display: grid; gap: 6px; align-content: start; min-height: 150px; }
+.col.sobre { outline: 2px dashed var(--tinta-3); }
+.col h4 { margin: 2px 4px 4px; font-size: 12px; display: flex; justify-content: space-between; }
+.carta { background: #fff; border: 1px solid var(--raya); border-radius: 9px; padding: 9px 10px; display: grid; gap: 4px; cursor: grab; }
+.carta .pie { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.carta button.mini { border: 0; background: var(--velo); border-radius: 7px; padding: 3px 8px; font-size: 11.5px; font-weight: 600; }
+.carta button.abre { border: 0; background: none; padding: 0; text-align: left; font-weight: 700; }
+.cajon { position: absolute; inset: 0 0 0 auto; width: min(460px, 100%); background: #fff; border-left: 1px solid var(--raya); box-shadow: -18px 0 40px -22px rgba(20,10,40,.4); padding: 14px; display: grid; gap: 12px; align-content: start; overflow-y: auto; }
+@container (max-width: 700px) { .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tablero { grid-template-columns: minmax(0, 1fr); } }
+/* Confirmación y sin acceso */
+.cortina { position: absolute; inset: 0; background: rgba(12,11,18,.45); display: grid; place-items: center; padding: 14px; z-index: 3; }
+.dialogo { width: min(430px, 100%); background: #fff; border-radius: 12px; padding: 16px; display: grid; gap: 10px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.5); }
+.dialogo textarea { width: 100%; min-height: 70px; border: 1px solid #BDB8C6; border-radius: 9px; padding: 8px 10px; resize: vertical; font-size: 16px; }
+.dialogo label { font-weight: 700; }
+/* Otras secciones, tablas y decisiones */
+.tres-paneles { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.panel { border: 1px solid var(--raya); border-radius: 12px; padding: 14px; display: grid; gap: 10px; align-content: start; min-width: 0; font-size: 13px; line-height: 1.35; }
+.busca { display: flex; gap: 6px; } .busca input { flex: 1; min-width: 0; border: 1px solid #BDB8C6; border-radius: 9px; padding: 7px 10px; font-size: 16px; }
+.tabla-doc th, .tabla-doc td { padding: 9px 12px; font-size: 14px; } .tabla-doc { min-width: 640px; }
+.preg { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; counter-reset: p; }
+.preg > li { counter-increment: p; display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 10px; }
+.preg > li::before { content: counter(p); font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); line-height: 1.1; }
+.preg h3 { margin: 0 0 4px; font-family: var(--titulo); font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
+.preg p { margin: 0 0 6px; font-size: 14px; color: var(--tinta-2); max-width: 72ch; }
+.preg ul { margin: 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; max-width: 72ch; }
+.rec { display: inline-block; padding: 1px 8px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-size: 11.5px; font-weight: 700; margin-left: 4px; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) { .cajon, .dialogo { animation: entra .18s ease-out; } @keyframes entra { from { opacity: 0; transform: translateY(6px); } } }
+</style>
+
+<div class="pagina">
+  <p class="etapa">Etapa 4 · Panel de administración · Entrega 1 · 30 de noviembre de 2026</p>
+  <h1>El panel de <b>moderación</b></h1>
+  <p class="entrada">La herramienta web para contestar lo que la app ya genera: reclamos de expulsión, reportes, grupos y cuentas. Vive en el sitio, solo entra quien administra y cada acción queda en la auditoría. Tres formas de armarlo. Todos los nombres, grupos y textos de abajo son de ejemplo: ningún dato es real.</p>
+  <ul class="indice">
+    <li><a href="#variantes">Las tres variantes</a></li><li><a href="#otras">Grupos, cuentas y auditoría</a></li><li><a href="#base">Qué existe y qué falta</a></li><li><a href="#decides">Qué decides</a></li>
+  </ul>
+
+  <section class="seccion" id="variantes">
+    <h2>La bandeja, de tres formas</h2>
+    <p>Cambia el estado y el ancho: las tres ventanas cambian a la vez. Las filas y las tarjetas se pueden tocar para abrir un caso; en la C las tarjetas se arrastran entre columnas (o se mueven con su botón).</p>
+    <div class="mandos">
+      <div class="conm" role="group" aria-label="Estado" id="estados"></div>
+      <div class="conm" role="group" aria-label="Ancho" id="anchos"></div>
+    </div>
+    <div id="lienzo" data-ancho="1180">
+      <article class="var">
+        <div class="var-cab"><span class="var-letra">A</span><h3 class="var-nombre">Bandeja única</h3></div>
+        <p class="var-idea">Todo lo que pide respuesta en una sola cola, lo más viejo arriba, con su tipo. El detalle se abre a la derecha sin perder la cola de vista.</p>
+        <div class="marco"><div class="ventana"><div class="cromo"><i></i><i></i><i></i><span>jaffett23.com/admin/bandeja</span></div><div class="app" id="v-a"></div></div></div>
+        <ul class="notas"><li>Se trabaja de corrido: atender uno y pasar al siguiente sin cambiar de página.</li><li>Una sola cifra dice cuánto falta.</li><li class="menos">El detalle va en un panel angosto: el retrato y la historia quedan apretados.</li><li class="menos">Reclamos y reportes mezclados piden leer el tipo en cada fila.</li></ul>
+      </article>
+      <article class="var">
+        <div class="var-cab"><span class="var-letra">B</span><h3 class="var-nombre">Por caso</h3></div>
+        <p class="var-idea">La bandeja es una tabla densa. Cada reclamo se abre como expediente a página completa: la línea de tiempo, las dos partes lado a lado y el historial de quien administra.</p>
+        <div class="marco"><div class="ventana"><div class="cromo"><i></i><i></i><i></i><span id="url-b">jaffett23.com/admin/reclamos</span></div><div class="app" id="v-b"></div></div></div>
+        <ul class="notas"><li>Es la que mejor deja juzgar: se ve qué pasó, en qué orden y quién es cada quien.</li><li>Cada caso tiene su dirección: se puede pasar el enlace a otra persona.</li><li class="menos">Atender varios seguidos cuesta un ir y venir a la tabla.</li><li class="menos">Con pocos casos al día, la página entera puede sentirse de más.</li></ul>
+      </article>
+      <article class="var">
+        <div class="var-cab"><span class="var-letra">C</span><h3 class="var-nombre">Tablero</h3></div>
+        <p class="var-idea">Arriba, cuatro cifras. Debajo, tres columnas: nuevo, en revisión y atendido. Las tarjetas se arrastran de una a otra.</p>
+        <div class="marco"><div class="ventana"><div class="cromo"><i></i><i></i><i></i><span>jaffett23.com/admin</span></div><div class="app" id="v-c"></div></div></div>
+        <ul class="notas"><li>De un vistazo se sabe cómo va la moderación y qué quedó a medias.</li><li>«En revisión» sirve cuando administran dos personas.</li><li class="menos">Agrega un estado intermedio que hoy la base no tiene.</li><li class="menos">Arrastrar no funciona bien en el teléfono: ahí se mueve con un botón.</li><li class="menos">Las cifras solo dicen algo cuando haya volumen.</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="seccion" id="otras">
+    <h2>Grupos, cuentas y auditoría</h2>
+    <p>Las otras tres secciones son iguales en las tres variantes: buscar, ver lo necesario y actuar con motivo. De una cuenta no se ven contraseñas ni marcadores ajenos antes del cierre.</p>
+    <div class="tres-paneles">
+      <div class="panel">
+        <h3 class="t">Grupos</h3>
+        <div class="busca"><input id="busca-grupo" type="search" value="jueves" aria-label="Buscar grupo por nombre o código"><button class="btn" type="button">Buscar</button></div>
+        <div><b>Los del Jueves</b> <span class="pill p-gris">Público</span><div class="tenue">LaLiga · Quiniela · 14 de 100 · administra <b>tavo_mx</b> · código DC912046</div></div>
+        <div><h4 class="r">Movimientos</h4><div>tavo_mx sacó a <b>lupita_gol</b> · Inactivo · 28 nov <span class="pill p-reclamo">Reclamado</span></div><div>tavo_mx sacó a <b>el_nuevo77</b> · Sin invitación · 26 nov</div></div>
+        <div class="acciones"><button class="btn" type="button">Renombrar</button><button class="btn" type="button">Pasar a privado</button><button class="btn" type="button">Quitar administración</button><button class="btn peligro" type="button">Cerrar el grupo</button></div>
+      </div>
+      <div class="panel">
+        <h3 class="t">Cuentas</h3>
+        <div class="busca"><input id="busca-cuenta" type="search" value="tavo_mx" aria-label="Buscar cuenta por usuario o correo"><button class="btn" type="button">Buscar</button></div>
+        <dl class="ficha"><dt>Usuario</dt><dd>tavo_mx <span class="pill p-revisar">A revisar</span></dd><dt>Alta</dt><dd>12 sep 2026 · México</dd><dt>Ligas</dt><dd>LaLiga, Liga MX</dd><dt>Grupos</dt><dd>3 (administra 2)</dd><dt>Reportes</dt><dd>hizo 0 · recibió 1</dd><dt>Reclamos</dt><dd class="num">3 en 30 días</dd><dt>Borrado</dt><dd>No lo ha pedido</dd></dl>
+        <div class="acciones"><button class="btn peligro" type="button">Suspender</button><button class="btn" type="button" disabled>Reactivar</button></div>
+      </div>
+      <div class="panel">
+        <h3 class="t">Auditoría</h3>
+        <div class="desliza"><table><thead><tr><th scope="col">Cuándo</th><th scope="col">Quién</th><th scope="col">Qué</th></tr></thead><tbody>
+          <tr><td class="num tenue">30 nov 14:02</td><td>brau23</td><td>Levantó el veto de <b>lupita_gol</b> en Los del Jueves<div class="tenue">«Tenía marcadores en la jornada 13.»</div></td></tr>
+          <tr><td class="num tenue">30 nov 13:58</td><td>brau23</td><td>Marcó atendido el reclamo #41</td></tr>
+          <tr><td class="num tenue">29 nov 20:15</td><td>brau23</td><td>Renombró un grupo público<div class="tenue">«Nombre ofensivo, reportado dos veces.»</div></td></tr>
+        </tbody></table></div>
+        <p class="tenue" style="margin:0">Solo lectura. Nada se edita ni se borra.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="base">
+    <h2>Qué existe y qué falta</h2>
+    <p>Lo que ya hay en la base para cada parte y lo que habría que construir. Es igual para las tres variantes, salvo donde se dice.</p>
+    <div class="desliza"><table class="tabla-doc"><thead><tr><th scope="col">Parte</th><th scope="col">Ya existe</th><th scope="col">Falta</th></tr></thead><tbody>
+      <tr><td><b>Entrar</b></td><td><code>perfiles_privado.es_admin</code> y la función <code>es_admin()</code>; el sitio en Vercel</td><td>La sesión de Supabase en el sitio, la comprobación del rol en el servidor en cada página y acción, y la pantalla de «no tienes acceso»</td></tr>
+      <tr><td><b>Reclamos de expulsión</b></td><td><code>reportes</code> con el retrato del momento y cuántos reclamos lleva ese administrador; <code>grupo_expulsiones</code>; <code>atendido_en</code></td><td>Funciones de lectura para quien administra, una nota al atender, levantar el veto desde el panel (hoy solo lo hace quien administra el grupo) y quitar la administración</td></tr>
+      <tr><td><b>Reportes</b></td><td>La tabla <code>reportes</code> (usuario o grupo, motivo, detalle)</td><td>En la app aún no hay dónde reportar a una persona o a un grupo: la bandeja saldría vacía hasta entonces</td></tr>
+      <tr><td><b>Grupos</b></td><td><code>grupos</code>, <code>grupo_miembros</code>, movimientos, <code>editar_grupo</code> (solo para su administrador)</td><td>Buscar, y renombrar, pasar a privado y cerrar como administración. Archivar pide una columna nueva</td></tr>
+      <tr><td><b>Cuentas</b></td><td><code>perfiles</code>, ligas, grupos, borrado solicitado; el correo vive en Auth</td><td>Buscar por correo desde el servidor, suspender y reactivar (no existe: pide una columna y que las funciones la respeten)</td></tr>
+      <tr><td><b>Auditoría</b></td><td>La tabla <code>auditoria</code> (actor, acción, detalle, fecha)</td><td>Que cada acción del panel escriba en ella, y la pantalla de lectura</td></tr>
+      <tr><td><b>Solo en la C</b></td><td>—</td><td>El estado «en revisión» y quién lo tomó: dos columnas nuevas en <code>reportes</code></td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="seccion" id="decides">
+    <h2>Qué decides</h2>
+    <p>Siete preguntas. La opción marcada es mi recomendación: es criterio mío, no un dato medido.</p>
+    <ol class="preg">
+      <li><div><h3>La variante</h3><ul>
+        <li><b>A · Bandeja única</b> <span class="rec">Recomendada</span>: con una sola persona y pocos casos al día, lo que importa es contestar rápido. Le sumaría la línea de tiempo de la B dentro del detalle.</li>
+        <li><b>B · Por caso</b>: mejor para juzgar cada reclamo con calma.</li>
+        <li><b>C · Tablero</b>: tiene sentido cuando haya volumen y más de una persona.</li></ul></div></li>
+      <li><div><h3>Cómo entra quien administra</h3><p>Con su misma cuenta de la app; el rol se comprueba en el servidor en cada página y en cada acción.</p><ul>
+        <li>Segundo factor obligatorio (código de una app de autenticación) para entrar al panel. <span class="rec">Recomendado</span></li>
+        <li>Solo correo y contraseña o código, como en la app.</li></ul></div></li>
+      <li><div><h3>Suspender una cuenta</h3><ul>
+        <li>Por plazo definido: 7 o 30 días, o indefinido, siempre con motivo. La persona suspendida puede entrar, ve un aviso con el motivo y la fecha, y no puede llenar, entrar a grupos ni crear nada. <span class="rec">Recomendado</span></li>
+        <li>Solo indefinido, y la persona no puede iniciar sesión.</li></ul>
+        <p>A saber: suspender no borra puntos. Si además debe salir de las tablas mientras dure, es otra decisión.</p></div></li>
+      <li><div><h3>Cuándo se marca a un administrador de grupo como «a revisar»</h3><ul>
+        <li>Con 2 reclamos en 30 días. <span class="rec">Recomendado</span></li>
+        <li>Con 3 o más, o sin marca automática.</li></ul>
+        <p>La marca no hace nada sola: solo sube sus casos y los señala.</p></div></li>
+      <li><div><h3>Cerrar un grupo</h3><ul>
+        <li>Archivarlo: nadie entra ni lo ve, la historia se conserva y se puede reabrir. <span class="rec">Recomendado</span></li>
+        <li>Borrarlo: desaparece con sus movimientos; no hay vuelta atrás.</li></ul></div></li>
+      <li><div><h3>Los nombres de los grupos públicos</h3><ul>
+        <li>Salen directo al catálogo y se revisan solo si alguien los reporta, con una lista de «públicos nuevos» en el panel para echarles un ojo. <span class="rec">Recomendado</span></li>
+        <li>Pasan por una cola de revisión antes de salir: nada ofensivo llega al catálogo, pero cada grupo público espera a que alguien lo apruebe.</li></ul></div></li>
+      <li><div><h3>Quiénes administran</h3><ul>
+        <li>Un solo rol por ahora (el que ya existe) y solo tú. <span class="rec">Recomendado</span></li>
+        <li>Dos niveles desde el principio: moderación (reclamos, reportes, grupos, cuentas) y operación (ingesta, marcadores, precios), para poder sumar a alguien sin darle todo.</li></ul></div></li>
+    </ol>
+  </section>
+</div>
+
+<script>
+const CASOS = [
+  { id: 41, tipo: "reclamo", hace: "hace 2 días", quien: "lupita_gol", grupo: "Los del Jueves", liga: "LaLiga", publico: true, admin: "tavo_mx", reclamosAdmin: 3, motivo: "Inactivo", puesto: 6, inactivo: false, miembros: 14, ingreso: "3 oct 2026", sacado: "28 nov 2026", reclamo: "28 nov 2026",
+    dicho: "No soy inactiva: llené la jornada 13 completa. Me sacó el mismo día que le gané en la tabla.", col: "nuevo" },
+  { id: 40, tipo: "reporte", hace: "hace 2 días", quien: "memo_nfl", grupo: "Sobrevivientes MX", liga: "NFL", publico: true, admin: "—", reclamosAdmin: 0, motivo: "Nombre ofensivo", dicho: "El nombre del grupo cambió ayer y es un insulto.", col: "nuevo", contra: "un grupo" },
+  { id: 39, tipo: "reclamo", hace: "hace 3 días", quien: "el_nuevo77", grupo: "Los del Jueves", liga: "LaLiga", publico: true, admin: "tavo_mx", reclamosAdmin: 3, motivo: "Entró sin invitación", puesto: 11, inactivo: false, miembros: 15, ingreso: "25 nov 2026", sacado: "26 nov 2026", reclamo: "27 nov 2026",
+    dicho: "El grupo es público. Entré desde el catálogo.", col: "revision" },
+  { id: 37, tipo: "reporte", hace: "hace 4 días", quien: "carla_dt", grupo: "—", liga: "—", publico: false, admin: "—", reclamosAdmin: 0, motivo: "Conducta ofensiva", dicho: "Usa un nombre de usuario que insulta a un equipo.", col: "nuevo", contra: "rival_anonimo" },
+  { id: 35, tipo: "reclamo", hace: "hace 6 días", quien: "pepe_pumas", grupo: "Oficina 4B", liga: "Liga MX", publico: false, admin: "jefa_ana", reclamosAdmin: 1, motivo: "Cuenta falsa o duplicada", puesto: 9, inactivo: true, miembros: 22, ingreso: "14 ago 2026", sacado: "23 nov 2026", reclamo: "24 nov 2026",
+    dicho: "Tengo una sola cuenta.", col: "atendido" },
+];
+const ESTADOS = [["bandeja", "Con pendientes"], ["abierto", "Reclamo abierto"], ["confirmar", "Confirmar acción"], ["vacia", "Nada pendiente"], ["acceso", "Sin acceso"]];
+let estado = "bandeja", abierto = 41, cols = Object.fromEntries(CASOS.map((c) => [c.id, c.col]));
+const $ = (id) => document.getElementById(id);
+const caso = () => CASOS.find((c) => c.id === abierto) ?? CASOS[0];
+const pendientes = () => CASOS.filter((c) => cols[c.id] !== "atendido");
+const tipo = (c) => `<span class="pill ${c.tipo === "reclamo" ? "p-reclamo" : "p-reporte"}">${c.tipo === "reclamo" ? "Reclamo" : "Reporte"}</span>`;
+const revisar = (c) => c.reclamosAdmin >= 2 ? ` <span class="pill p-revisar">${c.reclamosAdmin} reclamos en 30 días</span>` : "";
+const tope = (nav) => `<div class="tope"><span class="marca">Jaffett<b>23</b> · Admin</span>${nav}<span class="quien">brau23</span></div>`;
+const SECC = [["Bandeja", true], ["Grupos"], ["Cuentas"], ["Auditoría"]];
+const nav = (actual, conCuenta = true) => `<nav class="nav" aria-label="Secciones">${SECC.map(([n]) => `<button type="button" ${n === actual ? 'aria-current="page"' : ""}>${n}${n === "Bandeja" && conCuenta && estado !== "vacia" ? `<span class="cuenta">${pendientes().length}</span>` : ""}</button>`).join("")}</nav>`;
+const SIN_ACCESO = `<div class="vacio" role="alert"><b>No tienes acceso</b><span>Esta sección es para quien administra Jaffett23.</span><span><button class="btn" type="button">Volver al sitio</button></span></div>`;
+const VACIA = `<div class="vacio"><b>Nada pendiente</b><span>No hay reclamos ni reportes sin atender.</span><span class="tenue">Último atendido: hace 3 horas.</span></div>`;
+
+function retrato(c) {
+  if (c.tipo !== "reclamo") return `<dl class="ficha"><dt>Reporta</dt><dd>${c.quien}</dd><dt>Contra</dt><dd>${c.contra === "un grupo" ? c.grupo : c.contra}</dd><dt>Motivo</dt><dd>${c.motivo}</dd></dl>`;
+  return `<dl class="ficha"><dt>Motivo dado</dt><dd>${c.motivo}</dd><dt>Puesto al salir</dt><dd class="num">${c.puesto}.º de ${c.miembros}</dd><dt>¿Era inactivo?</dt><dd>${c.inactivo ? "Sí, según la base" : "No, según la base"}</dd><dt>Grupo</dt><dd>${c.publico ? "Público" : "Privado"} · ${c.liga}</dd><dt>Ingreso</dt><dd>${c.ingreso}</dd></dl>`;
+}
+const choque = (c) => c.tipo === "reclamo" && ((c.motivo === "Inactivo" && !c.inactivo) || (c.motivo === "Entró sin invitación" && c.publico))
+  ? `<div class="aviso">${c.motivo === "Inactivo" ? "El motivo fue «Inactivo», pero la base no lo tenía como inactivo." : "El motivo fue «Sin invitación», pero el grupo era público."}</div>` : "";
+function accionesDe(c) {
+  return c.tipo === "reclamo"
+    ? `<div class="acciones"><button class="btn oscuro" type="button">Marcar atendido</button><button class="btn" type="button">Levantar el veto</button><button class="btn peligro" type="button" data-pide="Quitar la administración a ${c.admin}">Quitar la administración</button><button class="btn peligro" type="button" data-pide="Cerrar «${c.grupo}»">Cerrar el grupo</button></div>`
+    : `<div class="acciones"><button class="btn oscuro" type="button">Marcar atendido</button>${c.contra === "un grupo" ? `<button class="btn" type="button">Renombrar el grupo</button><button class="btn peligro" type="button" data-pide="Cerrar «${c.grupo}»">Cerrar el grupo</button>` : `<button class="btn peligro" type="button" data-pide="Suspender a ${c.contra}">Suspender la cuenta</button>`}</div>`;
+}
+const linea = (c) => `<ol class="linea"><li><b>Entró al grupo</b><span class="tenue">${c.ingreso}</span></li><li class="clave"><b>Lo sacaron</b><span class="tenue">${c.sacado} · ${c.motivo}</span></li><li><b>Reclamó</b><span class="tenue">${c.reclamo}</span></li><li><b>Sin atender</b><span class="tenue">${c.hace}</span></li></ol>`;
+const confirmar = () => `<div class="cortina"><form class="dialogo" role="alertdialog" aria-labelledby="dlg-t" onsubmit="return false">
+  <h3 class="t" id="dlg-t">${pide}</h3><p class="tenue" style="margin:0">${pide.startsWith("Cerrar") ? "Nadie podrá entrar ni verlo. Sus miembros reciben un aviso." : pide.startsWith("Quitar") ? "La administración pasa al miembro más antiguo. Sigue siendo miembro." : "No podrá llenar ni entrar a grupos mientras dure."} Queda en la auditoría con tu usuario.</p>
+  <label for="dlg-motivo">Motivo (obligatorio)</label><textarea id="dlg-motivo" required minlength="10" placeholder="Qué viste y por qué lo haces"></textarea>
+  <div class="acciones" style="justify-content:flex-end"><button class="btn" type="button" data-cancela>Cancelar</button><button class="btn peligro lleno" type="submit" id="dlg-ok" disabled>${pide.split(" ").slice(0, 1)[0]}</button></div></form></div>`;
+let pide = "Cerrar «Los del Jueves»";
+
+function detalleA(c) {
+  return `<div class="a-det"><div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${tipo(c)}<span class="tenue num">#${c.id} · ${c.hace}</span></div><h3 class="t" style="margin-top:6px">${c.tipo === "reclamo" ? `${c.quien} reclama su expulsión de ${c.grupo}` : `${c.quien} reporta ${c.contra === "un grupo" ? c.grupo : "a " + c.contra}`}</h3>
+    ${c.tipo === "reclamo" ? `<div class="tenue">Lo sacó <b style="color:var(--tinta)">${c.admin}</b>${revisar(c)}</div>` : ""}</div>${choque(c)}<div><h4 class="r">El retrato del momento</h4>${retrato(c)}</div><div><h4 class="r">Lo que escribió</h4><blockquote class="dicho">${c.dicho}</blockquote></div>${accionesDe(c)}<button class="btn" type="button" data-cierra style="justify-self:start">Volver a la cola</button></div>`;
+}
+function varA() {
+  if (estado === "acceso") return tope("") + SIN_ACCESO;
+  const lista = estado === "vacia" ? [] : pendientes(), sel = estado === "abierto" || estado === "confirmar";
+  return tope("") + `<div class="a-cuerpo ${sel ? "abierto" : ""}"><div class="a-lado">${nav("Bandeja")}</div>
+    <div class="a-cola">${lista.length ? lista.map((c) => `<button type="button" class="a-item" data-abre="${c.id}" ${sel && c.id === abierto ? 'aria-current="true"' : ""}>${tipo(c)}<span class="que">${c.quien}</span><span class="tenue num">${c.hace}</span><span class="sub">${c.motivo} · ${c.grupo}${c.reclamosAdmin >= 2 ? " · administrador a revisar" : ""}</span></button>`).join("") : VACIA}</div>
+    ${sel ? detalleA(caso()) : `<div class="a-det"><p class="tenue" style="margin:0">${lista.length ? "Elige un caso de la cola. Lo más viejo va arriba." : ""}</p></div>`}</div>` + (estado === "confirmar" ? confirmar() : "");
+}
+function varB() {
+  $("url-b").textContent = (estado === "abierto" || estado === "confirmar") ? `jaffett23.com/admin/reclamos/${caso().id}` : "jaffett23.com/admin/reclamos";
+  if (estado === "acceso") return tope("") + SIN_ACCESO;
+  if (estado === "vacia") return tope(nav("Bandeja")) + VACIA;
+  if (estado === "bandeja") return tope(nav("Bandeja")) + `<div class="b-cuerpo"><div class="desliza"><table><thead><tr><th scope="col">#</th><th scope="col">Tipo</th><th scope="col">Quién</th><th scope="col">Motivo</th><th scope="col" class="ocultable">Grupo</th><th scope="col" class="ocultable">Lo sacó</th><th scope="col">Espera</th></tr></thead><tbody>
+    ${pendientes().map((c) => `<tr class="toca" data-abre="${c.id}" tabindex="0"><td class="num tenue">${c.id}</td><td>${tipo(c)}</td><td><b>${c.quien}</b></td><td>${c.motivo}</td><td class="ocultable">${c.grupo}</td><td class="ocultable">${c.admin}${revisar(c)}</td><td class="num tenue">${c.hace.replace("hace ", "")}</td></tr>`).join("")}</tbody></table></div></div>`;
+  const c = caso();
+  const partes = c.tipo === "reclamo" ? `<div class="b-dos">
+      <div class="b-parte"><h4 class="r">Quien reclama</h4><div><b style="font-size:15px">${c.quien}</b><div class="tenue">Miembro desde el ${c.ingreso}</div></div>${retrato(c)}<blockquote class="dicho">${c.dicho}</blockquote></div>
+      <div class="b-parte"><h4 class="r">Quien lo sacó</h4><div><b style="font-size:15px">${c.admin}</b>${revisar(c)}<div class="tenue">Administra ${c.grupo}</div></div>
+        <div><h4 class="r">Su historial</h4><div class="desliza"><table><thead><tr><th scope="col">Fecha</th><th scope="col">A quién</th><th scope="col">Motivo</th><th scope="col">Reclamó</th></tr></thead><tbody><tr><td class="num">28 nov</td><td>lupita_gol</td><td>Inactivo</td><td>Sí</td></tr><tr><td class="num">26 nov</td><td>el_nuevo77</td><td>Sin invitación</td><td>Sí</td></tr><tr><td class="num">9 nov</td><td>beto_23</td><td>Conducta</td><td>Sí</td></tr><tr><td class="num">2 nov</td><td>dany_ok</td><td>Inactivo</td><td>No</td></tr></tbody></table></div></div></div></div>`
+    : `<div class="b-parte"><h4 class="r">El reporte</h4>${retrato(c)}<blockquote class="dicho">${c.dicho}</blockquote></div>`;
+  return tope(nav("Bandeja")) + `<div class="b-cuerpo"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" type="button" data-cierra>Reclamos</button><span class="tenue">/</span>${tipo(c)}<span class="tenue num">#${c.id}</span></div>
+    <h3 class="t" style="font-size:19px">${c.tipo === "reclamo" ? `Expulsión de ${c.quien} en ${c.grupo}` : `Reporte de ${c.quien}`}</h3>${choque(c)}${c.tipo === "reclamo" ? linea(c) : ""}${partes}${accionesDe(c)}</div>` + (estado === "confirmar" ? confirmar() : "");
+}
+function varC() {
+  if (estado === "acceso") return tope("") + SIN_ACCESO;
+  const vacia = estado === "vacia";
+  const COL = [["nuevo", "Nuevo"], ["revision", "En revisión"], ["atendido", "Atendido"]];
+  const sig = { nuevo: "revision", revision: "atendido" };
+  const de = (k) => CASOS.filter((c) => (vacia ? "atendido" : cols[c.id]) === k);
+  const c = caso(), sel = estado === "abierto" || estado === "confirmar";
+  return tope(nav("Bandeja", false)) + `<div class="c-cuerpo"><div class="cifras">
+      <div class="cifra"><b>${vacia ? 0 : pendientes().length}</b>pendientes</div><div class="cifra"><b>${vacia ? 12 : 7}</b>atendidos esta semana</div>
+      <div class="cifra ${vacia ? "" : "ojo"}"><b>${vacia ? 0 : 1}</b>administradores con 2+ reclamos</div><div class="cifra"><b>4</b>grupos públicos nuevos</div></div>
+    <div class="tablero">${COL.map(([k, n]) => `<section class="col" data-col="${k}" aria-label="${n}"><h4>${n}<span class="tenue num">${de(k).length}</span></h4>${de(k).map((x) => `<div class="carta" draggable="true" data-carta="${x.id}"><div class="pie">${tipo(x)}<span class="tenue num">${x.hace}</span></div><button type="button" class="abre" data-abre="${x.id}">${x.quien} · ${x.motivo}</button><span class="tenue">${x.grupo}${x.reclamosAdmin >= 2 ? " · a revisar" : ""}</span>${sig[k] && !vacia ? `<div class="pie"><span></span><button type="button" class="mini" data-mueve="${x.id}" data-a="${sig[k]}">${k === "nuevo" ? "Tomar" : "Atendido"} →</button></div>` : ""}</div>`).join("") || `<span class="tenue" style="padding:4px">${k === "atendido" ? "" : "Nada aquí."}</span>`}</section>`).join("")}</div></div>`
+    + (sel ? `<aside class="cajon" aria-label="Detalle del caso"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center">${tipo(c)}<button class="btn" type="button" data-cierra>Cerrar</button></div><h3 class="t">${c.quien} · ${c.grupo}</h3>${c.tipo === "reclamo" ? `<div class="tenue">Lo sacó <b style="color:var(--tinta)">${c.admin}</b>${revisar(c)}</div>` : ""}${choque(c)}${retrato(c)}<blockquote class="dicho">${c.dicho}</blockquote>${accionesDe(c)}</aside>` : "")
+    + (estado === "confirmar" ? confirmar() : "");
+}
+function pintar() {
+  $("estados").innerHTML = ESTADOS.map(([k, n]) => `<button type="button" aria-pressed="${k === estado}" data-estado="${k}">${n}</button>`).join("");
+  $("anchos").innerHTML = [["1180", "Escritorio"], ["390", "Teléfono 390"]].map(([k, n]) => `<button type="button" aria-pressed="${$("lienzo").dataset.ancho === k}" data-ancho-a="${k}">${n}</button>`).join("");
+  $("v-a").innerHTML = varA(); $("v-b").innerHTML = varB(); $("v-c").innerHTML = varC();
+}
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-estado],[data-ancho-a],[data-abre],[data-cierra],[data-pide],[data-cancela],[data-mueve]"); if (!b) return;
+  if (b.dataset.estado) { estado = b.dataset.estado; if (estado === "abierto" || estado === "confirmar") { abierto = 41; pide = "Cerrar «Los del Jueves»"; } }
+  else if (b.dataset.anchoA) $("lienzo").dataset.ancho = b.dataset.anchoA;
+  else if (b.dataset.abre) { abierto = Number(b.dataset.abre); estado = "abierto"; }
+  else if (b.dataset.pide) { pide = b.dataset.pide; estado = "confirmar"; }
+  else if ("cancela" in b.dataset) estado = "abierto";
+  else if ("cierra" in b.dataset) estado = "bandeja";
+  else if (b.dataset.mueve) cols[b.dataset.mueve] = b.dataset.a;
+  pintar();
+});
+document.addEventListener("keydown", (ev) => { const f = ev.target.closest?.("tr[data-abre]"); if (f && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); abierto = Number(f.dataset.abre); estado = "abierto"; pintar(); } });
+document.addEventListener("input", (ev) => { if (ev.target.id === "dlg-motivo") for (const ok of document.querySelectorAll("#dlg-ok")) ok.disabled = ev.target.closest("form").querySelector("textarea").value.trim().length < 10; });
+let arrastrada = null;
+document.addEventListener("dragstart", (ev) => { const c = ev.target.closest?.("[data-carta]"); if (c) { arrastrada = c.dataset.carta; ev.dataTransfer.effectAllowed = "move"; ev.dataTransfer.setData("text/plain", arrastrada); } });
+document.addEventListener("dragover", (ev) => { const col = ev.target.closest?.("[data-col]"); if (col && arrastrada) { ev.preventDefault(); col.classList.add("sobre"); } });
+document.addEventListener("dragleave", (ev) => ev.target.closest?.("[data-col]")?.classList.remove("sobre"));
+document.addEventListener("drop", (ev) => { const col = ev.target.closest?.("[data-col]"); if (col && arrastrada) { ev.preventDefault(); cols[arrastrada] = col.dataset.col; arrastrada = null; pintar(); } });
+pintar();
+</script>
