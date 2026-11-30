@@ -1,0 +1,453 @@
+<title>Accesorios del Blobatar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Layout: un probador (Blobatar grande fijo a la izquierda, piezas a la derecha), luego la fila
+   de 24 px, los logros y las decisiones. En el teléfono todo va en una columna. Un solo tema a
+   propósito: el producto es Light Mode sobre blanco puro (docs/etapa-3/decisiones.md). */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78;
+  --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --fondo: #FFFFFF; --azul: #1F86EA; --hielo: #5CB0FF;
+  --lima: #D8FF5E; --lima-tinta: #24330A;
+  --rojo: #E5484D; --rojo-tinta: #B42318; --verde: #18A058; --ambar: #7A5200; --ambar-fondo: #FCEFCB;
+  --linea: rgba(20, 10, 40, .10); --velo: rgba(20, 10, 40, .06);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vidrio: linear-gradient(140deg, rgba(255,255,255,.86), rgba(255,255,255,.6));
+  --vidrio-sombra: 0 10px 30px -14px rgba(40,20,70,.22), 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 .5px rgba(20,10,40,.09);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--fondo); color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pagina { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+h1 b { color: var(--magenta); }
+.entrada { color: var(--tinta-2); max-width: 64ch; margin: 0; }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.indice a { display: inline-block; padding: 7px 14px; border-radius: 99px; background: var(--velo); color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+.seccion { margin-top: 60px; padding-top: 28px; border-top: 1px solid var(--linea); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -.025em; line-height: 1.05; margin: 0 0 8px; text-wrap: balance; }
+.seccion > p { color: var(--tinta-2); max-width: 68ch; margin: 0 0 22px; }
+.vidrio { background: var(--vidrio); box-shadow: var(--vidrio-sombra); border-radius: 24px; }
+
+/* ── El probador ─────────────────────────────────────────────────────────── */
+.probador { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 28px; align-items: start; }
+.espejo { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); padding: 18px; display: flex; flex-direction: column; gap: 12px; isolation: isolate; overflow: hidden; }
+.espejo::before, .espejo::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(46px); pointer-events: none; }
+.espejo::before { width: 200px; height: 200px; left: -70px; top: -30px; background: rgba(239,48,147,.22); }
+.espejo::after { width: 220px; height: 220px; right: -90px; bottom: -40px; background: rgba(92,176,255,.28); }
+.blob-grande { width: 100%; max-width: 250px; aspect-ratio: 1; margin: 0 auto; }
+.blob-grande svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.gel { transform-origin: 60px 100px; animation: gel 2.800s ease-in-out infinite; }
+@keyframes gel { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.025, .975); } }
+@media (prefers-reduced-motion: reduce) { .gel { animation: none; } }
+.rot { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-3); margin: 0; }
+.semillas { display: flex; flex-wrap: wrap; gap: 6px; }
+.semillas button { width: 40px; height: 40px; padding: 2px; border-radius: 12px; border: 1.5px solid transparent; background: var(--velo); }
+.semillas button[aria-pressed="true"] { border-color: var(--tinta); background: #fff; }
+.semillas svg { width: 100%; height: 100%; display: block; }
+.puestos { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 13px; }
+.puestos li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
+.puestos span { color: var(--tinta-2); }
+.puestos b { font-weight: 700; }
+.puestos button { border: 0; background: none; color: var(--magenta-tinta); font-weight: 700; font-size: 12px; padding: 4px 6px; border-radius: 8px; }
+.boton { border: 0; border-radius: 99px; min-height: 40px; padding: 0 16px; font-weight: 700; font-size: 13.5px; background: var(--velo); color: var(--tinta); }
+.boton.oscuro { background: var(--tinta); color: #fff; }
+.boton.rosa { background: var(--magenta); color: #fff; }
+
+.pestanas { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 99px; background: var(--velo); margin: 0 0 6px; width: fit-content; max-width: 100%; }
+.pestanas button { border: 0; background: none; min-height: 36px; padding: 0 14px; border-radius: 99px; font-size: 13px; font-weight: 700; color: var(--tinta-2); }
+.pestanas button[aria-pressed="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+.idea { color: var(--tinta-2); font-size: 14px; margin: 8px 0 16px; max-width: 62ch; }
+.piezas { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.pieza { position: relative; display: flex; flex-direction: column; border-radius: 20px; }
+.pieza.puesta { box-shadow: 0 0 0 2px var(--tinta), var(--vidrio-sombra); }
+.pieza .probar { border: 0; background: none; padding: 10px 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; border-radius: 20px 20px 0 0; width: 100%; }
+.pieza svg { width: 76px; height: 76px; display: block; overflow: visible; }
+.pieza .nombre { font-family: var(--titulo); font-weight: 700; font-size: 15px; letter-spacing: -.01em; line-height: 1.15; }
+.pieza .dato { font-size: 11.5px; color: var(--tinta-2); line-height: 1.3; }
+.chip { display: inline-block; padding: 1px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 700; background: var(--velo); color: var(--tinta-2); white-space: nowrap; }
+.chip.raro { background: #E1EEFC; color: #0F5FAE; }
+.chip.epico { background: #F1E6FF; color: #5B2DB0; }
+.chip.logro { background: var(--lima); color: var(--lima-tinta); }
+.chip.hay { background: var(--tinta); color: #fff; }
+.riesgo { margin: 0 10px 6px; padding: 5px 8px; border-radius: 10px; background: var(--ambar-fondo); color: var(--ambar); font-size: 11px; line-height: 1.3; }
+.quiero { display: flex; align-items: center; gap: 7px; margin: auto 0 0; padding: 8px 12px 10px; border-top: 1px solid var(--linea); font-size: 12.5px; font-weight: 600; min-height: 40px; cursor: pointer; }
+.quiero input { width: 18px; height: 18px; accent-color: var(--magenta); margin: 0; }
+
+/* ── La fila de 24 px ────────────────────────────────────────────────────── */
+.fila24 { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
+.fila24 div { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 4px; border-radius: 12px; background: var(--velo); font-size: 10.5px; color: var(--tinta-2); text-align: center; line-height: 1.2; }
+.fila24 div.duda { background: var(--ambar-fondo); color: var(--ambar); }
+.fila24 svg { width: 24px; height: 24px; display: block; overflow: visible; }
+.lista-tabla { display: grid; gap: 0; max-width: 420px; margin-top: 22px; padding: 6px; }
+.lista-tabla div { display: grid; grid-template-columns: 22px 28px 1fr auto; align-items: center; gap: 8px; padding: 7px 8px; font-size: 13px; }
+.lista-tabla div + div { border-top: 1px solid var(--linea); }
+.lista-tabla svg { width: 26px; height: 26px; overflow: visible; }
+.lista-tabla b { font-variant-numeric: tabular-nums; }
+
+/* ── Tablas y decisiones ─────────────────────────────────────────────────── */
+.rueda { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 620px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-2); }
+td svg { width: 40px; height: 40px; display: block; overflow: visible; }
+.preg { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; counter-reset: p; }
+.preg > li { counter-increment: p; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; }
+.preg > li::before { content: counter(p, lower-alpha); font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); line-height: 1.1; }
+.preg h3 { margin: 0 0 4px; font-family: var(--titulo); font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
+.preg p { margin: 0 0 6px; font-size: 14px; color: var(--tinta-2); max-width: 72ch; }
+.preg ul { margin: 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; max-width: 72ch; }
+.rec { display: inline-block; padding: 1px 8px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-size: 11.5px; font-weight: 700; margin-left: 4px; white-space: nowrap; }
+.seleccion { padding: 16px; display: grid; gap: 10px; max-width: 760px; }
+.seleccion .cuenta { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
+.seleccion .acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.seleccion textarea { width: 100%; min-height: 76px; border-radius: 14px; border: 1px solid var(--linea); padding: 10px 12px; font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--tinta); background: #fff; resize: vertical; }
+.aviso-vivo { font-size: 13px; color: var(--verde); font-weight: 600; min-height: 1.4em; }
+
+@media (max-width: 860px) {
+  .probador { grid-template-columns: minmax(0, 1fr); }
+  .espejo { position: static; }
+  .blob-grande { max-width: 190px; }
+}
+</style>
+
+<div class="pagina">
+  <p class="etapa">Etapa 4 · Yo · 30 de noviembre de 2026</p>
+  <h1>Los accesorios <b>que faltan</b></h1>
+  <p class="entrada">Hoy el Blobatar tiene cinco accesorios y la etapa 1 pedía de 30 a 40. Aquí van 42 propuestas en tres colecciones, dibujadas sobre el mismo lienzo y con el mismo trazo. Pruébalas, marca las que quieres y copia tu selección. Nombres, rarezas y precios son propuesta.</p>
+  <ul class="indice">
+    <li><a href="#probador">El probador</a></li>
+    <li><a href="#chico">A 24 px</a></li>
+    <li><a href="#logros">Los de logro</a></li>
+    <li><a href="#decides">Qué decides</a></li>
+  </ul>
+
+  <section class="seccion" id="probador">
+    <h2>El probador</h2>
+    <p>Toca una pieza para ponérsela. Va una por ranura: cabeza, cara, cuello, mano, marco, efecto y fondo. Cambia de Blobatar para ver cómo queda en otras siluetas y caras.</p>
+    <div class="probador">
+      <div class="vidrio espejo">
+        <div class="blob-grande" id="grande" role="img" aria-label="Blobatar con los accesorios puestos"></div>
+        <p class="rot">Otro Blobatar</p>
+        <div class="semillas" id="semillas"></div>
+        <p class="rot">Lleva puesto</p>
+        <ul class="puestos" id="puestos"></ul>
+        <button type="button" class="boton" id="quitar-todo">Quitar todo</button>
+      </div>
+      <div>
+        <div class="pestanas" id="pestanas" role="group" aria-label="Colección"></div>
+        <p class="idea" id="idea"></p>
+        <div class="piezas" id="piezas"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="chico">
+    <h2>A 24 px, como en tablas y grupos</h2>
+    <p>Cada pieza sobre un Blobatar del tamaño de una fila de tabla. Las que salen en ámbar son las que, a mi juicio, no se distinguen a este tamaño. Aquí se usa el dibujo de cuerpo entero reducido; el Blobatar chico de la app es hoy un dibujo más simple y sin accesorios.</p>
+    <div class="fila24" id="fila24"></div>
+    <div class="vidrio lista-tabla" id="tabla-ejemplo" aria-label="Ejemplo de una tabla de grupo"></div>
+  </section>
+
+  <section class="seccion" id="logros">
+    <h2>Los de logro</h2>
+    <p>No se compran. Cada uno sale de un dato que la base ya guarda, así que se pueden entregar solos, como hoy la corona de racha.</p>
+    <div class="rueda"><table id="tabla-logros"><thead><tr><th>Pieza</th><th>Nombre</th><th>Cómo se gana</th><th>Con qué dato</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="seccion" id="decides">
+    <h2>Qué decides</h2>
+    <p>Las recomendaciones son mi criterio, no un dato medido.</p>
+    <ol class="preg">
+      <li><div>
+        <h3>Qué piezas entran</h3>
+        <p>Marca «La quiero» en cada pieza del probador, o parte de mi recomendación y ajusta. Luego copia la lista y pégamela en el chat.</p>
+        <div class="vidrio seleccion">
+          <div class="cuenta" id="cuenta" aria-live="polite">0 piezas marcadas</div>
+          <div class="acciones">
+            <button type="button" class="boton" id="marcar-rec">Marcar mi recomendación</button>
+            <button type="button" class="boton" id="marcar-todo">Marcar todas</button>
+            <button type="button" class="boton" id="desmarcar">Desmarcar</button>
+            <button type="button" class="boton rosa" id="copiar">Copiar mi selección</button>
+          </div>
+          <label class="rot" for="lista">Tu selección</label>
+          <textarea id="lista" readonly aria-describedby="copiado"></textarea>
+          <div class="aviso-vivo" id="copiado" role="status"></div>
+        </div>
+        <p style="margin-top:10px">Mi recomendación <span class="rec">Recomendado</span> son 33 piezas nuevas: las que se leen a 24 px y no tapan los ojos. Con las cinco que ya existen quedan 38.</p>
+      </div></li>
+      <li><div>
+        <h3>Ranuras nuevas: cuello, mano y fondo</h3>
+        <p>La base hoy admite corona, gorra, lentes, jersey, marco y efecto. 18 de las 42 propuestas van en cuello, mano o fondo.</p>
+        <ul>
+          <li>Añadir las tres ranuras. Pide una migración: ampliar los tipos de <code>articulos</code> y la regla de «una por ranura» en <code>equipar</code>. <span class="rec">Recomendado</span></li>
+          <li>Quedarse con las ranuras de hoy: solo entran las 24 piezas de cabeza, cara, marco y efecto.</li>
+        </ul>
+      </div></li>
+      <li><div>
+        <h3>«Jersey con tus colores»</h3>
+        <p>Una pieza de cuerpo con los dos colores de uno de tus equipos, sin escudo ni marca. No está dibujada aquí: depende de que elijas equipo, y eso aún no existe en la app.</p>
+        <ul>
+          <li>Dejarlo para cuando existan los equipos favoritos. <span class="rec">Recomendado</span></li>
+          <li>Hacerlo ya con dos colores que la persona elige de una paleta.</li>
+        </ul>
+      </div></li>
+      <li><div>
+        <h3>Los épicos: ¿se compran o solo se ganan?</h3>
+        <ul>
+          <li>Se compran a 500 Chispas, como está aprobado. Dan un objetivo de ahorro de varias semanas. <span class="rec">Recomendado</span></li>
+          <li>Solo se ganan. Más prestigio, pero las Chispas se quedan sin en qué gastarse pasados los comunes y raros.</li>
+        </ul>
+      </div></li>
+      <li><div>
+        <h3>Cuántos a la vez</h3>
+        <ul>
+          <li>Uno por ranura, hasta siete piezas a la vez. Es lo que hace este probador. <span class="rec">Recomendado</span></li>
+          <li>Un tope menor (por ejemplo tres) para que el Blobatar no se sature en las tablas.</li>
+        </ul>
+      </div></li>
+    </ol>
+  </section>
+</div>
+
+<script>
+// ── El Blobatar: el mismo ADN y el mismo dibujo que la app (packages/reglas/src/blobatar.ts) ──
+const COLORES = ["#FF7AB6", "#7C5CFF", "#5CB0FF", "#2ED3B7", "#9BE15D", "#FFC53D", "#FF8A4C", "#FF5D5D", "#B78CFF", "#41D1FF"];
+const T = "#1B1030";
+const azar = (s) => () => { let t = (s += 0x6D2B79F5); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+function adn(semilla) {
+  const r = azar(semilla);
+  const color = COLORES[Math.floor(r() * COLORES.length)], ojos = Math.floor(r() * 4), boca = Math.floor(r() * 4);
+  const radios = Array.from({ length: 8 }, () => .86 + r() * .28);
+  r(); r(); r(); r(); r(); r(); r(); r();
+  return { color, ojos, boca, radios, mejillas: r() > .5 };
+}
+const mezclar = (a, b, p) => { const n = (h, i) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16); return "#" + [0, 1, 2].map((i) => Math.round((n(a, i) * p + n(b, i) * (100 - p)) / 100).toString(16).padStart(2, "0")).join(""); };
+function silueta(d) {
+  const pts = d.radios.map((k, i) => { const a = (i / 8) * Math.PI * 2 - Math.PI / 2, r = 33 * k * (Math.sin(a) > .3 ? .92 : 1); return [60 + Math.cos(a) * r * 1.04, 62 + Math.sin(a) * r]; });
+  let ruta = "";
+  for (let i = 0; i < 8; i++) { const p0 = pts[(i + 7) % 8], p1 = pts[i], p2 = pts[(i + 1) % 8], p3 = pts[(i + 2) % 8]; if (i === 0) ruta += `M${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`; ruta += `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`; }
+  const ys = pts.map((q) => q[1]), xs = pts.map((q) => q[0]);
+  return { ruta: ruta + "Z", t: Math.min(...ys), f: Math.max(...ys), i: Math.min(...xs), d: Math.max(...xs) };
+}
+const ojos = (d, y) => [
+  `<circle cx="49" cy="${y}" r="4.200" fill="${T}"/><circle cx="71" cy="${y}" r="4.200" fill="${T}"/>`,
+  `<ellipse cx="49" cy="${y}" rx="4" ry="6" fill="${T}"/><ellipse cx="71" cy="${y}" rx="4" ry="6" fill="${T}"/><circle cx="50.300" cy="${y - 2.2}" r="1.500" fill="#fff"/><circle cx="72.300" cy="${y - 2.2}" r="1.500" fill="#fff"/>`,
+  `<path d="M44 ${y + 1}q5-7 10 0M66 ${y + 1}q5-7 10 0" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/>`,
+  `<circle cx="49" cy="${y}" r="6" fill="${T}"/><circle cx="71" cy="${y}" r="6" fill="${T}"/><circle cx="51" cy="${y - 2}" r="2.200" fill="#fff"/><circle cx="73" cy="${y - 2}" r="2.200" fill="#fff"/>`][d.ojos];
+const boca = (d, y) => [
+  `<path d="M53 ${y}q7 7 14 0" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/>`,
+  `<path d="M53 ${y}h14a7 7 0 0 1-14 0z" fill="${T}"/><path d="M57 ${y + 4.5}a3.500 3 0 0 1 6 0z" fill="#FF7AB6"/>`,
+  `<path d="M55 ${y + 2}h10" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/>`,
+  `<ellipse cx="60" cy="${y + 2.5}" rx="4" ry="5" fill="${T}"/>`][d.boca];
+
+// ── Las piezas. Cada una devuelve lo que va detrás del cuerpo y lo que va delante. ──
+// a = anclas de la silueta: t (tope), f (fondo), i (izquierda), d (derecha); las manos acaban en (i-9, 79) y (d+9, 79).
+const ORO = "#FFC53D", ORO2 = "#B8860B", ROSA = "#EF3093", ROSA2 = "#C81F78", AZUL = "#1F86EA", HIELO = "#5CB0FF", VERDE = "#2E9E5B";
+const estrella = (cx, cy, R, r = R * .45) => { let p = ""; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, q = k % 2 ? r : R; p += `${k ? "L" : "M"}${(cx + Math.cos(a) * q).toFixed(1)} ${(cy + Math.sin(a) * q).toFixed(1)}`; } return p + "z"; };
+const espejo = (s) => `<g transform="translate(120 0) scale(-1 1)">${s}</g>`;
+const DEST = [[14, 26, 5], [104, 34, 4], [100, 92, 5], [18, 88, 4], [60, 8, 4.5]];
+const destello = (x, y, r) => `M${x} ${y - r}l${r * .28} ${r * .72} ${r * .72} ${r * .28}-${r * .72} ${r * .28}-${r * .28} ${r * .72}-${r * .28}-${r * .72}-${r * .72}-${r * .28} ${r * .72}-${r * .28}z`;
+const PIEZAS = {
+  // Las cinco que ya existen
+  gorra: (a) => ({ del: `<path d="M40 ${a.t + 8}c0-14 9-20 20-20s20 6 20 20z" fill="${ROSA}"/><path d="M58 ${a.t + 8}h34c0-5-6-8-14-8z" fill="${ROSA2}"/><circle cx="60" cy="${a.t - 12}" r="2.400" fill="${ROSA2}"/>` }),
+  corona: (a) => ({ del: `<path d="M44 ${a.t + 4}l-3-15 9 7 10-12 10 12 9-7-3 15z" fill="${ORO}" stroke="${ORO2}" stroke-width="1.500" stroke-linejoin="round"/><circle cx="60" cy="${a.t - 1}" r="2.200" fill="${ROSA}"/>` }),
+  lentes: () => ({ del: `<g transform="translate(0 -2)"><rect x="38" y="56" width="20" height="13" rx="5" fill="${T}"/><rect x="62" y="56" width="20" height="13" rx="5" fill="${T}"/><path d="M58 61h4" stroke="${T}" stroke-width="2.500"/><path d="M42 59h5M66 59h5" stroke="#fff" stroke-width="1.600" stroke-linecap="round" opacity=".6"/></g>` }),
+  marco: () => ({ det: `<circle cx="60" cy="62" r="55" fill="none" stroke="url(#aro)" stroke-width="5"/>` }),
+  efecto: () => ({ det: DEST.map(([x, y, r]) => `<path d="${destello(x, y, r)}" fill="${ROSA}"/>`).join("") }),
+
+  // A · Cancha
+  banda: (a) => ({ del: `<path d="M37 ${a.t + 14}Q60 ${a.t + 4} 83 ${a.t + 14}" fill="none" stroke="${ROSA}" stroke-width="7.500" stroke-linecap="round"/><path d="M37 ${a.t + 14}Q60 ${a.t + 4} 83 ${a.t + 14}" fill="none" stroke="#fff" stroke-width="1.600" stroke-linecap="round" opacity=".85"/>` }),
+  visera: (a) => ({ del: `<path d="M38 ${a.t + 13}Q60 ${a.t + 3} 82 ${a.t + 13}" fill="none" stroke="${AZUL}" stroke-width="6" stroke-linecap="round"/><path d="M56 ${a.t + 12}h37c0-6-7-9-16-9z" fill="${HIELO}" stroke="${T}" stroke-width="1.500" stroke-linejoin="round"/>` }),
+  casco: (a) => ({ del: `<path d="M34 ${a.t + 21}c-2-25 10-33 26-33s28 8 26 33z" fill="${HIELO}" stroke="${T}" stroke-width="2.200" stroke-linejoin="round"/><path d="M60 ${a.t - 11}v31" stroke="#fff" stroke-width="5"/><path d="M85 ${a.t + 19}h9v10h-10" fill="none" stroke="${T}" stroke-width="2.200" stroke-linejoin="round"/>` }),
+  silbato: () => ({ del: `<path d="M46 80L60 93L74 80" fill="none" stroke="${ROSA}" stroke-width="2.200" stroke-linejoin="round"/><rect x="57" y="92" width="12" height="6.500" rx="2" fill="#D9DCE6" stroke="${T}" stroke-width="1.300"/><circle cx="57" cy="95.500" r="4.500" fill="#D9DCE6" stroke="${T}" stroke-width="1.300"/><circle cx="57" cy="95.500" r="1.400" fill="${T}"/>` }),
+  bufanda: () => ({ del: `<path d="M66 88l3 15h9l-3-16z" fill="${AZUL}" stroke="${T}" stroke-width="1.500" stroke-linejoin="round"/><path d="M69.500 97h8" stroke="#fff" stroke-width="2.600"/><path d="M41 81q19 9 38 0v7q-19 9-38 0z" fill="${AZUL}" stroke="${T}" stroke-width="1.500" stroke-linejoin="round"/><path d="M50 85.500v7M60 86.500v7M70 85.500v7" stroke="#fff" stroke-width="3.200"/>` }),
+  medalla: () => ({ del: `<path d="M49 79l11 11 11-11" fill="none" stroke="${ROSA}" stroke-width="4" stroke-linejoin="round"/><circle cx="60" cy="94" r="6" fill="${ORO}" stroke="${ORO2}" stroke-width="1.500"/><path d="${estrella(60, 94, 3.2)}" fill="${ORO2}"/>` }),
+  guantes: (a) => ({ del: [[a.i - 9, 80], [a.d + 9, 80]].map(([x, y]) => `<rect x="${x - 5}" y="${y - 8}" width="10" height="5" rx="2" fill="#fff" stroke="${T}" stroke-width="1.500"/><circle cx="${x}" cy="${y + 1}" r="7" fill="#9BE15D" stroke="${T}" stroke-width="2"/>`).join("") }),
+  balon: (a) => { const x = a.d + 11, y = 84; return { del: `<circle cx="${x}" cy="${y}" r="8.500" fill="#fff" stroke="${T}" stroke-width="2"/><path d="${estrella(x, y, 4, 3.2).replace(/L[^L]+L/g, (m) => m)}" fill="${T}"/>` }; },
+  ovoide: (a) => { const x = a.d + 11, y = 83; return { del: `<g transform="rotate(-32 ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="10.500" ry="6.500" fill="#9A5A32" stroke="${T}" stroke-width="2"/><path d="M${x - 4.5} ${y}h9M${x - 2.5} ${y - 2}v4M${x} ${y - 2}v4M${x + 2.5} ${y - 2}v4" stroke="#fff" stroke-width="1.300" stroke-linecap="round"/></g>` }; },
+  manopla: (a) => { const x = a.d + 9; return { del: `<path d="M${x - 7} 88v-13h4.500V58a2.500 2.500 0 0 1 5 0v17h4.500v13z" fill="${ROSA}" stroke="${T}" stroke-width="1.800" stroke-linejoin="round"/><path d="M${x - 1.2} 79.500l1.700-1.500v7" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/>` }; },
+  megafono: (a) => { const x = a.i - 6; return { del: `<path d="M${x} 74l-15-8v20l15-8z" fill="${ORO}" stroke="${T}" stroke-width="1.800" stroke-linejoin="round"/><rect x="${x}" y="73" width="5.500" height="9" rx="1.500" fill="${T}"/>` }; },
+  banderin: (a) => { const x = a.i - 9; return { del: `<path d="M${x} 86V44" stroke="${T}" stroke-width="2.600" stroke-linecap="round"/><path d="M${x} 45l19 6.500-19 6.500z" fill="${ROSA}" stroke="${T}" stroke-width="1.500" stroke-linejoin="round" transform="translate(${2 * x} 0) scale(-1 1)"/>` }; },
+  marco_cancha: () => ({ det: `<circle cx="60" cy="62" r="55" fill="none" stroke="${VERDE}" stroke-width="6"/><circle cx="60" cy="62" r="55" fill="none" stroke="#fff" stroke-width="1.600" stroke-dasharray="6 6"/>` }),
+
+  // B · Fiesta
+  gorro_fiesta: (a) => ({ del: `<path d="M46 ${a.t + 8}L60 ${a.t - 22}L74 ${a.t + 8}z" fill="${ORO}" stroke="${T}" stroke-width="1.800" stroke-linejoin="round"/><path d="M52.500 ${a.t - 5}l10-6M49 ${a.t + 3}l18-11" stroke="${ROSA}" stroke-width="2.800"/><circle cx="60" cy="${a.t - 23}" r="4" fill="${ROSA}" stroke="${T}" stroke-width="1.200"/>` }),
+  sombrero_copa: (a) => ({ del: `<rect x="46" y="${a.t - 17}" width="28" height="22" rx="2.500" fill="${T}"/><rect x="46" y="${a.t - 3}" width="28" height="5" fill="${ROSA}"/><rect x="39" y="${a.t + 3}" width="42" height="5.500" rx="2.700" fill="${T}"/>` }),
+  audifonos: (a) => ({ del: `<path d="M${a.i + 2} 58C${a.i + 2} ${a.t - 13} ${a.d - 2} ${a.t - 13} ${a.d - 2} 58" fill="none" stroke="${T}" stroke-width="3.600" stroke-linecap="round"/><rect x="${a.i - 4}" y="52" width="10" height="17" rx="4.500" fill="${ROSA}" stroke="${T}" stroke-width="1.800"/><rect x="${a.d - 6}" y="52" width="10" height="17" rx="4.500" fill="${ROSA}" stroke="${T}" stroke-width="1.800"/>` }),
+  aureola: (a) => ({ del: `<ellipse cx="60" cy="${a.t - 8}" rx="15" ry="4.800" fill="none" stroke="${ORO2}" stroke-width="5"/><ellipse cx="60" cy="${a.t - 8}" rx="15" ry="4.800" fill="none" stroke="${ORO}" stroke-width="3"/>` }),
+  cuernitos: (a) => { const c = `<path d="M46 ${a.t + 10}c-6-3-8-10-5-16 2 5 6 8 11 9z" fill="#E5484D" stroke="${T}" stroke-width="1.500" stroke-linejoin="round"/>`; return { del: c + espejo(c) }; },
+  antifaz: () => ({ del: `<path fill-rule="evenodd" d="M35 55q25-9 50 0q1 13-11 14q-9 0-14-5q-5 5-14 5q-12-1-11-14zM42.500 61a6.500 5.500 0 1 0 13 0a6.500 5.500 0 1 0-13 0zM64.500 61a6.500 5.500 0 1 0 13 0a6.500 5.500 0 1 0-13 0z" fill="#7C5CFF" stroke="${T}" stroke-width="1.500" stroke-linejoin="round"/>` }),
+  bigote: () => ({ del: `<path d="M60 67c-3-3.500-10-2.500-13 2 5 2.500 10 2 13-1 3 3 8 3.500 13 1-3-4.500-10-5.500-13-2z" fill="${T}"/>` }),
+  lentes_estrella: () => ({ del: `<path d="M58 61h4" stroke="${T}" stroke-width="2.200"/><path d="${estrella(49, 61, 10.5, 5.6)}" fill="${ORO}" stroke="${T}" stroke-width="1.500" stroke-linejoin="round"/><path d="${estrella(71, 61, 10.5, 5.6)}" fill="${ORO}" stroke="${T}" stroke-width="1.500" stroke-linejoin="round"/><circle cx="49" cy="61.500" r="3.600" fill="${T}"/><circle cx="71" cy="61.500" r="3.600" fill="${T}"/>` }),
+  mono: () => ({ del: `<path d="M60 86l-10-5.500v11zM60 86l10-5.500v11z" fill="${ROSA}" stroke="${T}" stroke-width="1.500" stroke-linejoin="round"/><circle cx="60" cy="86" r="2.800" fill="${ROSA2}" stroke="${T}" stroke-width="1"/>` }),
+  corbata: () => ({ del: `<path d="M56.500 80h7l-1.800 4.500 4 11-5.700 5-5.700-5 4-11z" fill="${AZUL}" stroke="${T}" stroke-width="1.400" stroke-linejoin="round"/><path d="M57.500 90l5 3" stroke="#fff" stroke-width="1.600" opacity=".8"/>` }),
+  globo: (a) => { const x = a.i - 9; return { del: `<path d="M${x} 78Q${x - 4} 62 ${x + 2} 49" fill="none" stroke="${T}" stroke-width="1.300"/><ellipse cx="${x + 2}" cy="37" rx="9.500" ry="11.500" fill="${ROSA}" stroke="${T}" stroke-width="1.800"/><path d="M${x - 2} 32q1-4 5-5" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" opacity=".8"/>` }; },
+  confeti: () => ({ det: [[12, 20, 20, ROSA], [26, 8, -30, AZUL], [100, 14, 40, ORO], [110, 44, -15, "#9BE15D"], [8, 56, 60, ORO], [104, 78, 25, ROSA], [14, 96, -40, HIELO], [92, 104, 10, "#7C5CFF"], [44, 6, 15, "#9BE15D"], [78, 6, -50, ROSA], [112, 100, 70, AZUL], [4, 78, 5, "#7C5CFF"]].map(([x, y, g, c]) => `<rect x="${x}" y="${y}" width="6.500" height="3.600" rx="1" fill="${c}" transform="rotate(${g} ${x + 3} ${y + 2})"/>`).join("") }),
+  fuegos: () => ({ det: [[18, 22, ROSA, 11], [102, 18, AZUL, 10], [104, 72, ORO2, 9]].map(([x, y, c, R]) => Array.from({ length: 8 }, (_, k) => { const g = k * Math.PI / 4; return `<path d="M${(x + Math.cos(g) * R * .35).toFixed(1)} ${(y + Math.sin(g) * R * .35).toFixed(1)}L${(x + Math.cos(g) * R).toFixed(1)} ${(y + Math.sin(g) * R).toFixed(1)}" stroke="${c}" stroke-width="2.200" stroke-linecap="round"/>`; }).join("")).join("") }),
+  marco_luces: () => ({ det: `<circle cx="60" cy="62" r="55" fill="none" stroke="${T}" stroke-width="1.500" opacity=".3"/>` + Array.from({ length: 18 }, (_, k) => { const g = k * Math.PI / 9; return `<circle cx="${(60 + Math.cos(g) * 55).toFixed(1)}" cy="${(62 + Math.sin(g) * 55).toFixed(1)}" r="3.400" fill="${[ORO, ROSA, HIELO][k % 3]}" stroke="${T}" stroke-width=".9"/>`; }).join("") }),
+  serpentinas: () => ({ fon: `<path d="M4 26c9-8 13 8 22 0s13 8 20 0" fill="none" stroke="${ROSA}" stroke-width="3.200" stroke-linecap="round"/><path d="M76 16c8-7 12 7 20 0s12 7 19 0" fill="none" stroke="${AZUL}" stroke-width="3.200" stroke-linecap="round"/><path d="M2 84c8-7 11 7 19 0M98 98c7-6 10 6 18 0" fill="none" stroke="${ORO}" stroke-width="3.200" stroke-linecap="round"/>` }),
+  antena: (a) => ({ del: `<path d="M60 ${a.t + 3}v-13" stroke="${T}" stroke-width="2.800" stroke-linecap="round"/><circle cx="60" cy="${a.t - 14}" r="4.600" fill="${ROSA}" stroke="${T}" stroke-width="1.600"/>` }),
+
+  // C · Leyenda
+  laureles: (a) => { const h = (cx, cy, g) => `<ellipse cx="${cx}" cy="${cy}" rx="5.200" ry="2.500" fill="${VERDE}" stroke="#1F7A43" stroke-width=".9" transform="rotate(${g} ${cx} ${cy})"/>`; const l = h(35, a.t + 24, -75) + h(37, a.t + 15, -58) + h(42, a.t + 7, -40) + h(49, a.t + 1, -22) + h(56, a.t - 2, -8); return { del: l + espejo(l) }; },
+  capa: () => ({ det: `<path d="M42 72C24 82 18 102 12 111h96c-6-9-12-29-30-39z" fill="#E5484D" stroke="${T}" stroke-width="2" stroke-linejoin="round"/><path d="M30 108q6-14 14-22M90 108q-6-14-14-22" fill="none" stroke="#B42318" stroke-width="1.600" stroke-linecap="round"/>` }),
+  trofeo: (a) => { const x = a.d + 10, y = 80; return { del: `<path d="M${x - 7} ${y - 15}q-6 0-5 5 1 4 6 4M${x + 7} ${y - 15}q6 0 5 5-1 4-6 4" fill="none" stroke="${ORO2}" stroke-width="1.800"/><path d="M${x - 7.5} ${y - 18}h15v6a7.500 7.500 0 0 1-15 0z" fill="${ORO}" stroke="${ORO2}" stroke-width="1.500" stroke-linejoin="round"/><rect x="${x - 1.5}" y="${y - 5}" width="3" height="5" fill="${ORO2}"/><rect x="${x - 6.5}" y="${y}" width="13" height="4" rx="1.500" fill="${ORO}" stroke="${ORO2}" stroke-width="1.200"/>` }; },
+  anillo: (a) => { const x = a.i - 9, y = 81; return { del: `<circle cx="${x}" cy="${y}" r="5.500" fill="none" stroke="${ORO2}" stroke-width="4.400"/><circle cx="${x}" cy="${y}" r="5.500" fill="none" stroke="${ORO}" stroke-width="2.800"/><path d="M${x} ${y - 11}l4 4-4 4-4-4z" fill="${ROSA}" stroke="${T}" stroke-width="1"/>` }; },
+  llamas: () => { const f = `<path d="M15 104c-8-13 3-20 1-33 9 6 13 16 10 25 4-3 6-8 5-13 7 8 6 17 0 21z" fill="#FF8A4C" stroke="${T}" stroke-width="1.500" stroke-linejoin="round"/><path d="M18 102c-4-7 1-11 1-17 5 4 6 10 5 14 2-1 3-3 3-5 3 4 2 7 0 8z" fill="${ORO}"/>`; return { det: f + espejo(f) }; },
+  rayo: () => { const r = `<path d="M17 20l-9 17h7.500l-4 15 14-20h-7.500l5-12z" fill="${ORO}" stroke="${T}" stroke-width="1.500" stroke-linejoin="round"/>`; return { det: r + espejo(r) }; },
+  aura: () => ({ det: `<circle cx="60" cy="62" r="58" fill="url(#aura)"/>` }),
+  chispas_doradas: () => ({ det: [[10, 18, 1], [98, 22, .85], [100, 84, 1], [8, 80, .85], [54, 0, .8]].map(([x, y, s]) => `<path d="M9 1L3 9h4l-1 6 6-8H8l1-6z" fill="${ORO}" stroke="${ORO2}" stroke-width=".9" stroke-linejoin="round" transform="translate(${x} ${y}) scale(${s})"/>`).join("") }),
+  marco_dorado: () => ({ det: `<circle cx="60" cy="62" r="55" fill="none" stroke="${ORO2}" stroke-width="7"/><circle cx="60" cy="62" r="55" fill="none" stroke="${ORO}" stroke-width="4.600"/><circle cx="60" cy="62" r="49.500" fill="none" stroke="${ORO2}" stroke-width="1.200"/>` }),
+  veterano: () => ({ det: `<circle cx="60" cy="62" r="55" fill="none" stroke="#9AA0B4" stroke-width="6.500"/><circle cx="60" cy="62" r="55" fill="none" stroke="#E4E7EF" stroke-width="4.200"/>` + Array.from({ length: 12 }, (_, k) => { const g = k * Math.PI / 6; return `<path d="M${(60 + Math.cos(g) * 52.5).toFixed(1)} ${(62 + Math.sin(g) * 52.5).toFixed(1)}L${(60 + Math.cos(g) * 57.5).toFixed(1)} ${(62 + Math.sin(g) * 57.5).toFixed(1)}" stroke="${T}" stroke-width="1.600"/>`; }).join("") }),
+  estrella: (a) => ({ del: `<path d="${estrella(60, a.t - 8, 11)}" fill="${ORO}" stroke="${ORO2}" stroke-width="1.600" stroke-linejoin="round"/>` }),
+  corazon: () => ({ del: `<path d="M73 91c-7-4.500-9-9-6-12 2.200-2 5-.6 6 1.600 1-2.200 3.800-3.600 6-1.600 3 3 1 7.500-6 12z" fill="#E5484D" stroke="${T}" stroke-width="1.400" stroke-linejoin="round"/>` }),
+  estadio: () => { const l = `<path d="M10 8L44 70H-14z" fill="${ORO}" opacity=".28"/><rect x="2" y="2" width="16" height="8" rx="2" fill="${T}"/><circle cx="6.500" cy="6" r="1.800" fill="${ORO}"/><circle cx="13.500" cy="6" r="1.800" fill="${ORO}"/>`; return { fon: l + espejo(l) }; },
+};
+
+const RANURA = { cabeza: "Cabeza", cara: "Cara", cuello: "Cuello", mano: "Mano", marco: "Marco", efecto: "Efecto", fondo: "Fondo" };
+const NUEVA = new Set(["cuello", "mano", "fondo"]);
+const PRECIO = { comun: 60, raro: 250, epico: 500 };
+const RAREZA = { comun: "Común", raro: "Raro", epico: "Épico", logro: "Por logro" };
+// clave, nombre, colección (0 ya existe, A, B, C), ranura, rareza, recomendada, riesgo, [cómo se gana, con qué dato]
+const CAT = [
+  ["gorra", "Gorra", "0", "cabeza", "comun"], ["lentes", "Lentes", "0", "cara", "comun"], ["marco", "Marco", "0", "marco", "raro"], ["efecto", "Efecto", "0", "efecto", "epico"],
+  ["corona", "Corona de racha", "0", "cabeza", "logro", 0, "", "Gana 3 jornadas seguidas a Pronos en una liga", "puntajes_jornada tuyos contra los de Pronos (ya se entrega)"],
+
+  ["banda", "Banda", "A", "cabeza", "comun", 1], ["visera", "Visera", "A", "cabeza", "comun", 1],
+  ["casco", "Casco de práctica", "A", "cabeza", "raro", 1, "Liso y sin emblema a propósito: con colores de equipo empezaría a parecer un casco real."],
+  ["silbato", "Silbato", "A", "cuello", "comun", 0, "A 24 px el silbato es un punto gris."],
+  ["bufanda", "Bufanda", "A", "cuello", "comun", 1], ["medalla", "Medalla", "A", "cuello", "raro", 1],
+  ["guantes", "Guantes de portero", "A", "mano", "raro", 1], ["balon", "Balón", "A", "mano", "comun", 1], ["ovoide", "Ovoide", "A", "mano", "comun", 1],
+  ["manopla", "Manopla #1", "A", "mano", "raro", 1], ["megafono", "Megáfono", "A", "mano", "raro", 1],
+  ["banderin", "Banderín", "A", "mano", "comun", 1, "Choca con el megáfono y el globo: las tres van en la misma mano."],
+  ["marco_cancha", "Marco de cancha", "A", "marco", "raro", 1],
+
+  ["gorro_fiesta", "Gorro de fiesta", "B", "cabeza", "comun", 1], ["sombrero_copa", "Sombrero de copa", "B", "cabeza", "raro", 1],
+  ["audifonos", "Audífonos", "B", "cabeza", "raro", 1, "Ocupa la ranura de cabeza: no se combina con gorra ni corona."],
+  ["aureola", "Aureola", "B", "cabeza", "raro", 1], ["cuernitos", "Cuernitos", "B", "cabeza", "comun", 1],
+  ["antena", "Antena de Pronos", "B", "cabeza", "raro", 1],
+  ["antifaz", "Antifaz", "B", "cara", "comun", 0, "Rodea los ojos: en caras de ojo grande los tapa a medias."],
+  ["bigote", "Bigote", "B", "cara", "comun", 0, "Pisa la boca en las caras de boca abierta."],
+  ["lentes_estrella", "Lentes de estrella", "B", "cara", "raro", 0, "Tapa los ojos: todas las caras se ven iguales."],
+  ["mono", "Moño", "B", "cuello", "comun", 1], ["corbata", "Corbata", "B", "cuello", "comun", 1],
+  ["globo", "Globo", "B", "mano", "comun", 1], ["confeti", "Confeti", "B", "efecto", "raro", 1],
+  ["fuegos", "Fuegos artificiales", "B", "efecto", "epico", 1], ["marco_luces", "Marco de luces", "B", "marco", "raro", 1],
+  ["serpentinas", "Serpentinas", "B", "fondo", "comun", 0, "A 24 px son rayas sueltas."],
+
+  ["capa", "Capa", "C", "cuello", "epico", 1], ["rayo", "Rayos", "C", "efecto", "epico", 1],
+  ["aura", "Aura", "C", "efecto", "epico", 0, "Es un resplandor suave: a 24 px casi no se nota."],
+  ["marco_dorado", "Marco dorado", "C", "marco", "epico", 1],
+  ["estadio", "Luces de estadio", "C", "fondo", "epico", 0, "Los haces de luz se pierden en chico; quedan dos reflectores."],
+  ["laureles", "Laureles", "C", "cabeza", "logro", 1, "", "Jornada perfecta: aciertas el resultado de todos los partidos de una jornada", "puntajes_jornada.resultados igual al número de partidos de la jornada"],
+  ["estrella", "Estrella del exacto", "C", "cabeza", "logro", 1, "", "10 marcadores exactos en una temporada", "puntajes_temporada.exactos"],
+  ["trofeo", "Trofeo", "C", "mano", "logro", 1, "Copa genérica de dos asas: no imita ningún trofeo real.", "Terminas primero en un grupo de 5 o más al cerrar la temporada", "grupo_miembros y puntajes_temporada"],
+  ["anillo", "Anillo de campeón", "C", "mano", "logro", 0, "A 24 px es un punto dorado en la mano.", "Terminas primero de tu país en una liga", "puntajes_temporada por país, al cierre"],
+  ["llamas", "Llamas de racha", "C", "efecto", "logro", 1, "", "Gana 5 jornadas seguidas a Pronos en una liga", "el mismo cálculo de la corona, con 5"],
+  ["chispas_doradas", "Chispas doradas", "C", "efecto", "logro", 1, "", "Cobra 10 retos", "retos_usuario con logrado en verdadero"],
+  ["corazon", "Corazón en pie", "C", "cuello", "logro", 0, "Es un pin chico en el pecho: se pierde a 24 px.", "Terminas una edición de Último en pie con vidas", "uep_estado al cerrar la edición"],
+  ["veterano", "Marco de veterano", "C", "marco", "logro", 1, "", "Un año jugando", "perfiles.creado_en"],
+].map(([clave, nombre, col, ranura, rareza, rec, riesgo, como, dato]) => ({ clave, nombre, col, ranura, rareza, rec: !!rec, riesgo: riesgo || "", como, dato }));
+const porClave = Object.fromEntries(CAT.map((p) => [p.clave, p]));
+const COLECCIONES = [
+  ["A", "Cancha", "Deporte sin equipo ni marca: lo que lleva alguien que va al partido o lo juega."],
+  ["B", "Fiesta", "Humor y celebración: para el que ganó la jornada o quiere que lo parezca."],
+  ["C", "Leyenda", "Lo caro y lo que se gana: épicos de 500 Chispas y ocho piezas de logro."],
+  ["0", "Ya existen", "Las cinco de hoy, para combinarlas con las nuevas."],
+];
+
+let serie = 0;
+function blob(semilla, puestos = [], clase = "") {
+  const d = adn(semilla), a = silueta(d), id = "b" + serie++;
+  let fon = "", det = "", del = "";
+  for (const c of puestos) { const r = PIEZAS[c]?.(a) ?? {}; fon += r.fon ?? ""; det += r.det ?? ""; del += r.del ?? ""; }
+  return `<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="aro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5CB0FF"/><stop offset="1" stop-color="#EF3093"/></linearGradient>
+    <radialGradient id="aura"><stop offset=".45" stop-color="#EF3093" stop-opacity=".5"/><stop offset=".8" stop-color="#5CB0FF" stop-opacity=".28"/><stop offset="1" stop-color="#5CB0FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="${id}" cx=".35" cy=".28" r=".9"><stop offset="0" stop-color="${mezclar(d.color, "#ffffff", 45)}"/><stop offset=".55" stop-color="${d.color}"/><stop offset="1" stop-color="${mezclar(d.color, T, 80)}"/></radialGradient></defs>
+    ${fon}${det}<ellipse cx="60" cy="106" rx="27" ry="4" fill="${T}" opacity=".1"/>
+    <g class="${clase}"><path d="M50 ${a.f - 2}v5c0 5-4 6-9 6M70 ${a.f - 2}v5c0 5 4 6 9 6M${a.i + 3} 70c-9 0-12 4-12 9M${a.d - 3} 70c9 0 12 4 12 9" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/>
+    <path d="${a.ruta}" fill="url(#${id})" stroke="${T}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M${a.i + 11} ${a.t + 20}q3-11 15-13" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".7"/>
+    ${d.mejillas ? `<ellipse cx="40" cy="71" rx="5" ry="3" fill="#FF5D8F" opacity=".35"/><ellipse cx="80" cy="71" rx="5" ry="3" fill="#FF5D8F" opacity=".35"/>` : ""}${ojos(d, 61)}${boca(d, 72)}${del}</g></svg>`;
+}
+
+// ── El estado: qué Blobatar, qué lleva puesto (una pieza por ranura) y qué piezas quiere Braulio ──
+const SEMILLAS = [23, 3421250591, 7, 545047051, 1984, 42, 99, 2026];
+const est = { semilla: SEMILLAS[0], puestos: {}, col: "A", quiero: new Set() };
+try { const g = JSON.parse(localStorage.getItem("accesorios") || "null"); if (g?.quiero) est.quiero = new Set(g.quiero.filter((c) => porClave[c])); } catch {}
+const guardar = () => { try { localStorage.setItem("accesorios", JSON.stringify({ quiero: [...est.quiero] })); } catch {} };
+const lista = () => Object.values(est.puestos);
+const $ = (id) => document.getElementById(id);
+const precio = (p) => p.rareza === "logro" ? "Se gana" : `${PRECIO[p.rareza]} Chispas`;
+
+function pintarEspejo() {
+  $("grande").innerHTML = blob(est.semilla, lista(), "gel");
+  $("grande").setAttribute("aria-label", "Blobatar con: " + (lista().map((c) => porClave[c].nombre).join(", ") || "nada puesto"));
+  $("semillas").innerHTML = SEMILLAS.map((s, i) => `<button type="button" data-semilla="${s}" aria-pressed="${s === est.semilla}" aria-label="Blobatar ${i + 1}">${blob(s)}</button>`).join("");
+  $("puestos").innerHTML = Object.keys(RANURA).map((r) => { const c = est.puestos[r]; return `<li><span>${RANURA[r]}</span>${c ? `<b>${porClave[c].nombre}</b><button type="button" data-quitar="${r}" aria-label="Quitar ${porClave[c].nombre}">Quitar</button>` : `<span>—</span>`}</li>`; }).join("");
+}
+function pintarPiezas() {
+  $("pestanas").innerHTML = COLECCIONES.map(([k, n]) => `<button type="button" data-col="${k}" aria-pressed="${k === est.col}">${k === "0" ? n : `${k} · ${n}`} <span style="font-weight:500">${CAT.filter((p) => p.col === k).length}</span></button>`).join("");
+  $("idea").textContent = COLECCIONES.find(([k]) => k === est.col)[2];
+  $("piezas").innerHTML = CAT.filter((p) => p.col === est.col).map((p) => {
+    const puesta = est.puestos[p.ranura] === p.clave;
+    return `<div class="vidrio pieza${puesta ? " puesta" : ""}">
+      <button type="button" class="probar" data-probar="${p.clave}" aria-pressed="${puesta}" aria-label="${puesta ? "Quitar" : "Probar"} ${p.nombre}">
+        ${blob(est.semilla, [p.clave])}
+        <span class="nombre">${p.nombre}</span>
+        <span class="dato">${RANURA[p.ranura]}${NUEVA.has(p.ranura) ? " (ranura nueva)" : ""}</span>
+        <span><span class="chip ${p.rareza}">${RAREZA[p.rareza]}</span> <span class="dato">${precio(p)}</span></span>
+        ${p.col === "0" ? `<span class="chip hay">Ya existe</span>` : ""}
+      </button>
+      ${p.como ? `<p class="dato" style="margin:0 10px 6px;text-align:center">${p.como}.</p>` : ""}
+      ${p.riesgo ? `<p class="riesgo">${p.riesgo}</p>` : ""}
+      ${p.col === "0" ? "" : `<label class="quiero"><input type="checkbox" id="q-${p.clave}" data-quiero="${p.clave}"${est.quiero.has(p.clave) ? " checked" : ""}> La quiero</label>`}
+    </div>`;
+  }).join("");
+}
+function pintarChico() {
+  $("fila24").innerHTML = CAT.map((p) => `<div class="${p.riesgo && /24 px|chico/.test(p.riesgo) ? "duda" : ""}">${blob(est.semilla, [p.clave])}<span>${p.nombre}</span></div>`).join("");
+  const filas = [[SEMILLAS[1], ["corona", "medalla"], "brau23", 48], [SEMILLAS[2], ["audifonos", "bufanda", "balon"], "la_mafer", 46], [SEMILLAS[4], ["casco", "marco_cancha"], "tonoGol", 41], [SEMILLAS[5], ["gorro_fiesta", "confeti", "globo"], "elchapu", 37], [SEMILLAS[6], ["laureles", "capa", "marco_dorado", "llamas"], "reyna_10", 35]];
+  $("tabla-ejemplo").innerHTML = filas.map(([s, pz, u, pts], i) => `<div><span style="color:var(--tinta-2);font-weight:700">${i + 1}</span>${blob(s, pz)}<span style="font-weight:600">${u}</span><b>${pts}</b></div>`).join("");
+}
+function pintarLogros() {
+  $("tabla-logros").querySelector("tbody").innerHTML = CAT.filter((p) => p.rareza === "logro").map((p) => `<tr><td>${blob(est.semilla, [p.clave])}</td><td><b>${p.nombre}</b><br><span class="dato">${RANURA[p.ranura]}${p.col === "0" ? " · ya existe" : ""}</span></td><td>${p.como}.</td><td><code>${p.dato}</code></td></tr>`).join("");
+}
+function pintarSeleccion() {
+  const claves = CAT.filter((p) => est.quiero.has(p.clave)).map((p) => p.clave);
+  $("cuenta").textContent = `${claves.length} ${claves.length === 1 ? "pieza marcada" : "piezas marcadas"}`;
+  $("lista").value = claves.length ? "Accesorios que quiero: " + claves.join(", ") : "";
+}
+function todo() { pintarEspejo(); pintarPiezas(); pintarChico(); pintarLogros(); pintarSeleccion(); }
+
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.semilla) { est.semilla = Number(b.dataset.semilla); todo(); }
+  else if (b.dataset.col) { est.col = b.dataset.col; pintarPiezas(); document.querySelector(`[data-col="${est.col}"]`)?.focus(); }
+  else if (b.dataset.probar) { const p = porClave[b.dataset.probar]; if (est.puestos[p.ranura] === p.clave) delete est.puestos[p.ranura]; else est.puestos[p.ranura] = p.clave; pintarEspejo(); pintarPiezas(); document.querySelector(`[data-probar="${p.clave}"]`)?.focus(); }
+  else if (b.dataset.quitar) { delete est.puestos[b.dataset.quitar]; pintarEspejo(); pintarPiezas(); }
+  else if (b.id === "quitar-todo") { est.puestos = {}; pintarEspejo(); pintarPiezas(); }
+  else if (b.id === "marcar-rec") { est.quiero = new Set(CAT.filter((p) => p.rec && p.col !== "0").map((p) => p.clave)); guardar(); pintarPiezas(); pintarSeleccion(); }
+  else if (b.id === "marcar-todo") { est.quiero = new Set(CAT.filter((p) => p.col !== "0").map((p) => p.clave)); guardar(); pintarPiezas(); pintarSeleccion(); }
+  else if (b.id === "desmarcar") { est.quiero = new Set(); guardar(); pintarPiezas(); pintarSeleccion(); }
+  else if (b.id === "copiar") {
+    const texto = $("lista").value, aviso = $("copiado");
+    if (!texto) { aviso.textContent = "Marca al menos una pieza."; return; }
+    const aMano = () => { $("lista").focus(); $("lista").select(); aviso.textContent = "No se pudo copiar solo: el texto quedó seleccionado, cópialo a mano."; };
+    try { navigator.clipboard.writeText(texto).then(() => { aviso.textContent = "Copiado. Pégalo en el chat."; }, aMano); } catch { aMano(); }
+  }
+});
+document.addEventListener("change", (ev) => {
+  const c = ev.target.dataset?.quiero; if (!c) return;
+  if (ev.target.checked) est.quiero.add(c); else est.quiero.delete(c);
+  guardar(); pintarSeleccion();
+});
+todo();
+</script>
