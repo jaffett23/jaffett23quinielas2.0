@@ -564,3 +564,44 @@ Pendiente:
   factor desde el tablero de Supabase.
 - Entregas 2 (operación) y 3 (contenido y moneda) del panel.
 
+## Los accesorios que faltan (validados e implementados el 30 de noviembre de 2026)
+
+Artefacto: `20-accesorios.html`. Capturas de lo construido: `24-accesorios.png`.
+
+| Tema | Decisión |
+|---|---|
+| Qué entra | 37 de las 42 propuestas. Fuera: casco, silbato, bufanda, guantes de portero y marco de cancha. Con las cinco de antes son 42 |
+| Ranuras | Siete: cabeza, cara, cuello, mano, marco, efecto y fondo (cuello, mano y fondo son nuevas) |
+| Jersey con tus colores | Espera a que existan los equipos favoritos |
+| Épicos | Se compran a 500 Chispas (común 60, raro 250) |
+| Cuántas a la vez | Una por ranura: hasta siete |
+
+Cómo está hecho (migración 025):
+- **El dibujo** es el del artefacto, sin cambios, en `packages/reglas/src/accesorios.ts` (puro, con
+  pruebas): cada pieza es texto SVG sobre el lienzo de 120 del Blobatar, en tres capas (fondo,
+  detrás del cuerpo y delante). La app lo pinta en dos capas alrededor del cuerpo. En el Blobatar
+  chico de las listas, lo de alrededor y lo de la mano se acercan al cuerpo para caber en el recorte.
+- **Una por ranura** la decide Postgres al ponerse una pieza (`equipar` mira `articulos.ranura`):
+  lo que ocupaba esa ranura se quita.
+- **La tienda** va por ranura, en ese orden; dentro de cada una, lo que se compra y luego lo de logro.
+- **Ocho piezas se ganan, no se compran** (`otorgar_logros`, después de los retos en cada pasada de
+  la ingesta): corona (3 jornadas seguidas a Pronos), llamas (5 seguidas), laureles (jornada
+  perfecta, de 3 partidos o más), estrella (10 exactos en una temporada), chispas doradas (10 retos
+  cobrados), marco de veterano (un año jugando), trofeo (primero en un grupo de 5 o más al cerrar
+  la temporada), anillo (primero de tu país en una liga al cerrar la temporada) y corazón en pie
+  (terminar una edición de Último en pie con vidas). Nada se quita: lo ganado se queda.
+- `otorgar_coronas` sigue existiendo y ahora entrega todos los logros, para que la ingesta ya
+  desplegada no se rompa antes del siguiente despliegue.
+
+Probado: las reglas en la base dentro de una transacción que se deshizo (42 piezas en siete
+ranuras, una por ranura al ponerse, lo de logro no se compra, el logro se entrega una sola vez) y
+en el navegador con dos cuentas temporales (borradas): la tienda con sus siete ranuras y 42 piezas,
+comprar y ponerse, cambiar de pieza en la misma ranura, y los accesorios en la lista del grupo. Sin
+desborde ni errores.
+
+Pendiente:
+- Trofeo y anillo dependen de que una temporada se marque como cerrada (`temporadas.vigente` en
+  falso y su fecha de fin pasada); hoy ninguna lo está.
+- Las piezas con riesgo anotado en el artefacto (antifaz, bigote y lentes de estrella tapan parte de
+  la cara; aura y serpentinas casi no se ven en chico) entraron por decisión de Braulio.
+
