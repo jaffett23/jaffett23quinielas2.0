@@ -1,0 +1,29 @@
+/** Los textos del panel. Español de México; el panel no se traduce. */
+export const MOTIVO: Record<string, string> = {
+  expulsion_injusta: "Reclamo de expulsión", nombre_ofensivo: "Nombre ofensivo", conducta: "Conducta ofensiva", cuenta_falsa: "Cuenta falsa o duplicada",
+  sin_invitacion: "Entró sin invitación", inactivo: "Inactivo", trampa: "Trampa", otro: "Otro",
+};
+export const ACCION: Record<string, string> = {
+  reporte_atendido: "Atendió un caso", veto_levantado: "Levantó un veto", administracion_retirada: "Retiró la administración de un grupo",
+  grupo_archivado: "Archivó un grupo", grupo_reabierto: "Reabrió un grupo", grupo_renombrado: "Renombró un grupo", grupo_a_privado: "Pasó un grupo a privado",
+  cuenta_suspendida: "Suspendió una cuenta", cuenta_reactivada: "Reactivó una cuenta",
+};
+export const ERROR: Record<string, string> = {
+  falta_motivo: "Escribe el motivo: al menos 10 caracteres.", ya_atendido: "Ese caso ya estaba atendido.", sin_veto: "Ese veto ya estaba levantado.",
+  sin_quien_la_reciba: "No hay otro miembro que reciba la administración. Archiva el grupo.", es_admin: "A una cuenta que administra no se le suspende desde aquí.",
+  es_ia: "La cuenta de Pronos no se suspende.", plazo_invalido: "El plazo es de 7 días, 30 días o indefinido.", nombre_invalido: "El nombre va de 3 a 40 letras.",
+  no_suspendida: "Esa cuenta no está suspendida.", grupo_no_encontrado: "Ese grupo ya no existe.", cuenta_no_encontrada: "Esa cuenta ya no existe.",
+  no_admin: "Tu cuenta no administra.", falta_segundo_factor: "Falta el código de tu app de autenticación. Vuelve a entrar.",
+};
+export const errorDe = (codigo: string) => Object.entries(ERROR).find(([k]) => codigo.includes(k))?.[1] ?? "No se pudo. Inténtalo de nuevo.";
+
+const fecha = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/Mexico_City" });
+const dia = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short", year: "numeric", timeZone: "America/Mexico_City" });
+export const cuando = (iso: string | null | undefined) => (iso ? fecha.format(new Date(iso)).replace(/[.,]/g, "") : "—");
+export const elDia = (iso: string | null | undefined) => (iso ? dia.format(new Date(iso)).replace(/\./g, "") : "—");
+/** «hace 3 h», «hace 2 d»: cuánto lleva esperando un caso. */
+export function espera(iso: string, ahora = Date.now()): string {
+  const h = Math.max(0, Math.floor((ahora - new Date(iso).getTime()) / 3_600_000));
+  return h < 1 ? "hace menos de 1 h" : h < 24 ? `hace ${h} h` : `hace ${Math.floor(h / 24)} d`;
+}
+export const hasta = (iso: string | null | undefined) => (!iso ? null : iso.startsWith("infinity") || new Date(iso).getFullYear() > 2100 ? "indefinida" : `hasta el ${elDia(iso)}`);
