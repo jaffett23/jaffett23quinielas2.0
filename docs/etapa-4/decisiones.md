@@ -367,3 +367,52 @@ Pendiente:
 - Avisar cuando la imagen de una fuente deje de cargar en la app nativa (algunos servidores
   bloquean el enlace en caliente).
 
+## Pantalla 7 · Pronos, el rival de IA (validada e implementada el 30 de noviembre de 2026)
+
+Artefacto: `14-pronos.html`. Capturas de lo construido: `15-pronos.png`.
+
+| Tema | Decisión |
+|---|---|
+| La pestaña | Variante **A · El duelo**: la temporada arriba (tus puntos contra los suyos, jornadas ganadas y racha) y la jornada partido a partido: tu marcador en lima, el real y el de Pronos en tinta, con quién se llevó cada partido y su razón |
+| Cómo pronostica | **Mixto.** El marcador lo decide un modelo estadístico (`packages/reglas/src/pronos.ts`, el de la v1 portado, con pruebas): maximiza los PUNTOS ESPERADOS de la regla de la casa, no el marcador más probable. Un modelo de lenguaje solo escribe la razón y el resumen |
+| Cuándo llena | Cuando faltan 48 horas o menos para el partido, y **no cambia lo ya llenado** |
+| Cuándo se ve | Su marcador y su razón se abren cuando el partido empieza. Antes, candado con la hora y si ya llenó |
+| Retos | Los cuatro primeros: gánale a Pronos (40), el que él falló (60), cinco resultados (25), todo a tiempo (10). Pagan Chispas. Los montos viven en `retos_tipos` y se cambian con un update |
+| Podio | **Compite igual que cualquiera**: tablas, grupos y podios |
+| Resumen | Uno por liga y jornada, igual para todos |
+
+Cómo está hecho (migración 020 y `packages/ingesta`):
+- **La línea del mercado** se pide al proveedor (una petición por partido que empieza en 48 h;
+  no se repite si tiene menos de seis horas). Se toma la mediana entre casas, se le quita el
+  margen y **no se guarda de qué casa es**. Vive en `partido_contexto`, cerrada a los clientes:
+  solo la leen las funciones de la ingesta. Nunca sale a la app.
+- **La cuenta** es `Pronos23` (`perfiles.es_ia`). Sus marcadores viven en `predicciones` como los
+  de cualquiera; la bitácora (`ia_pronosticos`) guarda el modelo, la razón y con qué números se
+  decidió.
+- **La voz** (`pronos-voz.ts`): con `ANTHROPIC_API_KEY` en el servidor la escribe un modelo de
+  lenguaje, una sola llamada por tanda, a partir de los hechos que se le pasan y nada más. Sin
+  llave, si la llamada falla o el texto nombra apuestas, sale una frase de plantilla: Pronos
+  nunca se queda sin llenar. **Hoy corre con plantilla: falta poner la llave en Vercel.**
+- **El duelo** cuenta solo las jornadas cerradas que jugaron LOS DOS (`duelo.ts`, con pruebas):
+  una jornada que no llenaste no es una derrota.
+- **Los retos** se resuelven después de calificar (`resolver_retos`). Se cobran en cuanto se
+  cumplen y se pierden cuando ya no pueden cumplirse; pagar dos veces es imposible (la llave
+  del libro de Chispas). «Cinco resultados» es de lunes a domingo, hora de México, entre todas
+  las ligas; los otros tres son de una jornada de una liga. Pronos no cobra retos.
+- **El resumen** se escribe cuando la jornada cierra, con los hechos de esa jornada.
+
+Probado: las reglas en la base dentro de una transacción que se deshizo (duelo 34–20 en dos
+jornadas, tres retos resueltos, dos pagados, 100 Chispas, y una segunda pasada que no paga
+nada). La pantalla en el navegador con una cuenta temporal (borrada): una jornada terminada
+con historial simulado sin escribir nada, y el estado real de hoy. Sin desborde ni errores.
+Pronos llenó de verdad sus primeros cinco partidos (LaLiga, Serie A, Premier y NFL).
+
+Pendiente:
+- **La llave del modelo de lenguaje en Vercel** (`ANTHROPIC_API_KEY`): sin ella las razones y
+  el resumen son de plantilla. El costo real no está medido.
+- Las razones y el resumen solo se escriben en español.
+- No se ha visto con una jornada real cerrada ni en un iPhone.
+- Dónde se ve el saldo de Chispas: llega con la pestaña «Yo».
+- Los retos de Último en pie y los dos candidatos que quedaron fuera (racha de tres, contra
+  la corriente).
+

@@ -70,3 +70,11 @@ La misma tarea trae las noticias por RSS, como mucho cada media hora (`noticias_
 aunque no haya partidos en juego. No usa la llave de API-Sports ni gasta su cupo. Una fuente
 que falla no detiene a las demás; el resultado viene en `noticias` de la respuesta.
 
+## Pronos (30 de noviembre de 2026)
+
+En cada pasada, después de las noticias: pide la línea de los partidos que empiezan en 48 horas
+y Pronos aún no llenó (una petición de API-Sports por partido, del cupo de su deporte), decide
+el marcador, lo guarda, resuelve los retos y escribe los resúmenes pendientes. El resultado
+viene en `pronos` de la respuesta. Variable nueva y opcional en Vercel: `ANTHROPIC_API_KEY`
+(sin ella, las frases salen de plantilla).
+

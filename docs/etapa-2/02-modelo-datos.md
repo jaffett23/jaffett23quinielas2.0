@@ -98,6 +98,7 @@ El ranking de país no es un grupo: es una consulta sobre los puntajes filtrada 
 | `ia_pronosticos` | Bitácora de lo que predijo, con qué datos y cuándo. Sus predicciones viven en `predicciones` como las de cualquiera, con la cuenta marcada |
 | `retos` | Retos semanales: condición y recompensa |
 | `retos_usuario` | Progreso y cobro de cada reto |
+| `retos_tipos` | Los retos que existen, su ámbito (jornada o semana) y cuántas Chispas pagan (020) |
 | `ia_resumenes` | Resumen post-jornada por liga, en cada idioma |
 
 ### Contenido y operación

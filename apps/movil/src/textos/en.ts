@@ -192,7 +192,7 @@ export const en: Textos = {
     tu: "You", temporada: "Season", jornadasJugadas: "rounds", ganadas: "won", empatadas: "tied", perdidas: "lost",
     rachaTuya: "You've won", rachaSuya: "Pronos has won", seguidas: "in a row", sinDuelo: "The duel starts when the first round you both play closes.",
     aunNoJuega: "Pronos starts picking 48 hours before each match.",
-    seAbre: "Opens", yaLleno: "Pronos has picked", noHaLlenado: "Pronos hasn't picked yet", sinLlenar: "No pick", llenar: "Pick",
+    seAbre: "Opens", yaLleno: "Pronos has picked", noHaLlenado: "Pronos hasn't picked yet", noJugo: "Pronos didn't play", sinLlenar: "No pick", llenar: "Pick",
     teLoLlevas: "You take it", seLoLleva: "Pronos takes it", parejos: "Tied", suRazon: "Pronos:",
     jornadaTuya: "You won the round", jornadaSuya: "Pronos won the round", jornadaPareja: "Round tied", vas: "You have", va: "has", pts: "pts",
     retos: "Challenges", chispas: "Chispas", cobrado: "Paid", perdido: "Missed", enJuego: "In play",

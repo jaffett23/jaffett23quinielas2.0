@@ -96,7 +96,7 @@ export function FilaPartido({ p, deporte, alAbrir }: { p: PartidoPronos; deporte
   const abierto = p.estatus === "programado" || p.estatus === "pospuesto";
   return (
     <Pressable onPress={alAbrir} style={e.fila} accessibilityRole="button" testID={`pronos-partido-${p.partido_id}`}
-      accessibilityLabel={`${p.local_nombre} ${p.visitante_nombre}. ${t.pronos.tu}: ${sinLlenar ? t.pronos.sinLlenar : `${p.mi_local}–${p.mi_visitante}`}. Pronos: ${p.pronos ? `${p.pronos.local}–${p.pronos.visitante}` : p.pronos_lleno ? t.pronos.yaLleno : t.pronos.noHaLlenado}`}>
+      accessibilityLabel={`${p.local_nombre} ${p.visitante_nombre}. ${t.pronos.tu}: ${sinLlenar ? t.pronos.sinLlenar : `${p.mi_local}–${p.mi_visitante}`}. Pronos: ${p.pronos ? `${p.pronos.local}–${p.pronos.visitante}` : p.pronos_lleno ? t.pronos.yaLleno : abierto ? t.pronos.noHaLlenado : t.pronos.noJugo}`}>
       <View style={e.cabeza}>
         <View style={e.equipos}>
           <Prenda deporte={deporte} c1={p.local_color1} c2={p.local_color2} patron={p.local_patron} tamano={18} />
@@ -116,13 +116,14 @@ export function FilaPartido({ p, deporte, alAbrir }: { p: PartidoPronos; deporte
             : <Text style={e.vs}>vs</Text>}
         </View>
         <View style={[e.columna, quien === "pronos" && e.gana]}>
-          {p.pronos ? <Par a={p.pronos.local} b={p.pronos.visitante} tipo="suyo" /> : (
-            <View style={e.cerrado} testID={`candado-${p.partido_id}`}>
-              <Candado />
-              <Text style={e.cerradoTexto}>{p.pronos_lleno ? `${t.pronos.seAbre} ${textoHora(p.inicia_en)}` : "—"}</Text>
-            </View>
-          )}
-          <Text style={e.pie}>{p.pronos ? (suyos != null ? `+${suyos}` : "Pronos") : p.pronos_lleno ? t.pronos.yaLleno : t.pronos.noHaLlenado}</Text>
+          {p.pronos ? <Par a={p.pronos.local} b={p.pronos.visitante} tipo="suyo" />
+            : p.pronos_lleno ? (
+              <View style={e.cerrado} testID={`candado-${p.partido_id}`}>
+                <Candado />
+                <Text style={e.cerradoTexto}>{t.pronos.seAbre} {textoHora(p.inicia_en)}</Text>
+              </View>
+            ) : <View style={e.cerrado}><Text style={e.cerradoTexto}>—</Text></View>}
+          <Text style={e.pie}>{p.pronos ? (suyos != null ? `+${suyos}` : "Pronos") : p.pronos_lleno ? t.pronos.yaLleno : abierto ? t.pronos.noHaLlenado : t.pronos.noJugo}</Text>
         </View>
       </View>
       {quien ? <Text style={[e.quien, quien === "yo" && { color: "#3F5A0B" }]}>{quien === "yo" ? t.pronos.teLoLlevas : quien === "pronos" ? t.pronos.seLoLleva : t.pronos.parejos}</Text> : null}
