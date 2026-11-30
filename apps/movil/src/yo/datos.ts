@@ -8,10 +8,13 @@ export const AVISOS: Aviso[] = ["cierre", "resultado", "retos", "grupos"];
 export type MiLiga = { clave: string; nombre: string; juego: boolean; por_defecto: boolean; puntos: number | null; puesto: number | null; jugadores: number | null; exactos: number | null; grupos: number };
 export type Movimiento = { monto: number; motivo: string; fecha: string; reto: string | null; articulo: string | null };
 export type Yo = {
-  usuario: string; pais: string | null; pais_codigo: string | null; semilla: number | null; desde: string;
+  usuario: string; pais: string | null; pais_codigo: string | null; semilla: number | null; equipados: string[]; desde: string;
   chispas: number; movimientos: Movimiento[]; ligas: MiLiga[]; duelo: JornadaDuelo[]; reconocimientos: number;
-  ajustes: { idioma: "es" | "en"; zona: string; avisos: Record<Aviso, boolean>; es_admin: boolean } | null;
+  ajustes: { idioma: "es" | "en"; zona: string; avisos: Record<Aviso, boolean> | null; es_admin: boolean } | null;
+  cuenta: { usuario_desde: string | null; borrado_el: string | null } | null;
 };
+export type Articulo = { id: number; clave: string; tipo: string; rareza: "comun" | "raro" | "epico" | "legendario"; precio: number | null; obtencion: "tienda" | "logro" | "racha"; tengo: boolean; puesto: boolean };
+export type Tienda = { chispas: number; articulos: Articulo[] };
 
 const LLAVE = ["yo"];
 
@@ -53,7 +56,39 @@ export const useCambiarAjustes = () => useCambio(
     const { error } = await supabase.rpc("cambiar_ajustes", { p_idioma: v.idioma ?? null, p_zona: v.zona ?? null, p_avisos: v.avisos ?? null });
     if (error) throw error;
   },
-  (y, v) => (y.ajustes ? { ...y, ajustes: { ...y.ajustes, idioma: v.idioma ?? y.ajustes.idioma, zona: v.zona ?? y.ajustes.zona, avisos: { ...y.ajustes.avisos, ...v.avisos } } } : y),
+  (y, v) => (y.ajustes ? { ...y, ajustes: { ...y.ajustes, idioma: v.idioma ?? y.ajustes.idioma, zona: v.zona ?? y.ajustes.zona, avisos: { cierre: true, resultado: true, retos: true, grupos: true, ...y.ajustes.avisos, ...v.avisos } } } : y),
 );
 
 export const zonaDelAparato = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+// ── Tienda y Blobatar (migración 022) ────────────────────────────────────────
+const TIENDA = ["yo", "tienda"];
+export function useTienda(activa: boolean) {
+  return useQuery({
+    queryKey: TIENDA, enabled: activa,
+    queryFn: async (): Promise<Tienda> => {
+      const { data, error } = await supabase.rpc("tienda_abierta");
+      if (error) throw error;
+      return (data as Tienda | null) ?? { chispas: 0, articulos: [] };
+    },
+  });
+}
+
+/** Escrituras que no se adelantan en pantalla: se espera a Postgres y se vuelve a leer todo «Yo». */
+function useEscritura<V, R = void>(hacer: (v: V) => Promise<R>) {
+  const consultas = useQueryClient();
+  return useMutation({ mutationFn: hacer, onSettled: () => { void consultas.invalidateQueries({ queryKey: LLAVE }); } });
+}
+const llamar = async <R = null>(fn: string, args?: Record<string, unknown>): Promise<R> => {
+  const { data, error } = await supabase.rpc(fn, args);
+  if (error) throw error;
+  return data as R;
+};
+export const useComprar = () => useEscritura((articulo: number) => llamar("comprar_articulo", { p_articulo: articulo }));
+export const useEquipar = () => useEscritura((v: { clave: string; puesto: boolean }) => llamar("equipar", { p_clave: v.clave, p_puesto: v.puesto }));
+export const useCambiarUsuario = () => useEscritura((usuario: string) => llamar("cambiar_usuario", { p_usuario: usuario }));
+export const useSolicitarBorrado = () => useEscritura((_: void) => llamar<string>("solicitar_borrado"));
+export const useCancelarBorrado = () => useEscritura((_: void) => llamar("cancelar_borrado"));
+export const pedirMisDatos = () => llamar<Record<string, unknown>>("mis_datos");
+/** El código de error que manda Postgres, para traducirlo. */
+export const codigoDe = (err: unknown) => String((err as { message?: string })?.message ?? "");

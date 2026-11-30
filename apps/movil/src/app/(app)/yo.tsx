@@ -2,10 +2,10 @@
  * JAFFETT23 · Yo · variante B con el personaje de la A
  * ---------------------------------------------------------------------------
  * Arriba, tu Blobatar en tamaño intermedio con tu usuario y tu saldo de
- * Chispas. Debajo, dos pestañas: el resumen de tu temporada (los cuatro números,
+ * Chispas. Debajo, tres pestañas: el resumen de tu temporada (los cuatro números,
  * tus ligas y tus Chispas) y los ajustes (mis ligas, avisos, idioma, zona y la
- * salida). La tienda, el Blobatar con accesorios y la cuenta llegan en la
- * segunda entrega. Coin no se enseña en la fase 1.
+ * cuenta) y, en medio, la tienda: cada accesorio puesto sobre tu Blobatar.
+ * Coin no se enseña en la fase 1.
  */
 import { dueloDe } from "@jaffett23/reglas";
 import { useRouter } from "expo-router";
@@ -18,11 +18,13 @@ import { textoDia } from "@/liga/fechas";
 import { useSesion } from "@/sesion/Sesion";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
-import { Blobatar } from "@/ui/Blobatar";
+import { BlobatarGrande } from "@/ui/BlobatarGrande";
 import { Boton } from "@/ui/Boton";
 import { Luces } from "@/ui/Luces";
 import { Segmento } from "@/ui/Segmento";
 import { Vidrio } from "@/ui/Vidrio";
+import { AvisoBorrado, Cuenta } from "@/yo/Cuenta";
+import { Tienda } from "@/yo/Tienda";
 import { AVISOS, type Yo as DatosYo, useCambiarAjustes, usePonerLiga, useYo, zonaDelAparato } from "@/yo/datos";
 
 const Chispa = ({ tono, tamano = 14 }: { tono: string; tamano?: number }) => <Svg width={tamano} height={tamano} viewBox="0 0 16 16"><Path d="M9 1L3 9h4l-1 6 6-8H8l1-6z" fill={tono} /></Svg>;
@@ -122,7 +124,7 @@ function Ajustes({ y, alSalir }: { y: DatosYo; alSalir: () => void }) {
           <Vidrio style={e.lista}>
             {AVISOS.map((k, i) => (
               <View key={k} style={i > 0 && e.linea}>
-                <Interruptor titulo={t.yo.aviso[k]} nota={t.yo.avisoNota[k]} valor={a.avisos[k] !== false} testID={`yo-aviso-${k}`} alCambiar={(v) => ajustes.mutate({ avisos: { [k]: v } })} />
+                <Interruptor titulo={t.yo.aviso[k]} nota={t.yo.avisoNota[k]} valor={a.avisos?.[k] !== false} testID={`yo-aviso-${k}`} alCambiar={(v) => ajustes.mutate({ avisos: { [k]: v } })} />
               </View>
             ))}
           </Vidrio>
@@ -145,7 +147,7 @@ function Ajustes({ y, alSalir }: { y: DatosYo; alSalir: () => void }) {
       ) : null}
 
       <Text style={e.rotulo}>{t.yo.cuenta}</Text>
-      <Boton papel="claro" texto={t.acceso.salir} alPulsar={alSalir} testID="salir" />
+      <Cuenta y={y} alSalir={alSalir} />
       {a?.es_admin ? (<><Text style={e.rotulo}>{t.yo.administracion}</Text><Medidor /></>) : null}
     </View>
   );
@@ -156,7 +158,7 @@ export default function Yo() {
   const margen = useSafeAreaInsets();
   const { perfil, salir } = useSesion();
   const yo = useYo();
-  const [pestana, setPestana] = useState<"resumen" | "ajustes">("resumen");
+  const [pestana, setPestana] = useState<"resumen" | "tienda" | "ajustes">("resumen");
   const y = yo.data;
   const usuario = y?.usuario ?? perfil?.usuario ?? "";
   return (
@@ -170,7 +172,7 @@ export default function Yo() {
         <View style={e.columna}>
           <Vidrio style={e.cabeza}>
             <View style={e.personaje}>
-              <Blobatar usuario={usuario} semilla={y?.semilla} tamano={84} />
+              <BlobatarGrande usuario={usuario} semilla={y?.semilla} puestos={y?.equipados} tamano={104} />
               <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
                 <Text style={e.usuario} numberOfLines={1} adjustsFontSizeToFit testID="usuario-actual">{usuario}</Text>
                 <Text style={e.tenue} numberOfLines={1}>{y?.pais ?? perfil?.pais_codigo ?? ""}{y ? ` · ${t.yo.desde} ${textoDia(y.desde)}` : ""}</Text>
@@ -182,10 +184,12 @@ export default function Yo() {
               </View>
             </View>
           </Vidrio>
-          <Segmento<"resumen" | "ajustes"> opciones={[["resumen", t.yo.resumen], ["ajustes", t.yo.ajustes]]} valor={pestana} alCambiar={setPestana} />
+          {y ? <AvisoBorrado y={y} /> : null}
+          <Segmento<"resumen" | "tienda" | "ajustes"> opciones={[["resumen", t.yo.resumen], ["tienda", t.yo.tienda], ["ajustes", t.yo.ajustes]]} valor={pestana} alCambiar={setPestana} />
           {yo.isPending ? <ActivityIndicator color={color.magenta} style={{ marginTop: 30 }} />
             : !y ? <><Text style={e.error}>{t.aviso.sinConexion}</Text><Boton papel="claro" texto={t.acceso.salir} alPulsar={() => void salir()} testID="salir" /></>
             : pestana === "resumen" ? <Resumen y={y} alVerRetos={() => router.navigate("/pronos")} />
+            : pestana === "tienda" ? <Tienda y={y} />
             : <Ajustes y={y} alSalir={() => void salir()} />}
         </View>
       </ScrollView>
