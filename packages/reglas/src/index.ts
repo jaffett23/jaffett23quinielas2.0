@@ -7,3 +7,4 @@ export * from "./consumo.ts";
 export * from "./previa.ts";
 export * from "./pronos.ts";
 export * from "./duelo.ts";
+export * from "./blobatar.ts";

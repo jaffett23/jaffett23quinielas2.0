@@ -1,12 +1,13 @@
 /**
  * El Blobatar en chico: silueta, color, ojos y boca salen de un número por
  * usuario y no cambian. La cuenta de la IA lleva al robot. Es la versión de
- * lista; la grande, con accesorios, llega con la pantalla «Yo».
+ * lista; el color es el mismo del Blobatar grande (ui/BlobatarGrande.tsx), que es
+ * el de cuerpo entero con accesorios.
  */
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 import { color } from "@/tema";
+import { adn } from "@jaffett23/reglas";
 
-const TONOS = ["#D8FF5E", "#EF3093", "#5CB0FF", "#FFB23E", "#8E7CFF", "#3ED6A6", "#FF7A6B", "#1F86EA", "#F5D547", "#C56BFF", "#56C8E8", "#FF9BD0"];
 const SILUETAS = [
   "M12 3.5c4.7 0 8 3 8 7.6 0 5.2-3.2 9.4-8 9.4s-8-4.2-8-9.4c0-4.6 3.3-7.6 8-7.6z",
   "M12 3c5 0 8.5 3.4 8.2 8.3-.3 4.9-3 9.2-8.2 9.2s-7.9-4.3-8.2-9.2C3.5 6.4 7 3 12 3z",
@@ -36,7 +37,7 @@ export function Blobatar({ usuario, semilla, esIa, tamano = 24 }: Props) {
   const n = Math.abs(Number(semilla ?? semillaDe(usuario)));
   return (
     <Svg width={tamano} height={tamano} viewBox="0 0 24 24">
-      <Path d={SILUETAS[n % SILUETAS.length]} fill={TONOS[Math.floor(n / 3) % TONOS.length]} stroke={color.tinta} strokeWidth={1.3} />
+      <Path d={SILUETAS[n % SILUETAS.length]} fill={adn(n).color} stroke={color.tinta} strokeWidth={1.3} />
       <Circle cx={9.3} cy={11} r={1.35} fill={color.tinta} /><Circle cx={14.7} cy={11} r={1.35} fill={color.tinta} />
       <Path d={BOCAS[Math.floor(n / 36) % BOCAS.length]} fill="none" stroke={color.tinta} strokeWidth={1.3} strokeLinecap="round" strokeLinejoin="round" />
     </Svg>
