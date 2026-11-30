@@ -187,6 +187,22 @@ export const es = {
     todas: "Todas", sinNoticias: "Aún no hay noticias de tus ligas.", foto: "Foto:", abrir: "Abrir la nota en", haceMin: "min", haceH: "h", haceD: "d", ahora: "ahora", hace: "hace",
     final: "Final",
   },
+  pronos: {
+    tu: "Tú", temporada: "Temporada", jornadasJugadas: "jornadas", ganadas: "ganadas", empatadas: "empatadas", perdidas: "perdidas",
+    rachaTuya: "Llevas", rachaSuya: "Pronos lleva", seguidas: "seguidas", sinDuelo: "El duelo empieza cuando cierre la primera jornada que jueguen los dos.",
+    aunNoJuega: "Pronos empieza a llenar 48 horas antes de cada partido.",
+    seAbre: "Se abre", yaLleno: "Pronos ya llenó", noHaLlenado: "Pronos aún no llena", sinLlenar: "Sin llenar", llenar: "Llenar",
+    teLoLlevas: "Te lo llevas", seLoLleva: "Se lo lleva Pronos", parejos: "Empatados", suRazon: "Pronos:",
+    jornadaTuya: "Ganaste la jornada", jornadaSuya: "Pronos ganó la jornada", jornadaPareja: "Jornada empatada", vas: "Vas", va: "va", pts: "pts",
+    retos: "Retos", chispas: "Chispas", cobrado: "Cobrado", perdido: "No logrado", enJuego: "En juego",
+    reto: {
+      ganale: { titulo: "Gánale a Pronos", nota: "Termina la jornada con más puntos que él. El empate no cobra." },
+      el_que_fallo: { titulo: "El que él falló", nota: "Clava el marcador exacto de un partido donde Pronos saque 0 o 1." },
+      cinco_resultados: { titulo: "Cinco resultados", nota: "Acierta 5 resultados en la semana, entre todas tus ligas." },
+      todo_a_tiempo: { titulo: "Todo a tiempo", nota: "Llena todos los partidos de la jornada antes de que empiece el primero." },
+    },
+    resumen: "El resumen de Pronos", sinPartidos: "Esta jornada aún no tiene partidos.", sinLigas: "Agrega una liga para retar a Pronos.",
+  },
   admin: {
     consultas: "Consultas de hoy",
     reinicia: "Reinicia en",

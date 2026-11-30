@@ -1,0 +1,262 @@
+/**
+ * Pronos · las piezas de la variante A (el duelo).
+ *   Duelo         → la temporada: tus puntos contra los suyos, jornadas ganadas y racha.
+ *   FilaPartido   → tu marcador (lima) | el real | el suyo (tinta), y quién se lo llevó.
+ *                   Lo de Pronos se abre cuando el partido empieza: antes, candado y hora.
+ *   Retos         → los cuatro retos con su avance y sus Chispas.
+ *   Resumen       → lo que Pronos escribe al cerrar la jornada.
+ */
+import { calificar, dueloDe, seLoLleva } from "@jaffett23/reglas";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import Svg, { Path, Rect } from "react-native-svg";
+import { EnVivo } from "@/liga/EnVivo";
+import { textoDiaCorto, textoHora } from "@/liga/fechas";
+import { color, fuente, radio } from "@/tema";
+import { t } from "@/textos";
+import { Blobatar } from "@/ui/Blobatar";
+import { Prenda } from "@/ui/Prenda";
+import { Vidrio } from "@/ui/Vidrio";
+import type { PartidoPronos, Pronos, Reto } from "./datos";
+
+const NOCHE = "#14122B";
+
+export function Duelo({ d, yo }: { d: Pronos; yo: string }) {
+  const cuenta = dueloDe(d.temporada.jornadas);
+  const jugadas = d.temporada.jornadas.length;
+  const gano = d.temporada.mios > d.temporada.suyos, pierdo = d.temporada.mios < d.temporada.suyos;
+  return (
+    <Vidrio style={e.duelo}>
+      <View testID="pronos-duelo" accessibilityLabel={`${t.pronos.temporada}: ${t.pronos.tu} ${d.temporada.mios}, Pronos ${d.temporada.suyos}`}>
+        <Text style={e.liga}>{t.pronos.temporada} · {d.liga.nombre}</Text>
+        <View style={e.marcador}>
+          <View style={e.lado}>
+            <Blobatar usuario={yo} tamano={44} />
+            <Text style={e.nombre} numberOfLines={1}>{t.pronos.tu}</Text>
+          </View>
+          <View style={e.cifras}>
+            <Text style={[e.cifra, gano && e.cifraMia]}>{d.temporada.mios}</Text>
+            <Text style={e.guion}>–</Text>
+            <Text style={[e.cifra, pierdo && e.cifraSuya]}>{d.temporada.suyos}</Text>
+          </View>
+          <View style={e.lado}>
+            <Blobatar usuario="Pronos" esIa tamano={44} />
+            <Text style={e.nombre} numberOfLines={1}>Pronos</Text>
+          </View>
+        </View>
+        {jugadas > 0 ? (
+          <View style={e.cuenta}>
+            <Text style={e.tenue}><Text style={e.fuerte}>{cuenta.ganadas}</Text> {t.pronos.ganadas} · <Text style={e.fuerte}>{cuenta.empatadas}</Text> {t.pronos.empatadas} · <Text style={e.fuerte}>{cuenta.perdidas}</Text> {t.pronos.perdidas}</Text>
+            {cuenta.racha && cuenta.racha.largo > 1 ? (
+              <View style={[e.racha, cuenta.racha.de === "mia" ? e.rachaMia : e.rachaSuya]}>
+                <Text style={[e.rachaTexto, cuenta.racha.de === "suya" && { color: "#fff" }]}>{cuenta.racha.de === "mia" ? t.pronos.rachaTuya : t.pronos.rachaSuya} {cuenta.racha.largo} {t.pronos.seguidas}</Text>
+              </View>
+            ) : null}
+          </View>
+        ) : <Text style={[e.tenue, { textAlign: "center" }]}>{d.pronos?.juega ? t.pronos.sinDuelo : t.pronos.aunNoJuega}</Text>}
+      </View>
+    </Vidrio>
+  );
+}
+
+/** Los puntos de cada uno en un partido: lo calificado o, mientras se juega, lo que llevan. */
+function puntosDe(p: PartidoPronos, local: number | null, visitante: number | null, guardados: number | null | undefined): number | null {
+  if (guardados != null) return guardados;
+  if (local == null || visitante == null || p.goles_local == null || p.goles_visitante == null) return null;
+  if (p.estatus !== "en_curso" && p.estatus !== "final") return null;
+  return calificar(p.goles_local, p.goles_visitante, local, visitante, p.penales).total;
+}
+
+function Candado() {
+  return (
+    <Svg width={15} height={15} viewBox="0 0 16 16" fill="none">
+      <Rect x={3.2} y={7} width={9.6} height={6.6} rx={1.8} fill={color.tinta3} />
+      <Path d="M5.4 7V5.2a2.600 2.600 0 0 1 5.200 0V7" stroke={color.tinta3} strokeWidth={1.6} strokeLinecap="round" />
+    </Svg>
+  );
+}
+
+function Par({ a, b, tipo }: { a: number | null; b: number | null; tipo: "mio" | "suyo" }) {
+  const vacio = a == null || b == null;
+  const caja = [e.caja, tipo === "mio" ? e.cajaMia : e.cajaSuya, vacio && e.cajaVacia];
+  const cifra = [e.cajaCifra, tipo === "suyo" && { color: "#fff" }, vacio && { color: "#6E8226" }];
+  return (
+    <View style={e.par}>
+      <View style={caja}><Text style={cifra}>{vacio ? "·" : a}</Text></View>
+      <View style={caja}><Text style={cifra}>{vacio ? "·" : b}</Text></View>
+    </View>
+  );
+}
+
+export function FilaPartido({ p, deporte, alAbrir }: { p: PartidoPronos; deporte: string; alAbrir: () => void }) {
+  const vivo = p.estatus === "en_curso", final = p.estatus === "final";
+  const mios = puntosDe(p, p.mi_local, p.mi_visitante, p.puntos);
+  const suyos = p.pronos ? puntosDe(p, p.pronos.local, p.pronos.visitante, p.pronos.puntos) : null;
+  const quien = final ? seLoLleva(mios, suyos) : null;
+  const sinLlenar = p.mi_local == null;
+  const abierto = p.estatus === "programado" || p.estatus === "pospuesto";
+  return (
+    <Pressable onPress={alAbrir} style={e.fila} accessibilityRole="button" testID={`pronos-partido-${p.partido_id}`}
+      accessibilityLabel={`${p.local_nombre} ${p.visitante_nombre}. ${t.pronos.tu}: ${sinLlenar ? t.pronos.sinLlenar : `${p.mi_local}–${p.mi_visitante}`}. Pronos: ${p.pronos ? `${p.pronos.local}–${p.pronos.visitante}` : p.pronos_lleno ? t.pronos.yaLleno : t.pronos.noHaLlenado}`}>
+      <View style={e.cabeza}>
+        <View style={e.equipos}>
+          <Prenda deporte={deporte} c1={p.local_color1} c2={p.local_color2} patron={p.local_patron} tamano={18} />
+          <Text style={e.equiposTexto} numberOfLines={1}>{p.local} · {p.visitante}</Text>
+          <Prenda deporte={deporte} c1={p.visitante_color1} c2={p.visitante_color2} patron={p.visitante_patron} tamano={18} />
+        </View>
+        {vivo ? <EnVivo minuto={p.minuto} /> : <Text style={e.tenue}>{final ? "" : `${textoDiaCorto(p.inicia_en)} ${textoHora(p.inicia_en)}`}</Text>}
+      </View>
+      <View style={e.tres}>
+        <View style={[e.columna, quien === "yo" && e.gana]}>
+          <Par a={p.mi_local} b={p.mi_visitante} tipo="mio" />
+          <Text style={e.pie}>{sinLlenar ? (abierto ? t.pronos.llenar : t.pronos.sinLlenar) : mios != null ? `+${mios}` : t.pronos.tu}</Text>
+        </View>
+        <View style={e.real}>
+          {p.goles_local != null && (vivo || final)
+            ? <Text style={[e.realTexto, vivo && { color: color.magentaTinta }]}>{p.goles_local}–{p.goles_visitante}</Text>
+            : <Text style={e.vs}>vs</Text>}
+        </View>
+        <View style={[e.columna, quien === "pronos" && e.gana]}>
+          {p.pronos ? <Par a={p.pronos.local} b={p.pronos.visitante} tipo="suyo" /> : (
+            <View style={e.cerrado} testID={`candado-${p.partido_id}`}>
+              <Candado />
+              <Text style={e.cerradoTexto}>{p.pronos_lleno ? `${t.pronos.seAbre} ${textoHora(p.inicia_en)}` : "—"}</Text>
+            </View>
+          )}
+          <Text style={e.pie}>{p.pronos ? (suyos != null ? `+${suyos}` : "Pronos") : p.pronos_lleno ? t.pronos.yaLleno : t.pronos.noHaLlenado}</Text>
+        </View>
+      </View>
+      {quien ? <Text style={[e.quien, quien === "yo" && { color: "#3F5A0B" }]}>{quien === "yo" ? t.pronos.teLoLlevas : quien === "pronos" ? t.pronos.seLoLleva : t.pronos.parejos}</Text> : null}
+      {p.pronos?.razon ? <Text style={e.razon}><Text style={e.fuerte}>{t.pronos.suRazon}</Text> {p.pronos.razon}</Text> : null}
+    </Pressable>
+  );
+}
+
+/** El marcador de la jornada: lo que lleva cada quien con lo ya abierto. */
+export function CintaJornada({ d }: { d: Pronos }) {
+  let mios = 0, suyos = 0, hay = false;
+  for (const p of d.partidos) {
+    const a = puntosDe(p, p.mi_local, p.mi_visitante, p.puntos), b = p.pronos ? puntosDe(p, p.pronos.local, p.pronos.visitante, p.pronos.puntos) : null;
+    if (a != null || b != null) hay = true;
+    mios += a ?? 0; suyos += b ?? 0;
+  }
+  if (!hay) return null;
+  const cerrada = d.jornada?.cerrada;
+  const titulo = cerrada ? (mios > suyos ? t.pronos.jornadaTuya : mios < suyos ? t.pronos.jornadaSuya : t.pronos.jornadaPareja) : d.jornada?.nombre ?? "";
+  return (
+    <View style={[e.cinta, cerrada && mios > suyos && e.cintaMia, cerrada && mios < suyos && e.cintaSuya]} testID="pronos-cinta">
+      <Text style={[e.cintaTitulo, cerrada && mios < suyos && { color: "#fff" }]}>{titulo}</Text>
+      <Text style={[e.cintaCifras, cerrada && mios < suyos && { color: "#fff" }]}>{t.pronos.tu} {mios} · Pronos {suyos}</Text>
+    </View>
+  );
+}
+
+function Chispa({ tono }: { tono: string }) {
+  return <Svg width={13} height={13} viewBox="0 0 16 16"><Path d="M9 1L3 9h4l-1 6 6-8H8l1-6z" fill={tono} /></Svg>;
+}
+
+export function Retos({ retos }: { retos: Reto[] }) {
+  if (!retos.length) return null;
+  return (
+    <View style={e.grupo} testID="pronos-retos">
+      <Text style={e.rotulo}>{t.pronos.retos}</Text>
+      <Vidrio style={e.lista}>
+        {retos.map((r, i) => {
+          const texto = t.pronos.reto[r.tipo];
+          const conBarra = r.estado === "abierto" && r.avance != null && r.meta != null && r.meta > 0 && r.tipo !== "ganale";
+          return (
+            <View key={r.tipo} style={[e.reto, i > 0 && e.linea, r.estado === "perdido" && { opacity: 0.55 }]} testID={`reto-${r.tipo}`}>
+              <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
+                <Text style={[e.retoTitulo, r.estado === "perdido" && e.tachado]}>{texto.titulo}</Text>
+                <Text style={e.tenue}>{texto.nota}</Text>
+                {conBarra ? (
+                  <View style={e.avance}>
+                    <View style={e.barra}><View style={[e.barraLlena, { width: `${Math.min(100, (r.avance! / r.meta!) * 100)}%` }]} /></View>
+                    <Text style={e.avanceTexto}>{Math.min(r.avance!, r.meta!)}/{r.meta}</Text>
+                  </View>
+                ) : r.estado === "abierto" && r.tipo === "ganale" && r.avance != null && r.meta != null
+                  ? <Text style={e.avanceTexto}>{t.pronos.vas} {r.avance} · Pronos {t.pronos.va} {r.meta}</Text> : null}
+              </View>
+              <View style={[e.premio, r.estado === "logrado" && e.premioCobrado]}>
+                <Chispa tono={r.estado === "logrado" ? "#fff" : color.limaTinta} />
+                <Text style={[e.premioTexto, r.estado === "logrado" && { color: "#fff" }]}>{r.monedas}</Text>
+                {r.estado !== "abierto" ? <Text style={[e.premioEstado, r.estado === "logrado" && { color: "#fff" }]}>{r.estado === "logrado" ? t.pronos.cobrado : t.pronos.perdido}</Text> : null}
+              </View>
+            </View>
+          );
+        })}
+      </Vidrio>
+    </View>
+  );
+}
+
+export function Resumen({ r }: { r: NonNullable<Pronos["resumen"]> }) {
+  return (
+    <View style={e.resumen} testID="pronos-resumen">
+      <View style={e.resumenCabeza}><Blobatar usuario="Pronos" esIa tamano={26} /><Text style={e.resumenRotulo}>{t.pronos.resumen}</Text></View>
+      <Text style={e.resumenTitulo}>{r.titulo}</Text>
+      <Text style={e.resumenCuerpo}>{r.cuerpo}</Text>
+    </View>
+  );
+}
+
+const e = StyleSheet.create({
+  duelo: { padding: 16, borderRadius: 24 },
+  liga: { fontFamily: fuente.textoNegro, fontSize: 11, letterSpacing: 0.8, textTransform: "uppercase", color: color.tinta2, textAlign: "center" },
+  marcador: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginVertical: 10 },
+  lado: { width: 76, alignItems: "center", gap: 4 },
+  nombre: { fontFamily: fuente.textoNegro, fontSize: 12.5, color: color.tinta },
+  cifras: { flexDirection: "row", alignItems: "center", gap: 8 },
+  cifra: { minWidth: 56, textAlign: "center", fontFamily: fuente.titulo, fontSize: 42, lineHeight: 46, color: color.tinta, letterSpacing: -1.2, fontVariant: ["tabular-nums"] },
+  cifraMia: { color: "#3F5A0B" }, cifraSuya: { color: NOCHE },
+  guion: { fontFamily: fuente.titulo, fontSize: 24, color: color.tinta3 },
+  cuenta: { alignItems: "center", gap: 6 },
+  tenue: { fontFamily: fuente.texto, fontSize: 11.5, color: color.tinta2 },
+  fuerte: { fontFamily: fuente.textoNegro, color: color.tinta },
+  racha: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: radio.pildora },
+  rachaMia: { backgroundColor: color.lima }, rachaSuya: { backgroundColor: NOCHE },
+  rachaTexto: { fontFamily: fuente.textoNegro, fontSize: 11.5, color: color.limaTinta },
+  fila: { paddingVertical: 11, paddingHorizontal: 12, gap: 7 },
+  cabeza: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+  equipos: { flexDirection: "row", alignItems: "center", gap: 6, flexShrink: 1 },
+  equiposTexto: { fontFamily: fuente.textoNegro, fontSize: 12.5, color: color.tinta },
+  tres: { flexDirection: "row", alignItems: "stretch", gap: 6 },
+  columna: { flex: 1, alignItems: "center", gap: 3, paddingVertical: 6, borderRadius: 14, borderWidth: 1.5, borderColor: "transparent" },
+  gana: { borderColor: color.tinta, backgroundColor: "rgba(255,255,255,0.7)" },
+  par: { flexDirection: "row", gap: 4 },
+  caja: { minWidth: 34, height: 32, paddingHorizontal: 4, borderRadius: 10, alignItems: "center", justifyContent: "center" },
+  cajaMia: { backgroundColor: color.lima }, cajaSuya: { backgroundColor: NOCHE },
+  cajaVacia: { backgroundColor: "#F4FBD9", borderWidth: 1.5, borderStyle: "dashed", borderColor: "#A9C24A" },
+  cajaCifra: { fontFamily: fuente.titulo, fontSize: 18, color: color.limaTinta, fontVariant: ["tabular-nums"] },
+  pie: { fontFamily: fuente.textoNegro, fontSize: 10.5, color: color.tinta2 },
+  real: { width: 62, alignItems: "center", justifyContent: "center" },
+  realTexto: { fontFamily: fuente.titulo, fontSize: 20, color: color.tinta, fontVariant: ["tabular-nums"] },
+  vs: { fontFamily: fuente.textoNegro, fontSize: 12, color: color.tinta3 },
+  cerrado: { height: 32, flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 10, borderRadius: 10, backgroundColor: color.velo },
+  cerradoTexto: { fontFamily: fuente.textoNegro, fontSize: 11, color: color.tinta2, fontVariant: ["tabular-nums"] },
+  quien: { fontFamily: fuente.textoNegro, fontSize: 11, color: color.tinta2, textAlign: "center" },
+  razon: { fontFamily: fuente.texto, fontSize: 12, lineHeight: 16.5, color: color.tinta2 },
+  cinta: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8, paddingHorizontal: 14, minHeight: 44, borderRadius: 16, backgroundColor: color.velo },
+  cintaMia: { backgroundColor: color.lima }, cintaSuya: { backgroundColor: NOCHE },
+  cintaTitulo: { fontFamily: fuente.textoNegro, fontSize: 13, color: color.tinta, flexShrink: 1 },
+  cintaCifras: { fontFamily: fuente.titulo, fontSize: 14, color: color.tinta, fontVariant: ["tabular-nums"] },
+  grupo: { gap: 8 },
+  rotulo: { fontFamily: fuente.textoNegro, fontSize: 12.5, color: color.tinta, paddingHorizontal: 6 },
+  lista: { borderRadius: 20, paddingHorizontal: 4 },
+  linea: { borderTopWidth: 1, borderTopColor: color.linea },
+  reto: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 11, paddingHorizontal: 10 },
+  retoTitulo: { fontFamily: fuente.textoNegro, fontSize: 13.5, color: color.tinta },
+  tachado: { textDecorationLine: "line-through" },
+  avance: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 2 },
+  barra: { flex: 1, height: 6, borderRadius: 3, backgroundColor: color.velo, overflow: "hidden" },
+  barraLlena: { height: 6, borderRadius: 3, backgroundColor: color.limaTinta },
+  avanceTexto: { fontFamily: fuente.textoNegro, fontSize: 11, color: color.tinta2, fontVariant: ["tabular-nums"] },
+  premio: { minWidth: 62, alignItems: "center", gap: 1, paddingVertical: 7, paddingHorizontal: 8, borderRadius: 14, backgroundColor: color.lima },
+  premioCobrado: { backgroundColor: color.verde },
+  premioTexto: { fontFamily: fuente.titulo, fontSize: 16, color: color.limaTinta, fontVariant: ["tabular-nums"] },
+  premioEstado: { fontFamily: fuente.textoNegro, fontSize: 9, color: color.limaTinta },
+  resumen: { padding: 16, borderRadius: 22, backgroundColor: NOCHE, gap: 8 },
+  resumenCabeza: { flexDirection: "row", alignItems: "center", gap: 8 },
+  resumenRotulo: { fontFamily: fuente.textoNegro, fontSize: 11, letterSpacing: 0.8, textTransform: "uppercase", color: color.lima },
+  resumenTitulo: { fontFamily: fuente.titulo, fontSize: 19, lineHeight: 23, color: "#fff", letterSpacing: -0.3 },
+  resumenCuerpo: { fontFamily: fuente.texto, fontSize: 13.5, lineHeight: 19.5, color: "rgba(255,255,255,0.86)" },
+});

@@ -188,6 +188,22 @@ export const en: Textos = {
     todas: "All", sinNoticias: "No news from your leagues yet.", foto: "Photo:", abrir: "Open the story on", haceMin: "min", haceH: "h", haceD: "d", ahora: "now", hace: "",
     final: "Final",
   },
+  pronos: {
+    tu: "You", temporada: "Season", jornadasJugadas: "rounds", ganadas: "won", empatadas: "tied", perdidas: "lost",
+    rachaTuya: "You've won", rachaSuya: "Pronos has won", seguidas: "in a row", sinDuelo: "The duel starts when the first round you both play closes.",
+    aunNoJuega: "Pronos starts picking 48 hours before each match.",
+    seAbre: "Opens", yaLleno: "Pronos has picked", noHaLlenado: "Pronos hasn't picked yet", sinLlenar: "No pick", llenar: "Pick",
+    teLoLlevas: "You take it", seLoLleva: "Pronos takes it", parejos: "Tied", suRazon: "Pronos:",
+    jornadaTuya: "You won the round", jornadaSuya: "Pronos won the round", jornadaPareja: "Round tied", vas: "You have", va: "has", pts: "pts",
+    retos: "Challenges", chispas: "Chispas", cobrado: "Paid", perdido: "Missed", enJuego: "In play",
+    reto: {
+      ganale: { titulo: "Beat Pronos", nota: "Finish the round with more points than it. A tie doesn't pay." },
+      el_que_fallo: { titulo: "The one it missed", nota: "Nail the exact score of a match where Pronos gets 0 or 1." },
+      cinco_resultados: { titulo: "Five results", nota: "Get 5 results right this week, across all your leagues." },
+      todo_a_tiempo: { titulo: "All on time", nota: "Fill every match of the round before the first one starts." },
+    },
+    resumen: "Pronos's recap", sinPartidos: "This round has no matches yet.", sinLigas: "Add a league to challenge Pronos.",
+  },
   admin: {
     consultas: "Today's requests",
     reinicia: "Resets in",

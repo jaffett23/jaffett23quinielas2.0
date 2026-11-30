@@ -6,3 +6,4 @@ export * from "./nfl-texto.ts";
 export * from "./consumo.ts";
 export * from "./previa.ts";
 export * from "./pronos.ts";
+export * from "./duelo.ts";
