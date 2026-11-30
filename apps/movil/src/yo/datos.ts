@@ -2,6 +2,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { JornadaDuelo } from "@jaffett23/reglas";
 import { supabase } from "@/datos";
+import { olvidarPuestos } from "@/ui/puestos";
 
 export type Aviso = "cierre" | "resultado" | "retos" | "grupos";
 export const AVISOS: Aviso[] = ["cierre", "resultado", "retos", "grupos"];
@@ -85,7 +86,8 @@ const llamar = async <R = null>(fn: string, args?: Record<string, unknown>): Pro
   return data as R;
 };
 export const useComprar = () => useEscritura((articulo: number) => llamar("comprar_articulo", { p_articulo: articulo }));
-export const useEquipar = () => useEscritura((v: { clave: string; puesto: boolean }) => llamar("equipar", { p_clave: v.clave, p_puesto: v.puesto }));
+/** `usuario` es el mío: tras cambiarme, lo que las listas sabían de mis accesorios ya no vale. */
+export const useEquipar = () => useEscritura(async (v: { clave: string; puesto: boolean; usuario: string }) => { await llamar("equipar", { p_clave: v.clave, p_puesto: v.puesto }); olvidarPuestos(v.usuario); });
 export const useCambiarUsuario = () => useEscritura((usuario: string) => llamar("cambiar_usuario", { p_usuario: usuario }));
 export const useSolicitarBorrado = () => useEscritura((_: void) => llamar<string>("solicitar_borrado"));
 export const useCancelarBorrado = () => useEscritura((_: void) => llamar("cancelar_borrado"));

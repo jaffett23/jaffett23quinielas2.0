@@ -38,12 +38,12 @@ export function Tienda({ y }: { y: Yo }) {
           return (
             <Vidrio key={a.id} style={a.puesto ? { ...e.tarjeta, ...e.puesta } : e.tarjeta}>
               <View testID={`articulo-${a.clave}`} style={e.dentro}>
-                <BlobatarGrande usuario={y.usuario} semilla={y.semilla} puestos={vistaCon(y.equipados, a)} tamano={92} />
+                <BlobatarGrande usuario={y.usuario} semilla={y.semilla} puestos={vistaCon(y.equipados, a)} tamano={92} quieto />
                 <Text style={e.rareza}>{a.puesto ? t.yo.puesto : a.tengo ? t.yo.loTienes : logro ? t.yo.porLogro : t.yo.rareza[a.rareza]}</Text>
                 <Text style={e.nombre} numberOfLines={1}>{nombreDe(a)}</Text>
                 {a.tengo ? (
                   <Boton papel={a.puesto ? "claro" : "oscuro"} texto={a.puesto ? t.yo.quitarse : t.yo.ponerse} ocupado={ocupado} testID={`equipar-${a.clave}`}
-                    alPulsar={() => { setAviso(null); equipar.mutate({ clave: a.clave, puesto: !a.puesto }, { onSuccess: refrescar, onError: () => setAviso(t.aviso.algoFallo) }); }} />
+                    alPulsar={() => { setAviso(null); equipar.mutate({ clave: a.clave, puesto: !a.puesto, usuario: y.usuario }, { onSuccess: refrescar, onError: () => setAviso(t.aviso.algoFallo) }); }} />
                 ) : logro ? <Text style={e.nota}>{t.yo.comoCorona}</Text>
                 : falta > 0 ? <View style={e.falta}><Text style={e.faltaTexto} testID={`falta-${a.clave}`}>{t.yo.teFaltan} {falta}</Text><Text style={e.nota}>{a.precio} {t.yo.chispas}</Text></View>
                 : porComprar === a.id ? (

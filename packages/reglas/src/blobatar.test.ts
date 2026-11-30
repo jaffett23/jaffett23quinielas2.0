@@ -13,6 +13,7 @@ test("el ADN cae dentro de lo que se sabe dibujar", () => {
     assert.ok(d.ojos >= 0 && d.ojos < 4 && d.boca >= 0 && d.boca < 4);
     assert.equal(d.radios.length, 8);
     assert.ok(d.radios.every((r) => r >= 0.86 && r <= 1.14));
+    assert.ok(d.ritmo >= 2.2 && d.ritmo <= 3.4 && d.parpadeo >= 3.4 && d.parpadeo <= 5.8);
   }
 });
 test("la silueta cabe en el lienzo de 120", () => {

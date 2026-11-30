@@ -13,7 +13,8 @@ const azar = (semilla: number) => () => {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 
-export type Adn = { color: string; ojos: number; boca: number; radios: number[]; mejillas: boolean };
+/** `ritmo` y `parpadeo` son segundos: cada Blobatar tiembla y parpadea a su paso. */
+export type Adn = { color: string; ojos: number; boca: number; radios: number[]; mejillas: boolean; ritmo: number; parpadeo: number };
 
 export function adn(semilla: number): Adn {
   const r = azar(semilla);
@@ -22,7 +23,8 @@ export function adn(semilla: number): Adn {
   // Los sorteos que siguen (ancho, alto, redondez, orejas, gotas) no se dibujan, pero se
   // consumen en el mismo orden que en el diseño para que las mejillas salgan donde salían.
   r(); r(); r(); r(); r(); r(); r(); r();
-  return { color, ojos, boca, radios, mejillas: r() > 0.5 };
+  const mejillas = r() > 0.5;
+  return { color, ojos, boca, radios, mejillas, ritmo: 2.2 + r() * 1.2, parpadeo: 3.4 + r() * 2.4 };
 }
 
 /** Mezcla dos colores #rrggbb: `p` por ciento del primero. Lo que en CSS hace color-mix en sRGB. */
