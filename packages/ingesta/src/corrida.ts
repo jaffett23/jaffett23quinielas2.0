@@ -15,6 +15,7 @@
 import { rpc, type Base } from "./base.ts";
 import { cargaDe } from "./cargar.ts";
 import { registrarConsumo, type Consumo } from "./consumo.ts";
+import { borrarCuentasVencidas, type ResultadoCuentas } from "./cuentas.ts";
 import { correrDetalles, type ResultadoDetalles } from "./detalles.ts";
 import { LIGAS } from "./ligas.ts";
 import { correrLigaDatos, type ResultadoLigaDatos } from "./ligas-datos.ts";
@@ -23,7 +24,7 @@ import { correrPronos, type ResultadoPronos } from "./pronos-corrida.ts";
 
 export type Modo = "vivo" | "completo" | "manual";
 export type ResultadoLiga = { liga: string; partidos?: number; cambios?: number; ms: number; error?: string };
-export type Resultado = { modo: Modo; ligas: ResultadoLiga[]; calificados: number; detalles: ResultadoDetalles; ligaDatos: ResultadoLigaDatos; noticias: ResultadoNoticias; pronos: ResultadoPronos; consumo: Consumo[]; ms: number };
+export type Resultado = { modo: Modo; ligas: ResultadoLiga[]; calificados: number; detalles: ResultadoDetalles; ligaDatos: ResultadoLigaDatos; noticias: ResultadoNoticias; pronos: ResultadoPronos; cuentas: ResultadoCuentas | null; consumo: Consumo[]; ms: number };
 
 type Respuesta = { partidos: number; cambios: number };
 
@@ -66,8 +67,10 @@ export async function correr(base: Base, modo: Modo, pedidas: string[] = [], aho
   // Las noticias no gastan cupo de API-Sports: son RSS, y se piden como mucho cada media hora.
   const noticias = await correrNoticias(base).catch((e): ResultadoNoticias => ({ feeds: 0, guardadas: 0, errores: [e instanceof Error ? e.message : String(e)] }));
   // Pronos llena lo que empieza en 48 horas, y después se resuelven los retos y los resúmenes.
-  const pronos = await correrPronos(base, ahora.getTime()).catch((e): ResultadoPronos => ({ pendientes: 0, lineas: 0, llenados: 0, sinLinea: 0, razonesEscritas: 0, retos: null, resumenes: 0, errores: [e instanceof Error ? e.message : String(e)] }));
+  const pronos = await correrPronos(base, ahora.getTime()).catch((e): ResultadoPronos => ({ pendientes: 0, lineas: 0, llenados: 0, sinLinea: 0, razonesEscritas: 0, retos: null, coronas: 0, resumenes: 0, errores: [e instanceof Error ? e.message : String(e)] }));
+  // Las cuentas que pidieron borrarse hace más de 14 días, solo en la pasada completa.
+  const cuentas = modo === "vivo" ? null : await borrarCuentasVencidas(base).catch((e): ResultadoCuentas => ({ vencidas: 0, borradas: 0, errores: [e instanceof Error ? e.message : String(e)] }));
   // Al final, lo que el proveedor dice que llevamos hoy: es lo que lee el medidor.
   const consumo = await registrarConsumo(base);
-  return { modo, ligas, calificados, detalles, ligaDatos, noticias, pronos, consumo, ms: Date.now() - t0 };
+  return { modo, ligas, calificados, detalles, ligaDatos, noticias, pronos, cuentas, consumo, ms: Date.now() - t0 };
 }
