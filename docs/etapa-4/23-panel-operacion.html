@@ -1,0 +1,519 @@
+<title>Panel de operación</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Layout: tres ventanas de navegador apiladas, una por variante de la sección «Operación» del
+   panel, gobernadas por un conmutador de estado y otro de ancho (escritorio / 390). Cada ventana
+   es un contenedor: su interior se reacomoda según SU ancho. Un solo tema a propósito, el mismo
+   del panel ya construido (apps/sitio/app/panel/panel.css): claro, sobrio y denso. */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #B81A6C;
+  --tinta: #0C0B12; --tinta-2: #55525F; --tinta-3: #6F6C7A;
+  --fondo: #FFFFFF; --papel: #F6F5F8; --raya: #E6E3EB; --velo: rgba(20, 10, 40, .06);
+  --lima: #D8FF5E; --lima-tinta: #24330A;
+  --rojo: #B42318; --rojo-fondo: #FCE9EA; --ambar: #7A5200; --ambar-fondo: #FCEFCB; --ambar-barra: #E8A100;
+  --verde: #0E6B39; --verde-fondo: #DDF3E6; --azul: #0F5FAE; --azul-barra: #1F86EA; --azul-fondo: #E1EEFC;
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--fondo); color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pagina { max-width: 1240px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+h1 b { color: var(--magenta); }
+.entrada { color: var(--tinta-2); max-width: 66ch; margin: 0; }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.indice a { display: inline-block; padding: 7px 14px; border-radius: 99px; background: var(--velo); color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+.seccion { margin-top: 60px; padding-top: 26px; border-top: 1px solid var(--raya); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -.025em; line-height: 1.05; margin: 0 0 8px; text-wrap: balance; }
+.seccion > p { color: var(--tinta-2); max-width: 68ch; margin: 0 0 20px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--fondo); }
+.mandos { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 0; margin-bottom: 18px; background: rgba(255,255,255,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--raya); }
+.conm { display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px; border-radius: 12px; background: var(--velo); }
+.conm button { border: 0; background: none; padding: 6px 11px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--tinta-2); min-height: 32px; }
+.conm button[aria-pressed="true"] { background: #fff; color: var(--tinta); box-shadow: 0 1px 5px rgba(30,10,50,.16); }
+.var { margin-top: 34px; }
+.var-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 6px; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 22px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 22px; letter-spacing: -.015em; margin: 0; }
+.var-idea { margin: 0 0 14px; color: var(--tinta-2); max-width: 70ch; }
+.notas { margin: 14px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px 22px; font-size: 13.5px; color: var(--tinta-2); }
+.notas li { display: grid; grid-template-columns: 16px 1fr; gap: 6px; }
+.notas li::before { content: "+"; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo); }
+
+/* ── La ventana del navegador ────────────────────────────────────────────── */
+.marco { overflow-x: auto; }
+.ventana { width: 100%; max-width: 1180px; margin: 0 auto; border: 1px solid #D9D5E0; border-radius: 12px; background: var(--fondo); box-shadow: 0 24px 50px -30px rgba(30,10,40,.35); overflow: hidden; container-type: inline-size; font-size: 13px; line-height: 1.35; }
+[data-ancho="390"] .ventana { max-width: 390px; }
+.cromo { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #EFEDF2; border-bottom: 1px solid #D9D5E0; }
+.cromo i { width: 9px; height: 9px; border-radius: 50%; background: #C9C4D2; flex: none; }
+.cromo span { flex: 1; min-width: 0; margin-left: 6px; padding: 3px 10px; border-radius: 7px; background: #fff; color: var(--tinta-2); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app { position: relative; min-height: 600px; display: grid; grid-template-columns: 178px minmax(0, 1fr); }
+.lado { background: var(--tinta); color: #fff; padding: 12px 8px; display: flex; flex-direction: column; gap: 2px; }
+.lado .marca { font-family: var(--titulo); font-weight: 800; font-size: 19px; color: var(--magenta); padding: 2px 8px 10px; letter-spacing: -.02em; }
+.lado .grupo-nav { font-size: 10px; letter-spacing: .09em; text-transform: uppercase; color: rgba(255,255,255,.5); padding: 10px 8px 4px; font-weight: 700; }
+.lado button { display: flex; justify-content: space-between; align-items: center; gap: 6px; border: 0; background: none; color: rgba(255,255,255,.78); text-align: left; padding: 7px 8px; border-radius: 8px; font-weight: 600; font-size: 12.5px; min-height: 32px; }
+.lado button:hover { color: #fff; }
+.lado button[aria-current="page"] { background: rgba(255,255,255,.13); color: #fff; }
+.lado .quien { margin-top: auto; font-size: 11px; color: rgba(255,255,255,.55); padding: 10px 8px 0; }
+.punto { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; }
+.punto.bien { background: #36C47A; } .punto.mal { background: #FF5A4F; } .punto.ojo { background: #F2B630; } .punto.quieto { background: rgba(255,255,255,.3); }
+.cuenta { min-width: 18px; padding: 0 6px; border-radius: 9px; background: var(--magenta); color: #fff; font-size: 10.5px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.cuerpo { min-width: 0; padding: 16px 18px 24px; display: grid; gap: 14px; align-content: start; background: #FAFAFB; }
+.cab-pag { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 14px; }
+.cab-pag h3 { font-family: var(--titulo); font-weight: 800; font-size: 21px; letter-spacing: -.02em; margin: 0; line-height: 1.1; }
+.cab-pag p { margin: 2px 0 0; color: var(--tinta-2); }
+.caja { background: #fff; border: 1px solid var(--raya); border-radius: 12px; min-width: 0; }
+.caja.relleno { padding: 12px 14px; display: grid; gap: 10px; align-content: start; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.p-bien { background: var(--verde-fondo); color: var(--verde); } .p-mal { background: var(--rojo-fondo); color: var(--rojo); }
+.p-ojo { background: var(--ambar-fondo); color: var(--ambar); } .p-gris { background: var(--velo); color: var(--tinta-2); } .p-azul { background: var(--azul-fondo); color: var(--azul); }
+.p-fijo { background: var(--lima); color: var(--lima-tinta); }
+.tenue { color: var(--tinta-2); } .num { font-variant-numeric: tabular-nums; }
+.btn { border: 1px solid var(--raya); background: #fff; padding: 7px 11px; border-radius: 9px; font-weight: 600; font-size: 12.5px; min-height: 34px; white-space: nowrap; }
+.btn:hover { background: var(--papel); }
+.btn.oscuro { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.btn.peligro { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+.btn.chico { padding: 4px 9px; min-height: 28px; font-size: 12px; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.acciones { display: flex; flex-wrap: wrap; gap: 6px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--raya); vertical-align: top; }
+tbody tr:last-child td { border-bottom: 0; }
+th { font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-3); font-weight: 700; white-space: nowrap; }
+tbody tr.toca { cursor: pointer; } tbody tr.toca:hover { background: var(--papel); }
+tbody tr.elegida td { background: #FDEAF4; }
+tbody tr.raro td { background: #FFF8E6; }
+.desliza { overflow-x: auto; }
+h4.r { font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-3); margin: 0; font-weight: 700; }
+dl.ficha { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; }
+dl.ficha dt { color: var(--tinta-2); } dl.ficha dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.error-txt { margin: 0; padding: 8px 10px; border-radius: 8px; background: var(--rojo-fondo); color: var(--rojo); font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.aviso { padding: 9px 11px; border-radius: 9px; background: var(--ambar-fondo); color: var(--ambar); font-weight: 600; }
+.aviso.azul { background: var(--azul-fondo); color: var(--azul); }
+.hecho { padding: 9px 11px; border-radius: 9px; background: var(--verde-fondo); color: var(--verde); font-weight: 600; }
+.vacio { display: grid; place-content: center; text-align: center; gap: 6px; padding: 36px 16px; color: var(--tinta-2); }
+.vacio b { font-family: var(--titulo); font-size: 19px; color: var(--tinta); letter-spacing: -.01em; }
+
+/* El medidor */
+.medidor { display: grid; gap: 6px; }
+.medidor .fila1 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.medidor .cifra { font-family: var(--titulo); font-weight: 800; font-size: 24px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.barra { position: relative; height: 8px; border-radius: 4px; background: var(--velo); overflow: hidden; }
+.barra > i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+.barra > b { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--tinta); opacity: .55; }
+.n-azul > i { background: var(--azul-barra); } .n-ojo > i { background: var(--ambar-barra); } .n-rojo > i { background: #E5484D; }
+.mini-medidor { display: grid; grid-template-columns: auto minmax(60px, 1fr) auto; gap: 4px 8px; align-items: center; }
+.mini-medidor .barra { height: 6px; }
+
+/* Tarjetas de salud (A) */
+.tarjetas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.tarjeta { background: #fff; border: 1px solid var(--raya); border-radius: 12px; padding: 12px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.tarjeta.mal { border-color: #EDB8B4; box-shadow: inset 0 3px 0 #E5484D; }
+.tarjeta.ojo { border-color: #EAD79A; box-shadow: inset 0 3px 0 var(--ambar-barra); }
+.tarjeta .grande { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tarjeta ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; color: var(--tinta-2); font-size: 12px; }
+.dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 14px; align-items: start; }
+
+/* Formularios de acción */
+.form { display: grid; gap: 10px; }
+.form label { display: grid; gap: 4px; font-weight: 600; font-size: 12px; color: var(--tinta-2); }
+.form input, .form select, .form textarea { border: 1px solid #BDB8C6; border-radius: 9px; padding: 7px 10px; background: #fff; font-size: 14px; min-height: 36px; width: 100%; }
+.form textarea { min-height: 58px; resize: vertical; }
+.marcador { display: grid; grid-template-columns: minmax(0, 1fr) 64px 14px 64px minmax(0, 1fr); align-items: center; gap: 6px; }
+.marcador input { text-align: center; font-family: var(--titulo); font-weight: 800; font-size: 20px; padding: 4px; }
+.marcador .eq { font-weight: 700; } .marcador .eq.der { text-align: right; }
+.antes { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 8px 10px; border-radius: 9px; background: var(--papel); }
+.antes s { color: var(--tinta-3); }
+.recalcula { margin: 0; padding-left: 18px; display: grid; gap: 2px; }
+.fila-form td { background: #FBFAFC; }
+
+/* C · Incidencias */
+.inc { display: grid; grid-template-columns: 6px minmax(0, 1fr) auto; gap: 0 12px; align-items: start; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--raya); background: none; padding: 12px 14px 12px 0; }
+.inc:last-child { border-bottom: 0; }
+.inc:hover { background: var(--papel); }
+.inc[aria-current="true"] { background: #F1EEF6; }
+.inc .tira { align-self: stretch; border-radius: 0 3px 3px 0; }
+.tira.rojo { background: #E5484D; } .tira.ojo { background: var(--ambar-barra); }
+.inc .que { font-weight: 700; display: block; } .inc .sub { color: var(--tinta-2); display: block; margin-top: 2px; }
+.revisado { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.revisado li { display: flex; gap: 8px; align-items: center; }
+.revisado li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #36C47A; flex: none; }
+
+@container (max-width: 980px) { .tarjetas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (max-width: 860px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .lado { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 8px; gap: 2px; }
+  .lado .marca { padding: 2px 8px; font-size: 16px; } .lado .grupo-nav, .lado .quien { display: none; }
+  .lado button { padding: 6px 8px; min-height: 32px; }
+  .lado .solo-ancho { display: none; }
+  .dos { grid-template-columns: minmax(0, 1fr); }
+  .abierto .lista-lado { display: none; }
+  .cuerpo { padding: 12px 12px 20px; }
+  .ocultable { display: none; }
+  .tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 520px) { .tarjetas { grid-template-columns: minmax(0, 1fr); } .marcador { grid-template-columns: minmax(0, 1fr) 52px 10px 52px minmax(0, 1fr); } }
+
+/* Otras secciones */
+.tabla-doc th, .tabla-doc td { padding: 9px 12px; font-size: 14px; } .tabla-doc { min-width: 680px; }
+.preg { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; counter-reset: p; }
+.preg > li { counter-increment: p; display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 10px; }
+.preg > li::before { content: counter(p); font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); line-height: 1.1; }
+.preg h3 { margin: 0 0 4px; font-family: var(--titulo); font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
+.preg p { margin: 0 0 6px; font-size: 14px; color: var(--tinta-2); max-width: 72ch; }
+.preg ul { margin: 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; max-width: 72ch; }
+.rec { display: inline-block; padding: 1px 8px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-size: 11.5px; font-weight: 700; margin-left: 4px; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) { .hecho, .fila-form td > div { animation: entra .18s ease-out; } @keyframes entra { from { opacity: 0; transform: translateY(4px); } } }
+</style>
+
+<div class="pagina">
+  <p class="etapa">Etapa 4 · Panel de administración · Entrega 2 · 30 de noviembre de 2026</p>
+  <h1>El panel de <b>operación</b></h1>
+  <p class="entrada">Lo que hoy se arregla con SQL a mano, en el mismo panel de la moderación: cuánto cupo de API-Sports queda, si la ingesta de cada liga está al día, corregir un marcador que el proveedor dejó mal y mover un partido aplazado a su jornada. Mismas reglas: rol y segundo factor en la base, y toda acción con motivo y en la auditoría. Tres formas de armarlo. Ligas y equipos son reales; marcadores, cifras, errores y fechas son de ejemplo.</p>
+  <ul class="indice">
+    <li><a href="#variantes">Las tres variantes</a></li><li><a href="#base">Qué existe y qué falta</a></li><li><a href="#decides">Qué decides</a></li>
+  </ul>
+
+  <section class="seccion" id="variantes">
+    <h2>La operación, de tres formas</h2>
+    <p>Cambia el estado: las tres ventanas cambian a la vez. Dentro de cada una se puede navegar, abrir un partido y probar las acciones (piden un motivo de 10 caracteres antes de encenderse).</p>
+    <div class="mandos">
+      <div class="conm" role="group" aria-label="Estado" id="estados"></div>
+      <div class="conm" role="group" aria-label="Ancho de la ventana" id="anchos"></div>
+    </div>
+    <div id="lienzo" data-ancho="1180">
+      <article class="var">
+        <div class="var-cab"><span class="var-letra">A</span><h3 class="var-nombre">Tablero de salud</h3></div>
+        <p class="var-idea">Una pantalla «Salud» que se lee de un vistazo: cinco tarjetas arriba y las seis ligas debajo. Corregir y mover viven en «Partidos», una lista con el detalle a la derecha, igual que la bandeja de la moderación.</p>
+        <div class="marco"><div class="ventana"><div class="cromo"><i></i><i></i><i></i><span id="url-a">jaffett23.com/panel/salud</span></div><div class="app" id="v-a"></div></div></div>
+        <ul class="notas"><li>El estado de todo cabe en la primera pantalla; un problema se ve por su color sin leer.</li><li>Partidos se parece a la bandeja que ya existe: nada nuevo que aprender.</li><li class="menos">Para corregir un partido hay que ir a buscarlo: la salud no lleva de la mano al partido que la rompe.</li></ul>
+      </article>
+      <article class="var">
+        <div class="var-cab"><span class="var-letra">B</span><h3 class="var-nombre">Por liga</h3></div>
+        <p class="var-idea">El menú son las seis ligas con su punto de color. Cada liga abre su página: su ingesta, su jornada en curso partido a partido (corregir y mover en la misma fila) y sus últimas corridas. El cupo va arriba de todo, en dos barras.</p>
+        <div class="marco"><div class="ventana"><div class="cromo"><i></i><i></i><i></i><span id="url-b">jaffett23.com/panel/liga/laliga</span></div><div class="app" id="v-b"></div></div></div>
+        <ul class="notas"><li>Corregir pasa donde se ve el error: en la fila del partido, junto a los demás de su jornada.</li><li>Una jornada con partidos de más salta a la vista porque está toda en la misma tabla.</li><li class="menos">Para saber si algo falla hay que mirar seis puntos de color; no hay una vista de todo junto.</li></ul>
+      </article>
+      <article class="var">
+        <div class="var-cab"><span class="var-letra">C</span><h3 class="var-nombre">Incidencias</h3></div>
+        <p class="var-idea">La pantalla es una cola de lo que pide atención, generada sola en cada pasada de la ingesta, cada una con su acción. Si no hay nada, lo dice y lista lo que revisó. Cupo, corridas y buscar partido quedan como secciones de consulta.</p>
+        <div class="marco"><div class="ventana"><div class="cromo"><i></i><i></i><i></i><span id="url-c">jaffett23.com/panel/incidencias</span></div><div class="app" id="v-c"></div></div></div>
+        <ul class="notas"><li>No hay que adivinar qué mirar: la máquina dice qué está raro y ofrece el arreglo.</li><li>Funciona como la bandeja de moderación: una cola que se vacía.</li><li class="menos">Pide escribir las reglas que detectan cada incidencia, y probarlas; lo que ninguna regla cubre no aparece.</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="seccion" id="base">
+    <h2>Qué existe y qué falta</h2>
+    <p>Lo que ya guarda la base y lo que habría que construir para cada parte, sea cual sea la variante.</p>
+    <div class="desliza"><table class="tabla-doc">
+      <thead><tr><th scope="col">Parte</th><th scope="col">Ya existe</th><th scope="col">Falta</th></tr></thead>
+      <tbody>
+        <tr><td><b>El medidor</b></td><td><code>consumo_api</code> (013), la cuenta y los colores en <code>packages/reglas/src/consumo.ts</code> con pruebas, y el componente que hoy pinta «Yo»</td><td>Pintarlo en el sitio. La función <code>consumo_api()</code> solo pide el rol: igualarla a las <code>admin_*</code> (rol y segundo factor)</td></tr>
+        <tr><td><b>Ingesta por liga</b></td><td><code>ingesta_corridas</code> (010): liga, modo, inicio, duración, partidos, cambios y error de cada pasada</td><td>Una lectura <code>admin_ingesta()</code>: última corrida buena, fallas en 24 h y último error por liga. Hoy la tabla no tiene ni lectura</td></tr>
+        <tr><td><b>Lo demás de la tarea</b></td><td>La respuesta de la ruta trae noticias, Pronos, retos, coronas y cuentas; <code>noticias</code>, <code>ia_pronosticos</code>, <code>retos_usuario</code> e <code>inventario</code> lo guardan por separado</td><td>Anotar el resumen de cada pasada completa (una columna jsonb en las corridas o una tabla nueva); sin eso, «la voz salió de plantilla» no queda en ningún lado</td></tr>
+        <tr><td><b>Correr ahora</b></td><td><code>correr(base, "manual", [liga])</code> en <code>packages/ingesta</code>, y la ruta del cron con su secreto</td><td>Una acción de servidor que la llame tras comprobar el rol en la base, el tope de frecuencia y la anotación en la auditoría</td></tr>
+        <tr><td><b>Corregir un marcador</b></td><td><code>calificar()</code> recalcula lo que tiene <code>calificado_en</code> vacío; jornadas, tablas, Último en pie y retos salen de ahí</td><td><code>admin_corregir_marcador</code>: escribe, vacía <code>calificado_en</code> para que se recalifique y marca el partido como fijado. La ingesta hoy pisa el marcador en cada pasada: hay que enseñarle a respetarlo</td></tr>
+        <tr><td><b>Mover un partido</b></td><td><code>partidos.jornada_fijada</code> (001), y la ingesta ya lo respeta (009)</td><td><code>admin_mover_partido</code>, y una lectura que cuente partidos por jornada contra los que le tocan para dar la señal</td></tr>
+        <tr><td><b>Incidencias</b> (solo C, o como sección)</td><td>Los datos de arriba</td><td>Las reglas que las generan, una por incidencia, y dónde se guardan las vistas o descartadas</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="seccion" id="decides">
+    <h2>Qué decides</h2>
+    <p>Las recomendaciones son mi criterio, no un dato medido.</p>
+    <ol class="preg">
+      <li><div><h3>Variante</h3><p>A, B, C o una mezcla.</p><ul><li><b>A</b> con las incidencias de C como franja arriba de «Salud» <span class="rec">Recomendado</span>: la salud se ve de un vistazo y lo raro lleva directo a su arreglo, sin escribir todas las reglas de C el primer día.</li><li>B, si se espera corregir mucho y por jornada.</li><li>C sola, cuando haya historia para saber qué reglas valen.</li></ul></div></li>
+      <li><div><h3>Que la ingesta no pise un marcador corregido</h3><p>Hoy la ingesta escribe el marcador que manda el proveedor en cada pasada: una corrección a mano duraría cinco minutos.</p><ul><li>(a) Una columna <code>marcador_fijado</code>: la ingesta no toca ese marcador ni su estatus hasta que alguien lo suelte desde el panel. <span class="rec">Recomendado</span></li><li>(b) La ingesta lo pisa si el proveedor cambia después: la corrección dura hasta que el proveedor se corrija solo, y si se equivoca otra vez, vuelve el error.</li></ul></div></li>
+      <li><div><h3>¿Corregir avisa a la gente?</h3><p>Las notificaciones aún no existen, así que hoy sería silencioso de todos modos: la gente vería sus puntos cambiar sin explicación.</p><ul><li>Silencioso por ahora, y cuando existan las notificaciones, un aviso solo a quien se le movieron los puntos («Se corrigió Espanyol–Getafe: ahora tienes 2 puntos») <span class="rec">Recomendado</span></li><li>Avisar a todos los que llenaron ese partido, aunque no les cambie nada.</li></ul></div></li>
+      <li><div><h3>Tope de «correr ahora»</h3><p>Cada corrida manual gasta del mismo cupo diario que la tarea programada (unas 1 a 4 consultas por liga).</p><ul><li>Una por liga cada 5 minutos, que es lo que ya hace la tarea con lo que está en juego <span class="rec">Recomendado</span></li><li>Sin tope: el medidor avisa si se pasa.</li></ul></div></li>
+      <li><div><h3>¿Las incidencias mandan correo?</h3><ul><li>Solo se ven en el panel, salvo dos que mandan correo a quien administra: una liga sin corrida buena en 30 minutos con partidos en juego, y el cupo arriba del 85 % <span class="rec">Recomendado</span></li><li>Todas por correo.</li><li>Ninguna: se ven al entrar al panel.</li></ul></div></li>
+      <li><div><h3>¿El medidor sale de «Yo»?</h3><ul><li>Sí: queda solo en el panel, que es donde se actúa sobre él <span class="rec">Recomendado</span></li><li>Se queda también en «Yo», para verlo desde el teléfono sin abrir el panel.</li></ul></div></li>
+    </ol>
+  </section>
+</div>
+
+<script>
+// ── Datos de ejemplo ─────────────────────────────────────────────────────────
+const ESTADOS = [["bien", "Todo bien"], ["falla", "Una liga falla"], ["cupo", "Cupo en riesgo"], ["corregir", "Corregir un marcador"], ["mover", "Mover un partido"]];
+const ANCHOS = [["1180", "Escritorio"], ["390", "390"]];
+let estado = "bien", ancho = "1180";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const mil = (n) => n.toLocaleString("es-MX");
+
+function cupo() {
+  const alto = estado === "cupo";
+  return [
+    { api: "Futbol", usadas: alto ? 5320 : 2140, ritmo: alto ? 6890 : 3480, pico: alto ? "6,410 el 23 nov" : "5,980 el 23 nov", vence: "12 ene 2027" },
+    { api: "NFL", usadas: alto ? 4650 : 410, ritmo: alto ? 5180 : 880, pico: alto ? "5,040 el 27 nov" : "2,110 el 27 nov", vence: "12 ene 2027" },
+  ].map((m) => { const pc = Math.round((m.usadas / 7500) * 100), pr = Math.round((m.ritmo / 7500) * 100), peor = Math.max(pc, pr);
+    return { ...m, pc, pr, nivel: peor >= 85 ? "rojo" : peor >= 60 ? "ojo" : "azul" }; });
+}
+const NIVEL = { azul: "Bien", ojo: "Atento", rojo: "Alto" };
+
+function ligas() {
+  const L = [
+    { clave: "nfl", nombre: "NFL", api: "NFL", hace: 3, modo: "vivo", ms: 812, partidos: 16, cambios: 2, fallas: 0, enJuego: 1 },
+    { clave: "liga-mx", nombre: "Liga MX", api: "Futbol", hace: 3, modo: "vivo", ms: 640, partidos: 8, cambios: 0, fallas: 0, enJuego: 0 },
+    { clave: "laliga", nombre: "LaLiga", api: "Futbol", hace: 3, modo: "vivo", ms: 702, partidos: 380, cambios: 1, fallas: 0, enJuego: 1 },
+    { clave: "premier", nombre: "Premier League", api: "Futbol", hace: 3, modo: "vivo", ms: 688, partidos: 380, cambios: 3, fallas: 0, enJuego: 3 },
+    { clave: "serie-a", nombre: "Serie A", api: "Futbol", hace: 131, modo: "completo", ms: 1940, partidos: 380, cambios: 0, fallas: 0, enJuego: 0 },
+    { clave: "champions", nombre: "Champions League", api: "Futbol", hace: 131, modo: "completo", ms: 2210, partidos: 189, cambios: 0, fallas: 0, enJuego: 0 },
+  ];
+  if (estado === "falla") Object.assign(L[3], { hace: 47, fallas: 6, error: "API-Sports 503 en /fixtures?league=39&season=2026: Service Unavailable (6 veces seguidas desde las 13:18)" });
+  for (const l of L) l.salud = l.error ? "mal" : l.enJuego > 0 || l.hace < 360 ? "bien" : "ojo";
+  return L;
+}
+const haceTxt = (m) => m < 60 ? `hace ${m} min` : `hace ${Math.floor(m / 60)} h ${m % 60 ? `${m % 60} min` : ""}`.trim();
+
+// LaLiga, Jornada 14 (diez partidos). En «mover» se cuela el Sevilla–Betis aplazado de la Jornada 9.
+function jornada14() {
+  const P = [
+    { id: 1, l: "Levante", v: "Oviedo", gl: 1, gv: 0, est: "final", cuando: "vie 28 nov" },
+    { id: 2, l: "Betis", v: "Rayo", gl: 0, gv: 1, est: "final", cuando: "sáb 29 nov" },
+    { id: 3, l: "Athletic", v: "Atlético", gl: 1, gv: 1, est: "final", cuando: "sáb 29 nov" },
+    { id: 4, l: "Elche", v: "Barcelona", gl: 2, gv: 3, est: "final", cuando: "sáb 29 nov" },
+    { id: 5, l: "Real Madrid", v: "Alavés", gl: 3, gv: 0, est: "final", cuando: "dom 30 nov" },
+    { id: 6, l: "Valencia", v: "Osasuna", gl: 1, gv: 1, est: "final", cuando: "dom 30 nov" },
+    { id: 7, l: "Celta", v: "Villarreal", gl: 1, gv: 2, est: "final", cuando: "dom 30 nov" },
+    { id: 8, l: "Real Sociedad", v: "Sevilla", gl: 2, gv: 4, est: "final", cuando: "dom 30 nov" },
+    { id: 9, l: "Espanyol", v: "Getafe", gl: 1, gv: 0, est: estado === "corregir" ? "en_curso" : "final", min: "90+3'", cuando: "lun 30 nov 14:00" },
+    { id: 10, l: "Girona", v: "Mallorca", gl: null, gv: null, est: "programado", cuando: "vie 5 dic 20:00" },
+  ];
+  if (estado === "corregir") P[8].atorado = true;
+  if (estado === "mover") P.splice(2, 0, { id: 11, l: "Sevilla", v: "Betis", gl: 1, gv: 1, est: "final", cuando: "mié 26 nov", intruso: true });
+  return P;
+}
+const ESTATUS = { programado: "Programado", en_curso: "En juego", final: "Final", pospuesto: "Pospuesto", cancelado: "Cancelado" };
+const marc = (p) => p.gl == null ? "vs" : `${p.gl}–${p.gv}`;
+const estPill = (p) => p.est === "en_curso" ? `<span class="pill ${p.atorado ? "p-mal" : "p-azul"}">${p.atorado ? "En juego hace 4 h" : `En juego ${p.min ?? ""}`}</span>` : p.est === "final" ? `<span class="pill p-gris">Final</span>` : `<span class="pill p-gris">${ESTATUS[p.est]}</span>`;
+const OTRAS = {
+  nfl: [["Buccaneers", "Panthers", "en_curso", "13–10", "3C 08:12"], ["Seahawks", "49ers", "final", "20–27"], ["Bills", "Chiefs", "final", "24–21"], ["Cowboys", "Eagles", "programado", "vs", "jue 4 dic"]],
+  "liga-mx": [["Toluca", "Pumas", "final", "2–1", "ida"], ["América", "Cruz Azul", "final", "0–0", "ida"], ["Pumas", "Toluca", "programado", "vs", "sáb 6 dic"], ["Cruz Azul", "América", "programado", "vs", "dom 7 dic"]],
+  premier: [["Arsenal", "Brentford", "en_curso", "1–0", "67'"], ["Newcastle", "Fulham", "en_curso", "2–2", "71'"], ["Bournemouth", "Leeds", "en_curso", "0–1", "58'"], ["Coventry", "Ipswich", "programado", "vs", "lun 1 dic"]],
+  "serie-a": [["Cagliari", "Milan", "final", "0–1"], ["Roma", "Napoli", "final", "1–1"], ["Inter", "Lazio", "programado", "vs", "sáb 6 dic"]],
+  champions: [["PSG", "Bayern", "final", "1–2"], ["Real Madrid", "Liverpool", "final", "3–1"], ["Barcelona", "Inter", "programado", "vs", "mar 9 dic"]],
+};
+const tarea = () => ({ completa: "hace 2 h 11 min", noticias: 81, ultimaNota: "hace 14 min", llenos: estado === "cupo" ? 10 : 12, sinLinea: estado === "cupo" ? 4 : 2, voz: "modelo", retos: 3, chispas: 205, coronas: 0, borradas: 0 });
+
+// ── Estado de cada ventana ─────────────────────────────────────────────────────
+let W;
+function reiniciar() {
+  W = {
+    a: { sec: estado === "corregir" || estado === "mover" ? "partidos" : "salud", sel: estado === "corregir" ? 9 : estado === "mover" ? 11 : null, accion: estado === "corregir" ? "corregir" : estado === "mover" ? "mover" : null, hecho: null },
+    b: { liga: estado === "falla" ? "premier" : "laliga", fila: estado === "corregir" ? 9 : estado === "mover" ? 11 : null, accion: estado === "corregir" ? "corregir" : estado === "mover" ? "mover" : null, hecho: null },
+    c: { sec: "incidencias", inc: incidencias()[0]?.id ?? null, hecho: null, fuera: [] },
+  };
+}
+
+// ── Piezas comunes ─────────────────────────────────────────────────────────────
+const lado = (v, items, actual) => `<nav class="lado" aria-label="Secciones del panel"><div class="marca">23</div>
+  <div class="grupo-nav">Moderación</div><button type="button" class="solo-ancho" data-v="${v}" data-ir="x">Bandeja<span class="cuenta">2</span></button><button type="button" class="solo-ancho" data-v="${v}" data-ir="x">Grupos</button><button type="button" class="solo-ancho" data-v="${v}" data-ir="x">Cuentas</button><button type="button" class="solo-ancho" data-v="${v}" data-ir="x">Auditoría</button>
+  <div class="grupo-nav">Operación</div>${items.map(([k, n, extra]) => `<button type="button" data-v="${v}" data-ir="${k}" ${k === actual ? 'aria-current="page"' : ""}>${n}${extra ?? ""}</button>`).join("")}
+  <div class="quien">brauliorobles23 · Salir</div></nav>`;
+
+function medidor(m, compacto) {
+  if (compacto) return `<div class="mini-medidor"><b>${m.api}</b><div class="barra n-${m.nivel}" role="img" aria-label="${m.api}: ${m.pc} % del cupo usado, ritmo ${m.pr} %"><i style="width:${m.pc}%"></i><b style="left:${Math.min(m.pr, 100)}%"></b></div><span class="num">${m.pc} % <span class="tenue">· ritmo ${m.pr} %</span></span></div>`;
+  return `<div class="medidor"><div class="fila1"><h4 class="r">Cupo de ${m.api}</h4><span class="pill ${m.nivel === "rojo" ? "p-mal" : m.nivel === "ojo" ? "p-ojo" : "p-azul"}">${NIVEL[m.nivel]}</span></div>
+    <div class="cifra">${mil(m.usadas)} <span class="tenue" style="font: 600 12px var(--texto)">de 7,500 hoy</span></div>
+    <div class="barra n-${m.nivel}" role="img" aria-label="${m.pc} % usado; a este ritmo, ${m.pr} % al cierre"><i style="width:${m.pc}%"></i><b style="left:${Math.min(m.pr, 100)}%"></b></div>
+    <ul style="margin:0;padding:0;list-style:none;display:grid;gap:2px;color:var(--tinta-2);font-size:12px"><li>A este ritmo cierra en <b class="num" style="color:var(--tinta)">${mil(m.ritmo)}</b> (${m.pr} %)</li><li>Día más cargado: ${m.pico}</li><li>Se reinicia a las 18:00 · el plan vence el ${m.vence}</li></ul></div>`;
+}
+
+function motivoYBoton(v, accion, texto, peligro) {
+  return `<label>Motivo (queda en la auditoría)<textarea data-motivo="${v}" minlength="10" maxlength="500" placeholder="Qué viste y por qué lo cambias"></textarea></label>
+    <div class="acciones"><button type="submit" class="btn ${peligro ? "peligro" : "oscuro"}" disabled data-envia="${v}">${texto}</button><button type="button" class="btn" data-v="${v}" data-cancela>Cancelar</button></div>`;
+}
+function formCorregir(v, p) {
+  return `<form class="form" data-v="${v}" data-hace="corregir" aria-label="Corregir ${esc(p.l)}–${esc(p.v)}">
+    <div class="antes"><span class="tenue">Como llegó del proveedor:</span> <b class="num">${marc(p)}</b> ${estPill(p)} <span class="tenue">· actualizado hace 4 h 02 min</span></div>
+    <div class="marcador"><span class="eq der">${esc(p.l)}</span><input type="number" min="0" max="20" value="${p.gl ?? 0}" aria-label="Goles de ${esc(p.l)}" data-gol="l"><span class="tenue" style="text-align:center">–</span><input type="number" min="0" max="20" value="${p.id === 9 ? 1 : p.gv ?? 0}" aria-label="Goles de ${esc(p.v)}" data-gol="v"><span class="eq">${esc(p.v)}</span></div>
+    <label>Estatus<select>${Object.entries(ESTATUS).map(([k, n]) => `<option value="${k}" ${k === (p.id === 9 ? "final" : p.est) ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+    <div class="aviso"><b>Recalifica la Jornada 14 de LaLiga:</b><ul class="recalcula" style="margin-top:4px"><li>186 marcadores de este partido y los puntos de la jornada y la temporada</li><li>La tabla del país y la de 9 grupos</li><li>23 elecciones de Último en pie (Espanyol y Getafe)</li><li>Los retos de la semana que dependan de él</li></ul></div>
+    <p class="aviso azul" style="margin:0">Queda fijado: la ingesta ya no cambia este marcador ni su estatus, aunque el proveedor mande otro. Se suelta desde aquí.</p>
+    ${motivoYBoton(v, "corregir", "Corregir y recalificar", true)}</form>`;
+}
+function formMover(v, p) {
+  return `<form class="form" data-v="${v}" data-hace="mover" aria-label="Mover ${esc(p.l)}–${esc(p.v)}">
+    <div class="antes"><span class="tenue">Está en</span> <b>Jornada 14</b> <span class="pill p-mal">11 de 10 partidos</span> <span class="tenue">· Betis y Sevilla juegan dos veces</span></div>
+    <p style="margin:0">Era de la <b>Jornada 9</b>, aplazado del 19 de octubre; se jugó el 26 de noviembre y el conteo lo metió en la jornada de esa semana.</p>
+    <label>Mover a<select><option>Jornada 9 · 9 de 10 partidos (le falta este)</option><option>Jornada 13 · 10 de 10</option><option>Jornada 14 · 11 de 10</option><option>Jornada 15 · 10 de 10</option></select></label>
+    <div class="aviso"><b>Recalifica la Jornada 9 y la Jornada 14</b> (puntos, tablas y retos) y queda <b>fijado</b>: la ingesta no lo vuelve a mover.</div>
+    ${motivoYBoton(v, "mover", "Mover y fijar", false)}</form>`;
+}
+function formCorrer(v, l) {
+  return `<form class="form" data-v="${v}" data-hace="correr" aria-label="Correr la ingesta de ${l.nombre}">
+    <p style="margin:0">Pide ahora el calendario y los marcadores de ${l.nombre}. Gasta de 1 a 4 consultas del cupo de ${l.api}.</p>
+    ${motivoYBoton(v, "correr", `Correr ${l.nombre} ahora`, false)}</form>`;
+}
+const HECHO = { corregir: "Corregido: Espanyol 1–1 Getafe, final. La jornada se está recalificando. Queda en la auditoría.", mover: "Movido a la Jornada 9 y fijado. Las dos jornadas se están recalificando. Queda en la auditoría.", correr: "Corrida pedida. Su resultado aparece en las corridas en unos segundos. Queda en la auditoría." };
+
+// ── A · Tablero de salud ─────────────────────────────────────────────────────────
+function varA() {
+  const s = W.a, L = ligas(), M = cupo(), t = tarea();
+  const enJuego = L.reduce((n, l) => n + l.enJuego, 0), malas = L.filter((l) => l.salud === "mal");
+  $("url-a").textContent = `jaffett23.com/panel/${s.sec}`;
+  let cuerpo;
+  if (s.sec === "salud") {
+    const elegida = s.correr ? L.find((l) => l.clave === s.correr) : null;
+    cuerpo = `<div class="cab-pag"><div><h3>Salud</h3><p>Última revisión hace 1 min · ${enJuego} partidos en juego</p></div></div>
+      ${s.hecho ? `<p class="hecho" role="status">${HECHO[s.hecho]}</p>` : ""}
+      <div class="tarjetas">
+        ${M.map((m) => `<div class="tarjeta ${m.nivel === "rojo" ? "mal" : m.nivel === "ojo" ? "ojo" : ""}">${medidor(m)}</div>`).join("")}
+        <div class="tarjeta ${malas.length ? "mal" : ""}"><h4 class="r">Ingesta</h4><div class="grande">${malas.length ? `${malas.length} liga falla` : "6 de 6 al día"}</div><ul><li>Lo en juego: cada 5 min</li><li>Todo: cada 6 h · ${t.completa}</li><li>${L.reduce((n, l) => n + l.fallas, 0)} fallas en 24 h</li></ul></div>
+        <div class="tarjeta ${t.sinLinea > 2 ? "ojo" : ""}"><h4 class="r">Pronos</h4><div class="grande">${t.llenos} llenados</div><ul><li>${t.sinLinea} sin línea en las próximas 48 h</li><li>Razones: las escribió el modelo</li><li>Retos pagados hoy: ${t.retos} (${t.chispas} Chispas) · coronas: ${t.coronas}</li></ul></div>
+        <div class="tarjeta"><h4 class="r">Noticias y cuentas</h4><div class="grande">${t.noticias} notas</div><ul><li>La última ${t.ultimaNota}</li><li>5 fuentes; Serie A sin fuente</li><li>Cuentas borradas hoy: ${t.borradas}</li></ul></div>
+      </div>
+      <div class="caja"><div class="desliza"><table>
+        <thead><tr><th scope="col">Liga</th><th scope="col">Última corrida buena</th><th scope="col" class="ocultable">Modo</th><th scope="col" class="ocultable">Partidos · cambios</th><th scope="col">En juego</th><th scope="col"><span class="ocultable">Acción</span></th></tr></thead>
+        <tbody>${L.map((l) => `<tr${l.error ? ' class="raro"' : ""}><td><span class="punto ${l.salud}" aria-hidden="true"></span> <b>${l.nombre}</b>${l.error ? `<br><span class="pill p-mal">${l.fallas} fallas en 24 h</span>` : ""}</td><td class="num">${haceTxt(l.hace)}${l.error ? `<div class="error-txt" style="margin-top:6px">${esc(l.error)}</div>` : ""}</td><td class="ocultable">${l.modo === "vivo" ? "En juego" : "Completa"} · ${mil(l.ms)} ms</td><td class="ocultable num">${l.partidos} · ${l.cambios}</td><td class="num">${l.enJuego || "—"}</td><td><button type="button" class="btn chico" data-v="a" data-correr="${l.clave}" aria-label="Correr ${l.nombre} ahora">Correr</button></td></tr>`).join("")}</tbody>
+      </table></div></div>
+      ${elegida ? `<div class="caja relleno"><h4 class="r">Correr ${elegida.nombre} ahora</h4>${formCorrer("a", elegida)}</div>` : ""}`;
+  } else {
+    const P = jornada14(), p = P.find((x) => x.id === s.sel);
+    cuerpo = `<div class="cab-pag"><div><h3>Partidos</h3><p>Busca un partido para corregirlo o moverlo de jornada.</p></div></div>
+      <div class="form" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); display:grid"><label>Liga<select><option>LaLiga</option><option>Liga MX</option><option>NFL</option></select></label><label>Jornada<select><option>Jornada 14 · en curso</option><option>Jornada 13</option></select></label><label>Equipo<input type="search" placeholder="Nombre de un equipo"></label></div>
+      ${estado === "mover" ? `<p class="aviso" style="margin:0">La Jornada 14 tiene 11 partidos y le tocan 10.</p>` : ""}
+      ${s.hecho ? `<p class="hecho" role="status">${HECHO[s.hecho]}</p>` : ""}
+      <div class="dos ${p ? "abierto" : ""}">
+        <div class="caja lista-lado"><div class="desliza"><table><thead><tr><th scope="col">Partido</th><th scope="col">Marcador</th><th scope="col" class="ocultable">Cuándo</th></tr></thead>
+          <tbody>${P.map((x) => `<tr class="toca ${x.id === s.sel ? "elegida" : x.intruso || x.atorado ? "raro" : ""}" data-v="a" data-sel="${x.id}" tabindex="0"><td><b>${esc(x.l)}–${esc(x.v)}</b>${x.intruso ? `<br><span class="pill p-ojo">Aplazado de la J9</span>` : ""}</td><td class="num">${marc(x)} ${estPill(x)}</td><td class="ocultable tenue">${x.cuando}</td></tr>`).join("")}</tbody></table></div></div>
+        ${p ? `<div class="caja relleno"><div class="acciones" style="justify-content:space-between"><h4 class="r">LaLiga · Jornada 14</h4><button type="button" class="btn chico" data-v="a" data-cerrar>Volver a la lista</button></div><h3 style="margin:0;font-family:var(--titulo);font-size:18px">${esc(p.l)} ${marc(p)} ${esc(p.v)}</h3>
+          <div class="acciones"><button type="button" class="btn ${s.accion === "corregir" ? "oscuro" : ""}" data-v="a" data-accion="corregir">Corregir marcador</button><button type="button" class="btn ${s.accion === "mover" ? "oscuro" : ""}" data-v="a" data-accion="mover">Mover de jornada</button></div>
+          ${s.accion === "corregir" ? formCorregir("a", p) : s.accion === "mover" ? formMover("a", p) : `<p class="tenue" style="margin:0">Elige qué hacer con este partido.</p>`}</div>` : ""}
+      </div>`;
+  }
+  $("v-a").innerHTML = lado("a", [["salud", "Salud", `<span class="punto ${malas.length ? "mal" : M.some((m) => m.nivel === "rojo") ? "ojo" : "bien"}" aria-hidden="true"></span>`], ["partidos", "Partidos"]], s.sec) + `<main class="cuerpo">${cuerpo}</main>`;
+}
+
+// ── B · Por liga ──────────────────────────────────────────────────────────────
+function varB() {
+  const s = W.b, L = ligas(), M = cupo(), l = L.find((x) => x.clave === s.liga), t = tarea();
+  $("url-b").textContent = `jaffett23.com/panel/liga/${l.clave}`;
+  const esLaLiga = l.clave === "laliga";
+  const filas = esLaLiga ? jornada14() : OTRAS[l.clave].map(([a, b, est, m, extra], i) => ({ id: 100 + i, l: a, v: b, est, marcador: m, min: extra, cuando: extra ?? "" }));
+  const corridas = l.error
+    ? [["13:58", "En juego", "—", l.error], ["13:53", "En juego", "—", l.error], ["13:48", "En juego", "—", l.error], ["13:11", "En juego", "380 · 2", null], ["13:06", "En juego", "380 · 1", null]]
+    : [["13:58", l.modo === "vivo" ? "En juego" : "Completa", `${l.partidos} · ${l.cambios}`, null], ["13:53", "En juego", `${l.partidos} · 0`, null], ["11:47", "Completa", `${l.partidos} · 4`, null], ["05:47", "Completa", `${l.partidos} · 0`, null]];
+  const fila = (p) => {
+    const m = p.marcador ?? marc(p), abierto = s.fila === p.id;
+    const pillE = p.est === "en_curso" ? `<span class="pill ${p.atorado ? "p-mal" : "p-azul"}">${p.atorado ? "En juego hace 4 h" : `En juego ${p.min ?? ""}`}</span>` : `<span class="pill p-gris">${ESTATUS[p.est]}</span>`;
+    return `<tr class="${abierto ? "elegida" : p.intruso || p.atorado ? "raro" : ""}"><td><b>${esc(p.l)}–${esc(p.v)}</b>${p.intruso ? `<br><span class="pill p-ojo">Aplazado de la J9</span>` : ""}</td><td class="num">${m}</td><td>${pillE}</td><td class="ocultable tenue">${p.cuando ?? ""}</td><td>${esLaLiga ? `<div class="acciones"><button type="button" class="btn chico" data-v="b" data-fila="${p.id}" data-accion="corregir">Corregir</button><button type="button" class="btn chico" data-v="b" data-fila="${p.id}" data-accion="mover">Mover</button></div>` : ""}</td></tr>
+      ${abierto && s.accion ? `<tr class="fila-form"><td colspan="5"><div style="max-width:560px">${s.accion === "corregir" ? formCorregir("b", p) : formMover("b", p)}</div></td></tr>` : ""}`;
+  };
+  const cuerpo = `<div class="caja relleno" style="gap:6px">${M.map((m) => medidor(m, true)).join("")}<span class="tenue" style="font-size:11.5px">Última pasada completa ${t.completa} · ${t.noticias} noticias · Pronos llenó ${t.llenos}, ${t.sinLinea} sin línea</span></div>
+    <div class="cab-pag"><div><h3>${l.nombre} <span class="pill ${l.salud === "mal" ? "p-mal" : l.salud === "ojo" ? "p-gris" : "p-bien"}" style="vertical-align:middle">${l.salud === "mal" ? "Falla" : l.salud === "ojo" ? "Sin partidos en juego" : "Al día"}</span></h3><p>Última corrida buena ${haceTxt(l.hace)} · ${l.fallas} fallas en 24 h · ${l.enJuego} en juego</p></div><button type="button" class="btn oscuro" data-v="b" data-correr="${l.clave}">Correr ahora</button></div>
+    ${l.error ? `<div class="error-txt">${esc(l.error)}</div>` : ""}
+    ${s.correr ? `<div class="caja relleno">${formCorrer("b", l)}</div>` : ""}
+    ${s.hecho ? `<p class="hecho" role="status">${HECHO[s.hecho]}</p>` : ""}
+    ${esLaLiga && estado === "mover" ? `<p class="aviso" style="margin:0">La Jornada 14 tiene 11 partidos y le tocan 10.</p>` : ""}
+    <div class="caja"><div class="acciones" style="padding:10px 12px 0;justify-content:space-between"><h4 class="r">${esLaLiga ? "Jornada 14 · en curso" : "Jornada en curso"}</h4><span class="tenue">${filas.length} partidos</span></div><div class="desliza"><table>
+      <thead><tr><th scope="col">Partido</th><th scope="col">Marcador</th><th scope="col">Estatus</th><th scope="col" class="ocultable">Cuándo</th><th scope="col"><span class="ocultable">Acción</span></th></tr></thead>
+      <tbody>${filas.map(fila).join("")}</tbody></table></div></div>
+    <div class="caja"><h4 class="r" style="padding:10px 12px 0">Últimas corridas</h4><div class="desliza"><table><thead><tr><th scope="col">Hora</th><th scope="col">Modo</th><th scope="col">Partidos · cambios</th><th scope="col">Resultado</th></tr></thead>
+      <tbody>${corridas.map(([h, mo, pc, err]) => `<tr><td class="num">${h}</td><td>${mo}</td><td class="num">${pc}</td><td>${err ? `<span class="pill p-mal">Error</span>` : `<span class="pill p-bien">Bien</span>`}</td></tr>`).join("")}</tbody></table></div></div>`;
+  $("v-b").innerHTML = lado("b", L.map((x) => [x.clave, x.nombre, `<span class="punto ${x.salud === "mal" ? "mal" : x.salud === "ojo" ? "quieto" : "bien"}" aria-label="${x.salud === "mal" ? "falla" : x.salud === "ojo" ? "sin partidos en juego" : "al día"}"></span>`]), s.liga) + `<main class="cuerpo">${cuerpo}</main>`;
+}
+
+// ── C · Incidencias ───────────────────────────────────────────────────────────
+function incidencias() {
+  const I = [];
+  if (estado === "falla") {
+    I.push({ id: "premier-sin", nivel: "rojo", que: "Premier League sin corrida buena en 47 minutos", sub: "Con 3 partidos en juego: sus marcadores no se mueven.", accion: "correr" });
+    I.push({ id: "premier-error", nivel: "ojo", que: "El mismo error 6 veces seguidas", sub: "API-Sports 503 en /fixtures de la Premier League.", accion: "ver" });
+  }
+  if (estado === "cupo") {
+    I.push({ id: "cupo-futbol", nivel: "rojo", que: "Cupo de futbol: a este ritmo cierra en 92 %", sub: "5,320 de 7,500 a las 13:58; se reinicia a las 18:00.", accion: "cupo" });
+    I.push({ id: "pronos-linea", nivel: "ojo", que: "Pronos sin línea en 4 partidos que empiezan en menos de 6 h", sub: "Si no llega la línea, esos partidos se quedan sin su marcador.", accion: "ver" });
+  }
+  if (estado === "corregir") I.push({ id: "atorado", nivel: "rojo", que: "Espanyol–Getafe terminó hace 4 h y sigue «en juego»", sub: "El proveedor dejó de mandar cambios en el 90+3' con 1–0. No se ha calificado.", accion: "corregir" });
+  if (estado === "mover") I.push({ id: "de-mas", nivel: "ojo", que: "LaLiga, Jornada 14: 11 partidos y le tocan 10", sub: "Sevilla–Betis es el aplazado de la Jornada 9 (jugado el 26 nov).", accion: "mover" });
+  return I;
+}
+function varC() {
+  const s = W.c, I = incidencias().filter((x) => !s.fuera.includes(x.id)), M = cupo(), L = ligas(), t = tarea(), i = I.find((x) => x.id === s.inc);
+  $("url-c").textContent = `jaffett23.com/panel/${s.sec}`;
+  let cuerpo;
+  if (s.sec === "incidencias") {
+    let det = "";
+    if (i) {
+      const P = jornada14();
+      det = `<div class="caja relleno"><div class="acciones" style="justify-content:space-between"><span class="pill ${i.nivel === "rojo" ? "p-mal" : "p-ojo"}">${i.nivel === "rojo" ? "Urgente" : "Atento"}</span><button type="button" class="btn chico" data-v="c" data-cerrar>Volver a la lista</button></div><h3 style="margin:0;font-family:var(--titulo);font-size:17px;letter-spacing:-.01em">${i.que}</h3><p class="tenue" style="margin:0">${i.sub} Detectado en la pasada de las 13:58.</p>
+        ${i.accion === "correr" ? `<div class="error-txt">${esc(L[3].error)}</div>${formCorrer("c", L[3])}`
+        : i.accion === "corregir" ? formCorregir("c", P.find((x) => x.id === 9))
+        : i.accion === "mover" ? formMover("c", P.find((x) => x.id === 11))
+        : i.accion === "cupo" ? `${medidor(M[0])}<p style="margin:0">Lo que más gasta hoy: los detalles de los partidos en juego de la Premier (1,940) y la pasada completa de las 11:47 (1,210).</p><div class="acciones"><button type="button" class="btn" data-v="c" data-descartar>Ya lo vi</button></div>`
+        : `<p style="margin:0">Se vuelve a revisar en la siguiente pasada. Si sigue, vuelve a salir.</p><div class="acciones"><button type="button" class="btn" data-v="c" data-descartar>Ya lo vi</button></div>`}</div>`;
+    }
+    cuerpo = `<div class="cab-pag"><div><h3>Incidencias</h3><p>Revisado en la pasada de las 13:58 · la siguiente a las 14:03</p></div></div>
+      ${s.hecho ? `<p class="hecho" role="status">${HECHO[s.hecho] ?? "Marcada como vista. Si sigue, vuelve a salir."}</p>` : ""}
+      ${I.length === 0 ? `<div class="caja"><div class="vacio"><b>Nada pide atención</b><span>Lo que se revisó en la última pasada:</span></div><ul class="revisado" style="padding:0 16px 16px">
+        <li>Las 6 ligas tienen corrida buena en los últimos 5 minutos o no tienen partidos en juego</li><li>Ningún error repetido en 24 h</li><li>Cupo: futbol al ${M[0].pr} % y NFL al ${M[1].pr} % a este ritmo</li><li>Ningún partido «en juego» más de 3 h después de empezar</li><li>Todas las jornadas tienen los partidos que les tocan</li><li>Pronos tiene línea en todo lo que empieza en 6 h</li></ul></div>`
+      : `<div class="dos ${i ? "abierto" : ""}"><div class="caja lista-lado">${I.map((x) => `<button type="button" class="inc" data-v="c" data-inc="${x.id}" ${x.id === s.inc ? 'aria-current="true"' : ""}><span class="tira ${x.nivel}" aria-hidden="true"></span><span><span class="que">${x.que}</span><span class="sub">${x.sub}</span></span><span class="pill ${x.nivel === "rojo" ? "p-mal" : "p-ojo"}">${x.nivel === "rojo" ? "Urgente" : "Atento"}</span></button>`).join("")}</div>${det}</div>`}`;
+  } else if (s.sec === "cupo") {
+    cuerpo = `<div class="cab-pag"><div><h3>Cupo de API-Sports</h3><p>Futbol y NFL se cuentan aparte. Se reinicia a las 18:00 (00:00 UTC).</p></div></div><div class="tarjetas" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">${M.map((m) => `<div class="tarjeta">${medidor(m)}</div>`).join("")}</div>`;
+  } else if (s.sec === "corridas") {
+    cuerpo = `<div class="cab-pag"><div><h3>Corridas</h3><p>La última de cada liga. Una pasada completa cada 6 h; lo que está en juego, cada 5 min.</p></div></div>
+      <div class="caja"><div class="desliza"><table><thead><tr><th scope="col">Liga</th><th scope="col">Última buena</th><th scope="col" class="ocultable">Modo</th><th scope="col">Fallas 24 h</th></tr></thead><tbody>${L.map((l) => `<tr${l.error ? ' class="raro"' : ""}><td><b>${l.nombre}</b></td><td class="num">${haceTxt(l.hace)}</td><td class="ocultable">${l.modo === "vivo" ? "En juego" : "Completa"}</td><td class="num">${l.fallas}</td></tr>`).join("")}</tbody></table></div></div>
+      <div class="caja relleno"><h4 class="r">Lo demás de la última pasada completa (${t.completa})</h4><dl class="ficha"><dt>Noticias</dt><dd>${t.noticias}, la última ${t.ultimaNota}</dd><dt>Pronos</dt><dd>${t.llenos} llenados, ${t.sinLinea} sin línea; razones del modelo</dd><dt>Retos</dt><dd>${t.retos} pagados (${t.chispas} Chispas)</dd><dt>Coronas</dt><dd>${t.coronas}</dd><dt>Cuentas borradas</dt><dd>${t.borradas}</dd></dl></div>`;
+  } else {
+    cuerpo = `<div class="cab-pag"><div><h3>Partidos</h3><p>Busca un partido para corregirlo o moverlo de jornada.</p></div></div><div class="form" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); display:grid"><label>Liga<select><option>LaLiga</option></select></label><label>Jornada<select><option>Jornada 14 · en curso</option></select></label><label>Equipo<input type="search" placeholder="Nombre de un equipo"></label></div>
+      <div class="caja"><div class="desliza"><table><thead><tr><th scope="col">Partido</th><th scope="col">Marcador</th></tr></thead><tbody>${jornada14().map((x) => `<tr><td><b>${esc(x.l)}–${esc(x.v)}</b></td><td class="num">${marc(x)} ${estPill(x)}</td></tr>`).join("")}</tbody></table></div></div>`;
+  }
+  $("v-c").innerHTML = lado("c", [["incidencias", "Incidencias", I.length ? `<span class="cuenta">${I.length}</span>` : ""], ["cupo", "Cupo"], ["corridas", "Corridas"], ["partidos", "Partidos"]], s.sec) + `<main class="cuerpo">${cuerpo}</main>`;
+}
+
+// ── Pintar y escuchar ────────────────────────────────────────────────────────────
+const PINTA = { a: varA, b: varB, c: varC };
+function mandos() {
+  $("estados").innerHTML = ESTADOS.map(([k, n]) => `<button type="button" data-estado="${k}" aria-pressed="${k === estado}">${n}</button>`).join("");
+  $("anchos").innerHTML = ANCHOS.map(([k, n]) => `<button type="button" data-ancho="${k}" aria-pressed="${k === ancho}">${n}</button>`).join("");
+  $("lienzo").dataset.ancho = ancho;
+}
+function pintar() { mandos(); varA(); varB(); varC(); }
+
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("button, tr[data-sel]");
+  if (!b) return;
+  const d = b.dataset, v = d.v;
+  if (d.estado) { estado = d.estado; reiniciar(); pintar(); return; }
+  if (d.ancho && b.closest("#anchos")) { ancho = d.ancho; mandos(); return; }
+  if (!v) return;
+  const s = W[v];
+  if (d.ir) { if (d.ir === "x") return; if (v === "b") Object.assign(s, { liga: d.ir, fila: null, accion: null, hecho: null, correr: null }); else Object.assign(s, { sec: d.ir, hecho: null, correr: null }); }
+  else if (d.sel) Object.assign(s, { sel: Number(d.sel), accion: null, hecho: null });
+  else if (d.fila) { const mismo = s.fila === Number(d.fila) && s.accion === d.accion; Object.assign(s, { fila: mismo ? null : Number(d.fila), accion: mismo ? null : d.accion, hecho: null }); }
+  else if (d.accion) Object.assign(s, { accion: d.accion, hecho: null });
+  else if (d.correr) Object.assign(s, { correr: s.correr === d.correr ? null : d.correr, hecho: null });
+  else if (d.inc) Object.assign(s, { inc: d.inc, hecho: null });
+  else if (d.cerrar !== undefined) Object.assign(s, { sel: null, inc: null, accion: null });
+  else if (d.cancela !== undefined) Object.assign(s, { accion: v === "a" ? null : s.accion, fila: v === "b" ? null : s.fila, correr: null, inc: v === "c" ? null : s.inc });
+  else if (d.descartar !== undefined) { s.fuera.push(s.inc); Object.assign(s, { inc: null, hecho: "visto" }); }
+  else return;
+  PINTA[v]();
+});
+document.addEventListener("keydown", (ev) => { if ((ev.key === "Enter" || ev.key === " ") && ev.target.matches("tr[data-sel]")) { ev.preventDefault(); ev.target.click(); } });
+document.addEventListener("input", (ev) => {
+  const t = ev.target;
+  if (t.dataset.motivo) { const f = t.closest("form"); f.querySelector("[data-envia]").disabled = t.value.trim().length < 10; }
+});
+document.addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const f = ev.target, v = f.dataset.v, s = W[v], hace = f.dataset.hace;
+  if (f.querySelector("[data-motivo]").value.trim().length < 10) return;
+  Object.assign(s, { hecho: hace, accion: null, correr: null });
+  if (v === "b") s.fila = null;
+  if (v === "c") { s.fuera.push(s.inc); s.inc = null; }
+  PINTA[v]();
+});
+reiniciar(); pintar();
+</script>
