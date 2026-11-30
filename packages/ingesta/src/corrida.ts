@@ -19,10 +19,11 @@ import { correrDetalles, type ResultadoDetalles } from "./detalles.ts";
 import { LIGAS } from "./ligas.ts";
 import { correrLigaDatos, type ResultadoLigaDatos } from "./ligas-datos.ts";
 import { correrNoticias, type ResultadoNoticias } from "./noticias.ts";
+import { correrPronos, type ResultadoPronos } from "./pronos-corrida.ts";
 
 export type Modo = "vivo" | "completo" | "manual";
 export type ResultadoLiga = { liga: string; partidos?: number; cambios?: number; ms: number; error?: string };
-export type Resultado = { modo: Modo; ligas: ResultadoLiga[]; calificados: number; detalles: ResultadoDetalles; ligaDatos: ResultadoLigaDatos; noticias: ResultadoNoticias; consumo: Consumo[]; ms: number };
+export type Resultado = { modo: Modo; ligas: ResultadoLiga[]; calificados: number; detalles: ResultadoDetalles; ligaDatos: ResultadoLigaDatos; noticias: ResultadoNoticias; pronos: ResultadoPronos; consumo: Consumo[]; ms: number };
 
 type Respuesta = { partidos: number; cambios: number };
 
@@ -64,7 +65,9 @@ export async function correr(base: Base, modo: Modo, pedidas: string[] = [], aho
   if (modo !== "vivo") await rpc(base, "uep_asegurar_todas").catch(() => {});
   // Las noticias no gastan cupo de API-Sports: son RSS, y se piden como mucho cada media hora.
   const noticias = await correrNoticias(base).catch((e): ResultadoNoticias => ({ feeds: 0, guardadas: 0, errores: [e instanceof Error ? e.message : String(e)] }));
+  // Pronos llena lo que empieza en 48 horas, y después se resuelven los retos y los resúmenes.
+  const pronos = await correrPronos(base, ahora.getTime()).catch((e): ResultadoPronos => ({ pendientes: 0, lineas: 0, llenados: 0, sinLinea: 0, razonesEscritas: 0, retos: null, resumenes: 0, errores: [e instanceof Error ? e.message : String(e)] }));
   // Al final, lo que el proveedor dice que llevamos hoy: es lo que lee el medidor.
   const consumo = await registrarConsumo(base);
-  return { modo, ligas, calificados, detalles, ligaDatos, noticias, consumo, ms: Date.now() - t0 };
+  return { modo, ligas, calificados, detalles, ligaDatos, noticias, pronos, consumo, ms: Date.now() - t0 };
 }

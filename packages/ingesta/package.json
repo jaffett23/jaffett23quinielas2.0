@@ -10,5 +10,13 @@
     "tipos": "tsc -p .",
     "ingesta": "node src/cli.ts"
   },
-  "devDependencies": { "typescript": "~6.0.3", "@types/node": "^22" }
+  "devDependencies": {
+    "@types/node": "^22",
+    "typescript": "~6.0.3"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "zod": "^4.6.7",
+    "@jaffett23/reglas": "*"
+  }
 }
