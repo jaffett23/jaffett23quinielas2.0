@@ -101,7 +101,7 @@ $$;
 -- del inventario) y nada se quita: lo ganado se queda aunque después cambie el dato.
 create or replace function public.otorgar_logros()
 returns jsonb language plpgsql security definer set search_path = '' as $$
-declare v_ia uuid := public.pronos_id(); r jsonb := '{}'::jsonb; n integer;
+declare v_ia uuid := public.pronos_id(); r jsonb := '{}'::jsonb;
 begin
   create temp table if not exists _ganan (usuario_id uuid, clave text) on commit drop;
   truncate _ganan;
