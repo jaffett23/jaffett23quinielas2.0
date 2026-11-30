@@ -12,7 +12,7 @@ export type Yo = {
   usuario: string; pais: string | null; pais_codigo: string | null; semilla: number | null; equipados: string[]; desde: string;
   chispas: number; movimientos: Movimiento[]; ligas: MiLiga[]; duelo: JornadaDuelo[]; reconocimientos: number;
   ajustes: { idioma: "es" | "en"; zona: string; avisos: Record<Aviso, boolean> | null; es_admin: boolean } | null;
-  cuenta: { usuario_desde: string | null; borrado_el: string | null } | null;
+  cuenta: { usuario_desde: string | null; borrado_el: string | null; suspendida_hasta?: string | null } | null;
 };
 export type Articulo = { id: number; clave: string; tipo: string; rareza: "comun" | "raro" | "epico" | "legendario"; precio: number | null; obtencion: "tienda" | "logro" | "racha"; tengo: boolean; puesto: boolean };
 export type Tienda = { chispas: number; articulos: Articulo[] };

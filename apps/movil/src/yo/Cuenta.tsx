@@ -36,6 +36,18 @@ export function AvisoBorrado({ y }: { y: Yo }) {
   );
 }
 
+/** La cuenta está suspendida: se puede mirar, pero no llenar ni crear. Lo impide Postgres; aquí se avisa. */
+export function AvisoSuspension({ y }: { y: Yo | null | undefined }) {
+  const h = y?.cuenta?.suspendida_hasta;
+  if (!h) return null;
+  const indefinida = h.startsWith("infinity") || new Date(h).getFullYear() > 2100;
+  return (
+    <View style={e.aviso} accessibilityRole="alert" testID="aviso-suspension">
+      <Text style={e.avisoTexto}>{indefinida ? t.yo.suspendidaIndefinida : `${t.yo.suspendidaHasta} ${textoDia(h)}.`} {t.yo.suspendidaNota}</Text>
+    </View>
+  );
+}
+
 export function Cuenta({ y, alSalir }: { y: Yo; alSalir: () => void }) {
   const { recargarPerfil } = useSesion();
   const cambiar = useCambiarUsuario();

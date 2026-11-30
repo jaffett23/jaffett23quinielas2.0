@@ -227,6 +227,7 @@ export const en: Textos = {
     descargar: "Download my data", descargando: "Preparing…", datosCopiados: "Your data is ready.", datosTitulo: "My Jaffett23 data",
     borrar: "Delete my account", borrarSeguro: "Your account is deleted in 14 days, with your picks, points and Chispas. You can cancel before that date.", borrarConfirmar: "Delete in 14 days",
     seBorraEl: "Your account will be deleted on", cancelarBorrado: "Cancel deletion",
+    suspendidaHasta: "Your account is suspended until", suspendidaIndefinida: "Your account is suspended.", suspendidaNota: "You can view everything, but not make picks, choose a team, or create or join groups. If you think this is a mistake, write to ayuda@jaffett23.com.",
     zona: "Time zone", usarLaDelAparato: "Use this phone's", cuenta: "Account", administracion: "Admin",
   },
   admin: {

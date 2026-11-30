@@ -511,3 +511,56 @@ con una sola pregunta de accesorios; la transformación del Blobatar cambia entr
 Pendiente: en la lista solo parpadea el grande (en chico el parpadeo no se nota y cuesta una capa
 más por cara); y no se ha medido el rendimiento en un teléfono con una lista de 100.
 
+## Panel de administración · entrega 1, moderación (validada e implementada el 30 de noviembre de 2026)
+
+Artefacto: `19-panel-moderacion.html`. Capturas de lo construido: `22-panel-moderacion.png`.
+Vive en `apps/sitio/app/panel` y se abre en `/panel` del sitio.
+
+| Tema | Decisión |
+|---|---|
+| Variante | **A · Bandeja única**: una sola cola (reclamos y reportes, lo más viejo arriba) con el detalle al lado; Grupos, Cuentas y Auditoría en el menú |
+| Entrada | La misma cuenta de la app (correo y contraseña) y el **código de una app de autenticación**. La primera vez se enseña el QR para darla de alta |
+| Suspender | 7 días, 30 días o indefinido, con motivo. La persona entra, ve el aviso y no puede llenar ni crear |
+| «A revisar» | Un administrador de grupo con 2 reclamos en 30 días |
+| Cerrar un grupo | Se **archiva**: nadie entra ni lo ve; la historia se conserva y se puede reabrir |
+| Nombres de grupos públicos | Salen directo; se revisan si alguien los reporta |
+| Roles | Uno solo |
+
+Cómo está hecho (migración 024):
+- **La puerta está en la base.** Toda función `admin_*` pasa por `admin_ok()`, que exige el rol
+  (`perfiles_privado.es_admin`) Y que la sesión haya pasado el segundo factor (`aal2`). El panel
+  usa la sesión de quien mira y la llave publicable: nunca la llave secreta. El layout redirige a
+  la entrada, pero es una puerta de pantalla; aunque alguien llegara a una página, la base no le
+  contesta.
+- **Cada acción pide confirmar con motivo** (10 caracteres como mínimo, exigidos también por
+  Postgres) y escribe en `auditoria`. «Marcar atendido» lleva nota opcional. Los formularios son
+  de servidor: funcionan sin JavaScript.
+- **La bandeja** avisa cuando el motivo dado choca con lo que la base vio (sacado por «inactivo»
+  cuando no lo era) y marca «a revisar» a quien acumula reclamos.
+- **La suspensión** la imponen cuatro disparadores (marcadores, Último en pie, crear grupo y
+  entrar a un grupo), no las pantallas. La app avisa en Home y en «Yo». A una cuenta que
+  administra y a Pronos no se les suspende.
+- **Un grupo archivado** desaparece de mis grupos, del catálogo, de entrar con código y de
+  abrirse; sus datos siguen ahí.
+- **Cuentas** se buscan por usuario o correo. El panel no enseña marcadores ni nada de la sesión.
+
+Probado: las reglas en la base dentro de una transacción que se deshizo (sin segundo factor →
+`falta_segundo_factor`; otra cuenta con segundo factor → `no_admin`; motivo corto; atender dos
+veces; suspender a quien administra; la cuenta suspendida no llena ni crea; el grupo archivado no
+se ve ni se pisa). El panel en el navegador con tres cuentas temporales (borradas): bandeja con
+tres casos, el caso con su aviso de choque, levantar un veto, renombrar un grupo, suspender una
+cuenta 30 días y la auditoría; a 1280 y 390 px, sin desborde ni errores. La puerta: sin sesión y
+sin segundo factor redirige a la entrada; una cuenta que no administra ve «Sin acceso».
+
+**No probado: la entrada de verdad.** El navegador de pruebas no puede iniciar sesión, así que el
+correo, la contraseña, el alta del QR y el código de seis dígitos no se han visto funcionar. Las
+pantallas del panel se probaron con un atajo de desarrollo (`lib/prueba.ts`) que solo existe en
+`next dev` con una variable y una función temporal ya borrada; en producción no hace nada.
+
+Pendiente:
+- En la app aún no hay dónde reportar a una persona o a un grupo: hoy solo llegan reclamos de
+  expulsión.
+- No hay códigos de recuperación del segundo factor: si se pierde el teléfono, se quita el
+  factor desde el tablero de Supabase.
+- Entregas 2 (operación) y 3 (contenido y moneda) del panel.
+

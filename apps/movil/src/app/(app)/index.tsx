@@ -11,6 +11,8 @@ import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native
 import Animated, { FadeIn, useReducedMotion } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AgregarLiga } from "@/home/AgregarLiga";
+import { AvisoSuspension } from "@/yo/Cuenta";
+import { useYo } from "@/yo/datos";
 import { useCierranPronto, useResumenHome } from "@/home/datos";
 import { FilaQuiniela, FilaUltimoEnPie } from "@/home/FilaLiga";
 import { type Juego, SelectorJuego } from "@/home/SelectorJuego";
@@ -26,6 +28,8 @@ import { Vidrio } from "@/ui/Vidrio";
 const MEDIA_HORA = 30 * 60_000;
 
 export default function Home() {
+  // Si la cuenta está suspendida, se avisa donde primero se mira.
+  const yo = useYo();
   const { sesion } = useSesion();
   const router = useRouter();
   const margen = useSafeAreaInsets();
@@ -51,6 +55,7 @@ export default function Home() {
         showsVerticalScrollIndicator={false}
       >
         <View style={e.columna}>
+          <AvisoSuspension y={yo.data} />
           <SelectorJuego
             valor={juego}
             alCambiar={setJuego}

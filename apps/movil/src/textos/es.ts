@@ -226,6 +226,7 @@ export const es = {
     descargar: "Descargar mis datos", descargando: "Preparando…", datosCopiados: "Tus datos están listos.", datosTitulo: "Mis datos de Jaffett23",
     borrar: "Borrar mi cuenta", borrarSeguro: "Tu cuenta se borra en 14 días, con tus marcadores, tus puntos y tus Chispas. Puedes cancelarlo antes de esa fecha.", borrarConfirmar: "Borrar en 14 días",
     seBorraEl: "Tu cuenta se borra el", cancelarBorrado: "Cancelar el borrado",
+    suspendidaHasta: "Tu cuenta está suspendida hasta el", suspendidaIndefinida: "Tu cuenta está suspendida.", suspendidaNota: "Puedes ver todo, pero no llenar marcadores, elegir equipo ni crear o entrar a grupos. Si crees que es un error, escribe a ayuda@jaffett23.com.",
     zona: "Zona horaria", usarLaDelAparato: "Usar la de este teléfono", cuenta: "Cuenta", administracion: "Administración",
   },
   admin: {

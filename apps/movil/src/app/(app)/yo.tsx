@@ -23,7 +23,7 @@ import { Boton } from "@/ui/Boton";
 import { Luces } from "@/ui/Luces";
 import { Segmento } from "@/ui/Segmento";
 import { Vidrio } from "@/ui/Vidrio";
-import { AvisoBorrado, Cuenta } from "@/yo/Cuenta";
+import { AvisoBorrado, AvisoSuspension, Cuenta } from "@/yo/Cuenta";
 import { Tienda } from "@/yo/Tienda";
 import { AVISOS, type Yo as DatosYo, useCambiarAjustes, usePonerLiga, useYo, zonaDelAparato } from "@/yo/datos";
 
@@ -184,6 +184,7 @@ export default function Yo() {
               </View>
             </View>
           </Vidrio>
+          <AvisoSuspension y={y} />
           {y ? <AvisoBorrado y={y} /> : null}
           <Segmento<"resumen" | "tienda" | "ajustes"> opciones={[["resumen", t.yo.resumen], ["tienda", t.yo.tienda], ["ajustes", t.yo.ajustes]]} valor={pestana} alCambiar={setPestana} />
           {yo.isPending ? <ActivityIndicator color={color.magenta} style={{ marginTop: 30 }} />
