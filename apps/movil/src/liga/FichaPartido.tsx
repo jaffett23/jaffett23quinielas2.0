@@ -26,9 +26,9 @@ import { textoDia, textoHora } from "./fechas";
 import { useMarcador } from "./usoMarcador";
 
 type Pestana = "tuya" | "partido" | "alineaciones";
-type Props = { partido: Partido | null; deporte: string; max: number; guardar: (v: { partido: number; local: number; visitante: number }) => void; alCerrar: () => void };
+type Props = { partido: Partido | null; deporte: string; max: number; guardar: (v: { partido: number; local: number; visitante: number }) => void; alCerrar: () => void; inicial?: Pestana };
 
-export function FichaPartido({ partido, deporte, max, guardar, alCerrar }: Props) {
+export function FichaPartido({ partido, deporte, max, guardar, alCerrar, inicial }: Props) {
   const margen = useSafeAreaInsets();
   const quieto = useReducedMotion();
   return (
@@ -38,7 +38,7 @@ export function FichaPartido({ partido, deporte, max, guardar, alCerrar }: Props
         {partido && (
           <Animated.View entering={quieto ? undefined : SlideInDown.springify().damping(18).stiffness(170)} style={[e.hoja, { marginBottom: margen.bottom + 12 }]} testID="ficha">
             <View style={e.asa} />
-            <Cuerpo key={partido.partido_id} p={partido} deporte={deporte} max={max} guardar={guardar} />
+            <Cuerpo key={partido.partido_id} p={partido} deporte={deporte} max={max} guardar={guardar} inicial={inicial} />
           </Animated.View>
         )}
       </View>
@@ -46,10 +46,10 @@ export function FichaPartido({ partido, deporte, max, guardar, alCerrar }: Props
   );
 }
 
-function Cuerpo({ p, deporte, max, guardar }: { p: Partido; deporte: string; max: number; guardar: Props["guardar"] }) {
+function Cuerpo({ p, deporte, max, guardar, inicial }: { p: Partido; deporte: string; max: number; guardar: Props["guardar"]; inicial?: Pestana }) {
   const ahora = useAhora();
   const ficha = useFicha(p.partido_id);
-  const [pestana, setPestana] = useState<Pestana>("tuya");
+  const [pestana, setPestana] = useState<Pestana>(inicial ?? "tuya");
   const seEscribe = abierto(p, ahora);
   const m = useMarcador(p, max, guardar);
   const vivo = p.estatus === "en_curso", final = p.estatus === "final";
