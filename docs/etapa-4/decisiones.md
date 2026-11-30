@@ -486,3 +486,28 @@ Pendiente:
 - El catálogo tiene cinco accesorios; la etapa 1 pedía de 30 a 40.
 - No se ha probado en un iPhone (la hoja de compartir de «Descargar mis datos» es de ahí).
 
+## El Blobatar en todos lados (30 de noviembre de 2026)
+
+Pedido por Braulio: que los demás vean tu Blobatar con accesorios y que se mueva en todos lados.
+Captura: `21-blobatar-en-todos-lados.png`.
+
+- **Un solo dibujo** (`ui/Blobatar.tsx`): el de las listas es el de cuerpo entero recortado al
+  cuerpo, así que lleva la misma silueta, la misma cara y los mismos accesorios. Cambia la cara
+  que se veía en las listas (antes eran tres siluetas fijas).
+- **Los accesorios de los demás** llegan con `accesorios_de` (migración 023): los Blobatar que
+  se pintan a la vez se juntan en UNA pregunta a la base por pantalla, y la respuesta se guarda
+  cinco minutos (`ui/puestos.ts`). No hubo que tocar ninguna de las funciones que devuelven gente.
+  Al ponerte o quitarte algo, lo tuyo se vuelve a preguntar.
+- **El movimiento**: todos tiemblan como gelatina, cada uno a su ritmo (sale de su ADN) y
+  desfasados, para que una lista no se mueva al unísono. El de cuerpo entero además parpadea.
+  Son animaciones de Reanimated sobre el contenedor: no vuelven a dibujar el SVG ni pasan por el
+  hilo de JavaScript. Con «reducir movimiento» se quedan quietos. Las muestras de la tienda no
+  se mueven: son una rejilla para comparar.
+
+Probado en el navegador con tres cuentas temporales en un grupo (borradas): la que mira ve la
+gorra y el efecto de una, y la corona, los lentes y el marco de otra, en la tabla y en miembros,
+con una sola pregunta de accesorios; la transformación del Blobatar cambia entre dos lecturas.
+
+Pendiente: en la lista solo parpadea el grande (en chico el parpadeo no se nota y cuesta una capa
+más por cara); y no se ha medido el rendimiento en un teléfono con una lista de 100.
+
