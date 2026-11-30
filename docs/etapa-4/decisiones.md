@@ -295,8 +295,26 @@ Lo que se decidió sin preguntar, por si se quiere cambiar:
   porque no puede), salvo que nunca haya elegido.
 - **Una jornada con un pospuesto** cuenta como completa para medir la inactividad.
 
-Pendiente: no hay pantalla de administración para atender los reclamos; hoy se leen en la
-tabla `reportes`. Tampoco hay tope de expulsiones por semana.
+**Sin tope de expulsiones por semana** (decidido por Braulio el 30 de noviembre de 2026):
+los seis candados bastan; no se limita cuántas veces puede sacar quien administra.
+
+Los reclamos todavía no tienen pantalla: se leen en la tabla `reportes` hasta que exista el
+panel (ver «Cuándo se construye el panel de administración», abajo).
 
 Probado en el navegador con cinco cuentas temporales (ya borradas): `10-sacar-miembro.png`.
+
+## Cuándo se construye el panel de administración (programado el 30 de noviembre de 2026)
+
+El panel es web, en `apps/sitio` (decidido en la etapa 2), con el rol verificado en el
+servidor y cada acción en auditoría. Va en **tres entregas**, cada una pegada a la pantalla
+que la vuelve necesaria, y con una fecha tope que no depende del calendario sino de un
+hecho: **ninguna persona ajena al equipo entra a la app sin la entrega 1**.
+
+| Entrega | Qué trae | Cuándo | Por qué ahí |
+|---|---|---|---|
+| 1 · Moderación | Bandeja de reclamos de expulsión y de reportes (con el retrato, el historial del administrador y «atendido»), levantar un veto, cerrar o renombrar un grupo, suspender una cuenta | Al terminar las cinco pestañas (En vivo → Pronos → Yo) y **antes de la primera beta con gente real** (TestFlight) | Desde que hay grupos públicos y expulsiones, alguien tiene que poder contestar. Hoy solo hay cuentas nuestras |
+| 2 · Operación | El medidor de consultas (hoy vive en «Yo»), el estado de la ingesta por liga, corregir un marcador, mover un partido de jornada, fijar un aplazado | Junto con la entrega 1 si cabe; si no, antes de que arranque la primera jornada con usuarios | Son las averías que en la v1 se arreglaban con SQL a mano |
+| 3 · Contenido y moneda | Revisar imágenes y nombres de grupos públicos, noticias, catálogo de accesorios, precios (la vida extra de Último en pie), el libro de Chispas | Con la pantalla que lo estrena: imágenes con la imagen de grupo, precios con la tienda | No tiene qué administrar hasta que esas pantallas existan |
+
+Como toda pantalla nueva, la entrega 1 se presenta primero como artefacto con tres variantes.
 
