@@ -63,3 +63,10 @@ no detiene a las demás: su error queda en `ingesta_corridas` y la ruta contesta
 - `API-Sports …` en `error`: el plan venció o se acabó el cupo del día; el
   resto de las ligas sigue.
 - La bitácora guarda 30 días y se limpia sola.
+
+## Noticias (30 de noviembre de 2026)
+
+La misma tarea trae las noticias por RSS, como mucho cada media hora (`noticias_edad()`),
+aunque no haya partidos en juego. No usa la llave de API-Sports ni gasta su cupo. Una fuente
+que falla no detiene a las demás; el resultado viene en `noticias` de la respuesta.
+

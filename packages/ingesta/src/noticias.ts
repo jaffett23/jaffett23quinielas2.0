@@ -51,7 +51,8 @@ export function imagenDe(item: string): string | null {
   return null;
 }
 
-const DE_APUESTAS = /apuesta|momio|pron[oó]stico.*(cuota|apost)|casino|bet\b/i;
+// Apuestas, momios y quinielas de pago (Progol, loterías): la casa no las tiene ni las anuncia.
+const DE_APUESTAS = /apuesta|momio|pron[oó]stico.*(cuota|apost)|casino|\bbet\b|progol|protouch|loter[ií]a|melate|quiniela ganadora/i;
 
 /** Las notas de un feed. Sin titular, sin enlace https o sin fecha legible, la nota no entra. */
 export function leerFeed(xml: string, feed: Feed, ahora = Date.now()): Noticia[] {

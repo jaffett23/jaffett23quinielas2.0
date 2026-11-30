@@ -318,3 +318,52 @@ hecho: **ninguna persona ajena al equipo entra a la app sin la entrega 1**.
 
 Como toda pantalla nueva, la entrega 1 se presenta primero como artefacto con tres variantes.
 
+## Pantalla 6 · En vivo (validada e implementada el 30 de noviembre de 2026)
+
+Tres rondas de artefacto: `11-en-vivo.html` (tres variantes) y `12-en-vivo-mezcla.html` (la
+mezcla, qué pasa al tocar y las imágenes de las noticias). Capturas de lo construido:
+`13-en-vivo.png`.
+
+| Tema | Decisión |
+|---|---|
+| Qué sale | Solo los partidos de **las ligas que juegas** |
+| Partidos en juego | Variante **B · Escenario**: pestañas Partidos · Noticias, tira de fichas para saltar de partido, un partido grande con lo último que pasó y tres números |
+| «Tú» | En **lima**, tamaño intermedio, justo debajo del marcador real, cifra bajo cifra; tres luces (local, visitante, resultado) y «Llevas N de 3 · M posibles». Sin llenar, casillas punteadas |
+| Probabilidad de ganar | La barra de la Previa, rotulada «antes del partido»: es la predicción del proveedor y no se mueve en el juego. **La NFL no la tiene en la fase 1** y ese partido no enseña barra |
+| Grupo favorito | Franja dentro del Escenario: tu puesto en vivo, quién va arriba y abajo y si subes o bajas. Un grupo de quiniela por liga: el favorito primero |
+| Nada en juego | Variante **A**: lo que sigue con su cuenta atrás, «Por empezar» y «Terminados», con «Tú» igual de visible |
+| Al tocar un partido | **T1**: la ficha de siempre, abierta en «Partido» (en «Tu marcador» si aún no lo llenaste y sigue abierto) |
+| Último en pie | Tres rótulos: va ganando (verde), va empatando (ámbar), va perdiendo (rojo). De la vida no se dice nada hasta el final |
+| Noticias | Dentro de En vivo. **I1: la imagen de la fuente, con su crédito.** Primera grande y el resto con miniatura; filtro por liga; tocar abre la nota en la fuente |
+
+Cómo está hecho:
+- `en_vivo()` (migración 019) pinta la pestaña en una llamada: lo que está en juego, lo que
+  empezó en las últimas 14 horas, lo que empieza en las próximas 24 y, si no hay nada por
+  empezar, el siguiente partido. Con algo en juego la app pregunta cada 30 s; sin nada, cada 2 min.
+- El puesto del grupo en vivo suma lo ya calificado y lo que cada quien lleva en los partidos
+  sin calificar. El punto de resultado cuenta con el marcador del momento: **puede perderse**.
+- Las noticias llegan por RSS (`packages/ingesta/src/noticias.ts`), como mucho cada media
+  hora, dentro de la tarea de ingesta. No gastan cupo de API-Sports. Fuentes: Marca (NFL,
+  Liga MX, Premier) y AS (LaLiga, Champions). **Serie A no tiene feed en español que responda.**
+- **La imagen no se copia**: se guarda la dirección que manda la fuente y la app la pinta desde
+  el servidor de la fuente. Si no carga o la nota no trae, queda el titular solo. El crédito es
+  el del feed (autor y agencia en AS); Marca no lo manda y se acredita al medio.
+- **Lo de apuestas no entra**: momios, casas, Progol y loterías se descartan al leer el feed.
+
+Lo que hay que saber de I1: las fotos de las fuentes traen escudos y jugadores. La regla de
+la casa (sin logotipos, escudos ni fotos en la interfaz) sigue en pie para todo lo nuestro;
+las noticias son contenido editorial ajeno, acreditado y enlazado. Decidido por Braulio con
+las tres opciones a la vista.
+
+Probado en el navegador con una cuenta temporal (borrada): el Escenario con tres partidos ya
+jugados pintados como si siguieran en juego (sin escribir nada en la base), el salto entre
+fichas, la NFL sin barra, la ficha abierta en «Partido», el estado real de hoy sin nada en
+juego y las noticias con sus imágenes y el filtro por liga. Sin desborde a 390 px ni errores.
+
+Pendiente:
+- No se ha visto con un partido en juego de verdad ni en un iPhone.
+- Las noticias de Serie A.
+- La probabilidad en vivo y la de la NFL (fase 2, con ESPN).
+- Avisar cuando la imagen de una fuente deje de cargar en la app nativa (algunos servidores
+  bloquean el enlace en caliente).
+

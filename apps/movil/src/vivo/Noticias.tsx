@@ -21,12 +21,15 @@ function Foto({ n, estilo }: { n: Noticia; estilo: object }) {
   return <Image source={{ uri: n.imagen_url }} style={estilo} resizeMode="cover" onError={() => setFallo(true)} accessibilityIgnoresInvertColors accessible={false} />;
 }
 
-export function Noticias({ ligas }: { ligas: { clave: string; nombre: string }[] }) {
+export function Noticias() {
   const [liga, setLiga] = useState<string | null>(null);
-  const noticias = useNoticias(liga, true);
+  // Se piden todas una vez; el filtro es de pantalla y sus fichas salen de las ligas que traen notas.
+  const noticias = useNoticias(null, true);
   const ahora = useAhora();
   const edad = (iso: string) => `${t.vivo.hace} ${hace(iso, ahora, { min: t.vivo.haceMin, h: t.vivo.haceH, d: t.vivo.haceD, ahora: t.vivo.ahora })}`.trim();
-  const lista = noticias.data ?? [];
+  const todas = noticias.data ?? [];
+  const ligas = [...new Map(todas.map((n) => [n.liga_clave, { clave: n.liga_clave, nombre: n.liga }])).values()];
+  const lista = liga ? todas.filter((n) => n.liga_clave === liga) : todas;
   const [primera, ...resto] = lista;
   const pie = (n: Noticia) => `${n.fuente} · ${edad(n.publicada_en)}`;
   const credito = (n: Noticia) => `${t.vivo.foto} ${n.credito ?? n.fuente}`;

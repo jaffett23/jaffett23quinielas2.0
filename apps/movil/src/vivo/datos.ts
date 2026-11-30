@@ -34,7 +34,7 @@ export function useNoticias(liga: string | null, activa: boolean) {
     enabled: activa,
     staleTime: 5 * 60_000,
     queryFn: async (): Promise<Noticia[]> => {
-      const { data, error } = await supabase.rpc("noticias_mias", { p_liga: liga });
+      const { data, error } = await supabase.rpc("noticias_mias", { p_liga: liga, p_limite: 80 });
       if (error) throw error;
       return (data ?? []) as Noticia[];
     },

@@ -36,6 +36,7 @@ test("sin imagen no hay crédito, y la nota entra igual", () => {
 test("lo de apuestas no entra", () => {
   assert.equal(leerFeed(item(base.replace("ejemplo.test/nota", "ejemplo.test/apuestas-deportivas/nota")), feed).length, 0);
   assert.equal(leerFeed(item(base.replace("Cruz Azul golea", "Momios del América")), feed).length, 0);
+  assert.equal(leerFeed(item(base.replace("Cruz Azul golea", "Resultados Progol 2361: premios")), feed).length, 0);
 });
 
 test("sin titular, sin https o sin fecha no entra", () => {

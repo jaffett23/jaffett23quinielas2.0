@@ -38,7 +38,9 @@ export function estadosDe(p: PartidoVivo): Estado[] {
 /** «Tú»: las dos casillas en lima. Sin llenar, punteadas. */
 export function Tu({ p, chico }: { p: PartidoVivo; chico?: boolean }) {
   const lleno = tengo(p);
-  const caja = [e.tuCaja, chico && e.tuCajaChica, !lleno && e.tuVacia];
+  // Con marcadores de dos cifras (NFL) la casilla se ensancha, igual que la cifra real de arriba.
+  const ancha = !chico && p.marcador_max > 20;
+  const caja = [e.tuCaja, chico && e.tuCajaChica, ancha && e.tuCajaAncha, !lleno && e.tuVacia];
   const cifra = [e.tuCifra, chico && e.tuCifraChica, !lleno && e.tuCifraVacia];
   return (
     <View style={e.tu} accessibilityLabel={lleno ? `${t.vivo.tu} ${p.mi_local}–${p.mi_visitante}` : `${t.vivo.tu}: ${t.vivo.sinLlenar}`} testID={`tu-${p.partido_id}`}>
@@ -145,7 +147,7 @@ export function Fichas({ partidos, elegido, alElegir }: { partidos: PartidoVivo[
 }
 
 export function Escenario({ p, grupo, alAbrir, alGrupo }: { p: PartidoVivo; grupo: GrupoVivo | undefined; alAbrir: () => void; alGrupo: (id: string) => void }) {
-  const d = p.detalle, nfl = p.deporte !== "futbol";
+  const d = p.detalle, nfl = p.deporte !== "futbol", ancha = p.marcador_max > 20;
   const equipo = (nombre: string, c1: string | null, c2: string | null, patron: string | null) => (
     <View style={e.equipo}>
       <Prenda deporte={p.deporte} c1={c1} c2={c2} patron={patron} tamano={44} />
@@ -162,9 +164,9 @@ export function Escenario({ p, grupo, alAbrir, alGrupo }: { p: PartidoVivo; grup
             {equipo(p.local_nombre, p.local_color1, p.local_color2, p.local_patron)}
             <View style={e.centro}>
               <View style={e.real}>
-                <Text style={e.realCifra}>{p.goles_local ?? 0}</Text>
+                <Text style={[e.realCifra, ancha && e.realCifraAncha]}>{p.goles_local ?? 0}</Text>
                 <Text style={e.realGuion}>–</Text>
-                <Text style={e.realCifra}>{p.goles_visitante ?? 0}</Text>
+                <Text style={[e.realCifra, ancha && e.realCifraAncha]}>{p.goles_visitante ?? 0}</Text>
               </View>
               <Tu p={p} />
             </View>
@@ -240,9 +242,11 @@ const e = StyleSheet.create({
   centro: { alignItems: "center", gap: 6 },
   real: { flexDirection: "row", alignItems: "center", gap: 8 },
   realCifra: { width: 40, textAlign: "center", fontFamily: fuente.titulo, fontSize: 40, lineHeight: 44, color: color.tinta, letterSpacing: -1, fontVariant: ["tabular-nums"] },
+  realCifraAncha: { width: 62, fontSize: 36 },
   realGuion: { width: 26, textAlign: "center", fontFamily: fuente.titulo, fontSize: 24, color: color.tinta3 },
   tu: { flexDirection: "row", alignItems: "center", gap: 0 },
   tuCaja: { width: 40, height: 36, borderRadius: 11, backgroundColor: color.lima, alignItems: "center", justifyContent: "center" },
+  tuCajaAncha: { width: 62 },
   tuCajaChica: { width: 30, height: 28, borderRadius: 9 },
   tuVacia: { backgroundColor: "#F4FBD9", borderWidth: 1.5, borderStyle: "dashed", borderColor: "#A9C24A" },
   tuCifra: { fontFamily: fuente.titulo, fontSize: 21, color: color.limaTinta, fontVariant: ["tabular-nums"] },

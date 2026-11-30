@@ -8,7 +8,7 @@
  * ficha de siempre, en «Partido».
  */
 import { useRouter } from "expo-router";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { FichaPartido } from "@/liga/FichaPartido";
@@ -37,7 +37,6 @@ export default function EnVivo() {
   // El partido del Escenario: el que se tocó, si sigue en juego; si no, el de mi equipo de Último en pie o el primero.
   const actual = enJuego.find((p) => p.partido_id === elegido) ?? enJuego.find((p) => p.uep) ?? enJuego[0];
   const enFicha = partidos.find((p) => p.partido_id === fichaId) ?? null;
-  const ligas = useMemo(() => [...new Map(partidos.map((p) => [p.liga_clave, { clave: p.liga_clave, nombre: p.liga }])).values()], [partidos]);
   const [siguiente, ...despues] = porEmpezar;
 
   const lista = (titulo: string, filas: typeof partidos) => filas.length ? (
@@ -60,7 +59,7 @@ export default function EnVivo() {
         <View style={e.columna}>
           <Text style={e.titulo}>{t.nav.vivo}</Text>
           <Segmento<"partidos" | "noticias"> opciones={[["partidos", t.vivo.partidos], ["noticias", t.vivo.noticias]]} valor={pestana} alCambiar={setPestana} />
-          {pestana === "noticias" ? <Noticias ligas={ligas} />
+          {pestana === "noticias" ? <Noticias />
             : vivo.isPending ? <ActivityIndicator color={color.magenta} style={{ marginTop: 30 }} />
             : vivo.isError ? <Text style={e.vacio}>{t.aviso.sinConexion}</Text>
             : (
