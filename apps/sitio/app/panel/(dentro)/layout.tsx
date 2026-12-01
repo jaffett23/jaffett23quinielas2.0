@@ -29,7 +29,7 @@ export default async function Dentro({ children }: { children: ReactNode }) {
   if (estado.aal !== "aal2") redirect("/panel/entrar");
   return (
     <div className="panel">
-      <Menu usuario={estado.usuario} pendientes={estado.pendientes ?? 0} />
+      <Menu usuario={estado.usuario} pendientes={estado.pendientes ?? 0} incidencias={estado.incidencias ?? 0} />
       <main className="cuerpo">{children}</main>
     </div>
   );

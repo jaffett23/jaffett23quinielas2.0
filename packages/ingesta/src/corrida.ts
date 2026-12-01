@@ -17,6 +17,7 @@ import { cargaDe } from "./cargar.ts";
 import { registrarConsumo, type Consumo } from "./consumo.ts";
 import { borrarCuentasVencidas, type ResultadoCuentas } from "./cuentas.ts";
 import { correrDetalles, type ResultadoDetalles } from "./detalles.ts";
+import { avisarIncidencias, type ResultadoIncidencias } from "./incidencias.ts";
 import { LIGAS } from "./ligas.ts";
 import { correrLigaDatos, type ResultadoLigaDatos } from "./ligas-datos.ts";
 import { correrNoticias, type ResultadoNoticias } from "./noticias.ts";
@@ -24,7 +25,7 @@ import { correrPronos, type ResultadoPronos } from "./pronos-corrida.ts";
 
 export type Modo = "vivo" | "completo" | "manual";
 export type ResultadoLiga = { liga: string; partidos?: number; cambios?: number; ms: number; error?: string };
-export type Resultado = { modo: Modo; ligas: ResultadoLiga[]; calificados: number; detalles: ResultadoDetalles; ligaDatos: ResultadoLigaDatos; noticias: ResultadoNoticias; pronos: ResultadoPronos; cuentas: ResultadoCuentas | null; consumo: Consumo[]; ms: number };
+export type Resultado = { modo: Modo; ligas: ResultadoLiga[]; calificados: number; detalles: ResultadoDetalles; ligaDatos: ResultadoLigaDatos; noticias: ResultadoNoticias; pronos: ResultadoPronos; cuentas: ResultadoCuentas | null; consumo: Consumo[]; incidencias: ResultadoIncidencias; ms: number };
 
 type Respuesta = { partidos: number; cambios: number };
 
@@ -72,5 +73,7 @@ export async function correr(base: Base, modo: Modo, pedidas: string[] = [], aho
   const cuentas = modo === "vivo" ? null : await borrarCuentasVencidas(base).catch((e): ResultadoCuentas => ({ vencidas: 0, borradas: 0, errores: [e instanceof Error ? e.message : String(e)] }));
   // Al final, lo que el proveedor dice que llevamos hoy: es lo que lee el medidor.
   const consumo = await registrarConsumo(base);
-  return { modo, ligas, calificados, detalles, ligaDatos, noticias, pronos, cuentas, consumo, ms: Date.now() - t0 };
+  // Después del consumo, que es una de las dos incidencias que se avisan por correo.
+  const incidencias = await avisarIncidencias(base).catch((e): ResultadoIncidencias => ({ enviadas: 0, a: 0, error: e instanceof Error ? e.message : String(e) }));
+  return { modo, ligas, calificados, detalles, ligaDatos, noticias, pronos, cuentas, consumo, incidencias, ms: Date.now() - t0 };
 }

@@ -13,7 +13,6 @@ import { useState } from "react";
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
-import { Medidor } from "@/admin/Medidor";
 import { textoDia } from "@/liga/fechas";
 import { useSesion } from "@/sesion/Sesion";
 import { color, fuente, radio } from "@/tema";
@@ -148,7 +147,6 @@ function Ajustes({ y, alSalir }: { y: DatosYo; alSalir: () => void }) {
 
       <Text style={e.rotulo}>{t.yo.cuenta}</Text>
       <Cuenta y={y} alSalir={alSalir} />
-      {a?.es_admin ? (<><Text style={e.rotulo}>{t.yo.administracion}</Text><Medidor /></>) : null}
     </View>
   );
 }
