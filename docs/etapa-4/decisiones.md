@@ -605,3 +605,50 @@ Pendiente:
 - Las piezas con riesgo anotado en el artefacto (antifaz, bigote y lentes de estrella tapan parte de
   la cara; aura y serpentinas casi no se ven en chico) entraron por decisión de Braulio.
 
+## Panel de administración · entrega 2, operación (validada e implementada el 1 de diciembre de 2026)
+
+Artefacto: `23-panel-operacion.html`. Capturas de lo construido: `25-panel-operacion.png`.
+Dos secciones nuevas en el mismo panel: **Salud** y **Partidos**.
+
+| Tema | Decisión |
+|---|---|
+| Variante | **A · Tablero de salud**, con las incidencias de la C como franja arriba |
+| Marcador corregido | Queda **fijado**: la ingesta no lo toca hasta soltarlo desde el panel |
+| ¿Avisa a la gente? | Silencioso mientras no existan las notificaciones; después, solo a quien se le movieron los puntos |
+| «Correr ahora» | Una por liga cada 5 minutos |
+| Correos | Solo dos incidencias: liga sin ingesta buena en 30 min con partidos en juego, y cupo arriba del 85 % |
+| Medidor | Sale de «Yo»: queda solo en el panel |
+
+Cómo está hecho (migración 026):
+- **Salud**: la franja de incidencias con su arreglo a un clic; el cupo de futbol y de NFL (el mismo
+  cálculo de antes, `medir`); Pronos, noticias, retos, logros y cuentas por borrar; y las seis ligas
+  con su última corrida, su error si falló y «Correr ahora».
+- **Incidencias** (`incidencias()`, calculadas al momento): liga sin ingesta buena en 30 min con
+  partidos en juego, tres corridas seguidas con error, cupo arriba del 85 %, partido en juego hace
+  más de 4 h, partido a más de 10 días del resto de su jornada (un aplazado sin fijar) y Pronos sin
+  línea en un partido que empieza en 6 h. La primera ya encontró tres aplazados reales.
+- **Partidos**: liga y jornada, la lista y el detalle a la derecha con lo que afecta (marcadores y
+  elecciones de Último en pie) y su historial de cambios a mano.
+- **Corregir** fija el marcador, vuelve a calificar toda su jornada (puntos, tablas, Último en pie)
+  y valida el rango de la liga y los penales. **Mover** fija el partido en otra jornada de su
+  temporada, lleva con él las elecciones de Último en pie, ajusta las ventanas y recalifica las dos
+  jornadas. Las dos cosas se pueden soltar.
+- **El candado** está en `ingesta_liga`: con `marcador_fijado` no reescribe estatus, goles, penales,
+  minuto ni la calificación.
+- **Correr ahora**: la base da el permiso (rol, segundo factor y el tope de 5 minutos) y lo anota;
+  la corrida la hace el servidor del panel con la llave secreta, que el navegador no ve.
+- **Correo de incidencias** (`packages/ingesta/src/incidencias.ts`): al final de cada pasada de la
+  ingesta, por Resend, una vez cada 6 horas como mucho por incidencia. **Necesita en Vercel
+  `RESEND_API_KEY` y `CORREO_REMITENTE`**; sin ellas no se manda nada y no se marca nada como
+  avisado.
+
+Probado: las reglas en la base dentro de una transacción que se deshizo (rango, motivo corto,
+candado contra la ingesta, soltar dos veces, mover a otra temporada, el tope de 5 minutos) y el panel
+en el navegador: Salud con sus incidencias, «Correr ahora» de la NFL de verdad (y el tope al segundo
+intento), corregir, soltar, mover y soltar la jornada de Athletic – Espanyol, a 1280 y 390 px sin
+desborde ni errores. El partido quedó como estaba (0–1, jornada 13) y se borró la auditoría de la
+prueba.
+
+Pendiente: el correo necesita las dos variables de arriba y un remitente verificado en Resend; la
+entrega 3 del panel (contenido y moneda).
+

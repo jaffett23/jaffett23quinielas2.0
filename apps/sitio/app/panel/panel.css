@@ -45,6 +45,7 @@
 .aviso.mal { background: var(--rojo-fondo); color: var(--rojo); }
 .dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 440px); gap: 18px; align-items: start; }
 .caja { background: #fff; border: 1px solid var(--linea); border-radius: 16px; overflow: hidden; }
+.caja:has(> table.lista) { overflow-x: auto; position: relative; }
 .caja.relleno { padding: 16px; }
 .pestanas { display: flex; gap: 6px; margin-bottom: 12px; }
 .pestanas a { padding: 7px 14px; border-radius: 99px; text-decoration: none; font-weight: 600; background: var(--velo); min-height: 36px; display: inline-flex; align-items: center; }

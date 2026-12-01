@@ -76,7 +76,7 @@ export default async function Salud({ searchParams }: { searchParams: Promise<{ 
                   {mal ? <><br /><span className="tenue" style={{ color: "var(--rojo)" }}>{l.ultima!.error}</span><br /><span className="tenue">Última buena: {haceMin(l.ultima_buena)}</span></> : null}</td>
                 <td className="ocultable tenue">{l.corridas_24h} corridas{l.fallas_24h ? `, ${l.fallas_24h} fallas` : ""}</td>
                 <td className="ocultable tenue">{l.en_juego ? `${l.en_juego} en juego` : l.proximo ? `Sigue ${cuando(l.proximo)}` : "—"}</td>
-                <td style={{ minWidth: 190 }}>
+                <td style={{ minWidth: 150 }}>
                   <Accion titulo="Correr ahora" accion={correrIngesta} volver="/panel/salud" campos={{ liga: l.clave }} confirmar={`Correr ${l.nombre}`} nota="Pide el calendario y los marcadores de esta liga y los aplica. Gasta del mismo cupo diario. Una vez cada 5 minutos." />
                 </td>
               </tr>
