@@ -1,0 +1,853 @@
+<title>Avisos de Jaffett23</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Layout: un conmutador de estado arriba y tres teléfonos lado a lado: los avisos
+   resueltos de tres formas. En el teléfono las columnas se apilan. Un solo tema a propósito:
+   el producto es Light Mode sobre blanco puro (docs/etapa-3/decisiones.md). */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78;
+  --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --fondo: #FFFFFF; --azul: #1F86EA; --hielo: #5CB0FF;
+  --lima: #D8FF5E; --lima-tinta: #24330A;
+  --rojo: #E5484D; --verde: #18A058;
+  --linea: rgba(20, 10, 40, .10); --velo: rgba(20, 10, 40, .06);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vidrio: linear-gradient(140deg, rgba(255,255,255,.82), rgba(255,255,255,.52));
+  --vidrio-sombra: 0 10px 30px -14px rgba(40,20,70,.22), 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 .5px rgba(20,10,40,.07);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--fondo); color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pagina { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+h1 b { color: var(--magenta); }
+.entrada { color: var(--tinta-2); max-width: 62ch; margin: 0; }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.indice a { display: inline-block; padding: 7px 14px; border-radius: 99px; background: var(--velo); color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+.indice a:hover { background: color-mix(in srgb, var(--magenta) 12%, white); color: var(--magenta-tinta); }
+
+.seccion { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--linea); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -.025em; line-height: 1.05; margin: 0 0 8px; }
+.seccion > p { color: var(--tinta-2); max-width: 66ch; margin: 0 0 22px; }
+.conmutador { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--velo); margin: 0 0 26px; }
+.conmutador button { border: 0; background: none; padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--tinta-2); }
+.conmutador button[aria-pressed="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 1000px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+.var { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.var-cab { display: flex; align-items: baseline; gap: 10px; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 20px; letter-spacing: -.015em; margin: 0; }
+.var-idea { margin: 2px 0 0; color: var(--tinta-2); font-size: 14px; min-height: 3em; }
+.notas { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--tinta-2); max-width: 340px; margin-inline: auto; width: 100%; }
+.notas li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; }
+.notas li::before { content: "+"; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo); }
+
+/* ── El teléfono ─────────────────────────────────────────────────────────── */
+.tel { position: relative; width: 100%; max-width: 340px; height: 700px; margin: 0 auto; border-radius: 44px; background: #fff; border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30,10,40,.28); overflow: hidden; isolation: isolate; display: flex; flex-direction: column; font-size: 13px; line-height: 1.3; }
+.tel::before, .tel::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(50px); pointer-events: none; }
+.tel::before { width: 240px; height: 240px; left: -80px; top: 40px; background: rgba(239,48,147,.26); }
+.tel::after { width: 270px; height: 270px; right: -100px; bottom: 90px; background: rgba(92,176,255,.32); }
+.pant { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 12px 14px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none; }
+.pant::-webkit-scrollbar { display: none; }
+.vidrio { background: var(--vidrio); border: 1px solid rgba(255,255,255,.9); border-radius: 22px; box-shadow: var(--vidrio-sombra); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); }
+.num { font-family: var(--titulo); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.tenue { color: var(--tinta-2); }
+
+
+/* Barra inferior */
+.nav { flex: none; margin: 0 8px 10px; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 7px 4px 6px; border-radius: 28px; }
+.pest { display: grid; justify-items: center; gap: 2px; font-size: 9.5px; font-weight: 600; color: var(--tinta-2); }
+.pest svg { width: 22px; height: 22px; }
+.pest.centro { margin-top: -24px; }
+.sello { width: 48px; height: 48px; border-radius: 50%; background: var(--magenta); color: #fff; display: grid; place-items: center; font-family: var(--titulo); font-weight: 800; font-size: 21px; letter-spacing: -.05em; box-shadow: 0 10px 18px -8px rgba(239,48,147,.7); }
+
+.decide { margin-top: 64px; padding: 24px; border-radius: 24px; background: var(--velo); }
+.decide h2 { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; margin: 0 0 10px; }
+.decide ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 70ch; }
+.decide p { margin: 14px 0 0; color: var(--tinta-2); font-size: 13.5px; max-width: 70ch; }
+
+/* ── En vivo ────────────────────────────────────────────────────────────── */
+.pant > * { flex: none; }
+.pest.activa { color: var(--azul); }
+.estados { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; padding: 10px 0; margin: 0 0 16px; background: color-mix(in srgb, var(--fondo) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.estados .conmutador { margin: 0; max-width: 100%; overflow-x: auto; }
+.estados .conmutador button { white-space: nowrap; }
+.sello-d { display: inline-block; padding: 2px 9px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-size: 11.5px; font-weight: 700; vertical-align: 2px; margin-left: 8px; font-family: var(--texto, inherit); letter-spacing: 0; }
+.tabla-w { overflow-x: auto; }
+.aviso-r { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--velo); font-size: 13px; color: var(--tinta-2); max-width: 78ch; }
+.decide h3 { font-family: var(--titulo); font-weight: 700; font-size: 16px; margin: 18px 0 6px; }
+.preg { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; counter-reset: p; }
+.preg > li { counter-increment: p; display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 10px; }
+.preg > li::before { content: counter(p); font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); line-height: 1.1; }
+.preg h3 { margin: 0 0 4px; font-family: var(--titulo); font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
+.preg p { margin: 0 0 6px; font-size: 14px; color: var(--tinta-2); max-width: 72ch; }
+.preg ul { margin: 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; max-width: 72ch; }
+.rec { display: inline-block; padding: 1px 8px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-size: 11.5px; font-weight: 700; margin-left: 4px; white-space: nowrap; }
+.tabla-r { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 560px; }
+.tabla-r th, .tabla-r td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+.tabla-r th { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-2); }
+.tabla-r td:last-child, .tabla-r th:last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* ── «Yo» ────────────────────────────────────────────────────────────────── */
+.y-titulo { font-family: var(--titulo); font-weight: 800; font-size: 24px; letter-spacing: -.03em; margin: 0 4px; }
+.y-rot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 6px; font-weight: 700; font-size: 12px; }
+.y-rot span { font-weight: 400; font-size: 11px; color: var(--tinta-2); }
+.y-tenue { color: var(--tinta-2); font-size: 11.5px; }
+.y-saldo { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px 5px 8px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-family: var(--titulo); font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.y-saldo small { font-family: var(--texto); font-weight: 700; font-size: 10.5px; }
+.y-coin { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px 5px 8px; border-radius: 99px; background: var(--velo); color: var(--tinta-3); font-weight: 700; font-size: 11px; white-space: nowrap; }
+.y-boton { border: 0; border-radius: 99px; min-height: 40px; padding: 0 18px; font-weight: 700; font-size: 13px; background: var(--magenta); color: #fff; }
+.y-boton.oscuro { background: var(--tinta); } .y-boton.claro { background: #fff; color: var(--tinta); box-shadow: 0 0 0 1px var(--linea) inset; }
+.y-boton { white-space: nowrap; }
+.y-boton.chico { min-height: 32px; padding: 0 12px; font-size: 12px; }
+.y-boton[disabled] { background: var(--velo); color: var(--tinta-3); cursor: default; box-shadow: none; }
+.y-blob svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* A · el personaje */
+.y-escena { position: relative; padding: 14px 14px 16px; display: grid; justify-items: center; gap: 6px; text-align: center; }
+.y-escena .y-blob { width: 168px; height: 168px; }
+.y-escena.chica .y-blob { width: 124px; height: 124px; }
+.y-usuario { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; line-height: 1.05; margin: 0; }
+.y-escena-pie { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 4px; }
+.y-losas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.y-losa { padding: 11px 12px; border-radius: 18px; display: grid; gap: 1px; }
+.y-losa b { font-family: var(--titulo); font-weight: 800; font-size: 24px; letter-spacing: -.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.y-losa span { font-size: 11px; color: var(--tinta-2); }
+.y-losa i { font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--magenta-tinta); }
+
+/* filas y listas (las tres) */
+.y-lista { padding: 2px 4px; border-radius: 20px; }
+.y-fila { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px; width: 100%; border: 0; background: none; text-align: left; font-size: 13px; }
+.y-fila + .y-fila { border-top: 1px solid var(--linea); }
+.y-fila .y-ico { flex: none; width: 30px; height: 30px; border-radius: 10px; background: var(--velo); display: grid; place-items: center; }
+.y-fila .y-ico svg { width: 17px; height: 17px; }
+.y-fila .y-med { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.y-fila .y-med b { font-weight: 700; } .y-fila .y-med span { font-size: 11px; color: var(--tinta-2); overflow-wrap: anywhere; }
+.y-fila .y-val { flex: none; font-weight: 700; font-size: 12px; color: var(--tinta-2); font-variant-numeric: tabular-nums; text-align: right; }
+.y-fila .y-flecha { flex: none; color: var(--tinta-3); font-weight: 700; }
+.y-fila.peligro .y-med b { color: #B42318; }
+.y-interr { flex: none; width: 38px; height: 22px; border-radius: 99px; background: #D5D1DB; position: relative; border: 0; padding: 0; }
+.y-interr::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .18s; }
+.y-interr[aria-checked="true"] { background: var(--verde); } .y-interr[aria-checked="true"]::after { transform: translateX(16px); }
+@media (prefers-reduced-motion: reduce) { .y-interr::after { transition: none; } }
+.y-seg { display: inline-flex; padding: 3px; border-radius: 99px; background: var(--velo); flex: none; }
+.y-seg span { padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700; color: var(--tinta-2); }
+.y-seg span.si { background: #fff; color: var(--tinta); box-shadow: 0 1px 4px rgba(30,10,50,.14); }
+
+/* tienda */
+.y-cats { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; padding: 0 2px; }
+.y-cats span { flex: none; padding: 6px 12px; border-radius: 99px; background: var(--velo); font-weight: 700; font-size: 11.5px; }
+.y-cats span.si { background: var(--tinta); color: #fff; }
+.y-rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.y-art { padding: 10px; border-radius: 18px; display: grid; gap: 6px; justify-items: center; text-align: center; }
+.y-art .y-blob { width: 74px; height: 74px; }
+.y-art b { font-size: 12.5px; } .y-art .y-rareza { font-size: 9.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-3); }
+.y-art.puesto { box-shadow: 0 0 0 2px var(--tinta) inset, var(--vidrio-sombra); }
+.y-precio { display: inline-flex; align-items: center; gap: 3px; font-family: var(--titulo); font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; }
+.y-art-fila { display: flex; align-items: center; gap: 10px; padding: 8px; }
+.y-art-fila + .y-art-fila { border-top: 1px solid var(--linea); }
+.y-art-fila .y-blob { flex: none; width: 52px; height: 52px; }
+.y-art-fila .y-med { flex: 1; min-width: 0; display: grid; gap: 1px; } .y-art-fila .y-med span { font-size: 11px; color: var(--tinta-2); }
+.y-falta { font-size: 10.5px; font-weight: 700; color: #B42318; }
+
+/* B · el tablero */
+.y-cab { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+.y-cab .y-blob { flex: none; width: 54px; height: 54px; }
+.y-cab .y-med { flex: 1; min-width: 0; } .y-cab .y-usuario { font-size: 18px; }
+.y-pest { display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px; border-radius: 99px; background: var(--velo); }
+.y-pest button { border: 0; background: none; padding: 8px 4px; border-radius: 99px; font-weight: 700; font-size: 12.5px; color: var(--tinta-2); }
+.y-pest button[aria-selected="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+.y-liga { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 9px 8px; }
+.y-liga + .y-liga { border-top: 1px solid var(--linea); }
+.y-liga b { font-size: 13px; } .y-liga .y-puesto { font-size: 11px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.y-liga .y-pts { font-family: var(--titulo); font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
+.y-barrita { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: var(--velo); overflow: hidden; }
+.y-barrita i { display: block; height: 100%; border-radius: 3px; background: var(--magenta); }
+.y-tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.y-tres .y-losa { padding: 9px 8px; text-align: center; } .y-tres .y-losa b { font-size: 20px; }
+.y-duelo { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 18px; background: #14122B; color: #fff; }
+.y-duelo b { font-family: var(--titulo); font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; } .y-duelo span { flex: 1; font-size: 12px; color: rgba(255,255,255,.8); }
+.y-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.y-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 99px; background: #fff; box-shadow: 0 0 0 1px var(--linea) inset; font-weight: 700; font-size: 11.5px; }
+.y-mov { display: flex; align-items: baseline; gap: 8px; padding: 8px; font-size: 12.5px; }
+.y-mov + .y-mov { border-top: 1px solid var(--linea); }
+.y-mov span { flex: 1; min-width: 0; } .y-mov small { color: var(--tinta-2); font-size: 10.5px; display: block; }
+.y-mov b { font-family: var(--titulo); font-weight: 800; font-variant-numeric: tabular-nums; } .y-mov b.mas { color: #0E6B39; } .y-mov b.menos { color: var(--tinta-2); }
+
+/* C · la lista y sus hojas */
+.y-grupo { display: grid; gap: 6px; }
+.y-cortina { position: absolute; inset: 0; z-index: 3; background: rgba(12,11,18,.38); display: flex; align-items: flex-end; }
+.y-hoja { width: 100%; max-height: 78%; overflow-y: auto; scrollbar-width: none; margin: 0 8px 10px; padding: 8px 12px 14px; border-radius: 28px; background: #fff; box-shadow: 0 -10px 40px rgba(20,10,40,.25); display: grid; gap: 10px; }
+.y-hoja::before { content: ""; justify-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D5D1DB; }
+.y-hoja h4 { margin: 0; font-family: var(--titulo); font-weight: 800; font-size: 18px; letter-spacing: -.02em; }
+.y-hoja .y-escena { padding: 0; } .y-hoja .y-escena .y-blob { width: 104px; height: 104px; }
+.y-carril { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 2px 12px; }
+.y-carril .y-art { flex: none; width: 136px; background: #fff; box-shadow: 0 0 0 1px var(--linea) inset; }
+.y-carril .y-art.puesto { box-shadow: 0 0 0 2px var(--tinta) inset; }
+.y-vacio { padding: 16px 14px; border-radius: 18px; background: var(--velo); display: grid; gap: 8px; font-size: 12.5px; color: var(--tinta-2); }
+.y-vacio b { color: var(--tinta); font-size: 13.5px; }
+.y-vacio ul { margin: 0; padding-left: 16px; display: grid; gap: 3px; }
+.y-admin { padding: 10px 12px; border-radius: 18px; border: 1px dashed #BDB8C6; display: grid; gap: 6px; }
+.y-admin .y-barrita i { background: var(--azul); }
+.y-cuadro { overflow-x: auto; }
+.y-cuadro table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 13.5px; }
+.y-cuadro th, .y-cuadro td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+.y-cuadro th { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-2); }
+@keyframes y-gel { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.025, .975); } }
+.y-blob .gel { transform-origin: 60px 100px; animation: y-gel var(--t, 2.8s) ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .y-blob .gel { animation: none; } }
+
+/* ── Reportar y bloquear ─────────────────────────────────────────────────── */
+.r-cab { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 14px; }
+.r-cab .r-med { flex: 1; min-width: 0; }
+.r-cab h4 { margin: 0; font-family: var(--titulo); font-weight: 800; font-size: 19px; letter-spacing: -.02em; line-height: 1.05; }
+.r-cab small { font-size: 11px; color: var(--tinta-2); }
+.r-mas { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--velo); display: grid; place-items: center; padding: 0; }
+.r-mas svg { width: 16px; height: 16px; }
+.r-mas.chico { width: 32px; height: 32px; background: transparent; }
+.r-mas[aria-expanded="true"] { background: var(--tinta); } .r-mas[aria-expanded="true"] circle { fill: #fff; }
+.r-rot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 2px 6px 0; font-weight: 700; font-size: 12px; }
+.r-rot span { font-weight: 400; font-size: 11px; color: var(--tinta-2); }
+.r-tabla { padding: 2px 4px; border-radius: 20px; }
+.r-fila { position: relative; display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 6px 6px 6px 8px; width: 100%; border: 0; background: none; text-align: left; font-size: 13px; border-radius: 14px; }
+.r-fila + .r-fila { border-top: 1px solid var(--linea); border-radius: 0; }
+.r-fila .r-pos { flex: none; width: 18px; font-weight: 700; font-size: 12px; color: var(--tinta-3); font-variant-numeric: tabular-nums; text-align: center; }
+.r-fila .y-blob { flex: none; width: 34px; height: 34px; }
+.r-fila .r-nom { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.r-fila .r-nom b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r-fila .r-nom span { font-size: 10.5px; color: var(--tinta-2); }
+.r-fila .r-pts { flex: none; font-family: var(--titulo); font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; min-width: 28px; text-align: right; }
+.r-fila.yo { background: color-mix(in srgb, var(--lima) 55%, transparent); border-radius: 14px; }
+.r-fila.yo + .r-fila { border-top-color: transparent; }
+.r-fila.tocada { background: var(--velo); }
+.r-fila.alzada { z-index: 4; background: #fff; border-radius: 16px; box-shadow: 0 18px 40px -12px rgba(20,10,40,.45); transform: scale(1.03); }
+.r-fila.bloq .r-nom b { color: var(--tinta-3); font-weight: 600; }
+.r-hueco { flex: none; width: 34px; height: 34px; border-radius: 50%; background: repeating-linear-gradient(135deg, #E6E3EA 0 4px, #F1EFF3 4px 8px); display: grid; place-items: center; }
+.r-hueco svg { width: 14px; height: 14px; }
+.r-ia { font-size: 9.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--azul); }
+.r-pista { display: flex; align-items: center; gap: 7px; padding: 8px 10px; border-radius: 14px; background: var(--velo); font-size: 11.5px; color: var(--tinta-2); }
+.r-pista svg { flex: none; width: 16px; height: 16px; }
+.r-partidos { display: grid; gap: 6px; }
+.r-partido { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 18px; font-size: 12px; font-weight: 700; }
+.r-partido span:last-child { text-align: right; }
+.r-partido i { font-style: normal; font-family: var(--titulo); font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
+
+/* hojas, menús y diálogos dentro del teléfono */
+.r-cortina { position: absolute; inset: 0; z-index: 3; background: rgba(12,11,18,.38); display: flex; align-items: flex-end; }
+.r-cortina.borrosa { background: rgba(240,238,245,.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); align-items: stretch; }
+.r-cortina.centro { align-items: center; justify-content: center; padding: 18px; }
+.r-hoja { width: 100%; max-height: 86%; overflow-y: auto; scrollbar-width: none; margin: 0 8px 10px; padding: 8px 14px 14px; border-radius: 28px; background: #fff; box-shadow: 0 -10px 40px rgba(20,10,40,.25); display: grid; gap: 10px; }
+.r-hoja::before { content: ""; justify-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D5D1DB; }
+.r-hoja h4, .r-dialogo h4 { margin: 0; font-family: var(--titulo); font-weight: 800; font-size: 18px; letter-spacing: -.02em; line-height: 1.1; }
+.r-quien { display: flex; align-items: center; gap: 10px; }
+.r-quien .y-blob { flex: none; width: 38px; height: 38px; }
+.r-ficha { display: grid; justify-items: center; text-align: center; gap: 4px; padding-top: 2px; }
+.r-ficha .y-blob { width: 112px; height: 112px; }
+.r-ficha h4 { font-size: 22px; }
+.r-datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.r-datos div { padding: 8px 6px; border-radius: 14px; background: var(--velo); text-align: center; display: grid; gap: 1px; }
+.r-datos b { font-family: var(--titulo); font-weight: 800; font-size: 17px; font-variant-numeric: tabular-nums; }
+.r-datos span { font-size: 10px; color: var(--tinta-2); }
+.r-botones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.r-boton { border: 0; border-radius: 99px; min-height: 44px; padding: 0 16px; font-weight: 700; font-size: 13px; background: var(--tinta); color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.r-boton.claro { background: #fff; color: var(--tinta); box-shadow: 0 0 0 1px var(--linea) inset; }
+.r-boton.rojo { background: #D92D20; }
+.r-boton.rojo-claro { background: #FDE7E8; color: #B42318; }
+.r-boton[disabled] { background: var(--velo); color: var(--tinta-3); box-shadow: none; cursor: default; }
+.r-boton svg { width: 15px; height: 15px; }
+.r-acciones { border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--linea) inset; overflow: hidden; }
+.r-accion { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px 14px; border: 0; background: none; text-align: left; font-weight: 700; font-size: 13.5px; }
+.r-accion + .r-accion { border-top: 1px solid var(--linea); }
+.r-accion svg { flex: none; width: 18px; height: 18px; }
+.r-accion .r-med { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.r-accion .r-med span { font-weight: 400; font-size: 11px; color: var(--tinta-2); }
+.r-accion.rojo { color: #B42318; }
+.r-accion[aria-disabled="true"] { color: var(--tinta-3); cursor: default; }
+.r-menu { position: absolute; left: 14px; right: 60px; z-index: 5; border-radius: 16px; background: rgba(255,255,255,.96); box-shadow: 0 20px 50px -10px rgba(20,10,40,.4), 0 0 0 .5px rgba(20,10,40,.1); overflow: hidden; }
+.r-menu .r-accion { min-height: 44px; font-size: 13px; justify-content: space-between; flex-direction: row-reverse; }
+.r-menu .r-accion .r-med { text-align: left; }
+.r-menu-cab { padding: 9px 14px; font-size: 11px; color: var(--tinta-2); border-bottom: 1px solid var(--linea); }
+.r-motivos { display: grid; gap: 6px; }
+.r-motivo { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 7px 12px; border-radius: 14px; border: 1px solid var(--linea); background: #fff; width: 100%; text-align: left; font-weight: 600; font-size: 13px; }
+.r-motivo[aria-checked="true"] { border-color: var(--tinta); background: #F4F2F8; }
+.r-motivo .r-med { flex: 1; display: grid; gap: 1px; } .r-motivo .r-med span { font-weight: 400; font-size: 10.5px; color: var(--tinta-2); }
+.r-radio { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--tinta-3); display: grid; place-items: center; }
+.r-motivo[aria-checked="true"] .r-radio { border-color: var(--tinta); }
+.r-motivo[aria-checked="true"] .r-radio::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--tinta); }
+.r-etq { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 800; color: var(--tinta-3); }
+.r-campo { width: 100%; min-height: 70px; border-radius: 14px; border: 1px solid var(--linea); padding: 10px 12px; font: inherit; font-size: 13px; resize: none; }
+.r-cuenta { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--tinta-2); }
+.r-nota { margin: 0; font-size: 11.5px; color: var(--tinta-2); line-height: 1.45; }
+.r-nota b { color: var(--tinta); }
+.r-hecho { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 4px 0; }
+.r-hecho .r-sello { width: 52px; height: 52px; border-radius: 50%; background: var(--lima); display: grid; place-items: center; }
+.r-hecho .r-sello svg { width: 24px; height: 24px; }
+.r-pasos { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 12px; color: var(--tinta-2); text-align: left; }
+.r-pasos li { display: grid; grid-template-columns: 20px 1fr; gap: 8px; align-items: start; }
+.r-pasos li i { width: 20px; height: 20px; border-radius: 50%; background: var(--velo); display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 10.5px; color: var(--tinta); }
+.r-estado { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 14px; background: #FCEFCB; color: #7A5200; font-size: 12px; font-weight: 600; }
+.r-estado svg { flex: none; width: 16px; height: 16px; }
+.r-dialogo { width: 100%; padding: 18px 16px 14px; border-radius: 26px; background: #fff; box-shadow: 0 24px 60px -16px rgba(20,10,40,.45); display: grid; gap: 12px; }
+.r-dialogo ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 12px; color: var(--tinta-2); }
+.r-dialogo li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; }
+.r-dialogo li svg { width: 16px; height: 16px; margin-top: 1px; }
+.r-yo-fila { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px; }
+.r-yo-fila + .r-yo-fila { border-top: 1px solid var(--linea); }
+.r-yo-fila .r-med { flex: 1; min-width: 0; display: grid; gap: 1px; } .r-yo-fila .r-med span { font-size: 10.5px; color: var(--tinta-2); }
+.r-volver { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--tinta-2); padding: 0 4px; }
+.r-volver svg { width: 14px; height: 14px; }
+.r-grupos-lista { display: grid; gap: 8px; }
+.r-gtarj { position: relative; display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 20px; width: 100%; border: 0; text-align: left; font-size: 12.5px; }
+.r-gtarj .r-med { flex: 1; min-width: 0; display: grid; gap: 2px; } .r-gtarj .r-med b { font-size: 14px; } .r-gtarj .r-med span { font-size: 11px; color: var(--tinta-2); }
+.r-gtarj .r-insig { flex: none; width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; font-family: var(--titulo); font-weight: 800; color: #fff; font-size: 14px; }
+.r-gtarj.alzada { z-index: 4; background: #fff; box-shadow: 0 18px 40px -12px rgba(20,10,40,.45); transform: scale(1.03); }
+.r-chip { display: inline-block; padding: 1px 7px; border-radius: 99px; background: var(--velo); font-size: 10px; font-weight: 700; color: var(--tinta-2); }
+.r-dedo { position: absolute; right: 18px; top: 50%; width: 30px; height: 30px; margin-top: -15px; border-radius: 50%; background: rgba(239,48,147,.25); box-shadow: 0 0 0 6px rgba(239,48,147,.12); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .r-dedo { animation: r-latido 1.4s ease-in-out infinite; } }
+@keyframes r-latido { 50% { transform: scale(1.25); opacity: .6; } }
+.r-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.estados { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; padding: 10px 0; margin: 0 0 16px; background: color-mix(in srgb, var(--fondo) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--fondo); }
+.estados .conmutador { margin: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.estados .conmutador button { white-space: nowrap; }
+.var-idea { min-height: 4.6em; }
+@media (max-width: 1000px) { .var-idea { min-height: 0; } }
+.estado-desc { margin: 8px 2px 0; font-size: 13.5px; color: var(--tinta-2); max-width: 80ch; min-height: 2.6em; }
+.pest.activa { color: var(--azul); }
+.pant > * { flex: none; }
+.aviso-r { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--velo); font-size: 13px; color: var(--tinta-2); max-width: 78ch; }
+.tabla-w { overflow-x: auto; }
+.tabla-r td:last-child, .tabla-r th:last-child { text-align: left; white-space: normal; }
+.tabla-r code { font-size: 12px; background: var(--velo); padding: 1px 5px; border-radius: 6px; }
+.flujo { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.flujo div { padding: 14px 16px; border-radius: 18px; background: var(--velo); font-size: 13.5px; color: var(--tinta-2); }
+.flujo h3 { margin: 0 0 6px; font-family: var(--titulo); font-weight: 700; font-size: 16px; color: var(--tinta); }
+.flujo ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+/* ── Amigos ──────────────────────────────────────────────────────────────── */
+.pest { position: relative; }
+.a-punto { position: absolute; top: -2px; right: calc(50% - 16px); width: 9px; height: 9px; border-radius: 50%; background: var(--magenta); box-shadow: 0 0 0 2px #fff; }
+.a-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 3px; border-radius: 99px; background: var(--velo); }
+.a-seg span, .a-seg button { border: 0; background: none; min-height: 34px; display: grid; place-items: center; border-radius: 99px; font-weight: 700; font-size: 12px; color: var(--tinta-2); position: relative; }
+.a-seg .on { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(20,10,40,.12); }
+.a-seg i { position: absolute; top: 6px; right: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--magenta); }
+.a-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.a-chips span { flex: none; padding: 6px 11px; border-radius: 99px; font-size: 11.5px; font-weight: 700; background: #fff; box-shadow: 0 0 0 1px var(--linea) inset; color: var(--tinta-2); }
+.a-chips .on { background: var(--tinta); color: #fff; box-shadow: none; }
+.a-franja { display: grid; gap: 8px; padding: 10px; border-radius: 20px; background: #FDEAF4; box-shadow: inset 3px 0 0 var(--magenta); }
+.a-franja .r-quien { gap: 9px; } .a-franja .r-botones { gap: 6px; }
+.a-franja .r-boton { min-height: 44px; flex: 1; font-size: 12.5px; }
+.a-busca { display: flex; gap: 6px; }
+.a-busca input { flex: 1; min-width: 0; min-height: 44px; border-radius: 14px; border: 1px solid var(--linea); padding: 0 12px; font: inherit; font-size: 16px; background: #fff; color: var(--tinta); }
+.a-vacio { display: grid; gap: 8px; justify-items: center; text-align: center; padding: 22px 16px; border-radius: 24px; }
+.a-vacio h4 { margin: 0; font-family: var(--titulo); font-weight: 800; font-size: 18px; letter-spacing: -.02em; }
+.a-vacio p { margin: 0; font-size: 12px; color: var(--tinta-2); line-height: 1.45; }
+.a-tarj { display: grid; gap: 8px; padding: 10px 12px; border-radius: 20px; width: 100%; border: 0; text-align: left; font: inherit; color: inherit; }
+.a-tarj .r-quien .y-blob { width: 40px; height: 40px; }
+.a-cc { display: grid; gap: 4px; }
+.a-cc-barra { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--velo); }
+.a-cc-barra i { display: block; height: 100%; }
+.a-cc-barra .g { background: var(--magenta); } .a-cc-barra .e { background: #CFCBD8; } .a-cc-barra .p { background: var(--tinta); }
+.a-cc-ley { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.a-cc-ley .g { color: var(--magenta-tinta); } .a-cc-ley .e { color: var(--tinta-2); font-weight: 600; }
+.a-racha { display: flex; gap: 4px; }
+.a-racha span { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; font-size: 10px; font-weight: 800; background: var(--velo); color: var(--tinta-2); }
+.a-racha .g { background: var(--lima); color: var(--lima-tinta); } .a-racha .p { background: var(--tinta); color: #fff; }
+.a-link { border: 0; background: none; min-height: 44px; padding: 0 8px; font-weight: 700; font-size: 12px; color: var(--tinta-2); text-decoration: underline; text-underline-offset: 3px; }
+.a-link.rojo { color: #B42318; }
+.a-pie { display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; }
+.a-mini { min-height: 44px !important; padding: 0 12px !important; font-size: 12px !important; flex: none; }
+.a-ok { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #0E6B39; }
+.r-fila .a-mini { margin-left: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ── Notificaciones ─────────────────────────────────────────────────────── */
+/* La pantalla de bloqueo: un fondo oscuro de sistema con las tarjetas de iOS encima. */
+.bloq { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; padding: 18px 12px 16px; color: #fff;
+  background: radial-gradient(120% 80% at 20% 0%, #5A2A6E 0%, transparent 60%), radial-gradient(120% 90% at 100% 100%, #1D4C8F 0%, transparent 60%), #14102A; }
+.bloq-hora { text-align: center; margin-top: 14px; }
+.bloq-hora .dia { font-size: 13px; font-weight: 600; opacity: .85; }
+.bloq-hora .hh { font-family: var(--titulo); font-weight: 700; font-size: 60px; line-height: 1; letter-spacing: -.03em; }
+.bloq-lista { margin-top: auto; display: grid; gap: 7px; }
+.bloq-rot { font-size: 11px; font-weight: 600; opacity: .7; padding: 0 6px; display: flex; justify-content: space-between; }
+.noti { position: relative; border-radius: 18px; padding: 9px 11px 10px; background: rgba(245, 243, 250, .78); color: #0C0B12; -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); box-shadow: 0 1px 0 rgba(255,255,255,.4) inset; }
+.noti-cab { display: flex; align-items: center; gap: 6px; font-size: 10.5px; color: #4F4B5C; }
+.noti-cab b { font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+.noti-cab .cuando { margin-left: auto; }
+.icono-app { width: 18px; height: 18px; border-radius: 5px; background: var(--magenta); color: #fff; display: grid; place-items: center; font-family: var(--titulo); font-weight: 800; font-size: 9.5px; letter-spacing: -.04em; flex: none; }
+.noti-t { font-weight: 700; font-size: 13px; margin-top: 3px; }
+.noti-c { font-size: 12.5px; line-height: 1.3; margin-top: 1px; }
+.noti.urgente .noti-t::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--magenta); margin-right: 6px; vertical-align: 1px; }
+.noti.pila { margin-bottom: 9px; }
+.noti.pila::after, .noti.pila::before { content: ""; position: absolute; left: 10px; right: 10px; bottom: -5px; height: 8px; border-radius: 0 0 14px 14px; background: rgba(245,243,250,.5); z-index: -1; }
+.noti.pila::before { left: 18px; right: 18px; bottom: -9px; background: rgba(245,243,250,.3); }
+.bloq-nota { margin-top: 8px; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.1); font-size: 11.5px; line-height: 1.35; color: rgba(255,255,255,.88); }
+.bloq-nota b { color: #fff; }
+
+/* Dentro de la app */
+.home-cab { display: flex; align-items: center; gap: 10px; padding: 2px 4px 4px; }
+.home-cab h4 { margin: 0; font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; flex: 1; }
+.campana { position: relative; width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; }
+.campana svg { width: 20px; height: 20px; }
+.campana .n { position: absolute; top: 2px; right: 2px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: var(--magenta); color: #fff; font-size: 10px; font-weight: 700; display: grid; place-items: center; }
+.liga-c { padding: 12px 14px; display: grid; gap: 3px; }
+.liga-c .nom { font-family: var(--titulo); font-weight: 700; font-size: 15px; }
+.chip-t { display: inline-block; padding: 2px 8px; border-radius: 99px; background: color-mix(in srgb, var(--magenta) 12%, white); color: var(--magenta-tinta); font-size: 11px; font-weight: 700; }
+.punto-pest { position: absolute; top: -2px; right: 50%; margin-right: -16px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 8px; background: var(--magenta); color: #fff; font-size: 9px; font-weight: 700; display: grid; place-items: center; }
+.pest { position: relative; }
+
+/* La hoja de abajo */
+.velo-h { position: absolute; inset: 0; z-index: 3; background: rgba(12, 11, 18, .38); display: flex; flex-direction: column; justify-content: flex-end; padding: 8px; }
+.hoja-n { background: #fff; border-radius: 26px; padding: 8px 16px 16px; display: grid; gap: 10px; max-height: 92%; overflow-y: auto; scrollbar-width: none; }
+.hoja-n .asa { width: 36px; height: 4px; border-radius: 2px; background: #DDD9E3; margin: 0 auto 4px; }
+.hoja-n h4 { margin: 0; font-family: var(--titulo); font-weight: 800; font-size: 19px; letter-spacing: -.02em; line-height: 1.1; }
+.hoja-n p { margin: 0; font-size: 12.5px; color: var(--tinta-2); }
+.lleg { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.lleg li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 9px; align-items: center; font-size: 12.5px; }
+.lleg .ic { width: 30px; height: 30px; border-radius: 10px; background: var(--velo); display: grid; place-items: center; }
+.lleg .ic svg { width: 16px; height: 16px; }
+.lleg b { display: block; font-size: 13px; }
+.tecla { border: 0; border-radius: 14px; min-height: 44px; padding: 0 14px; font-weight: 700; font-size: 14px; background: var(--tinta); color: #fff; }
+.tecla.clara { background: var(--velo); color: var(--tinta); }
+.tecla.texto { background: none; color: var(--tinta-2); }
+.dialogo { position: absolute; inset: 0; z-index: 4; background: rgba(12,11,18,.42); display: grid; place-items: center; padding: 30px; }
+.dialogo > div { width: 100%; max-width: 250px; border-radius: 16px; background: rgba(242, 241, 246, .96); text-align: center; overflow: hidden; }
+.dialogo .cuerpo { padding: 16px 14px 12px; }
+.dialogo b { display: block; font-size: 14px; margin-bottom: 4px; }
+.dialogo p { margin: 0; font-size: 12px; color: #3E3A4A; }
+.dialogo .botones { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(60,60,67,.25); }
+.dialogo button { border: 0; background: none; min-height: 44px; color: #0A66E0; font-size: 14px; }
+.dialogo button + button { border-left: 1px solid rgba(60,60,67,.25); font-weight: 700; }
+.brindis { position: absolute; left: 12px; right: 12px; bottom: 86px; z-index: 5; padding: 10px 12px; border-radius: 14px; background: var(--tinta); color: #fff; font-size: 12.5px; text-align: center; }
+
+/* Bandeja (B) */
+.band { list-style: none; margin: 0; padding: 0; display: grid; }
+.band li + li { border-top: 1px solid var(--linea); }
+.band button { width: 100%; display: grid; grid-template-columns: 9px minmax(0, 1fr) auto; gap: 9px; align-items: start; text-align: left; border: 0; background: none; padding: 9px 2px; min-height: 44px; }
+.band .pto { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; background: var(--magenta); }
+.band .leido .pto { background: transparent; }
+.band .t { font-weight: 700; font-size: 12.5px; }
+.band .leido .t { font-weight: 600; color: var(--tinta-2); }
+.band .c { font-size: 12px; color: var(--tinta-2); }
+.band .h { font-size: 10.5px; color: var(--tinta-3); white-space: nowrap; }
+.band-dia { font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-3); padding: 8px 0 2px; }
+.etq-tope { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-size: 10px; font-weight: 700; vertical-align: 1px; }
+
+/* Resumen (C) */
+.resumen { padding: 14px; display: grid; gap: 8px; }
+.resumen h5 { margin: 0; font-family: var(--titulo); font-weight: 800; font-size: 16px; }
+.res-fila { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 8px; font-size: 12.5px; padding-top: 7px; border-top: 1px solid var(--linea); }
+.res-fila .k { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-3); padding-top: 2px; }
+
+/* Ajustes */
+.aj { padding: 6px 12px; }
+.aj-f { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 0; min-height: 52px; }
+.aj-f + .aj-f { border-top: 1px solid var(--linea); }
+.aj-f b { display: block; font-size: 13px; }
+.aj-f span { font-size: 11.5px; color: var(--tinta-2); }
+.nuevo { display: inline-block; margin-left: 5px; padding: 0 6px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-size: 9.5px; font-weight: 700; vertical-align: 1px; }
+.sw { position: relative; width: 50px; height: 44px; border: 0; background: none; padding: 0; flex: none; }
+.sw::before { content: ""; position: absolute; left: 2px; top: 8px; width: 46px; height: 28px; border-radius: 14px; background: #CFCBD8; transition: background .18s; }
+.sw::after { content: ""; position: absolute; top: 11px; left: 5px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .18s; }
+.sw[aria-checked="true"]::before { background: var(--tinta); }
+.sw[aria-checked="true"]::after { transform: translateX(18px); }
+@media (prefers-reduced-motion: reduce) { .sw::before, .sw::after { transition: none; } }
+.selec { border: 1px solid var(--linea); border-radius: 10px; padding: 6px 8px; font: inherit; font-size: 12.5px; background: #fff; min-height: 36px; }
+
+/* El día comparado y las familias */
+.dia-t { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 760px; }
+.dia-t th, .dia-t td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--linea); }
+.dia-t thead th { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-2); }
+.dia-t td.h { font-family: var(--titulo); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dia-t .sale { color: var(--tinta); }
+.dia-t .no { color: var(--tinta-3); }
+.dia-t .sale::before { content: "● "; color: var(--magenta); }
+.dia-t tfoot td { font-weight: 700; }
+.toca { margin-top: 18px; padding: 18px 20px; border-radius: 20px; border: 1.5px solid var(--magenta); display: grid; gap: 8px; }
+.toca h3 { margin: 0; font-family: var(--titulo); font-weight: 800; font-size: 19px; }
+.toca ol { margin: 0; padding-left: 20px; display: grid; gap: 7px; font-size: 14px; max-width: 76ch; }
+.toca p { margin: 0; font-size: 13.5px; color: var(--tinta-2); max-width: 76ch; }
+.tec { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.tec > div { padding: 14px 16px; border-radius: 16px; background: var(--velo); }
+.tec h3 { margin: 0 0 6px; font-family: var(--titulo); font-weight: 700; font-size: 16px; }
+.tec p, .tec ul { margin: 0; font-size: 13.5px; color: var(--tinta-2); }
+.tec ul { padding-left: 18px; display: grid; gap: 4px; }
+</style>
+<div class="pagina">
+  <p class="etapa">Etapa 4 · Notificaciones</p>
+  <h1>Lo que te <b>avisa</b> Jaffett23</h1>
+  <p class="entrada">Yo ya tiene cuatro interruptores de avisos y el registro ya pregunta «Recibir notificaciones», pero hoy no sale ninguna. Aquí van tres formas de mandarlas, cómo se ven en la pantalla de bloqueo de un iPhone, un sábado de jornada comparado hora por hora, lo que hace falta para que lleguen y las ocho decisiones que piden. Las personas, los marcadores y las horas son de ejemplo.</p>
+  <ul class="indice">
+    <li><a href="#variantes">Las tres variantes</a></li>
+    <li><a href="#sabado">Un sábado de jornada</a></li>
+    <li><a href="#familias">Las familias</a></li>
+    <li><a href="#tecnica">Cómo llegan</a></li>
+    <li><a href="#existe">Qué existe y qué falta</a></li>
+    <li><a href="#decides">Qué decides</a></li>
+  </ul>
+
+  <section class="seccion" id="variantes" aria-labelledby="t-var">
+    <h2 id="t-var">Cuánto y cómo avisar</h2>
+    <p>Cambia el estado: los tres teléfonos cambian a la vez. Dentro se puede tocar: activar o posponer el permiso, abrir la campana, marcar como leído y mover los interruptores.</p>
+    <div class="estados">
+      <div class="conmutador" role="group" aria-label="Estado">
+        <button type="button" data-estado="permiso">Pedir permiso</button>
+        <button type="button" data-estado="sabado">Sábado de jornada</button>
+        <button type="button" data-estado="social">Amigos y grupos</button>
+        <button type="button" data-estado="uep">Último en pie y correcciones</button>
+        <button type="button" data-estado="app">Dentro de la app</button>
+        <button type="button" data-estado="ajustes">Yo › Ajustes</button>
+      </div>
+      <p class="estado-desc" id="estado-desc" aria-live="polite"></p>
+    </div>
+    <div class="tres">
+      <div class="var"><div><div class="var-cab"><span class="var-letra">A</span><h3 class="var-nombre">Pocas y oportunas</h3></div><p class="var-idea">Solo la notificación del sistema. Como mucho tres al día. Dentro de la app nada más que el número sobre la pestaña. Lo social se junta por hora.</p></div><div class="tel" id="t-a"></div>
+        <ul class="notas"><li>Lo más simple de construir y de entender.</li><li>Tres al día protege el permiso: quien recibe de más lo apaga para siempre.</li><li class="menos">Lo que no cabe en el tope se pierde: la cuarta del día no existe en ningún lado.</li><li class="menos">Si alguien desliza una notificación sin leerla, no hay dónde volver a verla.</li></ul></div>
+      <div class="var"><div><div class="var-cab"><span class="var-letra">B</span><h3 class="var-nombre">Notificación y bandeja</h3></div><p class="var-idea">Lo mismo que A, más una campana en Home con lo de los últimos 30 días, leído y por leer. Lo que el tope no dejó salir queda ahí.</p></div><div class="tel" id="t-b"></div>
+        <ul class="notas"><li>Nada se pierde: el tope decide qué suena, no qué existe.</li><li>Una corrección de marcador o un reto perdido quedan escritos con su porqué.</li><li class="menos">Una campana más que atender: si nunca se vacía, deja de mirarse.</li><li class="menos">Pide guardar cada aviso con su estado de leído.</li></ul></div>
+      <div class="var"><div><div class="var-cab"><span class="var-letra">C</span><h3 class="var-nombre">Un resumen y lo urgente</h3></div><p class="var-idea">Una sola notificación a las 9:00 con lo de ayer y lo de hoy. Aparte, solo lo que no puede esperar: la última llamada antes del cierre y elegir en Último en pie.</p></div><div class="tel" id="t-c"></div>
+        <ul class="notas"><li>La menos invasiva: dos o tres al día como máximo, casi siempre una.</li><li>El resumen dice todo junto: puntos, retos, solicitudes y lo que cierra hoy.</li><li class="menos">Lo social llega tarde: una invitación de las 20:00 se ve al día siguiente.</li><li class="menos">El exacto en vivo pierde su gracia contado doce horas después.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="seccion" id="sabado" aria-labelledby="t-sab">
+    <h2 id="t-sab">Un sábado de jornada, hora por hora</h2>
+    <p>Liga MX y NFL el mismo fin de semana. brau23 tiene la Jornada 17 de Liga MX a medias (cierra con el primer partido, a las 19:00) y le falta llenar la Semana 13 de la NFL (domingo a las 11:00). Lo que llega a su iPhone en cada variante, en la hora de su zona.</p>
+    <div class="tabla-w">
+      <table class="dia-t">
+        <thead><tr><th scope="col">Hora</th><th scope="col">Qué pasa</th><th scope="col">A · Pocas y oportunas</th><th scope="col">B · Notificación y bandeja</th><th scope="col">C · Un resumen y lo urgente</th></tr></thead>
+        <tbody>
+          <tr><td class="h">9:00</td><td>Empieza el día</td><td class="no">Nada</td><td class="no">Nada</td><td class="sale">«Tu día»: ayer 11 puntos en la NFL; hoy cierra Liga MX a las 19:00, te faltan 3</td></tr>
+          <tr><td class="h">11:00</td><td>24 h antes del cierre de la NFL</td><td class="sale">NFL · te faltan 16 partidos, cierra mañana a las 11:00</td><td class="sale">Igual que A</td><td class="no">Ya iba en el resumen</td></tr>
+          <tr><td class="h">13:20</td><td>Memo_Tuzo y laKarla te mandan solicitud</td><td class="sale">Una sola: «2 solicitudes de amistad»</td><td class="sale">Igual que A</td><td class="no">Espera al resumen de mañana</td></tr>
+          <tr><td class="h">18:00</td><td>Una hora antes del cierre de Liga MX</td><td class="sale">Última llamada · te faltan 3, cierra en 1 hora</td><td class="sale">Igual que A</td><td class="sale">Última llamada (urgente)</td></tr>
+          <tr><td class="h">20:48</td><td>Clavas el Toluca 2–1 Pumas</td><td class="no">No sale: ya van 3 hoy</td><td class="no">No suena; queda en la campana</td><td class="no">Va en el resumen de mañana</td></tr>
+          <tr><td class="h">23:05</td><td>Termina la jornada: 14 puntos, le ganas a Pronos</td><td class="no">Fuera de la franja: sale el domingo a las 9:00</td><td class="no">Igual que A, y ya está en la campana</td><td class="no">Va en el resumen de mañana</td></tr>
+        </tbody>
+        <tfoot><tr><td></td><td>Notificaciones que sonaron</td><td>3</td><td>3, y 5 en la campana</td><td>2</td></tr></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section class="seccion" id="familias" aria-labelledby="t-fam">
+    <h2 id="t-fam">Las familias</h2>
+    <p>Qué sale, cuándo y con qué texto. Igual en las tres variantes; lo que cambia es si suena o se junta. Todos los textos siguen el idioma de Yo › Ajustes.</p>
+    <div class="tabla-w">
+      <table class="tabla-r">
+        <thead><tr><th scope="col">Familia</th><th scope="col">Cuándo</th><th scope="col">Ejemplo</th><th scope="col">Interruptor</th></tr></thead>
+        <tbody>
+          <tr><td>Antes del cierre</td><td>24 h y 1 h antes del primer partido del día con algo sin llenar. Solo si falta algo</td><td>«Última llamada · Liga MX» — Te faltan 3 partidos. Cierra en 1 hora.</td><td>Antes del cierre</td></tr>
+          <tr><td>Tu jornada</td><td>Al calificarse el último partido de la jornada</td><td>«Tu jornada · Liga MX J17» — 14 puntos y 2 exactos. Vas 38.º en México. A Pronos le ganaste 14–11.</td><td>Tu jornada</td></tr>
+          <tr><td>Retos de Pronos</td><td>Al resolverse un reto</td><td>«Reto cobrado: +40 Chispas» — Le ganaste a Pronos en la Jornada 17. / «Se te escapó El que él falló» — Pronos sacó 0 en el América–Cruz Azul y no clavaste el 1–1.</td><td>Retos de Pronos</td></tr>
+          <tr><td>Amigos y grupos</td><td>Al momento, juntado por hora</td><td>«2 solicitudes de amistad» — Memo_Tuzo y laKarla. / «Rulo.98 te invitó a Los del Ajusco». / «Memo_Tuzo aceptó tu solicitud». / «Te sacaron de La Oficina» — Motivo: inactivo. Puedes reclamar desde Grupos.</td><td>Tus grupos (pasa a llamarse «Amigos y grupos»)</td></tr>
+          <tr><td>Exacto en vivo</td><td>Al terminar el partido, si el marcador es el tuyo</td><td>«Clavaste el exacto» — Toluca 2–1 Pumas, como pusiste. 3 puntos.</td><td>Hoy no tiene interruptor en Yo (la columna existe)</td></tr>
+          <tr><td>Último en pie</td><td>3 h antes del cierre si no has elegido; al terminar tu partido</td><td>«Elige antes de las 19:00» — Te quedan 2 vidas y no tienes equipo en la Jornada 17. / «Sigues vivo» — El América ganó 2–0. / «Perdiste una vida» — El Toluca empató 1–1. Te queda 1.</td><td>No existe: pide columna nueva</td></tr>
+          <tr><td>Marcador corregido</td><td>Cuando el panel corrige un marcador, solo a quien le cambiaron los puntos</td><td>«Corregimos un marcador» — Cruz Azul–Tigres quedó 1–1 (decía 2–1). Tu Jornada 17 pasa de 14 a 12 puntos.</td><td>Siempre: es una corrección, no una novedad</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="seccion" id="tecnica" aria-labelledby="t-tec">
+    <h2 id="t-tec">Cómo llegan a un teléfono</h2>
+    <p>Lo mismo para las tres variantes.</p>
+    <div class="tec">
+      <div><h3>El envío</h3><p>Por el servicio de push de Expo, que es gratuito y entrega a Apple (APNs) y a Google (FCM). La tarea programada de Vercel, que ya corre cada 5 minutos, calcula al final de cada pasada quién recibe qué, respeta el tope y la franja, anota cada aviso para no repetirlo y lo manda en tandas.</p></div>
+      <div><h3>El permiso</h3><p>iOS deja preguntar una sola vez: si la persona dice que no, solo puede cambiarlo en los Ajustes del teléfono. Por eso primero sale una hoja nuestra que dice qué llega, y el diálogo del sistema solo al tocar «Activar». El interruptor del registro guarda el consentimiento, pero no es el permiso del sistema.</p></div>
+      <div><h3>Dónde no llegan</h3><ul><li>En la web no hay notificaciones en esta entrega.</li><li>Para probarlas hace falta una compilación de EAS en un teléfono de verdad: Expo Go no sirve para notificaciones remotas.</li><li>Un aparato que Apple o Google dan por dado de baja se borra solo al leer la respuesta del envío.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="seccion" id="existe" aria-labelledby="t-ex">
+    <h2 id="t-ex">Qué existe y qué falta</h2>
+    <p>Comprobado contra las migraciones 001 a 029, la app y la tarea programada.</p>
+    <div class="tabla-w">
+      <table class="tabla-r">
+        <thead><tr><th scope="col">Parte</th><th scope="col">Ya existe</th><th scope="col">Falta</th></tr></thead>
+        <tbody>
+          <tr><td>Base · aparatos</td><td><code>aparatos</code> (002): token único, plataforma (ios, android, web) y última vez visto. Nada lo escribe</td><td>Dar de alta y de baja el aparato de quien entra o sale, y borrar los tokens que Expo devuelve como dados de baja</td></tr>
+          <tr><td>Base · preferencias</td><td><code>preferencias_avisos</code> (002) con seis columnas: cierre, resultado, social, exacto, inicio_favoritos y rival_ia. <code>cambiar_ajustes</code> (022) escribe cuatro: cierre, resultado, retos → rival_ia y grupos → social</td><td>Exacto en la pantalla; una columna para Último en pie. <code>inicio_favoritos</code> sigue sin uso hasta que haya equipos favoritos</td></tr>
+          <tr><td>Base · consentimiento, zona e idioma</td><td><code>perfiles_privado</code>: <code>acepta_push_en</code> (lo guarda el registro), <code>zona_horaria</code> e <code>idioma</code></td><td>Nada: se leen tal cual</td></tr>
+          <tr><td>Base · lo enviado</td><td><code>avisos_log</code> (005): persona, familia, clave y canal, único por persona, clave y canal. Nada lo escribe</td><td>Las funciones que deciden quién recibe qué; en B, guardar también lo que no sonó y si se leyó</td></tr>
+          <tr><td>App</td><td>Los cuatro interruptores de Yo, con la nota «Aún no se manda ninguno»; el interruptor del registro; el esquema <code>jaffett23://</code> para abrir una pantalla</td><td><code>expo-notifications</code> y su permiso; la hoja propia; el alta del token; abrir la pantalla correcta al tocar; la campana (B) o el resumen (C)</td></tr>
+          <tr><td>Servidor</td><td><code>packages/ingesta/src/corrida.ts</code> cada 5 minutos: califica, resuelve retos y escribe los resúmenes de Pronos</td><td>Un paso de avisos al final de cada pasada: calcular, respetar tope y franja, mandar por Expo y leer los recibos</td></tr>
+          <tr><td>Credenciales</td><td>Ninguna. <code>app.json</code> no tiene proyecto de EAS</td><td>El proyecto de EAS, la llave de APNs y la credencial de FCM subidas a EAS</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="toca" role="note" aria-labelledby="t-toca">
+      <h3 id="t-toca">Lo que te toca a ti</h3>
+      <ol>
+        <li>Crear el proyecto en expo.dev con la cuenta de Jaffett23, o darme acceso con un token de Expo por el formulario de credenciales, nunca escrito en el chat.</li>
+        <li>iPhone: la llave de APNs (el archivo .p8) se genera en developer.apple.com y se sube en expo.dev › el proyecto › Credentials › iOS. EAS también puede crearla sola si inicias sesión con Apple al compilar. Ese archivo nunca va en el chat ni en el repositorio.</li>
+        <li>Android: un proyecto de Firebase y su credencial de FCM (versión 1, la cuenta de servicio), subida en expo.dev › Credentials › Android.</li>
+        <li>Instalar en tu iPhone la compilación de prueba que salga de EAS.</li>
+      </ol>
+      <p>Costo: el servicio de push de Expo es gratuito. EAS Build tiene una capa gratuita con un número limitado de compilaciones al mes, en cola de prioridad baja; alcanza para probar. La cuenta de Apple Developer ya hace falta para la App Store.</p>
+    </div>
+  </section>
+
+  <section class="decide" id="decides" aria-labelledby="t-dec">
+    <h2 id="t-dec">Qué decides</h2>
+    <p style="margin:0 0 16px">Las recomendaciones son mi criterio, no un dato medido.</p>
+    <ol class="preg">
+      <li><div><h3>Variante</h3><p>A, B o C.</p><ul><li><b>B</b> <span class="rec">Recomendado</span>: el tope protege el permiso y la campana impide que algo se pierda; una corrección de marcador o un reto perdido piden un lugar donde quedar escritos.</li><li>A, si prefieres lo más simple y aceptas que lo que pasa del tope no exista.</li><li>C, si lo que más importa es no molestar, a costa de lo social y del exacto en vivo.</li></ul></div></li>
+      <li><div><h3>Cuándo pedir el permiso</h3><ul><li><b>Al guardar la primera quiniela</b>, con la hoja propia <span class="rec">Recomendado</span>: es cuando se entiende para qué sirve un recordatorio de cierre.</li><li>Si toca «Ahora no», se vuelve a ofrecer al guardar en dos jornadas más, nunca dos veces el mismo día. Después solo queda el interruptor en Yo.</li><li>Si el sistema ya dijo que no, Yo enseña cómo activarlo en los Ajustes del teléfono.</li></ul></div></li>
+      <li><div><h3>Los dos recordatorios de cierre</h3><ul><li><b>24 h y 1 h antes del primer partido del día con algo sin llenar</b> <span class="rec">Recomendado</span>. Si dos ligas cierran el mismo día, una sola notificación con las dos.</li><li>La de 1 h es la urgente; la de 24 h no sale si ya llenaste todo.</li></ul></div></li>
+      <li><div><h3>Tope diario</h3><ul><li><b>Tres al día; la última llamada y elegir en Último en pie salen aunque ya se haya llegado</b> <span class="rec">Recomendado</span>. Cuentan dentro del tope, pero no se callan por él: perder una jornada por falta de aviso cuesta más que una notificación de más.</li><li>Lo social juntado en una hora cuenta como una.</li></ul></div></li>
+      <li><div><h3>Franja horaria</h3><ul><li><b>De 9 a 21 en la zona de cada quien</b> <span class="rec">Recomendado</span>. Fuera de ella:</li><li>El cierre se adelanta: si la última llamada cae a las 7:00, sale a las 21:00 de la víspera.</li><li>Tu jornada, retos, amigos y grupos esperan a las 9:00.</li><li>El exacto en vivo se calla: ya lo cuenta Tu jornada.</li><li>Elegir en Último en pie se adelanta como el cierre; la corrección espera a las 9:00.</li></ul></div></li>
+      <li><div><h3>Cuántos interruptores</h3><ul><li><b>Seis</b> <span class="rec">Recomendado</span>: Antes del cierre, Tu jornada, Retos de Pronos, Amigos y grupos, Exacto en vivo y Último en pie. Los seis encendidos al empezar: el tope y la franja ya cuidan el volumen.</li><li>Cuatro, si prefieres no crecer la lista: el exacto iría con Tu jornada y Último en pie con Antes del cierre.</li></ul></div></li>
+      <li><div><h3>La voz de Pronos en «Tu jornada»</h3><ul><li><b>Solo cifras en la notificación; la frase de Pronos dentro de la app</b> <span class="rec">Recomendado</span>. La pantalla de bloqueo corta a unas cuatro líneas y las cifras son lo que se busca. La frase ya vive en Pronos y, en B, en la campana.</li><li>Con la frase, el texto se escribe en el servidor por cada persona y una frase rara llega sin contexto.</li></ul></div></li>
+      <li><div><h3>Idioma y nombres</h3><ul><li><b>El idioma del ajuste de Yo, y los nombres en el texto</b> <span class="rec">Recomendado</span>: «Rulo.98 te invitó a Los del Ajusco» dice más que «Te invitaron a un grupo».</li><li>Quien no quiera nombres en la pantalla de bloqueo ya tiene la opción del sistema de ocultar la vista previa.</li></ul></div></li>
+    </ol>
+  </section>
+</div>
+<script>
+
+const COLORES = ["#FF7AB6", "#7C5CFF", "#5CB0FF", "#2ED3B7", "#9BE15D", "#FFC53D", "#FF8A4C", "#FF5D5D", "#B78CFF", "#41D1FF"];
+const azar = (semilla) => () => { let t = (semilla += 0x6D2B79F5); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const oscuro = (c, p = 62) => `color-mix(in srgb, ${c} ${p}%, #1B1030)`;
+const claro = (c, p = 55) => `color-mix(in srgb, ${c} ${p}%, #fff)`;
+let serie = 0;
+
+function adn(semilla) {
+  const r = azar(semilla);
+  return { color: COLORES[Math.floor(r() * COLORES.length)], ojos: Math.floor(r() * 4), boca: Math.floor(r() * 4), radios: Array.from({ length: 8 }, () => .86 + r() * .28),
+    ancho: 58 + r() * 18, alto: 58 + r() * 20, redondez: 18 + r() * 12, orejas: r() > .55, gotas: Array.from({ length: 4 }, () => 6 + r() * 16), mejillas: r() > .5, t: (2.2 + r() * 1.2).toFixed(2), p: (3.4 + r() * 2.4).toFixed(2) };
+}
+
+function ojos(d, y, estilo) {
+  const tinta = "#1B1030";
+  if (estilo === "caricatura") {
+    const r = [7.500, 9, 6.500, 8][d.ojos];
+    return `<g class="ojos" style="--p:${d.p}s"><circle cx="49" cy="${y}" r="${r}" fill="#fff" stroke="${tinta}" stroke-width="2"/><circle cx="71" cy="${y}" r="${r}" fill="#fff" stroke="${tinta}" stroke-width="2"/><circle cx="${50.500 + d.ojos % 2}" cy="${y + 1}" r="${r * .45}" fill="${tinta}"/><circle cx="${72.500 + d.ojos % 2}" cy="${y + 1}" r="${r * .45}" fill="${tinta}"/></g>`;
+  }
+  const forma = [
+    `<circle cx="49" cy="${y}" r="4.200" fill="${tinta}"/><circle cx="71" cy="${y}" r="4.200" fill="${tinta}"/>`,
+    `<ellipse cx="49" cy="${y}" rx="4" ry="6" fill="${tinta}"/><ellipse cx="71" cy="${y}" rx="4" ry="6" fill="${tinta}"/><circle cx="50.300" cy="${y - 2.200}" r="1.500" fill="#fff"/><circle cx="72.300" cy="${y - 2.200}" r="1.500" fill="#fff"/>`,
+    `<path d="M44 ${y + 1}q5-7 10 0M66 ${y + 1}q5-7 10 0" fill="none" stroke="${tinta}" stroke-width="3" stroke-linecap="round"/>`,
+    `<circle cx="49" cy="${y}" r="6" fill="${tinta}"/><circle cx="71" cy="${y}" r="6" fill="${tinta}"/><circle cx="51" cy="${y - 2}" r="2.200" fill="#fff"/><circle cx="73" cy="${y - 2}" r="2.200" fill="#fff"/>`
+  ][d.ojos];
+  return `<g class="ojos" style="--p:${d.p}s">${forma}</g>`;
+}
+function boca(d, y) {
+  const tinta = "#1B1030";
+  return [
+    `<path d="M53 ${y}q7 7 14 0" fill="none" stroke="${tinta}" stroke-width="3" stroke-linecap="round"/>`,
+    `<path d="M53 ${y}h14a7 7 0 0 1-14 0z" fill="${tinta}"/><path d="M57 ${y + 4.500}a3.500 3 0 0 1 6 0z" fill="#FF7AB6"/>`,
+    `<path d="M55 ${y + 2}h10" fill="none" stroke="${tinta}" stroke-width="3" stroke-linecap="round"/>`,
+    `<ellipse cx="60" cy="${y + 2.500}" rx="4" ry="5" fill="${tinta}"/>`
+  ][d.boca];
+}
+const mejillas = (d, y) => d.mejillas ? `<ellipse cx="40" cy="${y}" rx="5" ry="3" fill="#FF5D8F" opacity=".35"/><ellipse cx="80" cy="${y}" rx="5" ry="3" fill="#FF5D8F" opacity=".35"/>` : "";
+
+function accesorios(activos, tope) {
+  let detras = "", delante = "";
+  if (activos.has("marco")) detras += `<circle cx="60" cy="62" r="55" fill="none" stroke="url(#aro)" stroke-width="5"/>`;
+  if (activos.has("efecto")) detras += [[14, 26, 5], [104, 34, 4], [100, 92, 5], [18, 88, 4], [60, 8, 4.500]].map(([x, y, r]) => `<path class="destello" d="M${x} ${y - r}l${r * .28} ${r * .72} ${r * .72} ${r * .28}-${r * .72} ${r * .28}-${r * .28} ${r * .72}-${r * .28}-${r * .72}-${r * .72}-${r * .28} ${r * .72}-${r * .28}z" fill="#EF3093"/>`).join("");
+  if (activos.has("corona")) delante += `<path d="M44 ${tope + 4}l-3-15 9 7 10-12 10 12 9-7-3 15z" fill="#FFC53D" stroke="#B8860B" stroke-width="1.500" stroke-linejoin="round"/><circle cx="60" cy="${tope - 1}" r="2.200" fill="#EF3093"/>`;
+  else if (activos.has("gorra")) delante += `<path d="M40 ${tope + 8}c0-14 9-20 20-20s20 6 20 20z" fill="#EF3093"/><path d="M58 ${tope + 8}h34c0-5-6-8-14-8z" fill="#C81F78"/><circle cx="60" cy="${tope - 12}" r="2.400" fill="#C81F78"/>`;
+  if (activos.has("lentes")) delante += `<g transform="translate(0 ${tope - 30})"><rect x="38" y="56" width="20" height="13" rx="5" fill="#1B1030"/><rect x="62" y="56" width="20" height="13" rx="5" fill="#1B1030"/><path d="M58 61h4" stroke="#1B1030" stroke-width="2.500"/><path d="M42 59l5 0" stroke="#fff" stroke-width="1.600" stroke-linecap="round" opacity=".6"/><path d="M66 59l5 0" stroke="#fff" stroke-width="1.600" stroke-linecap="round" opacity=".6"/></g>`;
+  return { detras, delante };
+}
+const DEFS = `<defs><linearGradient id="aro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5CB0FF"/><stop offset="1" stop-color="#EF3093"/></linearGradient></defs>`;
+
+const BLOBS = {};
+BLOBS.final = (d, act) => {
+  const id = "g" + serie++, T = "#1B1030";
+  const pts = d.radios.map((k, i) => { const a = (i / 8) * Math.PI * 2 - Math.PI / 2, r = 33 * k * (Math.sin(a) > .3 ? .92 : 1); return [60 + Math.cos(a) * r * 1.04, 62 + Math.sin(a) * r]; });
+  let ruta = ""; for (let i = 0; i < 8; i++) { const p0 = pts[(i + 7) % 8], p1 = pts[i], p2 = pts[(i + 1) % 8], p3 = pts[(i + 2) % 8]; if (i === 0) ruta += `M${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`; ruta += `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`; }
+  const tope = Math.min(...pts.map((q) => q[1])), fondo = Math.max(...pts.map((q) => q[1]));
+  const izq = Math.min(...pts.map((q) => q[0])), der = Math.max(...pts.map((q) => q[0]));
+  const a = accesorios(act, tope);
+  return `<svg viewBox="0 0 120 120">${DEFS}<defs><radialGradient id="${id}" cx=".35" cy=".28" r=".9"><stop offset="0" stop-color="${claro(d.color, 45)}"/><stop offset=".55" stop-color="${d.color}"/><stop offset="1" stop-color="${oscuro(d.color, 80)}"/></radialGradient></defs>${a.detras}<ellipse cx="60" cy="106" rx="27" ry="4" fill="${T}" opacity=".1"/><g class="gel" style="--t:${d.t}s"><path d="M50 ${fondo - 2}v5c0 5-4 6-9 6" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/><path d="M70 ${fondo - 2}v5c0 5 4 6 9 6" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/><path class="mano-i" d="M${izq + 3} 70c-9 0-12 4-12 9" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/><path class="mano-d" d="M${der - 3} 70c9 0 12 4 12 9" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/><path d="${ruta}Z" fill="url(#${id})" stroke="${T}" stroke-width="3" stroke-linejoin="round"/><path d="M${izq + 11} ${tope + 20}q3-11 15-13" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".7"/>${mejillas(d, 71)}${ojos(d, 61)}${boca(d, 72)}${a.delante.replace(/translate\(0 [-\d.]+\)/, "translate(0 -2)")}</g></svg>`;
+};
+
+
+
+/* ── Notificaciones ─────────────────────────────────────────────────────────
+   Datos de ejemplo: las personas, los grupos, los marcadores y las horas son inventados. */
+const YO = { u: "brau23", s: 23, puestos: ["gorra"] };
+const miBlob = () => `<span class="y-blob" style="width:40px;height:40px;flex:none;display:block">${BLOBS.final(adn(YO.s), new Set(YO.puestos))}</span>`;
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+const ICS = {
+  campana: `<svg viewBox="0 0 24 24" fill="none" stroke="#0C0B12" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15z"/><path d="M10 20.500a2 2 0 0 0 4 0"/></svg>`,
+  reloj: `<svg viewBox="0 0 20 20" fill="none" stroke="#C81F78" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.500 2"/></svg>`,
+  tabla: `<svg viewBox="0 0 20 20" fill="none" stroke="#C81F78" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 16V9M10 16V4M16 16v-5"/></svg>`,
+  gente: `<svg viewBox="0 0 20 20" fill="none" stroke="#C81F78" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7.500" cy="7" r="2.800"/><path d="M2.500 16c.6-2.800 2.600-4.300 5-4.300s4.400 1.500 5 4.300"/><circle cx="14" cy="7.500" r="2.200"/><path d="M14.500 11.800c1.600.3 2.700 1.500 3 4"/></svg>`,
+  diana: `<svg viewBox="0 0 20 20" fill="none" stroke="#C81F78" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="3.500"/><circle cx="10" cy="10" r=".9" fill="#C81F78"/></svg>`,
+  sol: `<svg viewBox="0 0 20 20" fill="none" stroke="#C81F78" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2.500v2M10 15.500v2M2.500 10h2M15.500 10h2M4.700 4.700l1.400 1.400M13.900 13.900l1.400 1.400M4.700 15.300l1.400-1.400M13.900 6.100l1.400-1.400"/></svg>`,
+  corazon: `<svg viewBox="0 0 20 20" fill="none" stroke="#C81F78" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 16.500s-6-3.600-6-8a3.300 3.300 0 0 1 6-1.900A3.300 3.300 0 0 1 16 8.500c0 4.400-6 8-6 8z"/></svg>`,
+};
+
+/* La barra de abajo, con el número de pendientes sobre una pestaña. */
+const PEST = [
+  ["En vivo", `<rect x="2.500" y="5.500" width="19" height="14" rx="4.500" fill="#5F5C6B" opacity=".2"/><path d="M10 9.700v5.600c0 .5.560.8.980.520l4.200-2.800a.620.620 0 0 0 0-1.040l-4.200-2.800a.630.630 0 0 0-.980.520z" fill="#5F5C6B"/>`],
+  ["Grupos", `<circle cx="5" cy="6.500" r="2.100" fill="#5F5C6B"/><rect x="9" y="4.900" width="12" height="3.200" rx="1.600" fill="#5F5C6B"/><circle cx="5" cy="12" r="2.100" fill="#5F5C6B"/><rect x="9" y="10.400" width="9" height="3.200" rx="1.600" fill="#5F5C6B"/><circle cx="5" cy="17.500" r="2.100" fill="#5F5C6B" opacity=".2"/><rect x="9" y="15.900" width="6" height="3.200" rx="1.600" fill="#5F5C6B" opacity=".2"/>`],
+  ["", ""],
+  ["Pronos", `<rect x="4.500" y="8.500" width="15" height="10.500" rx="4.500" stroke="#5F5C6B" stroke-width="1.800" fill="none"/><circle cx="9.500" cy="13.500" r="1.250" fill="#5F5C6B"/><circle cx="14.500" cy="13.500" r="1.250" fill="#5F5C6B"/><path d="M12 8.500V6" stroke="#5F5C6B" stroke-width="1.800" stroke-linecap="round"/>`],
+  ["Yo", `<path d="M12 4c4.400 0 7.500 2.800 7.500 7.200 0 4.900-3 8.800-7.500 8.800s-7.500-3.900-7.500-8.800C4.500 6.800 7.600 4 12 4z" fill="#5F5C6B" opacity=".2"/><circle cx="9.500" cy="11.300" r="1.350" fill="#5F5C6B"/><circle cx="14.500" cy="11.300" r="1.350" fill="#5F5C6B"/><path d="M9.800 15c1.300 1.050 3.100 1.050 4.400 0" fill="none" stroke="#5F5C6B" stroke-width="1.800" stroke-linecap="round"/>`],
+];
+function barra(activa, puntos = {}) {
+  return `<div class="vidrio nav" aria-hidden="true">${PEST.map(([n, ic], i) => i === 2
+    ? `<div class="pest centro"><span class="sello">23</span></div>`
+    : `<div class="pest${n === activa ? " activa" : ""}">${puntos[n] ? `<span class="punto-pest">${puntos[n]}</span>` : ""}<svg viewBox="0 0 24 24">${n === activa ? ic.replaceAll("#5F5C6B", "#1F86EA") : ic}</svg>${n}</div>`).join("")}</div>`;
+}
+
+/* Una tarjeta de la pantalla de bloqueo, como la pinta iOS. */
+const noti = (t, c, cuando, extra = "") => `<div class="noti ${extra}" role="listitem"><div class="noti-cab"><span class="icono-app" aria-hidden="true">23</span><b>Jaffett23</b><span class="cuando">${cuando}</span></div><div class="noti-t">${t}</div><div class="noti-c">${c}</div></div>`;
+const bloqueo = (hora, dia, tarjetas, nota = "") => `<div class="bloq" role="img" aria-label="Pantalla de bloqueo a las ${hora}"><div class="bloq-hora"><div class="dia">${dia}</div><div class="hh">${hora}</div></div>
+  <div class="bloq-lista" role="list"><div class="bloq-rot"><span>Centro de notificaciones</span><span>${tarjetas.length}</span></div>${tarjetas.join("")}</div>${nota ? `<div class="bloq-nota">${nota}</div>` : ""}</div>`;
+
+const T = {
+  cierre24: noti("NFL · Semana 13", "Te faltan 16 partidos. Cierra mañana a las 11:00.", "11:00"),
+  cierre1: noti("Última llamada · Liga MX", "Te faltan 3 partidos. Cierra en 1 hora.", "18:00", "urgente"),
+  social: noti("2 solicitudes de amistad", "Memo_Tuzo y laKarla quieren ser tus amigos.", "13:20", "pila"),
+  resumen: noti("Tu día", "Ayer: 11 puntos en la NFL. Hoy cierra Liga MX a las 19:00 y te faltan 3. Toca para ver todo.", "9:00"),
+  invita: noti("Rulo.98 te invitó a Los del Ajusco", "Liga MX · 12 miembros. Toca para entrar o decir que no.", "20:14"),
+  acepto: noti("Memo_Tuzo aceptó tu solicitud", "Ya salen en la tabla de amigos de cada liga.", "17:02"),
+  sacaron: noti("Te sacaron de La Oficina", "Motivo: inactivo. Puedes reclamar desde Grupos.", "12:40"),
+  uepElige: noti("Último en pie · elige antes de las 19:00", "Te quedan 2 vidas y no tienes equipo en la Jornada 17.", "16:00", "urgente"),
+  uepVivo: noti("Sigues vivo", "El América ganó 2–0. Te quedan 2 vidas.", "21:02"),
+  correccion: noti("Corregimos un marcador", "Cruz Azul–Tigres quedó 1–1 (decía 2–1). Tu Jornada 17 pasa de 14 a 12 puntos.", "10:15"),
+  jornada: noti("Tu jornada · Liga MX J17", "14 puntos y 2 exactos. Vas 38.º en México. A Pronos le ganaste 14–11.", "9:00"),
+  reto: noti("Reto cobrado: +40 Chispas", "Le ganaste a Pronos en la Jornada 17.", "9:00"),
+  resumenDom: noti("Tu día", "Ayer: 14 puntos y 2 exactos en Liga MX, clavaste el Toluca 2–1 Pumas y cobraste 40 Chispas. 2 solicitudes de amistad. Hoy cierra la NFL a las 11:00.", "9:00"),
+};
+
+/* Estado de cada teléfono, para lo que se toca dentro. */
+const sinLeer = (v) => BANDEJA.filter((x) => !x.leido && !est[v].leidos.has(x.id)).length;
+const NUEVO = () => ({ permiso: "hoja", abierta: true, leidos: new Set(), sw: { cierre: true, resultado: true, retos: true, grupos: true, exacto: true, uep: true }, brindis: "" });
+const est = { a: NUEVO(), b: NUEVO(), c: NUEVO() };
+
+function homeFondo(v, conCampana) {
+  return `<div class="pant"><div class="home-cab">${miBlob()}<h4>Hola, brau23</h4>${conCampana ? `<button type="button" class="campana vidrio" data-acc="campana" aria-label="Avisos, ${sinLeer(v)} sin leer">${ICS.campana}${sinLeer(v) > 0 ? `<span class="n">${sinLeer(v)}</span>` : ""}</button>` : ""}</div>
+    <div class="vidrio liga-c"><span class="nom">Liga MX</span><span class="tenue">Jornada 17 · 6 de 9 llenos</span><span><span class="chip-t">Cierra hoy 19:00</span></span></div>
+    <div class="vidrio liga-c"><span class="nom">NFL</span><span class="tenue">Semana 13 · 0 de 16 llenos</span><span><span class="chip-t">Cierra mañana 11:00</span></span></div>
+    <div class="vidrio liga-c"><span class="nom">Último en pie</span><span class="tenue">2 vidas · sin equipo en la Jornada 17</span></div></div>`;
+}
+
+const LLEGA = {
+  a: [["reloj", "Antes del cierre", "24 h y 1 h antes, si te falta llenar"], ["tabla", "Tu jornada", "Tus puntos al terminar"], ["gente", "Amigos y grupos", "Solicitudes e invitaciones, juntas por hora"], ["diana", "Exacto en vivo", "Cuando clavas un marcador"]],
+  b: [["reloj", "Antes del cierre", "24 h y 1 h antes, si te falta llenar"], ["tabla", "Tu jornada", "Tus puntos al terminar"], ["gente", "Amigos y grupos", "Solicitudes e invitaciones, juntas por hora"], ["diana", "Exacto en vivo", "Cuando clavas un marcador"]],
+  c: [["sol", "Un resumen a las 9:00", "Lo de ayer y lo que cierra hoy, en una sola"], ["reloj", "La última llamada", "Una hora antes del cierre, si te falta llenar"], ["corazon", "Último en pie", "Si no has elegido y ya va a cerrar"]],
+};
+const PIE = { a: "Como mucho 3 al día, de 9:00 a 21:00.", b: "Como mucho 3 al día, de 9:00 a 21:00. Lo demás queda en la campana de Home.", c: "Nada más. De 9:00 a 21:00." };
+
+function permiso(v) {
+  const s = est[v];
+  let capa = "";
+  if (s.permiso === "hoja") capa = `<div class="velo-h"><div class="hoja-n" role="dialog" aria-label="Activar notificaciones"><div class="asa"></div><h4>Te avisamos lo que importa</h4>
+      <ul class="lleg">${LLEGA[v].map(([ic, t, d]) => `<li><span class="ic">${ICS[ic]}</span><span><b>${t}</b>${d}</span></li>`).join("")}</ul>
+      <p>${PIE[v]}</p><button type="button" class="tecla" data-acc="activar">Activar notificaciones</button><button type="button" class="tecla texto" data-acc="luego">Ahora no</button></div></div>`;
+  else if (s.permiso === "sistema") capa = `<div class="dialogo" role="alertdialog" aria-label="Diálogo del sistema"><div><div class="cuerpo"><b>“Jaffett23” quiere enviarte notificaciones</b><p>Pueden incluir alertas, sonidos e insignias en los íconos.</p></div><div class="botones"><button type="button" data-acc="negar">No permitir</button><button type="button" data-acc="permitir">Permitir</button></div></div></div>`;
+  const brindis = s.brindis ? `<div class="brindis" role="status">${s.brindis}</div>` : "";
+  return homeFondo(v, v === "b") + capa + brindis + barra("");
+}
+
+function sabado(v) {
+  if (v === "a") return bloqueo("21:10", "sábado 29 de noviembre", [T.cierre24, T.social, T.cierre1], "<b>Ya van 3 hoy.</b> El exacto de las 20:48 no sonó y no queda en ningún lado. «Tu jornada» sale mañana a las 9:00.");
+  if (v === "b") return bloqueo("21:10", "sábado 29 de noviembre", [T.cierre24, T.social, T.cierre1], "<b>Ya van 3 hoy.</b> El exacto de las 20:48 no sonó: está en la campana de Home, sin leer.");
+  return bloqueo("21:10", "sábado 29 de noviembre", [T.resumen, T.cierre1], "<b>Solo 2.</b> Las solicitudes y el exacto llegan en el resumen de mañana a las 9:00.");
+}
+function social(v) {
+  if (v === "c") return bloqueo("20:30", "sábado 29 de noviembre", [T.resumen], "<b>Nada nuevo desde las 9:00.</b> La invitación de Rulo.98, la solicitud aceptada y lo de La Oficina esperan al resumen de mañana.");
+  return bloqueo("20:30", "sábado 29 de noviembre", [T.sacaron, T.social, T.acepto, T.invita], v === "a"
+    ? "<b>4 tarjetas, 3 en el tope:</b> lo social de una misma hora cuenta como una. Las dos solicitudes llegaron juntas."
+    : "<b>Igual que A.</b> Además, cada una queda en la campana con su fecha.");
+}
+function uep(v) {
+  if (v === "c") return bloqueo("10:20", "domingo 30 de noviembre", [T.resumenDom, T.uepElige], "<b>Elegir en Último en pie es urgente:</b> sale aunque ya haya salido el resumen. «Sigues vivo» y la corrección van en el resumen del lunes.");
+  return bloqueo("10:20", "domingo 30 de noviembre", [T.jornada, T.correccion, T.uepElige], v === "a"
+    ? "<b>La corrección solo le llega a quien le cambiaron puntos.</b> Elegir en Último en pie sale aunque ya se haya llegado al tope."
+    : "<b>Igual que A.</b> «Sigues vivo» de anoche a las 21:02 quedó fuera de la franja y está en la campana.");
+}
+
+const BANDEJA = [
+  { id: 1, dia: "Hoy", t: "Clavaste el exacto", c: "Toluca 2–1 Pumas, como pusiste. 3 puntos.", h: "20:48", tope: true },
+  { id: 2, dia: "Hoy", t: "Última llamada · Liga MX", c: "Te faltan 3 partidos. Cierra en 1 hora.", h: "18:00" },
+  { id: 3, dia: "Hoy", t: "2 solicitudes de amistad", c: "Memo_Tuzo y laKarla quieren ser tus amigos.", h: "13:20" },
+  { id: 4, dia: "Hoy", t: "NFL · Semana 13", c: "Te faltan 16 partidos. Cierra mañana a las 11:00.", h: "11:00" },
+  { id: 5, dia: "Jueves", t: "Se te escapó «El que él falló»", c: "Pronos sacó 0 en el América–Cruz Azul y no clavaste el 1–1.", h: "22:31", leido: true },
+  { id: 6, dia: "Jueves", t: "Corregimos un marcador", c: "Cruz Azul–Tigres quedó 1–1 (decía 2–1). Tu Jornada 16 pasa de 10 a 8 puntos.", h: "10:15", leido: true },
+];
+function app(v) {
+  if (v === "a") return homeFondo(v, false) + `<div class="brindis" role="status" style="bottom:86px;background:var(--velo);color:var(--tinta)">Solo el número sobre Grupos y Yo: 1 invitación y 2 solicitudes.</div>` + barra("", { Grupos: 1, Yo: 2 });
+  if (v === "c") return `<div class="pant"><div class="home-cab">${miBlob()}<h4>Hola, brau23</h4></div>
+    <div class="vidrio resumen" aria-label="Tu día"><h5>Tu día · domingo</h5>
+      <div class="res-fila"><span class="k">Ayer</span><span>Liga MX J17: 14 puntos y 2 exactos, 38.º en México. Clavaste el Toluca 2–1 Pumas. A Pronos le ganaste 14–11.</span></div>
+      <div class="res-fila"><span class="k">Chispas</span><span>+40 por «Gánale a Pronos».</span></div>
+      <div class="res-fila"><span class="k">Gente</span><span>Memo_Tuzo y laKarla quieren ser tus amigos. Rulo.98 te invitó a Los del Ajusco.</span></div>
+      <div class="res-fila"><span class="k">Hoy</span><span>NFL cierra a las 11:00: te faltan 16. Último en pie: sin equipo, cierra a las 19:00.</span></div></div>
+    <div class="vidrio liga-c"><span class="nom">NFL</span><span class="tenue">Semana 13 · 0 de 16 llenos</span><span><span class="chip-t">Cierra hoy 11:00</span></span></div></div>` + barra("", { Grupos: 1, Yo: 2 });
+  const s = est.b;
+  const lista = s.abierta ? `<div class="velo-h"><div class="hoja-n" role="dialog" aria-label="Avisos de los últimos 30 días"><div class="asa"></div><div style="display:flex;align-items:center;gap:8px"><h4 style="flex:1">Avisos</h4><button type="button" class="tecla clara" data-acc="todos" style="min-height:36px;font-size:12.5px">Marcar todo leído</button></div><p>Los últimos 30 días. Lo marcado con «no sonó» llegó cuando ya iban 3 en el día.</p>
+      ${["Hoy", "Jueves"].map((d) => `<div class="band-dia">${d}</div><ul class="band">${BANDEJA.filter((x) => x.dia === d).map((x) => { const leido = x.leido || s.leidos.has(x.id); return `<li class="${leido ? "leido" : ""}"><button type="button" data-acc="leer" data-id="${x.id}" aria-label="${esc(x.t)}${leido ? "" : ", sin leer"}"><span class="pto"></span><span><span class="t">${x.t}${x.tope ? `<span class="etq-tope">no sonó</span>` : ""}</span><br><span class="c">${x.c}</span></span><span class="h">${x.h}</span></button></li>`; }).join("")}</ul>`).join("")}
+      <button type="button" class="tecla texto" data-acc="cerrar">Cerrar</button></div></div>` : "";
+  return homeFondo("b", true) + lista + barra("", { Grupos: 1, Yo: 2 });
+}
+
+const AJ = [
+  ["cierre", "Antes del cierre", "24 h y 1 h antes, si te falta llenar."],
+  ["resultado", "Tu jornada", "Tus puntos al terminar la jornada."],
+  ["retos", "Retos de Pronos", "Cuando cobras o se te escapa un reto."],
+  ["grupos", "Amigos y grupos", "Solicitudes, invitaciones y movimientos de tus grupos."],
+  ["exacto", "Exacto en vivo", "Cuando clavas un marcador.", true],
+  ["uep", "Último en pie", "Elegir antes del cierre y cómo te fue.", true],
+];
+function ajustes(v) {
+  const s = est[v];
+  const filas = AJ.map(([k, t, d, nuevo]) => `<div class="aj-f"><span><b>${t}${nuevo ? `<span class="nuevo">nuevo</span>` : ""}</b><span>${v === "c" && (k === "resultado" || k === "retos" || k === "grupos" || k === "exacto") ? "En el resumen de la mañana." : d}</span></span><button type="button" class="sw" role="switch" aria-checked="${s.sw[k]}" aria-label="${t}" data-acc="sw" data-k="${k}"></button></div>`).join("");
+  const extra = v === "c" ? `<div class="aj-f"><span><b>Hora del resumen</b><span>En tu zona: Ciudad de México.</span></span><select class="selec" aria-label="Hora del resumen"><option>8:00</option><option selected>9:00</option><option>10:00</option></select></div>`
+    : `<div class="aj-f"><span><b>Como mucho al día</b><span>${v === "b" ? "Lo demás queda en la campana." : "Lo urgente sale aunque ya se haya llegado."}</span></span><span class="num" style="font-size:18px">3</span></div>`;
+  return `<div class="pant"><div class="home-cab"><h4>Avisos</h4></div><div class="vidrio aj">${filas}${extra}</div>
+    <p class="tenue" style="margin:0 6px;font-size:11.5px">De 9:00 a 21:00 en tu zona. Idioma de los avisos: Español.</p></div>` + barra("Yo");
+}
+
+const PANT = { permiso, sabado, social, uep, app, ajustes };
+const DESC = {
+  permiso: "La hoja propia sale al guardar la primera quiniela. «Activar» abre el diálogo del sistema; «Ahora no» lo deja para la próxima. Cada variante promete otra cosa.",
+  sabado: "Sábado 21:10, con Liga MX y NFL abiertas. Lo que hay en la pantalla de bloqueo de brau23 tras un día de jornada.",
+  social: "Dos solicitudes de amistad, una aceptada, una invitación a un grupo y una salida de un grupo, el mismo día.",
+  uep: "Domingo: cerró la Jornada 17, el panel corrigió un marcador y falta elegir en Último en pie.",
+  app: "Lo que se ve dentro de la app: el número sobre la pestaña (A), la campana con su historial (B) o el resumen arriba de Home (C).",
+  ajustes: "Yo › Ajustes pasa de cuatro interruptores a seis. En C, cuatro de ellos solo deciden qué entra en el resumen.",
+};
+
+let estado = "permiso";
+function pintar() {
+  for (const v of ["a", "b", "c"]) document.getElementById("t-" + v).innerHTML = PANT[estado](v);
+  document.getElementById("estado-desc").textContent = DESC[estado];
+  document.querySelectorAll("[data-estado]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.estado === estado)));
+}
+document.querySelectorAll("[data-estado]").forEach((b) => b.addEventListener("click", () => {
+  estado = b.dataset.estado;
+  for (const v of ["a", "b", "c"]) { est[v].permiso = "hoja"; est[v].brindis = ""; est[v].abierta = true; }
+  pintar();
+}));
+for (const v of ["a", "b", "c"]) document.getElementById("t-" + v).addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-acc]"); if (!b) return;
+  const s = est[v], acc = b.dataset.acc;
+  if (acc === "activar") s.permiso = "sistema";
+  else if (acc === "permitir") { s.permiso = "listo"; s.brindis = "Listo. Te avisamos antes del próximo cierre."; }
+  else if (acc === "negar") { s.permiso = "listo"; s.brindis = "Sin notificaciones. Se activan en los Ajustes del teléfono."; }
+  else if (acc === "luego") { s.permiso = "listo"; s.brindis = "Te lo volvemos a ofrecer en tu próxima quiniela."; }
+  else if (acc === "campana") s.abierta = true;
+  else if (acc === "cerrar") s.abierta = false;
+  else if (acc === "leer") s.leidos.add(Number(b.dataset.id));
+  else if (acc === "todos") BANDEJA.forEach((x) => s.leidos.add(x.id));
+  else if (acc === "sw") s.sw[b.dataset.k] = !s.sw[b.dataset.k];
+  const foco = acc === "sw" ? `[data-k="${b.dataset.k}"]` : acc === "leer" ? `[data-id="${b.dataset.id}"]` : null;
+  pintar();
+  if (foco) document.querySelector(`#t-${v} ${foco}`)?.focus();
+});
+pintar();
+</script>
