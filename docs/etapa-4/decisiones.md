@@ -837,3 +837,9 @@ prueba se borró.
 Falta para que suene en un teléfono: el Project ID de EAS en `app.json`, la llave de APNs y la credencial
 FCM subidas a EAS, y una compilación propia instalada (en Android, Expo Go ya no recibe notificaciones
 remotas). Después: leer los recibos de Expo.
+
+**Probado en un iPhone real el 1 de diciembre de 2026**: la compilación `preview` de EAS (llave de APNs
+UTL4N8PTXU, la misma de la v1, subida a la cuenta de Expo `jaffett23`), el permiso, el alta del teléfono,
+un aviso de prueba que sonó y al tocarlo abrió Pronos, y el recordatorio de cierre real de la tarea
+programada. Ojo: la v2 usa el mismo identificador que la v1 (`com.jaffett23.app`), así que instalarla
+reemplaza a la v1 en ese teléfono; la v2 sale como actualización de la misma app de la App Store.
