@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "429898082305",
+    "project_id": "jaffett23quinielas",
+    "storage_bucket": "jaffett23quinielas.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:429898082305:android:fadbe6c6e1a8a6f5803800",
+        "android_client_info": {
+          "package_name": "com.jaffett23.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBzTy3BZWtqW1S3Sira2W9R-cAon5cAHGI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

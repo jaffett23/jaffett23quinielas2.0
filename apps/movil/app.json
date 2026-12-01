@@ -26,7 +26,8 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/icono-android.png",
         "backgroundColor": "#040710"
-      }
+      },
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
       "output": "single",
