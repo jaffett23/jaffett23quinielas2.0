@@ -10,14 +10,14 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { color, fuente, radio } from "@/tema";
-import { t } from "@/textos";
+import { localeApp, t } from "@/textos";
 import { Blobatar } from "@/ui/Blobatar";
 import { Boton } from "@/ui/Boton";
 import { Vidrio } from "@/ui/Vidrio";
 import { type Expulsion, type Grupo, type Miembro, MOTIVOS, type Motivo, useDescartar, useMisExpulsiones, useReadmitir, useReclamar, useSacar } from "./datos";
 import { Hoja } from "./Piezas";
 
-const fecha = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+const fecha = (iso: string) => new Date(iso).toLocaleDateString(localeApp, { day: "numeric", month: "short" });
 
 export function HojaSacar({ g, miembro, alCerrar }: { g: Grupo; miembro: Miembro | null; alCerrar: () => void }) {
   const sacar = useSacar();

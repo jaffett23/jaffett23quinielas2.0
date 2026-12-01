@@ -14,7 +14,7 @@ import Svg, { Path } from "react-native-svg";
 import { usePendientesSociales } from "@/amigos/datos";
 import { Hoja } from "@/grupos/Piezas";
 import { color, fuente, radio } from "@/tema";
-import { t } from "@/textos";
+import { localeApp, t } from "@/textos";
 import { Boton } from "@/ui/Boton";
 import { Vidrio } from "@/ui/Vidrio";
 import { type Aviso, pushOfrecer, pushPosponer, useLeerAvisos, useMisAvisos } from "./datos";
@@ -76,7 +76,7 @@ export function AvisosProvider({ children }: { children: ReactNode }) {
 const hora = (iso: string) => {
   const d = new Date(iso), hoy = new Date();
   const mismoDia = d.toDateString() === hoy.toDateString();
-  return mismoDia ? d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString(undefined, { day: "numeric", month: "short" });
+  return mismoDia ? d.toLocaleTimeString(localeApp, { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString(localeApp, { day: "numeric", month: "short" });
 };
 
 function Fila({ a, alTocar }: { a: Aviso; alTocar: () => void }) {

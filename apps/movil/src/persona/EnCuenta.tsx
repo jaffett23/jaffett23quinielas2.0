@@ -1,11 +1,11 @@
 /** Yo › Cuenta: a quién tengo bloqueado (con «Desbloquear») y lo que reporté, con su estado. */
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { color, fuente, radio } from "@/tema";
-import { t } from "@/textos";
+import { localeApp, t } from "@/textos";
 import { Vidrio } from "@/ui/Vidrio";
 import { useBloqueados, useDesbloquear, useMisReportes } from "./datos";
 
-const fecha = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+const fecha = (iso: string) => new Date(iso).toLocaleDateString(localeApp, { day: "numeric", month: "short" });
 
 export function Bloqueados() {
   const lista = useBloqueados().data ?? [];

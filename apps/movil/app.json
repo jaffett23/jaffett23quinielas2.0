@@ -9,7 +9,15 @@
     "userInterfaceStyle": "light",
     "ios": {
       "bundleIdentifier": "com.jaffett23.app",
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "es",
+        "CFBundleLocalizations": [
+          "es",
+          "en"
+        ],
+        "CFBundleAllowMixedLocalizations": true
+      }
     },
     "android": {
       "package": "com.jaffett23.app",
@@ -28,7 +36,8 @@
           "color": "#EF3093",
           "defaultChannel": "avisos"
         }
-      ]
+      ],
+      "expo-localization"
     ],
     "experiments": {
       "typedRoutes": true,
