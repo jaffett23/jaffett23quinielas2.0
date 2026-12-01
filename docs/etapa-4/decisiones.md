@@ -652,3 +652,27 @@ prueba.
 Pendiente: el correo necesita las dos variables de arriba y un remitente verificado en Resend; la
 entrega 3 del panel (contenido y moneda).
 
+
+## Panel de administración · entrega 3, contenido y moneda (validada el 1 de diciembre de 2026)
+
+Propuesta en `docs/etapa-4/26-panel-contenido.html`. Decidido por Braulio:
+
+1. **Variante A · por sección.** Cuatro entradas nuevas en el menú —Chispas, Tienda, Retos y
+   Noticias—, cada una con su tabla y el detalle a la derecha, con el mismo molde que Partidos. Los
+   grupos públicos creados en 7 días son un filtro de «Grupos», que ya renombra y pasa a privado.
+2. **Ajuste a mano: ±1,000 Chispas por asiento, y el saldo nunca queda por debajo de cero.** Un
+   ajuste es un asiento nuevo en el libro (`ajuste_admin`); nada se edita ni se borra.
+3. **Un cambio de precio solo afecta a las compras nuevas.** Nadie recibe reembolso ni cobro.
+4. **Ocultar noticias por nota y por palabra.** La lista de palabras bloqueadas se edita en el panel
+   y se suma al filtro de apuestas del código; vale también para lo que ya estaba guardado.
+5. **Las fuentes pasan a una tabla** (`noticias_fuentes`): encender, apagar, cambiar la dirección o
+   agregar una sin desplegar. Antes de guardar una dirección, el panel la lee y exige que salga al
+   menos una nota.
+6. **Regalar una pieza de logro a mano está permitido**, con motivo y en la auditoría. El inventario
+   guarda quién la regaló.
+7. **Señal de abuso: una cuenta que en 7 días ganó más de 3 veces la mediana** de lo ganado por las
+   cuentas que cobraron algo en ese periodo (sin contar ajustes a mano ni a Pronos). Se ve en Chispas
+   y entra a la franja de incidencias de Salud. Solo señala: no suspende ni descuenta nada.
+
+La vida extra de Último en pie queda en el catálogo **apagada**, con su precio sugerido de 300 en
+Coin: no se puede encender mientras Coin no se venda. La imagen de grupo no existe y queda fuera.
