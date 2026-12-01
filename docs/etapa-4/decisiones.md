@@ -744,7 +744,7 @@ errores ni desborde. Todo lo de la prueba se borró.
 
 Pendiente: probarlo en un iPhone, y las notas de App Review (dónde está el reporte y el bloqueo).
 
-## Amigos (validado el 1 de diciembre de 2026)
+## Amigos (validado e implementado el 1 de diciembre de 2026)
 
 Propuesta en `docs/etapa-4/28-amigos.html`. Decidido por Braulio:
 
@@ -765,3 +765,23 @@ Propuesta en `docs/etapa-4/28-amigos.html`. Decidido por Braulio:
 Sin pregunta propia y construido así: una solicitud sin contestar caduca a los 30 días, y rechazar no
 avisa a quien la mandó. Bloquear rompe la amistad y cancela las solicitudes; a quien te bloqueó lo
 buscas y la app contesta lo mismo que si no existiera.
+
+Construido: la migración 029, `apps/movil/src/amigos/` y la tecla de amistad en la ficha de la persona.
+- **Yo › Amigos**: las solicitudes recibidas arriba (Aceptar, Rechazar); agregar por usuario exacto, que
+  abre la ficha de quien se encontró, y «Compartir mi usuario»; el selector de liga; cada amigo en su
+  tarjeta, con sus puntos, la diferencia contigo y la barra del cara a cara; «Quizá los conozcas» y las
+  enviadas, con Cancelar. Tocar una tarjeta abre el cara a cara: la cuenta, las últimas ocho jornadas
+  que jugaron los dos, su Último en pie, «Ver su ficha» y «Quitar de amigos».
+- **La ficha** dice en qué va la amistad: Agregar, Solicitud enviada (cancelar), Aceptar o Rechazar, o
+  «Son amigos».
+- **Grupos**: la franja «te invitó a», con Entrar y Ahora no; en Miembros, «Invitar a un amigo».
+- **La barra** lleva el número de solicitudes sobre Yo y el de invitaciones sobre Grupos.
+- El cara a cara cuenta jornadas terminadas que cuentan para la tabla y en las que los dos tienen puntaje.
+
+Probado: las reglas en la base en un bloque que se deshizo (tú mismo, Pronos, quien no existe, la doble
+y la cruzada, invitar sin amistad, dos veces y a quien ya está, bloquear, quitar y la caducidad) y la
+app en el navegador a 390 px con cuatro cuentas: aceptar, las tarjetas en dos ligas, el cara a cara,
+buscar (nadie, tú, alguien), agregar desde la ficha, cancelar, quitar, la tabla de amigos de la liga,
+invitar a un grupo y entrar desde el aviso. Sin errores ni desborde. Todo lo de la prueba se borró.
+
+Pendiente: probarlo en un iPhone; el enlace de invitación; avisar por push cuando existan.
