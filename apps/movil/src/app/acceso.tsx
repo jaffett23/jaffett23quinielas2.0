@@ -154,7 +154,8 @@ export default function Acceso() {
       <View style={e.raya}><View style={e.linea} /><Text style={e.o}>{t.acceso.o}</Text><View style={e.linea} /></View>
       <View style={e.pares}>
         <View style={e.par}><Boton papel="claro" texto={t.acceso.google} icono={<IconoGoogle />} alPulsar={() => void alProveedor("google")} testID="google" /></View>
-        <View style={e.par}><Boton papel="oscuro" texto={t.acceso.apple} icono={<IconoApple />} alPulsar={() => void alProveedor("apple")} testID="apple" /></View>
+        {/* «Iniciar sesión con Apple» solo en iPhone y en la web: en Android no se ofrece. */}
+        {Platform.OS === "android" ? null : <View style={e.par}><Boton papel="oscuro" texto={t.acceso.apple} icono={<IconoApple />} alPulsar={() => void alProveedor("apple")} testID="apple" /></View>}
       </View>
     </>
   );
