@@ -277,7 +277,7 @@ export const en: Textos = {
     activar: "Turn on notifications", ahoraNo: "Not now",
     apagadas: "Notifications are off on this phone. They still arrive in the bell on Home.",
     negado: "You told the system no. To get them, turn them on in your phone's settings; meanwhile they arrive in the bell on Home.",
-    abrirAjustes: "Open phone settings", soloApp: "Notifications arrive in the app installed on your phone. Here you see them in the bell on Home.",
+    abrirAjustes: "Open phone settings", falloAlta: "You allowed them, but this phone couldn’t be registered for notifications. Meanwhile they arrive in the bell on Home. The reason:", reintentar: "Try again", soloApp: "Notifications arrive in the app installed on your phone. Here you see them in the bell on Home.",
   },
   nav: { vivo: "Live", grupos: "Groups", home: "Home", pronos: "Pronos", yo: "Me" },
   aviso: {

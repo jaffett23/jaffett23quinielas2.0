@@ -48,11 +48,17 @@ export async function pedirPermiso(): Promise<Permiso> {
   if (Platform.OS === "android") await Notifications.setNotificationChannelAsync("avisos", { name: t.avisos.canal, importance: Notifications.AndroidImportance.HIGH, lightColor: "#EF3093" });
   const p = await Notifications.requestPermissionsAsync();
   if (!p.granted) return p.canAskAgain ? "sin_preguntar" : "negado";
-  await darDeAlta();
+  try { await darDeAlta(); ultimoError = null; } catch (e) { anotar(e); throw e; }
   return "concedido";
 }
 
+/** El último error al dar de alta este teléfono, para que Yo › Ajustes lo diga en vez de callarlo. */
+let ultimoError: string | null = null;
+export const errorDeAlta = () => ultimoError;
+const anotar = (e: unknown) => { ultimoError = e instanceof Error ? e.message : String(e); };
+
 /** Al abrir la app: si el sistema ya dio permiso, el teléfono queda dado de alta (el token puede cambiar). */
 export async function engancharSiHayPermiso(): Promise<void> {
-  if ((await permiso()) === "concedido") await darDeAlta();
+  if ((await permiso()) !== "concedido") return;
+  try { await darDeAlta(); ultimoError = null; } catch (e) { anotar(e); throw e; }
 }

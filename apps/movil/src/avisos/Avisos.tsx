@@ -18,7 +18,7 @@ import { localeApp, t } from "@/textos";
 import { Boton } from "@/ui/Boton";
 import { Vidrio } from "@/ui/Vidrio";
 import { type Aviso, pushOfrecer, pushPosponer, useLeerAvisos, useMisAvisos } from "./datos";
-import { engancharSiHayPermiso, pedirPermiso, permiso } from "./push";
+import { engancharSiHayPermiso, errorDeAlta, pedirPermiso, permiso } from "./push";
 
 const OfrecerCtx = createContext<() => void>(() => {});
 export const useOfrecerPush = () => useContext(OfrecerCtx);
@@ -49,7 +49,8 @@ export function AvisosProvider({ children }: { children: ReactNode }) {
 
   const activar = async () => {
     setOcupado(true);
-    try { await pedirPermiso(); } catch { /* el sistema dijo que no o falló el alta: la bandeja sigue */ }
+    // Si falla el alta, el motivo queda en Yo › Ajustes (errorDeAlta); la bandeja sigue sirviendo.
+    try { await pedirPermiso(); } catch { /* anotado en push.ts */ }
     setOcupado(false); setHoja(false);
   };
   const ahoraNo = () => { setHoja(false); void pushPosponer().catch(() => {}); };
@@ -127,7 +128,27 @@ export function Campana() {
 /** En Yo › Ajustes: qué pasa con el permiso de ESTE teléfono. */
 export function EstadoPermiso() {
   const [p, setP] = useState<Awaited<ReturnType<typeof permiso>> | null>(null);
-  useEffect(() => { void permiso().then(setP); }, []);
+  const [fallo, setFallo] = useState<string | null>(null);
+  const [reintentando, setReintentando] = useState(false);
+  // Con permiso, se vuelve a intentar el alta aquí mismo: si falla, se dice por qué.
+  useEffect(() => {
+    void permiso().then(async (x) => {
+      setP(x);
+      if (x === "concedido") await engancharSiHayPermiso().then(() => setFallo(null), () => setFallo(errorDeAlta()));
+    });
+  }, []);
+  const reintentar = async () => {
+    setReintentando(true);
+    await engancharSiHayPermiso().then(() => setFallo(null), () => setFallo(errorDeAlta()));
+    setReintentando(false);
+  };
+  if (p === "concedido" && fallo) return (
+    <Vidrio style={e.estado}>
+      <Text style={e.nota} testID="permiso-fallo">{t.avisos.falloAlta}</Text>
+      <Text style={e.tenue} selectable>{fallo}</Text>
+      <Boton papel="claro" texto={t.avisos.reintentar} ocupado={reintentando} alPulsar={() => void reintentar()} testID="permiso-reintentar" />
+    </Vidrio>
+  );
   if (!p || p === "concedido") return null;
   if (p === "no_disponible") return <Text style={[e.tenue, { paddingHorizontal: 6 }]}>{t.avisos.soloApp}</Text>;
   return (

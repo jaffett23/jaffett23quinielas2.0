@@ -276,7 +276,7 @@ export const es = {
     activar: "Activar avisos", ahoraNo: "Ahora no",
     apagadas: "Las notificaciones de este teléfono están apagadas. Los avisos siguen llegando a la campana de Home.",
     negado: "Le dijiste que no al sistema. Para recibirlas, actívalas en los ajustes del teléfono; mientras, llegan a la campana de Home.",
-    abrirAjustes: "Abrir ajustes del teléfono", soloApp: "Las notificaciones llegan a la app instalada en el teléfono. Aquí los avisos se ven en la campana de Home.",
+    abrirAjustes: "Abrir ajustes del teléfono", falloAlta: "Diste permiso, pero este teléfono no se pudo dar de alta para los avisos. Mientras, llegan a la campana de Inicio. El motivo:", reintentar: "Intentar de nuevo", soloApp: "Las notificaciones llegan a la app instalada en el teléfono. Aquí los avisos se ven en la campana de Home.",
   },
   nav: { vivo: "En vivo", grupos: "Grupos", home: "Inicio", pronos: "Pronos", yo: "Yo" },
   aviso: {
