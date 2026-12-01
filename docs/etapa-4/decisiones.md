@@ -743,3 +743,25 @@ grupo, Yo y desbloquear, y el bloqueado que prueba el código de un grupo de qui
 errores ni desborde. Todo lo de la prueba se borró.
 
 Pendiente: probarlo en un iPhone, y las notas de App Review (dónde está el reporte y el bloqueo).
+
+## Amigos (validado el 1 de diciembre de 2026)
+
+Propuesta en `docs/etapa-4/28-amigos.html`. Decidido por Braulio:
+
+1. **Variante B · dentro de Yo.** Yo gana la pestaña «Amigos» (Resumen · Amigos · Tienda · Ajustes):
+   las solicitudes arriba y cada amigo en una tarjeta con el cara a cara de la temporada.
+2. **Se agrega por usuario exacto y desde la ficha de la persona.** El enlace de invitación, después;
+   mientras, «Compartir mi usuario».
+3. **La amistad es mutua**: una solicitud que el otro acepta. Si los dos se la piden, queda aceptada.
+4. **La lista enseña las dos cosas**: los puntos de la liga elegida y el cara a cara (jornadas ganadas,
+   empatadas y perdidas contra esa persona, contando solo las que jugaron los dos).
+5. **Topes: 200 amigos, 20 solicitudes enviadas sin contestar y 10 solicitudes al día** (día de México).
+6. **Un amigo ve tus marcadores desde el cierre** (ya era así) **y tu equipo de Último en pie**, también
+   desde que empieza su partido. Nada antes.
+7. **Invitar a un amigo a un grupo con un toque**: él acepta o rechaza desde un aviso en Grupos, con las
+   reglas del código (veto, cupo de 100).
+8. **Sugerencias: sí**, hasta cinco, solo gente de grupos privados que comparten.
+
+Sin pregunta propia y construido así: una solicitud sin contestar caduca a los 30 días, y rechazar no
+avisa a quien la mandó. Bloquear rompe la amistad y cancela las solicitudes; a quien te bloqueó lo
+buscas y la app contesta lo mismo que si no existiera.
