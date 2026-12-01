@@ -269,7 +269,7 @@ export const es = {
   },
   avisos: {
     titulo: "Avisos", canal: "Avisos de Jaffett23", sinLeer: "sin leer", leerTodo: "Marcar todo como leído", vacio: "Aún no tienes avisos.", treintaDias: "Se guardan 30 días.",
-    noSono: "No sonó: ya iban 3 hoy, era de noche o lo tienes apagado.",
+    porQue: { tope: "No sonó: ya iban 3 hoy.", apagado: "No sonó: lo tienes apagado en Yo › Ajustes.", sin_aparato: "No sonó: este teléfono no tiene las notificaciones activadas.", callado: "No sonó: era de noche.", caducado: "No sonó: ya había pasado.", error: "No sonó: falló el envío.", pendiente: "Por sonar." },
     permisoTitulo: "¿Te avisamos?", permisoNota: "Solo lo que importa para jugar:",
     permisoLista: ["Cuando te faltan marcadores y está por cerrar", "Tus puntos al terminar cada jornada", "Retos de Pronos y Último en pie", "Solicitudes de amistad e invitaciones a grupos"],
     permisoTope: "Como mucho 3 al día, de 8:00 a 22:00. Lo cambias cuando quieras en Yo › Ajustes.",

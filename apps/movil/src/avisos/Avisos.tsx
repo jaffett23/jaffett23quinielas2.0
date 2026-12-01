@@ -86,7 +86,7 @@ function Fila({ a, alTocar }: { a: Aviso; alTocar: () => void }) {
       <View style={e.medio}>
         <View style={e.cabeza}><Text style={e.avisoTitulo} numberOfLines={1}>{a.titulo}</Text><Text style={e.tenue}>{hora(a.fecha)}</Text></View>
         <Text style={e.avisoCuerpo}>{a.cuerpo}</Text>
-        {a.sono ? null : <Text style={e.noSono}>{t.avisos.noSono}</Text>}
+        {a.sono ? null : <Text style={e.noSono}>{t.avisos.porQue[a.estado as keyof typeof t.avisos.porQue] ?? t.avisos.porQue.pendiente}</Text>}
       </View>
     </Pressable>
   );

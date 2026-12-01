@@ -786,7 +786,7 @@ invitar a un grupo y entrar desde el aviso. Sin errores ni desborde. Todo lo de 
 
 Pendiente: probarlo en un iPhone; el enlace de invitación; avisar por push cuando existan.
 
-## Notificaciones (validado el 1 de diciembre de 2026)
+## Notificaciones (validado e implementado el 1 de diciembre de 2026)
 
 Propuesta en `docs/etapa-4/29-notificaciones.html`. Decidido por Braulio:
 
@@ -811,3 +811,29 @@ Propuesta en `docs/etapa-4/29-notificaciones.html`. Decidido por Braulio:
 El envío va por el servicio de push de Expo. Para que llegue a un teléfono hacen falta el proyecto de
 EAS y las llaves de Apple (APNs) y Google (FCM) subidas a EAS por Braulio; la llave nunca va en el chat
 ni en el repositorio.
+
+Construido: la migración 030, `packages/ingesta/src/avisos.ts` y `apps/movil/src/avisos/`.
+- **La base decide todo.** `avisos_generar()` corre al final de cada pasada de la ingesta y escribe en la
+  bandeja (la `avisos_log` de la 005, ampliada) siete familias: cierre a 24 h y 1 h, elegir en Último en
+  pie (3 h antes del primer partido de la jornada) y cómo te fue, tu jornada, retos, amigos y grupos,
+  exacto, y la corrección de un marcador (dos disparadores sobre `puntajes_partido`: se guarda lo de
+  antes y se avisa solo si cambió). `avisos_por_enviar()` respeta interruptor, teléfono, tope y lo
+  social por hora, y deja en la bandeja la razón de lo que no sonó.
+- **El servidor** manda por Expo en tandas de 100 y le cuenta a la base qué contestó: un token con
+  `DeviceNotRegistered` se borra, y uno con cinco fallas seguidas también. Si el proyecto activa la
+  seguridad mejorada de Expo, el token va en `EXPO_ACCESS_TOKEN` de Vercel. Los recibos (a los 15 min)
+  aún no se leen.
+- **La app**: la hoja propia del permiso tras guardar un marcador (si la base dice que toca), el alta
+  del teléfono al abrir la app si ya hay permiso, abrir la pantalla del aviso al tocarlo, la campana de
+  Home con la bandeja y la razón de lo que no sonó, y en Yo › Ajustes los seis interruptores y el estado
+  del permiso (con «Abrir ajustes del teléfono» si el sistema lo negó).
+
+Probado: las reglas en la base en un bloque que se deshizo (horario, token inválido, tope, urgente,
+social juntado y la espera de la hora, interruptor apagado, sin teléfono, leer, baja del token, la
+corrección), las cuatro pruebas del servidor, y la app en el navegador a 390 px: la campana, la bandeja,
+tocar un aviso y llegar a Amigos, leer uno y todos, y los seis interruptores. Sin errores. Todo lo de la
+prueba se borró.
+
+Falta para que suene en un teléfono: el Project ID de EAS en `app.json`, la llave de APNs y la credencial
+FCM subidas a EAS, y una compilación propia instalada (en Android, Expo Go ya no recibe notificaciones
+remotas). Después: leer los recibos de Expo.

@@ -116,7 +116,7 @@ $$;
 create or replace function public.mis_avisos()
 returns jsonb language sql stable security definer set search_path = '' as $$
   select coalesce(jsonb_agg(jsonb_build_object('id', a.id, 'familia', a.familia, 'titulo', a.titulo, 'cuerpo', a.cuerpo, 'destino', a.destino,
-      'fecha', a.programado_para, 'sono', a.estado = 'enviado', 'leido', a.leido_en is not null) order by a.programado_para desc, a.id desc), '[]'::jsonb)
+      'fecha', a.programado_para, 'sono', a.estado = 'enviado', 'estado', a.estado, 'leido', a.leido_en is not null) order by a.programado_para desc, a.id desc), '[]'::jsonb)
   from (select * from public.avisos_log x where x.usuario_id = (select auth.uid()) and x.canal = 'push' and x.titulo is not null
           and x.programado_para <= now() and x.programado_para > now() - interval '30 days'
         order by x.programado_para desc limit 150) a;

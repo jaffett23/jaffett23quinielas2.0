@@ -270,7 +270,7 @@ export const en: Textos = {
   },
   avisos: {
     titulo: "Notifications", canal: "Jaffett23 notifications", sinLeer: "unread", leerTodo: "Mark all as read", vacio: "No notifications yet.", treintaDias: "Kept for 30 days.",
-    noSono: "Didn't ring: you'd had 3 today, it was night, or it's turned off.",
+    porQue: { tope: "Didn't ring: you'd had 3 today.", apagado: "Didn't ring: it's off in Me › Settings.", sin_aparato: "Didn't ring: notifications aren't on for this phone.", callado: "Didn't ring: it was night.", caducado: "Didn't ring: it had already passed.", error: "Didn't ring: sending failed.", pendiente: "About to ring." },
     permisoTitulo: "Want us to let you know?", permisoNota: "Only what matters for playing:",
     permisoLista: ["When you have scores left to fill and it's about to close", "Your points when each matchday ends", "Pronos challenges and Last One Standing", "Friend requests and group invitations"],
     permisoTope: "At most 3 a day, from 8:00 to 22:00. Change it anytime in Me › Settings.",

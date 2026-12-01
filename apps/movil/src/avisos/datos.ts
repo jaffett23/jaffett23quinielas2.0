@@ -2,7 +2,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/datos";
 
-export type Aviso = { id: number; familia: string; titulo: string; cuerpo: string; destino: string | null; fecha: string; sono: boolean; leido: boolean };
+export type Aviso = { id: number; familia: string; titulo: string; cuerpo: string; destino: string | null; fecha: string; sono: boolean; estado: string; leido: boolean };
 
 async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
   const { data, error } = await supabase.rpc(fn, args);
