@@ -8,6 +8,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle, Defs, LinearGradient, Path, Rect, Stop } from "react-native-svg";
+import { usePendientesSociales } from "@/amigos/datos";
 import { asentar, color, fuente } from "@/tema";
 import { t } from "@/textos";
 import { Vidrio } from "./Vidrio";
@@ -70,6 +71,9 @@ export function BarraInferior({ state, navigateToTab }: BottomTabBarProps) {
   }, [indice, tramo, activa, enBarra, x, luz]);
   const lampara = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }], opacity: luz.value }));
 
+  const sociales = usePendientesSociales().data;
+  const cuenta: Partial<Record<Ruta, number>> = { yo: sociales?.solicitudes ?? 0, grupos: sociales?.invitaciones ?? 0 };
+
   const ir = (ruta: Ruta) => {
     const destino = state.routes.find((r: { name: string }) => r.name === ruta);
     if (destino) navigateToTab(destino.key);
@@ -95,6 +99,7 @@ export function BarraInferior({ state, navigateToTab }: BottomTabBarProps) {
           ) : (
             <Pressable key={ruta} style={e.pestana} onPress={() => ir(ruta)} accessibilityRole="tab" accessibilityState={{ selected: activa === ruta }} testID={`tab-${ruta}`}>
               <Icono ruta={ruta} activo={activa === ruta} />
+              {(cuenta[ruta] ?? 0) > 0 ? <View style={e.globo} testID={`pendientes-${ruta}`}><Text style={e.globoTexto}>{cuenta[ruta]}</Text></View> : null}
               <Text style={[e.rotulo, activa === ruta && e.rotuloActivo]}>{ROTULO[ruta]}</Text>
             </Pressable>
           ))}
@@ -105,6 +110,8 @@ export function BarraInferior({ state, navigateToTab }: BottomTabBarProps) {
 }
 
 const e = StyleSheet.create({
+  globo: { position: "absolute", top: 0, right: "22%", minWidth: 17, height: 17, paddingHorizontal: 4, borderRadius: 9, backgroundColor: color.magenta, alignItems: "center", justifyContent: "center" },
+  globoTexto: { fontFamily: fuente.textoNegro, fontSize: 10.5, color: "#fff" },
   contenedor: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 12, alignItems: "center" },
   barra: { width: "100%", maxWidth: 520, borderRadius: 30 },
   fila: { flexDirection: "row", alignItems: "center", paddingVertical: 8 },

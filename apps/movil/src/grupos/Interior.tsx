@@ -8,6 +8,7 @@
 import { calificar } from "@jaffett23/reglas";
 import { useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { InvitarAmigos } from "@/amigos/EnGrupos";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { useNombre } from "@/persona/datos";
@@ -129,6 +130,7 @@ export function Miembros({ g, alSalir }: { g: Grupo; alSalir: () => void }) {
       {g.soy_admin && g.miembros.some((m) => m.protegido && !m.soy_yo) ? <Text style={[e.tenue, { paddingHorizontal: 6 }]}>{t.grupos.podioNota}</Text> : null}
       <Movimientos g={g} />
       <HojaSacar g={g} miembro={aSacar} alCerrar={() => setASacar(null)} />
+      {g.soy_miembro ? <InvitarAmigos grupo={g.id} /> : null}
       {g.codigo ? <Boton texto={copiado ? t.grupos.copiado : `${t.grupos.invitarCon} ${g.codigo}`} alPulsar={() => void compartir(`${t.grupos.mensajeInvita} ${g.nombre}: ${g.codigo}`).then(setCopiado)} testID="grupo-invitar" /> : null}
 
       {g.soy_admin ? (

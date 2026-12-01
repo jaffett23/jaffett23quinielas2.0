@@ -10,7 +10,7 @@ import { supabase } from "@/datos";
 import { t } from "@/textos";
 
 export type FichaPersona = {
-  usuario: string; es_ia: boolean; soy_yo: boolean; semilla: number | null; puestos: string[]; bloqueado: boolean; reportado: boolean;
+  usuario: string; es_ia: boolean; soy_yo: boolean; semilla: number | null; puestos: string[]; bloqueado: boolean; reportado: boolean; amistad: "ninguna" | "amigos" | "enviada" | "recibida";
   liga: string | null; puesto: number | null; jugadores: number | null; puntos: number; exactos: number;
 };
 export type MotivoPersona = "nombre_ofensivo" | "conducta" | "cuenta_falsa" | "trampa" | "otro";

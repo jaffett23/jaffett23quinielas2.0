@@ -15,6 +15,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
 import { textoDia } from "@/liga/fechas";
 import { useSesion } from "@/sesion/Sesion";
+import { Amigos } from "@/amigos/Amigos";
+import { usePendientesSociales } from "@/amigos/datos";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { BlobatarGrande } from "@/ui/BlobatarGrande";
@@ -156,7 +158,8 @@ export default function Yo() {
   const margen = useSafeAreaInsets();
   const { perfil, salir } = useSesion();
   const yo = useYo();
-  const [pestana, setPestana] = useState<"resumen" | "tienda" | "ajustes">("resumen");
+  const solicitudes = usePendientesSociales().data?.solicitudes ?? 0;
+  const [pestana, setPestana] = useState<"resumen" | "amigos" | "tienda" | "ajustes">("resumen");
   const y = yo.data;
   const usuario = y?.usuario ?? perfil?.usuario ?? "";
   return (
@@ -184,10 +187,11 @@ export default function Yo() {
           </Vidrio>
           <AvisoSuspension y={y} />
           {y ? <AvisoBorrado y={y} /> : null}
-          <Segmento<"resumen" | "tienda" | "ajustes"> opciones={[["resumen", t.yo.resumen], ["tienda", t.yo.tienda], ["ajustes", t.yo.ajustes]]} valor={pestana} alCambiar={setPestana} />
+          <Segmento<"resumen" | "amigos" | "tienda" | "ajustes"> opciones={[["resumen", t.yo.resumen], ["amigos", solicitudes > 0 ? `${t.amigos.titulo} · ${solicitudes}` : t.amigos.titulo], ["tienda", t.yo.tienda], ["ajustes", t.yo.ajustes]]} valor={pestana} alCambiar={setPestana} />
           {yo.isPending ? <ActivityIndicator color={color.magenta} style={{ marginTop: 30 }} />
             : !y ? <><Text style={e.error}>{t.aviso.sinConexion}</Text><Boton papel="claro" texto={t.acceso.salir} alPulsar={() => void salir()} testID="salir" /></>
             : pestana === "resumen" ? <Resumen y={y} alVerRetos={() => router.navigate("/pronos")} />
+            : pestana === "amigos" ? <Amigos yo={y.usuario} />
             : pestana === "tienda" ? <Tienda y={y} />
             : <Ajustes y={y} alSalir={() => void salir()} />}
         </View>

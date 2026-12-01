@@ -12,6 +12,7 @@ import { createContext, type ReactNode, useCallback, useContext, useMemo, useSta
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import Svg, { Circle, Path } from "react-native-svg";
 import { Hoja } from "@/grupos/Piezas";
+import { errorDeAmigos, usePedirAmistad, useQuitarAmistad, useResponderAmistad } from "@/amigos/datos";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { Blobatar, BlobatarGrande } from "@/ui/Blobatar";
@@ -22,6 +23,12 @@ type Donde = { liga: string | null; grupo: string | null };
 const SIN_AMBITO: Donde = { liga: null, grupo: null };
 const AmbitoCtx = createContext<Donde>(SIN_AMBITO);
 const AbrirCtx = createContext<(usuario: string, donde: Donde) => void>(() => {});
+
+/** Abrir la ficha de alguien desde cualquier sitio (el buscador de amigos, por ejemplo). */
+export function useAbrirFicha(): (usuario: string, liga?: string | null) => void {
+  const abrir = useContext(AbrirCtx);
+  return useCallback((usuario, liga) => abrir(usuario, { liga: liga ?? null, grupo: null }), [abrir]);
+}
 
 /** La pantalla dice dónde se está: la liga cuya tabla se mira y, si lo hay, el grupo. */
 export function Ambito({ liga, grupo, children }: { liga?: string | null; grupo?: string | null; children: ReactNode }) {
@@ -70,6 +77,8 @@ function Contenido({ f, donde, alCerrar }: { f: FichaPersona; donde: Donde; alCe
   const [detalle, setDetalle] = useState("");
   const [aviso, setAviso] = useState<string | null>(null);
   const reportar = useReportarPersona(), bloquear = useBloquear(), desbloquear = useDesbloquear();
+  const pedir = usePedirAmistad(), responder = useResponderAmistad(), quitar = useQuitarAmistad();
+  const alFallarAmistad = (err: unknown) => setAviso(errorDeAmigos(err));
   const ir = (p: Paso) => { setAviso(null); setPaso(p); };
   const alFallar = () => setAviso(t.persona.errBloquear);
 
@@ -134,6 +143,15 @@ function Contenido({ f, donde, alCerrar }: { f: FichaPersona; donde: Donde; alCe
       {f.bloqueado ? <Text style={e.estado} testID="ficha-bloqueado">{t.persona.loBloqueaste}</Text> : null}
       {f.reportado ? <Text style={e.estado} testID="ficha-reportado">{t.persona.yaReportado}</Text> : null}
       {aviso ? <Text style={e.error} accessibilityLiveRegion="polite">{aviso}</Text> : null}
+      {f.soy_yo || f.es_ia || f.bloqueado ? null
+        : f.amistad === "amigos" ? <Text style={e.estado} testID="ficha-amigos">{t.amigos.sonAmigos}</Text>
+        : f.amistad === "enviada" ? <Boton papel="claro" texto={`${t.amigos.solicitudEnviada} · ${t.amigos.cancelar}`} ocupado={quitar.isPending} alPulsar={() => quitar.mutate(f.usuario, { onError: alFallarAmistad })} testID="ficha-cancelar-solicitud" />
+        : f.amistad === "recibida" ? (
+          <View style={e.renglon}>
+            <View style={e.mitad}><Boton papel="claro" texto={t.amigos.rechazar} ocupado={responder.isPending} alPulsar={() => responder.mutate({ usuario: f.usuario, aceptar: false }, { onError: alFallarAmistad })} testID="ficha-rechazar" /></View>
+            <View style={e.mitad}><Boton texto={t.amigos.aceptar} ocupado={responder.isPending} alPulsar={() => responder.mutate({ usuario: f.usuario, aceptar: true }, { onError: alFallarAmistad })} testID="ficha-aceptar" /></View>
+          </View>
+        ) : <Boton texto={t.amigos.agregarAmigo} ocupado={pedir.isPending} alPulsar={() => pedir.mutate(f.usuario, { onSuccess: () => setAviso(null), onError: alFallarAmistad })} testID="ficha-agregar" />}
       {f.soy_yo || f.es_ia ? null : (
         <View style={e.renglon}>
           <View style={e.mitad}><Boton papel="claro" texto={t.persona.reportar} deshabilitado={f.reportado} alPulsar={() => ir("motivos")} testID="ficha-reportar" /></View>
