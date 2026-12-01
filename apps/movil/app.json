@@ -1,7 +1,8 @@
 {
   "expo": {
     "name": "Jaffett23",
-    "slug": "jaffett23",
+    "slug": "jaffett23quinielas",
+    "owner": "jaffett23",
     "version": "2.0.0",
     "orientation": "portrait",
     "scheme": "jaffett23",
