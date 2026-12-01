@@ -17,6 +17,7 @@ import { cargaDe } from "./cargar.ts";
 import { registrarConsumo, type Consumo } from "./consumo.ts";
 import { borrarCuentasVencidas, type ResultadoCuentas } from "./cuentas.ts";
 import { correrDetalles, type ResultadoDetalles } from "./detalles.ts";
+import { correrAvisos, type ResultadoAvisos } from "./avisos.ts";
 import { avisarIncidencias, type ResultadoIncidencias } from "./incidencias.ts";
 import { LIGAS } from "./ligas.ts";
 import { correrLigaDatos, type ResultadoLigaDatos } from "./ligas-datos.ts";
@@ -25,7 +26,7 @@ import { correrPronos, type ResultadoPronos } from "./pronos-corrida.ts";
 
 export type Modo = "vivo" | "completo" | "manual";
 export type ResultadoLiga = { liga: string; partidos?: number; cambios?: number; ms: number; error?: string };
-export type Resultado = { modo: Modo; ligas: ResultadoLiga[]; calificados: number; detalles: ResultadoDetalles; ligaDatos: ResultadoLigaDatos; noticias: ResultadoNoticias; pronos: ResultadoPronos; cuentas: ResultadoCuentas | null; consumo: Consumo[]; incidencias: ResultadoIncidencias; ms: number };
+export type Resultado = { modo: Modo; ligas: ResultadoLiga[]; calificados: number; detalles: ResultadoDetalles; ligaDatos: ResultadoLigaDatos; noticias: ResultadoNoticias; pronos: ResultadoPronos; cuentas: ResultadoCuentas | null; consumo: Consumo[]; incidencias: ResultadoIncidencias; avisos: ResultadoAvisos; ms: number };
 
 type Respuesta = { partidos: number; cambios: number };
 
@@ -75,5 +76,7 @@ export async function correr(base: Base, modo: Modo, pedidas: string[] = [], aho
   const consumo = await registrarConsumo(base);
   // Después del consumo, que es una de las dos incidencias que se avisan por correo.
   const incidencias = await avisarIncidencias(base).catch((e): ResultadoIncidencias => ({ enviadas: 0, a: 0, error: e instanceof Error ? e.message : String(e) }));
-  return { modo, ligas, calificados, detalles, ligaDatos, noticias, pronos, cuentas, consumo, incidencias, ms: Date.now() - t0 };
+  // Las notificaciones al final: para entonces ya se calificó, se resolvieron los retos y cerraron las jornadas.
+  const avisos = await correrAvisos(base).catch((e): ResultadoAvisos => ({ generados: 0, enviados: 0, mensajes: 0, errores: [e instanceof Error ? e.message : String(e)] }));
+  return { modo, ligas, calificados, detalles, ligaDatos, noticias, pronos, cuentas, consumo, incidencias, avisos, ms: Date.now() - t0 };
 }
