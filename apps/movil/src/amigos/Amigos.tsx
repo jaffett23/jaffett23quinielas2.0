@@ -110,9 +110,8 @@ function Tarjeta({ a, misPuntos, alAbrir }: { a: Amigo; misPuntos: number; alAbr
   );
 }
 
-function Detalle({ a, liga, alCerrar }: { a: Amigo; liga: string | null; alCerrar: () => void }) {
+function Detalle({ a, liga, alCerrar, alQuitar }: { a: Amigo; liga: string | null; alCerrar: () => void; alQuitar: () => void }) {
   const cara = useCaraACara(a.usuario, liga);
-  const quitar = useQuitarAmistad();
   const abrir = useAbrirFicha();
   const [confirma, setConfirma] = useState(false);
   const c = cara.data;
@@ -122,7 +121,7 @@ function Detalle({ a, liga, alCerrar }: { a: Amigo; liga: string | null; alCerra
       <Text style={e.nota}>{t.amigos.quitarNota}</Text>
       <View style={e.renglon}>
         <View style={e.mitad}><Boton papel="claro" texto={t.amigos.cancelar} alPulsar={() => setConfirma(false)} /></View>
-        <View style={e.mitad}><Boton papel="oscuro" texto={t.amigos.siQuitar} ocupado={quitar.isPending} alPulsar={() => quitar.mutate(a.usuario, { onSuccess: alCerrar })} testID="amigo-quitar-confirmar" /></View>
+        <View style={e.mitad}><Boton papel="oscuro" texto={t.amigos.siQuitar} alPulsar={alQuitar} testID="amigo-quitar-confirmar" /></View>
       </View>
     </>
   );
@@ -202,6 +201,7 @@ export function Amigos({ yo }: { yo: string }) {
   const [liga, setLiga] = useState<string | null>(null);
   const [abierto, setAbierto] = useState<Amigo | null>(null);
   const lista = useMisAmigos(liga);
+  const quitar = useQuitarAmistad();
   const d = lista.data;
   if (lista.isPending) return <ActivityIndicator color={color.magenta} style={{ marginTop: 30 }} />;
   if (!d) return <Text style={e.error}>{t.aviso.sinConexion}</Text>;
@@ -227,7 +227,9 @@ export function Amigos({ yo }: { yo: string }) {
       )}
       <Otros d={d} />
       <Hoja visible={!!abierto} alCerrar={() => setAbierto(null)} testID="hoja-cara">
-        {abierto ? <Detalle key={abierto.usuario} a={abierto} liga={d.liga} alCerrar={() => setAbierto(null)} /> : null}
+        {abierto ? <Detalle key={abierto.usuario} a={abierto} liga={d.liga} alCerrar={() => setAbierto(null)}
+          // La hoja se cierra ANTES de quitar: si siguiera abierta, volvería a pedir un cara a cara que ya no existe.
+          alQuitar={() => { const u = abierto.usuario; setAbierto(null); quitar.mutate(u); }} /> : null}
       </Hoja>
     </View>
   );
