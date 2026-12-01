@@ -278,7 +278,7 @@ export const es = {
     negado: "Le dijiste que no al sistema. Para recibirlas, actívalas en los ajustes del teléfono; mientras, llegan a la campana de Home.",
     abrirAjustes: "Abrir ajustes del teléfono", soloApp: "Las notificaciones llegan a la app instalada en el teléfono. Aquí los avisos se ven en la campana de Home.",
   },
-  nav: { vivo: "En vivo", grupos: "Grupos", home: "Home", pronos: "Pronos", yo: "Yo" },
+  nav: { vivo: "En vivo", grupos: "Grupos", home: "Inicio", pronos: "Pronos", yo: "Yo" },
   aviso: {
     correoInvalido: "Escribe un correo válido.",
     contrasenaCorta: "La contraseña necesita al menos 8 caracteres.",

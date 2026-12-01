@@ -93,8 +93,11 @@ export function BarraInferior({ state, navigateToTab }: BottomTabBarProps) {
             </Animated.View>
           )}
           {ORDEN.map((ruta) => ruta === "index" ? (
-            <Pressable key={ruta} style={e.centro} onPress={() => ir(ruta)} accessibilityRole="tab" accessibilityLabel={ROTULO[ruta]} accessibilityState={{ selected: activa === ruta }} testID="tab-home">
-              <View style={e.sello}><Text style={e.selloTexto}>23</Text></View>
+            // El 23 se dibuja FUERA del vidrio (abajo): el vidrio recorta lo que sobresale.
+            // Aquí queda su hueco y el rótulo, y todo el tramo se puede tocar.
+            <Pressable key={ruta} style={e.pestana} onPress={() => ir(ruta)} accessibilityRole="tab" accessibilityLabel={ROTULO[ruta]} accessibilityState={{ selected: activa === ruta }} testID="tab-home">
+              <View style={e.hueco} />
+              <Text style={[e.rotulo, activa === ruta && e.rotuloActivo]}>{ROTULO[ruta]}</Text>
             </Pressable>
           ) : (
             <Pressable key={ruta} style={e.pestana} onPress={() => ir(ruta)} accessibilityRole="tab" accessibilityState={{ selected: activa === ruta }} testID={`tab-${ruta}`}>
@@ -105,6 +108,11 @@ export function BarraInferior({ state, navigateToTab }: BottomTabBarProps) {
           ))}
         </View>
       </Vidrio>
+      <View style={e.selloCapa} pointerEvents="box-none">
+        <Pressable onPress={() => ir("index")} style={e.sello} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" testID="tab-home-sello">
+          <Text style={e.selloTexto}>23</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }
@@ -118,9 +126,11 @@ const e = StyleSheet.create({
   pestana: { flex: 1, alignItems: "center", gap: 3, paddingVertical: 4 },
   rotulo: { fontFamily: fuente.textoFuerte, fontSize: 10, color: color.tinta2 },
   rotuloActivo: { color: color.azul },
-  centro: { flex: 1, alignItems: "center", marginTop: -26 },
-  sello: { width: 54, height: 54, borderRadius: 27, backgroundColor: color.magenta, alignItems: "center", justifyContent: "center", shadowColor: color.magenta, shadowOpacity: 0.55, shadowRadius: 12, shadowOffset: { width: 0, height: 8 }, elevation: 8 },
-  selloTexto: { fontFamily: fuente.titulo, fontSize: 23, color: "#fff", letterSpacing: -1.2 },
+  hueco: { height: 26 },
+  // Sobresale 28 px por encima de la barra; su borde de abajo cae sobre el hueco.
+  selloCapa: { position: "absolute", top: -28, left: 0, right: 0, alignItems: "center" },
+  sello: { width: 64, height: 64, borderRadius: 32, backgroundColor: color.magenta, alignItems: "center", justifyContent: "center", shadowColor: color.magenta, shadowOpacity: 0.55, shadowRadius: 12, shadowOffset: { width: 0, height: 8 }, elevation: 8 },
+  selloTexto: { fontFamily: fuente.titulo, fontSize: 28, color: "#fff", letterSpacing: -1.4 },
   lampara: { position: "absolute", top: -8, height: 52, alignItems: "center" },
   filete: { width: 26, height: 3, borderBottomLeftRadius: 4, borderBottomRightRadius: 4, backgroundColor: color.magenta },
   haz: { position: "absolute", top: 0 },
