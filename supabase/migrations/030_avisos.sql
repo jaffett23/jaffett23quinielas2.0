@@ -433,19 +433,51 @@ returns jsonb language sql stable security definer set search_path = '' as $$
                and x.leido_en is null and x.programado_para <= now() and x.programado_para > now() - interval '30 days'));
 $$;
 
--- Los seis interruptores: `cambiar_ajustes` de la 022 conoce cuatro; se le suman exacto y uep.
+-- Los seis interruptores: los cuatro de la 022 más exacto y Último en pie.
+create or replace function public.cambiar_ajustes(p_idioma text default null, p_zona text default null, p_avisos jsonb default null)
+returns void language plpgsql security definer set search_path = '' as $$
+declare v_yo uuid := (select auth.uid());
+begin
+  if v_yo is null then raise exception 'sin_sesion'; end if;
+  if p_idioma is not null and p_idioma not in ('es', 'en') then raise exception 'idioma_invalido'; end if;
+  if p_zona is not null and not exists (select 1 from pg_catalog.pg_timezone_names z where z.name = p_zona) then raise exception 'zona_invalida'; end if;
+  update public.perfiles_privado set idioma = coalesce(p_idioma, idioma), zona_horaria = coalesce(p_zona, zona_horaria) where id = v_yo;
+  if p_avisos is not null then
+    insert into public.preferencias_avisos (usuario_id) values (v_yo) on conflict do nothing;
+    update public.preferencias_avisos set
+      cierre = case when jsonb_typeof(p_avisos->'cierre') = 'boolean' then (p_avisos->>'cierre')::boolean else cierre end,
+      resultado = case when jsonb_typeof(p_avisos->'resultado') = 'boolean' then (p_avisos->>'resultado')::boolean else resultado end,
+      rival_ia = case when jsonb_typeof(p_avisos->'retos') = 'boolean' then (p_avisos->>'retos')::boolean else rival_ia end,
+      social = case when jsonb_typeof(p_avisos->'grupos') = 'boolean' then (p_avisos->>'grupos')::boolean else social end,
+      exacto = case when jsonb_typeof(p_avisos->'exacto') = 'boolean' then (p_avisos->>'exacto')::boolean else exacto end,
+      uep = case when jsonb_typeof(p_avisos->'uep') = 'boolean' then (p_avisos->>'uep')::boolean else uep end
+    where usuario_id = v_yo;
+  end if;
+end;
+$$;
+
+-- Yo lee los seis.
 do $$
 declare d text;
 begin
-  d := pg_get_functiondef('public.cambiar_ajustes(jsonb)'::regprocedure);
-  if position('''uep''' in d) = 0 then
-    raise notice '%', left(d, 4000);
+  d := pg_get_functiondef('public.yo_abierto()'::regprocedure);
+  if position('pa.exacto' in d) = 0 then
+    d := replace(d, $r$'retos', pa.rival_ia, 'grupos', pa.social)$r$, $r$'retos', pa.rival_ia, 'grupos', pa.social, 'exacto', pa.exacto, 'uep', pa.uep)$r$);
+    if position('pa.exacto' in d) = 0 then raise exception 'No se pudo parchar yo_abierto'; end if;
+    execute d;
   end if;
 end $$;
 
 -- ── Permisos ────────────────────────────────────────────────────────────────
 revoke execute on function public.avisos_ajustar, public.en_horario, public.avisos_cuando, public.registrar_aparato, public.quitar_aparato, public.push_ofrecer,
   public.push_posponer, public.mis_avisos, public.leer_avisos, public.avisos_generar, public.avisos_por_enviar, public.avisos_resultado, public.pendientes_sociales,
-  public.puntos_antes, public.puntos_despues from public, anon, authenticated;
+  public.puntos_antes, public.puntos_despues, public.cambiar_ajustes from public, anon, authenticated;
 grant execute on function public.registrar_aparato, public.quitar_aparato, public.push_ofrecer, public.push_posponer, public.mis_avisos, public.leer_avisos,
-  public.pendientes_sociales to authenticated;
+  public.pendientes_sociales, public.cambiar_ajustes to authenticated;
+
+select p.proname as funcion, has_function_privilege('authenticated', p.oid, 'execute') as autenticado, has_function_privilege('anon', p.oid, 'execute') as anonimo,
+  position('pa.exacto' in pg_get_functiondef('public.yo_abierto()'::regprocedure)) > 0 as yo_seis
+from pg_proc p where p.pronamespace = 'public'::regnamespace
+  and p.proname in ('avisos_ajustar', 'en_horario', 'avisos_cuando', 'registrar_aparato', 'quitar_aparato', 'push_ofrecer', 'push_posponer', 'mis_avisos', 'leer_avisos',
+                    'avisos_generar', 'avisos_por_enviar', 'avisos_resultado', 'pendientes_sociales', 'cambiar_ajustes')
+order by 1;
