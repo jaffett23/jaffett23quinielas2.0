@@ -698,3 +698,27 @@ una mediana de 55 sin contar un ajuste de 900) y el panel en el navegador con cu
 prueba: cada sección y cada acción, a 1280 y 390 px, sin desborde ni errores. «Cambiar la
 dirección» leyó 53 notas reales del feed de Marca. Todo lo de la prueba se borró y lo cambiado
 volvió a su valor.
+
+## Reportar y bloquear desde la app (validado el 1 de diciembre de 2026)
+
+Propuesta en `docs/etapa-4/27-reportar.html`. Decidido por Braulio:
+
+1. **Variante A · la ficha de la persona.** Tocar a alguien (su Blobatar en un grupo, una tabla o En
+   vivo) abre una ficha chica con su Blobatar vestido, su puesto, sus puntos y sus exactos; abajo,
+   Reportar y Bloquear. El grupo se reporta desde el «⋯» de su encabezado.
+2. **Motivos.** Persona: nombre ofensivo, conducta ofensiva, cuenta falsa o duplicada, trampa y
+   otro. Grupo: nombre ofensivo y otro. «Otro» exige escribir el detalle.
+3. **Límite: un reporte abierto por persona o grupo, y dos reportes al día por cuenta** (día de
+   México). Pronos y uno mismo no se reportan ni se bloquean.
+4. **Alguien bloqueado en un grupo compartido** se ve como «Usuario bloqueado», sin Blobatar y con
+   sus puntos: ocultarlo descuadraría los puestos.
+5. **Quien bloqueas no entra a un grupo que administras**, ni con el código ni desde el catálogo, y
+   ve el mismo aviso que un vetado. Si ya estaba dentro, se queda.
+6. **Quien reportó ve «En revisión» y luego «Atendido»** en Yo › Cuenta › Mis reportes, sin saber
+   qué se hizo.
+7. **Tres personas distintas contra el mismo objetivo en 7 días suben el caso al principio de la
+   bandeja** del panel. No suspende nada por sí sola.
+
+El bloqueo es por eso que pide Apple (App Review 1.2): quien usa la app puede reportar y bloquear a
+quien abuse. Tapar al bloqueado es cosa de la pantalla (la app conoce tu lista); lo que de verdad
+impide algo —entrar a tus grupos— lo decide Postgres.
