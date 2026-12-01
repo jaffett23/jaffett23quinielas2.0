@@ -785,3 +785,29 @@ buscar (nadie, tú, alguien), agregar desde la ficha, cancelar, quitar, la tabla
 invitar a un grupo y entrar desde el aviso. Sin errores ni desborde. Todo lo de la prueba se borró.
 
 Pendiente: probarlo en un iPhone; el enlace de invitación; avisar por push cuando existan.
+
+## Notificaciones (validado el 1 de diciembre de 2026)
+
+Propuesta en `docs/etapa-4/29-notificaciones.html`. Decidido por Braulio:
+
+1. **Variante B · notificación y bandeja.** Además de la notificación del sistema, una campana en Home
+   con los avisos de 30 días, leídos y sin leer. Lo que no sonó por el tope o por un interruptor apagado
+   queda en la bandeja.
+2. **El permiso se pide al guardar la primera quiniela**, con una hoja propia antes del diálogo del
+   sistema. «Ahora no» se vuelve a ofrecer tras dos jornadas más con marcadores; si el sistema lo negó,
+   Yo explica cómo activarlo.
+3. **Cierre: 24 h y 1 h antes del primer partido del día con algo sin llenar**, uno solo aunque cierren
+   dos ligas; el de 24 h no sale si ya está todo lleno.
+4. **Tope de 3 al día.** La última llamada y elegir en Último en pie salen aunque ya se haya llegado;
+   lo social de una misma hora cuenta como uno.
+5. **Horario de 8:00 a 22:00 en la zona de cada quien** (la propuesta decía de 9 a 21). Fuera de él, el
+   cierre y Último en pie se adelantan a las 21:55; tu jornada, retos, social y correcciones esperan a
+   las 8:00; el exacto se calla (queda en la bandeja).
+6. **Seis interruptores, todos encendidos**: antes del cierre, tu jornada, retos de Pronos, amigos y
+   grupos, exacto en vivo y Último en pie.
+7. **Solo cifras en la notificación**; la voz de Pronos se queda dentro de la app.
+8. **El idioma del ajuste de Yo y los nombres en el texto.**
+
+El envío va por el servicio de push de Expo. Para que llegue a un teléfono hacen falta el proyecto de
+EAS y las llaves de Apple (APNs) y Google (FCM) subidas a EAS por Braulio; la llave nunca va en el chat
+ni en el repositorio.
