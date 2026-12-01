@@ -1,6 +1,6 @@
 /** Lo que contestan las funciones `admin_*` (migración 024). */
 export type Estado = { usuario: string | null; es_admin: boolean; aal: string; pendientes: number | null; incidencias?: number | null };
-export type FilaBandeja = { id: number; tipo: "reclamo" | "reporte"; motivo: string; creado_en: string; atendido_en: string | null; de: string | null; contra: string | null; grupo: string | null; reclamos_30: number };
+export type FilaBandeja = { id: number; tipo: "reclamo" | "reporte"; motivo: string; creado_en: string; atendido_en: string | null; de: string | null; contra: string | null; grupo: string | null; reclamos_30: number; reportantes_7d?: number; prioridad?: boolean };
 export type Caso = {
   id: number; tipo: "reclamo" | "reporte"; motivo: string; detalle: string | null; creado_en: string; atendido_en: string | null; nota: string | null; atendido_por: string | null;
   retrato: { puesto?: number; inactivo?: boolean; miembros?: number; publico?: boolean; unido_en?: string; modalidad?: string } | null;
@@ -20,7 +20,7 @@ export type FilaCuenta = { id: string; usuario: string; correo: string | null; p
 export type Cuenta = {
   id: string; usuario: string; correo: string | null; pais: string; alta: string; ultima_entrada: string | null; es_ia: boolean; es_admin: boolean;
   suspendida_hasta: string | null; suspension_motivo: string | null; borrado_el: string | null; ligas: string[]; grupos: { id: string; nombre: string; administra: boolean }[];
-  predicciones: number; reportes_hechos: number; reportes_recibidos: number; expulsiones_hechas: number; expulsiones_sufridas: number;
+  predicciones: number; reportes_hechos: number; reportes_recibidos: number; expulsiones_hechas: number; expulsiones_sufridas: number; bloqueada_por?: number; bloquea_a?: number;
 };
 export type FilaAuditoria = { id: number; accion: string; por: string | null; fecha: string; motivo: string | null; grupo: string | null; usuario: string | null };
 /** A partir de cuántos reclamos en 30 días un administrador de grupo queda «a revisar». */

@@ -699,7 +699,7 @@ prueba: cada sección y cada acción, a 1280 y 390 px, sin desborde ni errores. 
 dirección» leyó 53 notas reales del feed de Marca. Todo lo de la prueba se borró y lo cambiado
 volvió a su valor.
 
-## Reportar y bloquear desde la app (validado el 1 de diciembre de 2026)
+## Reportar y bloquear desde la app (validado e implementado el 1 de diciembre de 2026)
 
 Propuesta en `docs/etapa-4/27-reportar.html`. Decidido por Braulio:
 
@@ -710,10 +710,12 @@ Propuesta en `docs/etapa-4/27-reportar.html`. Decidido por Braulio:
    otro. Grupo: nombre ofensivo y otro. «Otro» exige escribir el detalle.
 3. **Límite: un reporte abierto por persona o grupo, y dos reportes al día por cuenta** (día de
    México). Pronos y uno mismo no se reportan ni se bloquean.
-4. **Alguien bloqueado en un grupo compartido** se ve como «Usuario bloqueado», sin Blobatar y con
+4. **Alguien bloqueado en un grupo compartido** se ve como «Bloqueado» (la palabra sola: «Usuario
+   bloqueado» se cortaba en la tabla angosta del grupo), sin Blobatar y con
    sus puntos: ocultarlo descuadraría los puestos.
-5. **Quien bloqueas no entra a un grupo que administras**, ni con el código ni desde el catálogo, y
-   ve el mismo aviso que un vetado. Si ya estaba dentro, se queda.
+5. **Quien bloqueas no entra a un grupo que administras**, ni con el código ni desde el catálogo. Ve
+   «No puedes entrar a este grupo», el mismo aviso que un vetado: no delata el bloqueo. Si ya estaba
+   dentro, se queda.
 6. **Quien reportó ve «En revisión» y luego «Atendido»** en Yo › Cuenta › Mis reportes, sin saber
    qué se hizo.
 7. **Tres personas distintas contra el mismo objetivo en 7 días suben el caso al principio de la
@@ -722,3 +724,22 @@ Propuesta en `docs/etapa-4/27-reportar.html`. Decidido por Braulio:
 El bloqueo es por eso que pide Apple (App Review 1.2): quien usa la app puede reportar y bloquear a
 quien abuse. Tapar al bloqueado es cosa de la pantalla (la app conoce tu lista); lo que de verdad
 impide algo —entrar a tus grupos— lo decide Postgres.
+
+Construido: la migración 028 y `apps/movil/src/persona/`.
+- **La ficha** (`PersonaProvider`, una sola hoja para toda la app): tocar el Blobatar de alguien en la
+  tabla de una liga, en un grupo (tabla, jornada, miembros), en Último en pie o en los pronósticos de
+  un partido. Dice su puesto en su país, puntos y exactos de la liga que se está mirando. Pronos no
+  abre ficha; la tuya no tiene acciones. En la tarjeta de En vivo se ve pero no se toca (ya es un botón).
+- **Reportar**: motivo, detalle (obligatorio con «Otro») y la confirmación, que ofrece bloquear.
+- **Bloquear**: con su explicación antes. `Cara` y `useNombre` tapan al bloqueado en todas las listas.
+- **El grupo** se reporta desde el «⋯» de su encabezado, también sin ser miembro.
+- **Yo › Ajustes › Cuenta**: «Bloqueados», con «Desbloquear», y «Mis reportes», con su estado.
+- **Panel**: la bandeja pone primero lo prioritario y lo marca; la ficha de una cuenta dice sus bloqueos.
+
+Probado: las reglas en la base dentro de un bloque que se deshizo, y la app en el navegador a 390 px
+con cuatro cuentas de prueba: la ficha, reportar, «Otro» sin detalle, el tercer reporte del día, el
+segundo al mismo objetivo, bloquear y verlo tapado en el grupo y en la tabla de la liga, reportar un
+grupo, Yo y desbloquear, y el bloqueado que prueba el código de un grupo de quien lo bloqueó. Sin
+errores ni desborde. Todo lo de la prueba se borró.
+
+Pendiente: probarlo en un iPhone, y las notas de App Review (dónde está el reporte y el bloqueo).

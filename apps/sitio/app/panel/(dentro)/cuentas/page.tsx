@@ -51,6 +51,7 @@ export default async function Cuentas({ searchParams }: { searchParams: Promise<
                 <dt>Marcadores llenados</dt><dd>{c.predicciones}</dd>
                 <dt>Reportes</dt><dd>{c.reportes_hechos} hechos · {c.reportes_recibidos} recibidos</dd>
                 <dt>Expulsiones</dt><dd>{c.expulsiones_hechas} hechas · {c.expulsiones_sufridas} sufridas</dd>
+                <dt>Bloqueos</dt><dd>{c.bloquea_a ?? 0} hechos · la bloquean {c.bloqueada_por ?? 0}</dd>
                 {c.borrado_el ? <><dt>Se borra el</dt><dd>{elDia(c.borrado_el)}</dd></> : null}
               </dl>
               {c.grupos.length ? <div><p className="tenue" style={{ margin: "0 0 4px" }}>Grupos</p><ul style={{ margin: 0, paddingLeft: 18 }}>{c.grupos.map((g) => <li key={g.id}><Link href={`/panel/grupos?grupo=${g.id}`}>{g.nombre}</Link>{g.administra ? " · administra" : ""}</li>)}</ul></div> : null}

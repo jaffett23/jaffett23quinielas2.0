@@ -172,7 +172,7 @@ export const en: Textos = {
     movimientos: "Activity", aLaVista: "visible to everyone", saco: "removed", readmitir: "Allow back", puedeVolver: "can rejoin",
     teSacaron: "removed you from", reclamar: "Appeal", entendido: "Got it", reclamoTitulo: "Appeal the removal", reclamoAyuda: "Tell us what happened (optional)",
     reclamoNota: "Jaffett23 reviews it, not the group admin.", enviarReclamo: "Send appeal", reclamoEnviado: "Appeal sent. Jaffett23 will review it.", yaPuedesVolver: "You can rejoin now.",
-    errVetado: "You were removed from this group and can't rejoin.",
+    errVetado: "You can't join this group.",
     volver: "Back to Groups", noExiste: "That group no longer exists or is private.", arranco: "starts in", irAElegir: "Pick my team", irALlenar: "Fill my picks",
   },
   vivo: {
@@ -233,8 +233,8 @@ export const en: Textos = {
     zona: "Time zone", usarLaDelAparato: "Use this phone's", cuenta: "Account",
   },
   persona: {
-    bloqueado: "Blocked user", abrirFicha: "Open profile of", masOpciones: "More options",
-    enSuPais: "in their country", sinPuesto: "Unranked", puntos: "Points", exactos: "Exact scores", jugadores: "players",
+    bloqueado: "Blocked", abrirFicha: "Open profile of", masOpciones: "More options",
+    enSuPais: "in their country, of", sinPuesto: "Unranked", puntos: "Points", exactos: "Exact scores", jugadores: "players",
     reportar: "Report", bloquear: "Block", desbloquear: "Unblock", cancelar: "Cancel", cerrar: "Close", enviar: "Send report", atras: "Back",
     reportarA: "Report", reportarGrupo: "Report this group", porQue: "Reason",
     motivo: { nombre_ofensivo: "Offensive name", conducta: "Offensive conduct", cuenta_falsa: "Fake or duplicate account", trampa: "Cheating", otro: "Other" },
@@ -243,7 +243,7 @@ export const en: Textos = {
     enviadoTitulo: "Report sent", enviado: "We review it and you'll see its status in Me › Account › My reports. They won't know it was you.",
     tambienBloquear: "Also block",
     yaReportado: "You already reported this. It's under review.",
-    bloquearA: "Block", bloquearNota: "You stop seeing their name and Blobatar: in your tables they show as “Blocked user”, with their points. They can't join groups you manage. They aren't told, and they stay in groups they're already in.",
+    bloquearA: "Block", bloquearNota: "You stop seeing their name and Blobatar: in your tables they show as “Blocked”, with their points. They can't join groups you manage. They aren't told, and they stay in groups they're already in.",
     bloqueadoHecho: "Blocked. Undo it in Me › Account › Blocked.", loBloqueaste: "You have them blocked.",
     errTope: "You already sent 2 reports today. You can send more tomorrow.", errYa: "You already have an open report about this.", errDetalle: "Tell us what happened: at least 5 letters.", errEnviar: "Couldn't send. Try again.", errBloquear: "Couldn't do it. Try again.",
     bloqueados: "Blocked", sinBloqueados: "You haven't blocked anyone.", desde: "since",

@@ -171,7 +171,7 @@ export const es = {
     movimientos: "Movimientos", aLaVista: "a la vista de todos", saco: "sacó a", readmitir: "Dejar volver", puedeVolver: "puede volver",
     teSacaron: "te sacó de", reclamar: "Reclamar", entendido: "Entendido", reclamoTitulo: "Reclamar la expulsión", reclamoAyuda: "Cuenta qué pasó (opcional)",
     reclamoNota: "Lo revisa Jaffett23, no quien administra el grupo.", enviarReclamo: "Enviar reclamo", reclamoEnviado: "Reclamo enviado. Lo revisa Jaffett23.", yaPuedesVolver: "Ya puedes volver a entrar.",
-    errVetado: "Te sacaron de este grupo y no puedes volver a entrar.",
+    errVetado: "No puedes entrar a este grupo.",
     volver: "Volver a Grupos", noExiste: "Ese grupo ya no existe o es privado.", arranco: "arranca en", irAElegir: "Elegir mi equipo", irALlenar: "Llenar mi quiniela",
   },
   vivo: {
@@ -232,8 +232,8 @@ export const es = {
     zona: "Zona horaria", usarLaDelAparato: "Usar la de este teléfono", cuenta: "Cuenta",
   },
   persona: {
-    bloqueado: "Usuario bloqueado", abrirFicha: "Abrir la ficha de", masOpciones: "Más opciones",
-    enSuPais: "en su país", sinPuesto: "Sin puesto", puntos: "Puntos", exactos: "Exactos", jugadores: "jugadores",
+    bloqueado: "Bloqueado", abrirFicha: "Abrir la ficha de", masOpciones: "Más opciones",
+    enSuPais: "en su país, de", sinPuesto: "Sin puesto", puntos: "Puntos", exactos: "Exactos", jugadores: "jugadores",
     reportar: "Reportar", bloquear: "Bloquear", desbloquear: "Desbloquear", cancelar: "Cancelar", cerrar: "Cerrar", enviar: "Enviar reporte", atras: "Atrás",
     reportarA: "Reportar a", reportarGrupo: "Reportar el grupo", porQue: "Motivo",
     motivo: { nombre_ofensivo: "Nombre ofensivo", conducta: "Conducta ofensiva", cuenta_falsa: "Cuenta falsa o duplicada", trampa: "Trampa", otro: "Otro" },
@@ -242,7 +242,7 @@ export const es = {
     enviadoTitulo: "Reporte enviado", enviado: "Lo revisamos y verás su estado en Yo › Cuenta › Mis reportes. No sabrá que fuiste tú.",
     tambienBloquear: "También bloquear a",
     yaReportado: "Ya lo reportaste. Está en revisión.",
-    bloquearA: "¿Bloquear a", bloquearNota: "Dejas de ver su nombre y su Blobatar: en tus tablas saldrá como «Usuario bloqueado», con sus puntos. No podrá entrar a los grupos que administras. No se le avisa y sigue en los grupos donde ya está.",
+    bloquearA: "¿Bloquear a", bloquearNota: "Dejas de ver su nombre y su Blobatar: en tus tablas saldrá como «Bloqueado», con sus puntos. No podrá entrar a los grupos que administras. No se le avisa y sigue en los grupos donde ya está.",
     bloqueadoHecho: "Bloqueado. Lo deshaces en Yo › Cuenta › Bloqueados.", loBloqueaste: "Lo tienes bloqueado.",
     errTope: "Ya enviaste 2 reportes hoy. Mañana puedes enviar más.", errYa: "Ya tienes un reporte abierto sobre esto.", errDetalle: "Escribe qué pasó: al menos 5 letras.", errEnviar: "No se pudo enviar. Inténtalo de nuevo.", errBloquear: "No se pudo. Inténtalo de nuevo.",
     bloqueados: "Bloqueados", sinBloqueados: "No has bloqueado a nadie.", desde: "desde el",

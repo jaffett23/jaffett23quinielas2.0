@@ -79,7 +79,7 @@ export default async function Bandeja({ searchParams }: { searchParams: Promise<
                 {filas.map((f) => (
                   <tr key={f.id} className={caso?.id === f.id ? "elegida" : undefined}>
                     <td><Link className="fila" href={enlace(f.id)}>{MOTIVO[f.motivo] ?? f.motivo}</Link><br /><span className={`chip ${f.tipo}`}>{f.tipo === "reclamo" ? "Reclamo" : "Reporte"}</span></td>
-                    <td>{f.de ?? "—"} <span className="tenue">contra</span> {f.contra ?? "—"}{f.reclamos_30 >= UMBRAL_REVISAR ? <><br /><span className="chip revisar">A revisar · {f.reclamos_30} reclamos</span></> : null}</td>
+                    <td>{f.de ?? "—"} <span className="tenue">contra</span> {f.contra ?? (f.grupo ? `el grupo ${f.grupo}` : "—")}{f.reclamos_30 >= UMBRAL_REVISAR ? <><br /><span className="chip revisar">A revisar · {f.reclamos_30} reclamos</span></> : null}{f.prioridad ? <><br /><span className="chip rojo">Prioridad · {f.reportantes_7d} personas en 7 días</span></> : null}</td>
                     <td className="ocultable">{f.grupo ?? "—"}</td>
                     <td className="tenue">{atendidos ? cuando(f.atendido_en) : espera(f.creado_en)}</td>
                   </tr>

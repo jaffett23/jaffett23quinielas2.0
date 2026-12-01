@@ -61,7 +61,7 @@ export const detalleVale = (motivo: string | null, detalle: string) => motivo !=
 type Paso = "ficha" | "motivos" | "enviado" | "bloquear";
 
 function Cifra({ valor, rotulo }: { valor: string; rotulo: string }) {
-  return <View style={e.cifra}><Text style={e.cifraValor}>{valor}</Text><Text style={e.cifraRotulo} numberOfLines={1}>{rotulo}</Text></View>;
+  return <View style={e.cifra}><Text style={e.cifraValor}>{valor}</Text><Text style={e.cifraRotulo} numberOfLines={2}>{rotulo}</Text></View>;
 }
 
 function Contenido({ f, donde, alCerrar }: { f: FichaPersona; donde: Donde; alCerrar: () => void }) {
@@ -126,7 +126,7 @@ function Contenido({ f, donde, alCerrar }: { f: FichaPersona; donde: Donde; alCe
       </View>
       {f.liga ? (
         <View style={e.cifras}>
-          <Cifra valor={f.puesto ? `${f.puesto}.º` : "—"} rotulo={f.puesto ? `${t.persona.enSuPais} · ${f.jugadores} ${t.persona.jugadores}` : t.persona.sinPuesto} />
+          <Cifra valor={f.puesto ? `${f.puesto}.º` : "—"} rotulo={f.puesto ? `${t.persona.enSuPais} ${f.jugadores}` : t.persona.sinPuesto} />
           <Cifra valor={String(f.puntos)} rotulo={t.persona.puntos} />
           <Cifra valor={String(f.exactos)} rotulo={t.persona.exactos} />
         </View>
