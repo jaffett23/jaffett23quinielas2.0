@@ -1,0 +1,720 @@
+<title>Reportar y bloquear</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Layout: un conmutador de estado arriba y tres teléfonos lado a lado: reportar y bloquear
+   resueltos de tres formas. En el teléfono las columnas se apilan. Un solo tema a propósito:
+   el producto es Light Mode sobre blanco puro (docs/etapa-3/decisiones.md). */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78;
+  --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --fondo: #FFFFFF; --azul: #1F86EA; --hielo: #5CB0FF;
+  --lima: #D8FF5E; --lima-tinta: #24330A;
+  --rojo: #E5484D; --verde: #18A058;
+  --linea: rgba(20, 10, 40, .10); --velo: rgba(20, 10, 40, .06);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vidrio: linear-gradient(140deg, rgba(255,255,255,.82), rgba(255,255,255,.52));
+  --vidrio-sombra: 0 10px 30px -14px rgba(40,20,70,.22), 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 .5px rgba(20,10,40,.07);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--fondo); color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pagina { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+h1 b { color: var(--magenta); }
+.entrada { color: var(--tinta-2); max-width: 62ch; margin: 0; }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.indice a { display: inline-block; padding: 7px 14px; border-radius: 99px; background: var(--velo); color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+.indice a:hover { background: color-mix(in srgb, var(--magenta) 12%, white); color: var(--magenta-tinta); }
+
+.seccion { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--linea); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -.025em; line-height: 1.05; margin: 0 0 8px; }
+.seccion > p { color: var(--tinta-2); max-width: 66ch; margin: 0 0 22px; }
+.conmutador { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--velo); margin: 0 0 26px; }
+.conmutador button { border: 0; background: none; padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--tinta-2); }
+.conmutador button[aria-pressed="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 1000px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+.var { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.var-cab { display: flex; align-items: baseline; gap: 10px; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 20px; letter-spacing: -.015em; margin: 0; }
+.var-idea { margin: 2px 0 0; color: var(--tinta-2); font-size: 14px; min-height: 3em; }
+.notas { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--tinta-2); max-width: 340px; margin-inline: auto; width: 100%; }
+.notas li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; }
+.notas li::before { content: "+"; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo); }
+
+/* ── El teléfono ─────────────────────────────────────────────────────────── */
+.tel { position: relative; width: 100%; max-width: 340px; height: 700px; margin: 0 auto; border-radius: 44px; background: #fff; border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30,10,40,.28); overflow: hidden; isolation: isolate; display: flex; flex-direction: column; font-size: 13px; line-height: 1.3; }
+.tel::before, .tel::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(50px); pointer-events: none; }
+.tel::before { width: 240px; height: 240px; left: -80px; top: 40px; background: rgba(239,48,147,.26); }
+.tel::after { width: 270px; height: 270px; right: -100px; bottom: 90px; background: rgba(92,176,255,.32); }
+.pant { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 12px 14px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none; }
+.pant::-webkit-scrollbar { display: none; }
+.vidrio { background: var(--vidrio); border: 1px solid rgba(255,255,255,.9); border-radius: 22px; box-shadow: var(--vidrio-sombra); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); }
+.num { font-family: var(--titulo); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.tenue { color: var(--tinta-2); }
+
+
+/* Barra inferior */
+.nav { flex: none; margin: 0 8px 10px; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 7px 4px 6px; border-radius: 28px; }
+.pest { display: grid; justify-items: center; gap: 2px; font-size: 9.5px; font-weight: 600; color: var(--tinta-2); }
+.pest svg { width: 22px; height: 22px; }
+.pest.centro { margin-top: -24px; }
+.sello { width: 48px; height: 48px; border-radius: 50%; background: var(--magenta); color: #fff; display: grid; place-items: center; font-family: var(--titulo); font-weight: 800; font-size: 21px; letter-spacing: -.05em; box-shadow: 0 10px 18px -8px rgba(239,48,147,.7); }
+
+.decide { margin-top: 64px; padding: 24px; border-radius: 24px; background: var(--velo); }
+.decide h2 { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; margin: 0 0 10px; }
+.decide ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 70ch; }
+.decide p { margin: 14px 0 0; color: var(--tinta-2); font-size: 13.5px; max-width: 70ch; }
+
+/* ── En vivo ────────────────────────────────────────────────────────────── */
+.pant > * { flex: none; }
+.pest.activa { color: var(--azul); }
+.estados { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; padding: 10px 0; margin: 0 0 16px; background: color-mix(in srgb, var(--fondo) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.estados .conmutador { margin: 0; max-width: 100%; overflow-x: auto; }
+.estados .conmutador button { white-space: nowrap; }
+.sello-d { display: inline-block; padding: 2px 9px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-size: 11.5px; font-weight: 700; vertical-align: 2px; margin-left: 8px; font-family: var(--texto, inherit); letter-spacing: 0; }
+.tabla-w { overflow-x: auto; }
+.aviso-r { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--velo); font-size: 13px; color: var(--tinta-2); max-width: 78ch; }
+.decide h3 { font-family: var(--titulo); font-weight: 700; font-size: 16px; margin: 18px 0 6px; }
+.preg { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; counter-reset: p; }
+.preg > li { counter-increment: p; display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 10px; }
+.preg > li::before { content: counter(p); font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); line-height: 1.1; }
+.preg h3 { margin: 0 0 4px; font-family: var(--titulo); font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
+.preg p { margin: 0 0 6px; font-size: 14px; color: var(--tinta-2); max-width: 72ch; }
+.preg ul { margin: 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; max-width: 72ch; }
+.rec { display: inline-block; padding: 1px 8px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-size: 11.5px; font-weight: 700; margin-left: 4px; white-space: nowrap; }
+.tabla-r { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 560px; }
+.tabla-r th, .tabla-r td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+.tabla-r th { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-2); }
+.tabla-r td:last-child, .tabla-r th:last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* ── «Yo» ────────────────────────────────────────────────────────────────── */
+.y-titulo { font-family: var(--titulo); font-weight: 800; font-size: 24px; letter-spacing: -.03em; margin: 0 4px; }
+.y-rot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 6px; font-weight: 700; font-size: 12px; }
+.y-rot span { font-weight: 400; font-size: 11px; color: var(--tinta-2); }
+.y-tenue { color: var(--tinta-2); font-size: 11.5px; }
+.y-saldo { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px 5px 8px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-family: var(--titulo); font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.y-saldo small { font-family: var(--texto); font-weight: 700; font-size: 10.5px; }
+.y-coin { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px 5px 8px; border-radius: 99px; background: var(--velo); color: var(--tinta-3); font-weight: 700; font-size: 11px; white-space: nowrap; }
+.y-boton { border: 0; border-radius: 99px; min-height: 40px; padding: 0 18px; font-weight: 700; font-size: 13px; background: var(--magenta); color: #fff; }
+.y-boton.oscuro { background: var(--tinta); } .y-boton.claro { background: #fff; color: var(--tinta); box-shadow: 0 0 0 1px var(--linea) inset; }
+.y-boton { white-space: nowrap; }
+.y-boton.chico { min-height: 32px; padding: 0 12px; font-size: 12px; }
+.y-boton[disabled] { background: var(--velo); color: var(--tinta-3); cursor: default; box-shadow: none; }
+.y-blob svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* A · el personaje */
+.y-escena { position: relative; padding: 14px 14px 16px; display: grid; justify-items: center; gap: 6px; text-align: center; }
+.y-escena .y-blob { width: 168px; height: 168px; }
+.y-escena.chica .y-blob { width: 124px; height: 124px; }
+.y-usuario { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; line-height: 1.05; margin: 0; }
+.y-escena-pie { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 4px; }
+.y-losas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.y-losa { padding: 11px 12px; border-radius: 18px; display: grid; gap: 1px; }
+.y-losa b { font-family: var(--titulo); font-weight: 800; font-size: 24px; letter-spacing: -.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.y-losa span { font-size: 11px; color: var(--tinta-2); }
+.y-losa i { font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--magenta-tinta); }
+
+/* filas y listas (las tres) */
+.y-lista { padding: 2px 4px; border-radius: 20px; }
+.y-fila { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px; width: 100%; border: 0; background: none; text-align: left; font-size: 13px; }
+.y-fila + .y-fila { border-top: 1px solid var(--linea); }
+.y-fila .y-ico { flex: none; width: 30px; height: 30px; border-radius: 10px; background: var(--velo); display: grid; place-items: center; }
+.y-fila .y-ico svg { width: 17px; height: 17px; }
+.y-fila .y-med { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.y-fila .y-med b { font-weight: 700; } .y-fila .y-med span { font-size: 11px; color: var(--tinta-2); overflow-wrap: anywhere; }
+.y-fila .y-val { flex: none; font-weight: 700; font-size: 12px; color: var(--tinta-2); font-variant-numeric: tabular-nums; text-align: right; }
+.y-fila .y-flecha { flex: none; color: var(--tinta-3); font-weight: 700; }
+.y-fila.peligro .y-med b { color: #B42318; }
+.y-interr { flex: none; width: 38px; height: 22px; border-radius: 99px; background: #D5D1DB; position: relative; border: 0; padding: 0; }
+.y-interr::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .18s; }
+.y-interr[aria-checked="true"] { background: var(--verde); } .y-interr[aria-checked="true"]::after { transform: translateX(16px); }
+@media (prefers-reduced-motion: reduce) { .y-interr::after { transition: none; } }
+.y-seg { display: inline-flex; padding: 3px; border-radius: 99px; background: var(--velo); flex: none; }
+.y-seg span { padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700; color: var(--tinta-2); }
+.y-seg span.si { background: #fff; color: var(--tinta); box-shadow: 0 1px 4px rgba(30,10,50,.14); }
+
+/* tienda */
+.y-cats { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; padding: 0 2px; }
+.y-cats span { flex: none; padding: 6px 12px; border-radius: 99px; background: var(--velo); font-weight: 700; font-size: 11.5px; }
+.y-cats span.si { background: var(--tinta); color: #fff; }
+.y-rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.y-art { padding: 10px; border-radius: 18px; display: grid; gap: 6px; justify-items: center; text-align: center; }
+.y-art .y-blob { width: 74px; height: 74px; }
+.y-art b { font-size: 12.5px; } .y-art .y-rareza { font-size: 9.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-3); }
+.y-art.puesto { box-shadow: 0 0 0 2px var(--tinta) inset, var(--vidrio-sombra); }
+.y-precio { display: inline-flex; align-items: center; gap: 3px; font-family: var(--titulo); font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; }
+.y-art-fila { display: flex; align-items: center; gap: 10px; padding: 8px; }
+.y-art-fila + .y-art-fila { border-top: 1px solid var(--linea); }
+.y-art-fila .y-blob { flex: none; width: 52px; height: 52px; }
+.y-art-fila .y-med { flex: 1; min-width: 0; display: grid; gap: 1px; } .y-art-fila .y-med span { font-size: 11px; color: var(--tinta-2); }
+.y-falta { font-size: 10.5px; font-weight: 700; color: #B42318; }
+
+/* B · el tablero */
+.y-cab { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+.y-cab .y-blob { flex: none; width: 54px; height: 54px; }
+.y-cab .y-med { flex: 1; min-width: 0; } .y-cab .y-usuario { font-size: 18px; }
+.y-pest { display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px; border-radius: 99px; background: var(--velo); }
+.y-pest button { border: 0; background: none; padding: 8px 4px; border-radius: 99px; font-weight: 700; font-size: 12.5px; color: var(--tinta-2); }
+.y-pest button[aria-selected="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+.y-liga { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 9px 8px; }
+.y-liga + .y-liga { border-top: 1px solid var(--linea); }
+.y-liga b { font-size: 13px; } .y-liga .y-puesto { font-size: 11px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.y-liga .y-pts { font-family: var(--titulo); font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
+.y-barrita { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: var(--velo); overflow: hidden; }
+.y-barrita i { display: block; height: 100%; border-radius: 3px; background: var(--magenta); }
+.y-tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.y-tres .y-losa { padding: 9px 8px; text-align: center; } .y-tres .y-losa b { font-size: 20px; }
+.y-duelo { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 18px; background: #14122B; color: #fff; }
+.y-duelo b { font-family: var(--titulo); font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; } .y-duelo span { flex: 1; font-size: 12px; color: rgba(255,255,255,.8); }
+.y-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.y-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 99px; background: #fff; box-shadow: 0 0 0 1px var(--linea) inset; font-weight: 700; font-size: 11.5px; }
+.y-mov { display: flex; align-items: baseline; gap: 8px; padding: 8px; font-size: 12.5px; }
+.y-mov + .y-mov { border-top: 1px solid var(--linea); }
+.y-mov span { flex: 1; min-width: 0; } .y-mov small { color: var(--tinta-2); font-size: 10.5px; display: block; }
+.y-mov b { font-family: var(--titulo); font-weight: 800; font-variant-numeric: tabular-nums; } .y-mov b.mas { color: #0E6B39; } .y-mov b.menos { color: var(--tinta-2); }
+
+/* C · la lista y sus hojas */
+.y-grupo { display: grid; gap: 6px; }
+.y-cortina { position: absolute; inset: 0; z-index: 3; background: rgba(12,11,18,.38); display: flex; align-items: flex-end; }
+.y-hoja { width: 100%; max-height: 78%; overflow-y: auto; scrollbar-width: none; margin: 0 8px 10px; padding: 8px 12px 14px; border-radius: 28px; background: #fff; box-shadow: 0 -10px 40px rgba(20,10,40,.25); display: grid; gap: 10px; }
+.y-hoja::before { content: ""; justify-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D5D1DB; }
+.y-hoja h4 { margin: 0; font-family: var(--titulo); font-weight: 800; font-size: 18px; letter-spacing: -.02em; }
+.y-hoja .y-escena { padding: 0; } .y-hoja .y-escena .y-blob { width: 104px; height: 104px; }
+.y-carril { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 2px 12px; }
+.y-carril .y-art { flex: none; width: 136px; background: #fff; box-shadow: 0 0 0 1px var(--linea) inset; }
+.y-carril .y-art.puesto { box-shadow: 0 0 0 2px var(--tinta) inset; }
+.y-vacio { padding: 16px 14px; border-radius: 18px; background: var(--velo); display: grid; gap: 8px; font-size: 12.5px; color: var(--tinta-2); }
+.y-vacio b { color: var(--tinta); font-size: 13.5px; }
+.y-vacio ul { margin: 0; padding-left: 16px; display: grid; gap: 3px; }
+.y-admin { padding: 10px 12px; border-radius: 18px; border: 1px dashed #BDB8C6; display: grid; gap: 6px; }
+.y-admin .y-barrita i { background: var(--azul); }
+.y-cuadro { overflow-x: auto; }
+.y-cuadro table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 13.5px; }
+.y-cuadro th, .y-cuadro td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+.y-cuadro th { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-2); }
+@keyframes y-gel { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.025, .975); } }
+.y-blob .gel { transform-origin: 60px 100px; animation: y-gel var(--t, 2.8s) ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .y-blob .gel { animation: none; } }
+
+/* ── Reportar y bloquear ─────────────────────────────────────────────────── */
+.r-cab { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 14px; }
+.r-cab .r-med { flex: 1; min-width: 0; }
+.r-cab h4 { margin: 0; font-family: var(--titulo); font-weight: 800; font-size: 19px; letter-spacing: -.02em; line-height: 1.05; }
+.r-cab small { font-size: 11px; color: var(--tinta-2); }
+.r-mas { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--velo); display: grid; place-items: center; padding: 0; }
+.r-mas svg { width: 16px; height: 16px; }
+.r-mas.chico { width: 32px; height: 32px; background: transparent; }
+.r-mas[aria-expanded="true"] { background: var(--tinta); } .r-mas[aria-expanded="true"] circle { fill: #fff; }
+.r-rot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 2px 6px 0; font-weight: 700; font-size: 12px; }
+.r-rot span { font-weight: 400; font-size: 11px; color: var(--tinta-2); }
+.r-tabla { padding: 2px 4px; border-radius: 20px; }
+.r-fila { position: relative; display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 6px 6px 6px 8px; width: 100%; border: 0; background: none; text-align: left; font-size: 13px; border-radius: 14px; }
+.r-fila + .r-fila { border-top: 1px solid var(--linea); border-radius: 0; }
+.r-fila .r-pos { flex: none; width: 18px; font-weight: 700; font-size: 12px; color: var(--tinta-3); font-variant-numeric: tabular-nums; text-align: center; }
+.r-fila .y-blob { flex: none; width: 34px; height: 34px; }
+.r-fila .r-nom { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.r-fila .r-nom b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r-fila .r-nom span { font-size: 10.5px; color: var(--tinta-2); }
+.r-fila .r-pts { flex: none; font-family: var(--titulo); font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; min-width: 28px; text-align: right; }
+.r-fila.yo { background: color-mix(in srgb, var(--lima) 55%, transparent); border-radius: 14px; }
+.r-fila.yo + .r-fila { border-top-color: transparent; }
+.r-fila.tocada { background: var(--velo); }
+.r-fila.alzada { z-index: 4; background: #fff; border-radius: 16px; box-shadow: 0 18px 40px -12px rgba(20,10,40,.45); transform: scale(1.03); }
+.r-fila.bloq .r-nom b { color: var(--tinta-3); font-weight: 600; }
+.r-hueco { flex: none; width: 34px; height: 34px; border-radius: 50%; background: repeating-linear-gradient(135deg, #E6E3EA 0 4px, #F1EFF3 4px 8px); display: grid; place-items: center; }
+.r-hueco svg { width: 14px; height: 14px; }
+.r-ia { font-size: 9.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--azul); }
+.r-pista { display: flex; align-items: center; gap: 7px; padding: 8px 10px; border-radius: 14px; background: var(--velo); font-size: 11.5px; color: var(--tinta-2); }
+.r-pista svg { flex: none; width: 16px; height: 16px; }
+.r-partidos { display: grid; gap: 6px; }
+.r-partido { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 18px; font-size: 12px; font-weight: 700; }
+.r-partido span:last-child { text-align: right; }
+.r-partido i { font-style: normal; font-family: var(--titulo); font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
+
+/* hojas, menús y diálogos dentro del teléfono */
+.r-cortina { position: absolute; inset: 0; z-index: 3; background: rgba(12,11,18,.38); display: flex; align-items: flex-end; }
+.r-cortina.borrosa { background: rgba(240,238,245,.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); align-items: stretch; }
+.r-cortina.centro { align-items: center; justify-content: center; padding: 18px; }
+.r-hoja { width: 100%; max-height: 86%; overflow-y: auto; scrollbar-width: none; margin: 0 8px 10px; padding: 8px 14px 14px; border-radius: 28px; background: #fff; box-shadow: 0 -10px 40px rgba(20,10,40,.25); display: grid; gap: 10px; }
+.r-hoja::before { content: ""; justify-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D5D1DB; }
+.r-hoja h4, .r-dialogo h4 { margin: 0; font-family: var(--titulo); font-weight: 800; font-size: 18px; letter-spacing: -.02em; line-height: 1.1; }
+.r-quien { display: flex; align-items: center; gap: 10px; }
+.r-quien .y-blob { flex: none; width: 38px; height: 38px; }
+.r-ficha { display: grid; justify-items: center; text-align: center; gap: 4px; padding-top: 2px; }
+.r-ficha .y-blob { width: 112px; height: 112px; }
+.r-ficha h4 { font-size: 22px; }
+.r-datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.r-datos div { padding: 8px 6px; border-radius: 14px; background: var(--velo); text-align: center; display: grid; gap: 1px; }
+.r-datos b { font-family: var(--titulo); font-weight: 800; font-size: 17px; font-variant-numeric: tabular-nums; }
+.r-datos span { font-size: 10px; color: var(--tinta-2); }
+.r-botones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.r-boton { border: 0; border-radius: 99px; min-height: 44px; padding: 0 16px; font-weight: 700; font-size: 13px; background: var(--tinta); color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.r-boton.claro { background: #fff; color: var(--tinta); box-shadow: 0 0 0 1px var(--linea) inset; }
+.r-boton.rojo { background: #D92D20; }
+.r-boton.rojo-claro { background: #FDE7E8; color: #B42318; }
+.r-boton[disabled] { background: var(--velo); color: var(--tinta-3); box-shadow: none; cursor: default; }
+.r-boton svg { width: 15px; height: 15px; }
+.r-acciones { border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--linea) inset; overflow: hidden; }
+.r-accion { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px 14px; border: 0; background: none; text-align: left; font-weight: 700; font-size: 13.5px; }
+.r-accion + .r-accion { border-top: 1px solid var(--linea); }
+.r-accion svg { flex: none; width: 18px; height: 18px; }
+.r-accion .r-med { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.r-accion .r-med span { font-weight: 400; font-size: 11px; color: var(--tinta-2); }
+.r-accion.rojo { color: #B42318; }
+.r-accion[aria-disabled="true"] { color: var(--tinta-3); cursor: default; }
+.r-menu { position: absolute; left: 14px; right: 60px; z-index: 5; border-radius: 16px; background: rgba(255,255,255,.96); box-shadow: 0 20px 50px -10px rgba(20,10,40,.4), 0 0 0 .5px rgba(20,10,40,.1); overflow: hidden; }
+.r-menu .r-accion { min-height: 44px; font-size: 13px; justify-content: space-between; flex-direction: row-reverse; }
+.r-menu .r-accion .r-med { text-align: left; }
+.r-menu-cab { padding: 9px 14px; font-size: 11px; color: var(--tinta-2); border-bottom: 1px solid var(--linea); }
+.r-motivos { display: grid; gap: 6px; }
+.r-motivo { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 7px 12px; border-radius: 14px; border: 1px solid var(--linea); background: #fff; width: 100%; text-align: left; font-weight: 600; font-size: 13px; }
+.r-motivo[aria-checked="true"] { border-color: var(--tinta); background: #F4F2F8; }
+.r-motivo .r-med { flex: 1; display: grid; gap: 1px; } .r-motivo .r-med span { font-weight: 400; font-size: 10.5px; color: var(--tinta-2); }
+.r-radio { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--tinta-3); display: grid; place-items: center; }
+.r-motivo[aria-checked="true"] .r-radio { border-color: var(--tinta); }
+.r-motivo[aria-checked="true"] .r-radio::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--tinta); }
+.r-etq { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 800; color: var(--tinta-3); }
+.r-campo { width: 100%; min-height: 70px; border-radius: 14px; border: 1px solid var(--linea); padding: 10px 12px; font: inherit; font-size: 13px; resize: none; }
+.r-cuenta { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--tinta-2); }
+.r-nota { margin: 0; font-size: 11.5px; color: var(--tinta-2); line-height: 1.45; }
+.r-nota b { color: var(--tinta); }
+.r-hecho { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 4px 0; }
+.r-hecho .r-sello { width: 52px; height: 52px; border-radius: 50%; background: var(--lima); display: grid; place-items: center; }
+.r-hecho .r-sello svg { width: 24px; height: 24px; }
+.r-pasos { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 12px; color: var(--tinta-2); text-align: left; }
+.r-pasos li { display: grid; grid-template-columns: 20px 1fr; gap: 8px; align-items: start; }
+.r-pasos li i { width: 20px; height: 20px; border-radius: 50%; background: var(--velo); display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 10.5px; color: var(--tinta); }
+.r-estado { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 14px; background: #FCEFCB; color: #7A5200; font-size: 12px; font-weight: 600; }
+.r-estado svg { flex: none; width: 16px; height: 16px; }
+.r-dialogo { width: 100%; padding: 18px 16px 14px; border-radius: 26px; background: #fff; box-shadow: 0 24px 60px -16px rgba(20,10,40,.45); display: grid; gap: 12px; }
+.r-dialogo ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 12px; color: var(--tinta-2); }
+.r-dialogo li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; }
+.r-dialogo li svg { width: 16px; height: 16px; margin-top: 1px; }
+.r-yo-fila { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px; }
+.r-yo-fila + .r-yo-fila { border-top: 1px solid var(--linea); }
+.r-yo-fila .r-med { flex: 1; min-width: 0; display: grid; gap: 1px; } .r-yo-fila .r-med span { font-size: 10.5px; color: var(--tinta-2); }
+.r-volver { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--tinta-2); padding: 0 4px; }
+.r-volver svg { width: 14px; height: 14px; }
+.r-grupos-lista { display: grid; gap: 8px; }
+.r-gtarj { position: relative; display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 20px; width: 100%; border: 0; text-align: left; font-size: 12.5px; }
+.r-gtarj .r-med { flex: 1; min-width: 0; display: grid; gap: 2px; } .r-gtarj .r-med b { font-size: 14px; } .r-gtarj .r-med span { font-size: 11px; color: var(--tinta-2); }
+.r-gtarj .r-insig { flex: none; width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; font-family: var(--titulo); font-weight: 800; color: #fff; font-size: 14px; }
+.r-gtarj.alzada { z-index: 4; background: #fff; box-shadow: 0 18px 40px -12px rgba(20,10,40,.45); transform: scale(1.03); }
+.r-chip { display: inline-block; padding: 1px 7px; border-radius: 99px; background: var(--velo); font-size: 10px; font-weight: 700; color: var(--tinta-2); }
+.r-dedo { position: absolute; right: 18px; top: 50%; width: 30px; height: 30px; margin-top: -15px; border-radius: 50%; background: rgba(239,48,147,.25); box-shadow: 0 0 0 6px rgba(239,48,147,.12); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .r-dedo { animation: r-latido 1.4s ease-in-out infinite; } }
+@keyframes r-latido { 50% { transform: scale(1.25); opacity: .6; } }
+.r-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.estados { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; padding: 10px 0; margin: 0 0 16px; background: color-mix(in srgb, var(--fondo) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--fondo); }
+.estados .conmutador { margin: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.estados .conmutador button { white-space: nowrap; }
+.var-idea { min-height: 4.6em; }
+@media (max-width: 1000px) { .var-idea { min-height: 0; } }
+.estado-desc { margin: 8px 2px 0; font-size: 13.5px; color: var(--tinta-2); max-width: 80ch; min-height: 2.6em; }
+.pest.activa { color: var(--azul); }
+.pant > * { flex: none; }
+.aviso-r { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--velo); font-size: 13px; color: var(--tinta-2); max-width: 78ch; }
+.tabla-w { overflow-x: auto; }
+.tabla-r td:last-child, .tabla-r th:last-child { text-align: left; white-space: normal; }
+.tabla-r code { font-size: 12px; background: var(--velo); padding: 1px 5px; border-radius: 6px; }
+.flujo { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.flujo div { padding: 14px 16px; border-radius: 18px; background: var(--velo); font-size: 13.5px; color: var(--tinta-2); }
+.flujo h3 { margin: 0 0 6px; font-family: var(--titulo); font-weight: 700; font-size: 16px; color: var(--tinta); }
+.flujo ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+</style>
+<div class="pagina">
+  <p class="etapa">Etapa 4 · Moderación desde la app</p>
+  <h1>Reportar y <b>bloquear</b></h1>
+  <p class="entrada">Hoy una persona expulsada puede reclamar, pero nadie puede reportar a otra persona o a un grupo, ni dejar de ver a alguien. Las reglas de la App Store para apps donde la gente se ve entre sí (1.2) piden las dos cosas: reportar con una respuesta oportuna y bloquear. Aquí van tres formas de poner la entrada, con lo que pasa después. Las personas, el grupo, los puntos y las fechas son de ejemplo.</p>
+  <ul class="indice">
+    <li><a href="#variantes">Las tres variantes</a></li>
+    <li><a href="#despues">Lo que pasa después</a></li>
+    <li><a href="#existe">Qué existe y qué falta</a></li>
+    <li><a href="#decides">Qué decides</a></li>
+  </ul>
+
+  <section class="seccion" id="variantes" aria-labelledby="t-var">
+    <h2 id="t-var">Dónde vive la entrada</h2>
+    <p>Cambia el estado: los tres teléfonos cambian a la vez. Dentro de cada teléfono se puede tocar: elegir motivo, enviar, bloquear y desbloquear.</p>
+    <div class="estados">
+      <div class="conmutador" role="group" aria-label="Estado">
+        <button type="button" data-estado="reposo">En reposo</button>
+        <button type="button" data-estado="entrada">Entrada</button>
+        <button type="button" data-estado="motivos">Motivos</button>
+        <button type="button" data-estado="enviado">Enviado</button>
+        <button type="button" data-estado="ya">Ya reportado</button>
+        <button type="button" data-estado="bloquear">Bloquear</button>
+        <button type="button" data-estado="bloqueado">Bloqueado en el grupo</button>
+        <button type="button" data-estado="grupo">Reportar un grupo</button>
+        <button type="button" data-estado="yo">Yo › Bloqueados</button>
+      </div>
+      <p class="estado-desc" id="estado-desc" aria-live="polite"></p>
+    </div>
+    <div class="tres">
+      <div class="var"><div><div class="var-cab"><span class="var-letra">A</span><h3 class="var-nombre">La ficha de la persona</h3></div><p class="var-idea">Tocar a alguien abre una ficha chica: su Blobatar, su liga y cómo va. Abajo, Reportar y Bloquear. El grupo se reporta desde el «⋯» de su encabezado.</p></div><div class="tel" id="t-a"></div>
+        <ul class="notas"><li>La ficha sirve también sin moderación: ver contra quién compites es la razón para tocar a alguien.</li><li>Reportar queda donde ves a la persona, a un toque de la ficha.</li><li class="menos">Un toque más que la B para reportar.</li><li class="menos">Hay que construir la ficha, que hoy no existe.</li></ul></div>
+      <div class="var"><div><div class="var-cab"><span class="var-letra">B</span><h3 class="var-nombre">Tres puntos en la fila</h3></div><p class="var-idea">Cada fila de una persona lleva un «⋯» que abre directo la hoja con Reportar y Bloquear. Sin ficha intermedia.</p></div><div class="tel" id="t-b"></div>
+        <ul class="notas"><li>Lo más fácil de encontrar: quien revisa la app para la tienda lo ve sin buscar.</li><li>Lo más barato: una hoja y un botón por fila.</li><li class="menos">Un «⋯» en cada fila de cada tabla, en una pantalla que se mira a diario.</li><li class="menos">Tocar a alguien sigue sin llevar a ningún lado.</li></ul></div>
+      <div class="var"><div><div class="var-cab"><span class="var-letra">C</span><h3 class="var-nombre">Mantener presionado</h3></div><p class="var-idea">Mantener presionada la fila de una persona o la tarjeta de un grupo abre un menú. En reposo no se ve nada; con VoiceOver, la fila trae la acción.</p></div><div class="tel" id="t-c"></div>
+        <ul class="notas"><li>Las tablas quedan limpias: nada nuevo a la vista.</li><li>Es el gesto que iOS y Android ya usan para «más opciones».</li><li class="menos">Nadie lo descubre si no lo sabe; quien revisa la app puede no encontrarlo.</li><li class="menos">El grupo pide su propio gesto en la lista de grupos.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="seccion" id="despues" aria-labelledby="t-desp">
+    <h2 id="t-desp">Lo que pasa después</h2>
+    <p>Igual en las tres variantes. Lo que cambia es solo dónde se entra.</p>
+    <div class="flujo">
+      <div><h3>Un reporte</h3><ul><li>Llega a la bandeja del panel con lo que se veía en ese momento: puesto, grupo, miembros.</li><li>La persona reportada no sabe quién la reportó, ni que hay un reporte.</li><li>Uno abierto por persona o grupo: el segundo intento dice «Ya lo reportaste».</li><li>Cuando se atiende, quien reportó ve «Atendido» en Yo › Cuenta › Mis reportes, sin el detalle de lo que se hizo.</li></ul></div>
+      <div><h3>Un bloqueo</h3><ul><li>No se le avisa a la otra persona.</li><li>En los grupos que comparten, su fila dice «Usuario bloqueado», sin Blobatar. Sus puntos siguen contando: la tabla no miente.</li><li>No puede entrar a un grupo que administras, ni con el código. Si ya está dentro, se queda; sacarlo sigue los candados de siempre.</li><li>Se deshace en Yo › Cuenta › Bloqueados.</li></ul></div>
+      <div><h3>Lo que no se puede</h3><ul><li>Reportar o bloquear a Pronos: su fila no lleva la entrada.</li><li>Reportar o bloquearte a ti.</li><li>Más de 10 reportes en un día desde la misma cuenta (propuesto).</li></ul></div>
+    </div>
+  </section>
+
+  <section class="seccion" id="existe" aria-labelledby="t-ex">
+    <h2 id="t-ex">Qué existe y qué falta</h2>
+    <p>Comprobado contra las migraciones 001 a 027 y el código de la app y del panel.</p>
+    <div class="tabla-w">
+      <table class="tabla-r">
+        <thead><tr><th scope="col">Parte</th><th scope="col">Ya existe</th><th scope="col">Falta</th></tr></thead>
+        <tbody>
+          <tr><td>Reportes en la base</td><td>La tabla <code>reportes</code> (002): quién reporta, a quién o qué grupo, motivo, detalle de 500, <code>retrato</code> y <code>atendido_en</code>. Solo <code>reclamar_expulsion</code> (018) escribe en ella</td><td>Una función <code>reportar</code> para persona o grupo: retrato del momento, uno abierto por objetivo, tope diario, Pronos y uno mismo fuera</td></tr>
+          <tr><td>Bloqueos en la base</td><td>La tabla <code>bloqueos</code> (002) con su llave y la regla de no bloquearse a sí mismo. Nada la escribe ni la lee</td><td><code>bloquear</code>, <code>desbloquear</code> y <code>mis_bloqueados</code>; que <code>grupo_gente</code> y las tablas tapen al bloqueado; que <code>unirse_a_grupo</code> lo frene en tus grupos</td></tr>
+          <tr><td>Mis reportes</td><td><code>mis_datos</code> (022) ya incluye los reportes que hiciste, sin su estado</td><td>Una lectura con «En revisión» o «Atendido» para Yo</td></tr>
+          <tr><td>La hoja de motivos</td><td><code>grupos/Sacar.tsx</code>: motivos en radio, detalle de 500, aviso de error, y la <code>Hoja</code> de <code>grupos/Piezas.tsx</code></td><td>La hoja de reportar, la de bloquear y el diálogo de confirmación, con sus textos en <code>es.ts</code> y <code>en.ts</code></td></tr>
+          <tr><td>Dónde se ve a alguien</td><td>La tabla y la matriz del grupo (<code>grupos/Interior.tsx</code>, <code>Matriz.tsx</code>), la tabla de la liga (<code>liga/Tabla.tsx</code>) y el catálogo de grupos públicos</td><td>La entrada de la variante elegida en esas cuatro, y la fila de «Usuario bloqueado»</td></tr>
+          <tr><td>Yo</td><td>La sección Cuenta (<code>yo/Cuenta.tsx</code>)</td><td>«Bloqueados» y «Mis reportes»</td></tr>
+          <tr><td>Panel</td><td>La bandeja y el caso ya pintan los reportes (024) con su retrato, y «Atendido» con nota. Los motivos ya tienen nombre en el panel</td><td>La incidencia de prioridad cuando varias personas reportan a la misma cuenta o grupo, y «Bloqueos» en la ficha de una cuenta</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="decide" id="decides" aria-labelledby="t-dec">
+    <h2 id="t-dec">Qué decides</h2>
+    <ol class="preg">
+      <li><div><h3>La variante</h3><p>A, B, C o una mezcla. Mi criterio: <b>A</b>, con el «⋯» del encabezado para el grupo. <span class="rec">Recomendado</span> La ficha le da sentido a tocar a alguien, y reportar queda a un toque de donde lo ves. Si el tiempo aprieta, B es la que se construye más rápido.</p></div></li>
+      <li><div><h3>Los motivos</h3><p>Persona: nombre ofensivo, conducta ofensiva, cuenta falsa o duplicada, trampa y otro. Grupo: nombre ofensivo y otro. <span class="rec">Recomendado</span> «Otro» pide escribir el detalle; los demás lo dejan opcional. El Blobatar no tiene motivo propio: se viste con piezas de nuestro catálogo.</p></div></li>
+      <li><div><h3>El límite</h3><p>Un reporte abierto por persona o grupo, y un tope de 10 reportes al día por cuenta. <span class="rec">Recomendado</span> El tope frena a quien quiera saturar la bandeja y nadie con un motivo real llega a él.</p></div></li>
+      <li><div><h3>Qué ve quien bloquea en un grupo compartido</h3><p>Su fila como «Usuario bloqueado», sin Blobatar, con sus puntos. <span class="rec">Recomendado</span> Ocultarla del todo descuadra los puestos: tú irías 3.º en una tabla de cinco filas.</p></div></li>
+      <li><div><h3>Bloquear y tus grupos</h3><p>Quien bloqueas no puede entrar a un grupo que administras, ni con el código. Si ya está, se queda. <span class="rec">Recomendado</span> Sacarlo es otra decisión, con los candados de «Sacar a un miembro».</p></div></li>
+      <li><div><h3>Qué sabe quien reportó</h3><p>«En revisión» y luego «Atendido» en Yo › Cuenta › Mis reportes, sin decir qué se hizo. <span class="rec">Recomendado</span> Saber que alguien lo leyó es lo que hace que se vuelva a reportar; el castigo de otra persona no es asunto de quien reporta.</p></div></li>
+      <li><div><h3>Varias personas, el mismo objetivo</h3><p>Tres personas distintas que reportan a la misma cuenta o grupo en 7 días levantan una incidencia de prioridad arriba de la bandeja del panel. <span class="rec">Recomendado</span> Solo ordena la bandeja: no suspende ni oculta nada sola.</p></div></li>
+    </ol>
+    <p class="aviso-r">Las recomendaciones son mi criterio, no un dato medido. Datos de ejemplo: el grupo, las personas, los puntos y las fechas son inventados.</p>
+  </section>
+</div>
+
+<script>
+
+const COLORES = ["#FF7AB6", "#7C5CFF", "#5CB0FF", "#2ED3B7", "#9BE15D", "#FFC53D", "#FF8A4C", "#FF5D5D", "#B78CFF", "#41D1FF"];
+const azar = (semilla) => () => { let t = (semilla += 0x6D2B79F5); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const oscuro = (c, p = 62) => `color-mix(in srgb, ${c} ${p}%, #1B1030)`;
+const claro = (c, p = 55) => `color-mix(in srgb, ${c} ${p}%, #fff)`;
+let serie = 0;
+
+function adn(semilla) {
+  const r = azar(semilla);
+  return { color: COLORES[Math.floor(r() * COLORES.length)], ojos: Math.floor(r() * 4), boca: Math.floor(r() * 4), radios: Array.from({ length: 8 }, () => .86 + r() * .28),
+    ancho: 58 + r() * 18, alto: 58 + r() * 20, redondez: 18 + r() * 12, orejas: r() > .55, gotas: Array.from({ length: 4 }, () => 6 + r() * 16), mejillas: r() > .5, t: (2.2 + r() * 1.2).toFixed(2), p: (3.4 + r() * 2.4).toFixed(2) };
+}
+
+function ojos(d, y, estilo) {
+  const tinta = "#1B1030";
+  if (estilo === "caricatura") {
+    const r = [7.500, 9, 6.500, 8][d.ojos];
+    return `<g class="ojos" style="--p:${d.p}s"><circle cx="49" cy="${y}" r="${r}" fill="#fff" stroke="${tinta}" stroke-width="2"/><circle cx="71" cy="${y}" r="${r}" fill="#fff" stroke="${tinta}" stroke-width="2"/><circle cx="${50.500 + d.ojos % 2}" cy="${y + 1}" r="${r * .45}" fill="${tinta}"/><circle cx="${72.500 + d.ojos % 2}" cy="${y + 1}" r="${r * .45}" fill="${tinta}"/></g>`;
+  }
+  const forma = [
+    `<circle cx="49" cy="${y}" r="4.200" fill="${tinta}"/><circle cx="71" cy="${y}" r="4.200" fill="${tinta}"/>`,
+    `<ellipse cx="49" cy="${y}" rx="4" ry="6" fill="${tinta}"/><ellipse cx="71" cy="${y}" rx="4" ry="6" fill="${tinta}"/><circle cx="50.300" cy="${y - 2.200}" r="1.500" fill="#fff"/><circle cx="72.300" cy="${y - 2.200}" r="1.500" fill="#fff"/>`,
+    `<path d="M44 ${y + 1}q5-7 10 0M66 ${y + 1}q5-7 10 0" fill="none" stroke="${tinta}" stroke-width="3" stroke-linecap="round"/>`,
+    `<circle cx="49" cy="${y}" r="6" fill="${tinta}"/><circle cx="71" cy="${y}" r="6" fill="${tinta}"/><circle cx="51" cy="${y - 2}" r="2.200" fill="#fff"/><circle cx="73" cy="${y - 2}" r="2.200" fill="#fff"/>`
+  ][d.ojos];
+  return `<g class="ojos" style="--p:${d.p}s">${forma}</g>`;
+}
+function boca(d, y) {
+  const tinta = "#1B1030";
+  return [
+    `<path d="M53 ${y}q7 7 14 0" fill="none" stroke="${tinta}" stroke-width="3" stroke-linecap="round"/>`,
+    `<path d="M53 ${y}h14a7 7 0 0 1-14 0z" fill="${tinta}"/><path d="M57 ${y + 4.500}a3.500 3 0 0 1 6 0z" fill="#FF7AB6"/>`,
+    `<path d="M55 ${y + 2}h10" fill="none" stroke="${tinta}" stroke-width="3" stroke-linecap="round"/>`,
+    `<ellipse cx="60" cy="${y + 2.500}" rx="4" ry="5" fill="${tinta}"/>`
+  ][d.boca];
+}
+const mejillas = (d, y) => d.mejillas ? `<ellipse cx="40" cy="${y}" rx="5" ry="3" fill="#FF5D8F" opacity=".35"/><ellipse cx="80" cy="${y}" rx="5" ry="3" fill="#FF5D8F" opacity=".35"/>` : "";
+
+function accesorios(activos, tope) {
+  let detras = "", delante = "";
+  if (activos.has("marco")) detras += `<circle cx="60" cy="62" r="55" fill="none" stroke="url(#aro)" stroke-width="5"/>`;
+  if (activos.has("efecto")) detras += [[14, 26, 5], [104, 34, 4], [100, 92, 5], [18, 88, 4], [60, 8, 4.500]].map(([x, y, r]) => `<path class="destello" d="M${x} ${y - r}l${r * .28} ${r * .72} ${r * .72} ${r * .28}-${r * .72} ${r * .28}-${r * .28} ${r * .72}-${r * .28}-${r * .72}-${r * .72}-${r * .28} ${r * .72}-${r * .28}z" fill="#EF3093"/>`).join("");
+  if (activos.has("corona")) delante += `<path d="M44 ${tope + 4}l-3-15 9 7 10-12 10 12 9-7-3 15z" fill="#FFC53D" stroke="#B8860B" stroke-width="1.500" stroke-linejoin="round"/><circle cx="60" cy="${tope - 1}" r="2.200" fill="#EF3093"/>`;
+  else if (activos.has("gorra")) delante += `<path d="M40 ${tope + 8}c0-14 9-20 20-20s20 6 20 20z" fill="#EF3093"/><path d="M58 ${tope + 8}h34c0-5-6-8-14-8z" fill="#C81F78"/><circle cx="60" cy="${tope - 12}" r="2.400" fill="#C81F78"/>`;
+  if (activos.has("lentes")) delante += `<g transform="translate(0 ${tope - 30})"><rect x="38" y="56" width="20" height="13" rx="5" fill="#1B1030"/><rect x="62" y="56" width="20" height="13" rx="5" fill="#1B1030"/><path d="M58 61h4" stroke="#1B1030" stroke-width="2.500"/><path d="M42 59l5 0" stroke="#fff" stroke-width="1.600" stroke-linecap="round" opacity=".6"/><path d="M66 59l5 0" stroke="#fff" stroke-width="1.600" stroke-linecap="round" opacity=".6"/></g>`;
+  return { detras, delante };
+}
+const DEFS = `<defs><linearGradient id="aro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5CB0FF"/><stop offset="1" stop-color="#EF3093"/></linearGradient></defs>`;
+
+const BLOBS = {};
+BLOBS.final = (d, act) => {
+  const id = "g" + serie++, T = "#1B1030";
+  const pts = d.radios.map((k, i) => { const a = (i / 8) * Math.PI * 2 - Math.PI / 2, r = 33 * k * (Math.sin(a) > .3 ? .92 : 1); return [60 + Math.cos(a) * r * 1.04, 62 + Math.sin(a) * r]; });
+  let ruta = ""; for (let i = 0; i < 8; i++) { const p0 = pts[(i + 7) % 8], p1 = pts[i], p2 = pts[(i + 1) % 8], p3 = pts[(i + 2) % 8]; if (i === 0) ruta += `M${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`; ruta += `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`; }
+  const tope = Math.min(...pts.map((q) => q[1])), fondo = Math.max(...pts.map((q) => q[1]));
+  const izq = Math.min(...pts.map((q) => q[0])), der = Math.max(...pts.map((q) => q[0]));
+  const a = accesorios(act, tope);
+  return `<svg viewBox="0 0 120 120">${DEFS}<defs><radialGradient id="${id}" cx=".35" cy=".28" r=".9"><stop offset="0" stop-color="${claro(d.color, 45)}"/><stop offset=".55" stop-color="${d.color}"/><stop offset="1" stop-color="${oscuro(d.color, 80)}"/></radialGradient></defs>${a.detras}<ellipse cx="60" cy="106" rx="27" ry="4" fill="${T}" opacity=".1"/><g class="gel" style="--t:${d.t}s"><path d="M50 ${fondo - 2}v5c0 5-4 6-9 6" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/><path d="M70 ${fondo - 2}v5c0 5 4 6 9 6" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/><path class="mano-i" d="M${izq + 3} 70c-9 0-12 4-12 9" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/><path class="mano-d" d="M${der - 3} 70c9 0 12 4 12 9" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/><path d="${ruta}Z" fill="url(#${id})" stroke="${T}" stroke-width="3" stroke-linejoin="round"/><path d="M${izq + 11} ${tope + 20}q3-11 15-13" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".7"/>${mejillas(d, 71)}${ojos(d, 61)}${boca(d, 72)}${a.delante.replace(/translate\(0 [-\d.]+\)/, "translate(0 -2)")}</g></svg>`;
+};
+
+
+const NAV = `<div class="vidrio nav" aria-hidden="true">
+  <div class="pest"><svg viewBox="0 0 24 24"><rect x="2.500" y="5.500" width="19" height="14" rx="4.500" fill="#5F5C6B" opacity=".2"/><path d="M10 9.700v5.600c0 .5.560.8.980.520l4.200-2.800a.620.620 0 0 0 0-1.040l-4.200-2.800a.630.630 0 0 0-.980.520z" fill="#5F5C6B"/><circle cx="19.600" cy="5.200" r="2.400" fill="#EF3093"/></svg>En vivo</div>
+  <div class="pest"><svg viewBox="0 0 24 24"><circle cx="5" cy="6.500" r="2.100" fill="#5F5C6B"/><rect x="9" y="4.900" width="12" height="3.200" rx="1.600" fill="#5F5C6B"/><circle cx="5" cy="12" r="2.100" fill="#5F5C6B"/><rect x="9" y="10.400" width="9" height="3.200" rx="1.600" fill="#5F5C6B"/><circle cx="5" cy="17.500" r="2.100" fill="#5F5C6B" opacity=".2"/><rect x="9" y="15.900" width="6" height="3.200" rx="1.600" fill="#5F5C6B" opacity=".2"/></svg>Grupos</div>
+  <div class="pest centro"><span class="sello">23</span></div>
+  <div class="pest"><svg viewBox="0 0 24 24" fill="none"><rect x="4.500" y="8.500" width="15" height="10.500" rx="4.500" stroke="#5F5C6B" stroke-width="1.800"/><circle cx="9.500" cy="13.500" r="1.250" fill="#5F5C6B"/><circle cx="14.500" cy="13.500" r="1.250" fill="#5F5C6B"/><path d="M12 8.500V6" stroke="#5F5C6B" stroke-width="1.800" stroke-linecap="round"/><circle cx="12" cy="4.300" r="1.800" fill="#EF3093"/></svg>Pronos</div>
+  <div class="pest activa"><svg viewBox="0 0 24 24"><path d="M12 4c4.400 0 7.500 2.800 7.500 7.200 0 4.900-3 8.800-7.500 8.800s-7.500-3.900-7.500-8.800C4.500 6.800 7.600 4 12 4z" fill="#1F86EA" opacity=".2"/><circle cx="9.500" cy="11.300" r="1.350" fill="#1F86EA"/><circle cx="14.500" cy="11.300" r="1.350" fill="#1F86EA"/><path d="M9.800 15c1.300 1.050 3.100 1.050 4.400 0" fill="none" stroke="#1F86EA" stroke-width="1.800" stroke-linecap="round"/><circle cx="17.800" cy="5.800" r="1.700" fill="#EF3093"/></svg>Yo</div></div>`;
+
+/* ── Reportar y bloquear ──────────────────────────────────────────────────
+   Datos de ejemplo: el grupo, las personas, los puntos y las fechas son inventados. */
+const IC = {
+  mas: `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="8" r="1.6" fill="#0C0B12"/><circle cx="8" cy="8" r="1.6" fill="#0C0B12"/><circle cx="13" cy="8" r="1.6" fill="#0C0B12"/></svg>`,
+  bandera: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17.5V3.5"/><path d="M5 4h9.500l-2 3.500 2 3.500H5"/></svg>`,
+  bloqueo: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M5 15L15 5"/></svg>`,
+  check: `<svg viewBox="0 0 24 24" fill="none" stroke="#24330A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>`,
+  ojo: `<svg viewBox="0 0 20 20" fill="none" stroke="#5F5C6B" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2.500 10s2.800-5 7.500-5 7.500 5 7.500 5-2.800 5-7.500 5-7.500-5-7.500-5z"/><circle cx="10" cy="10" r="2.200"/><path d="M3.500 16.500l13-13"/></svg>`,
+  puerta: `<svg viewBox="0 0 20 20" fill="none" stroke="#5F5C6B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17.500V3.500h8v14"/><path d="M3 17.500h14"/><circle cx="10.800" cy="10.500" r=".9" fill="#5F5C6B"/></svg>`,
+  campana: `<svg viewBox="0 0 20 20" fill="none" stroke="#5F5C6B" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5.500 13.500V9a4.500 4.500 0 0 1 9 0v4.500l1.500 1.500H4z"/><path d="M8.500 17.300h3"/><path d="M3 3l14 14"/></svg>`,
+  deshacer: `<svg viewBox="0 0 20 20" fill="none" stroke="#5F5C6B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5L3.500 8.500 7 12"/><path d="M3.500 8.500H12a4.500 4.500 0 0 1 0 9H8"/></svg>`,
+  reloj: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.500 2"/></svg>`,
+  candado: `<svg viewBox="0 0 16 16" fill="none" stroke="#8E8B99" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.500"/><path d="M4.200 11.800l7.600-7.600"/></svg>`,
+  atras: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>`,
+};
+const OBJ = "toro_bravo_mx";
+const GENTE = [
+  { u: "laKarla", s: 7, pts: 142, ex: 8, puestos: ["lentes"] },
+  { u: "brau23", s: 23, pts: 131, ex: 7, puestos: ["gorra"], yo: true },
+  { u: "Memo_Tuzo", s: 41, pts: 124, ex: 6, puestos: [] },
+  { u: OBJ, s: 88, pts: 118, ex: 6, puestos: ["corona", "marco"] },
+  { u: "Pronos23", s: 5, pts: 109, ex: 4, puestos: [], ia: true },
+  { u: "Rulo.98", s: 12, pts: 96, ex: 3, puestos: ["efecto"] },
+];
+const GRUPO = { nombre: "Los del Ajusco", liga: "Liga MX", miembros: 6 };
+const PUBLICOS = [
+  { nombre: "Puro Cruz Azul Llorón", liga: "Liga MX", miembros: 214, color: "#1F86EA", ini: "PC" },
+  { nombre: "Quiniela de la Ofi", liga: "NFL", miembros: 38, color: "#0C0B12", ini: "QO" },
+  { nombre: "Los Tigres del Norte 23", liga: "Liga MX", miembros: 91, color: "#FF8A4C", ini: "TN" },
+];
+const MOT_PERSONA = [
+  ["nombre_ofensivo", "Nombre ofensivo", "Su nombre de usuario"],
+  ["conducta", "Conducta ofensiva", "Cómo administra un grupo o trata a los demás"],
+  ["cuenta_falsa", "Cuenta falsa o duplicada", "Se hace pasar por otra persona o tiene varias cuentas"],
+  ["trampa", "Trampa", "Aprovecha un error del juego o juega con varias cuentas"],
+  ["otro", "Otro", "Escríbelo en el detalle"],
+];
+const MOT_GRUPO = [["nombre_ofensivo", "Nombre ofensivo", "El nombre del grupo"], ["otro", "Otro", "Escríbelo en el detalle"]];
+const DESC = {
+  reposo: "La tabla del grupo como se ve hoy. A: cada fila se toca. B: cada fila lleva su «⋯», salvo la tuya y la de Pronos. C: nada nuevo a la vista.",
+  entrada: "Lo que sale al tocar a toro_bravo_mx. A: su ficha. B: la hoja de acciones. C: la fila se alza y abre el menú al mantenerla presionada.",
+  motivos: "La misma hoja en las tres: elige un motivo y, si quieres, escribe el detalle. «Otro» pide detalle.",
+  enviado: "La confirmación dice qué pasa con el reporte y ofrece bloquear en el mismo paso.",
+  ya: "Un segundo intento contra la misma persona: el reporte sigue abierto y no se repite.",
+  bloquear: "La confirmación de bloquear, con lo que cambia para ti y lo que no se le avisa.",
+  bloqueado: "El grupo después de bloquear: la fila queda tapada y sus puntos siguen contando.",
+  grupo: "Reportar un grupo público por su nombre. A y B: el «⋯» de su tarjeta abre la hoja. C: mantener presionada la tarjeta.",
+  yo: "Yo › Cuenta: a quién bloqueaste, con Desbloquear, y cómo van tus reportes.",
+};
+let estado = "reposo";
+const local = { "t-a": {}, "t-b": {}, "t-c": {} };
+let bloqueados = new Set();
+
+const persona = (u) => GENTE.find((g) => g.u === u);
+const blobDe = (g, extra = "") => `<span class="y-blob" ${extra}>${BLOBS.final(adn(g.s), new Set(g.puestos))}</span>`;
+const HUECO = `<span class="r-hueco" aria-hidden="true">${IC.candado}</span>`;
+const nav = (activa) => NAV.replace('class="pest activa"', 'class="pest"').replace(activa === "yo" ? /<div class="pest">(<svg viewBox="0 0 24 24"><path d="M12 4c4)/ : /<div class="pest">(<svg viewBox="0 0 24 24"><circle cx="5" cy="6.500")/, '<div class="pest activa">$1');
+
+function fila(v, g, i, op = {}) {
+  const bloq = bloqueados.has(g.u) || (op.bloq && g.u === OBJ);
+  const cls = `r-fila${g.yo ? " yo" : ""}${bloq ? " bloq" : ""}${op.tocada === g.u ? " tocada" : ""}`;
+  const cara = bloq ? HUECO : blobDe(g);
+  const nombre = bloq ? "Usuario bloqueado" : g.u;
+  const sub = g.yo ? "Tú" : g.ia ? `<span class="r-ia">Rival IA</span>` : bloq ? "Lo bloqueaste" : `${g.ex} exactos`;
+  const cuerpo = `<span class="r-pos">${i + 1}</span>${cara}<span class="r-nom"><b>${nombre}</b><span>${sub}</span></span><span class="r-pts">${g.pts}</span>`;
+  const objetivo = !g.yo && !g.ia;
+  if (v === "a" && objetivo) return `<button type="button" class="${cls}" data-ir="${bloq ? "yo" : "entrada"}" aria-label="${bloq ? "Usuario bloqueado, " + g.pts + " puntos" : "Ver a " + g.u + ", " + (i + 1) + ".º con " + g.pts + " puntos"}">${cuerpo}</button>`;
+  if (v === "b" && objetivo) return `<div class="${cls}">${cuerpo}<button type="button" class="r-mas chico" data-ir="${bloq ? "yo" : "entrada"}" aria-label="Más opciones de ${nombre}" aria-expanded="${op.abierta === g.u}">${IC.mas}</button></div>`;
+  if (v === "c" && objetivo) return `<div class="${cls}" role="button" tabindex="0" aria-label="${nombre}, ${g.pts} puntos" aria-roledescription="fila" data-acc="Acciones: Reportar, Bloquear">${cuerpo}</div>`;
+  return `<div class="${cls}">${cuerpo}</div>`;
+}
+
+function grupoPantalla(v, op = {}) {
+  const mas = v === "c" ? "" : `<button type="button" class="r-mas" data-ir="grupo" aria-label="Más opciones del grupo">${IC.mas}</button>`;
+  return `<div class="vidrio r-cab"><span class="r-med"><h4>${GRUPO.nombre}</h4><small>${GRUPO.liga} · ${GRUPO.miembros} miembros · Jornada 17</small></span>${mas}</div>
+    <div class="r-rot">Tabla del grupo<span>Temporada · puntos</span></div>
+    <div class="vidrio r-tabla">${GENTE.map((g, i) => fila(v, g, i, op)).join("")}</div>
+    <div class="r-rot">Jornada 17<span>Tus marcadores</span></div>
+    <div class="r-partidos"><div class="vidrio r-partido"><span>Toluca</span><i>2–1</i><span>América</span></div><div class="vidrio r-partido"><span>Pachuca</span><i>0–0</i><span>Monterrey</span></div><div class="vidrio r-partido"><span>Cruz Azul</span><i>1–2</i><span>Tigres</span></div></div>`;
+}
+
+function catalogo(v, alzada) {
+  return `<div class="vidrio r-cab"><span class="r-med"><h4>Grupos públicos</h4><small>Liga MX y NFL · los que más gente tienen</small></span></div>
+    <div class="r-grupos-lista">${PUBLICOS.map((p, i) => `<div class="vidrio r-gtarj${alzada && i === 0 ? " alzada" : ""}"><span class="r-insig" style="background:${p.color}" aria-hidden="true">${p.ini}</span><span class="r-med"><b>${p.nombre}</b><span>${p.liga} · ${p.miembros} miembros</span></span>${v === "c" ? "" : `<button type="button" class="r-mas chico" aria-label="Más opciones de ${p.nombre}" aria-expanded="${i === 0 && !alzada}">${IC.mas}</button>`}</div>`).join("")}</div>`;
+}
+
+const fichaHoja = (ya) => {
+  const g = persona(OBJ);
+  return `<div class="r-cortina"><div class="r-hoja" role="dialog" aria-label="Ficha de ${g.u}">
+    <div class="r-ficha">${blobDe(g)}<h4>${g.u}</h4><span class="y-tenue">México · en el grupo desde el 12 oct</span></div>
+    <div class="r-datos"><div><b>4.º</b><span>en el grupo</span></div><div><b>${g.pts}</b><span>puntos</span></div><div><b>${g.ex}</b><span>exactos</span></div></div>
+    ${ya ? `<div class="r-estado" role="status">${IC.reloj}Lo reportaste el 28 nov · en revisión</div>` : ""}
+    <div class="r-botones"><button type="button" class="r-boton rojo-claro" ${ya ? "disabled" : 'data-ir="motivos"'}>${IC.bandera}${ya ? "Reportado" : "Reportar"}</button><button type="button" class="r-boton claro" data-ir="bloquear">${IC.bloqueo}Bloquear</button></div>
+  </div></div>`;
+};
+const accionesHoja = (ya) => {
+  const g = persona(OBJ);
+  return `<div class="r-cortina"><div class="r-hoja" role="dialog" aria-label="Opciones de ${g.u}">
+    <div class="r-quien">${blobDe(g)}<span class="r-med"><b>${g.u}</b><br><span class="y-tenue">4.º en ${GRUPO.nombre}</span></span></div>
+    <div class="r-acciones">
+      <button type="button" class="r-accion rojo" ${ya ? 'aria-disabled="true"' : 'data-ir="motivos"'}>${IC.bandera}<span class="r-med">${ya ? "Ya lo reportaste" : "Reportar"}<span>${ya ? "28 nov · en revisión" : "Lo revisa una persona del equipo"}</span></span></button>
+      <button type="button" class="r-accion" data-ir="bloquear">${IC.bloqueo}<span class="r-med">Bloquear<span>Deja de verlo en tus grupos</span></span></button>
+    </div>
+    <button type="button" class="r-boton claro" data-ir="reposo">Cancelar</button>
+  </div></div>`;
+};
+const menuC = (ya) => {
+  const g = persona(OBJ), i = GENTE.indexOf(g);
+  return `<div class="r-cortina borrosa" data-ir="reposo"><div style="width:100%;padding:150px 12px 0;display:grid;gap:8px;align-content:start">
+    <div class="vidrio r-tabla">${fila("x", g, i).replace('class="r-fila', 'class="r-fila alzada')}</div>
+    <div class="r-menu" style="position:static" role="menu" aria-label="Acciones de ${g.u}">
+      <div class="r-menu-cab">${g.u} · 4.º · ${g.pts} puntos</div>
+      <button type="button" class="r-accion rojo" role="menuitem" ${ya ? 'aria-disabled="true"' : 'data-ir="motivos"'}>${IC.bandera}<span class="r-med">${ya ? "Ya lo reportaste" : "Reportar"}${ya ? "<span>28 nov · en revisión</span>" : ""}</span></button>
+      <button type="button" class="r-accion" role="menuitem" data-ir="bloquear">${IC.bloqueo}<span class="r-med">Bloquear</span></button>
+    </div></div></div>`;
+};
+
+function motivosHoja(id, deGrupo) {
+  const sel = local[id].motivo ?? null, lista = deGrupo ? MOT_GRUPO : MOT_PERSONA;
+  const quien = deGrupo ? `<span class="r-insig" style="background:${PUBLICOS[0].color};width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:var(--titulo);font-weight:800;flex:none" aria-hidden="true">${PUBLICOS[0].ini}</span>` : blobDe(persona(OBJ));
+  const nombre = deGrupo ? `«${PUBLICOS[0].nombre}»` : OBJ;
+  const detalle = local[id].detalle ?? "";
+  const listo = sel && (sel !== "otro" || detalle.trim().length >= 10);
+  return `<div class="r-cortina"><div class="r-hoja" role="dialog" aria-label="Reportar a ${nombre}">
+    <div class="r-quien">${quien}<h4>Reportar ${deGrupo ? "el grupo " : "a "}${nombre}</h4></div>
+    <span class="r-etq" id="${id}-mot">Motivo</span>
+    <div class="r-motivos" role="radiogroup" aria-labelledby="${id}-mot">${lista.map(([k, t, s]) => `<button type="button" class="r-motivo" role="radio" aria-checked="${sel === k}" data-motivo="${k}"><span class="r-radio" aria-hidden="true"></span><span class="r-med">${t}<span>${s}</span></span></button>`).join("")}</div>
+    <label class="r-etq" for="${id}-det">Detalle ${sel === "otro" ? "(obligatorio)" : "(opcional)"}</label>
+    <textarea class="r-campo" id="${id}-det" maxlength="500" data-detalle>${detalle}</textarea>
+    <div class="r-cuenta"><span>${sel === "otro" && !listo ? "Escribe al menos 10 letras" : ""}</span><span>${detalle.length}/500</span></div>
+    <p class="r-nota">${deGrupo ? "Quien lo administra no sabrá quién lo reportó." : `<b>${OBJ}</b> no sabrá quién lo reportó.`}</p>
+    <div class="r-botones"><button type="button" class="r-boton claro" data-ir="${deGrupo ? "grupo" : "reposo"}">Cancelar</button><button type="button" class="r-boton" ${listo ? `data-ir="enviado"` : "disabled"}>Enviar reporte</button></div>
+  </div></div>`;
+}
+
+const enviadoHoja = () => `<div class="r-cortina"><div class="r-hoja" role="dialog" aria-label="Reporte enviado">
+  <div class="r-hecho"><span class="r-sello">${IC.check}</span><h4>Reporte enviado</h4></div>
+  <ul class="r-pasos"><li><i>1</i>Lo revisa una persona del equipo.</li><li><i>2</i>${OBJ} no sabe quién lo reportó.</li><li><i>3</i>Cuando se atienda, lo verás en Yo › Cuenta › Mis reportes.</li></ul>
+  <div class="r-botones"><button type="button" class="r-boton claro" data-ir="bloquear">${IC.bloqueo}Bloquear también</button><button type="button" class="r-boton" data-ir="reposo">Listo</button></div>
+</div></div>`;
+
+const bloquearDialogo = () => `<div class="r-cortina centro"><div class="r-dialogo" role="alertdialog" aria-label="Bloquear a ${OBJ}">
+  <div class="r-quien">${blobDe(persona(OBJ))}<h4>¿Bloquear a ${OBJ}?</h4></div>
+  <ul><li>${IC.ojo}<span>En los grupos que comparten lo verás como «Usuario bloqueado», sin su Blobatar. Sus puntos siguen contando.</span></li>
+    <li>${IC.puerta}<span>No podrá entrar a los grupos que administras, ni con el código.</span></li>
+    <li>${IC.campana}<span>No se le avisa.</span></li>
+    <li>${IC.deshacer}<span>Se deshace en Yo › Cuenta › Bloqueados.</span></li></ul>
+  <div class="r-botones"><button type="button" class="r-boton claro" data-ir="reposo">Cancelar</button><button type="button" class="r-boton rojo" data-bloquear="1">Bloquear</button></div>
+</div></div>`;
+
+function grupoEntrada(v, id) {
+  if (local[id].grupoMotivos) return catalogo(v, false) + motivosHoja(id, true);
+  const p = PUBLICOS[0];
+  if (v === "c") return catalogo(v, false) + `<div class="r-cortina borrosa" data-ir="reposo"><div style="width:100%;padding:72px 12px 0;display:grid;gap:8px;align-content:start">
+    <div class="vidrio r-gtarj alzada"><span class="r-insig" style="background:${p.color}" aria-hidden="true">${p.ini}</span><span class="r-med"><b>${p.nombre}</b><span>${p.liga} · ${p.miembros} miembros</span></span></div>
+    <div class="r-menu" style="position:static" role="menu" aria-label="Acciones de ${p.nombre}"><button type="button" class="r-accion" role="menuitem">${IC.puerta}<span class="r-med">Ver el grupo</span></button><button type="button" class="r-accion rojo" role="menuitem" data-grupo-motivos="1">${IC.bandera}<span class="r-med">Reportar el grupo</span></button></div></div></div>`;
+  return catalogo(v, false) + `<div class="r-cortina"><div class="r-hoja" role="dialog" aria-label="Opciones de ${p.nombre}">
+    <div class="r-quien"><span class="r-insig" style="background:${p.color};width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:var(--titulo);font-weight:800;flex:none" aria-hidden="true">${p.ini}</span><span class="r-med"><b>${p.nombre}</b><br><span class="y-tenue">${p.liga} · ${p.miembros} miembros · público</span></span></div>
+    <div class="r-acciones"><button type="button" class="r-accion rojo" data-grupo-motivos="1">${IC.bandera}<span class="r-med">Reportar el grupo<span>Por su nombre</span></span></button></div>
+    <button type="button" class="r-boton claro" data-ir="reposo">Cancelar</button></div></div>`;
+}
+
+function yoPantalla() {
+  const lista = [...bloqueados];
+  const filas = lista.map((u) => { const g = persona(u); return `<div class="r-yo-fila">${blobDe(g, 'style="width:36px;height:36px;flex:none"')}<span class="r-med"><b>${u}</b><span>Bloqueado el 30 nov · comparten Los del Ajusco</span></span><button type="button" class="r-boton claro" style="min-height:36px;padding:0 12px;font-size:12px" data-desbloquear="${u}" aria-label="Desbloquear a ${u}">Desbloquear</button></div>`; }).join("");
+  return `<div class="r-volver">${IC.atras}Cuenta</div>
+    <h3 class="y-titulo" style="margin:0 4px">Bloqueados</h3>
+    <div class="vidrio r-tabla">${filas || `<p class="y-tenue" style="margin:0;padding:14px 10px">No has bloqueado a nadie.</p>`}</div>
+    <p class="r-nota" style="padding:0 6px">Quien está aquí no sabe que lo bloqueaste. Si lo desbloqueas, vuelves a ver su nombre y su Blobatar.</p>
+    <h3 class="y-titulo" style="margin:8px 4px 0;font-size:20px">Mis reportes</h3>
+    <div class="vidrio r-tabla">
+      <div class="r-yo-fila">${blobDe(persona("Memo_Tuzo"), 'style="width:36px;height:36px;flex:none"')}<span class="r-med"><b>Memo_Tuzo</b><span>Conducta ofensiva · 14 nov</span></span><span class="y-chip" style="background:var(--lima);color:var(--lima-tinta);box-shadow:none">Atendido</span></div>
+      <div class="r-yo-fila"><span class="r-insig" style="background:${PUBLICOS[0].color};width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:var(--titulo);font-weight:800;font-size:12px;flex:none" aria-hidden="true">${PUBLICOS[0].ini}</span><span class="r-med"><b>${PUBLICOS[0].nombre}</b><span>Grupo · nombre ofensivo · 29 nov</span></span><span class="y-chip">En revisión</span></div>
+    </div>`;
+}
+
+function telefono(v, id) {
+  const e = estado;
+  if (e === "yo") return { pant: yoPantalla(), capa: "", activa: "yo" };
+  if (e === "grupo") { const html = grupoEntrada(v, id); const i = html.indexOf('<div class="r-cortina'); return { pant: html.slice(0, i), capa: html.slice(i), activa: "grupos" }; }
+  const op = {};
+  if (e === "bloqueado") op.bloq = true;
+  if (e === "entrada" || e === "ya") { if (v === "b") op.abierta = OBJ; if (v === "a") op.tocada = OBJ; }
+  const pant = grupoPantalla(v, op);
+  let capa = "";
+  if (e === "entrada" || e === "ya") capa = v === "a" ? fichaHoja(e === "ya") : v === "b" ? accionesHoja(e === "ya") : menuC(e === "ya");
+  if (e === "motivos") capa = motivosHoja(id, false);
+  if (e === "enviado") capa = enviadoHoja();
+  if (e === "bloquear") capa = bloquearDialogo();
+  return { pant, capa, activa: "grupos" };
+}
+
+function pintar() {
+  serie = 0;
+  for (const [id, v] of [["t-a", "a"], ["t-b", "b"], ["t-c", "c"]]) {
+    const tel = document.getElementById(id), arriba = tel.querySelector(".pant")?.scrollTop ?? 0;
+    const t = telefono(v, id);
+    tel.innerHTML = `<div class="pant">${t.pant}</div>${nav(t.activa)}${t.capa}`;
+    tel.querySelector(".pant").scrollTop = arriba;
+  }
+  document.querySelectorAll("[data-estado]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.estado === estado)));
+  document.getElementById("estado-desc").textContent = DESC[estado];
+}
+function ir(m) {
+  estado = m;
+  for (const k of Object.keys(local)) local[k] = {};
+  if (m === "bloqueado") bloqueados = new Set([OBJ]);
+  else if (m === "yo") { if (!bloqueados.size) bloqueados = new Set([OBJ]); }
+  else bloqueados = new Set();
+  pintar();
+}
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("button, [data-ir]");
+  if (!b) return;
+  const tel = b.closest(".tel"), id = tel?.id;
+  if (b.dataset.estado) return ir(b.dataset.estado);
+  if (b.dataset.motivo && id) { local[id].motivo = b.dataset.motivo; return pintar(); }
+  if (b.dataset.grupoMotivos && id) { ev.stopPropagation(); local[id].grupoMotivos = true; return pintar(); }
+  if (b.dataset.bloquear) { estado = "bloqueado"; bloqueados = new Set([OBJ]); for (const k of Object.keys(local)) local[k] = {}; return pintar(); }
+  if (b.dataset.desbloquear) { bloqueados.delete(b.dataset.desbloquear); return pintar(); }
+  if (b.dataset.ir && !(b.classList.contains("r-cortina") && ev.target !== b)) return ir(b.dataset.ir);
+});
+document.addEventListener("input", (ev) => {
+  const t = ev.target; if (!t.matches("[data-detalle]")) return;
+  const id = t.closest(".tel").id; local[id].detalle = t.value;
+  const pos = t.selectionStart; pintar();
+  const n = document.querySelector(`#${id} [data-detalle]`); n.focus(); n.setSelectionRange(pos, pos);
+});
+/* C: mantener presionado. Con teclado, Mayús+F10 o la tecla de menú hacen lo mismo. */
+let presion = null;
+document.addEventListener("pointerdown", (ev) => { const f = ev.target.closest("#t-c .r-fila[role=button]"); if (!f || estado !== "reposo") return; presion = setTimeout(() => ir("entrada"), 450); });
+["pointerup", "pointerleave", "pointercancel"].forEach((t) => document.addEventListener(t, () => clearTimeout(presion)));
+document.addEventListener("keydown", (ev) => { const f = ev.target.closest?.("#t-c .r-fila[role=button]"); if (f && (ev.key === "ContextMenu" || (ev.shiftKey && ev.key === "F10"))) { ev.preventDefault(); ir("entrada"); } });
+ir("reposo");
+</script>
