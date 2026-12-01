@@ -125,7 +125,7 @@ export default async function PaginaChispas({ searchParams }: { searchParams: Pr
         <div className="caja">
           <table className="lista">
             <caption className="rot-tabla">Por motivo · 30 días</caption>
-            <tbody>{c.por_motivo.length ? c.por_motivo.map((m) => <tr key={m.motivo}><td>{MOVIMIENTO[m.motivo] ?? m.motivo}<br /><span className="tenue">{m.asientos} asientos</span></td><td className={m.chispas > 0 ? "monto mas" : "monto menos"}>{conSigno(m.chispas)}</td></tr>)
+            <tbody>{c.por_motivo.length ? c.por_motivo.map((m) => <tr key={m.motivo}><td>{MOVIMIENTO[m.motivo] ?? m.motivo}<br /><span className="tenue">{m.asientos} {m.asientos === 1 ? "asiento" : "asientos"}</span></td><td className={m.chispas > 0 ? "monto mas" : "monto menos"}>{conSigno(m.chispas)}</td></tr>)
               : <tr><td className="tenue">Sin movimientos en 30 días.</td></tr>}</tbody>
           </table>
         </div>

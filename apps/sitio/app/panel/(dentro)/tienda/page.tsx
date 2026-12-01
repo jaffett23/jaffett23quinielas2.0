@@ -97,7 +97,7 @@ export default async function PaginaTienda({ searchParams }: { searchParams: Pro
   return (
     <>
       <h1>Tienda</h1>
-      <p className="sub">{venta} piezas a la venta · {todas.filter((f) => f.obtencion !== "tienda").length} por logro · {cifra.format(compras)} compras en 30 días · {cifra.format(puestas)} piezas puestas ahora.</p>
+      <p className="sub">{venta} piezas a la venta · {todas.filter((f) => f.obtencion !== "tienda").length} por logro · {cifra.format(compras)} {compras === 1 ? "compra" : "compras"} en 30 días · {cifra.format(puestas)} {puestas === 1 ? "pieza puesta" : "piezas puestas"} ahora.</p>
       <Resultado hecho={q.hecho} error={q.error} />
       <nav className="pestanas" aria-label="Ranura">
         {FILTROS.map(([k, v]) => <Link key={k} href={`/panel/tienda${k ? `?ranura=${k}` : ""}`} aria-current={ranura === k ? "page" : undefined}>{v}</Link>)}

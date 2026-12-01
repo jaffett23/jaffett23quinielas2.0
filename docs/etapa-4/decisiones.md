@@ -653,7 +653,7 @@ Pendiente: el correo necesita las dos variables de arriba y un remitente verific
 entrega 3 del panel (contenido y moneda).
 
 
-## Panel de administración · entrega 3, contenido y moneda (validada el 1 de diciembre de 2026)
+## Panel de administración · entrega 3, contenido y moneda (validada e implementada el 1 de diciembre de 2026)
 
 Propuesta en `docs/etapa-4/26-panel-contenido.html`. Decidido por Braulio:
 
@@ -676,3 +676,25 @@ Propuesta en `docs/etapa-4/26-panel-contenido.html`. Decidido por Braulio:
 
 La vida extra de Último en pie queda en el catálogo **apagada**, con su precio sugerido de 300 en
 Coin: no se puede encender mientras Coin no se venda. La imagen de grupo no existe y queda fuera.
+
+Construido: la migración 027 y cuatro secciones nuevas del panel.
+- **Chispas**: la señal de abuso arriba, cuatro cifras, la gráfica de emitido contra gastado en 14
+  días, el reparto por motivo, los saldos más altos, los movimientos recientes y el libro de una
+  cuenta (por usuario), con el porqué de cada asiento y «Ajustar el saldo».
+- **Tienda**: las 42 piezas y la vida extra, por ranura, con cuántos la tienen, la llevan puesta y
+  la compraron en 30 días. Precio, apagar o encender, regalar y quitar (lo comprado no se quita, y
+  una pieza puesta sale también de lo puesto).
+- **Retos**: monto, cobrados y pagado; cuántos retos abiertos conservan un monto anterior.
+- **Noticias**: por liga, las que se ven y las ocultas o bloqueadas, con la imagen de la fuente;
+  ocultar, las palabras bloqueadas y las fuentes.
+- **Grupos** gana el filtro «Públicos nuevos · 7 días», y **Salud** lleva la señal de abuso a su
+  franja con el enlace al libro de esa cuenta.
+- La ingesta lee las fuentes de `noticias_fuentes`; si la tabla no contesta, usa las de `FEEDS`.
+
+Probado: las reglas en la base dentro de bloques que se deshicieron (segundo factor, tope de 1,000,
+motivo corto, Pronos, piso en cero, precio de un logro, vida extra, regalar dos veces, quitar lo
+comprado, palabra corta, fuente repetida, la nota bloqueada que no entra, la señal con 400 contra
+una mediana de 55 sin contar un ajuste de 900) y el panel en el navegador con cuatro cuentas de
+prueba: cada sección y cada acción, a 1280 y 390 px, sin desborde ni errores. «Cambiar la
+dirección» leyó 53 notas reales del feed de Marca. Todo lo de la prueba se borró y lo cambiado
+volvió a su valor.
