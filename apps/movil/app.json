@@ -20,7 +20,14 @@
     },
     "plugins": [
       "expo-router",
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "expo-notifications",
+        {
+          "color": "#EF3093",
+          "defaultChannel": "avisos"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

@@ -10,6 +10,7 @@ import { useState } from "react";
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import Animated, { FadeIn, useReducedMotion } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Campana } from "@/avisos/Avisos";
 import { AgregarLiga } from "@/home/AgregarLiga";
 import { AvisoSuspension } from "@/yo/Cuenta";
 import { useYo } from "@/yo/datos";
@@ -55,6 +56,7 @@ export default function Home() {
         showsVerticalScrollIndicator={false}
       >
         <View style={e.columna}>
+          <View style={e.arriba}><Campana /></View>
           <AvisoSuspension y={yo.data} />
           <SelectorJuego
             valor={juego}
@@ -89,6 +91,7 @@ export default function Home() {
 }
 
 const e = StyleSheet.create({
+  arriba: { flexDirection: "row", justifyContent: "flex-end", marginBottom: -6 },
   pantalla: { flex: 1, backgroundColor: color.fondo },
   contenido: { paddingHorizontal: 14, alignItems: "center" },
   columna: { width: "100%", maxWidth: 520, gap: 12 },

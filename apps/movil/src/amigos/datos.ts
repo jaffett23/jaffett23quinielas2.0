@@ -20,7 +20,7 @@ export type CaraACara = {
 };
 export type Invitacion = { id: number; grupo_id: string; grupo: string; liga: string; modalidad: string; de: string; fecha: string; miembros: number };
 export type AmigoParaInvitar = { usuario: string; semilla: number | null; miembro: boolean; invitado: boolean; vetado: boolean };
-export type Pendientes = { solicitudes: number; invitaciones: number };
+export type Pendientes = { solicitudes: number; invitaciones: number; avisos: number };
 
 async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
   const { data, error } = await supabase.rpc(fn, args);

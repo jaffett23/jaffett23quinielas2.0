@@ -1,0 +1,167 @@
+/**
+ * Las notificaciones dentro de la app (variante B, decidida el 1 de diciembre de 2026).
+ *   AvisosProvider → monta la hoja del permiso, engancha el teléfono al abrir y
+ *                    lleva a su pantalla al tocar una notificación.
+ *   useOfrecerPush → tras guardar un marcador: si la base dice que toca y el
+ *                    sistema no ha preguntado, sube la hoja propia.
+ *   Campana        → el número de avisos sin leer y la bandeja de 30 días.
+ */
+import * as Notifications from "expo-notifications";
+import { useRouter } from "expo-router";
+import { createContext, type ReactNode, useCallback, useContext, useEffect, useState } from "react";
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import Svg, { Path } from "react-native-svg";
+import { usePendientesSociales } from "@/amigos/datos";
+import { Hoja } from "@/grupos/Piezas";
+import { color, fuente, radio } from "@/tema";
+import { t } from "@/textos";
+import { Boton } from "@/ui/Boton";
+import { Vidrio } from "@/ui/Vidrio";
+import { type Aviso, pushOfrecer, pushPosponer, useLeerAvisos, useMisAvisos } from "./datos";
+import { engancharSiHayPermiso, pedirPermiso, permiso } from "./push";
+
+const OfrecerCtx = createContext<() => void>(() => {});
+export const useOfrecerPush = () => useContext(OfrecerCtx);
+
+function irA(router: ReturnType<typeof useRouter>, destino: string | null | undefined) {
+  if (destino && destino.startsWith("/")) router.navigate(destino as never);
+}
+
+export function AvisosProvider({ children }: { children: ReactNode }) {
+  const router = useRouter();
+  const [hoja, setHoja] = useState(false);
+  const [ocupado, setOcupado] = useState(false);
+  const ultima = Platform.OS === "web" ? null : Notifications.useLastNotificationResponse();
+
+  useEffect(() => { void engancharSiHayPermiso().catch(() => {}); }, []);
+  // Tocar una notificación abre su pantalla, también con la app cerrada.
+  useEffect(() => {
+    const destino = ultima?.notification.request.content.data?.destino;
+    if (typeof destino === "string") { irA(router, destino); void Notifications.clearLastNotificationResponseAsync(); }
+  }, [ultima, router]);
+
+  const ofrecer = useCallback(() => {
+    void (async () => {
+      if ((await permiso()) !== "sin_preguntar") return;
+      if (await pushOfrecer().catch(() => false)) setHoja(true);
+    })();
+  }, []);
+
+  const activar = async () => {
+    setOcupado(true);
+    try { await pedirPermiso(); } catch { /* el sistema dijo que no o falló el alta: la bandeja sigue */ }
+    setOcupado(false); setHoja(false);
+  };
+  const ahoraNo = () => { setHoja(false); void pushPosponer().catch(() => {}); };
+
+  return (
+    <OfrecerCtx.Provider value={ofrecer}>
+      {children}
+      <Hoja visible={hoja} alCerrar={ahoraNo} testID="hoja-permiso">
+        <Text style={e.titulo}>{t.avisos.permisoTitulo}</Text>
+        <Text style={e.nota}>{t.avisos.permisoNota}</Text>
+        <View style={e.lista}>
+          {t.avisos.permisoLista.map((x) => <View key={x} style={e.punto}><View style={e.bala} /><Text style={e.puntoTexto}>{x}</Text></View>)}
+        </View>
+        <Text style={e.tenue}>{t.avisos.permisoTope}</Text>
+        <View style={e.renglon}>
+          <View style={e.mitad}><Boton papel="claro" texto={t.avisos.ahoraNo} alPulsar={ahoraNo} testID="permiso-ahora-no" /></View>
+          <View style={e.mitad}><Boton texto={t.avisos.activar} ocupado={ocupado} alPulsar={() => void activar()} testID="permiso-activar" /></View>
+        </View>
+      </Hoja>
+    </OfrecerCtx.Provider>
+  );
+}
+
+const hora = (iso: string) => {
+  const d = new Date(iso), hoy = new Date();
+  const mismoDia = d.toDateString() === hoy.toDateString();
+  return mismoDia ? d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString(undefined, { day: "numeric", month: "short" });
+};
+
+function Fila({ a, alTocar }: { a: Aviso; alTocar: () => void }) {
+  return (
+    <Pressable onPress={alTocar} style={[e.aviso, !a.leido && e.avisoNuevo]} accessibilityRole="button" accessibilityLabel={`${a.titulo}. ${a.cuerpo}`} testID={`aviso-${a.id}`}>
+      {!a.leido ? <View style={e.sinLeer} accessibilityLabel={t.avisos.sinLeer} /> : <View style={e.leido} />}
+      <View style={e.medio}>
+        <View style={e.cabeza}><Text style={e.avisoTitulo} numberOfLines={1}>{a.titulo}</Text><Text style={e.tenue}>{hora(a.fecha)}</Text></View>
+        <Text style={e.avisoCuerpo}>{a.cuerpo}</Text>
+        {a.sono ? null : <Text style={e.noSono}>{t.avisos.noSono}</Text>}
+      </View>
+    </Pressable>
+  );
+}
+
+export function Campana() {
+  const router = useRouter();
+  const [abierta, setAbierta] = useState(false);
+  const sinLeer = usePendientesSociales().data?.avisos ?? 0;
+  const lista = useMisAvisos(abierta);
+  const leer = useLeerAvisos();
+  const tocar = (a: Aviso) => { if (!a.leido) leer.mutate([a.id]); setAbierta(false); irA(router, a.destino); };
+  return (
+    <>
+      <Pressable onPress={() => setAbierta(true)} style={e.campana} hitSlop={6} accessibilityRole="button" accessibilityLabel={sinLeer ? `${t.avisos.titulo}: ${sinLeer} ${t.avisos.sinLeer}` : t.avisos.titulo} testID="campana">
+        <Svg width={22} height={22} viewBox="0 0 24 24" fill="none">
+          <Path d="M6 16.5V11a6 6 0 1112 0v5.5l1.6 1.7H4.4L6 16.5z" stroke={color.tinta} strokeWidth={1.8} strokeLinejoin="round" />
+          <Path d="M10 20.3a2.1 2.1 0 004 0" stroke={color.tinta} strokeWidth={1.8} strokeLinecap="round" />
+        </Svg>
+        {sinLeer > 0 ? <View style={e.globo}><Text style={e.globoTexto}>{sinLeer > 9 ? "9+" : sinLeer}</Text></View> : null}
+      </Pressable>
+      <Hoja visible={abierta} alCerrar={() => setAbierta(false)} testID="hoja-bandeja">
+        <View style={e.cabeza}>
+          <Text style={e.titulo}>{t.avisos.titulo}</Text>
+          {sinLeer > 0 ? <Pressable onPress={() => leer.mutate(null)} hitSlop={8} accessibilityRole="button" testID="leer-todo"><Text style={e.enlace}>{t.avisos.leerTodo}</Text></Pressable> : null}
+        </View>
+        {(lista.data ?? []).length === 0 ? <Text style={e.nota}>{lista.isPending ? "" : t.avisos.vacio}</Text> : (
+          <ScrollView style={{ maxHeight: 460 }} contentContainerStyle={{ gap: 6 }}>
+            {lista.data!.map((a) => <Fila key={a.id} a={a} alTocar={() => tocar(a)} />)}
+          </ScrollView>
+        )}
+        <Text style={e.tenue}>{t.avisos.treintaDias}</Text>
+      </Hoja>
+    </>
+  );
+}
+
+/** En Yo › Ajustes: qué pasa con el permiso de ESTE teléfono. */
+export function EstadoPermiso() {
+  const [p, setP] = useState<Awaited<ReturnType<typeof permiso>> | null>(null);
+  useEffect(() => { void permiso().then(setP); }, []);
+  if (!p || p === "concedido") return null;
+  if (p === "no_disponible") return <Text style={[e.tenue, { paddingHorizontal: 6 }]}>{t.avisos.soloApp}</Text>;
+  return (
+    <Vidrio style={e.estado}>
+      <Text style={e.nota}>{p === "negado" ? t.avisos.negado : t.avisos.apagadas}</Text>
+      {p === "negado"
+        ? <Boton papel="claro" texto={t.avisos.abrirAjustes} alPulsar={() => void import("react-native").then((m) => m.Linking.openSettings())} testID="permiso-ajustes" />
+        : <Boton texto={t.avisos.activar} alPulsar={() => void pedirPermiso().then(setP)} testID="permiso-activar-yo" />}
+    </Vidrio>
+  );
+}
+
+const e = StyleSheet.create({
+  titulo: { fontFamily: fuente.titulo, fontSize: 20, color: color.tinta, letterSpacing: -0.3 },
+  nota: { fontFamily: fuente.texto, fontSize: 13, lineHeight: 19, color: color.tinta2 },
+  tenue: { fontFamily: fuente.texto, fontSize: 11.5, lineHeight: 16, color: color.tinta2 },
+  lista: { gap: 6 },
+  punto: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
+  bala: { width: 6, height: 6, borderRadius: 3, backgroundColor: color.magenta, marginTop: 7 },
+  puntoTexto: { flex: 1, fontFamily: fuente.textoMedio, fontSize: 13.5, lineHeight: 19, color: color.tinta },
+  renglon: { flexDirection: "row", alignItems: "center", gap: 8 },
+  mitad: { flex: 1, minWidth: 0 },
+  campana: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(255,255,255,0.7)" },
+  globo: { position: "absolute", top: 5, right: 4, minWidth: 17, height: 17, paddingHorizontal: 4, borderRadius: 9, backgroundColor: color.magenta, alignItems: "center", justifyContent: "center" },
+  globoTexto: { fontFamily: fuente.textoNegro, fontSize: 10.5, color: "#fff" },
+  cabeza: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", gap: 8 },
+  enlace: { fontFamily: fuente.textoFuerte, fontSize: 12.5, color: color.magentaTinta },
+  aviso: { flexDirection: "row", gap: 10, padding: 12, borderRadius: 14, backgroundColor: color.velo },
+  avisoNuevo: { backgroundColor: "#FDEAF4" },
+  sinLeer: { width: 8, height: 8, borderRadius: 4, backgroundColor: color.magenta, marginTop: 6 },
+  leido: { width: 8 },
+  medio: { flex: 1, minWidth: 0, gap: 2 },
+  avisoTitulo: { flex: 1, fontFamily: fuente.textoFuerte, fontSize: 14, color: color.tinta },
+  avisoCuerpo: { fontFamily: fuente.texto, fontSize: 13, lineHeight: 18, color: color.tinta2 },
+  noSono: { fontFamily: fuente.textoFuerte, fontSize: 11, color: color.tinta3 },
+  estado: { padding: 14, borderRadius: 18, gap: 10 },
+});

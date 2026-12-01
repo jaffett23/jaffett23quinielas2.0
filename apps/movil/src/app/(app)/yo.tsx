@@ -8,8 +8,8 @@
  * Coin no se enseña en la fase 1.
  */
 import { dueloDe } from "@jaffett23/reglas";
-import { useRouter } from "expo-router";
-import { useState } from "react";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
@@ -17,6 +17,7 @@ import { textoDia } from "@/liga/fechas";
 import { useSesion } from "@/sesion/Sesion";
 import { Amigos } from "@/amigos/Amigos";
 import { usePendientesSociales } from "@/amigos/datos";
+import { EstadoPermiso } from "@/avisos/Avisos";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { BlobatarGrande } from "@/ui/BlobatarGrande";
@@ -122,6 +123,7 @@ function Ajustes({ y, alSalir }: { y: DatosYo; alSalir: () => void }) {
       {a ? (
         <>
           <Text style={e.rotulo}>{t.yo.avisos}</Text>
+          <EstadoPermiso />
           <Vidrio style={e.lista}>
             {AVISOS.map((k, i) => (
               <View key={k} style={i > 0 && e.linea}>
@@ -160,6 +162,9 @@ export default function Yo() {
   const yo = useYo();
   const solicitudes = usePendientesSociales().data?.solicitudes ?? 0;
   const [pestana, setPestana] = useState<"resumen" | "amigos" | "tienda" | "ajustes">("resumen");
+  // Una notificación de amigos abre Yo en «Amigos».
+  const { pestana: pedida } = useLocalSearchParams<{ pestana?: string }>();
+  useEffect(() => { if (pedida === "amigos") setPestana("amigos"); }, [pedida]);
   const y = yo.data;
   const usuario = y?.usuario ?? perfil?.usuario ?? "";
   return (

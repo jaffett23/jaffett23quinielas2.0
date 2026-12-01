@@ -1,4 +1,5 @@
 /** Lo que lee una liga por dentro: una llamada por pantalla (migración 011). */
+import { useOfrecerPush } from "@/avisos/Avisos";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/datos";
 
@@ -142,6 +143,8 @@ export function useTabla(clave: string, jornadaId: number | null, ambito: Ambito
 /** Guardar un marcador. La pantalla lo enseña al instante y lo deshace si Postgres dice que no. */
 export function useGuardar(jornadaId: number | null) {
   const consultas = useQueryClient();
+  // Tras guardar un marcador es cuando se ofrecen las notificaciones (la base decide si toca).
+  const ofrecer = useOfrecerPush();
   const llave = ["jornada", jornadaId];
   return useMutation({
     mutationFn: async (v: { partido: number; local: number; visitante: number }) => {
@@ -155,6 +158,7 @@ export function useGuardar(jornadaId: number | null) {
       return { antes };
     },
     onError: (_e, _v, contexto) => { if (contexto?.antes) consultas.setQueryData(llave, contexto.antes); },
+    onSuccess: () => ofrecer(),
     onSettled: () => { void consultas.invalidateQueries({ queryKey: ["home"] }); },
   });
 }

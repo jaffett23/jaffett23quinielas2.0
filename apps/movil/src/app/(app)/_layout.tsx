@@ -1,6 +1,7 @@
 /** Las cinco pestañas. Solo entra quien tiene sesión y perfil. */
 import { Redirect, Tabs } from "expo-router";
 import { View } from "react-native";
+import { AvisosProvider } from "@/avisos/Avisos";
 import { PersonaProvider } from "@/persona/Persona";
 import { useSesion } from "@/sesion/Sesion";
 import { color } from "@/tema";
@@ -15,6 +16,7 @@ export default function Pestanas() {
   if (estado === "sin_perfil") return <Redirect href="/completar" />;
 
   return (
+    <AvisosProvider>
     <PersonaProvider>
     <Tabs
       tabBar={(props) => <BarraInferior {...props} />}
@@ -30,5 +32,6 @@ export default function Pestanas() {
       <Tabs.Screen name="grupo/[id]" />
     </Tabs>
     </PersonaProvider>
+    </AvisosProvider>
   );
 }
