@@ -9,6 +9,10 @@ export const ACCION: Record<string, string> = {
   cuenta_suspendida: "Suspendió una cuenta", cuenta_reactivada: "Reactivó una cuenta",
   ingesta_manual: "Corrió la ingesta a mano", marcador_corregido: "Corrigió un marcador", marcador_soltado: "Soltó un marcador fijado",
   partido_movido: "Movió un partido de jornada", jornada_soltada: "Soltó la jornada de un partido",
+  chispas_ajustadas: "Ajustó un saldo de Chispas", articulo_cambiado: "Cambió una pieza de la tienda", pieza_regalada: "Regaló una pieza", pieza_quitada: "Quitó una pieza",
+  reto_cambiado: "Cambió un reto", noticia_oculta: "Ocultó una noticia", noticia_mostrada: "Volvió a mostrar una noticia", palabra_bloqueada: "Bloqueó una palabra",
+  palabra_desbloqueada: "Desbloqueó una palabra", fuente_agregada: "Agregó una fuente de noticias", fuente_cambiada: "Cambió una fuente de noticias",
+  fuente_encendida: "Encendió una fuente de noticias", fuente_apagada: "Apagó una fuente de noticias",
 };
 export const ERROR: Record<string, string> = {
   falta_motivo: "Escribe el motivo: al menos 10 caracteres.", ya_atendido: "Ese caso ya estaba atendido.", sin_veto: "Ese veto ya estaba levantado.",
@@ -19,6 +23,12 @@ export const ERROR: Record<string, string> = {
   marcador_fuera_de_rango: "El marcador está fuera de rango para esa liga.", falta_marcador: "Un partido en juego o terminado lleva marcador.", penales_sin_empate: "Penales solo con un empate terminado.",
   estatus_invalido: "Ese estatus no existe.", no_fijado: "No estaba fijado.", misma_jornada: "Ya está en esa jornada.", otra_temporada: "Solo se mueve dentro de su temporada.",
   ingesta_fallo: "La ingesta corrió con errores: revisa la liga en Salud.",
+  monto_invalido: "El monto va de 1 a 1,000 Chispas por asiento (en un reto, de 0 a 1,000).", saldo_insuficiente: "Ese descuento dejaría el saldo por debajo de cero.",
+  sin_cambio: "No había nada que cambiar.", sin_precio: "Las piezas de logro no tienen precio: se ganan.", precio_invalido: "El precio va de 1 a 5,000.",
+  vida_sin_coin: "La vida extra solo se vende con Coin, y Coin todavía no se vende.", articulo_no_encontrado: "Esa pieza no existe.", ya_la_tiene: "Esa cuenta ya tiene la pieza.",
+  no_la_tiene: "Esa cuenta no tiene la pieza.", pieza_comprada: "Esa pieza la compró con sus Chispas: no se quita desde aquí.", reto_no_encontrado: "Ese reto no existe.",
+  noticia_no_encontrada: "Esa noticia ya no está guardada.", palabra_invalida: "La palabra va de 3 a 40 letras.", url_invalida: "La dirección empieza con https://.",
+  fuente_repetida: "Esa dirección ya es otra fuente.", fuente_no_encontrada: "Esa fuente ya no existe.", feed_vacio: "En esa dirección no salió ninguna nota que se pueda leer: no se guardó.",
   no_admin: "Tu cuenta no administra.", falta_segundo_factor: "Falta el código de tu app de autenticación. Vuelve a entrar.",
 };
 export const errorDe = (codigo: string) => Object.entries(ERROR).find(([k]) => codigo.includes(k))?.[1] ?? "No se pudo. Inténtalo de nuevo.";
@@ -35,10 +45,22 @@ export function espera(iso: string, ahora = Date.now()): string {
 export const hasta = (iso: string | null | undefined) => (!iso ? null : iso.startsWith("infinity") || new Date(iso).getFullYear() > 2100 ? "indefinida" : `hasta el ${elDia(iso)}`);
 
 export const ESTATUS: Record<string, string> = { programado: "Programado", en_curso: "En juego", final: "Final", pospuesto: "Pospuesto", cancelado: "Cancelado" };
-export const INCIDENCIA: Record<string, string> = { sin_ingesta: "Sin ingesta", error_repetido: "Error repetido", cupo: "Cupo", atorado: "Atorado", lejano: "Lejos de su jornada", sin_linea: "Pronos sin línea" };
+export const INCIDENCIA: Record<string, string> = { sin_ingesta: "Sin ingesta", error_repetido: "Error repetido", cupo: "Cupo", atorado: "Atorado", lejano: "Lejos de su jornada", sin_linea: "Pronos sin línea", abuso: "Chispas fuera de lo normal" };
 /** «hace 3 min», «hace 2 h»: para la última corrida. */
 export function haceMin(iso: string | null | undefined, ahora = Date.now()): string {
   if (!iso) return "nunca";
   const m = Math.max(0, Math.floor((ahora - new Date(iso).getTime()) / 60_000));
   return m < 1 ? "hace menos de 1 min" : m < 60 ? `hace ${m} min` : m < 60 * 48 ? `hace ${Math.floor(m / 60)} h` : `hace ${Math.floor(m / 1440)} d`;
 }
+
+// ── Entrega 3: contenido y moneda ───────────────────────────────────────────
+// Los nombres de las piezas, las ranuras y los retos son los de la app
+// (apps/movil/src/textos/es.ts), copiados: el panel no importa de la app.
+export const PIEZA: Record<string, string> = { ...{ gorra: "Gorra", banda: "Banda", visera: "Visera", gorro_fiesta: "Gorro de fiesta", cuernitos: "Cuernitos", sombrero_copa: "Sombrero de copa", audifonos: "Audífonos", aureola: "Aureola", antena: "Antena de Pronos", corona: "Corona de racha", laureles: "Laureles", estrella: "Estrella del exacto", lentes: "Lentes", antifaz: "Antifaz", bigote: "Bigote", lentes_estrella: "Lentes de estrella", mono: "Moño", corbata: "Corbata", medalla: "Medalla", capa: "Capa", corazon: "Corazón en pie", balon: "Balón", ovoide: "Ovoide", banderin: "Banderín", globo: "Globo", manopla: "Manopla #1", megafono: "Megáfono", trofeo: "Trofeo", anillo: "Anillo de campeón", marco: "Marco", marco_luces: "Marco de luces", marco_dorado: "Marco dorado", veterano: "Marco de veterano", confeti: "Confeti", efecto: "Destellos", fuegos: "Fuegos artificiales", rayo: "Rayos", aura: "Aura", llamas: "Llamas de racha", chispas_doradas: "Chispas doradas", serpentinas: "Serpentinas", estadio: "Luces de estadio" }, vida_extra: "Vida extra de Último en pie" };
+export const RANURA: Record<string, string> = { cabeza: "Cabeza", cara: "Cara", cuello: "Cuello", mano: "Mano", marco: "Marco", efecto: "Efecto", fondo: "Fondo" };
+export const RAREZA: Record<string, string> = { comun: "Común", raro: "Raro", epico: "Épico", legendario: "Logro" };
+export const RETO: Record<string, string> = { ganale: "Gánale a Pronos", el_que_fallo: "El que él falló", cinco_resultados: "Cinco resultados", todo_a_tiempo: "Todo a tiempo" };
+export const MOVIMIENTO: Record<string, string> = { reto: "Reto", compra_articulo: "Compra en la tienda", compra_articulo_g: "Compra en la tienda", ajuste_admin: "Ajuste a mano" };
+export const cifra = new Intl.NumberFormat("es-MX", { useGrouping: "always" } as Intl.NumberFormatOptions);
+/** «+40», «−250»: un asiento con su signo. */
+export const conSigno = (n: number) => (n > 0 ? `+${cifra.format(n)}` : `−${cifra.format(-n)}`);

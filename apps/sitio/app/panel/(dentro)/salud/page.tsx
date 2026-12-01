@@ -31,6 +31,7 @@ function Cupo({ m, nombre }: { m: Medida | null; nombre: string }) {
 
 /** A dónde lleva el arreglo de cada incidencia. */
 function arreglo(i: Incidencia): { href: string; texto: string } | null {
+  if (i.tipo === "abuso") return { href: `/panel/chispas?cuenta=${i.clave.slice("abuso:".length)}`, texto: "Abrir su libro" };
   if (i.partido_id) return { href: `/panel/partidos?partido=${i.partido_id}${i.liga ? `&liga=${i.liga}` : ""}`, texto: "Abrir el partido" };
   if (i.liga) return { href: `#liga-${i.liga}`, texto: "Ver la liga" };
   return null;

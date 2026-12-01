@@ -6,7 +6,7 @@
  */
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { baseDelEntorno, correr } from "@jaffett23/ingesta";
+import { baseDelEntorno, correr, traerFeed } from "@jaffett23/ingesta";
 import { ErrorPanel, llamar } from "../../lib/supabase-servidor";
 
 const texto = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -57,4 +57,45 @@ export async function correrIngesta(f: FormData) {
   } catch (e) { destino = `${volver}${une}error=${encodeURIComponent(e instanceof ErrorPanel ? e.codigo : "fallo")}`; }
   revalidatePath("/panel", "layout");
   redirect(destino);
+}
+
+// ── Entrega 3: contenido y moneda ───────────────────────────────────────────
+const siNo = (v: string) => (v === "si" ? true : v === "no" ? false : null);
+export const ajustarChispas = async (f: FormData) => {
+  const monto = Math.abs(Number(texto(f, "monto"))) * (texto(f, "sentido") === "descontar" ? -1 : 1);
+  return hacer(f, "admin_ajustar_chispas", { p_cuenta: texto(f, "cuenta"), p_monto: Number.isFinite(monto) ? Math.trunc(monto) : 0, p_motivo: texto(f, "motivo") },
+    monto > 0 ? `Abonadas ${monto} Chispas.` : `Descontadas ${-monto} Chispas.`);
+};
+export const cambiarArticulo = async (f: FormData) => hacer(f, "admin_articulo_cambiar", {
+  p_articulo: Number(texto(f, "articulo")), p_motivo: texto(f, "motivo"), p_precio: texto(f, "precio") ? Number(texto(f, "precio")) : null, p_activo: siNo(texto(f, "activo")),
+}, texto(f, "activo") === "no" ? "Pieza apagada: sale de la tienda y quien la tiene la conserva." : texto(f, "activo") === "si" ? "Pieza encendida: vuelve a la tienda." : "Precio cambiado: vale para las compras nuevas.");
+export const regalarPieza = async (f: FormData) => hacer(f, "admin_regalar_pieza", { p_cuenta: texto(f, "cuenta"), p_articulo: Number(texto(f, "articulo")), p_motivo: texto(f, "motivo") }, `Pieza regalada a ${texto(f, "cuenta")}.`);
+export const quitarPieza = async (f: FormData) => hacer(f, "admin_quitar_pieza", { p_cuenta: texto(f, "cuenta"), p_articulo: Number(texto(f, "articulo")), p_motivo: texto(f, "motivo") }, `Pieza quitada a ${texto(f, "cuenta")}.`);
+export const cambiarReto = async (f: FormData) => hacer(f, "admin_reto_cambiar", {
+  p_tipo: texto(f, "tipo"), p_motivo: texto(f, "motivo"), p_monedas: texto(f, "monedas") ? Number(texto(f, "monedas")) : null, p_activo: siNo(texto(f, "activo")),
+}, texto(f, "activo") === "no" ? "Reto apagado: no se crean nuevos; los abiertos siguen." : texto(f, "activo") === "si" ? "Reto encendido." : "Monto cambiado: vale para los retos nuevos.");
+export const ocultarNoticia = async (f: FormData) => hacer(f, "admin_noticia_ocultar", { p_noticia: Number(texto(f, "noticia")), p_ocultar: texto(f, "ocultar") !== "no", p_motivo: texto(f, "motivo") },
+  texto(f, "ocultar") === "no" ? "La noticia se vuelve a ver." : "Noticia oculta: deja de verse y no vuelve a entrar.");
+export const bloquearPalabra = async (f: FormData) => {
+  const agregar = texto(f, "agregar") !== "no";
+  return hacer(f, "admin_bloqueo", { p_palabra: texto(f, "palabra"), p_agregar: agregar, p_motivo: texto(f, "motivo") },
+    agregar ? `«${texto(f, "palabra").toLowerCase()}» bloqueada: las notas que la llevan dejan de verse.` : `«${texto(f, "palabra")}» desbloqueada.`);
+};
+export const fuenteActiva = async (f: FormData) => hacer(f, "admin_fuente_activa", { p_fuente: Number(texto(f, "fuente")), p_activa: texto(f, "activa") === "si", p_motivo: texto(f, "motivo") },
+  texto(f, "activa") === "si" ? "Fuente encendida: entra en la siguiente pasada." : "Fuente apagada: lo ya guardado se queda.");
+
+/**
+ * Agregar una fuente o cambiar su dirección. Antes de guardar, este servidor la
+ * lee con el mismo lector de la ingesta: sin al menos una nota legible, no se guarda.
+ */
+export async function guardarFuente(f: FormData) {
+  const url = texto(f, "url"), liga = texto(f, "liga"), nombre = texto(f, "nombre"), volver = texto(f, "volver") || "/panel/noticias";
+  const une = volver.includes("?") ? "&" : "?";
+  let notas = 0;
+  try { notas = url.startsWith("https://") ? (await traerFeed({ liga, fuente: nombre, url })).length : 0; } catch { notas = 0; }
+  if (!url.startsWith("https://")) redirect(`${volver}${une}error=url_invalida`);
+  if (notas === 0) redirect(`${volver}${une}error=feed_vacio`);
+  const id = texto(f, "fuente");
+  return hacer(f, "admin_fuente_guardar", { p_fuente: id ? Number(id) : null, p_liga: liga, p_nombre: nombre, p_url: url, p_motivo: texto(f, "motivo") },
+    `Fuente guardada: se leyeron ${notas} notas en esa dirección.`);
 }

@@ -7,24 +7,32 @@ import { archivarGrupo, grupoAPrivado, levantarVeto, quitarAdministracion, renom
 import type { FilaGrupo, Grupo } from "../../tipos";
 import { Resultado } from "../Resultado";
 
-type Busqueda = { q?: string; grupo?: string; hecho?: string; error?: string };
+type Busqueda = { q?: string; filtro?: string; grupo?: string; hecho?: string; error?: string };
 
 export default async function Grupos({ searchParams }: { searchParams: Promise<Busqueda> }) {
   const q = await searchParams;
-  const filas = await llamar<FilaGrupo[]>("admin_grupos", { p_buscar: q.q ?? null });
+  const nuevos = q.filtro === "publicos_nuevos";
+  const filas = await llamar<FilaGrupo[]>("admin_grupos", { p_buscar: q.q ?? null, p_filtro: nuevos ? "publicos_nuevos" : null });
   const g = q.grupo ? await llamar<Grupo | null>("admin_grupo", { p_grupo: q.grupo }) : null;
-  const base = `/panel/grupos${q.q ? `?q=${encodeURIComponent(q.q)}` : ""}`;
-  const une = q.q ? "&" : "?";
+  const u = new URLSearchParams();
+  if (q.q) u.set("q", q.q);
+  if (nuevos) u.set("filtro", "publicos_nuevos");
+  const base = `/panel/grupos${u.size ? `?${u}` : ""}`;
+  const une = u.size ? "&" : "?";
   const volver = g ? `${base}${une}grupo=${g.id}` : base;
   return (
     <>
       <h1>Grupos</h1>
-      <p className="sub">Los más nuevos arriba. Busca por nombre o por código.</p>
+      <p className="sub">{nuevos ? "Los públicos creados en 7 días: su nombre salió directo al catálogo. Renombra o pasa a privado lo que no deba estar ahí." : "Los más nuevos arriba. Busca por nombre o por código."}</p>
       <Resultado hecho={q.hecho} error={q.error} />
-      <form className="busca" role="search"><input type="search" name="q" defaultValue={q.q ?? ""} placeholder="Nombre o código" aria-label="Buscar grupo" /><button className="boton" type="submit">Buscar</button></form>
+      <nav className="pestanas" aria-label="Filtro">
+        <Link href="/panel/grupos" aria-current={nuevos ? undefined : "page"}>Todos</Link>
+        <Link href="/panel/grupos?filtro=publicos_nuevos" aria-current={nuevos ? "page" : undefined}>Públicos nuevos · 7 días</Link>
+      </nav>
+      <form className="busca" role="search">{nuevos ? <input type="hidden" name="filtro" value="publicos_nuevos" /> : null}<input type="search" name="q" defaultValue={q.q ?? ""} placeholder="Nombre o código" aria-label="Buscar grupo" /><button className="boton" type="submit">Buscar</button></form>
       <div className={g ? "dos" : undefined}>
         <div className="caja">
-          {filas.length === 0 ? <p className="vacio">Ningún grupo con ese nombre o código.</p> : (
+          {filas.length === 0 ? <p className="vacio">{nuevos ? "Nadie creó un grupo público en 7 días." : "Ningún grupo con ese nombre o código."}</p> : (
             <table className="lista">
               <thead><tr><th scope="col">Grupo</th><th scope="col" className="ocultable">Liga</th><th scope="col">Administra</th><th scope="col">Miembros</th><th scope="col" className="ocultable">Creado</th></tr></thead>
               <tbody>{filas.map((f) => (

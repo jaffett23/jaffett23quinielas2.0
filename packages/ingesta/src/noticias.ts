@@ -6,11 +6,14 @@
  *   la pinta desde el servidor de la fuente (decisión I1, 30 de noviembre de 2026).
  * - Fuera lo que sea de apuestas: la casa no las tiene ni las anuncia.
  * - Una fuente que falla no detiene a las demás.
+ * - Las fuentes viven en `noticias_fuentes` (027) y se encienden y apagan desde el
+ *   panel. Si la tabla no contesta, se usan las de `FEEDS`, que son las de arranque.
  * Serie A no tiene feed propio en español que responda: queda sin noticias.
  */
 import { rpc, type Base } from "./base.ts";
 
 export type Feed = { liga: string; fuente: string; url: string };
+/** Las de arranque: la misma lista que siembra la 027. Solo se usan si la tabla no contesta. */
 export const FEEDS: Feed[] = [
   { liga: "nfl", fuente: "Marca", url: "https://www.marca.com/mx/rss/nfl.xml" },
   { liga: "liga-mx", fuente: "Marca", url: "https://www.marca.com/mx/rss/futbol/liga-mx.xml" },
@@ -71,6 +74,13 @@ export function leerFeed(xml: string, feed: Feed, ahora = Date.now()): Noticia[]
   return notas;
 }
 
+/** Pide un feed y lo lee. Lo usa la ingesta y el panel, para probar una dirección antes de guardarla. */
+export async function traerFeed(feed: Feed): Promise<Noticia[]> {
+  const res = await fetch(feed.url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; lector-rss)", Accept: "application/rss+xml, application/xml, text/xml" }, cache: "no-store", signal: AbortSignal.timeout(12_000) });
+  if (!res.ok) throw new Error(String(res.status));
+  return leerFeed(await res.text(), feed);
+}
+
 export type ResultadoNoticias = { feeds: number; guardadas: number; errores: string[] };
 
 /** Trae los feeds y guarda lo que haya. Se salta si lo último guardado tiene menos de `cadaMin` minutos. */
@@ -81,11 +91,10 @@ export async function correrNoticias(base: Base, cadaMin = 30, porFeed = 20): Pr
   const m = typeof edad === "string" ? edad.match(/^(\d+):(\d+):/) : null;
   if (m && !/day/.test(edad!) && Number(m[1]) * 60 + Number(m[2]) < cadaMin) return r;
   const todas: Noticia[] = [];
-  for (const feed of FEEDS) {
+  const fuentes = await rpc<Feed[]>(base, "noticias_fuentes_activas").catch(() => null);
+  for (const feed of Array.isArray(fuentes) ? fuentes : FEEDS) {
     try {
-      const res = await fetch(feed.url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; lector-rss)", Accept: "application/rss+xml, application/xml, text/xml" }, cache: "no-store", signal: AbortSignal.timeout(12_000) });
-      if (!res.ok) throw new Error(String(res.status));
-      todas.push(...leerFeed(await res.text(), feed).slice(0, porFeed));
+      todas.push(...(await traerFeed(feed)).slice(0, porFeed));
       r.feeds += 1;
     } catch (e) { r.errores.push(`${feed.liga}/${feed.fuente}: ${e instanceof Error ? e.message : String(e)}`); }
   }

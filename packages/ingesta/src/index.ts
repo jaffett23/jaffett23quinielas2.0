@@ -3,3 +3,4 @@ export { correr, type Modo, type Resultado } from "./corrida.ts";
 export { baseDelEntorno, type Base } from "./base.ts";
 export { LIGAS, type LigaApi } from "./ligas.ts";
 export type { Carga } from "./mapeo.ts";
+export { traerFeed, type Feed } from "./noticias.ts";

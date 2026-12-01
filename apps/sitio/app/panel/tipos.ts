@@ -46,3 +46,43 @@ export type Partido = FilaPartido & {
   actualizado_en: string; externo: string | null; predicciones: number; elecciones_uep: number; jornadas: { id: number; nombre: string }[];
   historial: { accion: string; fecha: string; motivo: string | null; por: string | null }[];
 };
+
+// ── Entrega 3: contenido y moneda (migración 027) ───────────────────────────
+export type Senal = { usuario_id: string; usuario: string; ganado: number; mediana: number; veces: number; desde: string };
+export type Chispas = {
+  ahora: string;
+  totales: { emitidas_7: number; gastadas_7: number; emitidas_30: number; gastadas_30: number; ajustes_30: number };
+  circulacion: { chispas: number; cuentas: number };
+  dias: { dia: string; emitidas: number; gastadas: number }[];
+  por_motivo: { motivo: string; chispas: number; asientos: number }[];
+  senales: Senal[];
+  saldos: { id: string; usuario: string; chispas: number }[];
+  recientes: { id: number; cuenta: string; usuario: string; monto: number; motivo: string; referencia: string; fecha: string }[];
+};
+export type Libro = {
+  id: string; usuario: string; es_ia: boolean; chispas: number; coin: number; ganado_7: number; senal: Senal | null;
+  movimientos: { id: number; monto: number; origen: string; motivo: string; fecha: string; detalle: string | null }[];
+};
+export type FilaArticulo = {
+  id: number; clave: string; tipo: string; ranura: string | null; rareza: string; precio: number | null; obtencion: string; activo: boolean;
+  tienen: number; regaladas: number; puestos: number; compras_30: number;
+};
+export type Articulo = Omit<FilaArticulo, "tienen" | "regaladas" | "puestos" | "compras_30"> & {
+  quienes: { usuario: string; desde: string; regalada_por: string | null; puesta: boolean; comprada: boolean }[];
+  historial: { accion: string; fecha: string; por: string | null; motivo: string | null; usuario: string | null; precio_antes: number | null; precio: number | null }[];
+};
+export type Reto = {
+  tipo: string; ambito: "jornada" | "semana"; monedas: number; activo: boolean; cobrados_7: number; cobrados_30: number; perdidos_30: number;
+  chispas_7: number; chispas_30: number; abiertos_otro_monto: number;
+  historial: { fecha: string; por: string | null; motivo: string | null; antes: number; monedas: number; activo: boolean }[];
+};
+export type Noticia = {
+  id: number; liga: string; liga_nombre: string; titular: string; fuente: string; url: string; imagen_url: string | null; credito: string | null;
+  publicada_en: string; oculta_en: string | null; oculta_por: string | null; bloqueada_por: string | null;
+};
+export type Fuente = { id: number; liga: string; liga_nombre: string; fuente: string; url: string; activa: boolean; ultima: string | null; en_7d: number };
+export type Noticias = {
+  ligas: { clave: string; nombre: string; en_24h: number; fuentes: number }[];
+  noticias: Noticia[]; fuentes: Fuente[];
+  bloqueos: { palabra: string; creada_en: string; por: string | null; notas: number }[];
+};
