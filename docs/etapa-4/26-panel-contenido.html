@@ -1,0 +1,678 @@
+<title>Panel de contenido y moneda</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Layout: tres ventanas de navegador apiladas, una por variante de la entrega 3 (contenido y moneda) del
+   panel, gobernadas por un conmutador de estado y otro de ancho (escritorio / 390). Cada ventana
+   es un contenedor: su interior se reacomoda según SU ancho. Un solo tema a propósito, el mismo
+   del panel ya construido (apps/sitio/app/panel/panel.css): claro, sobrio y denso. */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #B81A6C;
+  --tinta: #0C0B12; --tinta-2: #55525F; --tinta-3: #6F6C7A;
+  --fondo: #FFFFFF; --papel: #F6F5F8; --raya: #E6E3EB; --velo: rgba(20, 10, 40, .06);
+  --lima: #D8FF5E; --lima-tinta: #24330A;
+  --rojo: #B42318; --rojo-fondo: #FCE9EA; --ambar: #7A5200; --ambar-fondo: #FCEFCB; --ambar-barra: #E8A100;
+  --verde: #0E6B39; --verde-fondo: #DDF3E6; --azul: #0F5FAE; --azul-barra: #1F86EA; --azul-fondo: #E1EEFC;
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--fondo); color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pagina { max-width: 1240px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+h1 b { color: var(--magenta); }
+.entrada { color: var(--tinta-2); max-width: 66ch; margin: 0; }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.indice a { display: inline-block; padding: 7px 14px; border-radius: 99px; background: var(--velo); color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+.seccion { margin-top: 60px; padding-top: 26px; border-top: 1px solid var(--raya); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -.025em; line-height: 1.05; margin: 0 0 8px; text-wrap: balance; }
+.seccion > p { color: var(--tinta-2); max-width: 68ch; margin: 0 0 20px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--fondo); }
+.mandos { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 0; margin-bottom: 18px; background: rgba(255,255,255,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--raya); }
+.conm { display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px; border-radius: 12px; background: var(--velo); }
+.conm button { border: 0; background: none; padding: 6px 11px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--tinta-2); min-height: 32px; }
+.conm button[aria-pressed="true"] { background: #fff; color: var(--tinta); box-shadow: 0 1px 5px rgba(30,10,50,.16); }
+.var { margin-top: 34px; }
+.var-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 6px; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 22px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 22px; letter-spacing: -.015em; margin: 0; }
+.var-idea { margin: 0 0 14px; color: var(--tinta-2); max-width: 70ch; }
+.notas { margin: 14px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px 22px; font-size: 13.5px; color: var(--tinta-2); }
+.notas li { display: grid; grid-template-columns: 16px 1fr; gap: 6px; }
+.notas li::before { content: "+"; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo); }
+
+/* ── La ventana del navegador ────────────────────────────────────────────── */
+.marco { overflow-x: auto; }
+.ventana { width: 100%; max-width: 1180px; margin: 0 auto; border: 1px solid #D9D5E0; border-radius: 12px; background: var(--fondo); box-shadow: 0 24px 50px -30px rgba(30,10,40,.35); overflow: hidden; container-type: inline-size; font-size: 13px; line-height: 1.35; }
+[data-ancho="390"] .ventana { max-width: 390px; }
+.cromo { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #EFEDF2; border-bottom: 1px solid #D9D5E0; }
+.cromo i { width: 9px; height: 9px; border-radius: 50%; background: #C9C4D2; flex: none; }
+.cromo span { flex: 1; min-width: 0; margin-left: 6px; padding: 3px 10px; border-radius: 7px; background: #fff; color: var(--tinta-2); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app { position: relative; min-height: 600px; display: grid; grid-template-columns: 178px minmax(0, 1fr); }
+.lado { background: var(--tinta); color: #fff; padding: 12px 8px; display: flex; flex-direction: column; gap: 2px; }
+.lado .marca { font-family: var(--titulo); font-weight: 800; font-size: 19px; color: var(--magenta); padding: 2px 8px 10px; letter-spacing: -.02em; }
+.lado .grupo-nav { font-size: 10px; letter-spacing: .09em; text-transform: uppercase; color: rgba(255,255,255,.5); padding: 10px 8px 4px; font-weight: 700; }
+.lado button { display: flex; justify-content: space-between; align-items: center; gap: 6px; border: 0; background: none; color: rgba(255,255,255,.78); text-align: left; padding: 7px 8px; border-radius: 8px; font-weight: 600; font-size: 12.5px; min-height: 32px; }
+.lado button:hover { color: #fff; }
+.lado button[aria-current="page"] { background: rgba(255,255,255,.13); color: #fff; }
+.lado .quien { margin-top: auto; font-size: 11px; color: rgba(255,255,255,.55); padding: 10px 8px 0; }
+.punto { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; }
+.punto.bien { background: #36C47A; } .punto.mal { background: #FF5A4F; } .punto.ojo { background: #F2B630; } .punto.quieto { background: rgba(255,255,255,.3); }
+.cuenta { min-width: 18px; padding: 0 6px; border-radius: 9px; background: var(--magenta); color: #fff; font-size: 10.5px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.cuerpo { min-width: 0; padding: 16px 18px 24px; display: grid; gap: 14px; align-content: start; background: #FAFAFB; }
+.cab-pag { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 14px; }
+.cab-pag h3 { font-family: var(--titulo); font-weight: 800; font-size: 21px; letter-spacing: -.02em; margin: 0; line-height: 1.1; }
+.cab-pag p { margin: 2px 0 0; color: var(--tinta-2); }
+.caja { background: #fff; border: 1px solid var(--raya); border-radius: 12px; min-width: 0; }
+.caja.relleno { padding: 12px 14px; display: grid; gap: 10px; align-content: start; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.p-bien { background: var(--verde-fondo); color: var(--verde); } .p-mal { background: var(--rojo-fondo); color: var(--rojo); }
+.p-ojo { background: var(--ambar-fondo); color: var(--ambar); } .p-gris { background: var(--velo); color: var(--tinta-2); } .p-azul { background: var(--azul-fondo); color: var(--azul); }
+.p-fijo { background: var(--lima); color: var(--lima-tinta); }
+.tenue { color: var(--tinta-2); } .num { font-variant-numeric: tabular-nums; }
+.btn { border: 1px solid var(--raya); background: #fff; padding: 7px 11px; border-radius: 9px; font-weight: 600; font-size: 12.5px; min-height: 34px; white-space: nowrap; }
+.btn:hover { background: var(--papel); }
+.btn.oscuro { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.btn.peligro { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+.btn.chico { padding: 4px 9px; min-height: 28px; font-size: 12px; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.acciones { display: flex; flex-wrap: wrap; gap: 6px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--raya); vertical-align: top; }
+tbody tr:last-child td { border-bottom: 0; }
+th { font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-3); font-weight: 700; white-space: nowrap; }
+tbody tr.toca { cursor: pointer; } tbody tr.toca:hover { background: var(--papel); }
+tbody tr.elegida td { background: #FDEAF4; }
+tbody tr.raro td { background: #FFF8E6; }
+.desliza { overflow-x: auto; }
+h4.r { font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-3); margin: 0; font-weight: 700; }
+dl.ficha { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; }
+dl.ficha dt { color: var(--tinta-2); } dl.ficha dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.error-txt { margin: 0; padding: 8px 10px; border-radius: 8px; background: var(--rojo-fondo); color: var(--rojo); font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.aviso { padding: 9px 11px; border-radius: 9px; background: var(--ambar-fondo); color: var(--ambar); font-weight: 600; }
+.aviso.azul { background: var(--azul-fondo); color: var(--azul); }
+.hecho { padding: 9px 11px; border-radius: 9px; background: var(--verde-fondo); color: var(--verde); font-weight: 600; }
+.vacio { display: grid; place-content: center; text-align: center; gap: 6px; padding: 36px 16px; color: var(--tinta-2); }
+.vacio b { font-family: var(--titulo); font-size: 19px; color: var(--tinta); letter-spacing: -.01em; }
+
+/* El medidor */
+.medidor { display: grid; gap: 6px; }
+.medidor .fila1 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.medidor .cifra { font-family: var(--titulo); font-weight: 800; font-size: 24px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.barra { position: relative; height: 8px; border-radius: 4px; background: var(--velo); overflow: hidden; }
+.barra > i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+.barra > b { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--tinta); opacity: .55; }
+.n-azul > i { background: var(--azul-barra); } .n-ojo > i { background: var(--ambar-barra); } .n-rojo > i { background: #E5484D; }
+.mini-medidor { display: grid; grid-template-columns: auto minmax(60px, 1fr) auto; gap: 4px 8px; align-items: center; }
+.mini-medidor .barra { height: 6px; }
+
+/* Tarjetas de salud (A) */
+.tarjetas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.tarjeta { background: #fff; border: 1px solid var(--raya); border-radius: 12px; padding: 12px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.tarjeta.mal { border-color: #EDB8B4; box-shadow: inset 0 3px 0 #E5484D; }
+.tarjeta.ojo { border-color: #EAD79A; box-shadow: inset 0 3px 0 var(--ambar-barra); }
+.tarjeta .grande { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tarjeta ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; color: var(--tinta-2); font-size: 12px; }
+.dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 14px; align-items: start; }
+
+/* Formularios de acción */
+.form { display: grid; gap: 10px; }
+.form label { display: grid; gap: 4px; font-weight: 600; font-size: 12px; color: var(--tinta-2); }
+.form input, .form select, .form textarea { border: 1px solid #BDB8C6; border-radius: 9px; padding: 7px 10px; background: #fff; font-size: 14px; min-height: 36px; width: 100%; }
+.form textarea { min-height: 58px; resize: vertical; }
+.marcador { display: grid; grid-template-columns: minmax(0, 1fr) 64px 14px 64px minmax(0, 1fr); align-items: center; gap: 6px; }
+.marcador input { text-align: center; font-family: var(--titulo); font-weight: 800; font-size: 20px; padding: 4px; }
+.marcador .eq { font-weight: 700; } .marcador .eq.der { text-align: right; }
+.antes { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 8px 10px; border-radius: 9px; background: var(--papel); }
+.antes s { color: var(--tinta-3); }
+.recalcula { margin: 0; padding-left: 18px; display: grid; gap: 2px; }
+.fila-form td { background: #FBFAFC; }
+
+/* C · Incidencias */
+.inc { display: grid; grid-template-columns: 6px minmax(0, 1fr) auto; gap: 0 12px; align-items: start; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--raya); background: none; padding: 12px 14px 12px 0; }
+.inc:last-child { border-bottom: 0; }
+.inc:hover { background: var(--papel); }
+.inc[aria-current="true"] { background: #F1EEF6; }
+.inc .tira { align-self: stretch; border-radius: 0 3px 3px 0; }
+.tira.rojo { background: #E5484D; } .tira.ojo { background: var(--ambar-barra); }
+.inc .que { font-weight: 700; display: block; } .inc .sub { color: var(--tinta-2); display: block; margin-top: 2px; }
+.revisado { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.revisado li { display: flex; gap: 8px; align-items: center; }
+.revisado li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #36C47A; flex: none; }
+
+@container (max-width: 980px) { .tarjetas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (max-width: 860px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .lado { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 8px; gap: 2px; }
+  .lado .marca { padding: 2px 8px; font-size: 16px; } .lado .grupo-nav, .lado .quien { display: none; }
+  .lado button { padding: 6px 8px; min-height: 32px; }
+  .lado .solo-ancho { display: none; }
+  .dos { grid-template-columns: minmax(0, 1fr); }
+  .abierto .lista-lado { display: none; }
+  .cuerpo { padding: 12px 12px 20px; }
+  .ocultable { display: none; }
+  .tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 520px) { .tarjetas { grid-template-columns: minmax(0, 1fr); } .marcador { grid-template-columns: minmax(0, 1fr) 52px 10px 52px minmax(0, 1fr); } }
+
+/* Otras secciones */
+.tabla-doc th, .tabla-doc td { padding: 9px 12px; font-size: 14px; } .tabla-doc { min-width: 680px; }
+.preg { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; counter-reset: p; }
+.preg > li { counter-increment: p; display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 10px; }
+.preg > li::before { content: counter(p); font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); line-height: 1.1; }
+.preg h3 { margin: 0 0 4px; font-family: var(--titulo); font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
+.preg p { margin: 0 0 6px; font-size: 14px; color: var(--tinta-2); max-width: 72ch; }
+.preg ul { margin: 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; max-width: 72ch; }
+.rec { display: inline-block; padding: 1px 8px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-size: 11.5px; font-weight: 700; margin-left: 4px; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) { .hecho, .fila-form td > div { animation: entra .18s ease-out; } @keyframes entra { from { opacity: 0; transform: translateY(4px); } } }
+
+/* ── Entrega 3 · contenido y moneda ───────────────────────────────────────── */
+.enlace { border: 0; background: none; padding: 0; font-weight: 700; text-align: left; color: var(--tinta); text-decoration: underline; text-decoration-color: #C9C4D2; text-underline-offset: 3px; }
+.enlace:hover { text-decoration-color: var(--magenta); }
+.der { text-align: right; } th.der { text-align: right; }
+.mas { color: var(--verde); font-weight: 700; } .menos-n { color: var(--rojo); font-weight: 700; }
+.cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.cifra-c { background: #fff; border: 1px solid var(--raya); border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px; min-width: 0; }
+.cifra-c b { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cifra-c span { color: var(--tinta-2); font-size: 12px; }
+.grafica svg { display: block; width: 100%; height: auto; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--tinta-2); }
+.leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.pestanas { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--raya); padding: 0 8px; }
+.pestanas button { border: 0; background: none; padding: 9px 11px; font-weight: 700; font-size: 12.5px; color: var(--tinta-2); border-bottom: 2px solid transparent; margin-bottom: -1px; min-height: 36px; }
+.pestanas button[aria-selected="true"] { color: var(--tinta); border-bottom-color: var(--magenta); }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chips button { border: 1px solid var(--raya); background: #fff; border-radius: 99px; padding: 3px 10px; font-size: 12px; font-weight: 600; color: var(--tinta-2); min-height: 28px; }
+.chips button[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.rz { display: inline-block; padding: 1px 7px; border-radius: 5px; font-size: 10.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+.rz-comun { background: var(--velo); color: var(--tinta-2); } .rz-raro { background: var(--azul-fondo); color: var(--azul); }
+.rz-epico { background: #F1E4FB; color: #6A1FA8; } .rz-logro { background: #FFF1C2; color: #6B4A00; }
+.foto { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 9px; overflow: hidden; background: repeating-linear-gradient(135deg, #E9E6EF 0 10px, #F3F1F6 10px 20px); display: grid; place-items: end start; }
+.foto span { margin: 6px; padding: 1px 7px; border-radius: 5px; background: rgba(12,11,18,.72); color: #fff; font-size: 10.5px; font-weight: 600; }
+.foto.mini { width: 64px; aspect-ratio: 4 / 3; flex: none; border-radius: 6px; }
+.nota-fila { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
+.nota-fila > div { min-width: 0; }
+.notas-rej { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.nota-t { background: #fff; border: 1px solid var(--raya); border-radius: 12px; padding: 10px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.nota-t.oculta { opacity: .55; }
+.nota-t h5, .tit-nota { margin: 0; font-size: 13.5px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.interr { display: inline-flex; align-items: center; gap: 7px; border: 0; background: none; padding: 2px 0; font-weight: 600; font-size: 12px; min-height: 28px; }
+.interr i { position: relative; width: 30px; height: 18px; border-radius: 9px; background: #C9C4D2; flex: none; }
+.interr i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+.interr[aria-pressed="true"] i { background: var(--verde); } .interr[aria-pressed="true"] i::after { left: 14px; }
+.interr[disabled] { opacity: .5; cursor: not-allowed; }
+.senal { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--ambar-fondo); color: var(--ambar); box-shadow: inset 4px 0 0 var(--ambar-barra); }
+.senal b { color: #4A3200; }
+.barra-h { display: grid; grid-template-columns: minmax(90px, 130px) minmax(40px, 1fr) auto; gap: 8px; align-items: center; }
+.barra-h .barra { height: 8px; } .barra-h .barra > i { background: var(--tinta); } .barra-h.alto .barra > i { background: var(--ambar-barra); }
+.apagado { background: repeating-linear-gradient(135deg, #FAFAFB 0 8px, #F3F1F6 8px 16px); border-style: dashed; }
+.ajuste-sec { display: grid; gap: 10px; }
+.ajuste-sec > h4 { font-family: var(--titulo); font-weight: 800; font-size: 16px; letter-spacing: -.01em; margin: 6px 0 0; }
+.par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.persona-cab { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.blob { width: 38px; height: 38px; border-radius: 46% 54% 52% 48% / 55% 48% 52% 45%; flex: none; }
+.piezas-rej { display: flex; flex-wrap: wrap; gap: 6px; }
+.pieza-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 9px; border: 1px solid var(--raya); border-radius: 9px; background: #fff; font-weight: 600; font-size: 12px; }
+.pieza-chip .btn { min-height: 24px; padding: 1px 7px; font-size: 11px; }
+.linea-f { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+.linea-f label { flex: 1 1 110px; }
+@container (max-width: 980px) { .notas-rej { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-width: 860px) { .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tres { grid-template-columns: minmax(0, 1fr); } }
+@container (max-width: 520px) { .notas-rej, .par { grid-template-columns: minmax(0, 1fr); } th, td { padding: 7px 7px; } .barra-h { grid-template-columns: minmax(70px, 96px) minmax(30px, 1fr) auto; } .senal { grid-template-columns: minmax(0, 1fr); } }
+.dos.d-cuentas { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); } .dos.d-eco { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); }
+@container (max-width: 860px) { .dos.d-cuentas, .dos.d-eco { grid-template-columns: minmax(0, 1fr); } }
+.col { display: grid; gap: 14px; min-width: 0; align-content: start; } td.mov { min-width: 150px; }
+.solo-angosto { display: none; }
+@container (max-width: 860px) { .solo-angosto { display: inline-flex; align-items: center; justify-self: start; } }
+.lado button[disabled] { cursor: default; opacity: .6; }
+details > summary { list-style-position: inside; }
+</style>
+
+<div class="pagina">
+  <p class="etapa">Etapa 4 · Panel de administración · Entrega 3 · 1 de diciembre de 2026</p>
+  <h1>Contenido y <b>moneda</b></h1>
+  <p class="entrada">La tercera entrega del panel: el libro de Chispas, el catálogo de la tienda, los retos de Pronos, las noticias y los nombres de los grupos públicos nuevos. Mismas reglas que las dos anteriores: rol y segundo factor comprobados en la base, y toda acción con confirmación, un motivo de al menos 10 caracteres y su renglón en la auditoría. Las 42 piezas, sus precios, los cuatro retos con sus montos y las fuentes de noticias son los reales; personas, saldos, movimientos, cifras, titulares y grupos son de ejemplo.</p>
+  <ul class="indice">
+    <li><a href="#variantes">Las tres variantes</a></li><li><a href="#base">Qué existe y qué falta</a></li><li><a href="#decides">Qué decides</a></li>
+  </ul>
+
+  <section class="seccion" id="variantes">
+    <h2>Lo mismo, armado de tres formas</h2>
+    <p>Cambia el estado y las tres ventanas cambian a la vez. Dentro de cada una se navega, se abren filas y se prueban las acciones: el botón de confirmar se enciende cuando el motivo llega a 10 caracteres.</p>
+    <div class="mandos">
+      <div class="conm" role="group" aria-label="Estado" id="estados"></div>
+      <div class="conm" role="group" aria-label="Ancho de la ventana" id="anchos"></div>
+    </div>
+    <div id="lienzo" data-ancho="1180">
+      <article class="var">
+        <div class="var-cab"><span class="var-letra">A</span><h3 class="var-nombre">Por sección</h3></div>
+        <p class="var-idea">Cuatro secciones nuevas en el menú: Chispas, Tienda, Retos y Noticias. Cada una es una tabla con su detalle a la derecha, igual que Bandeja y Partidos. Los nombres de grupos nuevos entran como filtro de «Grupos», que ya existe.</p>
+        <div class="marco"><div class="ventana"><div class="cromo"><i></i><i></i><i></i><span id="url-a"></span></div><div class="app" id="v-a"></div></div></div>
+        <ul class="notas"><li>Cada cosa tiene su sitio con nombre propio y se comporta como el resto del panel.</li><li>Es la más barata de construir: cuatro páginas con el molde de «Partidos».</li><li class="menos">El menú crece a diez entradas, y la economía queda repartida en tres pantallas: emisión en Retos, gasto en Tienda, saldos en Chispas.</li></ul>
+      </article>
+      <article class="var">
+        <div class="var-cab"><span class="var-letra">B</span><h3 class="var-nombre">«Economía» y «Contenido»</h3></div>
+        <p class="var-idea">Dos secciones. Economía es un tablero: cifras y la gráfica de lo emitido contra lo gastado arriba, y debajo las pestañas Libro, Catálogo y Retos, con cada acción en la misma fila. Contenido junta las noticias, sus fuentes y los nombres de grupos.</p>
+        <div class="marco"><div class="ventana"><div class="cromo"><i></i><i></i><i></i><span id="url-b"></span></div><div class="app" id="v-b"></div></div></div>
+        <ul class="notas"><li>La pregunta de fondo (¿se emite más de lo que se gasta?) se contesta en la primera pantalla, antes de tocar nada.</li><li>Cambiar un monto o un precio se hace viendo su efecto en la gráfica de arriba.</li><li class="menos">Las pestañas esconden dos tercios de la sección, y la fila que se abre queda apretada en 390.</li></ul>
+      </article>
+      <article class="var">
+        <div class="var-cab"><span class="var-letra">C</span><h3 class="var-nombre">Por persona</h3></div>
+        <p class="var-idea">Todo lo que le pasa a una cuenta vive en su ficha de «Cuentas»: pestañas de Chispas, Accesorios y Retos, con ajustar, regalar y quitar ahí mismo. Lo que es del juego y no de alguien (precios, montos, fuentes, notas ocultas) va en una sola sección, «Ajustes del juego».</p>
+        <div class="marco"><div class="ventana"><div class="cromo"><i></i><i></i><i></i><span id="url-c"></span></div><div class="app" id="v-c"></div></div></div>
+        <ul class="notas"><li>Un reclamo («me faltan Chispas», «no me llegó la corona») se atiende sin salir de la ficha de quien reclama.</li><li>El menú solo crece una entrada.</li><li class="menos">No hay vista del conjunto: los totales y la gráfica no tienen dónde vivir, y la señal de abuso se reduce a un orden de la lista.</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="seccion" id="base">
+    <h2>Qué existe y qué falta</h2>
+    <p>Lo que la base ya guarda y lo que habría que construir para cada parte, sea cual sea la variante. La imagen de grupo todavía no existe en la app ni en la base, así que revisarla queda fuera de esta entrega.</p>
+    <div class="desliza"><table class="tabla-doc">
+      <thead><tr><th scope="col">Parte</th><th scope="col">Ya existe</th><th scope="col">Falta</th></tr></thead>
+      <tbody>
+        <tr><td><b>El libro de Chispas</b></td><td><code>monedas_libro</code> (004): inmutable, con origen, motivo y referencia, y único por (cuenta, motivo, referencia). <code>monedas_saldo</code> y <code>monedas_asentar()</code>, que ya ignora un asiento repetido</td><td>Las lecturas: totales, serie por día, movimientos recientes y el libro de una cuenta (<code>admin_chispas</code>, <code>admin_libro</code>). Ninguna existe</td></tr>
+        <tr><td><b>Ajustar un saldo</b></td><td><code>monedas_asentar()</code> sirve tal cual: un ajuste es un asiento más con motivo <code>ajuste_admin</code></td><td><code>admin_ajustar_chispas</code>: comprueba rol y segundo factor, el tope y el piso en cero, usa el id del renglón de auditoría como referencia y anota</td></tr>
+        <tr><td><b>Señal de abuso</b></td><td>Los datos: el libro dice quién ganó cuánto y cuándo</td><td>La regla (mediana de 7 días y su múltiplo) y dónde se enseña. Si entra a la franja de Salud, una incidencia más en <code>admin_salud()</code></td></tr>
+        <tr><td><b>Catálogo</b></td><td><code>articulos</code> con ranura, rareza, precio, obtención y <code>activo</code> (025); <code>inventario</code>; lo puesto en <code>blobatares.equipados</code>. La tienda ya no vende lo inactivo</td><td>La lectura con cuántos la tienen y cuántos la llevan, y <code>admin_articulo_cambiar</code> (precio y activo). El dibujo de cada pieza vive en el código de la app: desde el panel no se crean piezas</td></tr>
+        <tr><td><b>Regalar o quitar una pieza</b></td><td><code>inventario</code> es una fila por cuenta y pieza; <code>otorgar_logros()</code> ya inserta sin cobrar</td><td><code>admin_regalar_pieza</code> y <code>admin_quitar_pieza</code>. Quitar tiene que sacarla también de lo puesto. Ojo: <code>otorgar_logros()</code> vuelve a dar una pieza de logro quitada a quien sí la ganó</td></tr>
+        <tr><td><b>Retos</b></td><td><code>retos_tipos</code> con monto y <code>activo</code> (020); <code>retos</code> guarda el monto al crearse, así que cambiarlo ya solo afecta a los nuevos; <code>retos_usuario</code> dice quién cobró</td><td><code>admin_reto_cambiar</code> y la lectura de cobrados y pagado en 7 y 30 días</td></tr>
+        <tr><td><b>Noticias</b></td><td><code>noticias</code> con liga, fuente, enlace, imagen y crédito (019); <code>guardar_noticias()</code>; el filtro de apuestas en <code>packages/ingesta/src/noticias.ts</code></td><td>Una columna <code>oculta</code>: como <code>guardar_noticias()</code> actualiza por enlace, la fila oculta se queda y la nota no vuelve a entrar. <code>noticias_mias()</code> debe saltarla</td></tr>
+        <tr><td><b>Fuentes de noticias</b></td><td>Cinco fuentes escritas en el código (<code>FEEDS</code>): Marca para NFL, Liga MX y Premier; AS para LaLiga y Champions. Serie A no tiene</td><td>Para encender y apagar desde el panel hay que pasarlas a una tabla (<code>noticias_fuentes</code>) que la ingesta lea. Mientras sigan en código, apagar una es un despliegue</td></tr>
+        <tr><td><b>Nombres de grupos públicos</b></td><td><code>grupos.publico</code> y <code>creado_en</code>; <code>admin_grupo_cambiar</code> (024) ya renombra y pasa a privado, con motivo</td><td>Solo el filtro «públicos creados en 7 días» en <code>admin_grupos()</code></td></tr>
+        <tr><td><b>Vida extra de Último en pie</b></td><td>La decisión: solo con Coin, y Coin no se vende en fase 1 (021)</td><td>Nada que construir hoy. Cuando exista Coin: el artículo, su precio y la compra. Aquí solo se guarda el precio sugerido</td></tr>
+        <tr><td><b>Imagen de grupo</b></td><td>No existe</td><td>Fuera de esta entrega. Se revisa cuando se construya</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="seccion" id="decides">
+    <h2>Qué decides</h2>
+    <p>Las recomendaciones son mi criterio, no un dato medido.</p>
+    <ol class="preg">
+      <li><div><h3>Variante</h3><p>A, B, C o una mezcla.</p><ul><li><b>B</b> para la economía y el contenido, más las pestañas de Chispas y Accesorios de <b>C</b> dentro de la ficha de «Cuentas» <span class="rec">Recomendado</span>: el tablero contesta si la moneda está sana, y los reclamos de una persona se atienden en su ficha. Son dos entradas nuevas en el menú.</li><li>A, si se prefiere que todo se parezca a lo ya construido y cueste menos.</li><li>C sola, si lo que más se espera son reclamos de personas y no vigilar la economía.</li></ul></div></li>
+      <li><div><h3>Tope de un ajuste a mano y saldo negativo</h3><p>Un ajuste es un asiento nuevo en el libro; nada se edita ni se borra.</p><ul><li>Tope de ±1,000 Chispas por asiento, y descontar nunca deja el saldo por debajo de cero: si pide más de lo que hay, se rechaza <span class="rec">Recomendado</span>. 1,000 son dos piezas épicas; lo que pase de ahí merece dos asientos y dos motivos.</li><li>Sin tope, con el piso en cero.</li><li>Permitir saldo negativo: la persona tendría que ganar Chispas para volver a comprar.</li></ul></div></li>
+      <li><div><h3>A quién afecta un cambio de precio</h3><ul><li>Solo a las compras nuevas: quien ya compró no recibe reembolso ni cobro <span class="rec">Recomendado</span>. El libro guarda lo que cada quien pagó.</li><li>Devolver la diferencia cuando el precio baja, con un asiento por comprador.</li></ul></div></li>
+      <li><div><h3>Ocultar noticias: por nota o también por palabra</h3><p>El filtro de apuestas de hoy es una expresión escrita en el código.</p><ul><li>Por nota, y además una lista de palabras bloqueadas editable desde el panel, que se suma al filtro del código <span class="rec">Recomendado</span>. Una nota que se cuela suele traer hermanas con la misma palabra («cuotas», «parlay»).</li><li>Solo por nota: más simple, y cada nota nueva del mismo tema se oculta a mano.</li></ul></div></li>
+      <li><div><h3>Dónde viven las fuentes de noticias</h3><ul><li>En una tabla editable desde el panel: encender, apagar y cambiar la dirección de una fuente sin desplegar <span class="rec">Recomendado</span>. Agregar una fuente nueva sigue pidiendo probar que su formato se lee bien.</li><li>Se quedan en el código: el panel solo las enseña, y apagar una es un cambio de código.</li></ul></div></li>
+      <li><div><h3>Regalar a mano una pieza de logro</h3><p>Las de logro (corona, laureles, trofeo, veterano…) no se compran: las da <code>otorgar_logros()</code>.</p><ul><li>Permitido, con motivo y en la auditoría <span class="rec">Recomendado</span>: sirve para reponer una que no llegó por una avería. La ficha de la persona dice que fue regalada y por quién.</li><li>Prohibido: una pieza de logro solo sale de haberla ganado, y una avería se arregla corrigiendo el dato que la da.</li></ul></div></li>
+      <li><div><h3>Qué cuenta como señal de abuso</h3><p>Propongo: una cuenta que en 7 días ganó más de 3 veces la mediana de lo ganado por las cuentas que cobraron algo en ese periodo.</p><ul><li>Esa regla, visible en la sección de Chispas y además como incidencia en la franja de «Salud» <span class="rec">Recomendado</span>: la franja es lo que se mira a diario. Solo señala; no suspende ni descuenta nada sola.</li><li>Esa regla, solo visible en Chispas.</li><li>Otro múltiplo (5 veces) u otro periodo (una jornada).</li></ul></div></li>
+    </ol>
+  </section>
+</div>
+
+<script>
+// ── Datos de ejemplo (las piezas, precios, retos y fuentes son los reales) ───
+const ESTADOS = [["general", "Vista general"], ["ajustar", "Ajustar un saldo"], ["precio", "Cambiar un precio"], ["noticia", "Ocultar una noticia"], ["abuso", "Señal de abuso"]];
+const ANCHOS = [["1180", "Escritorio"], ["390", "390"]];
+let estado = "general", ancho = "1180";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const mil = (n) => n.toLocaleString("es-MX");
+const sig = (n) => `<span class="num ${n > 0 ? "mas" : "menos-n"}">${n > 0 ? "+" : "−"}${mil(Math.abs(n))}</span>`;
+const set = (v, o) => `data-v="${v}" data-set="${esc(JSON.stringify(o))}"`;
+
+const RANURAS = ["cabeza", "cara", "cuello", "mano", "marco", "efecto", "fondo"];
+const PRECIO = { comun: 60, raro: 250, epico: 500 };
+const RZ = { comun: "Común", raro: "Raro", epico: "Épico", logro: "Logro" };
+const NOMBRE = { gorro_fiesta: "Gorro de fiesta", sombrero_copa: "Sombrero de copa", audifonos: "Audífonos", lentes_estrella: "Lentes de estrella", mono: "Moño", corazon: "Corazón", balon: "Balón", megafono: "Megáfono", banderin: "Banderín", marco_luces: "Marco de luces", marco_dorado: "Marco dorado", efecto: "Destellos", chispas_doradas: "Chispas doradas" };
+const PIEZAS = [["gorra", "cabeza", "comun"], ["banda", "cabeza", "comun"], ["visera", "cabeza", "comun"], ["gorro_fiesta", "cabeza", "comun"], ["cuernitos", "cabeza", "comun"], ["sombrero_copa", "cabeza", "raro"], ["audifonos", "cabeza", "raro"], ["aureola", "cabeza", "raro"], ["antena", "cabeza", "raro"], ["corona", "cabeza", "logro"], ["laureles", "cabeza", "logro"], ["estrella", "cabeza", "logro"],
+  ["lentes", "cara", "comun"], ["antifaz", "cara", "comun"], ["bigote", "cara", "comun"], ["lentes_estrella", "cara", "raro"],
+  ["mono", "cuello", "comun"], ["corbata", "cuello", "comun"], ["medalla", "cuello", "raro"], ["capa", "cuello", "epico"], ["corazon", "cuello", "logro"],
+  ["balon", "mano", "comun"], ["ovoide", "mano", "comun"], ["banderin", "mano", "comun"], ["globo", "mano", "comun"], ["manopla", "mano", "raro"], ["megafono", "mano", "raro"], ["trofeo", "mano", "logro"], ["anillo", "mano", "logro"],
+  ["marco", "marco", "raro"], ["marco_luces", "marco", "raro"], ["marco_dorado", "marco", "epico"], ["veterano", "marco", "logro"],
+  ["confeti", "efecto", "raro"], ["efecto", "efecto", "epico"], ["fuegos", "efecto", "epico"], ["rayo", "efecto", "epico"], ["aura", "efecto", "epico"], ["llamas", "efecto", "logro"], ["chispas_doradas", "efecto", "logro"],
+  ["serpentinas", "fondo", "comun"], ["estadio", "fondo", "epico"],
+].map(([clave, ranura, rareza], i) => { const h = (i * 37 + 11) % 97, base = { comun: 46, raro: 12, epico: 3, logro: 2 }[rareza], mult = { comun: 1.5, raro: .55, epico: .12, logro: .3 }[rareza];
+  const tienen = Math.round(base + h * mult), llevan = Math.round(tienen * (.18 + (h % 7) * .05));
+  return { clave, ranura, rareza, nombre: NOMBRE[clave] ?? clave[0].toUpperCase() + clave.slice(1), precio: PRECIO[rareza] ?? null, tienen, llevan, activo: clave !== "cuernitos" }; });
+const PZ = Object.fromEntries(PIEZAS.map((p) => [p.clave, p]));
+const cuantas = (rz) => PIEZAS.filter((p) => p.rareza === rz).length;
+
+const MEDIANA = 120;
+function gente() {
+  const G = [
+    { u: "tania_mx", saldo: 640, g7: 185, alta: "3 oct", ligas: "Liga MX, NFL", tono: 330 },
+    { u: "elprofe10", saldo: 1210, g7: 240, alta: "28 sep", ligas: "Liga MX, LaLiga, Champions", tono: 210 },
+    { u: "lachiva99", saldo: 2050, g7: 310, alta: "19 sep", ligas: "Liga MX", tono: 20 },
+    { u: "caro.futbol", saldo: 430, g7: 135, alta: "11 oct", ligas: "Premier, Champions", tono: 150 },
+    { u: "rodrigol", saldo: 95, g7: 60, alta: "2 nov", ligas: "NFL", tono: 270 },
+    { u: "memo_23", saldo: 0, g7: 0, alta: "29 nov", ligas: "Liga MX", tono: 60 },
+  ];
+  if (estado === "abuso") G.unshift({ u: "goleador_x", saldo: 1620, g7: 1480, alta: "22 nov", ligas: "Las seis", tono: 0 });
+  for (const p of G) p.alto = p.g7 > MEDIANA * 3;
+  return G;
+}
+const persona = (u) => gente().find((p) => p.u === u);
+function libroDe(p) {
+  if (p.u === "memo_23") return [];
+  if (p.u === "goleador_x") return [["lun 30 nov 23:10", "Reto «Gánale a Pronos» · Premier J14", 40], ["lun 30 nov 23:10", "Reto «El que él falló» · Premier J14", 60], ["lun 30 nov 23:10", "Reto «Gánale a Pronos» · LaLiga J14", 40], ["lun 30 nov 23:10", "Reto «El que él falló» · LaLiga J14", 60], ["dom 29 nov 22:40", "Reto «Gánale a Pronos» · Serie A J13", 40], ["dom 29 nov 22:40", "Reto «El que él falló» · Serie A J13", 60], ["dom 29 nov 21:05", "Reto «Cinco resultados» · semana del 23 nov", 25], ["sáb 28 nov 20:15", "Reto «El que él falló» · Liga MX, semifinal", 60]];
+  return [["lun 30 nov 22:41", "Reto «Gánale a Pronos» · Liga MX, semifinal", 40], ["dom 29 nov 19:02", "Reto «Cinco resultados» · semana del 23 nov", 25], ["sáb 28 nov 12:30", "Compra · Medalla", -250], ["vie 27 nov 17:55", "Reto «Todo a tiempo» · NFL semana 12", 10], ["lun 23 nov 23:04", "Reto «El que él falló» · Liga MX, cuartos", 60], ["dom 22 nov 10:11", "Compra · Gorra", -60]];
+}
+const MOVS = () => [
+  ...(estado === "abuso" ? [["goleador_x", "lun 30 nov 23:10", "Reto «El que él falló» · Premier J14", 60], ["goleador_x", "lun 30 nov 23:10", "Reto «Gánale a Pronos» · Premier J14", 40]] : []),
+  ["tania_mx", "lun 30 nov 22:41", "Reto «Gánale a Pronos» · Liga MX, semifinal", 40], ["lachiva99", "lun 30 nov 22:41", "Reto «Gánale a Pronos» · Liga MX, semifinal", 40],
+  ["elprofe10", "lun 30 nov 21:17", "Compra · Capa", -500], ["caro.futbol", "lun 30 nov 18:20", "Reto «Todo a tiempo» · Premier J14", 10],
+  ["rodrigol", "lun 30 nov 14:03", "Compra · Balón", -60], ["elprofe10", "dom 29 nov 23:50", "Reto «El que él falló» · LaLiga J14", 60],
+  ["lachiva99", "dom 29 nov 20:31", "Ajuste del panel · «Reto pagado dos veces por la avería del 27»", -40], ["tania_mx", "dom 29 nov 19:02", "Reto «Cinco resultados» · semana del 23 nov", 25],
+];
+function serie() {
+  const E = [980, 1120, 1340, 860, 790, 1510, 1890, 1020, 940, 1280, 1100, 870, 1620, 1760], G = [620, 540, 910, 1180, 430, 760, 1240, 980, 510, 690, 1420, 560, 830, 1090];
+  if (estado === "abuso") [380, 420, 360, 320].forEach((x, i) => { E[10 + i] += x; });
+  const dias = E.map((_, i) => i < 13 ? `${18 + i} nov` : "1 dic");
+  return { E, G, dias, sE: E.reduce((a, b) => a + b), sG: G.reduce((a, b) => a + b) };
+}
+const RETOS = [
+  { tipo: "ganale", nombre: "Gánale a Pronos", ambito: "Jornada", monto: 40, activo: true, c7: 62, c30: 268 },
+  { tipo: "el_que_fallo", nombre: "El que él falló", ambito: "Jornada", monto: 60, activo: true, c7: 21, c30: 92 },
+  { tipo: "cinco_resultados", nombre: "Cinco resultados", ambito: "Semana", monto: 25, activo: true, c7: 98, c30: 410 },
+  { tipo: "todo_a_tiempo", nombre: "Todo a tiempo", ambito: "Jornada", monto: 10, activo: true, c7: 240, c30: 1010 },
+];
+const NOTAS = [
+  { id: "n1", liga: "Liga MX", fuente: "Marca", t: "¿Cuánto paga el campeón? Así se mueven las cuotas antes de la final", hace: "hace 14 min", cred: "Foto: Mexsport", cuela: true },
+  { id: "n2", liga: "Liga MX", fuente: "Marca", t: "Toluca llega a la vuelta de la semifinal con ventaja mínima", hace: "hace 41 min", cred: "Foto: Mexsport" },
+  { id: "n3", liga: "NFL", fuente: "Marca", t: "Los Bills aseguran el liderato de su división tras ganar en Kansas City", hace: "hace 1 h", cred: "Foto: AP" },
+  { id: "n4", liga: "Premier League", fuente: "Marca", t: "El Arsenal sufre pero mantiene la punta con un gol en el segundo tiempo", hace: "hace 2 h", cred: "Foto: Reuters" },
+  { id: "n5", liga: "LaLiga", fuente: "AS", t: "El Sevilla remonta en San Sebastián y sale del descenso", hace: "hace 3 h", cred: "Foto: EFE" },
+  { id: "n6", liga: "Champions League", fuente: "AS", t: "Así queda la tabla de la fase de liga a dos jornadas del cierre", hace: "hace 5 h", cred: null },
+];
+const FUENTES = [
+  { liga: "nfl", nombre: "NFL", fuente: "Marca", url: "marca.com/mx/rss/nfl.xml", leida: "hace 3 min", notas: 18, on: true },
+  { liga: "liga-mx", nombre: "Liga MX", fuente: "Marca", url: "marca.com/mx/rss/futbol/liga-mx.xml", leida: "hace 3 min", notas: 22, on: true },
+  { liga: "premier", nombre: "Premier League", fuente: "Marca", url: "marca.com/mx/rss/futbol/premier-league.xml", leida: "hace 3 min", notas: 14, on: true },
+  { liga: "laliga", nombre: "LaLiga", fuente: "AS", url: "feeds.as.com/…/futbol/subsection/primera", leida: "hace 3 min", notas: 16, on: true },
+  { liga: "champions", nombre: "Champions League", fuente: "AS", url: "feeds.as.com/…/futbol/subsection/champions", leida: "hace 3 min", notas: 11, on: true },
+  { liga: "serie-a", nombre: "Serie A", fuente: null },
+];
+const GRUPOS = [
+  { id: "g1", nombre: "Los del jueves", liga: "NFL", creado: "hoy 09:12", miembros: 6, admin: "rodrigol" },
+  { id: "g2", nombre: "Gana dinero fácil aquí", liga: "Liga MX", creado: "ayer 22:48", miembros: 1, admin: "promo_4471", raro: true },
+  { id: "g3", nombre: "Oficina Monterrey", liga: "Liga MX", creado: "sáb 28 nov", miembros: 14, admin: "lachiva99" },
+  { id: "g4", nombre: "Culés de Puebla", liga: "LaLiga", creado: "jue 26 nov", miembros: 9, admin: "elprofe10" },
+];
+const PALABRAS = ["cuotas", "parlay"];
+
+// ── Estado de cada ventana ───────────────────────────────────────────────────
+let W;
+function reiniciar() {
+  const e = estado, quien = e === "abuso" ? "goleador_x" : "tania_mx";
+  W = {
+    a: { sec: e === "precio" ? "tienda" : e === "noticia" ? "noticias" : "chispas", sel: e === "ajustar" ? "tania_mx" : e === "abuso" ? "goleador_x" : e === "precio" ? "capa" : e === "noticia" ? "n1" : null, accion: e === "ajustar" ? "ajustar" : e === "precio" ? "precio" : e === "noticia" ? "ocultar" : null, ranura: e === "precio" ? "cuello" : "cabeza", ocultas: [] },
+    b: { sec: e === "noticia" ? "contenido" : "economia", tab: e === "precio" ? "catalogo" : "libro", sel: e === "ajustar" ? "tania_mx" : e === "abuso" ? "goleador_x" : e === "precio" ? "capa" : e === "noticia" ? "n1" : null, accion: e === "ajustar" ? "ajustar" : e === "precio" ? "precio" : e === "noticia" ? "ocultar" : null, ranura: e === "precio" ? "cuello" : "cabeza", ocultas: [] },
+    c: { sec: e === "precio" || e === "noticia" ? "ajustes" : "cuentas", sel: e === "precio" ? "epico" : e === "noticia" ? "n1" : quien, tab: "chispas", accion: e === "ajustar" ? "ajustar" : e === "precio" ? "precioRareza" : e === "noticia" ? "ocultar" : null, orden: e === "abuso" ? "g7" : "reciente", ranura: "cuello", ocultas: [] },
+  };
+}
+
+// ── Piezas comunes ───────────────────────────────────────────────────────────
+function lado(v, grupos, actual) {
+  return `<nav class="lado" aria-label="Secciones del panel"><div class="marca">23</div>${grupos.map(([titulo, items]) => `<div class="grupo-nav">${titulo}</div>${items.map(([k, n, extra]) =>
+    k ? `<button type="button" ${set(v, { sec: k, sel: null, accion: null })} ${k === actual ? 'aria-current="page"' : ""}>${n}${extra ?? ""}</button>` : `<button type="button" class="solo-ancho" disabled>${n}${extra ?? ""}</button>`).join("")}`).join("")}
+  <div class="quien">brauliorobles23 · Salir</div></nav>`;
+}
+const hecho = (s) => s.hecho ? `<div class="hecho" role="status">${esc(s.hecho)} Quedó anotado en la auditoría.</div>` : "";
+const cab = (t, sub, extra = "") => `<div class="cab-pag"><div><h3>${t}</h3><p>${sub}</p></div>${extra}</div>`;
+const blob = (p) => `<span class="blob" aria-hidden="true" style="background:hsl(${p.tono} 78% 62%)"></span>`;
+const volver = (v) => `<button type="button" class="btn chico solo-angosto" ${set(v, { sel: null, accion: null })}>Volver a la lista</button>`;
+
+function cifras() {
+  const s = serie(), ab = estado === "abuso";
+  return `<div class="cifras">
+    <div class="cifra-c"><b>${mil(s.sE)}</b><span>Emitidas por retos · 14 días</span></div>
+    <div class="cifra-c"><b>${mil(s.sG)}</b><span>Gastadas en la tienda · 14 días</span></div>
+    <div class="cifra-c"><b>${mil(ab ? 25230 : 23750)}</b><span>En circulación hoy</span></div>
+    <div class="cifra-c"><b>318 <span class="tenue" style="font:600 12px var(--texto)">de 412</span></b><span>Cuentas con saldo</span></div></div>`;
+}
+function grafica(alto = 150) {
+  const s = serie(), W0 = 560, izq = 36, pie = 20, top = 8, max = Math.ceil(Math.max(...s.E, ...s.G) / 1000) * 1000, h = alto - top - pie, paso = (W0 - izq - 4) / 14, y = (n) => top + h - (n / max) * h;
+  const rejas = [0, max / 2, max].map((n) => `<line x1="${izq}" x2="${W0}" y1="${y(n)}" y2="${y(n)}" stroke="#E6E3EB" stroke-width="1"/><text x="${izq - 5}" y="${y(n) + 3.5}" text-anchor="end" font-size="10" fill="#55525F">${mil(n)}</text>`).join("");
+  const barras = s.E.map((e, i) => { const x = izq + i * paso + 4, a = Math.min(13, paso / 2 - 3);
+    return `<rect x="${x}" y="${y(e)}" width="${a}" height="${y(0) - y(e)}" rx="2" fill="#0C0B12"/><rect x="${x + a + 2}" y="${y(s.G[i])}" width="${a}" height="${y(0) - y(s.G[i])}" rx="2" fill="#EF3093"/>${i % 2 === 1 ? `<text x="${x + a + 1}" y="${alto - 6}" text-anchor="middle" font-size="10" fill="#55525F">${s.dias[i]}</text>` : ""}`; }).join("");
+  return `<div class="grafica"><svg viewBox="0 0 ${W0} ${alto}" role="img" aria-label="Chispas por día en 14 días: ${mil(s.sE)} emitidas contra ${mil(s.sG)} gastadas">${rejas}${barras}</svg>
+    <div class="leyenda"><span><i style="background:#0C0B12"></i>Emitidas por retos</span><span><i style="background:#EF3093"></i>Gastadas en la tienda</span><span>Diferencia en 14 días: <b style="color:var(--tinta)" class="num">+${mil(s.sE - s.sG)}</b> se quedan sin gastar</span></div></div>`;
+}
+function senal(v, patch) {
+  if (estado !== "abuso") return "";
+  return `<div class="senal" role="status"><div><b>goleador_x ganó 1,480 Chispas en 7 días: 12 veces la mediana (${MEDIANA}).</b> Cobró 37 retos; la mediana de quienes cobraron algo es 4. La cuenta tiene 9 días. La señal solo avisa: no descuenta ni suspende.</div><button type="button" class="btn chico" ${set(v, patch)}>Ver su libro</button></div>`;
+}
+function ganadores(v, patch) {
+  const G = gente().slice().sort((a, b) => b.g7 - a.g7).slice(0, 5), max = Math.max(...G.map((p) => p.g7), MEDIANA * 3);
+  return `<h4 class="r">Quién ganó más en 7 días</h4><div style="display:grid;gap:7px">${G.map((p) => `<div class="barra-h ${p.alto ? "alto" : ""}"><button type="button" class="enlace" ${set(v, patch(p.u))}>${p.u}</button><div class="barra" role="img" aria-label="${p.g7} Chispas"><i style="width:${(p.g7 / max) * 100}%"></i><b style="left:${((MEDIANA * 3) / max) * 100}%"></b></div><span class="num">${mil(p.g7)}${p.alto ? ' <span class="pill p-ojo">12×</span>' : ""}</span></div>`).join("")}</div>
+    <p class="tenue" style="margin:0;font-size:12px">La raya marca 3 veces la mediana (${MEDIANA * 3}). Mediana de 7 días: ${MEDIANA}.</p>`;
+}
+function tablaLibro(filas, v, patch) {
+  if (!filas.length) return `<div class="vacio"><b>Sin movimientos</b><span>Esta cuenta todavía no gana ni gasta Chispas.</span></div>`;
+  return `<div class="desliza"><table><thead><tr><th scope="col">Cuándo</th>${patch ? '<th scope="col">Cuenta</th>' : ""}<th scope="col">Movimiento</th><th scope="col" class="der">Chispas</th></tr></thead><tbody>${filas.map(([u, cu, que, n]) =>
+    `<tr><td class="tenue" style="white-space:nowrap">${cu}</td>${patch ? `<td><button type="button" class="enlace" ${set(v, patch(u))}>${u}</button></td>` : ""}<td class="mov">${esc(que)}</td><td class="der">${sig(n)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+const libroPersona = (p, v) => tablaLibro(libroDe(p).map(([cu, que, n]) => [p.u, cu, que, n]), v, null);
+
+// Toda acción: confirmación, motivo de 10+ caracteres y su renglón en la auditoría.
+function forma(v, hace, titulo, campos, boton, msg, peligro) {
+  return `<form class="form" data-v="${v}" data-hace="${hace}" data-msg="${esc(msg)}"><h4 class="r">${titulo}</h4>${campos}
+    <label for="${v}-${hace}-motivo">Motivo (queda en la auditoría)<textarea id="${v}-${hace}-motivo" name="motivo" data-motivo="1" required minlength="10" placeholder="Al menos 10 caracteres"></textarea></label>
+    <p class="error-txt" hidden></p>
+    <div class="acciones"><button type="submit" class="btn ${peligro ? "peligro" : "oscuro"}" data-envia disabled>${boton}</button><button type="button" class="btn" ${set(v, { accion: null })}>Cancelar</button></div></form>`;
+}
+function accionForm(v, s) {
+  const a = s.accion, id = s.sel, c = (n) => `${v}-${a}-${n}`;
+  if (a === "ajustar") { const p = persona(id); if (!p) return "";
+    return forma(v, a, `Ajustar el saldo de ${p.u}`, `<p class="aviso azul" style="margin:0">Saldo hoy: <b class="num">${mil(p.saldo)}</b>. El libro no se edita: esto escribe un asiento nuevo. Tope de 1,000 por asiento; descontar no baja de cero.</p>
+      <div class="linea-f"><label for="${c("sentido")}">Qué hace<select id="${c("sentido")}" name="sentido"><option value="+">Abonar</option><option value="-">Descontar</option></select></label><label for="${c("monto")}">Chispas<input id="${c("monto")}" name="monto" type="number" inputmode="numeric" min="1" max="1000" value="200" data-saldo="${p.saldo}"></label></div>`,
+      "Escribir el asiento", `Asiento nuevo para ${p.u}: {sentido}{monto} Chispas, «Ajuste del panel».`); }
+  if (a === "precio") { const z = PZ[id];
+    return forma(v, a, `Precio de ${z.nombre}`, `<div class="linea-f"><label for="${c("nuevo")}">Precio nuevo (hoy ${mil(z.precio)})<input id="${c("nuevo")}" name="nuevo" type="number" inputmode="numeric" min="0" value="${z.precio - 50}"></label></div><p class="tenue" style="margin:0">Vale para las compras desde ahora. ${z.tienen} personas ya la tienen: nadie recibe reembolso ni cobro.</p>`, "Cambiar el precio", `${z.nombre}: de ${mil(z.precio)} a {nuevo} Chispas, para las compras desde ahora.`); }
+  if (a === "precioRareza") { const n = cuantas(id);
+    return forma(v, a, `Precio de lo ${RZ[id].toLowerCase()}`, `<div class="linea-f"><label for="${c("nuevo")}">Precio nuevo (hoy ${PRECIO[id]})<input id="${c("nuevo")}" name="nuevo" type="number" inputmode="numeric" min="0" value="${PRECIO[id] - 50}"></label></div><p class="tenue" style="margin:0">Cambia las ${n} piezas de esta rareza a la vez. Vale para las compras desde ahora: nadie recibe reembolso ni cobro.</p>`, `Cambiar ${n} piezas`, `${RZ[id]}: de ${PRECIO[id]} a {nuevo} Chispas en ${n} piezas, para las compras desde ahora.`); }
+  if (a === "activo") { const z = PZ[id];
+    return forma(v, a, z.activo ? `Sacar ${z.nombre} de la tienda` : `Volver a vender ${z.nombre}`, `<p class="tenue" style="margin:0">${z.activo ? `Deja de venderse. Las ${z.tienen} personas que ya la tienen la conservan y la pueden seguir llevando.` : "Vuelve a aparecer en la tienda con su precio."}</p>`, z.activo ? "Desactivar" : "Activar", `${z.nombre} ${z.activo ? "ya no se vende; quien la tiene la conserva" : "vuelve a venderse"}.`, z.activo); }
+  if (a === "regalar") { const z = PZ[id];
+    return forma(v, a, `Regalar ${z.nombre}`, `<label for="${c("a")}">A la cuenta<input id="${c("a")}" name="a" value="tania_mx" autocomplete="off"></label><p class="tenue" style="margin:0">Entra a su inventario sin cobrarle. ${z.rareza === "logro" ? "Es una pieza de logro: su ficha dirá que fue regalada." : "No se asienta nada en el libro."}</p>`, "Regalar", `${z.nombre} regalada a {a}.`); }
+  if (a === "quitar") { const z = PZ[id];
+    return forma(v, a, `Quitar ${z.nombre} a una cuenta`, `<label for="${c("a")}">A la cuenta<input id="${c("a")}" name="a" value="tania_mx" autocomplete="off"></label><p class="tenue" style="margin:0">Sale de su inventario y de lo que lleve puesto. Si la compró, no se le devuelven las Chispas: eso es un ajuste aparte.</p>`, "Quitar", `${z.nombre} quitada a {a}.`, true); }
+  if (a === "regalarA") { const p = persona(id);
+    return forma(v, a, `Regalar una pieza a ${p.u}`, `<label for="${c("pieza")}">Pieza<select id="${c("pieza")}" name="pieza">${PIEZAS.map((z) => `<option>${z.nombre} · ${RZ[z.rareza]}</option>`).join("")}</select></label><p class="tenue" style="margin:0">Entra a su inventario sin cobrarle. Una pieza de logro queda marcada como regalada.</p>`, "Regalar", `{pieza} regalada a ${p.u}.`); }
+  if (a === "quitarDe") { const p = persona(id), z = PZ[s.pieza];
+    return forma(v, a, `Quitar ${z.nombre} a ${p.u}`, `<p class="tenue" style="margin:0">Sale de su inventario y de lo que lleve puesto. No se le devuelven Chispas.</p>`, "Quitar", `${z.nombre} quitada a ${p.u}.`, true); }
+  if (a === "monto") { const r = RETOS.find((x) => x.tipo === id);
+    return forma(v, a, `Monto de «${r.nombre}»`, `<div class="linea-f"><label for="${c("nuevo")}">Chispas nuevas (hoy ${r.monto})<input id="${c("nuevo")}" name="nuevo" type="number" inputmode="numeric" min="0" max="500" value="${r.monto + 10}"></label></div><p class="tenue" style="margin:0">Vale para los retos que se creen desde ahora. Los ya creados pagan lo que decían al crearse. En 7 días pagó ${mil(r.c7 * r.monto)}.</p>`, "Cambiar el monto", `«${r.nombre}»: de ${r.monto} a {nuevo} Chispas en los retos nuevos.`); }
+  if (a === "retoActivo") { const r = RETOS.find((x) => x.tipo === id);
+    return forma(v, a, `Desactivar «${r.nombre}»`, `<p class="tenue" style="margin:0">Deja de crearse en las jornadas siguientes. Los que están en curso se resuelven y pagan.</p>`, "Desactivar", `«${r.nombre}» deja de crearse; los que están en curso se pagan.`, true); }
+  if (a === "ocultar") { const n = NOTAS.find((x) => x.id === id);
+    return forma(v, a, "Ocultar esta nota", `<p class="tenue" style="margin:0">«${esc(n.t)}»</p><p class="tenue" style="margin:0">Deja de verse en En vivo. La fila se queda guardada como oculta, así que la siguiente lectura de ${n.fuente} no la vuelve a meter.</p><label for="${c("palabra")}" style="display:flex;gap:8px;align-items:center;font-weight:600"><input id="${c("palabra")}" name="palabra" type="checkbox" value="«cuotas»" style="width:auto;min-height:0"> Bloquear también la palabra «cuotas»</label>`, "Ocultar", `Nota oculta: no vuelve a entrar. {palabra}`, true); }
+  if (a === "fuente") { const f = FUENTES.find((x) => `f:${x.liga}` === id);
+    return forma(v, a, `Apagar ${f.fuente} en ${f.nombre}`, `<p class="aviso" style="margin:0">Hoy las fuentes están escritas en el código: esto solo funciona si pasan a una tabla.</p><p class="tenue" style="margin:0">La ingesta deja de leerla. Las ${f.notas} notas guardadas se quedan hasta cumplir 21 días.</p>`, "Apagar la fuente", `${f.fuente} apagada en ${f.nombre}.`, true); }
+  if (a === "palabra") return forma(v, a, "Bloquear una palabra", `<label for="${c("palabra")}">Palabra o frase<input id="${c("palabra")}" name="palabra" value="pronóstico de pago" autocomplete="off"></label><p class="tenue" style="margin:0">Se suma al filtro de apuestas del código. Una nota con esa palabra en el titular o en el enlace no entra.</p>`, "Bloquear", `Palabra bloqueada: «{palabra}».`);
+  if (a === "renombrar") { const g = GRUPOS.find((x) => x.id === id);
+    return forma(v, a, `Renombrar «${g.nombre}»`, `<label for="${c("nuevo")}">Nombre nuevo<input id="${c("nuevo")}" name="nuevo" value="Grupo de ${g.liga}" autocomplete="off"></label><p class="tenue" style="margin:0">Quien administra el grupo ve el cambio y el motivo.</p>`, "Renombrar", `«${g.nombre}» ahora se llama «{nuevo}».`); }
+  if (a === "privado") { const g = GRUPOS.find((x) => x.id === id);
+    return forma(v, a, `Pasar «${g.nombre}» a privado`, `<p class="tenue" style="margin:0">Sale del catálogo de grupos públicos. Sus ${g.miembros} miembros siguen dentro y se entra solo con código.</p>`, "Pasar a privado", `«${g.nombre}» pasó a privado.`, true); }
+  if (a === "vida") return forma(v, a, "Precio sugerido de la vida extra", `<div class="linea-f"><label for="${c("nuevo")}">Coin (hoy 300)<input id="${c("nuevo")}" name="nuevo" type="number" inputmode="numeric" min="1" value="250"></label></div><p class="tenue" style="margin:0">No enciende la venta: solo guarda el número para cuando exista Coin.</p>`, "Guardar el precio", `Vida extra: precio sugerido de {nuevo} Coin. Sigue apagada.`);
+  return "";
+}
+const vidaExtra = (v, s) => `<div class="caja relleno apagado"><div class="cab-pag"><div><h4 class="r">Vida extra de Último en pie</h4><p style="margin:4px 0 0"><b>300 Coin</b> sugeridos · una por edición</p></div><span class="pill p-gris">Apagada</span></div>
+  <p class="tenue" style="margin:0">Solo se compra con Coin, la moneda de pago, y Coin no se vende en la fase 1. Con Chispas no se puede comprar.</p>
+  ${s.accion === "vida" ? accionForm(v, s) : `<div class="acciones"><button type="button" class="btn chico" ${set(v, { accion: "vida", sel: "vida" })}>Cambiar el precio sugerido</button><button type="button" class="btn chico" disabled>Encender la venta</button></div>`}</div>`;
+const chipsRanura = (v, s) => `<div class="chips" role="group" aria-label="Ranura">${RANURAS.map((r) => `<button type="button" aria-pressed="${s.ranura === r}" ${set(v, { ranura: r, sel: null, accion: null })}>${r[0].toUpperCase() + r.slice(1)} <span class="num">${PIEZAS.filter((p) => p.ranura === r).length}</span></button>`).join("")}</div>`;
+const precioTxt = (z) => z.precio == null ? '<span class="tenue">Se gana</span>' : `<span class="num">${mil(z.precio)}</span>`;
+const estadoPz = (z) => z.activo ? '<span class="pill p-bien">En tienda</span>' : '<span class="pill p-gris">Apagada</span>';
+const fotoMini = (n) => `<div class="foto mini" role="img" aria-label="Imagen de la fuente"></div>`;
+const foto = (n) => `<div class="foto" role="img" aria-label="Imagen de la fuente, servida desde ${n.fuente}"><span>${n.cred ?? "Sin crédito en la fuente"}</span></div>`;
+const notasVisibles = (s) => NOTAS.map((n) => ({ ...n, oculta: s.ocultas.includes(n.id) }));
+function fuentesTabla(v, s, compacto) {
+  return `<div class="desliza"><table><thead><tr><th scope="col">Liga</th><th scope="col">Fuente</th>${compacto ? "" : '<th scope="col" class="ocultable">Dirección</th>'}<th scope="col" class="ocultable">Leída</th><th scope="col" class="der">Notas</th><th scope="col">Lee</th></tr></thead><tbody>${FUENTES.map((f) => f.fuente
+    ? `<tr><td><b>${f.nombre}</b></td><td>${f.fuente}</td>${compacto ? "" : `<td class="tenue ocultable">${f.url}</td>`}<td class="tenue ocultable">${f.leida}</td><td class="der num">${f.notas}</td><td><button type="button" class="interr" aria-pressed="true" aria-label="${f.fuente} en ${f.nombre}: encendida. Apagar" ${set(v, { accion: "fuente", sel: `f:${f.liga}` })}><i></i></button></td></tr>${s.accion === "fuente" && s.sel === `f:${f.liga}` && compacto !== "sinform" ? `<tr class="fila-form"><td colspan="${compacto ? 4 : 6}"><div>${accionForm(v, s)}</div></td></tr>` : ""}`
+    : `<tr><td><b>${f.nombre}</b></td><td colspan="${compacto ? 3 : 5}" class="tenue">Sin fuente en español que responda. Queda sin noticias.</td></tr>`).join("")}</tbody></table></div>`;
+}
+const palabras = (v, s) => `<h4 class="r">Palabras bloqueadas</h4><div class="chips">${PALABRAS.map((p) => `<span class="pill p-gris">${p}</span>`).join("")}<span class="pill p-gris">+ el filtro de apuestas del código</span></div>${s.accion === "palabra" ? accionForm(v, s) : `<div><button type="button" class="btn chico" ${set(v, { accion: "palabra", sel: "pal" })}>Bloquear una palabra</button></div>`}`;
+function gruposTabla(v, s, enFila) {
+  return `<div class="desliza"><table><thead><tr><th scope="col">Nombre</th><th scope="col">Liga</th><th scope="col" class="ocultable">Creado</th><th scope="col" class="der ocultable">Miembros</th>${enFila ? '<th scope="col"><span class="tenue">Acciones</span></th>' : ""}</tr></thead><tbody>${GRUPOS.map((g) =>
+    `<tr class="${g.raro ? "raro" : ""} ${!enFila && s.sel === g.id ? "elegida" : ""}"><td>${enFila ? `<b>${esc(g.nombre)}</b>` : `<button type="button" class="enlace" ${set(v, { sel: g.id, accion: null })}>${esc(g.nombre)}</button>`}<div class="tenue">de ${g.admin}</div></td><td>${g.liga}</td><td class="tenue ocultable">${g.creado}</td><td class="der num ocultable">${g.miembros}</td>${enFila ? `<td><div class="acciones"><button type="button" class="btn chico" ${set(v, { sel: g.id, accion: "renombrar" })}>Renombrar</button><button type="button" class="btn chico" ${set(v, { sel: g.id, accion: "privado" })}>A privado</button></div></td>` : ""}</tr>${enFila && s.sel === g.id && (s.accion === "renombrar" || s.accion === "privado") ? `<tr class="fila-form"><td colspan="5"><div>${accionForm(v, s)}</div></td></tr>` : ""}`).join("")}</tbody></table></div>`;
+}
+function secGrupos(v, s) {
+  const g = GRUPOS.find((x) => x.id === s.sel);
+  return `${cab("Grupos", "Filtro nuevo: públicos creados en los últimos 7 días. Renombrar y pasar a privado ya existen.", `<div class="chips"><button type="button" aria-pressed="false" disabled>Todos</button><button type="button" aria-pressed="true">Públicos nuevos <span class="num">${GRUPOS.length}</span></button></div>`)}${hecho(s)}
+    <div class="dos ${g ? "abierto" : ""}"><div class="caja lista-lado">${gruposTabla(v, s, false)}</div>
+    <div class="caja relleno">${g ? `${volver(v)}<h4 class="r">Grupo público</h4><div style="font:800 18px var(--titulo)">${esc(g.nombre)}</div><dl class="ficha"><dt>Liga</dt><dd>${g.liga}</dd><dt>Administra</dt><dd>${g.admin}</dd><dt>Creado</dt><dd>${g.creado}</dd><dt>Miembros</dt><dd>${g.miembros}</dd></dl>${g.raro ? '<p class="aviso" style="margin:0">Un solo miembro y un nombre que promete dinero.</p>' : ""}
+      ${s.accion ? accionForm(v, s) : `<div class="acciones"><button type="button" class="btn" ${set(v, { accion: "renombrar" })}>Renombrar</button><button type="button" class="btn" ${set(v, { accion: "privado" })}>Pasar a privado</button></div>`}` : `<div class="vacio"><b>${GRUPOS.length} nombres por revisar</b><span>Elige uno para renombrarlo o pasarlo a privado. La imagen de grupo todavía no existe.</span></div>`}</div></div>`;
+}
+
+// ── A · Por sección ──────────────────────────────────────────────────────────
+function varA() {
+  const v = "a", s = W.a, nuevos = `<span class="cuenta">${GRUPOS.length}</span>`;
+  const nav = lado(v, [["Moderación", [[null, "Bandeja", '<span class="cuenta">2</span>'], ["grupos", "Grupos", nuevos], [null, "Cuentas"]]], ["Operación", [[null, "Salud"], [null, "Partidos"]]], ["Contenido y moneda", [["chispas", "Chispas", estado === "abuso" ? '<span class="punto ojo"></span>' : ""], ["tienda", "Tienda"], ["retos", "Retos"], ["noticias", "Noticias"]]], ["Registro", [[null, "Auditoría"]]]], s.sec);
+  let c = "";
+  if (s.sec === "chispas") {
+    const p = s.sel && persona(s.sel);
+    c = `${cab("Chispas", "El libro: lo que se emite, lo que se gasta y quién tiene cuánto.", `<label class="sr" for="a-buscar" style="display:grid;gap:3px;font-size:12px;font-weight:600;color:var(--tinta-2)">Buscar una cuenta<input id="a-buscar" placeholder="usuario" style="border:1px solid #BDB8C6;border-radius:9px;padding:6px 10px;min-height:34px;width:180px;max-width:100%"></label>`)}${hecho(s)}${cifras()}${senal(v, { sel: "goleador_x", accion: null })}
+      <div class="dos ${p ? "abierto" : ""}"><div class="lista-lado col"><div class="caja relleno"><h4 class="r">Por día · 14 días</h4>${grafica(140)}</div><div class="caja"><div style="padding:10px 12px 2px"><h4 class="r">Movimientos recientes</h4></div>${tablaLibro(MOVS(), v, (u) => ({ sel: u, accion: null }))}</div></div>
+      <div class="caja relleno">${p ? `${volver(v)}<div class="persona-cab">${blob(p)}<div><div style="font:800 18px var(--titulo)">${p.u}</div><span class="tenue">Desde el ${p.alta} · ${p.ligas}</span></div>${p.alto ? '<span class="pill p-ojo">12× la mediana</span>' : ""}</div>
+        <div class="par"><div class="cifra-c"><b>${mil(p.saldo)}</b><span>Saldo</span></div><div class="cifra-c"><b>${mil(p.g7)}</b><span>Ganadas en 7 días</span></div></div>
+        ${s.accion === "ajustar" ? accionForm(v, s) : `<div class="acciones"><button type="button" class="btn oscuro" ${set(v, { accion: "ajustar" })}>Ajustar el saldo</button></div>`}
+        <h4 class="r">Su libro</h4>${libroPersona(p, v)}` : ganadores(v, (u) => ({ sel: u, accion: null }))}</div></div>`;
+  } else if (s.sec === "tienda") {
+    const z = PZ[s.sel], lista = PIEZAS.filter((p) => p.ranura === s.ranura);
+    c = `${cab("Tienda", `Las 42 piezas por ranura. ${PIEZAS.filter((p) => p.precio != null).length} se compran y ${cuantas("logro")} se ganan.`)}${hecho(s)}${chipsRanura(v, s)}
+      <div class="dos ${z ? "abierto" : ""}"><div class="lista-lado col"><div class="caja"><div class="desliza"><table><thead><tr><th scope="col">Pieza</th><th scope="col">Rareza</th><th scope="col" class="der">Precio</th><th scope="col" class="der">La tienen</th><th scope="col" class="der ocultable">La llevan</th><th scope="col" class="ocultable">Estado</th></tr></thead><tbody>${lista.map((p) =>
+        `<tr class="${s.sel === p.clave ? "elegida" : ""}"><td><button type="button" class="enlace" ${set(v, { sel: p.clave, accion: null })}>${p.nombre}</button></td><td><span class="rz rz-${p.rareza}">${RZ[p.rareza]}</span></td><td class="der">${precioTxt(p)}</td><td class="der num">${p.tienen}</td><td class="der num ocultable">${p.llevan}</td><td class="ocultable">${estadoPz(p)}</td></tr>`).join("")}</tbody></table></div></div>${vidaExtra(v, s)}</div>
+      <div class="caja relleno">${z ? `${volver(v)}<div class="cab-pag"><div style="font:800 18px var(--titulo)">${z.nombre}</div><span class="rz rz-${z.rareza}">${RZ[z.rareza]}</span></div>
+        <dl class="ficha"><dt>Ranura</dt><dd>${z.ranura}</dd><dt>Se obtiene</dt><dd>${z.rareza === "logro" ? "Por logro" : "En la tienda"}</dd><dt>Precio</dt><dd>${z.precio == null ? "No se compra" : `${mil(z.precio)} Chispas`}</dd><dt>La tienen</dt><dd class="num">${z.tienen}</dd><dt>La llevan puesta</dt><dd class="num">${z.llevan}</dd><dt>Estado</dt><dd>${estadoPz(z)}</dd></dl>
+        ${s.accion && s.accion !== "vida" ? accionForm(v, s) : `<div class="acciones"><button type="button" class="btn" ${z.precio == null ? "disabled" : set(v, { accion: "precio" })}>Cambiar precio</button><button type="button" class="btn" ${z.precio == null ? "disabled" : set(v, { accion: "activo" })}>${z.activo ? "Desactivar" : "Activar"}</button><button type="button" class="btn" ${set(v, { accion: "regalar" })}>Regalar</button><button type="button" class="btn" ${set(v, { accion: "quitar" })}>Quitar a alguien</button></div>${z.precio == null ? '<p class="tenue" style="margin:0">Una pieza de logro no tiene precio ni se apaga: se gana.</p>' : ""}`}` : `<div class="vacio"><b>Elige una pieza</b><span>Precio, encendido, regalar o quitar.</span></div>`}</div></div>`;
+  } else if (s.sec === "retos") {
+    const r = RETOS.find((x) => x.tipo === s.sel);
+    c = `${cab("Retos", "Los cuatro retos contra Pronos: lo único que emite Chispas.")}${hecho(s)}
+      <div class="dos ${r ? "abierto" : ""}"><div class="caja lista-lado"><div class="desliza"><table><thead><tr><th scope="col">Reto</th><th scope="col" class="der">Paga</th><th scope="col" class="der">Cobrados 7 d</th><th scope="col" class="der">Pagó 7 d</th><th scope="col" class="der ocultable">Cobrados 30 d</th><th scope="col" class="der ocultable">Pagó 30 d</th></tr></thead><tbody>${RETOS.map((x) =>
+        `<tr class="${s.sel === x.tipo ? "elegida" : ""}"><td><button type="button" class="enlace" ${set(v, { sel: x.tipo, accion: null })}>${x.nombre}</button><div class="tenue">${x.ambito} · <span class="pill p-bien">Activo</span></div></td><td class="der num"><b>${x.monto}</b></td><td class="der num">${x.c7}</td><td class="der num">${mil(x.c7 * x.monto)}</td><td class="der num ocultable">${mil(x.c30)}</td><td class="der num ocultable">${mil(x.c30 * x.monto)}</td></tr>`).join("")}</tbody></table></div></div>
+      <div class="caja relleno">${r ? `${volver(v)}<div style="font:800 18px var(--titulo)">${r.nombre}</div><dl class="ficha"><dt>Se resuelve</dt><dd>Por ${r.ambito.toLowerCase()}</dd><dt>Paga</dt><dd>${r.monto} Chispas</dd><dt>7 días</dt><dd>${r.c7} cobrados · ${mil(r.c7 * r.monto)} Chispas</dd><dt>30 días</dt><dd>${mil(r.c30)} cobrados · ${mil(r.c30 * r.monto)} Chispas</dd></dl>
+        ${s.accion ? accionForm(v, s) : `<div class="acciones"><button type="button" class="btn" ${set(v, { accion: "monto" })}>Cambiar el monto</button><button type="button" class="btn" ${set(v, { accion: "retoActivo" })}>Desactivar</button></div>`}` : `<div class="vacio"><b>${mil(RETOS.reduce((t, x) => t + x.c7 * x.monto, 0))} Chispas en 7 días</b><span>Elige un reto para cambiar su monto o apagarlo.</span></div>`}</div></div>`;
+  } else if (s.sec === "noticias") {
+    const N = notasVisibles(s), n = N.find((x) => x.id === s.sel), esF = s.accion === "fuente" || s.accion === "palabra";
+    c = `${cab("Noticias", "Lo que la ingesta trae de los feeds. La imagen se pinta desde el servidor de la fuente.")}${hecho(s)}
+      <div class="dos ${n || esF ? "abierto" : ""}"><div class="lista-lado col"><div class="caja"><div class="desliza"><table><thead><tr><th scope="col">Nota</th><th scope="col" class="ocultable">Liga</th><th scope="col" class="ocultable">Entró</th></tr></thead><tbody>${N.map((x) =>
+        `<tr class="${s.sel === x.id ? "elegida" : ""} ${x.cuela && !x.oculta ? "raro" : ""}"><td><div class="nota-fila">${fotoMini(x)}<div><button type="button" class="enlace" ${set(v, { sel: x.id, accion: null })}>${esc(x.t)}</button><div class="tenue">${x.fuente}${x.oculta ? ' · <span class="pill p-gris">Oculta</span>' : ""}</div></div></div></td><td class="ocultable">${x.liga}</td><td class="tenue ocultable" style="white-space:nowrap">${x.hace}</td></tr>`).join("")}</tbody></table></div></div>
+        <div class="caja"><div style="padding:10px 12px 2px"><h4 class="r">Fuentes por liga</h4></div>${fuentesTabla(v, s, "sinform")}</div></div>
+      <div class="caja relleno">${esF ? `${volver(v)}${s.accion === "fuente" ? accionForm(v, s) : palabras(v, s)}` : n ? `${volver(v)}${foto(n)}<p class="tit-nota">${esc(n.t)}</p><dl class="ficha"><dt>Liga</dt><dd>${n.liga}</dd><dt>Fuente</dt><dd>${n.fuente}</dd><dt>Entró</dt><dd>${n.hace}</dd><dt>Estado</dt><dd>${n.oculta ? "Oculta" : "A la vista en En vivo"}</dd></dl>
+        ${n.oculta ? "" : s.accion === "ocultar" ? accionForm(v, s) : `<div class="acciones"><button type="button" class="btn" ${set(v, { accion: "ocultar" })}>Ocultar esta nota</button></div>`}` : `${palabras(v, s)}<p class="tenue" style="margin:0">Elige una nota para verla y ocultarla.</p>`}</div></div>`;
+  } else c = secGrupos(v, s);
+  $("url-a").textContent = `jaffett23.com/panel/${s.sec}`;
+  $("v-a").innerHTML = `${nav}<div class="cuerpo">${c}</div>`;
+}
+
+// ── B · Economía y Contenido ─────────────────────────────────────────────────
+function varB() {
+  const v = "b", s = W.b;
+  const nav = lado(v, [["Moderación", [[null, "Bandeja", '<span class="cuenta">2</span>'], [null, "Grupos"], [null, "Cuentas"]]], ["Operación", [[null, "Salud"], [null, "Partidos"]]], ["Juego", [["economia", "Economía", estado === "abuso" ? '<span class="punto ojo"></span>' : ""], ["contenido", "Contenido", `<span class="cuenta">${GRUPOS.length}</span>`]]], ["Registro", [[null, "Auditoría"]]]], s.sec);
+  const filaF = (cols, cond) => cond ? `<tr class="fila-form"><td colspan="${cols}"><div>${accionForm(v, s)}</div></td></tr>` : "";
+  let c = "";
+  if (s.sec === "economia") {
+    const tabs = [["libro", "Libro"], ["catalogo", "Catálogo"], ["retos", "Retos"]];
+    let t = "";
+    if (s.tab === "libro") {
+      const p = s.sel && persona(s.sel);
+      t = `<div style="padding:10px 12px;display:grid;gap:10px"><div class="linea-f"><label for="b-buscar" style="display:grid;gap:3px;font-size:12px;font-weight:600;color:var(--tinta-2);max-width:240px">Buscar el libro de una cuenta<input id="b-buscar" placeholder="usuario" value="${p ? p.u : ""}" style="border:1px solid #BDB8C6;border-radius:9px;padding:6px 10px;min-height:34px;width:100%"></label>${p ? `<button type="button" class="btn chico" ${set(v, { sel: null, accion: null })}>Ver todos</button>` : ""}</div>
+        ${p ? `<div class="persona-cab">${blob(p)}<div><b>${p.u}</b> <span class="tenue">· saldo <b class="num" style="color:var(--tinta)">${mil(p.saldo)}</b> · ganó ${mil(p.g7)} en 7 días</span></div>${p.alto ? '<span class="pill p-ojo">12× la mediana</span>' : ""}${s.accion === "ajustar" ? "" : `<button type="button" class="btn chico oscuro" ${set(v, { accion: "ajustar" })}>Ajustar el saldo</button>`}</div>${s.accion === "ajustar" ? `<div class="caja relleno" style="background:#FBFAFC">${accionForm(v, s)}</div>` : ""}` : ""}</div>
+        ${p ? libroPersona(p, v) : tablaLibro(MOVS(), v, (u) => ({ sel: u, accion: null }))}`;
+    } else if (s.tab === "catalogo") {
+      t = `<div style="padding:10px 12px">${chipsRanura(v, s)}</div><div class="desliza"><table><thead><tr><th scope="col">Pieza</th><th scope="col" class="der">Precio</th><th scope="col" class="der">La tienen</th><th scope="col" class="der ocultable">La llevan</th><th scope="col" class="ocultable">Estado</th><th scope="col"><span class="tenue">Acciones</span></th></tr></thead><tbody>${PIEZAS.filter((p) => p.ranura === s.ranura).map((p) =>
+        `<tr class="${s.sel === p.clave && s.accion ? "elegida" : ""}"><td><b>${p.nombre}</b> <span class="rz rz-${p.rareza}">${RZ[p.rareza]}</span></td><td class="der">${precioTxt(p)}</td><td class="der num">${p.tienen}</td><td class="der num ocultable">${p.llevan}</td><td class="ocultable">${estadoPz(p)}</td><td><div class="acciones">${p.precio == null ? "" : `<button type="button" class="btn chico" ${set(v, { sel: p.clave, accion: "precio" })}>Precio</button><button type="button" class="btn chico" ${set(v, { sel: p.clave, accion: "activo" })}>${p.activo ? "Apagar" : "Encender"}</button>`}<button type="button" class="btn chico" ${set(v, { sel: p.clave, accion: "regalar" })}>Regalar</button><button type="button" class="btn chico ocultable" ${set(v, { sel: p.clave, accion: "quitar" })}>Quitar</button></div></td></tr>${filaF(6, s.sel === p.clave && ["precio", "activo", "regalar", "quitar"].includes(s.accion))}`).join("")}</tbody></table></div><div style="padding:12px">${vidaExtra(v, s)}</div>`;
+    } else {
+      t = `<div class="desliza"><table><thead><tr><th scope="col">Reto</th><th scope="col" class="der">Paga</th><th scope="col" class="der">Pagó 7 d</th><th scope="col" class="der ocultable">Cobrados 7 d</th><th scope="col" class="der ocultable">Pagó 30 d</th><th scope="col"><span class="tenue">Acciones</span></th></tr></thead><tbody>${RETOS.map((x) =>
+        `<tr class="${s.sel === x.tipo && s.accion ? "elegida" : ""}"><td><b>${x.nombre}</b><div class="tenue">${x.ambito} · <span class="pill p-bien">Activo</span></div></td><td class="der num"><b>${x.monto}</b></td><td class="der num">${mil(x.c7 * x.monto)}</td><td class="der num ocultable">${x.c7}</td><td class="der num ocultable">${mil(x.c30 * x.monto)}</td><td><div class="acciones"><button type="button" class="btn chico" ${set(v, { sel: x.tipo, accion: "monto" })}>Monto</button><button type="button" class="btn chico" ${set(v, { sel: x.tipo, accion: "retoActivo" })}>Apagar</button></div></td></tr>${filaF(6, s.sel === x.tipo && ["monto", "retoActivo"].includes(s.accion))}`).join("")}</tbody></table></div>`;
+    }
+    c = `${cab("Economía", "Cuánto se emite, cuánto se gasta y dónde está lo que queda.")}${hecho(s)}${senal(v, { tab: "libro", sel: "goleador_x", accion: null })}${cifras()}
+      <div class="dos d-eco"><div class="caja relleno"><h4 class="r">Emitido contra gastado · 14 días</h4>${grafica(170)}</div><div class="caja relleno">${ganadores(v, (u) => ({ tab: "libro", sel: u, accion: null }))}</div></div>
+      <div class="caja"><div class="pestanas" role="tablist" aria-label="Economía">${tabs.map(([k, n]) => `<button type="button" role="tab" aria-selected="${s.tab === k}" ${set(v, { tab: k, sel: null, accion: null })}>${n}</button>`).join("")}</div>${t}</div>`;
+  } else {
+    const N = notasVisibles(s);
+    c = `${cab("Contenido", "Lo que la gente lee sin que nadie de la casa lo haya escrito: noticias y nombres de grupos.")}${hecho(s)}
+      <h4 class="r">Últimas noticias</h4><div class="notas-rej">${N.map((n) => `<article class="nota-t ${n.oculta ? "oculta" : ""}">${foto(n)}<div><span class="pill p-gris">${n.liga}</span> <span class="tenue">${n.fuente} · ${n.hace}</span></div><h5>${esc(n.t)}</h5>
+        ${n.oculta ? '<span class="pill p-gris">Oculta</span>' : s.accion === "ocultar" && s.sel === n.id ? accionForm(v, s) : `<div><button type="button" class="btn chico" ${set(v, { sel: n.id, accion: "ocultar" })}>Ocultar</button></div>`}</article>`).join("")}</div>
+      <div class="par"><div class="caja"><div style="padding:10px 12px 2px"><h4 class="r">Fuentes por liga</h4></div>${fuentesTabla(v, s, true)}<div style="padding:10px 12px;display:grid;gap:8px;border-top:1px solid var(--raya)">${palabras(v, s)}</div></div>
+      <div class="caja"><div style="padding:10px 12px 2px"><h4 class="r">Grupos públicos nuevos · 7 días</h4></div>${gruposTabla(v, s, true)}<p class="tenue" style="margin:0;padding:8px 12px 12px;font-size:12px">La imagen de grupo todavía no existe: aquí solo se revisan nombres.</p></div></div>`;
+  }
+  $("url-b").textContent = `jaffett23.com/panel/${s.sec}${s.sec === "economia" ? `?ver=${s.tab}` : ""}`;
+  $("v-b").innerHTML = `${nav}<div class="cuerpo">${c}</div>`;
+}
+
+// ── C · Por persona ──────────────────────────────────────────────────────────
+function varC() {
+  const v = "c", s = W.c;
+  const nav = lado(v, [["Moderación", [[null, "Bandeja", '<span class="cuenta">2</span>'], ["grupos", "Grupos", `<span class="cuenta">${GRUPOS.length}</span>`], ["cuentas", "Cuentas", estado === "abuso" ? '<span class="punto ojo"></span>' : ""]]], ["Operación", [[null, "Salud"], [null, "Partidos"]]], ["Juego", [["ajustes", "Ajustes del juego"]]], ["Registro", [[null, "Auditoría"]]]], s.sec);
+  let c = "";
+  if (s.sec === "cuentas") {
+    const G = gente(), L = s.orden === "g7" ? G.slice().sort((a, b) => b.g7 - a.g7) : G, p = persona(s.sel), pi = G.indexOf(p);
+    const suyas = p ? PIEZAS.filter((z, i) => (i * 7 + pi * 3) % (p.saldo === 0 ? 40 : 6) === 0).slice(0, 8) : [];
+    let t = "";
+    if (p && s.tab === "resumen") t = `<dl class="ficha"><dt>Alta</dt><dd>${p.alta}</dd><dt>Ligas</dt><dd>${p.ligas}</dd><dt>Grupos</dt><dd>3 (administra 1)</dd><dt>Estado</dt><dd>Activa</dd><dt>Reportes</dt><dd>Ninguno</dd></dl><div class="acciones"><button type="button" class="btn" disabled>Suspender</button></div><p class="tenue" style="margin:0">Lo de esta pestaña ya existe desde la entrega 1.</p>`;
+    else if (p && s.tab === "chispas") t = `<div class="par"><div class="cifra-c"><b>${mil(p.saldo)}</b><span>Saldo</span></div><div class="cifra-c"><b>${mil(p.g7)}</b><span>Ganadas en 7 días${p.alto ? ` · mediana ${MEDIANA}` : ""}</span></div></div>
+      ${p.alto ? `<p class="aviso" style="margin:0">Ganó 12 veces la mediana de 7 días. Cobró 37 retos; la mediana es 4.</p>` : ""}
+      ${s.accion === "ajustar" ? accionForm(v, s) : `<div class="acciones"><button type="button" class="btn oscuro" ${set(v, { accion: "ajustar" })}>Ajustar el saldo</button></div>`}<h4 class="r">Su libro</h4>${libroPersona(p, v)}`;
+    else if (p && s.tab === "accesorios") t = `<h4 class="r">Lo que tiene · ${suyas.length} de 42</h4>${suyas.length ? `<div class="piezas-rej">${suyas.map((z, i) => `<span class="pieza-chip">${z.nombre} <span class="rz rz-${z.rareza}">${RZ[z.rareza]}</span>${i < 3 ? '<span class="pill p-fijo">Puesta</span>' : ""}<button type="button" class="btn" aria-label="Quitar ${z.nombre}" ${set(v, { accion: "quitarDe", pieza: z.clave })}>Quitar</button></span>`).join("")}</div>` : '<p class="tenue" style="margin:0">Todavía no tiene piezas.</p>'}
+      ${s.accion === "quitarDe" || s.accion === "regalarA" ? accionForm(v, s) : `<div class="acciones"><button type="button" class="btn oscuro" ${set(v, { accion: "regalarA" })}>Regalar una pieza</button></div>`}<p class="tenue" style="margin:0">«Puesta» es lo que lleva hoy su Blobatar, una por ranura.</p>`;
+    else if (p) t = `<div class="desliza"><table><thead><tr><th scope="col">Reto</th><th scope="col">Dónde</th><th scope="col">Cómo va</th><th scope="col" class="der">Chispas</th></tr></thead><tbody>${[["Gánale a Pronos", "Liga MX, final", "En curso", null], ["Todo a tiempo", "Liga MX, final", "En curso", null], ["Gánale a Pronos", "Liga MX, semifinal", "Cobrado", 40], ["Cinco resultados", "Semana del 23 nov", "Cobrado", 25], ["El que él falló", "NFL semana 12", "No lo logró", 0], ["Todo a tiempo", "NFL semana 12", "Cobrado", 10]].map(([a, b, e, n]) => `<tr><td><b>${a}</b></td><td class="tenue">${b}</td><td><span class="pill ${e === "Cobrado" ? "p-bien" : e === "En curso" ? "p-azul" : "p-gris"}">${e}</span></td><td class="der">${n ? sig(n) : '<span class="tenue">—</span>'}</td></tr>`).join("")}</tbody></table></div><p class="tenue" style="margin:0">Un reto ya cobrado no se cobra dos veces: el libro lo impide. Si no llegó, se repone desde la pestaña Chispas.</p>`;
+    c = `${cab("Cuentas", "La ficha de cada persona gana tres pestañas: Chispas, Accesorios y Retos.")}${hecho(s)}
+      <div class="dos d-cuentas ${p ? "abierto" : ""}"><div class="caja lista-lado"><div style="padding:10px 12px;display:grid;gap:8px"><label for="c-buscar" style="display:grid;gap:3px;font-size:12px;font-weight:600;color:var(--tinta-2)">Buscar una cuenta<input id="c-buscar" placeholder="usuario o correo" style="border:1px solid #BDB8C6;border-radius:9px;padding:6px 10px;min-height:34px;width:100%"></label>
+        <div class="chips" role="group" aria-label="Orden"><button type="button" aria-pressed="${s.orden === "reciente"}" ${set(v, { orden: "reciente" })}>Recientes</button><button type="button" aria-pressed="${s.orden === "g7"}" ${set(v, { orden: "g7" })}>Más Chispas en 7 días</button></div></div>
+        <div class="desliza"><table><thead><tr><th scope="col">Cuenta</th><th scope="col" class="der">Saldo</th><th scope="col" class="der">7 días</th></tr></thead><tbody>${L.map((x) => `<tr class="${s.sel === x.u ? "elegida" : ""} ${x.alto ? "raro" : ""}"><td><button type="button" class="enlace" ${set(v, { sel: x.u, accion: null })}>${x.u}</button>${x.alto ? ' <span class="pill p-ojo">12×</span>' : ""}</td><td class="der num">${mil(x.saldo)}</td><td class="der num">${mil(x.g7)}</td></tr>`).join("")}</tbody></table></div></div>
+      <div class="caja">${p ? `<div style="padding:12px 14px 8px;display:grid;gap:8px">${volver(v)}<div class="persona-cab">${blob(p)}<div><div style="font:800 18px var(--titulo)">${p.u}</div><span class="tenue">Desde el ${p.alta} · ${p.ligas}</span></div></div></div>
+        <div class="pestanas" role="tablist" aria-label="Ficha de ${p.u}">${[["resumen", "Resumen"], ["chispas", "Chispas"], ["accesorios", "Accesorios"], ["retos", "Retos"]].map(([k, n]) => `<button type="button" role="tab" aria-selected="${s.tab === k}" ${set(v, { tab: k, accion: null })}>${n}</button>`).join("")}</div>
+        <div style="padding:12px 14px;display:grid;gap:10px">${t}</div>` : `<div class="vacio"><b>Elige una cuenta</b><span>Su saldo, su libro, sus piezas y sus retos.</span></div>`}</div></div>`;
+  } else if (s.sec === "ajustes") {
+    const N = notasVisibles(s), en = (a, id) => s.accion === a && s.sel === id;
+    c = `${cab("Ajustes del juego", "Lo que es del juego y no de una persona. Una sola página.")}${hecho(s)}
+      <div class="ajuste-sec"><h4>Precios de la tienda</h4><div class="tres">${["comun", "raro", "epico"].map((rz) => `<div class="caja relleno"><div class="cab-pag"><span class="rz rz-${rz}">${RZ[rz]}</span><span class="tenue">${cuantas(rz)} piezas</span></div><div style="font:800 22px var(--titulo)" class="num">${PRECIO[rz]} <span class="tenue" style="font:600 12px var(--texto)">Chispas</span></div>${en("precioRareza", rz) ? accionForm(v, s) : `<div><button type="button" class="btn chico" ${set(v, { accion: "precioRareza", sel: rz })}>Cambiar</button></div>`}</div>`).join("")}</div>
+        <details class="caja"><summary style="padding:10px 12px;font-weight:700;cursor:pointer">Las 42 piezas, una por una</summary><div style="padding:0 12px 10px">${chipsRanura(v, s)}</div><div class="desliza"><table><thead><tr><th scope="col">Pieza</th><th scope="col" class="der">Precio</th><th scope="col" class="der">La tienen</th><th scope="col">Estado</th></tr></thead><tbody>${PIEZAS.filter((p) => p.ranura === s.ranura).map((p) => `<tr><td><b>${p.nombre}</b> <span class="rz rz-${p.rareza}">${RZ[p.rareza]}</span></td><td class="der">${precioTxt(p)}</td><td class="der num">${p.tienen}</td><td>${estadoPz(p)}</td></tr>`).join("")}</tbody></table></div></details>
+        ${vidaExtra(v, s)}</div>
+      <div class="ajuste-sec"><h4>Lo que pagan los retos</h4><div class="caja"><div class="desliza"><table><thead><tr><th scope="col">Reto</th><th scope="col" class="der">Paga</th><th scope="col" class="der ocultable">Pagó 7 d</th><th scope="col" class="der ocultable">Pagó 30 d</th><th scope="col"><span class="tenue">Acciones</span></th></tr></thead><tbody>${RETOS.map((x) => `<tr><td><b>${x.nombre}</b><div class="tenue">${x.ambito}</div></td><td class="der num"><b>${x.monto}</b></td><td class="der num ocultable">${mil(x.c7 * x.monto)}</td><td class="der num ocultable">${mil(x.c30 * x.monto)}</td><td><div class="acciones"><button type="button" class="btn chico" ${set(v, { accion: "monto", sel: x.tipo })}>Monto</button><button type="button" class="btn chico" ${set(v, { accion: "retoActivo", sel: x.tipo })}>Apagar</button></div></td></tr>${(en("monto", x.tipo) || en("retoActivo", x.tipo)) ? `<tr class="fila-form"><td colspan="5"><div>${accionForm(v, s)}</div></td></tr>` : ""}`).join("")}</tbody></table></div></div></div>
+      <div class="ajuste-sec"><h4>Noticias</h4><div class="par"><div class="caja"><div style="padding:10px 12px 2px"><h4 class="r">Fuentes por liga</h4></div>${fuentesTabla(v, s, true)}<div style="padding:10px 12px;display:grid;gap:8px;border-top:1px solid var(--raya)">${palabras(v, s)}</div></div>
+        <div class="caja"><div style="padding:10px 12px 2px"><h4 class="r">Últimas notas</h4></div><div style="display:grid">${N.map((n) => `<div style="padding:9px 12px;border-top:1px solid var(--raya);display:grid;gap:8px" class="${n.oculta ? "tenue" : ""}"><div class="nota-fila">${fotoMini(n)}<div><p class="tit-nota">${esc(n.t)}</p><span class="tenue">${n.liga} · ${n.fuente} · ${n.hace}</span></div></div>${n.oculta ? '<span><span class="pill p-gris">Oculta</span></span>' : en("ocultar", n.id) ? accionForm(v, s) : `<div><button type="button" class="btn chico" ${set(v, { accion: "ocultar", sel: n.id })}>Ocultar</button></div>`}</div>`).join("")}</div></div></div></div>`;
+  } else c = secGrupos(v, s);
+  $("url-c").textContent = s.sec === "cuentas" ? `jaffett23.com/panel/cuentas${s.sel ? `/${s.sel}?ver=${s.tab}` : ""}` : `jaffett23.com/panel/${s.sec}`;
+  $("v-c").innerHTML = `${nav}<div class="cuerpo">${c}</div>`;
+}
+const PINTA = { a: varA, b: varB, c: varC };
+
+// ── Mandos y eventos ─────────────────────────────────────────────────────────
+function mandos() {
+  $("estados").innerHTML = ESTADOS.map(([k, n]) => `<button type="button" data-estado="${k}" aria-pressed="${k === estado}">${n}</button>`).join("");
+  $("anchos").innerHTML = ANCHOS.map(([k, n]) => `<button type="button" data-ancho="${k}" aria-pressed="${k === ancho}">${n}</button>`).join("");
+  $("lienzo").dataset.ancho = ancho;
+}
+function pintar() { mandos(); varA(); varB(); varC(); }
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("button");
+  if (!b || b.disabled) return;
+  const d = b.dataset;
+  if (d.estado) { estado = d.estado; reiniciar(); pintar(); return; }
+  if (d.ancho) { ancho = d.ancho; mandos(); return; }
+  if (!d.set) return;
+  const s = W[d.v];
+  s.hecho = null;
+  Object.assign(s, JSON.parse(d.set));
+  PINTA[d.v]();
+});
+document.addEventListener("input", (ev) => {
+  const t = ev.target;
+  if (t.dataset.motivo) t.closest("form").querySelector("[data-envia]").disabled = t.value.trim().length < 10;
+});
+document.addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const f = ev.target, v = f.dataset.v, s = W[v], fd = new FormData(f), err = f.querySelector(".error-txt");
+  if (String(fd.get("motivo")).trim().length < 10) return;
+  if (f.dataset.hace === "ajustar") {
+    const monto = Number(fd.get("monto")), saldo = Number(f.querySelector("[name=monto]").dataset.saldo), falla = !(monto >= 1) ? "Escribe cuántas Chispas." : monto > 1000 ? "El tope es de 1,000 Chispas por asiento. Para más, escribe dos asientos." : fd.get("sentido") === "-" && monto > saldo ? `No se puede descontar ${mil(monto)}: el saldo es ${mil(saldo)} y no baja de cero.` : null;
+    if (falla) { err.textContent = falla; err.hidden = false; return; }
+  }
+  if (f.dataset.hace === "ocultar") s.ocultas.push(s.sel);
+  let msg = f.dataset.msg.replace(/\{(\w+)\}/g, (_, k) => { const x = fd.get(k); return k === "palabra" && f.dataset.hace === "ocultar" ? (x ? `Palabra bloqueada: ${x}.` : "") : k === "sentido" ? (x === "-" ? "−" : "+") : (x ?? ""); });
+  Object.assign(s, { hecho: msg.trim(), accion: null });
+  PINTA[v]();
+});
+reiniciar(); pintar();
+</script>
