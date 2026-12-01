@@ -10,6 +10,8 @@ import { useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
+import { useNombre } from "@/persona/datos";
+import { Cara } from "@/persona/Persona";
 import { Blobatar } from "@/ui/Blobatar";
 import { Boton } from "@/ui/Boton";
 import { Segmento } from "@/ui/Segmento";
@@ -95,6 +97,7 @@ export function TablaJornada({ jornada, tabla, jornadaId, cargando }: { jornada:
 export function Miembros({ g, alSalir }: { g: Grupo; alSalir: () => void }) {
   const editar = useEditarGrupo();
   const salir = useSalir();
+  const nombreDe = useNombre();
   const [nombre, setNombre] = useState(g.nombre);
   const [copiado, setCopiado] = useState(false);
   const [confirma, setConfirma] = useState(false);
@@ -108,8 +111,8 @@ export function Miembros({ g, alSalir }: { g: Grupo; alSalir: () => void }) {
       <Vidrio style={e.lista}>
         {g.miembros.map((m, i) => (
           <View key={m.usuario} style={[e.miembro, i > 0 && e.linea, m.soy_yo && e.yo]}>
-            <Blobatar usuario={m.usuario} semilla={m.semilla} esIa={m.es_ia} tamano={26} />
-            <Text style={[e.miembroNombre, m.soy_yo && e.textoYo]} numberOfLines={1}>{m.usuario}</Text>
+            <Cara usuario={m.usuario} semilla={m.semilla} esIa={m.es_ia} tamano={26} />
+            <Text style={[e.miembroNombre, m.soy_yo && e.textoYo]} numberOfLines={1}>{nombreDe(m.usuario)}</Text>
             {m.es_ia ? <View style={e.ia}><Text style={e.iaTexto}>IA</Text></View> : null}
             <View style={{ flex: 1 }} />
             {m.es_admin ? <Text style={e.tenue}>{t.grupos.administra}</Text> : null}

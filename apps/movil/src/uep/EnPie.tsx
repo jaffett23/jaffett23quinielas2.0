@@ -9,6 +9,8 @@ import Svg, { Path, Rect } from "react-native-svg";
 import { textoDiaCorto, textoHora } from "@/liga/fechas";
 import { color, fuente } from "@/tema";
 import { t } from "@/textos";
+import { useNombre } from "@/persona/datos";
+import { Cara } from "@/persona/Persona";
 import { Blobatar } from "@/ui/Blobatar";
 import { Corazones } from "@/ui/Corazones";
 import { Prenda } from "@/ui/Prenda";
@@ -62,14 +64,15 @@ export function EnPie({ filas, cargando, deporte }: { filas: FilaEnPie[] | undef
 }
 
 function Grupo({ lista, deporte, sinPuesto }: { lista: FilaEnPie[]; deporte: string; sinPuesto?: boolean }) {
+  const nombre = useNombre();
   return (
     <Vidrio style={e.lista}>
       {lista.map((f, i) => (
         <View key={f.usuario} style={[e.fila, f.soy_yo && e.yo, i > 0 && !f.soy_yo && !lista[i - 1]!.soy_yo && e.linea, f.vidas === 0 && e.caido]} testID={f.soy_yo ? "uep-yo" : undefined}>
           <Text style={[e.puesto, f.soy_yo && e.textoYo]}>{sinPuesto ? "" : f.puesto}</Text>
-          <Blobatar usuario={f.usuario} semilla={f.semilla} esIa={f.es_ia} tamano={24} />
+          <Cara usuario={f.usuario} semilla={f.semilla} esIa={f.es_ia} tamano={24} />
           <View style={e.nombreCaja}>
-            <Text style={[e.nombre, f.soy_yo && e.textoYo]} numberOfLines={1}>{f.usuario}</Text>
+            <Text style={[e.nombre, f.soy_yo && e.textoYo]} numberOfLines={1}>{nombre(f.usuario)}</Text>
             {f.es_ia ? <View style={e.ia}><Text style={e.iaTexto}>IA</Text></View> : null}
           </View>
           <Eleccion f={f} deporte={deporte} />

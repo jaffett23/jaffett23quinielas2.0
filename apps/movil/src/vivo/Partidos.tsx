@@ -15,6 +15,8 @@ import { EnVivo } from "@/liga/EnVivo";
 import { textoDia, textoHora } from "@/liga/fechas";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
+import { useNombre } from "@/persona/datos";
+import { Cara } from "@/persona/Persona";
 import { Blobatar } from "@/ui/Blobatar";
 import { Prenda } from "@/ui/Prenda";
 import { restante, useAhora } from "@/ui/reloj";
@@ -108,6 +110,7 @@ function Probabilidad({ p }: { p: PartidoVivo }) {
 
 function FranjaGrupo({ g, alAbrir }: { g: GrupoVivo; alAbrir: () => void }) {
   const cambio = g.antes - g.puesto;
+  const nombre = useNombre();
   return (
     <Pressable onPress={alAbrir} style={e.grupo} accessibilityRole="button" accessibilityLabel={`${g.nombre}: ${t.vivo.puesto} ${g.puesto}`} testID="vivo-grupo">
       <View style={e.entre}>
@@ -119,8 +122,8 @@ function FranjaGrupo({ g, alAbrir }: { g: GrupoVivo; alAbrir: () => void }) {
       {g.cerca.map((c) => (
         <View key={c.usuario} style={[e.cerca, c.soy_yo && e.cercaYo]}>
           <Text style={[e.cercaPuesto, c.soy_yo && e.cercaTextoYo]}>{c.puesto}</Text>
-          <Blobatar usuario={c.usuario} semilla={c.semilla} esIa={c.es_ia} tamano={20} />
-          <Text style={[e.cercaNombre, c.soy_yo && e.cercaTextoYo]} numberOfLines={1}>{c.usuario}</Text>
+          <Cara usuario={c.usuario} semilla={c.semilla} esIa={c.es_ia} tamano={20} sinToque />
+          <Text style={[e.cercaNombre, c.soy_yo && e.cercaTextoYo]} numberOfLines={1}>{nombre(c.usuario)}</Text>
           {c.vivo > 0 ? <Text style={e.cercaVivo}>+{c.vivo}</Text> : null}
           <Text style={[e.cercaTotal, c.soy_yo && e.cercaTextoYo]}>{c.total}</Text>
         </View>

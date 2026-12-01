@@ -6,6 +6,8 @@
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 import { color, fuente } from "@/tema";
 import { t } from "@/textos";
+import { useNombre } from "@/persona/datos";
+import { Cara } from "@/persona/Persona";
 import { Blobatar } from "@/ui/Blobatar";
 import { Segmento } from "@/ui/Segmento";
 import { Vidrio } from "@/ui/Vidrio";
@@ -19,12 +21,13 @@ type Props = {
 };
 
 export function Fila({ f, orden }: { f: FilaTabla; orden: Orden }) {
+  const nombre = useNombre();
   return (
     <View style={[e.fila, f.soy_yo && e.yo]} testID={f.soy_yo ? "tabla-yo" : undefined}>
       <Text style={[e.puesto, f.soy_yo && e.textoYo]}>{f.puesto}</Text>
-      <Blobatar usuario={f.usuario} semilla={f.semilla} esIa={f.es_ia} tamano={26} />
+      <Cara usuario={f.usuario} semilla={f.semilla} esIa={f.es_ia} tamano={26} />
       <View style={e.nombreCaja}>
-        <Text style={[e.nombre, f.soy_yo && e.textoYo]} numberOfLines={1}>{f.usuario}</Text>
+        <Text style={[e.nombre, f.soy_yo && e.textoYo]} numberOfLines={1}>{nombre(f.usuario)}</Text>
         {f.es_ia ? <View style={e.ia}><Text style={e.iaTexto}>IA</Text></View> : null}
       </View>
       <Text style={[e.jornada, orden === "jornada" && e.cifraFuerte]}>{f.jornada}</Text>
@@ -34,6 +37,7 @@ export function Fila({ f, orden }: { f: FilaTabla; orden: Orden }) {
 }
 
 export function Tabla({ filas, cargando, ambito, alAmbito, orden, alOrden, jornadaCorta }: Props) {
+  const nombre = useNombre();
   const lista = filas ?? [];
   const conPodio = lista.length >= 3;
   const podio = conPodio ? lista.slice(0, 3) : [];
@@ -45,8 +49,8 @@ export function Tabla({ filas, cargando, ambito, alAmbito, orden, alOrden, jorna
     <Vidrio key={f.usuario_id} style={[e.lugar, primero ? e.lugarUno : {}, f.soy_yo ? e.lugarYo : {}]}>
       <View style={[e.medalla, primero && e.medallaUno]}><Text style={e.medallaTexto}>{f.puesto}</Text></View>
       {/* Dentro de una View: un SVG suelto queda por debajo del desenfoque del vidrio en la web. */}
-      <View><Blobatar usuario={f.usuario} semilla={f.semilla} esIa={f.es_ia} tamano={primero ? 50 : 38} /></View>
-      <Text style={e.lugarNombre} numberOfLines={1}>{f.usuario}</Text>
+      <View><Cara usuario={f.usuario} semilla={f.semilla} esIa={f.es_ia} tamano={primero ? 50 : 38} /></View>
+      <Text style={e.lugarNombre} numberOfLines={1}>{nombre(f.usuario)}</Text>
       <Text style={e.lugarCifra}>{cifra(f)}</Text>
     </Vidrio>
   );

@@ -11,6 +11,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path, Rect } from "react-native-svg";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
+import { useNombre } from "@/persona/datos";
+import { Cara } from "@/persona/Persona";
 import { Blobatar } from "@/ui/Blobatar";
 import { Cierre } from "@/ui/Cierre";
 import { Prenda } from "@/ui/Prenda";
@@ -48,6 +50,7 @@ export function FichaPartido({ partido, deporte, max, guardar, alCerrar, inicial
 
 function Cuerpo({ p, deporte, max, guardar, inicial }: { p: Partido; deporte: string; max: number; guardar: Props["guardar"]; inicial?: Pestana }) {
   const ahora = useAhora();
+  const nombre = useNombre();
   const ficha = useFicha(p.partido_id);
   const [pestana, setPestana] = useState<Pestana>(inicial ?? "tuya");
   const seEscribe = abierto(p, ahora);
@@ -156,8 +159,8 @@ function Cuerpo({ p, deporte, max, guardar, inicial }: { p: Partido; deporte: st
                     <View>
                       {otros.map((o, i) => (
                         <View key={o.usuario} style={[e.otro, i > 0 && e.otroLinea]}>
-                          <Blobatar usuario={o.usuario} semilla={o.semilla} esIa={o.es_ia} tamano={24} />
-                          <Text style={e.otroNombre} numberOfLines={1}>{o.usuario}</Text>
+                          <Cara usuario={o.usuario} semilla={o.semilla} esIa={o.es_ia} tamano={24} />
+                          <Text style={e.otroNombre} numberOfLines={1}>{nombre(o.usuario)}</Text>
                           {o.es_ia ? <View style={e.ia}><Text style={e.iaTexto}>IA</Text></View> : null}
                           <View style={{ flex: 1 }} />
                           <Text style={e.otroMarcador}>{o.local}–{o.visitante}</Text>

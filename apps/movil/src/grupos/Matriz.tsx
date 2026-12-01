@@ -7,7 +7,8 @@
 import { type ComponentRef, type ReactNode, useRef } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { color, fuente } from "@/tema";
-import { Blobatar } from "@/ui/Blobatar";
+import { useNombre } from "@/persona/datos";
+import { Cara } from "@/persona/Persona";
 import { Vidrio } from "@/ui/Vidrio";
 
 export type FilaMatriz = { usuario: string; es_ia: boolean; semilla: number | null; soy_yo: boolean; puesto: number; total: number; celdas: ReactNode[] };
@@ -16,12 +17,13 @@ type Props = { columnas: { clave: string; titulo: ReactNode }[]; filas: FilaMatr
 const ALTO = 40;
 
 export function Podio({ filas }: { filas: FilaMatriz[] }) {
+  const nombre = useNombre();
   if (filas.length < 3) return null;
   const lugar = (f: FilaMatriz, primero: boolean) => (
     <Vidrio key={f.usuario} style={[e.lugar, primero ? e.lugarUno : {}, f.soy_yo ? e.lugarYo : {}]}>
       <View style={[e.medalla, primero && e.medallaUno]}><Text style={e.medallaTexto}>{f.puesto}</Text></View>
-      <View><Blobatar usuario={f.usuario} semilla={f.semilla} esIa={f.es_ia} tamano={primero ? 48 : 36} /></View>
-      <Text style={e.lugarNombre} numberOfLines={1}>{f.usuario}</Text>
+      <View><Cara usuario={f.usuario} semilla={f.semilla} esIa={f.es_ia} tamano={primero ? 48 : 36} /></View>
+      <Text style={e.lugarNombre} numberOfLines={1}>{nombre(f.usuario)}</Text>
       <Text style={e.lugarCifra}>{f.total}</Text>
     </Vidrio>
   );
@@ -30,6 +32,7 @@ export function Podio({ filas }: { filas: FilaMatriz[] }) {
 
 export function Matriz({ columnas, filas, rotuloTotal, rotuloGente, ancho = 38, alFinal, altoCab = 26 }: Props) {
   const tira = useRef<ComponentRef<typeof ScrollView>>(null);
+  const nombre = useNombre();
   const fondo = (f: FilaMatriz) => (f.soy_yo ? e.yo : null);
   return (
     <Vidrio style={e.caja}>
@@ -38,8 +41,8 @@ export function Matriz({ columnas, filas, rotuloTotal, rotuloGente, ancho = 38, 
         {filas.map((f) => (
           <View key={f.usuario} style={[e.celdaGente, e.linea, fondo(f), f.soy_yo && e.yoIzq]} testID={f.soy_yo ? "matriz-yo" : undefined}>
             <Text style={[e.puesto, f.soy_yo && e.textoYo]}>{f.puesto}</Text>
-            <Blobatar usuario={f.usuario} semilla={f.semilla} esIa={f.es_ia} tamano={24} />
-            <Text style={[e.nombre, f.soy_yo && e.textoYo]} numberOfLines={1}>{f.usuario}</Text>
+            <Cara usuario={f.usuario} semilla={f.semilla} esIa={f.es_ia} tamano={24} />
+            <Text style={[e.nombre, f.soy_yo && e.textoYo]} numberOfLines={1}>{nombre(f.usuario)}</Text>
             {f.es_ia ? <View style={e.ia}><Text style={e.iaTexto}>IA</Text></View> : null}
           </View>
         ))}

@@ -10,6 +10,7 @@ import { useMemo, useState } from "react";
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
+import { Ambito } from "@/persona/Persona";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { useElegir, useEnPie, useUep } from "@/uep/datos";
@@ -30,7 +31,7 @@ const ERRORES: Record<string, string> = {
 
 export default function UltimoEnPie() {
   const { clave } = useLocalSearchParams<{ clave: string }>();
-  return <Pantalla key={clave} clave={clave} />;
+  return <Ambito liga={clave}><Pantalla key={clave} clave={clave} /></Ambito>;
 }
 
 function Pantalla({ clave }: { clave: string }) {

@@ -14,6 +14,8 @@ import { compartir, useFavorito, useGrupo, useGrupoJornada, useGrupoTabla, useGr
 import { Miembros, TablaJornada, TablaTemporada } from "@/grupos/Interior";
 import { Marca, Sigla } from "@/grupos/Piezas";
 import { BarraJornadas } from "@/liga/BarraJornadas";
+import { Ambito } from "@/persona/Persona";
+import { ReportarGrupo } from "@/persona/ReportarGrupo";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { EnPie } from "@/uep/EnPie";
@@ -60,6 +62,7 @@ function Pantalla({ id }: { id: string }) {
 
   const humanos = g.miembros.filter((m) => !m.es_ia).length;
   return (
+    <Ambito liga={g.liga_clave} grupo={g.id}>
     <View style={e.pantalla}>
       <Luces />
       <ScrollView
@@ -88,6 +91,7 @@ function Pantalla({ id }: { id: string }) {
                 ) : null}
               </View>
             </View>
+            <View style={e.mas}><ReportarGrupo grupo={g.id} nombre={g.nombre} /></View>
             <Pressable onPress={volver} hitSlop={12} style={e.equis} accessibilityRole="button" accessibilityLabel={t.grupos.volver} testID="grupo-cerrar">
               <Svg width={10} height={10} viewBox="0 0 10 10"><Path d="M1 1l8 8M9 1L1 9" stroke={color.tinta2} strokeWidth={2} strokeLinecap="round" /></Svg>
             </Pressable>
@@ -110,6 +114,7 @@ function Pantalla({ id }: { id: string }) {
         </View>
       </ScrollView>
     </View>
+    </Ambito>
   );
 }
 
@@ -124,6 +129,7 @@ const e = StyleSheet.create({
   cabezaPie: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8, marginTop: 5 },
   codigo: { flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 10, height: 28, borderRadius: radio.pildora, backgroundColor: color.velo },
   codigoTexto: { fontFamily: fuente.titulo, fontSize: 13, letterSpacing: 1.5, color: color.tinta },
+  mas: { position: "absolute", top: 6, right: 42 },
   equis: { position: "absolute", top: 9, right: 9, width: 26, height: 26, borderRadius: 13, backgroundColor: color.velo, alignItems: "center", justifyContent: "center" },
   vacio: { fontFamily: fuente.texto, fontSize: 13, color: color.tinta2, textAlign: "center" },
   sinGrupo: { paddingHorizontal: 30, gap: 14 },

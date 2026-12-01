@@ -17,6 +17,7 @@ import { LigaEquipos } from "@/liga/LigaEquipos";
 import { llaveDia, textoDia } from "@/liga/fechas";
 import { FichaPartido } from "@/liga/FichaPartido";
 import { Fila, Tabla } from "@/liga/Tabla";
+import { Ambito as Donde } from "@/persona/Persona";
 import { color, fuente } from "@/tema";
 import { t } from "@/textos";
 import { Luces } from "@/ui/Luces";
@@ -29,7 +30,7 @@ type Pestana = "partidos" | "tabla" | "equipos";
 /** Cada liga arranca limpia: sin la llave, la pestaña y la jornada de una liga se quedaban al abrir otra. */
 export default function Liga() {
   const { clave } = useLocalSearchParams<{ clave: string }>();
-  return <Pantalla key={clave} clave={clave} />;
+  return <Donde liga={clave}><Pantalla key={clave} clave={clave} /></Donde>;
 }
 
 function Pantalla({ clave }: { clave: string }) {

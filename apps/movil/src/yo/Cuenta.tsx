@@ -7,6 +7,7 @@ import { useState } from "react";
 import { Platform, Share, StyleSheet, Text, TextInput, View } from "react-native";
 import { textoDia } from "@/liga/fechas";
 import { useSesion } from "@/sesion/Sesion";
+import { Bloqueados, MisReportes } from "@/persona/EnCuenta";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { Boton } from "@/ui/Boton";
@@ -81,6 +82,8 @@ export function Cuenta({ y, alSalir }: { y: Yo; alSalir: () => void }) {
         <Text style={e.tenue}>{t.yo.paisFijo}</Text>
       </Vidrio>
       {aviso ? <Text style={e.error} accessibilityLiveRegion="polite" testID="cuenta-aviso">{aviso}</Text> : null}
+      <Bloqueados />
+      <MisReportes />
       <Boton papel="claro" texto={descarga === "en_curso" ? t.yo.descargando : descarga === "lista" ? t.yo.datosCopiados : t.yo.descargar} ocupado={descarga === "en_curso"} alPulsar={() => void descargar()} testID="cuenta-descargar" />
       <Boton papel="claro" texto={t.acceso.salir} alPulsar={alSalir} testID="salir" />
       {y.cuenta?.borrado_el ? null : confirma ? (
