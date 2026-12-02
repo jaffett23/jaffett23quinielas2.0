@@ -17,7 +17,7 @@ import { EnVivo } from "./EnVivo";
 import { textoHora } from "./fechas";
 import { useMarcador } from "./usoMarcador";
 
-type Props = { partido: Partido; deporte: string; max: number; guardar: (v: { partido: number; local: number; visitante: number }) => void; alAbrir: () => void };
+type Props = { partido: Partido; deporte: string; max: number; porConfirmar?: boolean; guardar: (v: { partido: number; local: number; visitante: number }) => void; alAbrir: () => void };
 
 /** Los puntos de un partido con marcador: los definitivos si ya se calificó; si no, los que llevas ahora. */
 export function puntosDe(p: Partido): number | null {
@@ -26,7 +26,7 @@ export function puntosDe(p: Partido): number | null {
   return calificar(p.goles_local, p.goles_visitante, p.mi_local, p.mi_visitante, p.penales).total;
 }
 
-export function CeldaPartido({ partido: p, deporte, max, guardar, alAbrir }: Props) {
+export function CeldaPartido({ partido: p, deporte, max, porConfirmar, guardar, alAbrir }: Props) {
   const ahora = useAhora();
   const seEscribe = abierto(p, ahora);
   const m = useMarcador(p, max, guardar);
@@ -61,7 +61,8 @@ export function CeldaPartido({ partido: p, deporte, max, guardar, alAbrir }: Pro
         <Pressable style={e.pie} onPress={alAbrir} accessibilityRole="button" accessibilityLabel={t.liga.verFicha}>
           {vivo ? <EnVivo minuto={p.minuto} />
             : final ? <Text style={e.detalle} numberOfLines={1}>{mio}</Text>
-            : <Text style={e.detalle} numberOfLines={1}>{p.estatus === "cancelado" ? t.liga.cancelado : p.estatus === "pospuesto" ? t.liga.pospuesto : textoHora(p.inicia_en)}</Text>}
+            : <Text style={e.detalle} numberOfLines={1}>{p.estatus === "cancelado" ? t.liga.cancelado : p.estatus === "pospuesto" ? t.liga.pospuesto : porConfirmar ? t.liga.horaPorConfirmar : textoHora(p.inicia_en)}</Text>}
+          {p.fuera && !vivo ? <View style={e.fuera}><Text style={e.fueraTexto}>{p.fuera === "adelantado" ? t.liga.adelantado : t.liga.aplazado}</Text></View> : null}
           {vivo ? <Text style={e.detalle} numberOfLines={1}>{mio}</Text> : final && pts != null ? <Puntos puntos={pts} /> : null}
         </Pressable>
       </Vidrio>
@@ -75,6 +76,8 @@ const e = StyleSheet.create({
   equipo: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 6 },
   nombre: { flexDirection: "row", alignItems: "center", gap: 6, flex: 1, minWidth: 0, minHeight: 30 },
   abrev: { fontFamily: fuente.textoNegro, fontSize: 13, color: color.tinta },
+  fuera: { paddingHorizontal: 6, paddingVertical: 1, borderRadius: 999, backgroundColor: "#EEF9C8" },
+  fueraTexto: { fontFamily: fuente.textoNegro, fontSize: 9.5, color: color.limaTinta, textTransform: "uppercase", letterSpacing: 0.4 },
   pie: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 6, minHeight: 19 },
   detalle: { fontFamily: fuente.texto, fontSize: 11, color: color.tinta2, fontVariant: ["tabular-nums"] },
 });

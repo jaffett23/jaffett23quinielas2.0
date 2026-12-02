@@ -37,6 +37,7 @@ export const en: Textos = {
     volver: "Back",
   },
   home: {
+    cierraEn: "Closes in", adelantado: "moved up", adelantados: "moved up", aplazado: "postponed", aplazados: "postponed", 
     quinielas: "Pick'em",
     ultimoEnPie: "Survivor",
     fantasy: "Fantasy",
@@ -55,6 +56,7 @@ export const en: Textos = {
     yaJuegas: "You already play every league.",
   },
   liga: {
+    horaPorConfirmar: "Time TBC", adelantado: "Moved up", aplazado: "Postponed", 
     volver: "Back to Home",
     partidos: "Matches",
     tabla: "Standings",
@@ -216,6 +218,7 @@ export const en: Textos = {
     resumen: "Pronos's recap", sinPartidos: "This round has no matches yet.", sinLigas: "Add a league to challenge Pronos.",
   },
   yo: {
+    version: { titulo: "App version", desarrollo: "development", integrada: "built-in", act: "upd.", fallo: "The last update failed to start and the previous one was restored:", alDia: "You have the latest.", buscar: "Check for update", aplicar: "Restart and apply", enviar: "Send diagnostics", enviado: "Diagnostics sent. Thanks." },
     resumen: "Summary", ajustes: "Settings", chispas: "Chispas", desde: "Playing since",
     puntos: "Season points", mejorPuesto: "Best rank in your country", exactos: "Exact scores", duelo: "Duel with Pronos",
     sinPuesto: "No rank yet", en: "in", de: "of", porLiga: "By league", pts: "pts", sinPuntos: "No points yet",

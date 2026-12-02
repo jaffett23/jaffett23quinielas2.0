@@ -9,6 +9,7 @@ export type LigaHome = {
   puntos: number | null; puesto: number | null;
   uep_vidas: number | null; uep_vidas_compradas: number; uep_en_pie: number; uep_jugadores: number; uep_puesto: number | null;
   uep_equipo: string | null; uep_color1: string | null; uep_color2: string | null; uep_patron: string | null; uep_cierra_en: string | null;
+  aparte_partidos: number | null; aparte_cierra_en: string | null; aparte_jornada: string | null; aparte_tipo: "adelantado" | "aplazado" | null;
 };
 
 export type Urgente = {

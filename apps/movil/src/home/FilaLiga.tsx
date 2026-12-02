@@ -14,14 +14,25 @@ const ordinal = (n: number | null) => (n ? `${n}.º` : "—");
 
 export function FilaQuiniela({ liga, alTocar }: { liga: LigaHome; alTocar: () => void }) {
   const ahora = useAhora();
-  const detalle = [liga.jornada ?? t.home.sinJornada, liga.cierra_en ? restante(new Date(liga.cierra_en).getTime() - ahora) : null].filter(Boolean).join(" · ");
+  // «Cierra en» va en lima (pedido el 2 de diciembre): en gris se perdía.
+  const cierra = liga.cierra_en ? restante(new Date(liga.cierra_en).getTime() - ahora) : null;
+  // Los adelantados y aplazados de otra jornada que cierran pronto van aparte (033, A1).
+  const aparte = liga.aparte_partidos && liga.aparte_cierra_en
+    ? `${liga.aparte_partidos} ${liga.aparte_tipo === "aplazado" ? (liga.aparte_partidos === 1 ? t.home.aplazado : t.home.aplazados) : (liga.aparte_partidos === 1 ? t.home.adelantado : t.home.adelantados)} · ${restante(new Date(liga.aparte_cierra_en).getTime() - ahora)}`
+    : null;
   return (
     <Pressable onPress={alTocar} accessibilityRole="button" testID={`liga-${liga.clave}`}>
       <Vidrio style={e.fila}>
         <Aro hechos={liga.llenos} total={liga.partidos} />
         <View style={e.medio}>
           <Text style={e.nombre} numberOfLines={1}>{liga.nombre}</Text>
-          <Text style={e.detalle} numberOfLines={1}>{detalle}</Text>
+          <Text style={e.detalle} numberOfLines={1}>{liga.jornada ?? t.home.sinJornada}</Text>
+          {cierra || aparte ? (
+            <View style={e.chips}>
+              {cierra ? <View style={e.chip}><Text style={e.chipTexto} numberOfLines={1}>{t.home.cierraEn} {cierra}</Text></View> : null}
+              {aparte ? <View style={[e.chip, e.chipAparte]} testID={`aparte-${liga.clave}`}><Text style={e.chipTexto} numberOfLines={1}>{aparte}</Text></View> : null}
+            </View>
+          ) : null}
         </View>
         <View style={e.derecha}>
           <Text style={e.puntos}>{liga.puntos ?? 0}</Text>
@@ -69,6 +80,10 @@ const e = StyleSheet.create({
   puntos: { fontFamily: fuente.titulo, fontSize: 19, color: color.tinta, fontVariant: ["tabular-nums"] },
   puesto: { fontFamily: fuente.texto, fontSize: 11, color: color.tinta2 },
   corazones: { marginTop: 6 },
+  chips: { flexDirection: "row", flexWrap: "wrap", gap: 5, marginTop: 5 },
+  chip: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: radio.pildora, backgroundColor: color.lima },
+  chipAparte: { backgroundColor: "#EEF9C8" },
+  chipTexto: { fontFamily: fuente.textoNegro, fontSize: 11, color: color.limaTinta, fontVariant: ["tabular-nums"] },
   elegido: { flexDirection: "row", alignItems: "center", gap: 6, paddingVertical: 4, paddingLeft: 5, paddingRight: 10, borderRadius: radio.pildora, backgroundColor: "rgba(255,255,255,0.85)", borderWidth: 1, borderColor: color.linea },
   elegidoTexto: { fontFamily: fuente.textoNegro, fontSize: 12.5, color: color.tinta },
 });

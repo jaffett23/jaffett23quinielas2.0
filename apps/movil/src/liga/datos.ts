@@ -15,6 +15,8 @@ export type Partido = {
   local: string; local_nombre: string; local_color1: string | null; local_color2: string | null; local_patron: string | null;
   visitante: string; visitante_nombre: string; visitante_color1: string | null; visitante_color2: string | null; visitante_patron: string | null;
   mi_local: number | null; mi_visitante: number | null; puntos: number | null;
+  /** 033: jugado lejos de su jornada, y si la hora la fijó la segunda fuente o el panel. */
+  fuera: "adelantado" | "aplazado" | null; hora_fijada: boolean;
 };
 export type LadoFicha = { puesto: number | null; g: number; e: number; p: number; forma: string };
 export type OtroPronostico = { usuario: string; es_ia: boolean; semilla: number | null; local: number; visitante: number; puntos: number | null };

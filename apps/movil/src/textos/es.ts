@@ -36,6 +36,7 @@ export const es = {
     volver: "Volver",
   },
   home: {
+    cierraEn: "Cierra en", adelantado: "adelantado", adelantados: "adelantados", aplazado: "aplazado", aplazados: "aplazados", 
     quinielas: "Quinielas",
     ultimoEnPie: "Último en pie",
     fantasy: "Fantasy",
@@ -54,6 +55,7 @@ export const es = {
     yaJuegas: "Ya juegas todas las ligas.",
   },
   liga: {
+    horaPorConfirmar: "Hora por confirmar", adelantado: "Adelantado", aplazado: "Aplazado", 
     volver: "Volver a Home",
     partidos: "Partidos",
     tabla: "Tabla",
@@ -215,6 +217,7 @@ export const es = {
     resumen: "El resumen de Pronos", sinPartidos: "Esta jornada aún no tiene partidos.", sinLigas: "Agrega una liga para retar a Pronos.",
   },
   yo: {
+    version: { titulo: "Versión de la app", desarrollo: "desarrollo", integrada: "integrada", act: "act.", fallo: "La última actualización falló al arrancar y se volvió a la anterior:", alDia: "Ya tienes la última.", buscar: "Buscar actualización", aplicar: "Reiniciar y aplicar", enviar: "Enviar diagnóstico", enviado: "Diagnóstico enviado. Gracias." },
     resumen: "Resumen", ajustes: "Ajustes", chispas: "Chispas", desde: "Juega desde",
     puntos: "Puntos de la temporada", mejorPuesto: "Mejor puesto en tu país", exactos: "Marcadores exactos", duelo: "Duelo con Pronos",
     sinPuesto: "Sin puesto todavía", en: "en", de: "de", porLiga: "Por liga", pts: "pts", sinPuntos: "Sin puntos todavía",

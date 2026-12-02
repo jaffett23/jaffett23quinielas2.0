@@ -21,6 +21,7 @@ import { Ambito as Donde } from "@/persona/Persona";
 import { color, fuente } from "@/tema";
 import { t } from "@/textos";
 import { Luces } from "@/ui/Luces";
+import { horasPorConfirmar } from "@jaffett23/reglas";
 import { useAhora } from "@/ui/reloj";
 import { Segmento } from "@/ui/Segmento";
 import { Vidrio } from "@/ui/Vidrio";
@@ -52,6 +53,8 @@ function Pantalla({ clave }: { clave: string }) {
   const guardado = useGuardar(jornadaId);
 
   const partidos = useMemo(() => jornada.data ?? [], [jornada.data]);
+  // La hora provisional del proveedor, a la vista (pedido el 2 de diciembre).
+  const porConfirmar = useMemo(() => horasPorConfirmar(partidos, ahora), [partidos, ahora]);
   const cuentan = partidos.filter((p) => p.estatus !== "cancelado");
   const llenos = cuentan.filter((p) => p.mi_local != null).length;
   const siguiente = partidos.find((p) => abierto(p, ahora) && p.mi_local == null);
@@ -104,7 +107,7 @@ function Pantalla({ clave }: { clave: string }) {
                 <Text style={e.rotuloDia}>{d.rotulo}</Text>
                 {parejas(d.partidos).map((par) => (
                   <View key={par[0].partido_id} style={e.par}>
-                    {par.map((p) => <CeldaPartido key={p.partido_id} partido={p} deporte={liga.data!.deporte} max={liga.data!.marcador_max} guardar={guardar} alAbrir={() => setFichaId(p.partido_id)} />)}
+                    {par.map((p) => <CeldaPartido key={p.partido_id} partido={p} deporte={liga.data!.deporte} max={liga.data!.marcador_max} porConfirmar={porConfirmar.has(p.partido_id)} guardar={guardar} alAbrir={() => setFichaId(p.partido_id)} />)}
                     {par.length === 1 ? <View style={{ flex: 1 }} /> : null}
                   </View>
                 ))}

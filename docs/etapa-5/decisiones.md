@@ -101,3 +101,27 @@ Revisado en el iPhone. Braulio pidió:
   en el artefacto (72.5 de 108). En Android, el marco va en el borde de la zona visible de 72 dp;
   en los teléfonos que recortan en círculo, sus esquinas se pierden, como mostraba el artefacto.
   Es nativo: llega con la próxima compilación.
+
+## La ingesta atorada, horas con segunda fuente y adelantados (2 de diciembre de 2026)
+
+- **La Liga MX no se actualizaba desde el 30 de noviembre** (032): una jornada vieja y vacía chocaba
+  con el número provisional de los cuartos. Se borró, y la ingesta limpia sola esos restos.
+- **Segunda fuente de horarios** (033, `packages/ingesta/src/cotejo.ts`): en cada pasada completa se
+  cotejan con ESPN los partidos de los próximos 14 días (Liga MX, LaLiga, Premier, Serie A y
+  Champions). Con un solo candidato claro, hora confirmada y 10 minutos o más de diferencia, se
+  corrige, se fija y se anota (`horas_corregidas`, franja de Salud). Si después API-Sports cambia la
+  hora que mandaba, la ingesta le vuelve a hacer caso. El panel puede corregir o soltar una hora
+  (`admin_corregir_hora`, `admin_soltar_hora`; falta la pantalla). La primera corrida corrigió 12:
+  las dos vueltas de semifinales (sábado 21:00 y domingo 20:07) y los 10 de la Jornada 16 de LaLiga.
+- **A1, adelantados y aplazados**: a más de 4 días de la mediana de su jornada
+  (`partidos.fuera_de_ventana`). Se quedan en su jornada oficial y ahí cuentan, pero no la vuelven
+  «en curso»; en el Inicio van aparte con su cierre (chip lima claro) y en la liga con «Adelantado» o
+  «Aplazado». LaLiga volvió a la Jornada 15.
+- **B, «Hora por confirmar»** (`@jaffett23/reglas` › `horasPorConfirmar`): 3 o más partidos de la
+  jornada a la misma hora exacta, a más de 7 días y sin hora fijada.
+- **«Cierra en» en lima** en el Inicio, y la jornada elegida en lima.
+- **La versión en Yo › Ajustes** (`src/ui/VersionApp.tsx`): el canal y la actualización que corre,
+  el motivo si la última falló al arrancar, «Buscar actualización» y «Enviar diagnóstico»
+  (`diagnosticos_app`, 034).
+- **OTA**: la primera actualización se publicó con `eas-cli` 16 y el iPhone la marcó como fallida;
+  con `eas-cli` 28 se baja sin fallos. Publicar siempre con la versión actual de `eas-cli`.

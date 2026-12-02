@@ -18,6 +18,7 @@ import { useSesion } from "@/sesion/Sesion";
 import { Amigos } from "@/amigos/Amigos";
 import { usePendientesSociales } from "@/amigos/datos";
 import { EstadoPermiso } from "@/avisos/Avisos";
+import { VersionApp } from "@/ui/VersionApp";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { BlobatarGrande } from "@/ui/BlobatarGrande";
@@ -151,6 +152,9 @@ function Ajustes({ y, alSalir }: { y: DatosYo; alSalir: () => void }) {
 
       <Text style={e.rotulo}>{t.yo.cuenta}</Text>
       <Cuenta y={y} alSalir={alSalir} />
+
+      <Text style={e.rotulo}>{t.yo.version.titulo}</Text>
+      <VersionApp />
     </View>
   );
 }
