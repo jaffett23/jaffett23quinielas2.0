@@ -78,3 +78,26 @@ Construido:
 Probado en la web con `?arranque=1`, cuadro por cuadro. Sin sesión, el 23 de la capa se cruza menos
 de 200 ms con la caída del logo de la pantalla de entrar (lo que el artefacto ya advertía).
 Por ver en los teléfonos: que el relevo no salte de tamaño en Android 12+.
+
+## Ajustes tras la primera compilación con todo (2 de diciembre de 2026)
+
+Revisado en el iPhone. Braulio pidió:
+- **Barra**: el sello más abajo, el círculo más chico y el 23 más grande, casi al borde. Ahora es
+  un círculo de 56 con el 23 dibujado (el trazo del logo, no texto) a 40 de ancho, que sobresale
+  16 del vidrio y queda a 3 de «Inicio».
+- **Portadas de la casa en blanco** en la hoja de la imagen: en el iPhone, las casillas medidas
+  en porcentaje con `aspectRatio` dentro de la hoja quedaban en cero. Se miden en números con
+  `onLayout`.
+- **Arranque** (artefacto `32-arranque-e-icono.html`): **C1**, el 23 cae desde arriba, se aplasta,
+  rebota y se asienta, en la primera apertura, con sesión y sin ella, en **2.5 s**. Con sesión sube
+  encogiéndose; sin sesión viaja al centro de su espacio en la pantalla de entrar, al tamaño de la
+  pelota, y ahí sigue (`senalArranque.ts`): un solo 23, nunca dos. La imagen del sistema pasa a
+  blanco liso (`assets/arranque.png`, transparente): eso es nativo y llega con la próxima
+  compilación; hasta entonces el 23 que pinta el sistema desaparece y entra cayendo.
+- **Sin sesión**: **S1, pelota libre**. `Logo23.tsx` ya no es la gelatina: el 23 bota de pared a
+  pared y de techo a piso en la franja de arriba de la pantalla de entrar (y de completar el
+  perfil), con gravedad y aplastón al tocar el piso. Quieto con «reducir movimiento».
+- **Icono**: **I3**, fondo blanco, marco rosa en la orilla y el 23 magenta un 25 % más grande que
+  en el artefacto (72.5 de 108). En Android, el marco va en el borde de la zona visible de 72 dp;
+  en los teléfonos que recortan en círculo, sus esquinas se pierden, como mostraba el artefacto.
+  Es nativo: llega con la próxima compilación.

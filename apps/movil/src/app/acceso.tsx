@@ -14,6 +14,7 @@ import Animated, { FadeInDown, useAnimatedStyle, useReducedMotion, useSharedValu
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
 import { Logo23, TIEMPOS_LOGO } from "@/marca/Logo23";
+import { useArranqueTerminado } from "@/marca/senalArranque";
 import { cambiarContrasena, confirmarCodigo, crearPerfil, entrar, entrarCon, hoyLocal, recuperar, reenviarCodigo, registrar } from "@/sesion/acciones";
 import { useSesion } from "@/sesion/Sesion";
 import { asentar, color, fuente, radio } from "@/tema";
@@ -58,9 +59,10 @@ export default function Acceso() {
   const [avisos, setAvisos] = useState(true);
   const [codigo, setCodigo] = useState("");
 
-  // El panel sube cuando el logo ya está arriba.
+  // El panel sube cuando el arranque ya dejó al 23 botando arriba.
+  const arranqueListo = useArranqueTerminado();
   const sube = useSharedValue(quieto ? 1 : 0);
-  useEffect(() => { if (!quieto) sube.value = withDelay(TIEMPOS_LOGO.aparece, withSpring(1, asentar)); }, [quieto, sube]);
+  useEffect(() => { if (!quieto && arranqueListo) sube.value = withDelay(TIEMPOS_LOGO.aparece, withSpring(1, asentar)); }, [quieto, arranqueListo, sube]);
   const estiloPanel = useAnimatedStyle(() => ({ opacity: Math.min(1, sube.value * 1.4), transform: [{ translateY: (1 - sube.value) * 40 }] }));
 
   if (estado === "listo") return <Redirect href="/" />;

@@ -35,8 +35,8 @@ export default function Raiz() {
   );
 }
 
-/** El arranque se va cuando hay fuentes y la app ya sabe si hay sesión (con o sin ella). */
+/** Adónde va el arranque: al Inicio con sesión; a la pantalla de entrar (o a completar el perfil) sin ella. */
 function Relevo({ fuentes }: { fuentes: boolean }) {
   const { estado } = useSesion();
-  return <Arranque listo={fuentes && estado !== "cargando"} />;
+  return <Arranque destino={!fuentes || estado === "cargando" ? null : estado === "listo" ? "inicio" : "entrar"} />;
 }

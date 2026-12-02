@@ -1,117 +1,133 @@
 /**
- * JAFFETT23 · La pantalla de arranque · variante A, «El 23 que rebota»
- * (docs/etapa-5/31-pantalla-de-arranque.html, decidida el 2 de diciembre de 2026)
+ * JAFFETT23 · La pantalla de arranque · C1, «Cae desde arriba»
+ * (docs/etapa-5/32-arranque-e-icono.html, decidida el 2 de diciembre de 2026;
+ *  sustituye a la variante A del artefacto 31)
  * ---------------------------------------------------------------------------
  * Arrancar tiene dos tiempos:
- *   1. El sistema pinta su imagen fija (app.json › expo-splash-screen): el 23 magenta
- *      de 132 de ancho al centro, sobre blanco. No se anima.
- *   2. Esta capa la sustituye en el mismo lugar y al mismo tamaño, así que el relevo
- *      no se nota. Cuando la app tiene las fuentes y sabe si hay sesión, el 23 hace la
- *      gelatina del logo (se aplasta, rebota) y sube encogiéndose mientras la capa se
- *      desvanece y aparece lo de debajo.
- * Si tarda, el 23 late (crece un 6 % y vuelve) hasta 8 segundos; pasado eso, la app
- * abre de todos modos. Con «reducir movimiento», un fundido de 300 ms.
- * Solo en el arranque en frío: la capa vive en la raíz y se desmonta al terminar, así
- * que al volver de segundo plano no sale. En la web no sale (no hay imagen del sistema),
- * salvo con ?arranque=1 para revisarla.
+ *   1. El sistema pinta su imagen fija (app.json › expo-splash-screen): blanco liso.
+ *   2. Esta capa, también blanca, toma el relevo: el 23 entra cayendo desde arriba, se
+ *      aplasta, rebota, se asienta y se va. Dura 2.5 s, en la primera apertura, con
+ *      sesión y sin ella:
+ *        · con sesión, sube encogiéndose y la capa se desvanece sobre el Inicio;
+ *        · sin sesión, viaja al centro de su espacio en la pantalla de entrar, al tamaño
+ *          de la pelota (`zonaLogo`), y ahí la pelota sigue botando: es el mismo 23.
+ * Si a los 2.5 s la app todavía no sabe si hay sesión, el 23 late hasta que lo sabe,
+ * con un techo de 8 s. Con «reducir movimiento», el 23 aparece quieto y la capa se
+ * desvanece en 300 ms. Solo en el arranque en frío (la capa vive en la raíz y se
+ * desmonta al terminar). En la web no sale, salvo con ?arranque=1 para revisarla.
  */
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect, useRef, useState } from "react";
-import { Platform, StyleSheet, View } from "react-native";
-import Animated, { cancelAnimation, Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withTiming } from "react-native-reanimated";
+import { Platform, StyleSheet, useWindowDimensions, View } from "react-native";
+import Animated, { cancelAnimation, Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withTiming, type WithTimingConfig } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
-import { MAGENTA } from "./Logo23";
+import { MAGENTA, zonaLogo } from "./Logo23";
+import { marcarArranqueTerminado } from "./senalArranque";
 import { VEINTITRES_MARCO, VEINTITRES_PROPORCION, VEINTITRES_TRAZO } from "./veintitres";
 
-// El sistema la quita cuando esta capa ya está pintada encima (ver `alPintar`).
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
-/** El ancho del 23 en la imagen del sistema: el `imageWidth` de app.json. Si cambia uno, cambia el otro. */
-export const ANCHO_ARRANQUE = 132;
-const ALTO = ANCHO_ARRANQUE / VEINTITRES_PROPORCION;
-/** Cuánto puede esperar el 23 latiendo antes de abrir de todos modos. */
+const ANCHO = 132;
+const ALTO = ANCHO / VEINTITRES_PROPORCION;
 const TECHO_MS = 8000;
-/** El gesto: aplastón, rebote, toque y reposo; luego la salida. */
-const GESTO = { aplasta: 120, sube: 170, toca: 150, reposa: 140, sale: 450 } as const;
-const TOTAL = GESTO.aplasta + GESTO.sube + GESTO.toca + GESTO.reposa + GESTO.sale;
+/** Los tiempos de la caída. Suman 2.5 s con la salida. */
+const T = { cae: 650, aplasta: 110, rebota: 260, recae: 220, toca: 100, asienta: 160, reposa: 120, quieto: 280, sale: 600 } as const;
+const ANTES_DE_SALIR = T.cae + T.aplasta + T.rebota + T.recae + T.toca + T.asienta + T.reposa + T.quieto;
 
 const enWeb = Platform.OS === "web";
 const verEnWeb = () => enWeb && typeof location !== "undefined" && new URLSearchParams(location.search).has("arranque");
 
-export function Arranque({ listo }: { listo: boolean }) {
+/** `destino`: null mientras no se sabe si hay sesión. */
+export function Arranque({ destino }: { destino: "inicio" | "entrar" | null }) {
   const [visible, setVisible] = useState(() => !enWeb || verEnWeb());
+  const [listoParaSalir, setListoParaSalir] = useState(false);
   const [techo, setTecho] = useState(false);
   const quieto = useReducedMotion();
+  const pantalla = useWindowDimensions();
+  const margen = useSafeAreaInsets();
   const salio = useRef(false);
 
   const velo = useSharedValue(1);
+  const y = useSharedValue(quieto ? 0 : -(pantalla.height / 2 + ALTO));
+  const ancha = useSharedValue(quieto ? 1 : 0.9);
+  const alta = useSharedValue(quieto ? 1 : 1.15);
   const late = useSharedValue(1);
-  const ancha = useSharedValue(1);
-  const alta = useSharedValue(1);
-  const salto = useSharedValue(0);
-  const sube = useSharedValue(0);
-  const talla = useSharedValue(1);
+  const sale = useSharedValue(0);
   const opaco = useSharedValue(1);
 
-  // En la web la imagen del sistema no existe: se suelta de una vez.
-  useEffect(() => { if (!visible) void SplashScreen.hideAsync().catch(() => undefined); }, [visible]);
-
-  // Si tarda, late; si tarda de más, abre igual.
   useEffect(() => {
-    if (!visible || quieto) return;
-    const empieza = setTimeout(() => {
-      late.value = withRepeat(withSequence(withTiming(1.06, { duration: 420, easing: Easing.inOut(Easing.ease) }), withTiming(1, { duration: 480, easing: Easing.inOut(Easing.ease) })), -1);
-    }, 350);
+    if (visible) return;
+    void SplashScreen.hideAsync().catch(() => undefined);
+    marcarArranqueTerminado();
+  }, [visible]);
+
+  // La caída, en cuanto la capa está montada. Se pinta encima de la imagen del sistema.
+  useEffect(() => {
+    if (!visible) return;
     const corta = setTimeout(() => setTecho(true), TECHO_MS);
-    return () => { clearTimeout(empieza); clearTimeout(corta); };
-  }, [visible, quieto, late]);
+    if (quieto) { setListoParaSalir(true); return () => clearTimeout(corta); }
+    const c = (v: number, ms: number, e: NonNullable<WithTimingConfig["easing"]> = Easing.bezier(0.3, 0.7, 0.4, 1)) => withTiming(v, { duration: ms, easing: e });
+    const gravedad = Easing.bezier(0.55, 0, 1, 0.45);
+    y.value = withSequence(c(0, T.cae, gravedad), c(0, T.aplasta), c(-50, T.rebota, Easing.out(Easing.quad)), c(0, T.recae, Easing.in(Easing.quad)), c(0, T.toca), c(0, T.asienta), c(0, T.reposa));
+    ancha.value = withSequence(c(0.92, T.cae), c(1.28, T.aplasta), c(0.9, T.rebota), c(0.95, T.recae), c(1.12, T.toca), c(0.97, T.asienta), c(1, T.reposa));
+    alta.value = withSequence(c(1.12, T.cae), c(0.68, T.aplasta), c(1.14, T.rebota), c(1.08, T.recae), c(0.88, T.toca), c(1.04, T.asienta), c(1, T.reposa));
+    const lista = setTimeout(() => setListoParaSalir(true), ANTES_DE_SALIR);
+    return () => { clearTimeout(lista); clearTimeout(corta); };
+  }, [visible, quieto, y, ancha, alta]);
 
+  // Si al terminar la caída aún no se sabe adónde va, late.
   useEffect(() => {
-    if (!visible || salio.current || !(listo || techo)) return;
+    if (!visible || quieto || !listoParaSalir || destino) return;
+    late.value = withRepeat(withSequence(withTiming(1.06, { duration: 420, easing: Easing.inOut(Easing.ease) }), withTiming(1, { duration: 480, easing: Easing.inOut(Easing.ease) })), -1);
+  }, [visible, quieto, listoParaSalir, destino, late]);
+
+  // La salida: con sesión sube y se va; sin sesión se vuelve la pelota de la pantalla de entrar.
+  const zona = zonaLogo(pantalla, margen.top);
+  useEffect(() => {
+    const va = destino ?? (techo ? "inicio" : null);
+    if (!visible || salio.current || !listoParaSalir || !va) return;
     salio.current = true;
     cancelAnimation(late);
     late.value = withTiming(1, { duration: 120 });
-    if (quieto) {
-      velo.value = withTiming(0, { duration: 300 });
-      const fin = setTimeout(() => setVisible(false), 320);
-      return () => clearTimeout(fin);
+    const dura = quieto ? 300 : T.sale;
+    const curva = { duration: dura, easing: Easing.bezier(0.5, 0, 0.2, 1) };
+    velo.value = withTiming(0, { duration: dura, easing: Easing.linear });
+    if (!quieto) {
+      sale.value = withTiming(1, curva);
+      if (va === "inicio") opaco.value = withTiming(0, curva);
     }
-    const t = (v: number, ms: number) => withTiming(v, { duration: ms, easing: Easing.bezier(0.3, 0.7, 0.4, 1) });
-    const salida = { duration: GESTO.sale, easing: Easing.bezier(0.5, 0, 0.2, 1) };
-    ancha.value = withSequence(t(1.28, GESTO.aplasta), t(0.9, GESTO.sube), t(1.1, GESTO.toca), t(1, GESTO.reposa));
-    alta.value = withSequence(t(0.68, GESTO.aplasta), t(1.12, GESTO.sube), t(0.9, GESTO.toca), t(1, GESTO.reposa));
-    salto.value = withSequence(t(0, GESTO.aplasta), t(-34, GESTO.sube), t(0, GESTO.toca), t(0, GESTO.reposa));
-    const antes = GESTO.aplasta + GESTO.sube + GESTO.toca + GESTO.reposa;
-    const sale = setTimeout(() => {
-      sube.value = withTiming(-150, salida);
-      talla.value = withTiming(0.4, salida);
-      opaco.value = withTiming(0, salida);
-      velo.value = withTiming(0, { duration: GESTO.sale, easing: Easing.linear });
-    }, antes);
-    const fin = setTimeout(() => setVisible(false), TOTAL + 40);
-    return () => { clearTimeout(sale); clearTimeout(fin); };
-  }, [visible, listo, techo, quieto, late, velo, ancha, alta, salto, sube, talla, opaco]);
+    const fin = setTimeout(() => setVisible(false), dura + 30);
+    return () => clearTimeout(fin);
+  }, [visible, listoParaSalir, destino, techo, quieto, late, velo, sale, opaco]);
 
+  // Adónde viaja el 23 al salir.
+  const haciaY = destino === "entrar" ? zona.centroY - pantalla.height / 2 : -190;
+  const haciaTalla = destino === "entrar" ? zona.ancho / ANCHO : 0.4;
   const estiloVelo = useAnimatedStyle(() => ({ opacity: velo.value }));
-  const estiloFuera = useAnimatedStyle(() => ({ opacity: opaco.value, transform: [{ translateY: sube.value }, { scale: talla.value * late.value }] }));
-  const estiloGesto = useAnimatedStyle(() => ({ transform: [{ translateY: salto.value }, { scaleX: ancha.value }, { scaleY: alta.value }] }));
+  const estiloSale = useAnimatedStyle(() => ({
+    opacity: opaco.value,
+    transform: [{ translateY: sale.value * haciaY }, { scale: (1 + (haciaTalla - 1) * sale.value) * late.value }],
+  }));
+  const estiloCae = useAnimatedStyle(() => ({ transform: [{ translateY: y.value }, { scaleX: ancha.value }, { scaleY: alta.value }] }));
 
   if (!visible) return null;
   return (
-    <Animated.View style={[StyleSheet.absoluteFill, e.capa, estiloVelo]} pointerEvents={listo ? "none" : "auto"}
-      onLayout={() => void SplashScreen.hideAsync().catch(() => undefined)} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" testID="arranque">
+    <View style={StyleSheet.absoluteFill} pointerEvents={destino ? "none" : "auto"} testID="arranque"
+      onLayout={() => void SplashScreen.hideAsync().catch(() => undefined)} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <Animated.View style={[StyleSheet.absoluteFill, e.fondo, estiloVelo]} />
       <View style={e.centro}>
-        <Animated.View style={estiloFuera}>
-          <Animated.View style={[{ width: ANCHO_ARRANQUE, height: ALTO, transformOrigin: "50% 100%" }, estiloGesto]}>
-            <Svg width={ANCHO_ARRANQUE} height={ALTO} viewBox={VEINTITRES_MARCO}><Path d={VEINTITRES_TRAZO} fill={MAGENTA} /></Svg>
+        <Animated.View style={estiloSale}>
+          <Animated.View style={[{ width: ANCHO, height: ALTO, transformOrigin: "50% 100%" }, estiloCae]}>
+            <Svg width={ANCHO} height={ALTO} viewBox={VEINTITRES_MARCO}><Path d={VEINTITRES_TRAZO} fill={MAGENTA} /></Svg>
           </Animated.View>
         </Animated.View>
       </View>
-    </Animated.View>
+    </View>
   );
 }
 
 const e = StyleSheet.create({
-  capa: { backgroundColor: "#FFFFFF", zIndex: 1000, elevation: 1000 },
-  centro: { flex: 1, alignItems: "center", justifyContent: "center" },
+  fondo: { backgroundColor: "#FFFFFF" },
+  centro: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, alignItems: "center", justifyContent: "center" },
 });
