@@ -125,3 +125,15 @@ Revisado en el iPhone. Braulio pidió:
   (`diagnosticos_app`, 034).
 - **OTA**: la primera actualización se publicó con `eas-cli` 16 y el iPhone la marcó como fallida;
   con `eas-cli` 28 se baja sin fallos. Publicar siempre con la versión actual de `eas-cli`.
+
+## Textos legales (decisiones del 2 de diciembre de 2026)
+
+Borradores en el documento «Jaffett23 · Textos legales» (https://claude.ai/artifact/WmBWagtYqaqdYoPsCUr5qX):
+índice, términos (14 secciones), aviso de privacidad (10), reglas oficiales (14) y notas para las tiendas.
+Respuestas de Braulio: español completo e inglés fiel (manda el español); cada partido cierra **al
+silbatazo** (como hoy la v2; la v1 cerraba 5 minutos antes); reportes atendidos en menos de **48 horas**;
+plazos: diagnósticos 90 días, reportes 2 años, registro de imágenes rechazadas 1 año, cuenta borrada
+14 días; **jaffett23.com/borrar-cuenta** (lo exige Google); una cuenta de revisión con correo y
+contraseña; los usuarios de la v1 reaceptan al migrar; el domicilio de la v1.
+Pendiente al aprobarlos: pasarlos al código (español e inglés), la página de borrar cuenta, la cuenta
+de revisión y la reaceptación de la v1.
