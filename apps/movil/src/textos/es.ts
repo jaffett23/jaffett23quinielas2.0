@@ -193,7 +193,7 @@ export const es = {
     numeros: "Números",
     uepGana: "Tu equipo va ganando", uepEmpata: "Tu equipo va empatando", uepPierde: "Tu equipo va perdiendo", uepJuega: "Tu equipo de Último en pie",
     subes: "subes", bajas: "bajas", igual: "sin cambio", puesto: "Puesto",
-    siguiente: "Sigue", empiezaEn: "empieza en", porEmpezar: "Por empezar", terminados: "Terminados", enJuego: "En juego",
+    siguiente: "Sigue", silbatazo: "Esperando el silbatazo", empiezaEn: "empieza en", porEmpezar: "Por empezar", terminados: "Terminados", enJuego: "En juego",
     nada: "No hay partidos de tus ligas en las próximas horas.", sinLigas: "Agrega una liga para ver sus partidos aquí.",
     todas: "Todas", sinNoticias: "Aún no hay noticias de tus ligas.", foto: "Foto:", abrir: "Abrir la nota en", haceMin: "min", haceH: "h", haceD: "d", ahora: "ahora", hace: "hace",
     final: "Final",

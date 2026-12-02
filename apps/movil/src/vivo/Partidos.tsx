@@ -201,8 +201,9 @@ export function Siguiente({ p, alAbrir }: { p: PartidoVivo; alAbrir: () => void 
         <View style={e.duelo}>
           <View style={e.equipo}><Prenda deporte={p.deporte} c1={p.local_color1} c2={p.local_color2} patron={p.local_patron} tamano={44} /><Text style={e.equipoNombre} numberOfLines={2}>{p.local_nombre}</Text></View>
           <View style={e.centro}>
-            <Text style={e.tenue}>{t.vivo.empiezaEn}</Text>
-            <Text style={e.cuenta}>{restante(ms)}</Text>
+            {/* Pasada la hora sin que el proveedor lo marque en juego, no se enseña un 00:00:00 congelado. */}
+            <Text style={e.tenue}>{ms > 0 ? t.vivo.empiezaEn : t.vivo.porEmpezar}</Text>
+            {ms > 0 ? <Text style={e.cuenta}>{restante(ms)}</Text> : <Text style={e.silbatazo}>{t.vivo.silbatazo}</Text>}
             <Tu p={p} />
           </View>
           <View style={e.equipo}><Prenda deporte={p.deporte} c1={p.visitante_color1} c2={p.visitante_color2} patron={p.visitante_patron} tamano={44} /><Text style={e.equipoNombre} numberOfLines={2}>{p.visitante_nombre}</Text></View>
@@ -285,6 +286,7 @@ const e = StyleSheet.create({
   fichaTexto: { fontFamily: fuente.textoNegro, fontSize: 12, color: color.tinta, fontVariant: ["tabular-nums"] },
   fichaTextoSi: { color: "#fff" },
   fichaCorazon: { fontSize: 11, color: color.rojo },
+  silbatazo: { fontFamily: fuente.titulo, fontSize: 17, color: color.tinta, letterSpacing: -0.3, textAlign: "center" },
   cuenta: { fontFamily: fuente.titulo, fontSize: 26, color: color.tinta, letterSpacing: -0.5, fontVariant: ["tabular-nums"] },
   llenar: { alignSelf: "center", paddingHorizontal: 16, minHeight: 40, justifyContent: "center", borderRadius: radio.pildora, backgroundColor: color.magenta },
   llenarTexto: { fontFamily: fuente.textoNegro, fontSize: 13, color: "#fff" },

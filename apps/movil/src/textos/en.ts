@@ -194,7 +194,7 @@ export const en: Textos = {
     numeros: "Numbers",
     uepGana: "Your team is winning", uepEmpata: "Your team is drawing", uepPierde: "Your team is losing", uepJuega: "Your Survivor team",
     subes: "up", bajas: "down", igual: "no change", puesto: "Place",
-    siguiente: "Next", empiezaEn: "starts in", porEmpezar: "Upcoming", terminados: "Finished", enJuego: "Live",
+    siguiente: "Next", silbatazo: "Waiting for kickoff", empiezaEn: "starts in", porEmpezar: "Upcoming", terminados: "Finished", enJuego: "Live",
     nada: "No matches from your leagues in the next hours.", sinLigas: "Add a league to see its matches here.",
     todas: "All", sinNoticias: "No news from your leagues yet.", foto: "Photo:", abrir: "Open the story on", haceMin: "min", haceH: "h", haceD: "d", ahora: "now", hace: "",
     final: "Final",
