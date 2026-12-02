@@ -7,7 +7,7 @@
  * La sesión se guarda siempre; la mayoría de edad sale de la fecha de nacimiento.
  */
 import { componerFecha, contrasenaValida, correoValido, type PartesFecha, usuarioSugerido, usuarioValido, validarNacimiento } from "@jaffett23/reglas";
-import { Redirect } from "expo-router";
+import { Redirect, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import Animated, { FadeInDown, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSpring } from "react-native-reanimated";
@@ -37,6 +37,7 @@ const CODIGO_MIN = 6;
 const CODIGO_MAX = 8;
 
 export default function Acceso() {
+  const router = useRouter();
   const { estado, recargarPerfil } = useSesion();
   const margen = useSafeAreaInsets();
   const quieto = useReducedMotion();
@@ -219,7 +220,7 @@ export default function Acceso() {
               <FechaNacimiento valor={fecha} alCambiar={setFecha} error={malos.includes("fecha")} />
               <SelectorPais valor={pais} alCambiar={setPais} error={malos.includes("pais")} />
               <Casilla marcada={terminos} alCambiar={setTerminos} testID="terminos">
-                {t.acceso.aceptoLos}<Text style={e.enlace}>{t.acceso.terminos}</Text>{t.acceso.yEl}<Text style={e.enlace}>{t.acceso.privacidad}</Text>
+                {t.acceso.aceptoLos}<Text style={e.enlace} onPress={() => router.push("/legal/terminos")} accessibilityRole="link" testID="ver-terminos">{t.acceso.terminos}</Text>{t.acceso.yEl}<Text style={e.enlace} onPress={() => router.push("/legal/privacidad")} accessibilityRole="link" testID="ver-privacidad">{t.acceso.privacidad}</Text>
               </Casilla>
             </>
           )}

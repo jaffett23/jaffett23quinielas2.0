@@ -35,6 +35,8 @@ export const es = {
     reenviar: "Reenviar código",
     volver: "Volver",
   },
+  legal: { cerrar: "Cerrar", terminos: "Términos y condiciones", privacidad: "Aviso de privacidad", reglas: "Reglas oficiales", titulo: "Legal" },
+  terminosNuevos: { titulo: "Actualizamos los términos", entrada: "Jaffett23 estrena versión y cambiaron algunas reglas. Lo principal:", acepto: "Acepto los términos, el aviso y las reglas", cambios: ["Las Chispas son la moneda del juego: se ganan jugando, no tienen valor y no se compran ni se canjean.", "Cada partido cierra a la hora de su inicio, y un partido adelantado o aplazado cuenta en su jornada oficial.", "Último en pie y Pronos, el rival que llena sus quinielas con un modelo estadístico.", "Las imágenes de grupo pasan por un filtro automático antes de publicarse.", "Nuevos encargados de tus datos: Expo para las notificaciones y OpenAI para revisar imágenes."] },
   home: {
     cierraEn: "Cierra en", adelantado: "adelantado", adelantados: "adelantados", aplazado: "aplazado", aplazados: "aplazados", 
     quinielas: "Quinielas",

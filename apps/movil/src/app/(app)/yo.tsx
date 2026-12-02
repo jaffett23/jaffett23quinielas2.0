@@ -103,6 +103,7 @@ function Interruptor({ titulo, nota, valor, alCambiar, testID }: { titulo: strin
 }
 
 function Ajustes({ y, alSalir }: { y: DatosYo; alSalir: () => void }) {
+  const router = useRouter();
   const liga = usePonerLiga();
   const ajustes = useCambiarAjustes();
   const [aviso, setAviso] = useState<string | null>(null);
@@ -152,6 +153,13 @@ function Ajustes({ y, alSalir }: { y: DatosYo; alSalir: () => void }) {
 
       <Text style={e.rotulo}>{t.yo.cuenta}</Text>
       <Cuenta y={y} alSalir={alSalir} />
+
+      <Text style={e.rotulo}>{t.legal.titulo}</Text>
+      <View style={e.legales}>
+        {(["terminos", "privacidad", "reglas"] as const).map((c) => (
+          <Pressable key={c} onPress={() => router.push(`/legal/${c}`)} style={e.chip} accessibilityRole="link" testID={`yo-legal-${c}`}><Text style={e.chipTexto}>{t.legal[c]}</Text></Pressable>
+        ))}
+      </View>
 
       <Text style={e.rotulo}>{t.yo.version.titulo}</Text>
       <VersionApp />
@@ -237,6 +245,7 @@ const e = StyleSheet.create({
   ajuste: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 52, paddingVertical: 8, paddingHorizontal: 10 },
   nota: { paddingHorizontal: 6 },
   error: { fontFamily: fuente.textoFuerte, fontSize: 12.5, color: color.rojoTinta, paddingHorizontal: 6 },
+  legales: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
   chip: { paddingHorizontal: 11, minHeight: 34, justifyContent: "center", borderRadius: radio.pildora, backgroundColor: color.velo },
   chipTexto: { fontFamily: fuente.textoNegro, fontSize: 11.5, color: color.tinta },
 });

@@ -1,0 +1,25 @@
+/**
+ * @jaffett23/legal · los textos legales de la v2 (términos, privacidad y reglas), en español
+ * e inglés, y su versión. Los pintan la app (pantalla `legal/[cual]`) y el sitio (/terminos,
+ * /privacidad, /reglas). Un cambio MATERIAL mueve `MATERIAL_DESDE`: quien aceptó antes de esa
+ * fecha tiene que aceptar de nuevo (y la base lo comprueba con `config.terminos_material_desde`).
+ */
+import { en } from "./en.ts";
+import { es } from "./es.ts";
+import type { Cual, Idioma, TextoLegal } from "./tipos.ts";
+
+export * from "./tipos.ts";
+
+export const VERSION = "2026-12-v1";
+export const VIGENTE_DESDE = "2026-12-03";
+/** La fecha del último cambio material. La misma que `config.terminos_material_desde` en la base. */
+export const MATERIAL_DESDE = "2026-12-03";
+
+export const TEXTOS: Record<Idioma, Record<Cual, TextoLegal>> = { es, en };
+
+export function textoLegal(cual: Cual, idioma: Idioma): TextoLegal {
+  return TEXTOS[idioma][cual];
+}
+
+export const pieLegal = (idioma: Idioma) =>
+  idioma === "en" ? `Version ${VERSION} · in force since ${VIGENTE_DESDE}` : `Versión ${VERSION} · vigente desde el ${VIGENTE_DESDE}`;

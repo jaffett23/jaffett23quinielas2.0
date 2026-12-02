@@ -137,3 +137,18 @@ plazos: diagnósticos 90 días, reportes 2 años, registro de imágenes rechazad
 contraseña; los usuarios de la v1 reaceptan al migrar; el domicilio de la v1.
 Pendiente al aprobarlos: pasarlos al código (español e inglés), la página de borrar cuenta, la cuenta
 de revisión y la reaceptación de la v1.
+
+### Textos legales en el código (2 de diciembre de 2026)
+
+Aprobados sin cambios, salvo un error que se corrigió al pasarlos: los términos decían «tu estado»
+y la v2 no tiene tabla por estado.
+- `packages/legal` (@jaffett23/legal): los tres textos en español y en inglés, versión 2026-12-v1,
+  con una prueba que compara las dos lenguas sección por sección y bloque por bloque.
+- App: la pantalla `legal/[cual]` (sin sesión desde el registro, con sesión desde Yo › Ajustes) y la
+  capa «Actualizamos los términos» (`TerminosNuevos`) para quien aceptó antes del corte.
+- Sitio: /terminos, /privacidad y /reglas (con ?lang=en) y /borrar-cuenta (correo, código y
+  confirmación; llama a `solicitar_borrado`).
+- Base (035): `config.terminos_material_desde` = 2026-12-03, `terminos_pendientes()` y
+  `aceptar_terminos()`.
+- Pendiente de Braulio: la plantilla «Magic Link» de Supabase con el código (en
+  docs/etapa-4/02-configurar-acceso.md), para que /borrar-cuenta mande el código y no un enlace.

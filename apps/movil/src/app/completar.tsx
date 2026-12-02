@@ -4,7 +4,7 @@
  * No se puede cerrar: sin estos datos no hay mayoría de edad ni ranking de país.
  */
 import { componerFecha, type PartesFecha, usuarioSugerido, usuarioValido, validarNacimiento } from "@jaffett23/reglas";
-import { Redirect } from "expo-router";
+import { Redirect, useRouter } from "expo-router";
 import { useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -22,6 +22,7 @@ import { Casilla } from "@/ui/Marcas";
 import { type Pais, SelectorPais } from "@/ui/SelectorPais";
 
 export default function Completar() {
+  const router = useRouter();
   const { estado, sesion, recargarPerfil, salir } = useSesion();
   const margen = useSafeAreaInsets();
   const [usuario, setUsuario] = useState(() => usuarioSugerido(sesion?.user.email ?? ""));
@@ -62,7 +63,7 @@ export default function Completar() {
           <FechaNacimiento valor={fecha} alCambiar={setFecha} error={malos.includes("fecha")} />
           <SelectorPais valor={pais} alCambiar={setPais} error={malos.includes("pais")} />
           <Casilla marcada={terminos} alCambiar={setTerminos} testID="terminos">
-            {t.acceso.aceptoLos}<Text style={e.enlace}>{t.acceso.terminos}</Text>{t.acceso.yEl}<Text style={e.enlace}>{t.acceso.privacidad}</Text>
+            {t.acceso.aceptoLos}<Text style={e.enlace} onPress={() => router.push("/legal/terminos")} accessibilityRole="link" testID="ver-terminos">{t.acceso.terminos}</Text>{t.acceso.yEl}<Text style={e.enlace} onPress={() => router.push("/legal/privacidad")} accessibilityRole="link" testID="ver-privacidad">{t.acceso.privacidad}</Text>
           </Casilla>
           <LineaAviso aviso={aviso} />
           <Boton texto={t.acceso.entrar} alPulsar={() => void alEntrar()} ocupado={ocupado} testID="entrar" />

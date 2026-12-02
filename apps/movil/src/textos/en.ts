@@ -36,6 +36,8 @@ export const en: Textos = {
     reenviar: "Resend code",
     volver: "Back",
   },
+  legal: { cerrar: "Close", terminos: "Terms and conditions", privacidad: "Privacy notice", reglas: "Official rules", titulo: "Legal" },
+  terminosNuevos: { titulo: "We updated our terms", entrada: "Jaffett23 has a new version and some rules changed. The main points:", acepto: "I accept the terms, the notice and the rules", cambios: ["Chispas are the game currency: earned by playing, with no value, and they cannot be bought or redeemed.", "Each match closes at kickoff, and a match moved up or postponed counts in its official round.", "Last One Standing and Pronos, the rival that fills its picks with a statistical model.", "Group images go through an automatic filter before they are published.", "New processors of your data: Expo for notifications and OpenAI to check images."] },
   home: {
     cierraEn: "Closes in", adelantado: "moved up", adelantados: "moved up", aplazado: "postponed", aplazados: "postponed", 
     quinielas: "Pick'em",

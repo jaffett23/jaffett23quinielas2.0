@@ -4,6 +4,7 @@ import { View } from "react-native";
 import { AvisosProvider } from "@/avisos/Avisos";
 import { PersonaProvider } from "@/persona/Persona";
 import { useSesion } from "@/sesion/Sesion";
+import { TerminosNuevos } from "@/sesion/TerminosNuevos";
 import { color } from "@/tema";
 import { BarraInferior } from "@/ui/BarraInferior";
 
@@ -31,6 +32,7 @@ export default function Pestanas() {
       <Tabs.Screen name="uep/[clave]" />
       <Tabs.Screen name="grupo/[id]" />
     </Tabs>
+    <TerminosNuevos />
     </PersonaProvider>
     </AvisosProvider>
   );

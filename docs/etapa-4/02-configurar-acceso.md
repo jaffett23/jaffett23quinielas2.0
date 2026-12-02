@@ -42,6 +42,23 @@ Asunto: `Cambia tu contraseña de Jaffett23: {{ .Token }}`
 </div>
 ```
 
+### Magic Link (para jaffett23.com/borrar-cuenta)
+
+La página de borrar cuenta pide un código con `signInWithOtp`, que usa esta plantilla.
+
+Asunto: `Tu código de Jaffett23: {{ .Token }}`
+
+```html
+<div style="font-family:Arial,Helvetica,sans-serif;max-width:420px;margin:0 auto;padding:32px 24px;color:#0C0B12">
+  <p style="font-size:34px;font-weight:900;color:#EF3093;margin:0 0 24px">23</p>
+  <p style="font-size:16px;margin:0 0 16px">Tu código de Jaffett23:</p>
+  <p style="font-size:36px;font-weight:800;letter-spacing:8px;margin:0 0 24px">{{ .Token }}</p>
+  <p style="font-size:13px;color:#5F5C6B;margin:0">Vence en una hora. Si no lo pediste, ignora este correo.</p>
+  <hr style="border:0;border-top:1px solid #ECE8EE;margin:24px 0">
+  <p style="font-size:13px;color:#5F5C6B;margin:0">Your Jaffett23 code. It expires in one hour. If you didn't request it, ignore this email.</p>
+</div>
+```
+
 En **Authentication → Sign In / Providers → Email**, comprobar que **Email OTP Length**
 sea **6**.
 
