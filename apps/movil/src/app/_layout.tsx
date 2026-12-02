@@ -11,9 +11,11 @@ import { useState } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { ProveedorSesion } from "@/sesion/Sesion";
+import { useActualizaciones } from "@/ui/actualizaciones";
 
 export default function Raiz() {
   const [consultas] = useState(() => new QueryClient());
+  useActualizaciones();
   const [fuentes] = useFonts({ BricolageGrotesque_800ExtraBold, DMSans_400Regular, DMSans_500Medium, DMSans_600SemiBold, DMSans_700Bold });
   if (!fuentes) return null;
 
