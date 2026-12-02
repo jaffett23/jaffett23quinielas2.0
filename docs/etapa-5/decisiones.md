@@ -152,3 +152,8 @@ y la v2 no tiene tabla por estado.
   `aceptar_terminos()`.
 - Pendiente de Braulio: la plantilla «Magic Link» de Supabase con el código (en
   docs/etapa-4/02-configurar-acceso.md), para que /borrar-cuenta mande el código y no un enlace.
+
+### Migración de la v1 (2 de diciembre de 2026)
+
+Ensayo hecho en la v2: 24 cuentas nuevas, 2 fusiones, 2,757 predicciones y 2,578 puntos iguales a
+la v1 partido por partido; `deshacer()` probado. Decisiones y resultado en `33-migracion-v1.md`.
