@@ -57,3 +57,24 @@ Pendiente:
   el deslinde de las imágenes. Se escriben con los textos legales de esta etapa.
 - Viaja a los teléfonos en la próxima compilación: `expo-image-picker` y `expo-image-manipulator` son
   piezas nativas, y el permiso de fotos de iOS lleva su texto en `app.json`.
+
+## Pantalla de arranque (validada e implementada el 2 de diciembre de 2026)
+
+Artefacto: `31-pantalla-de-arranque.html`. Respuestas de Braulio: **1 A** (el 23 que rebota, sobre
+blanco), **2** solo en el arranque en frío, **3** una actualización por OTA se aplica en la siguiente
+apertura, **4** techo de 8 segundos.
+
+Construido:
+- `app.json` › `expo-splash-screen`: `assets/arranque.png` (el 23 sacado del trazo del logo, 1056 px,
+  fondo transparente), `imageWidth` 132 y fondo blanco. En Android 12+ Expo lo pone a su tamaño
+  real en el lienzo de 288 dp, y un 23 de 132 × 84 cabe en el círculo de 192 dp.
+- `src/marca/Arranque.tsx`: la capa que sustituye a la imagen del sistema en el mismo lugar y al
+  mismo tamaño (`ANCHO_ARRANQUE`, el mismo número que `imageWidth`: si cambia uno, cambia el otro).
+  Espera fuentes y sesión; si tarda, late; a los 8 s abre igual. Gesto: aplastón 1.28 × 0.68,
+  rebote de 34, toque, reposo y salida hacia arriba al 40 %, en unos 1.03 s. Con «reducir
+  movimiento», un fundido de 300 ms. En la web no sale, salvo con `?arranque=1`.
+- `src/ui/actualizaciones.ts`: ya no recarga en el acto; baja callada y aplica en la siguiente apertura.
+
+Probado en la web con `?arranque=1`, cuadro por cuadro. Sin sesión, el 23 de la capa se cruza menos
+de 200 ms con la caída del logo de la pantalla de entrar (lo que el artefacto ya advertía).
+Por ver en los teléfonos: que el relevo no salte de tamaño en Android 12+.
