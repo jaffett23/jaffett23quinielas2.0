@@ -3,7 +3,7 @@ import Link from "next/link";
 import { cuando, elDia, MOTIVO } from "../../../../lib/panel-textos";
 import { llamar } from "../../../../lib/supabase-servidor";
 import { Accion } from "../../Accion";
-import { archivarGrupo, grupoAPrivado, levantarVeto, quitarAdministracion, renombrarGrupo } from "../../acciones";
+import { archivarGrupo, grupoAPrivado, levantarVeto, quitarAdministracion, quitarImagen, renombrarGrupo } from "../../acciones";
 import type { FilaGrupo, Grupo } from "../../tipos";
 import { Resultado } from "../Resultado";
 
@@ -47,12 +47,14 @@ export default async function Grupos({ searchParams }: { searchParams: Promise<B
         {g ? (
           <aside className="detalle" aria-label="Detalle del grupo">
             <div className="caja relleno" style={{ display: "grid", gap: 10 }}>
+              {g.imagen ? <img src={g.imagen} alt={`Imagen de ${g.nombre}`} style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: 10, background: "var(--velo)" }} /> : null}
               <h2>{g.nombre}</h2>
               <dl>
                 <dt>Liga</dt><dd>{g.liga} · {g.modalidad === "quiniela" ? "Quiniela" : "Último en pie"}</dd>
                 <dt>Entrada</dt><dd>{g.publico ? "Público" : "Privado"} · código {g.codigo}</dd>
                 <dt>Administra</dt><dd>{g.administra ?? "—"}</dd>
                 <dt>Creado</dt><dd>{elDia(g.creado_en)}</dd>
+                <dt>Imagen</dt><dd>{g.imagen ? "Foto aprobada por el filtro" : g.portada ? `Portada de la casa: ${g.portada}` : "Su sigla"}{g.imagenes.length ? ` · ${g.imagenes.length} subida${g.imagenes.length === 1 ? "" : "s"} (${g.imagenes.filter((i) => i.estado === "rechazada").length} rechazadas)` : ""}</dd>
                 {g.archivado_en ? <><dt>Archivado</dt><dd>{cuando(g.archivado_en)}</dd></> : null}
               </dl>
               <div><p className="tenue" style={{ margin: "0 0 4px" }}>{g.miembros.length} miembros</p>
@@ -64,6 +66,7 @@ export default async function Grupos({ searchParams }: { searchParams: Promise<B
               {g.movimientos.filter((m) => m.vetado).map((m) => <Accion key={m.id} titulo={`Levantar el veto de ${m.usuario}`} accion={levantarVeto} volver={volver} campos={{ expulsion: String(m.id) }} confirmar="Levantar el veto" />)}
               {g.archivado_en ? <Accion titulo="Reabrir el grupo" accion={archivarGrupo} volver={volver} campos={{ grupo: g.id, archivar: "no" }} confirmar="Reabrir el grupo" /> : (
                 <>
+                  {g.imagen ? <Accion titulo="Quitar la imagen" accion={quitarImagen} volver={volver} campos={{ grupo: g.id }} confirmar="Quitar la imagen" peligro nota="Vuelve a su sigla. Para vetar a quien la subió, hazlo desde Imágenes." /> : null}
                   <Accion titulo="Renombrar" accion={renombrarGrupo} volver={volver} campos={{ grupo: g.id }} confirmar="Renombrar"><label><span>Nombre nuevo (3 a 40 letras)</span><input type="text" name="nombre" minLength={3} maxLength={40} required defaultValue={g.nombre} /></label></Accion>
                   {g.publico ? <Accion titulo="Pasar a privado" accion={grupoAPrivado} volver={volver} campos={{ grupo: g.id }} confirmar="Pasar a privado" nota="Sale del catálogo: solo se entra con el código." /> : null}
                   <Accion titulo="Quitarle la administración" accion={quitarAdministracion} volver={volver} campos={{ grupo: g.id }} confirmar="Quitar la administración" peligro nota={`${g.administra ?? "Quien administra"} deja de administrarlo. Pasa al miembro más antiguo.`} />

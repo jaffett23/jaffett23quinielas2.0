@@ -18,7 +18,7 @@ export type CaraACara = {
   jornadas: { nombre: string; mios: number; suyos: number }[];
   uep: { equipo: string; jornada: string; resultado: "gano" | "fallo" | null } | null;
 };
-export type Invitacion = { id: number; grupo_id: string; grupo: string; liga: string; modalidad: string; de: string; fecha: string; miembros: number };
+export type Invitacion = { id: number; grupo_id: string; grupo: string; liga: string; modalidad: string; de: string; fecha: string; miembros: number; imagen: string | null; portada: string | null };
 export type AmigoParaInvitar = { usuario: string; semilla: number | null; miembro: boolean; invitado: boolean; vetado: boolean };
 export type Pendientes = { solicitudes: number; invitaciones: number; avisos: number };
 

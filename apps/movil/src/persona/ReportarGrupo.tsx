@@ -1,4 +1,4 @@
-/** Reportar un grupo: el «⋯» de su encabezado abre esta hoja. Dos motivos; «Otro» se explica. */
+/** Reportar un grupo: el «⋯» de su portada abre esta hoja. Tres motivos (el nombre, la imagen u otro); «Otro» se explica. */
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Svg, { Circle } from "react-native-svg";
@@ -9,7 +9,7 @@ import { Boton } from "@/ui/Boton";
 import { errorDeReporte, MOTIVOS_GRUPO, type MotivoGrupo, useReportarGrupo } from "./datos";
 import { Detalle, detalleVale, Motivos } from "./Persona";
 
-export function ReportarGrupo({ grupo, nombre }: { grupo: string; nombre: string }) {
+export function ReportarGrupo({ grupo, nombre, claro }: { grupo: string; nombre: string; claro?: boolean }) {
   const [abierta, setAbierta] = useState(false);
   const [motivo, setMotivo] = useState<MotivoGrupo | null>(null);
   const [detalle, setDetalle] = useState("");
@@ -19,8 +19,8 @@ export function ReportarGrupo({ grupo, nombre }: { grupo: string; nombre: string
   const cerrar = () => { setAbierta(false); setMotivo(null); setDetalle(""); setAviso(null); setEnviado(false); };
   return (
     <>
-      <Pressable onPress={() => setAbierta(true)} hitSlop={10} style={e.puntos} accessibilityRole="button" accessibilityLabel={`${t.persona.masOpciones}: ${t.persona.reportarGrupo}`} testID="grupo-mas">
-        <Svg width={20} height={20} viewBox="0 0 24 24"><Circle cx={5} cy={12} r={1.9} fill={color.tinta2} /><Circle cx={12} cy={12} r={1.9} fill={color.tinta2} /><Circle cx={19} cy={12} r={1.9} fill={color.tinta2} /></Svg>
+      <Pressable onPress={() => setAbierta(true)} hitSlop={10} style={[e.puntos, claro && e.puntosClaro]} accessibilityRole="button" accessibilityLabel={`${t.persona.masOpciones}: ${t.persona.reportarGrupo}`} testID="grupo-mas">
+        <Svg width={20} height={20} viewBox="0 0 24 24"><Circle cx={5} cy={12} r={1.9} fill={claro ? "#fff" : color.tinta2} /><Circle cx={12} cy={12} r={1.9} fill={claro ? "#fff" : color.tinta2} /><Circle cx={19} cy={12} r={1.9} fill={claro ? "#fff" : color.tinta2} /></Svg>
       </Pressable>
       <Hoja visible={abierta} alCerrar={cerrar} testID="hoja-reportar-grupo">
         {enviado ? (
@@ -53,6 +53,7 @@ export function ReportarGrupo({ grupo, nombre }: { grupo: string; nombre: string
 
 const e = StyleSheet.create({
   puntos: { width: 32, height: 32, alignItems: "center", justifyContent: "center", borderRadius: 16 },
+  puntosClaro: { backgroundColor: "rgba(12,11,18,0.42)" },
   titulo: { fontFamily: fuente.titulo, fontSize: 20, color: color.tinta, letterSpacing: -0.3 },
   nota: { fontFamily: fuente.texto, fontSize: 12.5, color: color.tinta2, lineHeight: 18 },
   error: { fontFamily: fuente.textoFuerte, fontSize: 12.5, color: color.rojoTinta },

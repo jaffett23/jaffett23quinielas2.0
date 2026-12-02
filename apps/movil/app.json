@@ -43,7 +43,15 @@
           "defaultChannel": "avisos"
         }
       ],
-      "expo-localization"
+      "expo-localization",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Jaffett23 usa la foto que elijas solo como imagen de un grupo que administras.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

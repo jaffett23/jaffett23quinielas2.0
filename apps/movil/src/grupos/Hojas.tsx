@@ -10,7 +10,8 @@ import { t } from "@/textos";
 import { Boton } from "@/ui/Boton";
 import { Segmento } from "@/ui/Segmento";
 import { buscarPorCodigo, compartir, type Juego, useArranques, useCrearGrupo, useGruposPublicos, useLigasParaGrupo, useUnirse, type VistaGrupo } from "./datos";
-import { Hoja, Sigla } from "./Piezas";
+import { CaraGrupo, FondoGrupo } from "./Cara";
+import { Hoja } from "./Piezas";
 
 const juegoTexto = (j: Juego) => (j === "ultimo_en_pie" ? t.home.ultimoEnPie : t.grupos.quiniela);
 const falla = (err: unknown, mapa: Record<string, string>) => {
@@ -145,7 +146,7 @@ export function EntrarConCodigo({ visible, alCerrar, alAbrirGrupo }: { visible: 
       {vista ? (
         <>
           <View style={e.vista}>
-            <Sigla nombre={vista.nombre} />
+            <CaraGrupo g={vista} />
             <View style={{ flex: 1, minWidth: 0 }}>
               <Text style={e.vistaNombre} numberOfLines={1}>{vista.nombre}</Text>
               <Text style={e.nota} numberOfLines={2}>{vista.liga} · {juegoTexto(vista.modalidad)} · {vista.miembros} {t.uep.de} 100 · {t.grupos.administra} {vista.admin}</Text>
@@ -173,18 +174,26 @@ export function ListaPublicos({ alAbrirGrupo, activa }: { alAbrirGrupo: (id: str
   return (
     <View style={{ gap: 8 }}>
       {aviso ? <Text style={e.error}>{aviso}</Text> : null}
+      <View style={e.catalogo}>
       {(publicos.data ?? []).map((g) => (
-        <View key={g.id} style={e.publico} testID={`publico-${g.id}`}>
-          <Sigla nombre={g.nombre} tamano={38} />
-          <View style={{ flex: 1, minWidth: 0 }}>
-            <Text style={e.vistaNombre} numberOfLines={1}>{g.nombre}</Text>
-            <Text style={e.nota} numberOfLines={1}>{g.liga} · {juegoTexto(g.modalidad)} · {g.miembros} {t.uep.de} 100</Text>
-          </View>
-          <Pressable style={e.entrar} accessibilityRole="button" onPress={() => unirse.mutate({ grupo: g.id }, { onSuccess: (id) => alAbrirGrupo(id), onError: (err) => setAviso(falla(err, { grupo_lleno: t.grupos.errLleno })) })}>
-            <Text style={e.entrarTexto}>{t.grupos.entrar}</Text>
+        // Variante B (031): cada grupo público es una tarjeta con su imagen arriba.
+        <View key={g.id} style={e.tarjeta} testID={`publico-${g.id}`}>
+          <Pressable onPress={() => alAbrirGrupo(g.id)} accessibilityRole="button" accessibilityLabel={g.nombre}>
+            <View style={e.tarjetaImagen}><FondoGrupo g={g} siglaGrande={34} /></View>
           </Pressable>
+          <View style={e.tarjetaTexto}>
+            <Text style={e.tarjetaNombre} numberOfLines={1}>{g.nombre}</Text>
+            <Text style={e.tarjetaNota} numberOfLines={1}>{g.liga} · {juegoTexto(g.modalidad)}</Text>
+            <View style={e.tarjetaPie}>
+              <Text style={e.tarjetaNota}>{g.miembros} {t.uep.de} 100</Text>
+              <Pressable style={e.entrar} accessibilityRole="button" accessibilityLabel={`${t.grupos.entrar}: ${g.nombre}`} onPress={() => unirse.mutate({ grupo: g.id }, { onSuccess: (id) => alAbrirGrupo(id), onError: (err) => setAviso(falla(err, { grupo_lleno: t.grupos.errLleno })) })}>
+                <Text style={e.entrarTexto}>{t.grupos.entrar}</Text>
+              </Pressable>
+            </View>
+          </View>
         </View>
       ))}
+      </View>
     </View>
   );
 }
@@ -221,7 +230,13 @@ const e = StyleSheet.create({
   codigo: { fontFamily: fuente.titulo, fontSize: 30, letterSpacing: 5, color: color.tinta },
   vista: { flexDirection: "row", alignItems: "center", gap: 12, padding: 12, borderRadius: 16, backgroundColor: color.velo },
   vistaNombre: { fontFamily: fuente.titulo, fontSize: 15.5, color: color.tinta },
-  publico: { flexDirection: "row", alignItems: "center", gap: 10, padding: 10, borderRadius: 18, backgroundColor: "rgba(255,255,255,0.8)", borderWidth: 1, borderColor: color.linea },
-  entrar: { paddingHorizontal: 14, height: 34, borderRadius: radio.boton, backgroundColor: color.magenta, justifyContent: "center" },
+  catalogo: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  tarjeta: { width: "48%", flexGrow: 1, borderRadius: 18, overflow: "hidden", backgroundColor: "#fff", borderWidth: 1, borderColor: color.linea },
+  tarjetaImagen: { height: 74, overflow: "hidden" },
+  tarjetaTexto: { padding: 10, gap: 2 },
+  tarjetaNombre: { fontFamily: fuente.textoNegro, fontSize: 13.5, color: color.tinta },
+  tarjetaNota: { fontFamily: fuente.texto, fontSize: 11.5, color: color.tinta2 },
+  tarjetaPie: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 6, marginTop: 6 },
+  entrar: { paddingHorizontal: 12, height: 30, borderRadius: radio.boton, backgroundColor: color.magenta, justifyContent: "center" },
   entrarTexto: { fontFamily: fuente.textoNegro, fontSize: 13, color: "#fff" },
 });

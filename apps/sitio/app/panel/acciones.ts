@@ -81,6 +81,9 @@ export const bloquearPalabra = async (f: FormData) => {
   return hacer(f, "admin_bloqueo", { p_palabra: texto(f, "palabra"), p_agregar: agregar, p_motivo: texto(f, "motivo") },
     agregar ? `«${texto(f, "palabra").toLowerCase()}» bloqueada: las notas que la llevan dejan de verse.` : `«${texto(f, "palabra")}» desbloqueada.`);
 };
+// ── Imágenes de grupo (031) ─────────────────────────────────────────────────
+export const quitarImagen = async (f: FormData) => hacer(f, "admin_quitar_imagen", { p_grupo: texto(f, "grupo"), p_motivo: texto(f, "motivo"), p_vetar_dias: texto(f, "vetar") ? Number(texto(f, "vetar")) : null },
+  texto(f, "vetar") ? `Imagen quitada y su autor sin subir imágenes ${texto(f, "vetar")} días.` : "Imagen quitada: el grupo vuelve a su sigla.");
 export const fuenteActiva = async (f: FormData) => hacer(f, "admin_fuente_activa", { p_fuente: Number(texto(f, "fuente")), p_activa: texto(f, "activa") === "si", p_motivo: texto(f, "motivo") },
   texto(f, "activa") === "si" ? "Fuente encendida: entra en la siguiente pasada." : "Fuente apagada: lo ya guardado se queda.");
 

@@ -1,0 +1,54 @@
+# Etapa 5 · Decisiones
+
+## Imagen de grupo (validada e implementada el 2 de diciembre de 2026)
+
+Artefacto: `30-imagen-de-grupo.html`. Respuestas de Braulio:
+
+| # | Pregunta | Decisión |
+|---|---|---|
+| 1 | Variante | **B** (portada ancha dentro del grupo, tarjetas con imagen en el catálogo) **con la forma de elegir de C**: ocho portadas de la casa al instante o «Subir mi foto». **Sin cámara** |
+| 2 | Revisión | **Antes** de que nadie la vea |
+| 3 | Filtro | **OpenAI omni-moderation** (gratuito) |
+| 4 | Grupos públicos | Sale si pasa el filtro; el panel la lista para mirarla después |
+| 5 | Escudos y logotipos en fotos de la gente | **Permitidos en todos los grupos**: «el deslinde nos protege». La hoja de la imagen lo dice y los términos lo dirán |
+| 6 | Topes | **3 fotos a la semana por grupo**. Con 3 rechazos en 7 días, esa cuenta no sube imágenes durante 7 días |
+| 7 | Cámara | No: solo la galería |
+| 8 | Tinte | No: la foto tal cual |
+
+Construido:
+- **Migración 031**: `grupos.portada` (ocho claves), la bitácora `grupo_imagenes`, los dos almacenes
+  (`grupos-revision`, privado, y `grupos`, público, ambos de 1 MB y solo JPEG), la política que solo
+  deja escribir en la ruta exacta que dio `imagen_grupo_preparar`, y las funciones `imagen_grupo_preparar`,
+  `portada_grupo`, `imagen_grupo_cupo`, `imagen_grupo_resultado` (solo la llave secreta),
+  `imagen_vetada_hasta`, `admin_imagenes` y `admin_quitar_imagen`. Las funciones de grupos que ya
+  existían devuelven `imagen` y `portada`; `reportar_grupo` acepta el motivo `imagen`; la franja de
+  Salud señala a quien junta 3 rechazos en 7 días.
+- **Edge Function `revisar-imagen`** (`supabase/functions/revisar-imagen`): comprueba la sesión, baja la
+  foto privada, la manda al filtro y la publica o la rechaza. Va con `fetch` y la llave secreta en
+  `apikey`, como la ingesta, porque el proyecto usa las llaves nuevas y tokens ES256. Sin la llave
+  `OPENAI_API_KEY` no publica nada: contesta «No se pudo revisar», que no cuenta como rechazo.
+- **App**: la portada de 168 px dentro del grupo (`src/grupos/Portada.tsx`) con «Cambiar» para quien
+  administra, el anillo y «Revisando · solo tú la ves» mientras se revisa, y los avisos de rechazada,
+  fallo, tope y veto; la hoja con las ocho portadas (`src/grupos/portadas.tsx`, dibujos nuestros sin
+  escudos) y «Subir mi foto»; el cuadro (`CaraGrupo`) en la lista, la vista por código y las
+  invitaciones; el catálogo de públicos en tarjetas. La foto se recorta al centro a 16:9 y se achica a
+  960 × 540 en el teléfono (unos 20 a 80 KB): la original, con su ubicación, no sale de él.
+- **Panel**: la sección «Imágenes» (públicos, rechazadas y reportadas) con «Quitar la imagen» y el
+  veto de 7, 30 o 90 días; la imagen en el detalle del grupo y en el caso de la bandeja.
+
+Probado: las reglas de la base en SQL (ruta propia sí y ajena no, tope semanal, veto al tercer rechazo
+por 7 días, la portada siempre disponible, la foto anterior se sigue viendo mientras se revisa la nueva)
+y la app en el navegador con dos cuentas de prueba, de punta a punta hasta la función del servidor.
+Lo que queda por probar con la llave puesta: una foto aprobada y una rechazada de verdad.
+
+**Una trampa del entorno de pruebas**: el proxy de red de las sesiones en la nube reemplaza el
+encabezado `Authorization` de toda llamada a Supabase con la llave secreta. Desde ahí, ninguna llamada
+lleva la sesión de una persona (Auth contesta «missing sub claim»). Para probar la función se publicó
+un momento una versión que también leía la sesión de otro encabezado, y se volvió a publicar la limpia.
+
+Pendiente:
+- Braulio pone `OPENAI_API_KEY` en Supabase › Edge Functions › Secrets.
+- El aviso de privacidad nombra a OpenAI como encargado (moderación de imágenes) y los términos llevan
+  el deslinde de las imágenes. Se escriben con los textos legales de esta etapa.
+- Viaja a los teléfonos en la próxima compilación: `expo-image-picker` y `expo-image-manipulator` son
+  piezas nativas, y el permiso de fotos de iOS lleva su texto en `app.json`.

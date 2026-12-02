@@ -6,7 +6,7 @@ import Link from "next/link";
 import { cuando, elDia, espera, MOTIVO } from "../../../lib/panel-textos";
 import { llamar } from "../../../lib/supabase-servidor";
 import { Accion } from "../Accion";
-import { archivarGrupo, atender, levantarVeto, quitarAdministracion } from "../acciones";
+import { archivarGrupo, atender, levantarVeto, quitarAdministracion, quitarImagen } from "../acciones";
 import { type Caso, type FilaBandeja, UMBRAL_REVISAR } from "../tipos";
 import { Resultado } from "./Resultado";
 
@@ -22,6 +22,7 @@ function Detalle({ c, volver }: { c: Caso; volver: string }) {
           <h2 style={{ marginTop: 8 }}>{c.de?.usuario ?? "Alguien"} {c.tipo === "reclamo" ? "reclama que lo sacaron de" : "reporta"} {c.grupo?.nombre ?? c.contra?.usuario ?? "—"}</h2>
           <p className="tenue">{cuando(c.creado_en)} · {espera(c.creado_en)}</p>
         </div>
+        {c.motivo === "imagen" && r.imagen ? <img src={r.imagen} alt="La imagen reportada, como estaba al reportarla" style={{ width: "100%", maxWidth: 420, aspectRatio: "16 / 9", objectFit: "cover", borderRadius: 10, background: "var(--velo)" }} /> : null}
         {c.detalle ? <blockquote className="cita">{c.detalle}</blockquote> : <p className="tenue">No escribió nada.</p>}
         {c.choca ? <p className="choca" role="note">El motivo fue «Inactivo», pero la base no lo tenía como inactivo cuando lo sacaron.</p> : null}
         <dl>
@@ -45,6 +46,7 @@ function Detalle({ c, volver }: { c: Caso; volver: string }) {
       ) : (
         <div className="acciones">
           <Accion titulo="Marcar atendido" accion={atender} volver={volver} campos={{ id: String(c.id) }} confirmar="Marcar atendido" motivoOpcional nota="El caso sale de la bandeja. Las demás acciones se hacen antes." />
+          {c.motivo === "imagen" && c.grupo && !c.grupo.archivado ? <Accion titulo="Quitar la imagen" accion={quitarImagen} volver={volver} campos={{ grupo: c.grupo.id }} confirmar="Quitar la imagen" peligro nota="El grupo vuelve a su sigla. Los escudos y logotipos están permitidos: no son motivo por sí solos." /> : null}
           {c.expulsion?.vetado ? <Accion titulo="Levantar el veto" accion={levantarVeto} volver={volver} campos={{ expulsion: String(c.expulsion.id) }} confirmar="Levantar el veto" nota={`${c.de?.usuario ?? "La persona"} podrá volver a entrar al grupo. No la regresa: le deja volver.`} /> : null}
           {c.grupo && !c.grupo.archivado && c.tipo === "reclamo" ? <Accion titulo="Quitarle la administración" accion={quitarAdministracion} volver={volver} campos={{ grupo: c.grupo.id }} confirmar="Quitar la administración" peligro nota={`${c.grupo.administra ?? "Quien administra"} deja de administrar ${c.grupo.nombre}. Pasa al miembro más antiguo.`} /> : null}
           {c.grupo && !c.grupo.archivado ? <Accion titulo="Archivar el grupo" accion={archivarGrupo} volver={volver} campos={{ grupo: c.grupo.id }} confirmar="Archivar el grupo" peligro nota="Nadie podrá entrar ni verlo. La historia se conserva y se puede reabrir." /> : null}

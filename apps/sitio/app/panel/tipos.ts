@@ -3,7 +3,7 @@ export type Estado = { usuario: string | null; es_admin: boolean; aal: string; p
 export type FilaBandeja = { id: number; tipo: "reclamo" | "reporte"; motivo: string; creado_en: string; atendido_en: string | null; de: string | null; contra: string | null; grupo: string | null; reclamos_30: number; reportantes_7d?: number; prioridad?: boolean };
 export type Caso = {
   id: number; tipo: "reclamo" | "reporte"; motivo: string; detalle: string | null; creado_en: string; atendido_en: string | null; nota: string | null; atendido_por: string | null;
-  retrato: { puesto?: number; inactivo?: boolean; miembros?: number; publico?: boolean; unido_en?: string; modalidad?: string } | null;
+  retrato: { puesto?: number; inactivo?: boolean; miembros?: number; publico?: boolean; unido_en?: string; modalidad?: string; imagen?: string | null; portada?: string | null } | null;
   de: { id: string; usuario: string; alta: string } | null;
   contra: { id: string; usuario: string; alta: string; reclamos_30: number; expulsiones_30: number; ultimas: { usuario: string; motivo: string; fecha: string; reclamo: boolean }[] } | null;
   grupo: { id: string; nombre: string; publico: boolean; archivado: boolean; administra: string | null; miembros: number } | null;
@@ -15,6 +15,8 @@ export type Grupo = {
   id: string; nombre: string; liga: string; modalidad: string; publico: boolean; codigo: string; archivado_en: string | null; creado_en: string; administra: string | null;
   miembros: { usuario: string; unido_en: string; administra: boolean }[];
   movimientos: { id: number; usuario: string; por: string | null; motivo: string; fecha: string; vetado: boolean; reclamo: boolean }[];
+  imagen: string | null; portada: string | null;
+  imagenes: { id: string; estado: string; url: string | null; por: string | null; categorias: unknown; creado_en: string }[];
 };
 export type FilaCuenta = { id: string; usuario: string; correo: string | null; pais: string; alta: string; es_ia: boolean; suspendida_hasta: string | null; borrado: boolean };
 export type Cuenta = {
@@ -86,3 +88,10 @@ export type Noticias = {
   noticias: Noticia[]; fuentes: Fuente[];
   bloqueos: { palabra: string; creada_en: string; por: string | null; notas: number }[];
 };
+
+// ── Imágenes de grupo (031) ─────────────────────────────────────────────────
+export type ImagenFila = {
+  id: string; grupo_id: string; grupo: string; publico: boolean; estado: "aprobada" | "rechazada"; url: string | null; por: string | null;
+  categorias: { marcadas?: string[]; cifras?: Record<string, number>; motivo?: string } | null; creado_en: string; rechazos_7d: number; vetada_hasta: string | null;
+};
+export type ImagenReportada = { grupo_id: string; grupo: string; publico: boolean; url: string | null; portada: string | null; reportes: number; ultimo: string; administra: string | null };

@@ -1,4 +1,4 @@
-/** Piezas chicas de los grupos: la sigla, la fila de un grupo, las tres puertas y la hoja flotante. */
+/** Piezas chicas de los grupos: la fila de un grupo (con su cara, en Cara.tsx), las tres puertas y la hoja flotante. */
 import type { ReactNode } from "react";
 import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -7,16 +7,8 @@ import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { Corazones } from "@/ui/Corazones";
 import { Vidrio } from "@/ui/Vidrio";
-import { type MiGrupo, siglaDe } from "./datos";
-
-export function Sigla({ nombre, tamano = 42 }: { nombre: string; tamano?: number }) {
-  const s = siglaDe(nombre);
-  return (
-    <View style={{ width: tamano, height: tamano, borderRadius: tamano * 0.3, backgroundColor: s.tono, alignItems: "center", justifyContent: "center" }}>
-      <Text style={{ fontFamily: fuente.titulo, fontSize: tamano * 0.38, color: "#fff", letterSpacing: -0.5 }}>{s.letras}</Text>
-    </View>
-  );
-}
+import { CaraGrupo } from "./Cara";
+import type { MiGrupo } from "./datos";
 
 export function Marca({ texto, tono }: { texto: string; tono?: "toca" | "uep" }) {
   return <View style={[e.marca, tono === "toca" && e.marcaToca, tono === "uep" && e.marcaUep]}><Text style={[e.marcaTexto, tono === "toca" && e.marcaTocaTexto, tono === "uep" && e.marcaUepTexto]}>{texto}</Text></View>;
@@ -33,7 +25,7 @@ export function FilaGrupo({ g, alAbrir, alFavorito }: { g: MiGrupo; alAbrir: () 
     // La estrella va fuera de lo que abre el grupo: un botón dentro de otro no es válido en la web.
     <Vidrio style={e.fila}>
       <Pressable onPress={alAbrir} style={e.abre} accessibilityRole="button" accessibilityLabel={g.nombre} testID={`grupo-${g.id}`}>
-        <Sigla nombre={g.nombre} />
+        <CaraGrupo g={g} />
         <View style={e.medio}>
           <Text style={e.nombre} numberOfLines={1}>{g.nombre}</Text>
           <Text style={e.detalle} numberOfLines={1}>{g.liga} · {g.miembros} {g.miembros === 1 ? t.grupos.miembro : t.grupos.miembros}{g.lider && g.miembros > 1 ? ` · ${t.grupos.vaPrimero} ${g.lider}` : ""}</Text>

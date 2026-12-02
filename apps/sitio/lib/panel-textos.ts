@@ -1,7 +1,7 @@
 /** Los textos del panel. Español de México; el panel no se traduce. */
 export const MOTIVO: Record<string, string> = {
   expulsion_injusta: "Reclamo de expulsión", nombre_ofensivo: "Nombre ofensivo", conducta: "Conducta ofensiva", cuenta_falsa: "Cuenta falsa o duplicada",
-  sin_invitacion: "Entró sin invitación", inactivo: "Inactivo", trampa: "Trampa", otro: "Otro",
+  sin_invitacion: "Entró sin invitación", imagen: "La imagen del grupo", inactivo: "Inactivo", trampa: "Trampa", otro: "Otro",
 };
 export const ACCION: Record<string, string> = {
   reporte_atendido: "Atendió un caso", veto_levantado: "Levantó un veto", administracion_retirada: "Retiró la administración de un grupo",
@@ -13,9 +13,10 @@ export const ACCION: Record<string, string> = {
   reto_cambiado: "Cambió un reto", noticia_oculta: "Ocultó una noticia", noticia_mostrada: "Volvió a mostrar una noticia", palabra_bloqueada: "Bloqueó una palabra",
   palabra_desbloqueada: "Desbloqueó una palabra", fuente_agregada: "Agregó una fuente de noticias", fuente_cambiada: "Cambió una fuente de noticias",
   fuente_encendida: "Encendió una fuente de noticias", fuente_apagada: "Apagó una fuente de noticias",
+  grupo_imagen_quitada: "Quitó la imagen de un grupo",
 };
 export const ERROR: Record<string, string> = {
-  falta_motivo: "Escribe el motivo: al menos 10 caracteres.", ya_atendido: "Ese caso ya estaba atendido.", sin_veto: "Ese veto ya estaba levantado.",
+  falta_motivo: "Escribe el motivo: al menos 10 caracteres.", dias_invalidos: "El veto va de 1 a 90 días.", ya_atendido: "Ese caso ya estaba atendido.", sin_veto: "Ese veto ya estaba levantado.",
   sin_quien_la_reciba: "No hay otro miembro que reciba la administración. Archiva el grupo.", es_admin: "A una cuenta que administra no se le suspende desde aquí.",
   es_ia: "La cuenta de Pronos no se suspende.", plazo_invalido: "El plazo es de 7 días, 30 días o indefinido.", nombre_invalido: "El nombre va de 3 a 40 letras.",
   no_suspendida: "Esa cuenta no está suspendida.", grupo_no_encontrado: "Ese grupo ya no existe.", cuenta_no_encontrada: "Esa cuenta ya no existe.",

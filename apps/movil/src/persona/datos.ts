@@ -14,9 +14,9 @@ export type FichaPersona = {
   liga: string | null; puesto: number | null; jugadores: number | null; puntos: number; exactos: number;
 };
 export type MotivoPersona = "nombre_ofensivo" | "conducta" | "cuenta_falsa" | "trampa" | "otro";
-export type MotivoGrupo = "nombre_ofensivo" | "otro";
+export type MotivoGrupo = "nombre_ofensivo" | "imagen" | "otro";
 export const MOTIVOS_PERSONA: MotivoPersona[] = ["nombre_ofensivo", "conducta", "cuenta_falsa", "trampa", "otro"];
-export const MOTIVOS_GRUPO: MotivoGrupo[] = ["nombre_ofensivo", "otro"];
+export const MOTIVOS_GRUPO: MotivoGrupo[] = ["nombre_ofensivo", "imagen", "otro"];
 export type Bloqueado = { usuario: string; desde: string };
 export type MiReporte = { id: number; tipo: "persona" | "grupo"; objetivo: string | null; motivo: MotivoPersona; fecha: string; atendido: boolean };
 /** «Otro» se explica: cinco letras como mínimo, igual que en la base. */

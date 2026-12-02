@@ -6,6 +6,7 @@
  */
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+import { CaraGrupo } from "@/grupos/Cara";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { Blobatar } from "@/ui/Blobatar";
@@ -22,8 +23,13 @@ export function Invitaciones({ alEntrar }: { alEntrar: (grupo: string) => void }
     <>
       {lista.map((i) => (
         <View key={i.id} style={e.aviso} testID={`invitacion-${i.id}`} accessibilityRole="alert">
-          <Text style={e.avisoTexto}><Text style={e.fuerte}>{i.de}</Text> {t.amigos.teInvitoA} <Text style={e.fuerte}>{i.grupo}</Text></Text>
-          <Text style={e.avisoNota}>{i.liga} · {i.miembros} {i.miembros === 1 ? t.grupos.miembro : t.grupos.miembros}</Text>
+          <View style={e.renglon}>
+            <CaraGrupo g={{ nombre: i.grupo, imagen: i.imagen, portada: i.portada }} tamano={40} />
+            <View style={e.mitad}>
+              <Text style={e.avisoTexto}><Text style={e.fuerte}>{i.de}</Text> {t.amigos.teInvitoA} <Text style={e.fuerte}>{i.grupo}</Text></Text>
+              <Text style={e.avisoNota}>{i.liga} · {i.miembros} {i.miembros === 1 ? t.grupos.miembro : t.grupos.miembros}</Text>
+            </View>
+          </View>
           <View style={e.renglon}>
             <View style={e.mitad}><Boton papel="claro" texto={t.amigos.ahoraNo} ocupado={responder.isPending} alPulsar={() => responder.mutate({ id: i.id, aceptar: false })} testID={`invitacion-no-${i.id}`} /></View>
             <View style={e.mitad}><Boton papel="oscuro" texto={t.amigos.entrar} ocupado={responder.isPending} testID={`invitacion-si-${i.id}`}

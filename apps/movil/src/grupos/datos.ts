@@ -9,9 +9,10 @@ export type Juego = "quiniela" | "ultimo_en_pie";
 export type MiGrupo = {
   id: string; nombre: string; liga_clave: string; liga: string; deporte: string; modalidad: Juego; publico: boolean; favorito: boolean; soy_admin: boolean;
   miembros: number; puesto: number | null; puntos: number | null; vidas: number | null; oficial: boolean; lider: string | null; pendientes: number;
+  imagen: string | null; portada: string | null;
 };
-export type GrupoPublico = { id: string; nombre: string; liga: string; liga_clave: string; modalidad: Juego; miembros: number };
-export type VistaGrupo = { id: string; nombre: string; liga: string; liga_clave: string; modalidad: Juego; miembros: number; admin: string; ya_soy: boolean; vetado: boolean; juego_la_liga: boolean };
+export type GrupoPublico = { id: string; nombre: string; liga: string; liga_clave: string; modalidad: Juego; miembros: number; imagen: string | null; portada: string | null };
+export type VistaGrupo = { id: string; nombre: string; liga: string; liga_clave: string; modalidad: Juego; miembros: number; imagen: string | null; portada: string | null; admin: string; ya_soy: boolean; vetado: boolean; juego_la_liga: boolean };
 /** `protegido` e `inactivo` solo llegan a quien administra: son los candados para sacar a alguien. */
 export type Miembro = { usuario: string; es_ia: boolean; semilla: number | null; es_admin: boolean; soy_yo: boolean; protegido: boolean | null; inactivo: boolean | null };
 export type Motivo = "sin_invitacion" | "cuenta_falsa" | "conducta" | "inactivo";
@@ -19,7 +20,7 @@ export const MOTIVOS: Motivo[] = ["sin_invitacion", "cuenta_falsa", "conducta", 
 export type Movimiento = { usuario: string; por: string | null; motivo: Motivo; fecha: string; vetado: boolean };
 export type Expulsion = { id: number; grupo: string; por: string | null; motivo: Motivo; creado_en: string; reclamado: boolean; levantado: boolean };
 export type Grupo = {
-  id: string; nombre: string; liga: string; liga_clave: string; deporte: string; modalidad: Juego; publico: boolean; con_ia: boolean;
+  id: string; nombre: string; liga: string; liga_clave: string; deporte: string; modalidad: Juego; publico: boolean; con_ia: boolean; imagen: string | null; portada: string | null;
   soy_miembro: boolean; soy_admin: boolean; favorito: boolean; codigo: string | null;
   arranca: { id: number; numero: number; nombre: string } | null; en_curso: number | null; jornadas: JornadaCorta[]; miembros: Miembro[]; movimientos: Movimiento[];
 };
