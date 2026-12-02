@@ -1,0 +1,288 @@
+<title>Plan Jaffett23 v2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Documento de trabajo: una columna de lectura, índice fijo a la izquierda en escritorio, estado con pastillas. */
+:root {
+  --bg: #FFFFFF; --superficie: #F7F5FA; --linea: #E7E2EE; --tinta: #0C0B12; --tinta2: #5B5668; --tinta3: #8C879A;
+  --magenta: #EF3093; --magenta-tinta: #B81B6E; --hielo: #1F86EA; --lima: #D8FF5E; --lima-tinta: #2F4010;
+  --ok: #0E7A43; --ok-fondo: #E2F5EA; --aviso: #8A5A00; --aviso-fondo: #FDF1D2; --falta: #B42318; --falta-fondo: #FDE7E8;
+  --titulo: "Bricolage Grotesque", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0D0B13; --superficie: #17141F; --linea: #2A2535; --tinta: #F3F0F8; --tinta2: #B4AEC2; --tinta3: #847E93;
+  --magenta: #FF52A8; --magenta-tinta: #FF8CC4; --hielo: #5CB0FF; --lima: #D8FF5E; --lima-tinta: #2F4010;
+  --ok: #5FD394; --ok-fondo: #12301F; --aviso: #F2C063; --aviso-fondo: #33270C; --falta: #FF8A80; --falta-fondo: #3A1416; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0D0B13; --superficie: #17141F; --linea: #2A2535; --tinta: #F3F0F8; --tinta2: #B4AEC2; --tinta3: #847E93;
+  --magenta: #FF52A8; --magenta-tinta: #FF8CC4; --hielo: #5CB0FF; --lima: #D8FF5E; --lima-tinta: #2F4010;
+  --ok: #5FD394; --ok-fondo: #12301F; --aviso: #F2C063; --aviso-fondo: #33270C; --falta: #FF8A80; --falta-fondo: #3A1416; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--tinta); font: 16px/1.6 var(--texto); margin: 0; }
+.envoltura { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 80px;
+  display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 48px; }
+nav.indice { position: sticky; top: calc(24px + env(safe-area-inset-top, 0px)); align-self: start; display: grid; gap: 2px; font-size: 14px; }
+nav.indice .marca { font: 800 30px/1 var(--titulo); color: var(--magenta); letter-spacing: -0.03em; margin-bottom: 14px; }
+nav.indice a { color: var(--tinta2); text-decoration: none; padding: 6px 10px; border-radius: 8px; }
+nav.indice a:hover, nav.indice a:focus-visible { background: var(--superficie); color: var(--tinta); outline: none; }
+main { min-width: 0; display: grid; gap: 56px; }
+header h1 { font: 800 clamp(34px, 5vw, 52px)/1.02 var(--titulo); letter-spacing: -0.03em; margin: 0 0 12px; text-wrap: balance; }
+header p { margin: 0; color: var(--tinta2); max-width: 64ch; }
+.cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+.cifra { border: 1px solid var(--linea); border-radius: 14px; padding: 14px 16px; display: grid; gap: 2px; }
+.cifra b { font: 800 26px/1.1 var(--titulo); font-variant-numeric: tabular-nums; }
+.cifra span { font-size: 13px; color: var(--tinta2); }
+section { display: grid; gap: 16px; scroll-margin-top: 24px; }
+section > h2 { font: 800 28px/1.1 var(--titulo); letter-spacing: -0.02em; margin: 0; display: flex; align-items: baseline; gap: 12px; }
+section > h2 small { font: 600 12px/1 var(--texto); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta3); }
+h3 { font: 700 17px/1.3 var(--texto); margin: 8px 0 0; }
+p, li { max-width: 72ch; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.tabla { overflow-x: auto; border: 1px solid var(--linea); border-radius: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th { text-align: left; font-size: 11.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--tinta2); font-weight: 700; padding: 10px 14px; border-bottom: 1px solid var(--linea); background: var(--superficie); }
+td { padding: 10px 14px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+code { font: 500 0.88em var(--mono); background: var(--superficie); padding: 1px 5px; border-radius: 5px; }
+pre { font: 13px/1.55 var(--mono); background: var(--superficie); border: 1px solid var(--linea); border-radius: 14px; padding: 16px 18px; margin: 0; overflow-x: auto; color: var(--tinta); }
+.estado { display: inline-block; font: 700 11.5px/1 var(--texto); padding: 5px 9px; border-radius: 99px; white-space: nowrap; }
+.hecho { background: var(--ok-fondo); color: var(--ok); }
+.parcial { background: var(--aviso-fondo); color: var(--aviso); }
+.falta { background: var(--falta-fondo); color: var(--falta); }
+.paleta { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.color { border: 1px solid var(--linea); border-radius: 12px; overflow: hidden; font-size: 13px; }
+.color i { display: block; height: 54px; }
+.color span { display: block; padding: 8px 10px; }
+.color code { background: none; padding: 0; color: var(--tinta2); }
+.opinion { border-left: 4px solid var(--magenta); padding: 4px 0 4px 18px; display: grid; gap: 14px; }
+.opinion h3 { margin: 0; }
+.recuadro { background: var(--superficie); border-radius: 14px; padding: 16px 18px; display: grid; gap: 8px; }
+.linea-tiempo { display: grid; gap: 0; }
+.etapa { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; padding: 16px 0; border-top: 1px solid var(--linea); }
+.etapa:first-child { border-top: 0; }
+.etapa .cuando { font: 600 13px/1.4 var(--texto); color: var(--tinta2); }
+.etapa h3 { margin: 0 0 4px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.nota { font-size: 13.5px; color: var(--tinta2); }
+a { color: var(--magenta-tinta); }
+@media (max-width: 860px) {
+  .envoltura { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 24px 60px; }
+  nav.indice { position: static; display: flex; flex-wrap: wrap; gap: 4px; }
+  nav.indice .marca { width: 100%; margin-bottom: 4px; }
+  nav.indice a { background: var(--superficie); }
+  .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .paleta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .etapa { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="envoltura">
+  <nav class="indice" aria-label="Secciones del plan">
+    <div class="marca">23</div>
+    <a href="#marca">Marca</a>
+    <a href="#opinion">Mi opinión</a>
+    <a href="#stack">Stack</a>
+    <a href="#estructura">Estructura</a>
+    <a href="#etapas">Etapas</a>
+    <a href="#notificaciones">Notificaciones</a>
+    <a href="#legal">Legal</a>
+  </nav>
+
+  <main>
+    <header>
+      <h1>Plan de construcción de Jaffett23 v2</h1>
+      <p>Lo decidido, lo construido y lo que falta para lanzar entre finales de febrero y marzo de 2027, en un solo lugar. Junta lo que estaba repartido en <code>docs/etapa-1</code> a <code>docs/etapa-4</code>. Estado al 2 de diciembre de 2026.</p>
+      <div class="cifras" role="list">
+        <div class="cifra" role="listitem"><b>4 de 6</b><span>etapas terminadas</span></div>
+        <div class="cifra" role="listitem"><b>30</b><span>migraciones aplicadas en la base v2</span></div>
+        <div class="cifra" role="listitem"><b>150</b><span>pruebas automáticas, todas en verde</span></div>
+        <div class="cifra" role="listitem"><b>1 + 1</b><span>compilaciones hechas (iPhone y Android)</span></div>
+      </div>
+    </header>
+
+    <section id="marca" aria-labelledby="t-marca">
+      <h2 id="t-marca">Marca <small>Etapa 3 · validada</small></h2>
+      <p>Una dirección: vidrio translúcido sobre blanco, con luz magenta y azul hielo. El 23 es el logotipo y se comporta como gelatina: cae, se aplasta, rebota y tiembla cada 2.8 segundos.</p>
+      <div class="paleta" role="list">
+        <div class="color" role="listitem"><i style="background:#EF3093"></i><span>Magenta<br><code>#EF3093</code></span></div>
+        <div class="color" role="listitem"><i style="background:#0C0B12"></i><span>Tinta<br><code>#0C0B12</code></span></div>
+        <div class="color" role="listitem"><i style="background:#1F86EA"></i><span>Azul<br><code>#1F86EA</code></span></div>
+        <div class="color" role="listitem"><i style="background:#5CB0FF"></i><span>Hielo<br><code>#5CB0FF</code></span></div>
+        <div class="color" role="listitem"><i style="background:#D8FF5E"></i><span>Lima<br><code>#D8FF5E</code></span></div>
+      </div>
+      <div class="tabla"><table>
+        <thead><tr><th scope="col">Pieza</th><th scope="col">Decisión</th><th scope="col">Estado</th></tr></thead>
+        <tbody>
+          <tr><td>Tipografía</td><td>Bricolage Grotesque en títulos y cifras; DM Sans en texto</td><td><span class="estado hecho">Hecho</span></td></tr>
+          <tr><td>Logo 23</td><td>Variante Gelatina, animado en código (sin Lottie); quieto con «reducir movimiento»</td><td><span class="estado hecho">Hecho</span></td></tr>
+          <tr><td>Icono de la app</td><td>El 23 magenta sobre fondo oscuro, igual que la v1; adaptativo en Android</td><td><span class="estado parcial">En código, falta compilar</span></td></tr>
+          <tr><td>Equipos</td><td>Sin logotipos oficiales: jersey con dos colores y patrón en futbol, casco en la NFL</td><td><span class="estado hecho">Hecho</span></td></tr>
+          <tr><td>Rival de IA</td><td><b>Pronos</b> (usuario <code>Pronos23</code>), el robot de los videos de la v1 redibujado</td><td><span class="estado hecho">Hecho</span></td></tr>
+          <tr><td>Monedas</td><td><b>Chispas</b>, gratis, se ganan jugando; <b>Coin</b>, de pago, no se vende en la Fase 1</td><td><span class="estado hecho">Hecho</span></td></tr>
+          <tr><td>Blobatar</td><td>Gelatina con ADN fijo, se mueve en toda la app; 42 accesorios en 7 ranuras</td><td><span class="estado hecho">Hecho</span></td></tr>
+          <tr><td>Pantalla de arranque</td><td>El 23 quieto y centrado, para que el relevo con la animación no se note</td><td><span class="estado falta">Falta</span></td></tr>
+          <tr><td>Registro ante el IMPI</td><td>«Jaffett23» y «Pronos» sin registrar ni verificar en tiendas</td><td><span class="estado falta">Falta</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="opinion" aria-labelledby="t-opinion">
+      <h2 id="t-opinion">Mi opinión <small>criterio mío</small></h2>
+      <div class="opinion">
+        <h3>Lo que va bien</h3>
+        <ul>
+          <li>Las reglas viven en Postgres y en funciones puras con pruebas. Un usuario no puede saltarse un cierre, un tope o un candado aunque la pantalla falle.</li>
+          <li>El alcance de juego de la Fase 1 está casi completo: quiniela, Último en pie, grupos, Pronos, Chispas, Blobatar, amigos, En vivo, avisos y el panel.</li>
+          <li>Las notificaciones ya sonaron en un iPhone real, con un recordatorio de cierre que generó la tarea programada sola.</li>
+        </ul>
+        <h3>Lo que me preocupa, en orden</h3>
+        <ul>
+          <li><b>No configuré las actualizaciones sin compilar (OTA).</b> El stack aprobado contaba con EAS Update y una app de desarrollo en tus teléfonos. Sin eso, cada arreglo visual pide una compilación, y por eso hoy el icono, el idioma y la barra esperan. Debería ser lo primero de la Etapa 5.</li>
+          <li><b>La migración de la v1 no está hecha.</b> La v2 sale con el mismo identificador que la v1. Sin migrar cuentas, predicciones, grupos y coronas, tus usuarios actuales empezarían de cero. Necesita un ensayo completo semanas antes del relevo.</li>
+          <li><b>Google Play pide 12 probadores durante 14 días</b> en una cuenta personal antes de publicar. Para llegar a marzo hay que abrir la prueba cerrada a más tardar a mediados de enero.</li>
+          <li><b>Casi todo se ha probado en el navegador, no en teléfonos.</b> En vivo, Pronos con una jornada real cerrada y el panel con tu segundo factor no se han visto de punta a punta.</li>
+          <li><b>Las Live Activities de la v1 se pierden</b> en el lanzamiento: el plan las deja para después. Quien las usa lo va a notar; conviene decirlo en las notas de la versión.</li>
+          <li><b>El costo de Pronos no está medido.</b> Usa el modelo más capaz para cada razón y resumen. Antes del lanzamiento conviene medir el gasto de una semana real y decidir si las razones cortas van con un modelo más barato.</li>
+        </ul>
+        <h3>Lo que haría distinto a partir de hoy</h3>
+        <ul>
+          <li>Probar en teléfono al cerrar cada entrega, no al final, una vez que exista OTA.</li>
+          <li>Mantener el Pozo Social pequeño: Chispas que se juntan y se reparten al cierre, sin cuotas obligatorias. Es lo que más se parece a una apuesta a ojos de Apple.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="stack" aria-labelledby="t-stack">
+      <h2 id="t-stack">Stack <small>Etapa 2 · validado, con dos diferencias</small></h2>
+      <div class="tabla"><table>
+        <thead><tr><th scope="col">Capa</th><th scope="col">En uso</th><th scope="col">Nota</th></tr></thead>
+        <tbody>
+          <tr><td>App</td><td>Expo SDK 58 · React Native 0.88 · Expo Router · TypeScript</td><td>Una base para iOS, Android y la versión web de la app</td></tr>
+          <tr><td>Animación</td><td>Reanimated 4.7 (animaciones CSS) · Gesture Handler · react-native-svg</td><td>Blobatar, logo y equipos dibujados en código</td></tr>
+          <tr><td>Datos en la app</td><td>Supabase JS · TanStack Query</td><td>Toda lectura y escritura pasa por funciones de la base</td></tr>
+          <tr><td>Base</td><td>Supabase v2 · Postgres 17 · RLS · funciones <code>security definer</code></td><td>La base de la v1 no se ha tocado</td></tr>
+          <tr><td>Sitio y panel</td><td>Next.js 16.4 en Vercel</td><td>Hoy tiene el panel; faltan la portada y las páginas por liga</td></tr>
+          <tr><td>Tareas programadas</td><td>Cron de Vercel cada 5 minutos y pasada completa cada 6 horas</td><td>Marcadores, calificación, Pronos, retos, noticias, avisos, incidencias</td></tr>
+          <tr><td>Datos deportivos</td><td>API-Sports (futbol y NFL) · noticias por RSS</td><td>Con medidor de cupo en el panel</td></tr>
+          <tr><td>Rival de IA</td><td>API de Claude desde el servidor</td><td>Línea del mercado, marcador y una razón corta; resumen por jornada</td></tr>
+          <tr><td>Avisos</td><td>Expo Notifications · servicio de push de Expo (APNs y FCM)</td><td>Probado en iPhone</td></tr>
+          <tr><td>Compilación</td><td>EAS Build, perfiles <code>preview</code> y <code>production</code></td><td>Plan gratuito: 15 de iOS y 15 de Android</td></tr>
+          <tr><td>Idiomas</td><td>Textos propios en <code>es.ts</code> y <code>en.ts</code></td><td><span class="estado parcial">Diferencia</span> El plan decía i18next; los archivos propios cumplen lo mismo con menos dependencias</td></tr>
+          <tr><td>OTA</td><td>EAS Update</td><td><span class="estado falta">Diferencia</span> Aprobado pero sin configurar</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="estructura" aria-labelledby="t-estructura">
+      <h2 id="t-estructura">Estructura</h2>
+      <pre>jaffett23quinielas2.0/
+├── apps/movil        la app de Expo: iOS, Android y web
+│   └── src/          app/ (pantallas) · liga · uep · grupos · vivo · pronos · yo
+│                     amigos · persona · avisos · ui · textos (es, en)
+├── apps/sitio        Next.js: panel de administración, crons · falta portada y ligas
+├── packages/reglas   puntuación, jornadas, Último en pie, Pronos, Blobatar,
+│                     accesorios · puro, 105 pruebas
+├── packages/ingesta  API-Sports, RSS, Pronos, avisos, incidencias · 45 pruebas
+├── packages/datos    tipos de la base
+├── supabase/migrations   001 a 030
+└── docs/             etapa-1 a etapa-4 · decisiones y artefactos</pre>
+      <h3>La app: cinco pestañas</h3>
+      <div class="tabla"><table>
+        <thead><tr><th scope="col">Pestaña</th><th scope="col">Qué tiene</th></tr></thead>
+        <tbody>
+          <tr><td>En vivo</td><td>El partido en juego en grande (tu marcador, la probabilidad, tu puesto en vivo), lo que sigue y noticias con imagen de la fuente</td></tr>
+          <tr><td>Grupos</td><td>Mis grupos, crear, entrar con código, públicos; tabla, jornada, miembros, sacar con candados, invitaciones de amigos</td></tr>
+          <tr><td>23 · Inicio</td><td>Quinielas y Último en pie por liga, lo que cierra pronto, la campana de avisos</td></tr>
+          <tr><td>Pronos</td><td>Duelo contra Pronos, sus razones, retos y el resumen de la jornada</td></tr>
+          <tr><td>Yo</td><td>Resumen · Amigos (cara a cara) · Tienda del Blobatar · Ajustes (ligas, 6 avisos, idioma, cuenta, bloqueados, reportes)</td></tr>
+        </tbody>
+      </table></div>
+      <h3>El panel: diez secciones</h3>
+      <p>Bandeja, Grupos, Cuentas, Salud, Partidos, Chispas, Tienda, Retos, Noticias y Auditoría. Entrada con la misma cuenta más un código de app de autenticación; todo cambio pide motivo y queda en la auditoría.</p>
+    </section>
+
+    <section id="etapas" aria-labelledby="t-etapas">
+      <h2 id="t-etapas">Etapas</h2>
+      <p class="nota">Las fechas de las etapas 5 y 6 son mi propuesta para llegar a marzo; no las has validado.</p>
+      <div class="linea-tiempo">
+        <div class="etapa"><div class="cuando">27–28 nov</div><div><h3>1 · Descubrimiento <span class="estado hecho">Hecho</span></h3><p>Alcance de la Fase 1, reglas de quiniela y Último en pie, proveedores de datos, viabilidad legal y fiscal.</p></div></div>
+        <div class="etapa"><div class="cuando">28 nov</div><div><h3>2 · Stack, datos y esqueleto <span class="estado hecho">Hecho</span></h3><p>Expo, base nueva en Supabase, repositorio único, modelo de datos y plan de migración.</p></div></div>
+        <div class="etapa"><div class="cuando">28 nov</div><div><h3>3 · Sistema de diseño <span class="estado hecho">Hecho</span></h3><p>Dirección visual, identidad de equipos, Pronos y monedas, Blobatar, logo animado y catálogo de componentes.</p></div></div>
+        <div class="etapa"><div class="cuando">28 nov – 2 dic</div><div><h3>4 · Pantallas y funciones <span class="estado hecho">Hecho</span></h3><p>Acceso, Inicio, Liga y ficha, Último en pie, Grupos, sacar a un miembro, En vivo, Pronos, Yo, accesorios, panel (tres entregas), reportar y bloquear, amigos y notificaciones.</p></div></div>
+        <div class="etapa"><div class="cuando">dic – mediados de ene</div><div><h3>5 · Lo que falta para publicar <span class="estado falta">Sigue</span></h3>
+          <ul>
+            <li>OTA (EAS Update) y la app de desarrollo en tus dos teléfonos</li>
+            <li>Textos legales, reglas oficiales y notas para App Review y Play</li>
+            <li>Pozo Social en Chispas</li>
+            <li>Imagen de grupo con filtro automático</li>
+            <li>Sitio público: portada, páginas por liga y la app web</li>
+            <li>Anuncios preparados, sin encender</li>
+            <li>Migración de la v1: script y ensayo completo con una copia</li>
+            <li>Pendientes chicos: noticias de Serie A, recibos de Expo, pantalla de arranque</li>
+          </ul></div></div>
+        <div class="etapa"><div class="cuando">mediados de ene – feb</div><div><h3>6 · Pruebas cerradas <span class="estado falta">Por hacer</span></h3>
+          <ul>
+            <li>TestFlight externo y prueba cerrada de Play con 12 personas durante 14 días</li>
+            <li>Una jornada real completa en teléfonos: En vivo, Pronos, avisos, panel</li>
+            <li>Fichas de las tiendas, capturas y declaraciones de privacidad</li>
+          </ul></div></div>
+        <div class="etapa"><div class="cuando">fin de feb – mar</div><div><h3>7 · Relevo y lanzamiento <span class="estado falta">Por hacer</span></h3>
+          <ul>
+            <li>La v1 en solo lectura, migración, el dominio apunta a la v2</li>
+            <li>Publicación como actualización de la misma app en las dos tiendas</li>
+            <li>La base de la v1 se guarda un mes y luego se pausa</li>
+          </ul></div></div>
+      </div>
+    </section>
+
+    <section id="notificaciones" aria-labelledby="t-notificaciones">
+      <h2 id="t-notificaciones">Notificaciones <small>probadas en iPhone</small></h2>
+      <p>Notificación del sistema y una campana en Inicio con 30 días de avisos. La base decide todo en cada pasada de la tarea programada; el servidor solo manda por Expo.</p>
+      <div class="tabla"><table>
+        <thead><tr><th scope="col">Familia</th><th scope="col">Cuándo</th><th scope="col">Urgente</th></tr></thead>
+        <tbody>
+          <tr><td>Antes del cierre</td><td>24 h y 1 h antes del primer partido del día con algo sin llenar</td><td>La de 1 h</td></tr>
+          <tr><td>Último en pie</td><td>Elegir 3 h antes del primer partido de la jornada; y cómo te fue</td><td>Elegir</td></tr>
+          <tr><td>Tu jornada</td><td>Al cerrarse: puntos, exactos, puesto en tu país y los puntos de Pronos</td><td>No</td></tr>
+          <tr><td>Retos de Pronos</td><td>Cobraste o se te escapó</td><td>No</td></tr>
+          <tr><td>Amigos y grupos</td><td>Solicitud, aceptada, invitación, expulsión; se juntan por hora</td><td>No</td></tr>
+          <tr><td>Exacto</td><td>Al clavar un marcador; de noche no suena</td><td>No</td></tr>
+          <tr><td>Corrección</td><td>Solo a quien le cambiaron los puntos</td><td>No</td></tr>
+        </tbody>
+      </table></div>
+      <div class="recuadro">
+        <p><b>Reglas:</b> tres al día como mucho (lo urgente sale siempre), de 8:00 a 22:00 en la zona de cada quien, seis interruptores en Yo, solo cifras y en el idioma del ajuste.</p>
+        <p><b>Estado:</b> iPhone probado de punta a punta. Android en pausa: el teléfono no se dio de alta, probablemente porque esa compilación no llevaba el archivo de Firebase. Falta leer los recibos de Expo.</p>
+      </div>
+    </section>
+
+    <section id="legal" aria-labelledby="t-legal">
+      <h2 id="t-legal">Legal <small>análisis de producto, no asesoría legal</small></h2>
+      <p>La Fase 1 es viable mientras no haya premio: las Chispas no se compran, no se transfieren y no se canjean por nada con valor. Lo que evita el permiso de SEGOB no es que sea gratis, es que no haya premio.</p>
+      <div class="tabla"><table>
+        <thead><tr><th scope="col">Requisito</th><th scope="col">Cómo se cumple</th><th scope="col">Estado</th></tr></thead>
+        <tbody>
+          <tr><td>Sin premios ni apuestas</td><td>Ningún texto promete premios; la línea del mercado sin marca de casa de apuestas</td><td><span class="estado hecho">Hecho</span></td></tr>
+          <tr><td>Moneda sin valor</td><td>Chispas solo para accesorios y cuotas de grupo; Coin no se vende y no entra en pozos</td><td><span class="estado hecho">Hecho</span></td></tr>
+          <tr><td>Solo mayores de 18</td><td>Fecha de nacimiento en el registro</td><td><span class="estado hecho">Hecho</span></td></tr>
+          <tr><td>Eliminar la cuenta</td><td>Desde Yo, con 14 días para arrepentirse</td><td><span class="estado hecho">Hecho</span></td></tr>
+          <tr><td>Contenido de usuarios</td><td>Reportar y bloquear, atención en el panel, filtro de palabras</td><td><span class="estado hecho">Hecho</span></td></tr>
+          <tr><td>Acceso a tus datos</td><td>Descarga de mis datos (LFPDPPP)</td><td><span class="estado hecho">Hecho</span></td></tr>
+          <tr><td>Aviso de privacidad</td><td>Actualizar el de la v1 con lo nuevo: Blobatar, Chispas, Pronos con IA, amigos, reportes, bloqueos y avisos</td><td><span class="estado falta">Falta</span></td></tr>
+          <tr><td>Términos y reglas oficiales</td><td>Con la frase de que Apple no patrocina, como en la v1</td><td><span class="estado falta">Falta</span></td></tr>
+          <tr><td>Notas para App Review</td><td>Actualizar «solo rankings, sin premios»: moneda cosmética y sin valor, dónde están reportar y bloquear; se mantiene 18+ con «Gambling: Sí»</td><td><span class="estado falta">Falta</span></td></tr>
+          <tr><td>Declaraciones de privacidad</td><td>Etiquetas de Apple y sección de seguridad de datos de Play</td><td><span class="estado falta">Falta</span></td></tr>
+          <tr><td>Pozo Social</td><td>Solo en Chispas; nunca cuotas en pesos ni Coin</td><td><span class="estado falta">Por construir</span></td></tr>
+          <tr><td>Marca</td><td>Registro de «Jaffett23» ante el IMPI; verificar «Pronos»</td><td><span class="estado falta">Falta</span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="nota">La Fase 2 con dinero real no es viable como persona física; como persona moral exige un permiso de SEGOB ligado a un permisionario. Antes de invertir en ella hace falta un abogado de juegos y sorteos y un contador.</p>
+    </section>
+  </main>
+</div>
