@@ -1,0 +1,391 @@
+<title>Pantalla de arranque</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Layout: tres teléfonos lado a lado que arrancan la app, cada uno con «Repetir»; encima,
+   lo que pinta el sistema (iOS y Android 12+) antes de que exista la app; abajo, los
+   tiempos y las preguntas. Un solo tema a propósito: el producto es Light Mode sobre blanco
+   puro, y las variantes enseñan su propio fondo (blanco o la noche del icono). */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78;
+  --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --fondo: #FFFFFF; --azul: #1F86EA; --hielo: #5CB0FF; --noche: #040710;
+  --lima: #D8FF5E; --lima-tinta: #24330A; --verde: #18A058; --rojo: #E5484D;
+  --linea: rgba(20, 10, 40, .10); --velo: rgba(20, 10, 40, .06);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vidrio: linear-gradient(140deg, rgba(255,255,255,.82), rgba(255,255,255,.52));
+  --vidrio-sombra: 0 10px 30px -14px rgba(40,20,70,.22), 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 .5px rgba(20,10,40,.07);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--fondo); }
+body { color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pagina { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+h1 b { color: var(--magenta); }
+.entrada { color: var(--tinta-2); max-width: 68ch; margin: 0 0 10px; }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.indice a { display: inline-block; padding: 7px 14px; border-radius: 99px; background: var(--velo); color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+.seccion { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--linea); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -.025em; line-height: 1.05; margin: 0 0 8px; text-wrap: balance; }
+.seccion > p { color: var(--tinta-2); max-width: 70ch; margin: 0 0 22px; }
+
+.controles { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 22px; }
+.tecla { border: 0; border-radius: 99px; padding: 9px 16px; font-size: 13.5px; font-weight: 700; background: var(--magenta); color: #fff; box-shadow: 0 3px 0 var(--magenta-tinta); }
+.tecla.clara { background: var(--velo); color: var(--tinta); box-shadow: none; }
+.casilla { display: inline-flex; gap: 8px; align-items: center; font-size: 13.5px; color: var(--tinta-2); }
+.casilla input { accent-color: var(--magenta); width: 16px; height: 16px; }
+
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 1000px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+.var { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.var-cab { display: flex; align-items: baseline; gap: 10px; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 20px; letter-spacing: -.015em; margin: 0; }
+.var-idea { margin: 2px 0 0; color: var(--tinta-2); font-size: 14px; min-height: 4.5em; }
+.notas { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--tinta-2); max-width: 340px; margin-inline: auto; width: 100%; }
+.notas li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; }
+.notas li::before { content: "+"; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo); }
+.repetir { align-self: center; }
+
+/* Lo que pinta el sistema: dos miniaturas por variante */
+.sistema { display: flex; gap: 12px; justify-content: center; }
+.mini { width: 92px; display: grid; gap: 6px; justify-items: center; font-size: 11px; color: var(--tinta-2); text-align: center; }
+.mini .pant { width: 92px; height: 190px; border-radius: 18px; border: 1px solid #E3DFE6; display: grid; place-items: center; overflow: hidden; }
+.mini .circulo { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; }
+
+/* ── El teléfono ─────────────────────────────────────────────────────────── */
+.tel { position: relative; width: 100%; max-width: 340px; height: 700px; margin: 0 auto; border-radius: 44px; background: #fff; border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30,10,40,.28); overflow: hidden; isolation: isolate; font-size: 13px; line-height: 1.3; }
+.app { position: absolute; inset: 0; display: flex; flex-direction: column; background: #fff; overflow: hidden; }
+.app::before, .app::after { content: ""; position: absolute; z-index: 0; border-radius: 50%; filter: blur(50px); pointer-events: none; }
+.app::before { width: 240px; height: 240px; left: -80px; top: 40px; background: rgba(239,48,147,.26); }
+.app::after { width: 270px; height: 270px; right: -100px; bottom: 90px; background: rgba(92,176,255,.32); }
+.contenido { position: relative; z-index: 1; flex: 1; padding: 52px 14px 10px; display: flex; flex-direction: column; gap: 10px; }
+.hola { font-family: var(--titulo); font-weight: 800; font-size: 26px; letter-spacing: -.03em; line-height: 1; }
+.hola span { color: var(--magenta); }
+.sub { font-size: 12px; color: var(--tinta-2); margin-top: -4px; }
+.vidrio { background: var(--vidrio); border: 1px solid rgba(255,255,255,.9); border-radius: 22px; box-shadow: var(--vidrio-sombra); }
+.cierra { padding: 12px; display: grid; gap: 4px; }
+.cierra b { font-size: 13.5px; } .cierra span { font-size: 11.5px; color: var(--tinta-2); }
+.ligas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.liga { height: 128px; border-radius: 22px; padding: 12px; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; }
+.liga b { font-family: var(--titulo); font-size: 17px; letter-spacing: -.02em; } .liga span { font-size: 11px; opacity: .9; }
+.liga.mx { background: linear-gradient(150deg, #0E7A47, #18A058); } .liga.nfl { background: linear-gradient(150deg, #13315C, #1F86EA); }
+.franja { height: 54px; border-radius: 18px; }
+.nav { position: relative; z-index: 2; flex: none; margin: 0 8px 10px; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; padding: 7px 4px 6px; border-radius: 28px; }
+.pest { display: grid; justify-items: center; gap: 2px; font-size: 9.5px; font-weight: 600; color: var(--tinta-2); }
+.pest svg { width: 22px; height: 22px; }
+.pest.centro { margin-top: -28px; color: var(--magenta); }
+.sello { width: 54px; height: 54px; border-radius: 50%; background: var(--magenta); display: grid; place-items: center; box-shadow: 0 10px 18px -8px rgba(239,48,147,.7); }
+.sello svg { width: 30px; height: auto; }
+
+/* Lo que va encima de la app al arrancar */
+.arranque { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; pointer-events: none; }
+.v23 { display: block; }
+.v23 path { fill: currentColor; }
+
+/* A · el 23 que rebota, sobre blanco */
+#tel-a .arranque { background: #fff; }
+#tel-a .figura { color: var(--magenta); width: 132px; }
+/* B · la noche del icono */
+#tel-b .arranque { background: var(--noche); }
+#tel-b .figura { color: var(--magenta); width: 132px; }
+/* C · el sello que cae a su lugar */
+#tel-c .arranque { background: #fff; }
+#tel-c .figura { width: 128px; height: 128px; border-radius: 50%; background: var(--magenta); display: grid; place-items: center; box-shadow: 0 18px 30px -12px rgba(239,48,147,.65); }
+#tel-c .figura svg { width: 72px; color: #fff; }
+
+/* Reposo: la app a la vista y el arranque ya ido (lo que se ve sin animar) */
+.tel .arranque { opacity: 0; }
+.tel.corre .arranque { opacity: 1; }
+
+/* ── A ── 0–0.8 s quieto (lo que pinta el sistema), 0.8–1.7 s gelatina, 1.7–2.15 s se va */
+#tel-a.corre .arranque { animation: a-velo 2.15s linear forwards; }
+#tel-a.corre .figura { animation: a-gelatina 2.15s cubic-bezier(.3,.7,.4,1) forwards; }
+#tel-a.corre .contenido, #tel-a.corre .nav { animation: aparece 2.15s linear both; --entra: 79%; }
+@keyframes a-velo { 0%, 78% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes a-gelatina {
+  0%, 37% { transform: translateY(0) scale(1, 1); }
+  45% { transform: translateY(0) scale(1.28, .68); }
+  55% { transform: translateY(-34px) scale(.9, 1.12); }
+  64% { transform: translateY(0) scale(1.1, .9); }
+  72% { transform: translateY(0) scale(1, 1); }
+  100% { transform: translateY(-150px) scale(.4, .4); opacity: 0; }
+}
+/* ── B ── 0–0.7 s noche quieta, 0.7–1.35 s la noche sube como telón y el 23 baja al sello */
+#tel-b.corre .arranque { animation: b-telon 1.35s cubic-bezier(.7,0,.2,1) forwards; }
+#tel-b.corre .figura { animation: b-23 1.35s cubic-bezier(.6,0,.2,1) forwards; }
+#tel-b.corre .contenido, #tel-b.corre .nav { animation: aparece-b 1.35s linear both; }
+@keyframes b-telon { 0%, 52% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 100% 0); } }
+@keyframes b-23 { 0%, 52% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-260px) scale(.5); opacity: 0; } }
+/* ── C ── 0–0.6 s el sello quieto, 0.6–1.15 s cae a la barra y se encoge, la app aparece alrededor */
+#tel-c.corre .arranque { animation: c-velo 1.2s linear forwards; }
+#tel-c.corre .figura { animation: c-cae 1.2s cubic-bezier(.5,0,.15,1) forwards; }
+#tel-c.corre .contenido { animation: aparece-c 1.2s linear both; }
+#tel-c.corre .nav .sello { animation: c-llega 1.2s linear both; }
+@keyframes c-velo { 0%, 50% { background-color: #fff; } 85%, 100% { background-color: rgba(255,255,255,0); } }
+@keyframes c-cae {
+  0%, 50% { transform: translateY(0) scale(1); }
+  92% { transform: translateY(var(--caida, 296px)) scale(.42); }
+  96% { transform: translateY(var(--caida, 296px)) scale(.45); }
+  100% { transform: translateY(var(--caida, 296px)) scale(.42); }
+}
+@keyframes c-llega { 0%, 99% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes aparece { 0%, 74% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: none; } }
+@keyframes aparece-b { 0%, 50% { opacity: .3; } 100% { opacity: 1; } }
+@keyframes aparece-c { 0%, 60% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: none; } }
+/* «Reducir movimiento» (la casilla de arriba o el del sistema): un fundido y nada más */
+.tel.quieto.corre .figura, .tel.quieto.corre .contenido, .tel.quieto.corre .nav, .tel.quieto.corre .nav .sello { animation: none !important; }
+.tel.quieto.corre .arranque { animation: fundido .9s linear forwards !important; clip-path: none !important; }
+@keyframes fundido { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .tel.corre .figura, .tel.corre .contenido, .tel.corre .nav, .tel.corre .nav .sello { animation: none !important; }
+  .tel.corre .arranque { animation: fundido .9s linear forwards !important; clip-path: none !important; }
+}
+.reloj { position: absolute; z-index: 9; top: 12px; left: 50%; transform: translateX(-50%); font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums; padding: 2px 8px; border-radius: 99px; background: rgba(12,11,18,.55); color: #fff; opacity: 0; transition: opacity .2s; }
+.tel.corre .reloj { opacity: 1; }
+
+/* ── Por dentro ─────────────────────────────────────────────────────────── */
+.dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .dos { grid-template-columns: minmax(0, 1fr); } }
+.caja { padding: 18px; border-radius: 18px; border: 1px solid var(--linea); min-width: 0; }
+.caja h3 { font-family: var(--titulo); font-weight: 700; font-size: 17px; margin: 0 0 8px; letter-spacing: -.01em; }
+.caja ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 13.5px; color: var(--tinta-2); }
+.caja code { font-size: 12.5px; background: var(--velo); padding: 1px 5px; border-radius: 6px; color: var(--tinta); }
+.tabla-w { overflow-x: auto; margin-top: 18px; }
+.tabla-r { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 560px; }
+.tabla-r th, .tabla-r td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+.tabla-r th { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-2); }
+.tabla-r td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.decide { margin-top: 64px; padding: 24px; border-radius: 24px; background: var(--velo); }
+.decide h2 { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; margin: 0 0 14px; }
+.preg { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; counter-reset: p; }
+.preg > li { counter-increment: p; display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 10px; }
+.preg > li::before { content: counter(p); font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); line-height: 1.1; }
+.preg h3 { margin: 0 0 4px; font-family: var(--titulo); font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
+.preg p { margin: 0 0 6px; font-size: 14px; color: var(--tinta-2); max-width: 72ch; }
+.preg ul { margin: 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; max-width: 72ch; }
+.rec { display: inline-block; padding: 1px 8px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-size: 11.5px; font-weight: 700; margin-left: 4px; white-space: nowrap; }
+.pie { margin-top: 18px; font-size: 13px; color: var(--tinta-2); max-width: 76ch; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="veintitres" viewBox="39 -677 1090 691"><path fill="currentColor" d="M569 0L41 0L41-160L304-325Q320-335 337-348Q354-361 368.5-378Q383-395 392-415.5Q401-436 401-461Q401-487 389.5-505Q378-523 356.5-532.5Q335-542 304-542Q269-542 247.5-531Q226-520 214.5-500.5Q203-481 199-456Q195-431 195-404L40-437Q38-512 70-565.5Q102-619 162.5-648Q223-677 307-677Q381-677 438.5-654Q496-631 528.5-585.5Q561-540 561-472Q561-422 544-381.5Q527-341 500-310Q473-279 440.5-255.5Q408-232 378-215L231-133L231-124L569-130M847 14Q780 14 730.5 1Q681-12 648-36.5Q615-61 596.5-97Q578-133 573-178L718-224Q720-197 729.5-175.5Q739-154 756-139Q773-124 797-116.5Q821-109 851-109Q886-109 912.5-119.5Q939-130 953.5-151.5Q968-173 968-205Q968-245 939.5-271.5Q911-298 852-308Q793-318 702-308L702-397L921-526L921-535L608-532L608-661L1084-661L1084-514L878-385L878-375Q973-382 1027.5-358Q1082-334 1105.5-291Q1129-248 1129-199Q1129-133 1098.5-85.5Q1068-38 1005.5-12Q943 14 847 14"/></symbol>
+</svg>
+
+<main class="pagina">
+  <p class="etapa">Etapa 5 · Artefacto 31 · Pantalla de arranque</p>
+  <h1>Lo primero que se ve al <b>abrir</b></h1>
+  <p class="entrada">Hoy la app abre con una pantalla en blanco mientras carga las fuentes y tu sesión. Arrancar tiene dos tiempos. Primero, el sistema pinta una imagen fija antes de que exista la app (iOS y Android la dibujan solos; no se anima). Después, la app toma el relevo, y ahí sí podemos mover el 23 hasta que aparece el Inicio.</p>
+  <p class="entrada">Las tres variantes cambian ese relevo. Arriba de cada teléfono está lo que pinta el sistema en iPhone y en Android 12 o más nuevo, donde Google obliga a poner el icono dentro de un círculo.</p>
+  <ul class="indice">
+    <li><a href="#variantes">Las tres variantes</a></li>
+    <li><a href="#por-dentro">Tiempos y reglas</a></li>
+    <li><a href="#decide">Lo que decides</a></li>
+  </ul>
+
+  <section class="seccion" id="variantes">
+    <h2>Tres formas de abrir</h2>
+    <p>Se muestra un arranque en frío: la app estaba cerrada del todo. Al volver a abrirla desde segundo plano no sale nada de esto; el sistema la regresa tal como estaba.</p>
+    <div class="controles">
+      <button type="button" class="tecla" id="repetir-todo">Repetir los tres</button>
+      <label class="casilla" for="quieto"><input type="checkbox" id="quieto"> Ver con «reducir movimiento»</label>
+    </div>
+
+    <div class="tres">
+      <article class="var">
+        <div>
+          <div class="var-cab"><span class="var-letra">A</span><h3 class="var-nombre">El 23 que rebota</h3></div>
+          <p class="var-idea">Fondo blanco con el 23 magenta en medio. Cuando la app está lista, el 23 hace el gesto de gelatina del logo (se aplasta, rebota) y sube encogiéndose mientras aparece el Inicio.</p>
+        </div>
+        <div class="sistema" aria-label="Lo que pinta el sistema en la variante A">
+          <div class="mini"><div class="pant" style="background:#fff"><svg class="v23" style="width:46px;color:var(--magenta)"><use href="#veintitres"/></svg></div>iPhone</div>
+          <div class="mini"><div class="pant" style="background:#fff"><div class="circulo" style="background:#fff;box-shadow:0 0 0 1px var(--linea)"><svg class="v23" style="width:30px;color:var(--magenta)"><use href="#veintitres"/></svg></div></div>Android 12+</div>
+        </div>
+        <div class="tel" id="tel-a"></div>
+        <button type="button" class="tecla clara repetir" data-repetir="tel-a">Repetir A</button>
+        <ul class="notas">
+          <li>Usa el gesto de gelatina que ya elegiste para el logo.</li>
+          <li>Sobre blanco, como el resto de la app: nada cambia de color.</li>
+          <li class="menos">Es la más larga, unos 2.1 segundos, y se repite en cada arranque en frío.</li>
+          <li class="menos">Sin sesión, el 23 rebotaría dos veces seguidas: aquí y en la pantalla de entrar.</li>
+        </ul>
+      </article>
+
+      <article class="var">
+        <div>
+          <div class="var-cab"><span class="var-letra">B</span><h3 class="var-nombre">La noche del icono</h3></div>
+          <p class="var-idea">Fondo noche con el 23 magenta, igual que el icono: al tocarlo, el teléfono parece abrir el mismo cuadro. Luego la noche sube como telón y deja ver el Inicio en blanco.</p>
+        </div>
+        <div class="sistema" aria-label="Lo que pinta el sistema en la variante B">
+          <div class="mini"><div class="pant" style="background:var(--noche)"><svg class="v23" style="width:46px;color:var(--magenta)"><use href="#veintitres"/></svg></div>iPhone</div>
+          <div class="mini"><div class="pant" style="background:var(--noche)"><div class="circulo" style="background:var(--noche)"><svg class="v23" style="width:30px;color:var(--magenta)"><use href="#veintitres"/></svg></div></div>Android 12+</div>
+        </div>
+        <div class="tel" id="tel-b"></div>
+        <button type="button" class="tecla clara repetir" data-repetir="tel-b">Repetir B</button>
+        <ul class="notas">
+          <li>Continúa el icono sin corte: es la que más se siente «nativa».</li>
+          <li>Corta, unos 1.35 segundos, y con carácter.</li>
+          <li class="menos">El salto de noche a blanco es brusco a medianoche con el brillo bajo.</li>
+          <li class="menos">La barra de estado cambia de color a mitad del telón.</li>
+        </ul>
+      </article>
+
+      <article class="var">
+        <div>
+          <div class="var-cab"><span class="var-letra">C</span><h3 class="var-nombre">El sello cae a su lugar</h3></div>
+          <p class="var-idea">Fondo blanco con el sello del 23: el círculo magenta de la barra, en grande. Cuando la app está lista, el sello cae y se encoge hasta su sitio en «Inicio», y la app aparece a su alrededor.</p>
+        </div>
+        <div class="sistema" aria-label="Lo que pinta el sistema en la variante C">
+          <div class="mini"><div class="pant" style="background:#fff"><div class="circulo" style="width:58px;height:58px;background:var(--magenta)"><svg class="v23" style="width:32px;color:#fff"><use href="#veintitres"/></svg></div></div>iPhone</div>
+          <div class="mini"><div class="pant" style="background:#fff"><div class="circulo" style="background:var(--magenta)"><svg class="v23" style="width:28px;color:#fff"><use href="#veintitres"/></svg></div></div>Android 12+</div>
+        </div>
+        <div class="tel" id="tel-c"></div>
+        <button type="button" class="tecla clara repetir" data-repetir="tel-c">Repetir C</button>
+        <ul class="notas">
+          <li>Explica sin palabras que el 23 de abajo es «Inicio».</li>
+          <li>La más corta, 1.2 segundos, y se ve igual en iPhone y en Android 12+: allá el círculo ya es la forma.</li>
+          <li>Deja la gelatina del logo para la pantalla de entrar, sin repetirla.</li>
+          <li class="menos">Si la sesión tarda, el sello tiene que esperar latiendo y eso alarga el arranque.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="seccion" id="por-dentro">
+    <h2>Tiempos y reglas</h2>
+    <p>Esto vale igual para las tres. La imagen fija la pinta el sistema, así que entra en la próxima compilación junto con la imagen de grupo. El relevo animado lo pinta la app y después podrá ajustarse por OTA.</p>
+    <div class="dos">
+      <div class="caja">
+        <h3>Cuándo se va</h3>
+        <ul>
+          <li>El sistema quita su imagen cuando la app avisa que tiene <b>las fuentes y la sesión</b>. Hoy eso pasa antes y se ve el blanco: es el hueco que esto tapa.</li>
+          <li>El relevo dura lo de la variante y después la app manda. Si la sesión tarda, la figura <b>late</b> (crece un 6 % y vuelve) hasta que llega, con un techo de 8 segundos.</li>
+          <li><b>Sin sesión</b>, el relevo termina en la pantalla de entrar y no en el Inicio.</li>
+          <li>Con <b>«reducir movimiento»</b> no hay caída ni rebote: un fundido de 300 ms. Prueba la casilla de arriba.</li>
+        </ul>
+      </div>
+      <div class="caja">
+        <h3>Lo que se agrega</h3>
+        <ul>
+          <li>El plugin <code>expo-splash-screen</code> en <code>app.json</code>, con su imagen y su fondo. Ya está instalado; falta configurarlo.</li>
+          <li>Dos imágenes nuevas: la figura para iPhone y la de Android 12+, ya recortada para el círculo de 240 dp que exige Google.</li>
+          <li>Un componente <code>Arranque</code> que toma el relevo con Reanimated, igual que el logo, y lo quita cuando terminó.</li>
+          <li>El ícono de notificación de Android queda como está: es otra imagen.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tabla-w">
+      <table class="tabla-r">
+        <thead><tr><th>Variante</th><th>Imagen fija</th><th>Relevo</th><th>Total en frío</th><th>Fondo del sistema</th></tr></thead>
+        <tbody>
+          <tr><td><b>A</b> · El 23 que rebota</td><td class="num">≈ 0.8 s</td><td class="num">1.35 s</td><td class="num">≈ 2.15 s</td><td>Blanco</td></tr>
+          <tr><td><b>B</b> · La noche del icono</td><td class="num">≈ 0.7 s</td><td class="num">0.65 s</td><td class="num">≈ 1.35 s</td><td>Noche #040710</td></tr>
+          <tr><td><b>C</b> · El sello cae a su lugar</td><td class="num">≈ 0.6 s</td><td class="num">0.6 s</td><td class="num">≈ 1.2 s</td><td>Blanco</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="decide" id="decide">
+    <h2>Lo que decides</h2>
+    <ol class="preg">
+      <li><div><h3>¿Qué variante?</h3><p>A, B o C. Mi recomendación es <b>C</b>: es la más corta, se ve igual en los dos sistemas (en Android el círculo ya es la forma obligada) y le enseña a quien estrena la app que el 23 de abajo es «Inicio». Además, la gelatina del logo se queda en la pantalla de entrar, sin verla dos veces seguidas.</p></div></li>
+      <li><div><h3>¿Solo en arranque en frío?</h3>
+        <ul>
+          <li><b>Sí</b> <span class="rec">Recomendado</span>: al volver desde segundo plano no sale nada, la app sigue donde estaba.</li>
+          <li>También al volver si pasaron más de 30 minutos: se siente como «abrir de nuevo», pero cuesta un segundo cada vez.</li>
+        </ul></div></li>
+      <li><div><h3>Si llega una actualización por OTA al abrir</h3>
+        <ul>
+          <li><b>Se aplica en la siguiente apertura</b> <span class="rec">Recomendado</span>: se descarga callada y no hay un segundo arranque visible.</li>
+          <li>Se aplica al momento si terminó de bajar mientras se ve el arranque: lo nuevo llega antes, pero a veces la app parpadea y arranca dos veces.</li>
+        </ul></div></li>
+      <li><div><h3>El techo de espera</h3><p>Propongo <b>8 segundos</b> latiendo como máximo. Si la sesión no llegó, la app abre de todos modos y cada pantalla dice «Sin conexión» como hoy. ¿Te parece?</p></div></li>
+    </ol>
+    <p class="pie">Contesta por número como siempre (por ejemplo «1 C, 2 Ok, 3 Ok, 4 Ok»). Con eso lo construyo, lo pruebo en la versión web y queda listo para la compilación de iPhone y Android.</p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const V23 = (estilo) => `<svg class="v23" style="${estilo}"><use href="#veintitres"/></svg>`;
+  const NAV = `
+    <nav class="nav vidrio" aria-hidden="true">
+      <span class="pest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>En vivo</span>
+      <span class="pest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="3.2"/><circle cx="16.5" cy="10" r="2.6"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5" stroke-linecap="round"/></svg>Grupos</span>
+      <span class="pest centro"><span class="sello">${V23("color:#fff")}</span>Inicio</span>
+      <span class="pest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Pronos</span>
+      <span class="pest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="3.6"/><path d="M5 20c1.2-3.6 3.9-5.5 7-5.5s5.8 1.9 7 5.5" stroke-linecap="round"/></svg>Yo</span>
+    </nav>`;
+  const APP = `
+    <div class="app">
+      <div class="contenido">
+        <div class="hola">Hola, <span>braulio23</span></div>
+        <div class="sub">Jornada 17 · cierra hoy a las 19:55</div>
+        <div class="cierra vidrio"><b>Te faltan 4 de 9 en Liga MX</b><span>Cierra en 3 h 12 min</span></div>
+        <div class="ligas">
+          <div class="liga mx"><b>Liga MX</b><span>Jornada 17 · 3.º en tu estado</span></div>
+          <div class="liga nfl"><b>NFL</b><span>Semana 13 · 41 pts</span></div>
+        </div>
+        <div class="franja vidrio"></div>
+        <div class="franja vidrio"></div>
+      </div>
+      ${NAV}
+    </div>`;
+  const FIGURA = {
+    "tel-a": `<div class="figura">${V23("width:100%")}</div>`,
+    "tel-b": `<div class="figura">${V23("width:100%")}</div>`,
+    "tel-c": `<div class="figura">${V23("")}</div>`,
+  };
+  const DURA = { "tel-a": 2150, "tel-b": 1350, "tel-c": 1200 };
+  const relojes = {};
+
+  for (const id of Object.keys(FIGURA)) {
+    const t = document.getElementById(id);
+    t.innerHTML = `${APP}<div class="arranque">${FIGURA[id]}</div><span class="reloj">0.0 s</span>`;
+  }
+
+  // La caída del sello de C: del centro de la pantalla al centro del sello de la barra.
+  function medirCaida() {
+    const t = document.getElementById("tel-c");
+    const sello = t.querySelector(".nav .sello").getBoundingClientRect();
+    const caja = t.getBoundingClientRect();
+    const destino = sello.top + sello.height / 2 - caja.top;
+    t.style.setProperty("--caida", `${Math.round(destino - caja.height / 2)}px`);
+  }
+
+  function correr(id) {
+    const t = document.getElementById(id);
+    const quieto = document.getElementById("quieto").checked;
+    t.classList.toggle("quieto", quieto);
+    t.classList.remove("corre");
+    void t.offsetWidth;
+    if (id === "tel-c") medirCaida();
+    t.classList.add("corre");
+    const reloj = t.querySelector(".reloj");
+    const inicio = performance.now();
+    const dura = quieto ? 900 : DURA[id];
+    cancelAnimationFrame(relojes[id]);
+    const paso = (ahora) => {
+      const s = Math.min(ahora - inicio, dura) / 1000;
+      reloj.textContent = `${s.toFixed(1)} s`;
+      if (ahora - inicio < dura + 400) relojes[id] = requestAnimationFrame(paso);
+      else t.classList.remove("corre");
+    };
+    relojes[id] = requestAnimationFrame(paso);
+  }
+
+  document.querySelectorAll("[data-repetir]").forEach((b) => b.addEventListener("click", () => correr(b.dataset.repetir)));
+  document.getElementById("repetir-todo").addEventListener("click", () => Object.keys(FIGURA).forEach(correr));
+  document.getElementById("quieto").addEventListener("change", () => Object.keys(FIGURA).forEach(correr));
+  window.addEventListener("resize", medirCaida);
+  setTimeout(() => Object.keys(FIGURA).forEach(correr), 700);
+})();
+</script>
