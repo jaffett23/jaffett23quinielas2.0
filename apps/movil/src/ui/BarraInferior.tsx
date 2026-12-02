@@ -9,6 +9,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } fr
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle, Defs, LinearGradient, Path, Rect, Stop } from "react-native-svg";
 import { usePendientesSociales } from "@/amigos/datos";
+import { VEINTITRES_MARCO, VEINTITRES_PROPORCION, VEINTITRES_TRAZO } from "@/marca/veintitres";
 import { asentar, color, fuente } from "@/tema";
 import { t } from "@/textos";
 import { Vidrio } from "./Vidrio";
@@ -110,15 +111,20 @@ export function BarraInferior({ state, navigateToTab }: BottomTabBarProps) {
       </Vidrio>
       <View style={e.selloCapa} pointerEvents="box-none">
         <Pressable onPress={() => ir("index")} style={e.sello} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" testID="tab-home-sello">
-          <Text style={e.selloTexto}>23</Text>
+          <Svg width={ANCHO_23} height={ANCHO_23 / VEINTITRES_PROPORCION} viewBox={VEINTITRES_MARCO}><Path d={VEINTITRES_TRAZO} fill="#fff" /></Svg>
         </Pressable>
       </View>
     </View>
   );
 }
 
-/** Cuánto sobresale el 23 por encima de la barra de vidrio. */
-const SOBRESALE = 34;
+/** El sello: un círculo de 56 con el 23 dibujado (no escrito) a 40 de ancho, casi al borde.
+ *  Sobresale 16 del vidrio y su borde de abajo queda a 3 de «Inicio» (pedido el 2 de diciembre). */
+const SELLO = 56;
+const ANCHO_23 = 40;
+const SOBRESALE = 16;
+/** Lo que ocupa el sello dentro de la fila: de la orilla del vidrio (8 + 4 de relleno) a 3 sobre el rótulo. */
+const HUECO = SELLO - SOBRESALE - 12;
 
 const e = StyleSheet.create({
   globo: { position: "absolute", top: 0, right: "22%", minWidth: 17, height: 17, paddingHorizontal: 4, borderRadius: 9, backgroundColor: color.magenta, alignItems: "center", justifyContent: "center" },
@@ -130,11 +136,10 @@ const e = StyleSheet.create({
   pestana: { flex: 1, alignItems: "center", gap: 3, paddingVertical: 4 },
   rotulo: { fontFamily: fuente.textoFuerte, fontSize: 10, color: color.tinta2 },
   rotuloActivo: { color: color.azul },
-  hueco: { height: 30 },
+  hueco: { height: HUECO },
   // Arriba del todo del contenedor: sobresale SOBRESALE px del vidrio y su borde de abajo cae sobre el hueco, sin tapar «Inicio».
   selloCapa: { position: "absolute", top: 0, left: 0, right: 0, alignItems: "center" },
-  sello: { width: 64, height: 64, borderRadius: 32, backgroundColor: color.magenta, alignItems: "center", justifyContent: "center", shadowColor: color.magenta, shadowOpacity: 0.55, shadowRadius: 12, shadowOffset: { width: 0, height: 8 }, elevation: 8 },
-  selloTexto: { fontFamily: fuente.titulo, fontSize: 28, color: "#fff", letterSpacing: -1.4 },
+  sello: { width: SELLO, height: SELLO, borderRadius: SELLO / 2, backgroundColor: color.magenta, alignItems: "center", justifyContent: "center", shadowColor: color.magenta, shadowOpacity: 0.55, shadowRadius: 12, shadowOffset: { width: 0, height: 8 }, elevation: 8 },
   lampara: { position: "absolute", top: -8, height: 52, alignItems: "center" },
   filete: { width: 26, height: 3, borderBottomLeftRadius: 4, borderBottomRightRadius: 4, backgroundColor: color.magenta },
   haz: { position: "absolute", top: 0 },

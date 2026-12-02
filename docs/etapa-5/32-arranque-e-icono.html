@@ -1,0 +1,246 @@
+<title>Arranque e icono</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap">
+<style>
+/* Layout: tres bloques de opciones (con sesión, sin sesión, icono), cada uno con sus
+   teléfonos o iconos lado a lado y un «Repetir»; al final, las preguntas. Un solo tema a
+   propósito: el producto es Light Mode sobre blanco puro. */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78; --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --fondo: #FFFFFF; --azul: #1F86EA; --lima: #D8FF5E; --lima-tinta: #24330A; --verde: #18A058; --rojo: #E5484D;
+  --linea: rgba(20, 10, 40, .10); --velo: rgba(20, 10, 40, .06);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--fondo); }
+body { color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pagina { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 44px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+h1 b { color: var(--magenta); }
+.entrada { color: var(--tinta-2); max-width: 70ch; margin: 0 0 10px; }
+.seccion { margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--linea); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.025em; line-height: 1.05; margin: 0 0 8px; }
+.seccion > p { color: var(--tinta-2); max-width: 72ch; margin: 0 0 20px; }
+.tecla { border: 0; border-radius: 99px; padding: 9px 16px; font-size: 13.5px; font-weight: 700; background: var(--magenta); color: #fff; box-shadow: 0 3px 0 var(--magenta-tinta); }
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; align-items: start; margin-top: 18px; }
+@media (max-width: 960px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 44px; } }
+.var { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.var-cab { display: flex; align-items: baseline; gap: 10px; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 19px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 19px; letter-spacing: -.015em; margin: 0; }
+.var-idea { margin: 0; color: var(--tinta-2); font-size: 14px; }
+.rec { display: inline-block; padding: 1px 8px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-size: 11.5px; font-weight: 700; margin-left: 6px; white-space: nowrap; vertical-align: 2px; }
+
+/* Teléfono chico */
+.tel { position: relative; width: 100%; max-width: 300px; height: 560px; margin: 0 auto; border-radius: 40px; background: #fff; border: 1px solid #E3DFE6; box-shadow: 0 26px 50px -26px rgba(30,10,40,.28); overflow: hidden; isolation: isolate; }
+.tel::before, .tel::after { content: ""; position: absolute; z-index: 0; border-radius: 50%; filter: blur(46px); pointer-events: none; }
+.tel::before { width: 200px; height: 200px; left: -70px; top: 30px; background: rgba(239,48,147,.24); }
+.tel::after { width: 220px; height: 220px; right: -90px; bottom: 60px; background: rgba(92,176,255,.3); }
+.zona { position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 46%; }
+.v23 { position: absolute; width: 118px; height: 75px; color: var(--magenta); }
+.v23 svg { width: 100%; height: 100%; display: block; }
+.forma { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 22px; display: grid; gap: 8px; }
+.forma .seg { height: 30px; border-radius: 99px; background: var(--velo); }
+.forma .campo { height: 38px; border-radius: 12px; border: 1px solid var(--linea); background: rgba(255,255,255,.7); }
+.forma .boton { height: 40px; border-radius: 12px; background: var(--magenta); }
+.inicio { position: absolute; inset: 0; z-index: 1; padding: 44px 14px 0; display: grid; gap: 8px; align-content: start; }
+.inicio .hola { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.03em; } .inicio .hola span { color: var(--magenta); }
+.inicio .tarjeta { height: 60px; border-radius: 18px; background: rgba(255,255,255,.75); box-shadow: 0 8px 22px -14px rgba(40,20,70,.3); }
+.inicio .ligas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.inicio .liga { height: 110px; border-radius: 18px; }
+.velo { position: absolute; inset: 0; z-index: 2; background: #fff; }
+.reloj { position: absolute; z-index: 9; top: 10px; left: 50%; transform: translateX(-50%); font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums; padding: 2px 8px; border-radius: 99px; background: rgba(12,11,18,.55); color: #fff; }
+
+/* ── Con sesión ── */
+/* C1 · Cae desde arriba: el sistema pinta blanco liso; el 23 cae, se aplasta, rebota y sube; aparece el Inicio. */
+#c1 .v23, #c2 .v23 { left: calc(50% - 59px); top: calc(50% - 38px); z-index: 3; }
+#c1.corre .v23 { animation: c1 2.4s linear forwards; }
+#c1.corre .velo, #c2.corre .velo { animation: velo-fuera 2.4s linear forwards; }
+#c1.corre .inicio, #c2.corre .inicio { animation: aparece 2.4s linear both; }
+@keyframes c1 {
+  0% { transform: translateY(-420px) scale(.9, 1.15); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+  28% { transform: translateY(0) scale(.92, 1.12); }
+  32% { transform: translateY(0) scale(1.28, .68); animation-timing-function: cubic-bezier(.2,.6,.35,1); }
+  42% { transform: translateY(-46px) scale(.9, 1.14); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+  52% { transform: translateY(0) scale(1.12, .88); }
+  60% { transform: translateY(0) scale(.97, 1.04); }
+  66% { transform: translateY(0) scale(1, 1); animation-timing-function: cubic-bezier(.5,0,.2,1); }
+  86%, 100% { transform: translateY(-190px) scale(.4); opacity: 0; }
+}
+/* C2 · Salta y cae: el sistema pinta el 23 al centro; brinca hasta salirse por arriba, cae y rebota. */
+#c2.corre .v23 { animation: c2 2.4s linear forwards; }
+@keyframes c2 {
+  0%, 14% { transform: translateY(0) scale(1); }
+  18% { transform: translateY(0) scale(1.18, .8); animation-timing-function: cubic-bezier(.2,.7,.4,1); }
+  32% { transform: translateY(-330px) scale(.88, 1.16); animation-timing-function: cubic-bezier(.6,0,1,.5); }
+  46% { transform: translateY(0) scale(.92, 1.12); }
+  50% { transform: translateY(0) scale(1.28, .68); animation-timing-function: cubic-bezier(.2,.6,.35,1); }
+  58% { transform: translateY(-40px) scale(.92, 1.12); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+  66% { transform: translateY(0) scale(1.1, .9); }
+  72% { transform: translateY(0) scale(1, 1); animation-timing-function: cubic-bezier(.5,0,.2,1); }
+  88%, 100% { transform: translateY(-190px) scale(.4); opacity: 0; }
+}
+@keyframes velo-fuera { 0%, 70% { opacity: 1; } 88%, 100% { opacity: 0; } }
+@keyframes aparece { 0%, 72% { opacity: 0; transform: translateY(8px); } 92%, 100% { opacity: 1; transform: none; } }
+
+/* ── Sin sesión: el 23 vive en la zona de arriba de la pantalla de entrar ── */
+/* S1 · Pelota libre: rebota de pared a pared y de piso a techo, sin parar, aplastándose al chocar. */
+#s1 .v23 { left: 0; top: 0; animation: s1-x 3.1s linear infinite alternate, s1-y 2.3s linear infinite alternate; }
+#s1 .v23 svg { animation: s1-aplasta 2.3s linear infinite alternate; }
+@keyframes s1-x { from { left: 0; } to { left: calc(100% - 118px); } }
+@keyframes s1-y { from { top: 34px; animation-timing-function: cubic-bezier(.55,0,1,.45); } to { top: calc(100% - 75px); } }
+@keyframes s1-aplasta { 0%, 92% { transform: scale(1); } 100% { transform: scale(1.2, .74); transform-origin: 50% 100%; } }
+/* S2 · Cae y rebota hasta quedarse: desde lo alto de la pantalla, cuatro rebotes cada vez más bajos y luego tiembla quieto. */
+#s2 .v23 { left: calc(50% - 59px); top: calc(100% - 75px); transform-origin: 50% 100%; }
+#s2.corre .v23 { animation: s2 2.6s linear forwards, temblor 2.8s ease-in-out 2.6s infinite; }
+@keyframes s2 {
+  0% { transform: translateY(-230px); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+  24% { transform: translateY(0) scale(1.28, .68); animation-timing-function: cubic-bezier(0,.55,.45,1); }
+  40% { transform: translateY(-120px) scale(.92, 1.1); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+  54% { transform: translateY(0) scale(1.2, .78); animation-timing-function: cubic-bezier(0,.55,.45,1); }
+  65% { transform: translateY(-56px) scale(.96, 1.05); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+  75% { transform: translateY(0) scale(1.12, .88); animation-timing-function: cubic-bezier(0,.55,.45,1); }
+  82% { transform: translateY(-20px); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+  89% { transform: translateY(0) scale(1.05, .95); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes temblor { 0%, 100% { transform: scale(1); } 25% { transform: scale(1.05, .95); } 55% { transform: scale(.97, 1.04); } 78% { transform: scale(1.015, .99); } }
+/* S3 · Brinca en su sitio: al centro de su zona, brinca sin parar como pelota, aplastándose en cada toque. */
+#s3 .v23 { left: calc(50% - 59px); top: calc(100% - 75px); transform-origin: 50% 100%; animation: s3 1.05s linear infinite; }
+@keyframes s3 {
+  0% { transform: translateY(0) scale(1.26, .7); animation-timing-function: cubic-bezier(0,.55,.45,1); }
+  12% { transform: translateY(-20px) scale(.9, 1.14); }
+  50% { transform: translateY(-150px) scale(.97, 1.04); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+  94% { transform: translateY(0) scale(.92, 1.1); }
+  100% { transform: translateY(0) scale(1.26, .7); }
+}
+@media (prefers-reduced-motion: reduce) { .v23, .v23 svg, .corre .v23, .corre .velo, .corre .inicio { animation: none !important; } }
+
+/* ── Iconos ── */
+.iconos { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+.icono { width: 108px; display: grid; gap: 6px; justify-items: center; font-size: 11.5px; color: var(--tinta-2); text-align: center; }
+.icono .cara { width: 108px; height: 108px; border-radius: 24px; background: #fff; box-shadow: 0 10px 22px -12px rgba(30,10,40,.35), 0 0 0 1px rgba(20,10,40,.06); position: relative; overflow: hidden; display: grid; place-items: center; }
+.icono .cara.redonda { border-radius: 50%; }
+.icono .cara svg { color: var(--magenta); }
+.escritorio { margin: 16px auto 0; max-width: 300px; border-radius: 26px; padding: 18px 16px; background: linear-gradient(160deg, #3a2f5c, #1d3f6b); display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 10px; }
+.escritorio span { display: grid; justify-items: center; gap: 4px; font-size: 9.5px; color: #fff; }
+.escritorio i { width: 52px; height: 52px; border-radius: 12px; background: rgba(255,255,255,.16); display: block; }
+.escritorio .nuestro i { background: #fff; position: relative; overflow: hidden; }
+
+.decide { margin-top: 56px; padding: 24px; border-radius: 24px; background: var(--velo); }
+.decide h2 { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; margin: 0 0 14px; }
+.preg { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: p; }
+.preg > li { counter-increment: p; display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 10px; }
+.preg > li::before { content: counter(p); font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); line-height: 1.1; }
+.preg h3 { margin: 0 0 4px; font-family: var(--titulo); font-weight: 700; font-size: 17px; }
+.preg p { margin: 0; font-size: 14px; color: var(--tinta-2); max-width: 74ch; }
+.pie { margin-top: 18px; font-size: 13px; color: var(--tinta-2); max-width: 76ch; }
+</style>
+
+
+
+<main class="pagina">
+  <p class="etapa">Etapa 5 · Artefacto 32 · Ajustes del arranque y el icono</p>
+  <h1>El 23 que <b>cae</b>, el que rebota y el icono nuevo</h1>
+  <p class="entrada">Pediste tres cosas que admiten más de una lectura. Para no adivinar, aquí van las opciones animadas. Lo que ya quedó hecho sin preguntar: la barra, con el círculo de 56, el 23 dibujado casi al borde y pegado a «Inicio», y las portadas de la casa, que en el iPhone salían en blanco.</p>
+  <p class="entrada">Qué viaja cómo: la animación y la barra llegan por actualización (OTA), sin compilar. El icono y la imagen fija del sistema son nativos y esperan a la próxima compilación.</p>
+
+  <section class="seccion" id="con-sesion">
+    <h2>Con sesión: el 23 que cae y rebota</h2>
+    <p>«Me gustaba más la primera, donde el 23 caía y luego rebotaba como gelatina»: es la entrada del logo de la pantalla de entrar. Para usarla al abrir la app hay dos caminos, según lo que pinte el sistema antes.</p>
+    <button type="button" class="tecla" data-repetir="c1 c2">Repetir las dos</button>
+    <div class="tres" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+      <article class="var">
+        <div class="var-cab"><span class="var-letra">C1</span><h3 class="var-nombre">Cae desde arriba<span class="rec">Recomendado</span></h3></div>
+        <p class="var-idea">El sistema pinta solo blanco (sin el 23). Al instante el 23 entra cayendo desde arriba, se aplasta, rebota y sube encogiéndose mientras aparece el Inicio. Es la gelatina original, completa.</p>
+        <div class="tel" id="c1"></div>
+      </article>
+      <article class="var">
+        <div class="var-cab"><span class="var-letra">C2</span><h3 class="var-nombre">Salta y cae</h3></div>
+        <p class="var-idea">El sistema pinta el 23 al centro, como ahora. El 23 toma impulso, salta hasta salirse por arriba, cae, se aplasta y rebota. Conserva el 23 desde el primer instante, pero tarda un poco más en caer.</p>
+        <div class="tel" id="c2"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="seccion" id="sin-sesion">
+    <h2>Sin sesión: «que el 23 bote libremente por todo su espacio»</h2>
+    <p>Sin sesión no habrá relevo encima: el 23 del arranque y el de la pantalla de entrar son uno solo, así que ya no se cruzan dos. Su espacio es la parte de arriba de esa pantalla, sobre el formulario. Tres formas de que bote ahí:</p>
+    <button type="button" class="tecla" data-repetir="s2">Repetir S2</button>
+    <div class="tres">
+      <article class="var">
+        <div class="var-cab"><span class="var-letra">S1</span><h3 class="var-nombre">Pelota libre</h3></div>
+        <p class="var-idea">Rebota de pared a pared y de techo a piso, sin parar, aplastándose en cada choque. Vivo y juguetón; nunca se queda quieto mientras escribes.</p>
+        <div class="tel" id="s1"></div>
+      </article>
+      <article class="var">
+        <div class="var-cab"><span class="var-letra">S2</span><h3 class="var-nombre">Cae y rebota hasta quedarse<span class="rec">Recomendado</span></h3></div>
+        <p class="var-idea">Cae desde lo alto de la pantalla y da cuatro botes, cada uno más bajo, hasta quedarse. Ahí tiembla como gelatina. Bota con libertad sin distraer del formulario.</p>
+        <div class="tel" id="s2"></div>
+      </article>
+      <article class="var">
+        <div class="var-cab"><span class="var-letra">S3</span><h3 class="var-nombre">Brinca en su sitio</h3></div>
+        <p class="var-idea">Se queda al centro de su espacio y brinca sin parar, alto, como una pelota que nunca pierde fuerza.</p>
+        <div class="tel" id="s3"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="seccion" id="icono">
+    <h2>El icono: fondo blanco y marco rosa</h2>
+    <p>Tres maneras de poner el marco. En Android, cada marca de teléfono recorta el icono con su propia forma (círculo, gota o cuadro redondeado). Un marco pegado a la orilla puede quedar mordido; uno metido hacia dentro se ve completo en todos.</p>
+    <div class="iconos">
+      <div class="icono"><div class="cara" id="i1"></div><b>I1 · Aro</b><span>Un círculo rosa con el 23 dentro<span class="rec">Recomendado</span></span></div>
+      <div class="icono"><div class="cara" id="i2"></div><b>I2 · Marco adentro</b><span>Un cuadro redondeado rosa, separado de la orilla</span></div>
+      <div class="icono"><div class="cara" id="i3"></div><b>I3 · Marco en la orilla</b><span>Un borde rosa grueso pegado al contorno</span></div>
+    </div>
+    <div class="iconos" style="margin-top:14px">
+      <div class="icono"><div class="cara redonda" id="i1r"></div><span>I1 en Android redondo</span></div>
+      <div class="icono"><div class="cara redonda" id="i2r"></div><span>I2 en Android redondo</span></div>
+      <div class="icono"><div class="cara redonda" id="i3r"></div><span>I3 en Android redondo: la orilla se pierde</span></div>
+    </div>
+    <div class="escritorio" aria-label="Así se ve entre otras apps">
+      <span><i></i>Fotos</span><span><i></i>Mapas</span><span class="nuestro"><i id="mini"></i>Jaffett23</span><span><i></i>Reloj</span>
+      <span><i></i>Música</span><span><i></i>Notas</span><span><i></i>Correo</span><span><i></i>Clima</span>
+    </div>
+  </section>
+
+  <section class="decide" id="decide">
+    <h2>Lo que decides</h2>
+    <ol class="preg">
+      <li><div><h3>Con sesión</h3><p>C1 (cae desde arriba, el sistema pinta blanco) o C2 (salta y cae, el sistema pinta el 23). Recomiendo <b>C1</b>: es exactamente la gelatina que te gustaba. Lo que pinta el sistema cambia en la próxima compilación; mientras tanto, la actualización hará que el 23 de la imagen fija salte y caiga, como en C2.</p></div></li>
+      <li><div><h3>Sin sesión</h3><p>S1, S2 o S3. Recomiendo <b>S2</b>: bota libre por todo su espacio y luego se queda, así no distrae mientras escribes tu correo.</p></div></li>
+      <li><div><h3>El icono</h3><p>I1, I2 o I3, siempre con el 23 magenta sobre blanco. Recomiendo <b>I1</b>, el aro: se ve completo en cualquier Android y recuerda al sello de la barra.</p></div></li>
+    </ol>
+    <p class="pie">Contesta por número (por ejemplo «1 C1, 2 S2, 3 I1»). La animación y la barra te llegan por actualización en cuanto las termine; el icono, en la próxima compilación.</p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const D = "M569 0L41 0L41-160L304-325Q320-335 337-348Q354-361 368.5-378Q383-395 392-415.5Q401-436 401-461Q401-487 389.5-505Q378-523 356.5-532.5Q335-542 304-542Q269-542 247.5-531Q226-520 214.5-500.5Q203-481 199-456Q195-431 195-404L40-437Q38-512 70-565.5Q102-619 162.5-648Q223-677 307-677Q381-677 438.5-654Q496-631 528.5-585.5Q561-540 561-472Q561-422 544-381.5Q527-341 500-310Q473-279 440.5-255.5Q408-232 378-215L231-133L231-124L569-130M847 14Q780 14 730.5 1Q681-12 648-36.5Q615-61 596.5-97Q578-133 573-178L718-224Q720-197 729.5-175.5Q739-154 756-139Q773-124 797-116.5Q821-109 851-109Q886-109 912.5-119.5Q939-130 953.5-151.5Q968-173 968-205Q968-245 939.5-271.5Q911-298 852-308Q793-318 702-308L702-397L921-526L921-535L608-532L608-661L1084-661L1084-514L878-385L878-375Q973-382 1027.5-358Q1082-334 1105.5-291Q1129-248 1129-199Q1129-133 1098.5-85.5Q1068-38 1005.5-12Q943 14 847 14";
+  const V23 = `<svg viewBox="39 -677 1090 691"><path fill="currentColor" d="${D}"/></svg>`;
+  const INICIO = `<div class="inicio"><div class="hola">Hola, <span>braulio23</span></div><div class="tarjeta"></div><div class="ligas"><div class="liga" style="background:linear-gradient(150deg,#0E7A47,#18A058)"></div><div class="liga" style="background:linear-gradient(150deg,#13315C,#1F86EA)"></div></div><div class="tarjeta"></div></div>`;
+  const ENTRAR = `<div class="zona"><div class="v23">${V23}</div></div><div class="forma"><div class="seg"></div><div class="campo"></div><div class="campo"></div><div class="boton"></div></div>`;
+  for (const id of ["c1", "c2"]) document.getElementById(id).innerHTML = `${INICIO}<div class="velo"></div><div class="v23">${V23}</div>`;
+  for (const id of ["s1", "s2", "s3"]) document.getElementById(id).innerHTML = ENTRAR;
+
+  const correr = (id) => { const t = document.getElementById(id); t.classList.remove("corre"); void t.offsetWidth; t.classList.add("corre"); };
+  document.querySelectorAll("[data-repetir]").forEach((b) => b.addEventListener("click", () => b.dataset.repetir.split(" ").forEach(correr)));
+  setTimeout(() => ["c1", "c2", "s2"].forEach(correr), 600);
+
+  // Iconos: 23 magenta sobre blanco con tres marcos.
+  const svg = (marco, ancho) => `<svg viewBox="0 0 108 108" width="100%" height="100%">${marco}<svg x="${(108 - ancho) / 2}" y="${(108 - ancho / 1.5775) / 2}" width="${ancho}" height="${ancho / 1.5775}" viewBox="39 -677 1090 691"><path fill="#EF3093" d="${D}"/></svg></svg>`;
+  const ARO = `<circle cx="54" cy="54" r="34" fill="none" stroke="#EF3093" stroke-width="5"/>`;
+  const ADENTRO = `<rect x="17" y="17" width="74" height="74" rx="20" fill="none" stroke="#EF3093" stroke-width="5"/>`;
+  const ORILLA = `<rect x="3" y="3" width="102" height="102" rx="22" fill="none" stroke="#EF3093" stroke-width="7"/>`;
+  const dibujo = { i1: svg(ARO, 42), i2: svg(ADENTRO, 46), i3: svg(ORILLA, 58) };
+  for (const [id, h] of Object.entries(dibujo)) { document.getElementById(id).innerHTML = h; document.getElementById(id + "r").innerHTML = h; }
+  document.getElementById("mini").innerHTML = dibujo.i1;
+})();
+</script>

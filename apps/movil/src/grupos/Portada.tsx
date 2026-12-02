@@ -5,7 +5,7 @@
  * atenuada y con el anillo; los demás siguen viendo la imagen anterior.
  */
 import { useState } from "react";
-import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from "react-native-svg";
 import { color, fuente, radio } from "@/tema";
 import { localeApp, t } from "@/textos";
@@ -104,6 +104,8 @@ function HojaImagen({ g, visible, alCerrar, alSubir }: { g: ConCara & { id: stri
   const portada = usePortada(g.id);
   const cupo = useCupoImagen(g.id, visible);
   const [error, setError] = useState<string | null>(null);
+  const [ancho, setAncho] = useState(0);
+  const casilla = Math.floor((ancho - 3 * 8) / 4);
   const tiene = !!g.imagen || !!g.portada;
   const poner = (p: Portada | null) => portada.mutate(p, { onSuccess: alCerrar, onError: () => setError(t.grupos.imagen.errSubir) });
   const vetada = cupo.data?.vetada_hasta;
@@ -113,17 +115,19 @@ function HojaImagen({ g, visible, alCerrar, alSubir }: { g: ConCara & { id: stri
     <Hoja visible={visible} alCerrar={() => { setError(null); alCerrar(); }} testID="hoja-imagen">
       <Text style={e.titulo}>{t.grupos.imagen.titulo}</Text>
       <Text style={e.nota}>{t.grupos.imagen.sub}</Text>
-      <ScrollView horizontal={false} showsVerticalScrollIndicator={false} contentContainerStyle={e.rejilla}>
-        {PORTADAS.map((p) => {
+      {/* Medidas en números y no en porcentajes: en el iPhone, «22.6 %» con aspectRatio dentro de la
+          hoja dejaba las casillas en cero y la rejilla salía en blanco. */}
+      <View style={e.rejilla} onLayout={(ev) => setAncho(ev.nativeEvent.layout.width)} testID="portadas">
+        {ancho > 0 && PORTADAS.map((p) => {
           const puesta = g.portada === p && !g.imagen;
           return (
-            <Pressable key={p} onPress={() => poner(p)} disabled={portada.isPending} style={[e.casilla, { backgroundColor: FONDO_PORTADA[p] }, puesta && e.casillaPuesta]}
+            <Pressable key={p} onPress={() => poner(p)} disabled={portada.isPending} style={[e.casilla, { width: casilla, height: casilla, backgroundColor: FONDO_PORTADA[p] }, puesta && e.casillaPuesta]}
               accessibilityRole="button" accessibilityState={{ selected: puesta }} accessibilityLabel={`${t.grupos.imagen.portadaDe}: ${t.grupos.imagen.nombres[p]}`} testID={`portada-${p}`}>
               <PortadaCasa clave={p} />
             </Pressable>
           );
         })}
-      </ScrollView>
+      </View>
       {portada.isPending ? <ActivityIndicator color={color.magenta} /> : null}
       <Pressable onPress={alSubir} disabled={sinFotos || cupo.isPending} style={[e.opcion, (sinFotos || cupo.isPending) && { opacity: 0.45 }]} accessibilityRole="button" testID="imagen-subir">
         <Svg width={18} height={18} viewBox="0 0 24 24" fill="none"><Path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19h14" stroke={color.tinta} strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" /></Svg>
@@ -173,7 +177,7 @@ const e = StyleSheet.create({
   titulo: { fontFamily: fuente.titulo, fontSize: 20, color: color.tinta, letterSpacing: -0.3 },
   nota: { fontFamily: fuente.texto, fontSize: 12.5, color: color.tinta2, marginTop: -6 },
   rejilla: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  casilla: { width: "22.6%", flexGrow: 1, aspectRatio: 1, borderRadius: 14, overflow: "hidden" },
+  casilla: { borderRadius: 14, overflow: "hidden" },
   casillaPuesta: { borderWidth: 3, borderColor: color.magenta },
   opcion: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 14, paddingVertical: 12, borderRadius: 14, backgroundColor: color.velo },
   opcionPeligro: { backgroundColor: "#FDECEC" },
