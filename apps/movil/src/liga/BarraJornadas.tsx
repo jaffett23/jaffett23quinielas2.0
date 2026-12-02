@@ -1,4 +1,4 @@
-/** La barra de jornadas: todas en una tira, la elegida en negro y con su nombre completo. */
+/** La barra de jornadas: todas en una tira, la elegida en lima (pedido el 2 de diciembre) y con su nombre completo. */
 import { type ComponentRef, useEffect, useRef } from "react";
 import { Pressable, ScrollView, StyleSheet, Text } from "react-native";
 import { color, fuente, radio } from "@/tema";
@@ -32,7 +32,7 @@ const e = StyleSheet.create({
   marco: { marginHorizontal: -14, flexGrow: 0 },
   tira: { gap: HUECO, paddingHorizontal: 14, alignItems: "center" },
   chip: { minWidth: ANCHO, height: 30, paddingHorizontal: 6, borderRadius: radio.pildora, alignItems: "center", justifyContent: "center" },
-  activa: { backgroundColor: color.tinta, paddingHorizontal: 13 },
+  activa: { backgroundColor: color.lima, paddingHorizontal: 13 },
   texto: { fontFamily: fuente.textoFuerte, fontSize: 12.5, color: color.tinta3, fontVariant: ["tabular-nums"] },
-  textoActivo: { color: "#fff" },
+  textoActivo: { color: color.limaTinta, fontFamily: fuente.textoNegro },
 });
