@@ -46,8 +46,13 @@ encabezado `Authorization` de toda llamada a Supabase con la llave secreta. Desd
 lleva la sesión de una persona (Auth contesta «missing sub claim»). Para probar la función se publicó
 un momento una versión que también leía la sesión de otro encabezado, y se volvió a publicar la limpia.
 
+La llave `OPENAI_API_KEY` quedó en Supabase › Edge Functions › Secrets el 2 de diciembre. Una función
+de prueba de un minuto (`probar-filtro`, ya vaciada: contesta 410) mandó una imagen de muestra al filtro
+con esa llave: OpenAI contestó 200, `omni-moderation-latest`, sin marcar nada (lo más alto, violencia a
+0.0005).
+
 Pendiente:
-- Braulio pone `OPENAI_API_KEY` en Supabase › Edge Functions › Secrets.
+- Borrar `probar-filtro` desde el panel de Supabase (ya no hace nada).
 - El aviso de privacidad nombra a OpenAI como encargado (moderación de imágenes) y los términos llevan
   el deslinde de las imágenes. Se escriben con los textos legales de esta etapa.
 - Viaja a los teléfonos en la próxima compilación: `expo-image-picker` y `expo-image-manipulator` son
