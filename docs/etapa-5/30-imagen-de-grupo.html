@@ -1,0 +1,511 @@
+<title>Imagen de grupo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Layout: un conmutador con los cuatro momentos de una imagen (elegir, revisando, lista,
+   rechazada) y tres teléfonos lado a lado, uno por variante; abajo, cómo funciona por dentro
+   y las preguntas. Un solo tema a propósito: el producto es Light Mode sobre blanco puro
+   (docs/etapa-3/decisiones.md), así que todos los colores se fijan aquí y el fondo es explícito. */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78;
+  --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --fondo: #FFFFFF; --azul: #1F86EA; --hielo: #5CB0FF;
+  --lima: #D8FF5E; --lima-tinta: #24330A;
+  --rojo: #E5484D; --verde: #18A058; --ambar: #F5A524;
+  --linea: rgba(20, 10, 40, .10); --velo: rgba(20, 10, 40, .06);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vidrio: linear-gradient(140deg, rgba(255,255,255,.82), rgba(255,255,255,.52));
+  --vidrio-sombra: 0 10px 30px -14px rgba(40,20,70,.22), 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 .5px rgba(20,10,40,.07);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--fondo); }
+body { background: var(--fondo); color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pagina { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+h1 b { color: var(--magenta); }
+.entrada { color: var(--tinta-2); max-width: 66ch; margin: 0 0 10px; }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.indice a { display: inline-block; padding: 7px 14px; border-radius: 99px; background: var(--velo); color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+.indice a:hover { background: color-mix(in srgb, var(--magenta) 12%, white); color: var(--magenta-tinta); }
+
+.seccion { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--linea); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -.025em; line-height: 1.05; margin: 0 0 8px; text-wrap: balance; }
+.seccion > p { color: var(--tinta-2); max-width: 68ch; margin: 0 0 22px; }
+
+.estados { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; padding: 10px 0; margin: 0 0 16px; background: color-mix(in srgb, var(--fondo) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--fondo); }
+.conmutador { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--velo); max-width: 100%; overflow-x: auto; }
+.conmutador button { border: 0; background: none; padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--tinta-2); white-space: nowrap; }
+.conmutador button[aria-pressed="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+.leyenda-estado { margin: 8px 0 0; font-size: 13.5px; color: var(--tinta-2); max-width: 80ch; }
+
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 1000px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+.var { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.var-cab { display: flex; align-items: baseline; gap: 10px; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 20px; letter-spacing: -.015em; margin: 0; }
+.var-idea { margin: 2px 0 0; color: var(--tinta-2); font-size: 14px; min-height: 4.5em; }
+.notas { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--tinta-2); max-width: 340px; margin-inline: auto; width: 100%; }
+.notas li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; }
+.notas li::before { content: "+"; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo); }
+
+/* ── El teléfono ─────────────────────────────────────────────────────────── */
+.tel { position: relative; width: 100%; max-width: 340px; height: 700px; margin: 0 auto; border-radius: 44px; background: #fff; border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30,10,40,.28); overflow: hidden; isolation: isolate; display: flex; flex-direction: column; font-size: 13px; line-height: 1.3; }
+.tel::before, .tel::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(50px); pointer-events: none; }
+.tel::before { width: 240px; height: 240px; left: -80px; top: 40px; background: rgba(239,48,147,.26); }
+.tel::after { width: 270px; height: 270px; right: -100px; bottom: 90px; background: rgba(92,176,255,.32); }
+.pant { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 12px 14px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none; }
+.pant::-webkit-scrollbar { display: none; }
+.pant > * { flex: none; }
+.vidrio { background: var(--vidrio); border: 1px solid rgba(255,255,255,.9); border-radius: 22px; box-shadow: var(--vidrio-sombra); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); }
+.num { font-family: var(--titulo); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.tenue { color: var(--tinta-2); }
+.rotulo { font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; font-weight: 700; color: var(--tinta-2); margin: 4px 4px 0; }
+
+/* Barra inferior, con el 23 que sobresale y «Inicio» debajo */
+.nav { flex: none; margin: 0 8px 10px; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; padding: 7px 4px 6px; border-radius: 28px; }
+.pest { display: grid; justify-items: center; gap: 2px; font-size: 9.5px; font-weight: 600; color: var(--tinta-2); }
+.pest svg { width: 22px; height: 22px; }
+.pest.activa { color: var(--azul); }
+.pest.centro { margin-top: -26px; }
+.sello { width: 50px; height: 50px; border-radius: 50%; background: var(--magenta); color: #fff; display: grid; place-items: center; font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.05em; box-shadow: 0 10px 18px -8px rgba(239,48,147,.7); }
+
+/* Cuadro del grupo: sigla o imagen */
+.cuadro { position: relative; flex: none; display: grid; place-items: center; overflow: hidden; color: #fff; font-family: var(--titulo); font-weight: 800; letter-spacing: -.03em; }
+.cuadro svg.foto { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cuadro .velo-rev { position: absolute; inset: 0; background: rgba(255,255,255,.35); display: grid; place-items: center; }
+.anillo { width: 46%; height: 46%; border-radius: 50%; border: 3px solid rgba(255,255,255,.55); border-top-color: var(--magenta); animation: gira 1s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .anillo { animation: none; border-top-color: rgba(255,255,255,.55); border-right-color: var(--magenta); } }
+.lapiz { position: absolute; right: -3px; bottom: -3px; width: 22px; height: 22px; border-radius: 50%; background: var(--tinta); border: 2px solid #fff; display: grid; place-items: center; }
+.lapiz svg { width: 11px; height: 11px; }
+
+/* Cabecera del interior del grupo */
+.cab-grupo { display: flex; align-items: center; gap: 12px; padding: 12px; }
+.cab-grupo .nombre { font-family: var(--titulo); font-weight: 800; font-size: 19px; letter-spacing: -.02em; line-height: 1.05; }
+.cab-grupo .det { font-size: 11.5px; color: var(--tinta-2); margin-top: 3px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 99px; font-size: 10.5px; font-weight: 700; margin-top: 6px; }
+.chip.rev { background: color-mix(in srgb, var(--ambar) 20%, white); color: #7A4B00; }
+.chip.ok { background: color-mix(in srgb, var(--verde) 14%, white); color: #0C5A31; }
+.chip.no { background: color-mix(in srgb, var(--rojo) 13%, white); color: #9B1C20; }
+.punto { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* Portada ancha (variante B) */
+.portada { position: relative; height: 168px; border-radius: 24px; overflow: hidden; display: flex; align-items: flex-end; color: #fff; box-shadow: 0 16px 30px -18px rgba(30,10,50,.5); }
+.portada svg.foto { position: absolute; inset: 0; width: 100%; height: 100%; }
+.portada .degradado { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,6,20,0) 35%, rgba(8,6,20,.72)); }
+.portada .txt { position: relative; padding: 14px 16px; }
+.portada .nombre { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; line-height: 1.02; }
+.portada .det { font-size: 11.5px; opacity: .9; margin-top: 3px; }
+.portada .cambiar { position: absolute; top: 10px; right: 10px; padding: 5px 10px; border-radius: 99px; background: rgba(12,11,18,.55); font-size: 10.5px; font-weight: 700; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: inline-flex; gap: 5px; align-items: center; }
+.portada .cambiar svg { width: 11px; height: 11px; }
+.portada.vacia { background: linear-gradient(135deg, #1F86EA, #5CB0FF); }
+.portada.vacia .sig { position: absolute; right: 16px; top: 50%; transform: translateY(-62%); font-family: var(--titulo); font-weight: 800; font-size: 64px; letter-spacing: -.05em; opacity: .25; }
+.portada .velo-rev { position: absolute; inset: 0; background: rgba(255,255,255,.30); display: grid; place-items: center; }
+.portada .velo-rev .anillo { width: 44px; height: 44px; }
+
+/* Fila de grupo */
+.fila { display: flex; align-items: center; gap: 10px; padding: 9px 10px; }
+.fila .medio { flex: 1; min-width: 0; }
+.fila .n { font-weight: 700; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fila .d { font-size: 11px; color: var(--tinta-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fila .cifra { font-family: var(--titulo); font-weight: 800; font-size: 18px; text-align: right; }
+.fila .pto { font-size: 10.5px; color: var(--tinta-2); text-align: right; }
+
+/* Tarjeta del catálogo de públicos (variante B) */
+.cat { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tarjeta { border-radius: 18px; overflow: hidden; background: #fff; box-shadow: var(--vidrio-sombra); }
+.tarjeta .img { position: relative; height: 64px; }
+.tarjeta .img svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tarjeta .t { padding: 7px 9px 9px; }
+.tarjeta .t b { display: block; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tarjeta .t span { font-size: 10.5px; color: var(--tinta-2); }
+
+/* Hoja que sube */
+.capa { position: absolute; inset: 0; background: rgba(12,11,18,.32); display: flex; align-items: flex-end; z-index: 3; }
+.hoja { width: 100%; background: #fff; border-radius: 28px 28px 0 0; padding: 8px 14px 18px; box-shadow: 0 -12px 30px -12px rgba(20,10,40,.3); }
+.asa { width: 38px; height: 5px; border-radius: 9px; background: #DDD9E1; margin: 0 auto 10px; }
+.hoja h4 { font-family: var(--titulo); font-weight: 800; font-size: 17px; letter-spacing: -.015em; margin: 0 0 2px; }
+.hoja .sub { font-size: 11.5px; color: var(--tinta-2); margin: 0 0 10px; }
+.opcion { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: var(--velo); border-radius: 14px; padding: 11px 12px; font-size: 13px; font-weight: 600; text-align: left; margin-bottom: 6px; }
+.opcion svg { width: 18px; height: 18px; flex: none; }
+.opcion.peligro { color: var(--rojo); background: color-mix(in srgb, var(--rojo) 8%, white); }
+.letrita { font-size: 10.5px; color: var(--tinta-3); margin: 8px 2px 0; line-height: 1.35; }
+.galeria { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 10px; }
+.galeria .p { aspect-ratio: 1; border-radius: 12px; position: relative; overflow: hidden; }
+.galeria .p.sel { outline: 3px solid var(--magenta); outline-offset: 1px; }
+.galeria .p svg { width: 100%; height: 100%; display: block; }
+
+/* Aviso dentro de la pantalla */
+.aviso { padding: 11px 12px; border-radius: 16px; font-size: 11.5px; line-height: 1.4; display: grid; gap: 6px; }
+.aviso b { font-size: 12.5px; }
+.aviso.rev { background: color-mix(in srgb, var(--ambar) 14%, white); color: #5E3A00; }
+.aviso.no { background: color-mix(in srgb, var(--rojo) 9%, white); color: #7D1518; }
+.aviso.ok { background: color-mix(in srgb, var(--verde) 10%, white); color: #0C4A29; }
+.tecla { display: inline-flex; justify-content: center; align-items: center; border: 0; border-radius: 99px; padding: 8px 14px; font-size: 12px; font-weight: 700; background: var(--tinta); color: #fff; justify-self: start; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.tecla.rosa { background: var(--magenta); box-shadow: 0 3px 0 var(--magenta-tinta); }
+.ojo { font-size: 10.5px; color: var(--tinta-2); padding: 0 4px; display: flex; gap: 6px; align-items: center; }
+.ojo svg { width: 13px; height: 13px; flex: none; }
+
+/* ── Por dentro ─────────────────────────────────────────────────────────── */
+.flujo { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: f; }
+.flujo li { counter-increment: f; padding: 16px; border-radius: 18px; background: var(--velo); font-size: 13.5px; color: var(--tinta-2); min-width: 0; }
+.flujo li::before { content: counter(f); display: block; font-family: var(--titulo); font-weight: 800; font-size: 22px; color: var(--magenta); line-height: 1; margin-bottom: 8px; }
+.flujo b { display: block; color: var(--tinta); font-size: 14.5px; margin-bottom: 4px; }
+.dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+@media (max-width: 760px) { .dos { grid-template-columns: minmax(0, 1fr); } }
+.caja { padding: 18px; border-radius: 18px; border: 1px solid var(--linea); min-width: 0; }
+.caja h3 { font-family: var(--titulo); font-weight: 700; font-size: 17px; margin: 0 0 8px; letter-spacing: -.01em; }
+.caja ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 13.5px; color: var(--tinta-2); }
+.caja code { font-size: 12.5px; background: var(--velo); padding: 1px 5px; border-radius: 6px; color: var(--tinta); }
+.tabla-w { overflow-x: auto; margin-top: 8px; }
+.tabla-r { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 560px; }
+.tabla-r th, .tabla-r td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+.tabla-r th { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-2); }
+.tabla-r td.si { color: var(--verde); font-weight: 700; }
+.tabla-r td.nn { color: var(--rojo); font-weight: 700; }
+
+.decide { margin-top: 64px; padding: 24px; border-radius: 24px; background: var(--velo); }
+.decide h2 { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; margin: 0 0 14px; }
+.preg { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; counter-reset: p; }
+.preg > li { counter-increment: p; display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 10px; }
+.preg > li::before { content: counter(p); font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); line-height: 1.1; }
+.preg h3 { margin: 0 0 4px; font-family: var(--titulo); font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
+.preg p { margin: 0 0 6px; font-size: 14px; color: var(--tinta-2); max-width: 72ch; }
+.preg ul { margin: 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; max-width: 72ch; }
+.rec { display: inline-block; padding: 1px 8px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-size: 11.5px; font-weight: 700; margin-left: 4px; white-space: nowrap; }
+.pie { margin-top: 18px; font-size: 13px; color: var(--tinta-2); max-width: 76ch; }
+.pie a { color: var(--magenta-tinta); }
+</style>
+
+<main class="pagina">
+  <p class="etapa">Etapa 5 · Artefacto 30 · Imagen de grupo</p>
+  <h1>La cara de tu <b>grupo</b></h1>
+  <p class="entrada">Hoy cada grupo se ve con su sigla: dos letras sobre un color. Con esto, quien administra puede ponerle una foto. Antes de que nadie más la vea, un <b>filtro automático</b> la revisa en unos segundos. Si no pasa, el grupo sigue con su sigla y solo quien la subió se entera.</p>
+  <p class="entrada">Las tres variantes revisan igual; lo que cambia es <b>dónde y qué tan grande</b> se ve la imagen y <b>qué se puede elegir</b>. Usa el conmutador para recorrer los cuatro momentos en los tres teléfonos a la vez.</p>
+  <ul class="indice">
+    <li><a href="#variantes">Las tres variantes</a></li>
+    <li><a href="#por-dentro">Cómo funciona por dentro</a></li>
+    <li><a href="#decide">Lo que decides</a></li>
+  </ul>
+
+  <section class="seccion" id="variantes">
+    <h2>Tres formas de ponerle cara</h2>
+    <p>Grupo de ejemplo: <b>Los del Godínez</b>, Liga MX, 12 miembros, y tú lo administras. Debajo de cada pantalla está cómo lo ve el resto de la app.</p>
+
+    <div class="estados">
+      <div class="conmutador" role="group" aria-label="Momento de la imagen">
+        <button type="button" data-estado="elegir" aria-pressed="true">1 · Elegir</button>
+        <button type="button" data-estado="revisando" aria-pressed="false">2 · Revisando</button>
+        <button type="button" data-estado="lista" aria-pressed="false">3 · Lista</button>
+        <button type="button" data-estado="rechazada" aria-pressed="false">4 · Rechazada</button>
+      </div>
+      <p class="leyenda-estado" id="leyenda"></p>
+    </div>
+
+    <div class="tres">
+      <article class="var">
+        <div>
+          <div class="var-cab"><span class="var-letra">A</span><h3 class="var-nombre">El cuadro en su lugar</h3></div>
+          <p class="var-idea">La foto sustituye a la sigla en el mismo cuadro redondeado, en todos lados: la fila, la cabecera del grupo, el catálogo y las invitaciones. Se cambia tocando el cuadro.</p>
+        </div>
+        <div class="tel" id="tel-a"></div>
+        <ul class="notas">
+          <li>Es lo que menos cambia: ninguna pantalla se mueve, solo el cuadro.</li>
+          <li>Un solo recorte, cuadrado, que hace el propio teléfono.</li>
+          <li>El grupo sin foto se sigue viendo completo, con su sigla.</li>
+          <li class="menos">A 42 px una foto de 12 personas se ve como una mancha de color.</li>
+        </ul>
+      </article>
+
+      <article class="var">
+        <div>
+          <div class="var-cab"><span class="var-letra">B</span><h3 class="var-nombre">Portada del grupo</h3></div>
+          <p class="var-idea">Dentro del grupo la foto es una portada ancha con el nombre encima, y en el catálogo de públicos cada grupo es una tarjeta con su foto. En la fila de tus grupos va el cuadro, sacado del centro de la misma foto.</p>
+        </div>
+        <div class="tel" id="tel-b"></div>
+        <ul class="notas">
+          <li>La foto se luce: es lo primero que ves al entrar al grupo.</li>
+          <li>El catálogo de públicos invita a entrar, como un escaparate.</li>
+          <li class="menos">Empuja la tabla y la jornada 120 px hacia abajo en cada visita.</li>
+          <li class="menos">Un grupo sin foto necesita una portada de relleno digna.</li>
+        </ul>
+      </article>
+
+      <article class="var">
+        <div>
+          <div class="var-cab"><span class="var-letra">C</span><h3 class="var-nombre">Portadas de la casa o tu foto</h3></div>
+          <p class="var-idea">Como A, pero al tocar el cuadro primero aparecen ocho portadas dibujadas por nosotros, que se ponen al instante y sin revisión. Debajo, «Subir mi foto», que sí pasa por el filtro.</p>
+        </div>
+        <div class="tel" id="tel-c"></div>
+        <ul class="notas">
+          <li>Quien no tiene foto a la mano igual personaliza su grupo en un toque.</li>
+          <li>Las portadas no gastan revisión ni pueden salir mal.</li>
+          <li>Los grupos públicos se ven más ordenados en el catálogo.</li>
+          <li class="menos">Hay que diseñar las ocho portadas, sin escudos ni logotipos.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="seccion" id="por-dentro">
+    <h2>Cómo funciona por dentro</h2>
+    <p>Esto es igual en las tres variantes. El «filtro automático» del plan es este paso de revisión: lo que pide Apple (regla 1.2 de App Review) y Google para cualquier app donde la gente sube imágenes que otros ven.</p>
+    <ol class="flujo">
+      <li><b>Elegir</b>Galería o cámara, con el recorte cuadrado del propio teléfono. La primera vez el sistema pide permiso, con un texto nuestro en español.</li>
+      <li><b>Achicar</b>En el teléfono se reduce a 512 × 512 y se comprime a unos 60 KB. Nunca sube la foto original, con su ubicación y sus datos de cámara.</li>
+      <li><b>Subir aparte</b>Va a un almacén <b>privado</b> de Supabase. Desde ahí nadie la puede ver, ni siquiera los miembros del grupo.</li>
+      <li><b>Revisar</b>Una función del servidor la manda al filtro. Si sale marcada en contenido sexual, violencia gráfica o autolesiones, se rechaza y se borra.</li>
+      <li><b>Publicar</b>Si pasa, se copia al almacén público, se apunta en el grupo y el cuadro cambia para todos. Tarda de 2 a 5 segundos.</li>
+    </ol>
+
+    <div class="dos">
+      <div class="caja">
+        <h3>El filtro: qué servicio</h3>
+        <div class="tabla-w">
+          <table class="tabla-r">
+            <thead><tr><th>Servicio</th><th>Costo</th><th>Qué revisa en imágenes</th><th>Llave</th></tr></thead>
+            <tbody>
+              <tr><td><b>OpenAI · omni-moderation</b> <span class="rec">Recomendado</span></td><td class="si">Gratis</td><td>Sexual, violencia, violencia gráfica y autolesiones</td><td>Una de OpenAI, solo en el servidor</td></tr>
+              <tr><td>Google Cloud Vision · SafeSearch</td><td>1,000 al mes gratis; después ~1.50 USD por cada 1,000</td><td>Adulto, violencia, «picante», médica, parodia</td><td>Proyecto de Google Cloud con facturación</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul style="margin-top:10px">
+          <li>Ninguno de los dos reconoce <b>escudos, logotipos ni groserías escritas</b> dentro de la foto. Eso lo cubren los reportes y el panel (pregunta 5).</li>
+          <li>La imagen viaja al proveedor solo para revisarla. El aviso de privacidad lo nombrará como encargado. Antes de escribirlo reviso su política de retención vigente.</li>
+        </ul>
+      </div>
+      <div class="caja">
+        <h3>Lo que se agrega</h3>
+        <ul>
+          <li><b>App:</b> <code>expo-image-picker</code> y <code>expo-image-manipulator</code>. Son piezas nativas, así que esto viaja en la <b>próxima compilación</b>, junto con el icono, el 23 y OTA.</li>
+          <li><b>Base:</b> la tabla <code>grupos</code> ya trae <code>imagen_url</code> e <code>imagen_estado</code> desde la migración 004. Se suman una bitácora de imágenes, los topes y las funciones para subir, quitar y revisar.</li>
+          <li><b>Servidor:</b> una ruta en el sitio (Vercel) que revisa y publica, con la llave del filtro en las variables de Vercel. Tú la pegas ahí, nunca en el chat.</li>
+          <li><b>Panel:</b> una sección «Imágenes» en Contenido con las recientes de grupos públicos, las rechazadas y las reportadas. Desde ahí se puede quitar una y vetar a quien sube.</li>
+          <li><b>Reportar el grupo:</b> un motivo nuevo, «La imagen».</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="decide" id="decide">
+    <h2>Lo que decides</h2>
+    <ol class="preg">
+      <li><div><h3>¿Qué variante?</h3><p>A, B o C, o una mezcla. Mi recomendación es <b>C</b>: el cuadro de A no mueve ninguna pantalla, y las portadas de la casa dan una salida instantánea a quien no quiere subir foto. La portada ancha de B es bonita, pero empuja la jornada hacia abajo en cada visita.</p></div></li>
+      <li><div><h3>¿Revisión antes o después?</h3>
+        <ul>
+          <li><b>Antes</b> <span class="rec">Recomendado</span>: nadie ve la imagen hasta que pasa el filtro, como en los teléfonos de arriba. Son 2 a 5 segundos de espera.</li>
+          <li><b>Después</b>: se ve al instante y el filtro la quita si sale mal. Durante esos segundos una imagen mala puede llegar a 100 personas, y App Review pide filtrar antes de publicar.</li>
+        </ul></div></li>
+      <li><div><h3>¿Qué filtro?</h3><p>OpenAI omni-moderation <span class="rec">Recomendado</span>, porque es gratis y revisa las categorías que importan; o Google SafeSearch. Con cualquiera, el día que lo construya te doy el paso a paso para sacar la llave y pegarla en Vercel.</p></div></li>
+      <li><div><h3>Grupos públicos: ¿también revisión humana?</h3>
+        <ul>
+          <li><b>Sale si pasa el filtro, y el panel la lista para mirarla después</b> <span class="rec">Recomendado</span>: no te convierte en cuello de botella.</li>
+          <li>No sale en el catálogo hasta que la apruebes en el panel: más seguro, pero cada grupo público espera por ti.</li>
+        </ul></div></li>
+      <li><div><h3>Escudos y logotipos en fotos de la gente</h3><p>La regla de la casa (sin escudos ni logotipos) es para lo que dibujamos nosotros. En fotos de usuarios propongo: <b>se permiten en grupos privados</b> y en los públicos se quitan si alguien lo reporta o si lo ves en el panel, con los términos diciéndolo. <span class="rec">Recomendado</span> La alternativa es prohibirlos en todos lados, pero ningún filtro los detecta, así que la regla quedaría escrita sin forma de cumplirla.</p></div></li>
+      <li><div><h3>Topes</h3><p>Propongo <b>3 cambios de imagen al día por grupo</b>. Con <b>3 rechazos en 7 días</b>, esa cuenta no puede subir imágenes durante 7 días, y el caso aparece en la señal de abuso del panel. ¿Te parecen?</p></div></li>
+      <li><div><h3>¿Cámara además de galería?</h3><p>Propongo las dos. Agregar la cámara es solo un permiso más con su texto, y sirve para la foto de la carne asada en el momento.</p></div></li>
+      <li><div><h3>¿«Filtro» también como efecto visual?</h3><p>Si al decir «con filtro» pensabas en un efecto sobre la foto (un tinte con los colores de la marca, como Instagram), dímelo y lo agrego como opción. Mi propuesta es la foto tal cual, sin tinte: se ve mejor y es lo que la gente espera de su foto.</p></div></li>
+    </ol>
+    <p class="pie">Contesta como siempre, por número (por ejemplo «1 C, 2 Ok, 3 Ok…»). Con eso construyo la base, el servidor, la app y el panel; te lo enseño funcionando en la versión web, y viaja a tus teléfonos en la próxima compilación.</p>
+  </section>
+</main>
+
+<script>
+(() => {
+  // ── Dibujos de ejemplo: «fotos» hechas a mano, sin personas reales ni marcas ──
+  const FOTO_GODINEZ = (id) => `
+    <svg class="foto" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="cielo${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A5B"/><stop offset=".55" stop-color="#FFC46B"/><stop offset="1" stop-color="#FFE3A3"/></linearGradient>
+        <radialGradient id="sol${id}" cx=".72" cy=".42" r=".25"><stop offset="0" stop-color="#FFF6D8"/><stop offset="1" stop-color="#FFF6D8" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="160" height="160" fill="url(#cielo${id})"/>
+      <rect width="160" height="160" fill="url(#sol${id})"/>
+      <path d="M0 112 Q40 98 80 106 T160 100 V160 H0Z" fill="#3E8E4F"/>
+      <path d="M0 124 Q50 114 100 122 T160 118 V160 H0Z" fill="#2F7240"/>
+      <g fill="#2A1A2E">
+        <circle cx="34" cy="92" r="9"/><path d="M20 128 Q34 100 48 128Z"/>
+        <circle cx="58" cy="86" r="10"/><path d="M42 128 Q58 94 74 128Z"/>
+        <circle cx="84" cy="90" r="9"/><path d="M70 128 Q84 98 98 128Z"/>
+        <circle cx="108" cy="84" r="10"/><path d="M92 128 Q108 92 124 128Z"/>
+        <circle cx="131" cy="93" r="8.5"/><path d="M118 128 Q131 102 144 128Z"/>
+      </g>
+      <circle cx="70" cy="140" r="9" fill="#fff"/><path d="M70 133l4 3-1.5 4.6h-5L66 136z" fill="#2A1A2E"/>
+      <path d="M108 70 l5 -10 M104 68 l-3 -11" stroke="#2A1A2E" stroke-width="3" stroke-linecap="round"/>
+    </svg>`;
+  const FOTO_ESTADIO = (id) => `
+    <svg class="foto" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="noche${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1A3A"/><stop offset="1" stop-color="#1F4E8C"/></linearGradient></defs>
+      <rect width="160" height="160" fill="url(#noche${id})"/>
+      <path d="M20 0 L60 120 L-20 120Z" fill="#9CD0FF" opacity=".18"/><path d="M140 0 L180 120 L100 120Z" fill="#9CD0FF" opacity=".18"/>
+      <rect x="0" y="112" width="160" height="48" fill="#2E8B57"/>
+      <path d="M0 112h160M80 112v48" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+      <ellipse cx="80" cy="136" rx="18" ry="8" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+    </svg>`;
+  const FOTO_TACOS = (id) => `
+    <svg class="foto" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="160" height="160" fill="#F6D9B8"/>
+      <circle cx="80" cy="84" r="58" fill="#fff"/><circle cx="80" cy="84" r="58" fill="none" stroke="#E7C49C" stroke-width="4"/>
+      <path d="M38 96 Q80 40 122 96Z" fill="#F2C46D"/><path d="M48 92 Q80 58 112 92" stroke="#B5462E" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M54 86 Q80 64 106 86" stroke="#4F9D3A" stroke-width="4" fill="none" stroke-dasharray="3 5"/>
+      <circle cx="128" cy="40" r="12" fill="#7DBB4A"/><circle cx="128" cy="40" r="7" fill="#A9DC6E"/>
+    </svg>`;
+  const BORROSA = `<svg class="foto" viewBox="0 0 160 160" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="desen"><feGaussianBlur stdDeviation="14"/></filter></defs><rect width="160" height="160" fill="#C9C3CF"/><g filter="url(#desen)"><circle cx="50" cy="60" r="40" fill="#B4A9BC"/><circle cx="112" cy="104" r="46" fill="#D8D2DD"/></g></svg>`;
+
+  // Portadas de la casa (variante C): dibujos nuestros, sin escudos.
+  const CASA = [
+    `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#2E8B57"/><path d="M0 40h80M40 0v80" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><circle cx="40" cy="40" r="13" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/></svg>`,
+    `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#EF3093"/><g fill="#fff" opacity=".9"><circle cx="14" cy="16" r="3"/><rect x="50" y="10" width="7" height="3" rx="1.5" transform="rotate(30 53 11)"/><circle cx="62" cy="52" r="3"/><rect x="18" y="56" width="8" height="3" rx="1.5" transform="rotate(-25 22 57)"/><circle cx="40" cy="34" r="2.5" fill="#D8FF5E"/><rect x="30" y="66" width="7" height="3" rx="1.5" fill="#5CB0FF"/></g></svg>`,
+    `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#1F86EA"/><path d="M-10 70 L70 -10 M10 90 L90 10 M30 110 L110 30" stroke="#5CB0FF" stroke-width="10"/></svg>`,
+    `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#0C0B12"/><text x="40" y="54" text-anchor="middle" font-family="Bricolage Grotesque, Arial Black, sans-serif" font-weight="800" font-size="40" fill="#EF3093" letter-spacing="-2">23</text></svg>`,
+    `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#D8FF5E"/><g fill="#24330A" opacity=".18"><circle cx="10" cy="10" r="4"/><circle cx="30" cy="10" r="4"/><circle cx="50" cy="10" r="4"/><circle cx="70" cy="10" r="4"/><circle cx="20" cy="28" r="4"/><circle cx="40" cy="28" r="4"/><circle cx="60" cy="28" r="4"/><circle cx="10" cy="46" r="4"/><circle cx="30" cy="46" r="4"/><circle cx="50" cy="46" r="4"/><circle cx="70" cy="46" r="4"/><circle cx="20" cy="64" r="4"/><circle cx="40" cy="64" r="4"/><circle cx="60" cy="64" r="4"/></g></svg>`,
+    `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#7A3FD1"/><path d="M0 60 Q20 46 40 60 T80 60 V80 H0Z" fill="#9C6BE8"/><path d="M0 70 Q20 58 40 70 T80 70 V80 H0Z" fill="#B794F0"/></svg>`,
+    `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#F5A524"/><path d="M14 52 Q14 22 42 20 Q66 20 66 44 L66 54 L50 54 L46 46 L30 46 Z" fill="#fff" opacity=".9"/><path d="M48 34h20" stroke="#0C0B12" stroke-width="3"/></svg>`,
+    `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#0E3B2E"/><path d="M0 20h80M0 40h80M0 60h80" stroke="#fff" stroke-opacity=".25" stroke-width="1.5"/><path d="M10 20v-4M30 20v-4M50 20v-4M70 20v-4" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/></svg>`,
+  ];
+
+  const ICO = {
+    galeria: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8 8.5"/></svg>`,
+    camara: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg>`,
+    quitar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>`,
+    lapiz: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l1-4 9.5-9.5 3 3L9 18z"/></svg>`,
+    ojo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>`,
+    subir: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19h14"/></svg>`,
+  };
+
+  const NAV = `
+    <nav class="nav vidrio" aria-hidden="true">
+      <span class="pest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>En vivo</span>
+      <span class="pest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Pronos</span>
+      <span class="pest centro"><span class="sello">23</span>Inicio</span>
+      <span class="pest activa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="3.2"/><circle cx="16.5" cy="10" r="2.6"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5M14 15.2c.8-.7 1.7-1 2.6-1 2 0 3.5 1.4 4 4" stroke-linecap="round"/></svg>Grupos</span>
+      <span class="pest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="3.6"/><path d="M5 20c1.2-3.6 3.9-5.5 7-5.5s5.8 1.9 7 5.5" stroke-linecap="round"/></svg>Yo</span>
+    </nav>`;
+
+  const LEYENDAS = {
+    elegir: "Quien administra toca la imagen del grupo y elige de dónde sale. Los miembros no ven esta hoja.",
+    revisando: "La foto ya subió y el filtro la está revisando. Solo quien la subió la ve, atenuada; el resto de la app sigue con la sigla.",
+    lista: "Pasó el filtro: el grupo ya tiene cara en todos lados. Nadie recibe aviso; simplemente cambia.",
+    rechazada: "El filtro la marcó: se borró, el grupo sigue con su sigla y solo quien la subió ve el aviso. No se dice la categoría exacta.",
+  };
+
+  // Cuadro del grupo: sigla, foto, portada de la casa, revisando o rechazado.
+  function cuadro({ tam, radio, modo, foto, casa, lapiz, sigla = "LG", tono = "#1F86EA" }) {
+    const est = `width:${tam}px;height:${tam}px;border-radius:${radio}px;font-size:${Math.round(tam * .38)}px;`;
+    let dentro = "", fondo = tono;
+    if (modo === "foto") { dentro = foto("c" + Math.random().toString(36).slice(2, 7)); fondo = "transparent"; }
+    else if (modo === "casa") { dentro = CASA[casa].replace("<svg ", '<svg class="foto" preserveAspectRatio="xMidYMid slice" '); fondo = "transparent"; }
+    else if (modo === "revisando") { dentro = foto("r" + Math.random().toString(36).slice(2, 7)) + `<span class="velo-rev"><span class="anillo"></span></span>`; fondo = "transparent"; }
+    else dentro = sigla;
+    const l = lapiz ? `<span class="lapiz">${ICO.lapiz}</span>` : "";
+    return `<span style="position:relative;display:inline-block;flex:none"><span class="cuadro" style="${est}background:${fondo}">${dentro}</span>${l}</span>`;
+  }
+
+  function fila(nombre, det, cuadroHtml, cifra, pto) {
+    return `<div class="fila vidrio">${cuadroHtml}<div class="medio"><div class="n">${nombre}</div><div class="d">${det}</div></div><div><div class="cifra">${cifra}</div><div class="pto">${pto}</div></div></div>`;
+  }
+
+  function hojaElegir(variante) {
+    if (variante === "c") {
+      return `<div class="capa"><div class="hoja"><div class="asa"></div>
+        <h4>Imagen del grupo</h4><p class="sub">Las portadas de la casa se ponen al instante.</p>
+        <div class="galeria">${CASA.map((s, i) => `<span class="p${i === 0 ? " sel" : ""}">${s}</span>`).join("")}</div>
+        <button class="opcion" type="button" tabindex="-1">${ICO.subir}Subir mi foto</button>
+        <p class="letrita">Tu foto la revisa un filtro automático antes de que la vea el grupo. Sin escudos ajenos en grupos públicos.</p>
+      </div></div>`;
+    }
+    const titulo = variante === "b" ? "Portada del grupo" : "Imagen del grupo";
+    const sub = variante === "b" ? "Se ve ancha dentro del grupo y cuadrada en tu lista." : "La ven los miembros y, si es público, el catálogo.";
+    return `<div class="capa"><div class="hoja"><div class="asa"></div>
+      <h4>${titulo}</h4><p class="sub">${sub}</p>
+      <button class="opcion" type="button" tabindex="-1">${ICO.galeria}Elegir de la galería</button>
+      <button class="opcion" type="button" tabindex="-1">${ICO.camara}Tomar foto</button>
+      <button class="opcion peligro" type="button" tabindex="-1">${ICO.quitar}Quitar la imagen</button>
+      <p class="letrita">Antes de que la vea el grupo, un filtro automático la revisa. Puedes cambiarla 3 veces al día.</p>
+    </div></div>`;
+  }
+
+  const OTRO = fila("Oficina NFL", "NFL · 8 miembros · va primero Rafa", cuadro({ tam: 42, radio: 13, modo: "sigla", sigla: "ON", tono: "#7A3FD1" }), "41", "3.º");
+
+  function pantallaAC(variante, estado) {
+    const admin = (modo) => cuadro({ tam: 56, radio: 17, modo, foto: FOTO_GODINEZ, casa: 0, lapiz: true });
+    const lista = (modo) => cuadro({ tam: 42, radio: 13, modo, foto: FOTO_GODINEZ, casa: 0 });
+    const modoFoto = variante === "c" && estado !== "revisando" && estado !== "rechazada" ? "casa" : "foto";
+    let cab, abajo = "", chip = "";
+    if (estado === "elegir") { cab = admin("sigla"); }
+    else if (estado === "revisando") { cab = admin("revisando"); chip = `<span class="chip rev"><span class="punto"></span>Revisando · solo tú la ves</span>`; }
+    else if (estado === "lista") { cab = admin(modoFoto); chip = variante === "c" ? `<span class="chip ok"><span class="punto"></span>Portada de la casa</span>` : `<span class="chip ok"><span class="punto"></span>Imagen lista</span>`; }
+    else { cab = admin("sigla"); chip = `<span class="chip no"><span class="punto"></span>No pasó la revisión</span>`; }
+
+    if (estado === "rechazada") {
+      abajo = `<div class="aviso no"><b>No pudimos usar esa imagen</b>Nuestro filtro automático la marcó como no apta para el grupo. Ya la borramos; nadie más la vio.<button class="tecla" type="button" tabindex="-1">Elegir otra</button></div>`;
+    } else if (estado === "revisando") {
+      abajo = `<div class="aviso rev"><b>Revisando tu imagen…</b>Tarda unos segundos. Puedes salir de aquí: se pone sola cuando pase.</div>`;
+    }
+
+    const mostrada = estado === "lista" ? lista(modoFoto) : lista("sigla");
+    const ojo = estado === "lista" ? "Así la ven los miembros y el catálogo" : "Así siguen viendo el grupo los demás";
+    return `<div class="pant">
+      <div class="cab-grupo vidrio">${cab}<div style="min-width:0"><div class="nombre">Los del Godínez</div><div class="det">Liga MX · Quiniela · 12 miembros · Privado</div>${chip}</div></div>
+      ${abajo}
+      <div class="rotulo">Tabla · Jornada 17</div>
+      <div class="fila vidrio" style="padding:10px 12px"><span class="num" style="font-size:15px;width:22px">1</span><div class="medio"><div class="n">tú · braulio23</div><div class="d">5 exactos en la temporada</div></div><div class="cifra">58</div></div>
+      <div class="ojo">${ICO.ojo}${ojo}</div>
+      ${fila("Los del Godínez", "Liga MX · 12 miembros · vas primero", mostrada, "58", "1.º")}
+      ${OTRO}
+    </div>${NAV}${estado === "elegir" ? hojaElegir(variante) : ""}`;
+  }
+
+  function pantallaB(estado) {
+    let portada;
+    const cambiar = `<span class="cambiar">${ICO.camara.replace('stroke="currentColor"', 'stroke="#fff"')}Cambiar</span>`;
+    const txt = `<div class="txt"><div class="nombre">Los del Godínez</div><div class="det">Liga MX · Quiniela · 12 miembros</div></div>`;
+    if (estado === "elegir" || estado === "rechazada") portada = `<div class="portada vacia"><span class="sig">LG</span><span class="degradado"></span>${txt}${cambiar}</div>`;
+    else if (estado === "revisando") portada = `<div class="portada">${FOTO_GODINEZ("b1")}<span class="degradado"></span><span class="velo-rev"><span class="anillo"></span></span>${txt}<span class="cambiar" style="background:rgba(122,75,0,.7)">Revisando · solo tú</span></div>`;
+    else portada = `<div class="portada">${FOTO_GODINEZ("b2")}<span class="degradado"></span>${txt}${cambiar}</div>`;
+
+    let abajo = "";
+    if (estado === "rechazada") abajo = `<div class="aviso no"><b>No pudimos usar esa imagen</b>Nuestro filtro automático la marcó como no apta. Ya la borramos; nadie más la vio.<button class="tecla" type="button" tabindex="-1">Elegir otra</button></div>`;
+    if (estado === "revisando") abajo = `<div class="aviso rev"><b>Revisando tu portada…</b>Tarda unos segundos; se pone sola cuando pase.</div>`;
+
+    const lista = estado === "lista" ? cuadro({ tam: 42, radio: 13, modo: "foto", foto: FOTO_GODINEZ }) : cuadro({ tam: 42, radio: 13, modo: "sigla" });
+    const tarjetaG = estado === "lista" ? FOTO_GODINEZ("b3") : `<svg viewBox="0 0 160 64" preserveAspectRatio="none"><defs><linearGradient id="gv" x1="0" x2="1"><stop offset="0" stop-color="#1F86EA"/><stop offset="1" stop-color="#5CB0FF"/></linearGradient></defs><rect width="160" height="64" fill="url(#gv)"/><text x="148" y="50" text-anchor="end" font-family="Bricolage Grotesque, Arial Black" font-weight="800" font-size="38" fill="#fff" opacity=".3">LG</text></svg>`;
+    return `<div class="pant">
+      ${portada}
+      ${abajo}
+      <div class="rotulo">Tabla · Jornada 17</div>
+      <div class="fila vidrio" style="padding:10px 12px"><span class="num" style="font-size:15px;width:22px">1</span><div class="medio"><div class="n">tú · braulio23</div><div class="d">5 exactos en la temporada</div></div><div class="cifra">58</div></div>
+      <div class="ojo">${ICO.ojo}${estado === "lista" ? "Tu lista y el catálogo de públicos" : "Así siguen viendo el grupo los demás"}</div>
+      ${fila("Los del Godínez", "Liga MX · 12 miembros · vas primero", lista, "58", "1.º")}
+      <div class="cat">
+        <div class="tarjeta"><div class="img">${tarjetaG}</div><div class="t"><b>Los del Godínez</b><span>12 miembros</span></div></div>
+        <div class="tarjeta"><div class="img">${FOTO_ESTADIO("b4")}</div><div class="t"><b>Noches de Clásico</b><span>87 miembros</span></div></div>
+        <div class="tarjeta"><div class="img">${FOTO_TACOS("b5")}</div><div class="t"><b>Tacos y Liguilla</b><span>34 miembros</span></div></div>
+        <div class="tarjeta"><div class="img">${BORROSA.replace('preserveAspectRatio="none"', 'preserveAspectRatio="none" style="opacity:.0"')}<svg viewBox="0 0 160 64" preserveAspectRatio="none"><rect width="160" height="64" fill="#7A3FD1"/><text x="148" y="50" text-anchor="end" font-family="Bricolage Grotesque, Arial Black" font-weight="800" font-size="38" fill="#fff" opacity=".3">PS</text></svg></div><div class="t"><b>Puro Santos</b><span>19 miembros</span></div></div>
+      </div>
+    </div>${NAV}${estado === "elegir" ? hojaElegir("b") : ""}`;
+  }
+
+  function pintar(estado) {
+    document.getElementById("tel-a").innerHTML = pantallaAC("a", estado);
+    document.getElementById("tel-b").innerHTML = pantallaB(estado);
+    document.getElementById("tel-c").innerHTML = pantallaAC("c", estado);
+    document.getElementById("leyenda").textContent = LEYENDAS[estado];
+    document.querySelectorAll("[data-estado]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.estado === estado)));
+  }
+
+  document.querySelectorAll("[data-estado]").forEach((b) => b.addEventListener("click", () => pintar(b.dataset.estado)));
+  pintar("elegir");
+})();
+</script>
