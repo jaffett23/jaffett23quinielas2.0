@@ -30,6 +30,10 @@ select migracion_v1.deshacer();   -- solo si hace falta
 3. Revisar que `verificar()` diga lo mismo que en el ensayo.
 4. `select migracion_v1.sin_chispas('todos sin chispas');` y apuntar el dominio a la v2.
 5. Borrar el secreto `v1_conexion` del Vault. La v1 se conserva un mes y luego se pausa.
+6. Con la 2.0.0 publicada en las dos tiendas: en Play Console → Contenido de la app → Acceso a la
+   app, borrar «Demo account» (la de la v1) y dejar «Jaffett23 2.0 (cuenta de revisión)». En App
+   Store Connect la cuenta ya va en la versión 2.0.0. La cuenta se restaura con
+   `crear_cuenta_revision()` (037) si un revisor la borra.
 
 Decisiones y resultado del ensayo: `docs/etapa-5/33-migracion-v1.md`.
 
