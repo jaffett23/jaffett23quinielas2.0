@@ -191,3 +191,10 @@ la v1 partido por partido; `deshacer()` probado. Decisiones y resultado en `33-m
   (subida a Expo el 1 de diciembre), el permiso y el alta del teléfono. Un aviso de prueba mandado
   por Expo: ticket y recibo `ok`, llegó, sonó y al tocarlo abrió Pronos. Falta leer los recibos de
   Expo en el servidor (hoy solo se lee el ticket).
+- **Los recibos de las notificaciones** (038): el servidor ya no se queda en el ticket de Expo
+  («lo recibí»). Cada ticket se apunta con su teléfono y sus avisos (`avisos_recibos`), y a los
+  quince minutos la corrida pide el recibo («Apple o Firebase lo entregaron»). `ok` devuelve el
+  teléfono a cero errores; `DeviceNotRegistered` lo da de baja; cualquier otra falla
+  —credenciales, tamaño, ritmo— NO castiga al teléfono y sale en los errores de la corrida. Un
+  aviso queda en `error` solo si no llegó a ninguno de sus teléfonos. Ensayado en la base en un
+  bloque deshecho y con dos pruebas nuevas en `packages/ingesta`.
