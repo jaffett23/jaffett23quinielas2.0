@@ -124,7 +124,7 @@ function Pantalla({ id }: { id: string }) {
                 : <><BarraJornadas jornadas={g.jornadas} valor={jornadaId} alCambiar={setJornadaElegida} /><EnPie filas={enPieJornada.data?.filas} cargando={enPieJornada.isPending} deporte={g.deporte} /></>
             ) : pestana === "tabla" ? <TablaTemporada tabla={tabla.data} cargando={tabla.isPending} />
             : <><BarraJornadas jornadas={g.jornadas} valor={jornadaId} alCambiar={setJornadaElegida} /><TablaJornada jornada={jornada.data} tabla={tabla.data} jornadaId={jornadaId} cargando={jornada.isPending}
-                pozo={{ franja: <FranjaPozo d={pozo.data} v={vPozo} humanos={humanos} alAbrir={abrirPozo} />, celda: vPozo ? (u) => celdaPozo(pozo.data, vPozo, u) : null, nota: notaPozo(pozo.data, vPozo) }} /></>}
+                pozo={{ franja: <FranjaPozo d={pozo.data} v={vPozo} humanos={humanos} admin={g.miembros.find((m) => m.es_admin)?.usuario ?? null} soyAdmin={g.soy_admin} alAbrir={abrirPozo} />, celda: vPozo ? (u) => celdaPozo(pozo.data, vPozo, u) : null, nota: notaPozo(pozo.data, vPozo) }} /></>}
         </View>
       </ScrollView>
       <HojaPozo visible={hojaPozo} alCerrar={() => setHojaPozo(false)} grupo={g.id} jornadaId={jornadaId} jornadaNombre={g.jornadas.find((j) => j.id === jornadaId)?.nombre ?? ""} humanos={humanos} d={pozo.data} v={vPozo} />

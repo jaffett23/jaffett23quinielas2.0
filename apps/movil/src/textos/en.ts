@@ -191,7 +191,7 @@ export const en: Textos = {
     errVetado: "You can't join this group.",
     volver: "Back to Groups", noExiste: "That group no longer exists or is private.", arranco: "starts in", irAElegir: "Pick my team", irALlenar: "Fill my picks",
     pozo: {
-      pozo: "Pot", nuevo: "Pot open", armar: "Open a pot for this matchday", armarTitulo: "Open a pot", armarSub: "Everyone decides whether to join. The app pays out on its own when the matchday ends.",
+      pozo: "Pot", nuevo: "Pot open", sinPozo: "This matchday has no pot. The group admin opens it", sinPozoEmpezo: "This matchday already started. A pot is opened before the first match: pick a matchday that hasn't started.", armar: "Open a pot for this matchday", armarTitulo: "Open a pot", armarSub: "Everyone decides whether to join. The app pays out on its own when the matchday ends.",
       cuota: "Entry per person", menos: "Lower the entry", mas: "Raise the entry", comoReparte: "How it pays out",
       reparteTres: "With 3 or more in: 60 · 30 · 10", reparteDos: "With 2 in: winner takes all", reparteUno: "With fewer than 2 it is cancelled and the entry is returned",
       armarBoton: "Open the pot", abierto: "Open", enJuego: "In play", estasDentro: "You're in", repartido: "Paid out", cancelado: "Cancelled",
@@ -203,7 +203,7 @@ export const en: Textos = {
       pozoRepartido: "Pot paid out", quedaste: "You finished", yaEnSaldo: "Already in your balance.", canceladoPocos: "The pot was cancelled because fewer than two joined. The entry was returned.",
       yaEntraron: "Already in", asiVa: "The pot so far", comoQuedo: "Final result", nadie: "Nobody has joined yet.", lugar: "",
       soloChispas: "Only with Chispas earned by playing. They have no cash value and cannot be redeemed.",
-      marcaNota: "The bolt marks who already joined the pot.", posibleNota: "Outlined: what they'd get if the matchday ended now.",
+      marcaNota: "The star marks who already joined the pot.", posibleNota: "Outlined: what they'd get if the matchday ended now.",
       errSaldo: "You don't have enough Chispas.", errCerro: "The pot already closed.", errYaHay: "This matchday already has a pot.", errApagado: "The pot isn't available right now.",
       noMiembro: "Join the group to take part in the pot.", abrir: "See the pot", sinPts: "pts",
     },

@@ -19,6 +19,7 @@ import { Amigos } from "@/amigos/Amigos";
 import { usePendientesSociales } from "@/amigos/datos";
 import { EstadoPermiso } from "@/avisos/Avisos";
 import { VersionApp } from "@/ui/VersionApp";
+import { Chispa } from "@/ui/Chispa";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { BlobatarGrande } from "@/ui/BlobatarGrande";
@@ -31,7 +32,6 @@ import { Tienda } from "@/yo/Tienda";
 import { AVISOS, type Yo as DatosYo, useCambiarAjustes, usePonerLiga, useYo, zonaDelAparato } from "@/yo/datos";
 import { useJalar } from "@/ui/recarga";
 
-const Chispa = ({ tono, tamano = 14 }: { tono: string; tamano?: number }) => <Svg width={tamano} height={tamano} viewBox="0 0 16 16"><Path d="M9 1L3 9h4l-1 6 6-8H8l1-6z" fill={tono} /></Svg>;
 
 function Losa({ rotulo, cifra, nota, testID }: { rotulo: string; cifra: string; nota?: string; testID?: string }) {
   return (

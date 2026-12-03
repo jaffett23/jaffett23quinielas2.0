@@ -2,7 +2,7 @@
  * Pozo Social (040) · variante B con la píldora de la C.
  *   PildoraPozo → en la cabecera del grupo: cuánto hay en el bote. Abre la hoja.
  *   FranjaPozo  → dentro de la pestaña Jornada, encima de la tabla: el estado en un renglón.
- *   celdaPozo   → la columna de la tabla: quién entró y lo que cobra (o cobraría). Solo la cifra: el rayo va en la cabecera.
+ *   celdaPozo   → la columna de la tabla: quién entró y lo que cobra (o cobraría). Solo la cifra: la estrella va en la cabecera.
  *   HojaPozo    → armar, entrar, salir, cancelar y ver el reparto.
  * Solo Chispas ganadas jugando. El reparto es el de @jaffett23/reglas, el mismo que paga la base.
  */
@@ -39,11 +39,11 @@ export function vistaPozo(d: GrupoPozo | null | undefined, enVivo: Record<string
   return { bote: z.cuota * gente.length, dentro: gente.length, provisional: z.estado === "cerrado", orden, yo: orden.find((x) => x.soy_yo) ?? null };
 }
 
-function Monto({ n, tono = color.tinta, rayo = color.magenta, tamano = 13, signo }: { n: number; tono?: string; rayo?: string; tamano?: number; signo?: boolean }) {
+function Monto({ n, tono = color.tinta, estrella = color.magenta, tamano = 13, signo }: { n: number; tono?: string; estrella?: string; tamano?: number; signo?: boolean }) {
   return (
     <View style={e.monto}>
       <Text style={[e.montoTexto, { color: tono, fontSize: tamano }]}>{signo ? "+" : ""}{n}</Text>
-      <Chispa tono={rayo} tamano={Math.round(tamano * 0.95)} />
+      <Chispa tono={estrella} tamano={Math.round(tamano * 0.95)} />
     </View>
   );
 }
@@ -65,7 +65,7 @@ export function PildoraPozo({ d, v, alAbrir }: { d: GrupoPozo | null | undefined
     const cifra = gane ? v.yo!.premio : v.bote || d.pozo!.cuota; // recién armado y vacío, enseña la cuota
     return (
       <Pressable onPress={alAbrir} hitSlop={8} style={e.pildora} accessibilityRole="button" accessibilityLabel={`${p().pozo}: ${cifra} ${t.yo.chispas}`} testID="pozo-pildora">
-        <Monto n={cifra} tono="#fff" rayo={color.lima} signo={gane} />
+        <Monto n={cifra} tono="#fff" estrella={color.lima} signo={gane} />
       </Pressable>
     );
   }
@@ -79,7 +79,7 @@ export function PildoraPozo({ d, v, alAbrir }: { d: GrupoPozo | null | undefined
 
 // ── La franja de la pestaña Jornada ─────────────────────────────────────────
 
-export function FranjaPozo({ d, v, humanos, alAbrir }: { d: GrupoPozo | null | undefined; v: VistaPozo | null; humanos: number; alAbrir: () => void }) {
+export function FranjaPozo({ d, v, humanos, admin, soyAdmin, alAbrir }: { d: GrupoPozo | null | undefined; v: VistaPozo | null; humanos: number; admin: string | null; soyAdmin: boolean; alAbrir: () => void }) {
   if (!d) return null;
   const z = d.pozo;
   if (!v || !z) {
@@ -89,7 +89,10 @@ export function FranjaPozo({ d, v, humanos, alAbrir }: { d: GrupoPozo | null | u
       </Pressable>
     );
     if (z?.estado === "cancelado" && z.motivo === "pocos" && d.empezo) return <Text style={e.nota} testID="pozo-cancelado">{p().canceladoPocos}</Text>;
-    return null;
+    // Sin pozo, que se sepa que existe: quien administra ve por qué no puede armarlo y los demás, quién lo arma.
+    if (!d.activo || !d.soy_miembro) return null;
+    if (soyAdmin) return d.empezo ? <Text style={e.nota} testID="pozo-sin">{p().sinPozoEmpezo}</Text> : null;
+    return d.empezo ? null : <Text style={e.nota} testID="pozo-sin">{p().sinPozo}{admin ? ` (${admin})` : ""}.</Text>;
   }
   const pct = repartoDe(v.dentro);
   let uno: ReactNode, dos: ReactNode, derecha: ReactNode;
@@ -107,7 +110,7 @@ export function FranjaPozo({ d, v, humanos, alAbrir }: { d: GrupoPozo | null | u
       ? <Text style={e.franjaDos} numberOfLines={1}>{v.dentro} {p().de} {humanos} {p().dentro} · {p().cierra} {cuando(d.cierra)}</Text>
       : <Text style={e.franjaDos} numberOfLines={1}>{pct.length === 1 ? p().todoAlPrimero : pct.join(" · ")} {p().entreLos} {v.dentro} {p().queEntraron}</Text>;
     derecha = z.estado === "abierto" && !z.estoy && d.soy_miembro
-      ? <View style={e.entrar}><Text style={e.entrarTexto}>{p().entrarCon} </Text><Monto n={z.cuota} tono="#fff" rayo="#fff" tamano={12} /></View>
+      ? <View style={e.entrar}><Text style={e.entrarTexto}>{p().entrarCon} </Text><Monto n={z.cuota} tono="#fff" estrella="#fff" tamano={12} /></View>
       : <Estado d={d} />;
   }
   return (
@@ -167,7 +170,7 @@ function Gente({ v, estado }: { v: VistaPozo; estado: "abierto" | "cerrado" | "r
           <Text style={[e.quien, f.soy_yo && e.textoYo]} numberOfLines={1}>{nombre(f.usuario)}</Text>
           <View style={{ flex: 1 }} />
           {f.premio > 0 ? <View style={[e.chip, estado === "repartido" ? e.chipGanado : e.chipPosible]}>
-            <Monto n={f.premio} tamano={11} tono={estado === "repartido" ? color.limaTinta : color.magentaTinta} rayo={estado === "repartido" ? color.limaTinta : color.magenta} signo={estado === "repartido"} /></View> : null}
+            <Monto n={f.premio} tamano={11} tono={estado === "repartido" ? color.limaTinta : color.magentaTinta} estrella={estado === "repartido" ? color.limaTinta : color.magenta} signo={estado === "repartido"} /></View> : null}
           {estado !== "abierto" ? <Text style={e.pts}>{f.puntos} {p().sinPts}</Text> : <Chispa tono={color.magenta} />}
         </View>
       ))}
@@ -219,7 +222,7 @@ export function HojaPozo({ visible, alCerrar, grupo, jornadaId, jornadaNombre, h
         {estado === "repartido" && v.yo ? (
           <View style={[e.resultado, v.yo.premio > 0 ? e.resultadoGano : null]} testID="pozo-resultado">
             <Text style={e.resultadoTexto}>{p().quedaste} {ordinal(v.yo.puesto)} {p().de} {v.dentro}</Text>
-            {v.yo.premio > 0 ? <><Monto n={v.yo.premio} tamano={26} tono={color.limaTinta} rayo={color.limaTinta} signo /><Text style={e.resultadoTexto}>{p().yaEnSaldo}</Text></> : <Text style={e.resultadoTexto}>{p().noTeToco}</Text>}
+            {v.yo.premio > 0 ? <><Monto n={v.yo.premio} tamano={26} tono={color.limaTinta} estrella={color.limaTinta} signo /><Text style={e.resultadoTexto}>{p().yaEnSaldo}</Text></> : <Text style={e.resultadoTexto}>{p().noTeToco}</Text>}
           </View>
         ) : (
           <>
@@ -231,7 +234,7 @@ export function HojaPozo({ visible, alCerrar, grupo, jornadaId, jornadaNombre, h
         {estado === "cerrado" && v.yo ? (
           <View style={e.vas} testID="pozo-vas">
             {v.yo.premio > 0
-              ? <><Text style={e.vasTexto}>{p().vas} {ordinal(v.yo.puesto)}. {p().siTerminara} </Text><Monto n={v.yo.premio} tamano={13} tono="#0B4F92" rayo="#0B4F92" /></>
+              ? <><Text style={e.vasTexto}>{p().vas} {ordinal(v.yo.puesto)}. {p().siTerminara} </Text><Monto n={v.yo.premio} tamano={13} tono="#0B4F92" estrella="#0B4F92" /></>
               : <Text style={e.vasTexto}>{p().vas} {ordinal(v.yo.puesto)}. {p().sinPremio}</Text>}
           </View>
         ) : null}

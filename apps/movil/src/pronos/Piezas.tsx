@@ -11,6 +11,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import Svg, { Path, Rect } from "react-native-svg";
 import { EnVivo } from "@/liga/EnVivo";
 import { textoDiaCorto, textoHora } from "@/liga/fechas";
+import { Chispa } from "@/ui/Chispa";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { Blobatar } from "@/ui/Blobatar";
@@ -149,10 +150,6 @@ export function CintaJornada({ d }: { d: Pronos }) {
       <Text style={[e.cintaCifras, cerrada && mios < suyos && { color: "#fff" }]}>{t.pronos.tu} {mios} · Pronos {suyos}</Text>
     </View>
   );
-}
-
-function Chispa({ tono }: { tono: string }) {
-  return <Svg width={13} height={13} viewBox="0 0 16 16"><Path d="M9 1L3 9h4l-1 6 6-8H8l1-6z" fill={tono} /></Svg>;
 }
 
 export function Retos({ retos }: { retos: Reto[] }) {

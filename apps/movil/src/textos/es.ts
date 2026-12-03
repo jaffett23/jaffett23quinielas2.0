@@ -190,7 +190,7 @@ export const es = {
     errVetado: "No puedes entrar a este grupo.",
     volver: "Volver a Grupos", noExiste: "Ese grupo ya no existe o es privado.", arranco: "arranca en", irAElegir: "Elegir mi equipo", irALlenar: "Llenar mi quiniela",
     pozo: {
-      pozo: "Pozo", nuevo: "Pozo abierto", armar: "Armar un pozo para esta jornada", armarTitulo: "Armar pozo", armarSub: "Cada quien decide si entra. La app reparte sola al terminar la jornada.",
+      pozo: "Pozo", nuevo: "Pozo abierto", sinPozo: "Esta jornada no tiene pozo. Lo arma quien administra el grupo", sinPozoEmpezo: "Esta jornada ya empezó. El pozo se arma antes del primer partido: elige una jornada que no haya empezado.", armar: "Armar un pozo para esta jornada", armarTitulo: "Armar pozo", armarSub: "Cada quien decide si entra. La app reparte sola al terminar la jornada.",
       cuota: "Cuota por persona", menos: "Bajar la cuota", mas: "Subir la cuota", comoReparte: "Cómo se reparte",
       reparteTres: "Con 3 o más dentro: 60 · 30 · 10", reparteDos: "Con 2 dentro: todo al primero", reparteUno: "Con menos de 2 se cancela y se devuelve la cuota",
       armarBoton: "Armar el pozo", abierto: "Abierto", enJuego: "En juego", estasDentro: "Estás dentro", repartido: "Repartido", cancelado: "Cancelado",
@@ -202,7 +202,7 @@ export const es = {
       pozoRepartido: "Pozo repartido", quedaste: "Quedaste", yaEnSaldo: "Ya están en tu saldo.", canceladoPocos: "El pozo se canceló porque entraron menos de dos. La cuota se devolvió.",
       yaEntraron: "Ya entraron", asiVa: "Así va el pozo", comoQuedo: "Cómo quedó", nadie: "Todavía no entra nadie.", lugar: ".º",
       soloChispas: "Solo con Chispas ganadas jugando. No tienen valor en dinero ni se pueden canjear.",
-      marcaNota: "El rayo marca a quien ya entró al pozo.", posibleNota: "Con borde: lo que cobraría si la jornada terminara ahora.",
+      marcaNota: "La estrella marca a quien ya entró al pozo.", posibleNota: "Con borde: lo que cobraría si la jornada terminara ahora.",
       errSaldo: "No te alcanzan las Chispas.", errCerro: "El pozo ya cerró.", errYaHay: "Esta jornada ya tiene pozo.", errApagado: "El pozo no está disponible por ahora.",
       noMiembro: "Entra al grupo para participar en el pozo.", abrir: "Ver el pozo", sinPts: "pts",
     },
