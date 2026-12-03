@@ -7,6 +7,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { baseDelEntorno, correr, traerFeed } from "@jaffett23/ingesta";
+import { deCampo } from "../../lib/panel-textos";
 import { ErrorPanel, llamar } from "../../lib/supabase-servidor";
 
 const texto = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -39,6 +40,9 @@ export const corregirMarcador = async (f: FormData) => hacer(f, "admin_corregir_
 export const soltarMarcador = async (f: FormData) => hacer(f, "admin_soltar_marcador", { p_partido: Number(texto(f, "partido")), p_motivo: texto(f, "motivo") }, "Marcador soltado: la siguiente pasada escribe lo que diga el proveedor.");
 export const moverPartido = async (f: FormData) => hacer(f, "admin_mover_partido", { p_partido: Number(texto(f, "partido")), p_jornada: Number(texto(f, "jornada")), p_motivo: texto(f, "motivo") }, "Partido movido y fijado en su jornada.");
 export const soltarJornada = async (f: FormData) => hacer(f, "admin_soltar_jornada", { p_partido: Number(texto(f, "partido")), p_motivo: texto(f, "motivo") }, "Jornada soltada: la ingesta vuelve a decidirla.");
+/** La hora llega como la de la Ciudad de México y viaja en UTC; si no se entiende, Postgres contesta hora_invalida. */
+export const corregirHora = async (f: FormData) => hacer(f, "admin_corregir_hora", { p_partido: Number(texto(f, "partido")), p_hora: deCampo(texto(f, "hora")), p_motivo: texto(f, "motivo") }, "Hora corregida y fijada: la ingesta no la pisa hasta que la sueltes.");
+export const soltarHora = async (f: FormData) => hacer(f, "admin_soltar_hora", { p_partido: Number(texto(f, "partido")), p_motivo: texto(f, "motivo") }, "Hora soltada: vuelve a mandar el proveedor.");
 
 /**
  * Correr la ingesta de una liga ahora. La base da el permiso (rol, segundo factor

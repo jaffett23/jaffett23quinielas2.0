@@ -198,3 +198,13 @@ la v1 partido por partido; `deshacer()` probado. Decisiones y resultado en `33-m
   —credenciales, tamaño, ritmo— NO castiga al teléfono y sale en los errores de la corrida. Un
   aviso queda en `error` solo si no llegó a ninguno de sus teléfonos. Ensayado en la base en un
   bloque deshecho y con dos pruebas nuevas en `packages/ingesta`.
+- **La incidencia también suena en el teléfono de quien administra** (039): liga sin ingesta buena
+  en 30 minutos con partidos en juego, tres corridas seguidas con error o el cupo arriba del 85 %.
+  Es un aviso urgente (a cualquier hora, fuera del tope de tres), uno por incidencia cada 6 horas;
+  el correo de la 026 sigue igual. Límite conocido: lo manda la propia corrida, así que si se cae
+  la corrida entera no avisa nadie.
+- **Corregir la hora desde el panel**: en Partidos, junto a corregir el marcador. Un campo de fecha
+  y hora de la Ciudad de México (`deCampo`/`paraCampo` en `lib/panel-textos.ts`, con el desfase
+  preguntado a Intl), solo para partidos programados; queda fijada, enseña lo que dice el
+  proveedor y se suelta con su acción. La base ya lo hacía desde la 033 (`admin_corregir_hora`).
+  No es pantalla nueva: es una acción más con el componente `Accion` de siempre.

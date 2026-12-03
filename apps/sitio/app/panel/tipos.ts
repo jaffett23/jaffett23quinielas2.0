@@ -47,6 +47,7 @@ export type Partido = FilaPartido & {
   liga: string; liga_nombre: string; deporte: string; marcador_max: number; jornada: { id: number; nombre: string; tipo: string }; penales: "local" | "visitante" | null;
   actualizado_en: string; externo: string | null; predicciones: number; elecciones_uep: number; jornadas: { id: number; nombre: string }[];
   historial: { accion: string; fecha: string; motivo: string | null; por: string | null }[];
+  hora_fijada?: boolean; hora_fuente?: "espn" | "panel" | null; hora_proveedor?: string | null;
 };
 
 // ── Entrega 3: contenido y moneda (migración 027) ───────────────────────────

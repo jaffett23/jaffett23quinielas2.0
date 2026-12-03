@@ -1,14 +1,14 @@
 /**
  * Partidos: elegir liga y jornada, abrir un partido y, a la derecha, corregir su
- * marcador o moverlo de jornada. Lo corregido queda FIJADO: la ingesta no lo pisa
+ * marcador, su hora o moverlo de jornada. Lo corregido queda FIJADO: la ingesta no lo pisa
  * hasta soltarlo. Lo movido también. Cada cambio vuelve a calificar su jornada.
  */
 import Link from "next/link";
-import { cuando, ESTATUS } from "../../../../lib/panel-textos";
+import { cuando, ESTATUS, paraCampo } from "../../../../lib/panel-textos";
 import { llamar } from "../../../../lib/supabase-servidor";
 import { ACCION } from "../../../../lib/panel-textos";
 import { Accion } from "../../Accion";
-import { corregirMarcador, moverPartido, soltarJornada, soltarMarcador } from "../../acciones";
+import { corregirHora, corregirMarcador, moverPartido, soltarHora, soltarJornada, soltarMarcador } from "../../acciones";
 import type { Partido, Partidos as DatosPartidos } from "../../tipos";
 import { Resultado } from "../Resultado";
 
@@ -22,10 +22,11 @@ function Detalle({ p, volver }: { p: Partido; volver: string }) {
       <div className="caja relleno" style={{ display: "grid", gap: 10 }}>
         <h2>{p.local} – {p.visitante}</h2>
         <p className="marcador-grande" style={{ margin: 0 }}>{marcador}</p>
-        <p style={{ margin: 0 }}><span className="chip">{ESTATUS[p.estatus] ?? p.estatus}</span>{p.marcador_fijado ? <> <span className="chip alerta">Marcador fijado</span></> : null}{p.jornada_fijada ? <> <span className="chip alerta">Jornada fijada</span></> : null}</p>
+        <p style={{ margin: 0 }}><span className="chip">{ESTATUS[p.estatus] ?? p.estatus}</span>{p.marcador_fijado ? <> <span className="chip alerta">Marcador fijado</span></> : null}{p.jornada_fijada ? <> <span className="chip alerta">Jornada fijada</span></> : null}{p.hora_fijada ? <> <span className="chip alerta">Hora fijada{p.hora_fuente === "espn" ? " · segunda fuente" : p.hora_fuente === "panel" ? " · a mano" : ""}</span></> : null}</p>
         <dl>
           <dt>Liga</dt><dd>{p.liga_nombre} · {p.jornada.nombre}</dd>
           <dt>Empieza</dt><dd>{cuando(p.inicia_en)}</dd>
+          {p.hora_fijada && p.hora_proveedor ? <><dt>El proveedor dice</dt><dd className="tenue">{cuando(p.hora_proveedor)}</dd></> : null}
           <dt>Actualizado</dt><dd>{cuando(p.actualizado_en)}</dd>
           <dt>Calificado</dt><dd>{p.calificado_en ? cuando(p.calificado_en) : "Aún no"}</dd>
           <dt>Lo afecta</dt><dd>{p.predicciones} marcadores · {p.elecciones_uep} elecciones de Último en pie</dd>
@@ -44,6 +45,13 @@ function Detalle({ p, volver }: { p: Partido; volver: string }) {
           {p.jornada.tipo === "eliminatoria" ? <label><span>Penales (solo con empate)</span><select name="penales" defaultValue={p.penales ?? ""}><option value="">Sin penales</option><option value="local">Pasa {p.local}</option><option value="visitante">Pasa {p.visitante}</option></select></label> : null}
         </Accion>
         {p.marcador_fijado ? <Accion titulo="Soltar el marcador" accion={soltarMarcador} volver={volver} campos={{ partido: String(p.id) }} confirmar="Soltar" nota="La siguiente pasada de la ingesta escribe lo que diga el proveedor." /> : null}
+        {p.estatus === "programado" ? (
+          <Accion titulo="Corregir la hora" accion={corregirHora} volver={volver} campos={{ partido: String(p.id) }} confirmar="Corregir y fijar" peligro
+            nota={`Mueve también el cierre de las predicciones y los recordatorios. Queda fijada: la ingesta no la pisa hasta que la sueltes. Lo ven ${p.predicciones} marcadores ya guardados; nadie recibe aviso.`}>
+            <label><span>Fecha y hora (Ciudad de México)</span><input type="datetime-local" name="hora" defaultValue={paraCampo(p.inicia_en)} required /></label>
+          </Accion>
+        ) : null}
+        {p.hora_fijada ? <Accion titulo="Soltar la hora" accion={soltarHora} volver={volver} campos={{ partido: String(p.id) }} confirmar="Soltar" nota={`Vuelve a la hora del proveedor${p.hora_proveedor ? ` (${cuando(p.hora_proveedor)})` : ""} y la ingesta la sigue desde ahí.`} /> : null}
         <Accion titulo="Mover a otra jornada" accion={moverPartido} volver={volver} campos={{ partido: String(p.id) }} confirmar="Mover y fijar" peligro nota="Para un aplazado o un partido mal agrupado. Queda fijado en esa jornada y se vuelven a calificar las dos.">
           <label><span>Jornada destino</span><select name="jornada" defaultValue="" required><option value="" disabled>Elige</option>{p.jornadas.filter((j) => j.id !== p.jornada.id).map((j) => <option key={j.id} value={j.id}>{j.nombre}</option>)}</select></label>
         </Accion>
@@ -63,7 +71,7 @@ export default async function PaginaPartidos({ searchParams }: { searchParams: P
   return (
     <>
       <h1>Partidos</h1>
-      <p className="sub">Corregir un marcador o mover un partido de jornada.</p>
+      <p className="sub">Corregir un marcador, una hora o mover un partido de jornada.</p>
       <Resultado hecho={q.hecho} error={q.error} />
       <form className="busca" style={{ flexWrap: "wrap" }}>
         <label style={{ flex: "1 1 160px" }}><span>Liga</span><select name="liga" defaultValue={liga}>{LIGAS.map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>

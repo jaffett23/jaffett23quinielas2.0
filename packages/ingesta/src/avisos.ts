@@ -103,6 +103,8 @@ async function leerRecibosPendientes(base: Base, cabeceras: Record<string, strin
 
 export async function correrAvisos(base: Base): Promise<ResultadoAvisos> {
   const r: ResultadoAvisos = { generados: 0, enviados: 0, mensajes: 0, errores: [] };
+  // Las incidencias de operación para quien administra (039). Si falla, lo demás sale igual.
+  await rpc<number>(base, "incidencias_a_push").catch((e) => { r.errores.push(`incidencias_a_push: ${e instanceof Error ? e.message : String(e)}`); });
   r.generados = await rpc<number>(base, "avisos_generar");
   const lista = await rpc<PorEnviar[]>(base, "avisos_por_enviar");
   r.enviados = lista.length;

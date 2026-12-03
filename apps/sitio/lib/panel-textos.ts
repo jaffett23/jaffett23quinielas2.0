@@ -9,6 +9,7 @@ export const ACCION: Record<string, string> = {
   cuenta_suspendida: "Suspendió una cuenta", cuenta_reactivada: "Reactivó una cuenta",
   ingesta_manual: "Corrió la ingesta a mano", marcador_corregido: "Corrigió un marcador", marcador_soltado: "Soltó un marcador fijado",
   partido_movido: "Movió un partido de jornada", jornada_soltada: "Soltó la jornada de un partido",
+  hora_corregida: "Corrigió la hora de un partido", hora_soltada: "Soltó la hora de un partido",
   chispas_ajustadas: "Ajustó un saldo de Chispas", articulo_cambiado: "Cambió una pieza de la tienda", pieza_regalada: "Regaló una pieza", pieza_quitada: "Quitó una pieza",
   reto_cambiado: "Cambió un reto", noticia_oculta: "Ocultó una noticia", noticia_mostrada: "Volvió a mostrar una noticia", palabra_bloqueada: "Bloqueó una palabra",
   palabra_desbloqueada: "Desbloqueó una palabra", fuente_agregada: "Agregó una fuente de noticias", fuente_cambiada: "Cambió una fuente de noticias",
@@ -23,6 +24,7 @@ export const ERROR: Record<string, string> = {
   muy_pronto: "Esa liga ya se corrió hace menos de 5 minutos.", liga_no_encontrada: "Esa liga no existe.", partido_no_encontrado: "Ese partido ya no existe.",
   marcador_fuera_de_rango: "El marcador está fuera de rango para esa liga.", falta_marcador: "Un partido en juego o terminado lleva marcador.", penales_sin_empate: "Penales solo con un empate terminado.",
   estatus_invalido: "Ese estatus no existe.", no_fijado: "No estaba fijado.", misma_jornada: "Ya está en esa jornada.", otra_temporada: "Solo se mueve dentro de su temporada.",
+  ya_empezo: "Ese partido ya empezó o terminó: su hora no se cambia.", hora_invalida: "Esa fecha y hora no se entienden o ya pasaron.", no_fijada: "La hora no estaba fijada.",
   ingesta_fallo: "La ingesta corrió con errores: revisa la liga en Salud.",
   monto_invalido: "El monto va de 1 a 1,000 Chispas por asiento (en un reto, de 0 a 1,000).", saldo_insuficiente: "Ese descuento dejaría el saldo por debajo de cero.",
   sin_cambio: "No había nada que cambiar.", sin_precio: "Las piezas de logro no tienen precio: se ganan.", precio_invalido: "El precio va de 1 a 5,000.",
@@ -37,6 +39,26 @@ export const errorDe = (codigo: string) => Object.entries(ERROR).find(([k]) => c
 const fecha = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/Mexico_City" });
 const dia = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short", year: "numeric", timeZone: "America/Mexico_City" });
 export const cuando = (iso: string | null | undefined) => (iso ? fecha.format(new Date(iso)).replace(/[.,]/g, "") : "—");
+/**
+ * La hora del panel es la de la Ciudad de México. `paraCampo` la escribe como la pide un
+ * <input type="datetime-local"> y `deCampo` la devuelve en UTC; el desfase se le pregunta a
+ * Intl para esa fecha, no se da por sabido.
+ */
+const partes = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+function enMexico(d: Date): string {
+  const p = Object.fromEntries(partes.formatToParts(d).map((x) => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+}
+export const paraCampo = (iso: string | null | undefined) => (iso ? enMexico(new Date(iso)) : "");
+export function deCampo(local: string): string | null {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(local)) return null;
+  const comoUtc = new Date(`${local}:00Z`);
+  if (Number.isNaN(comoUtc.getTime())) return null;
+  // Cuánto va México por detrás de UTC en ese momento.
+  const desfase = comoUtc.getTime() - new Date(`${enMexico(comoUtc)}:00Z`).getTime();
+  const real = new Date(comoUtc.getTime() + desfase);
+  return enMexico(real) === local ? real.toISOString() : null;
+}
 export const elDia = (iso: string | null | undefined) => (iso ? dia.format(new Date(iso)).replace(/\./g, "") : "—");
 /** «hace 3 h», «hace 2 d»: cuánto lleva esperando un caso. */
 export function espera(iso: string, ahora = Date.now()): string {
