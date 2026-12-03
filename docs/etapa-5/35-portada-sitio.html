@@ -1,0 +1,338 @@
+<title>Portada del sitio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Layout: un conmutador de tres variantes; cada una es la portada completa dentro de una
+   «ventana» (cabecera, primera pantalla, secciones y pie). Abajo, qué comparten y las preguntas.
+   Un solo tema a propósito: el producto es Light Mode sobre blanco puro (docs/etapa-3/decisiones.md). */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78;
+  --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --fondo: #FFFFFF; --azul: #1F86EA; --hielo: #5CB0FF;
+  --lima: #D8FF5E; --lima-tinta: #24330A; --verde: #18A058;
+  --linea: rgba(20, 10, 40, .10); --velo: rgba(20, 10, 40, .06);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vidrio: linear-gradient(140deg, rgba(255,255,255,.86), rgba(255,255,255,.56));
+  --vidrio-sombra: 0 14px 34px -16px rgba(40,20,70,.26), 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 .5px rgba(20,10,40,.08);
+  --luz: radial-gradient(60% 50% at 8% 0%, rgba(239,48,147,.16), transparent 70%), radial-gradient(55% 55% at 100% 30%, rgba(92,176,255,.24), transparent 70%);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--fondo); }
+body { color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pagina { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 800; letter-spacing: -.03em; line-height: 1.04; margin: 0; text-wrap: balance; }
+.pagina > h1 { font-size: clamp(30px, 5vw, 46px); margin-bottom: 14px; }
+.pagina > h1 b { color: var(--magenta); }
+.entrada { color: var(--tinta-2); max-width: 66ch; margin: 0 0 22px; }
+
+/* conmutador */
+.pestanas { display: flex; gap: 4px; padding: 4px; margin: 0 0 18px; border-radius: 99px; background: rgba(240,238,246,.92); backdrop-filter: blur(10px); width: fit-content; max-width: 100%; }
+.pestanas button { padding: 9px 16px; border-radius: 99px; font-weight: 700; font-size: 14px; color: var(--tinta-2); white-space: nowrap; }
+.pestanas button[aria-selected="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px -3px rgba(20,10,40,.3); }
+.resumen { color: var(--tinta-2); margin: 0 0 14px; max-width: 70ch; min-height: 3em; }
+.resumen b { color: var(--tinta); }
+
+/* la ventana que contiene cada portada */
+.ventana { border-radius: 26px; overflow: hidden; box-shadow: 0 30px 70px -40px rgba(40,20,70,.45), 0 0 0 1px var(--linea); background: var(--fondo); }
+.portada { background: var(--luz), var(--fondo); }
+.dentro { max-width: 1040px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); }
+
+/* piezas compartidas */
+.cab { display: flex; align-items: center; gap: 18px; padding-block: 18px; }
+.marca { display: flex; align-items: center; gap: 9px; font-family: var(--titulo); font-weight: 800; font-size: 19px; letter-spacing: -.02em; }
+.bola { width: 34px; aspect-ratio: 1; border-radius: 50%; background: var(--magenta); display: grid; place-items: center; box-shadow: 0 6px 16px -6px var(--magenta); flex: none; }
+.bola svg { width: 62%; fill: #fff; }
+.cab nav { margin-left: auto; display: flex; gap: 20px; font-weight: 600; font-size: 14px; color: var(--tinta-2); }
+.cab .entrar { padding: 8px 16px; border-radius: 14px; background: var(--tinta); color: #fff; font-weight: 700; font-size: 14px; }
+@media (max-width: 700px) { .cab nav { display: none; } .cab .entrar { margin-left: auto; } }
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0 22px; border-radius: 14px; font-weight: 700; font-size: 16px; }
+.boton.rosa { background: var(--magenta); color: #fff; box-shadow: 0 10px 24px -10px var(--magenta); }
+.boton.tinta { background: var(--tinta); color: #fff; }
+.boton.vidrio { background: var(--vidrio); box-shadow: var(--vidrio-sombra); }
+.boton small { display: block; font-size: 10.5px; font-weight: 500; opacity: .75; line-height: 1; }
+.boton span { text-align: left; line-height: 1.1; }
+.botones { display: flex; flex-wrap: wrap; gap: 10px; }
+.sello { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-weight: 700; font-size: 12.5px; }
+.fino { font-size: 13px; color: var(--tinta-2); }
+.vidrio { background: var(--vidrio); box-shadow: var(--vidrio-sombra); border-radius: 24px; backdrop-filter: blur(14px); }
+.ligas { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.ligas li { display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 99px; background: var(--vidrio); box-shadow: var(--vidrio-sombra); font-weight: 700; font-size: 14px; }
+.ligas i { width: 26px; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--magenta) calc(var(--v) * 1%), var(--hielo) 0); -webkit-mask: radial-gradient(circle, transparent 52%, #000 54%); mask: radial-gradient(circle, transparent 52%, #000 54%); }
+.seccion { padding-block: clamp(36px, 6vw, 64px); }
+.seccion > h2, .seccion .dentro > h2 { font-size: clamp(26px, 4vw, 38px); margin-bottom: 8px; }
+.seccion .baja { color: var(--tinta-2); max-width: 58ch; margin: 0 0 22px; }
+.rejilla { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.juego { padding: 20px; display: grid; gap: 8px; align-content: start; }
+.juego h3 { font-size: 21px; }
+.juego p { margin: 0; color: var(--tinta-2); }
+.juego .icono { width: 44px; aspect-ratio: 1; border-radius: 14px; display: grid; place-items: center; font-family: var(--titulo); font-weight: 800; font-size: 18px; }
+.pie { border-top: 1px solid var(--linea); padding-block: 22px 28px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--tinta-2); }
+.pie b { color: var(--tinta); margin-right: auto; }
+.camisa { width: 30px; height: 30px; flex: none; border-radius: 9px 9px 7px 7px; background: linear-gradient(90deg, var(--c1) 0 33%, var(--c2) 33% 66%, var(--c1) 66%); box-shadow: 0 0 0 1px rgba(0,0,0,.12) inset; }
+.blob { width: var(--t, 30px); aspect-ratio: 1; flex: none; border-radius: 46% 54% 52% 48% / 55% 48% 52% 45%; background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.85) 0 9%, transparent 10%), var(--c, var(--hielo)); box-shadow: 0 0 0 1.5px var(--tinta) inset; position: relative; }
+.blob::after { content: ""; position: absolute; left: 30%; right: 30%; top: 48%; height: 12%; background: radial-gradient(circle, var(--tinta) 55%, transparent 60%) left / 30% 100% no-repeat, radial-gradient(circle, var(--tinta) 55%, transparent 60%) right / 30% 100% no-repeat; }
+.robot { width: var(--t, 30px); aspect-ratio: 1; flex: none; border-radius: 30%; background: var(--lima); box-shadow: 0 0 0 1.5px var(--tinta) inset; position: relative; }
+.robot::after { content: ""; position: absolute; left: 24%; right: 24%; top: 44%; height: 16%; background: radial-gradient(circle, var(--tinta) 55%, transparent 60%) left / 30% 100% no-repeat, radial-gradient(circle, var(--tinta) 55%, transparent 60%) right / 30% 100% no-repeat; }
+
+/* ---------- A · el marcador ---------- */
+.a-hero { display: grid; gap: 34px; grid-template-columns: 1.05fr .95fr; align-items: center; padding-block: clamp(20px, 5vw, 56px) clamp(40px, 6vw, 70px); }
+.a-hero > * { min-width: 0; }
+@media (max-width: 820px) { .a-hero { grid-template-columns: 1fr; } }
+.a-hero h1 { font-size: clamp(44px, 8vw, 84px); line-height: .94; }
+.a-hero h1 b { color: var(--magenta); }
+.a-hero .sub { font-size: 18px; color: var(--tinta-2); max-width: 44ch; margin: 18px 0 22px; }
+.prueba { padding: 20px; display: grid; gap: 14px; }
+.prueba .arriba { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--tinta-2); text-transform: uppercase; letter-spacing: .06em; }
+.fila { display: flex; align-items: center; gap: 12px; }
+.fila .nombre { font-weight: 700; font-size: 17px; flex: 1; min-width: 0; }
+.paso { display: flex; align-items: center; gap: 6px; }
+.paso button { width: 38px; height: 38px; border-radius: 12px; background: var(--velo); font-weight: 700; font-size: 20px; }
+.paso output { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-family: var(--titulo); font-weight: 800; font-size: 26px; background: #fff; box-shadow: 0 0 0 1.5px var(--tinta) inset; font-variant-numeric: tabular-nums; }
+.real { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 16px; background: var(--velo); font-weight: 600; }
+.real b { font-family: var(--titulo); font-size: 22px; font-variant-numeric: tabular-nums; }
+.puntos { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.puntos li { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; color: var(--tinta-3); }
+.puntos li.si { color: var(--tinta); font-weight: 600; }
+.puntos li span:last-child { font-family: var(--titulo); font-weight: 800; }
+.puntos li.si span:last-child { color: var(--verde); }
+.total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--linea); padding-top: 12px; font-weight: 700; }
+.total b { font-family: var(--titulo); font-size: 40px; color: var(--magenta); line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* ---------- B · el teléfono ---------- */
+.b-hero { text-align: center; padding-block: clamp(20px, 5vw, 50px) 0; display: grid; justify-items: center; gap: 18px; }
+.b-hero h1 { font-size: clamp(40px, 7.4vw, 78px); max-width: 13ch; }
+.b-hero h1 b { color: var(--magenta); }
+.b-hero .sub { font-size: 18px; color: var(--tinta-2); max-width: 50ch; margin: 0; }
+.b-hero .botones { justify-content: center; }
+.escena { position: relative; width: 100%; display: flex; justify-content: center; margin-top: 14px; padding-top: 20px; }
+.tel { width: 290px; max-width: 78%; border-radius: 42px 42px 0 0; padding: 12px 12px 0; background: var(--tinta); box-shadow: 0 30px 60px -30px rgba(40,20,70,.6); }
+.pantalla { border-radius: 32px 32px 0 0; background: var(--luz), #fff; padding: 22px 14px 0; display: grid; gap: 10px; text-align: left; }
+.pantalla .hola { font-family: var(--titulo); font-weight: 800; font-size: 22px; }
+.tarjeta-liga { padding: 12px; border-radius: 20px; display: grid; gap: 8px; }
+.tarjeta-liga .t { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px; }
+.tarjeta-liga .cierra { padding: 3px 9px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.mini { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; }
+.mini .camisa { width: 22px; height: 22px; border-radius: 7px; }
+.mini output { margin-left: auto; width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-family: var(--titulo); font-weight: 800; box-shadow: 0 0 0 1.5px var(--tinta) inset; background: #fff; }
+.mini output.vacia { box-shadow: none; border: 1.5px dashed var(--tinta-3); color: var(--tinta-3); }
+.flota { position: absolute; padding: 12px 14px; border-radius: 18px; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; text-align: left; }
+.flota small { display: block; font-weight: 500; color: var(--tinta-2); font-size: 12px; }
+.flota.uno { left: 4%; top: 30%; } .flota.dos { right: 3%; top: 12%; } .flota.tres { right: 6%; bottom: 14%; }
+@media (max-width: 820px) { .flota { display: none; } }
+.b-tira { background: var(--tinta); color: #fff; }
+.b-tira .dentro { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); padding-block: 26px; }
+.b-tira b { display: block; font-family: var(--titulo); font-size: 26px; letter-spacing: -.02em; }
+.b-tira span { color: rgba(255,255,255,.7); font-size: 14px; }
+
+/* ---------- C · la tabla ---------- */
+.c-hero { display: grid; gap: 30px; grid-template-columns: 1fr 1fr; align-items: end; padding-block: clamp(20px, 5vw, 50px) clamp(36px, 6vw, 60px); }
+.c-hero > * { min-width: 0; }
+@media (max-width: 820px) { .c-hero { grid-template-columns: 1fr; } }
+.c-hero h1 { font-size: clamp(46px, 8.6vw, 96px); line-height: .9; }
+.c-hero h1 em { font-style: normal; background: var(--lima); color: var(--lima-tinta); padding: 0 .12em; border-radius: .14em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.c-hero .sub { font-size: 18px; color: var(--tinta-2); max-width: 42ch; margin: 20px 0 22px; }
+.tabla { padding: 8px 8px 12px; }
+.tabla .t { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-2); }
+.tabla ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.tabla li { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 14px; font-weight: 600; }
+.tabla li .n { width: 18px; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.tabla li .u { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tabla li b { font-family: var(--titulo); font-size: 19px; font-variant-numeric: tabular-nums; }
+.tabla li.tu { background: rgba(239,48,147,.10); color: var(--magenta-tinta); }
+.tabla li .ia { padding: 1px 7px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-size: 11px; font-weight: 700; }
+.tabla .nota { padding: 8px 12px 0; }
+.c-rival { background: var(--tinta); color: #fff; border-radius: 28px; padding: clamp(22px, 4vw, 36px); display: grid; gap: 22px; grid-template-columns: auto 1fr; align-items: center; }
+@media (max-width: 600px) { .c-rival { grid-template-columns: 1fr; } }
+.c-rival h2 { font-size: clamp(26px, 4vw, 38px); }
+.c-rival p { color: rgba(255,255,255,.72); margin: 8px 0 0; max-width: 52ch; }
+
+/* cierre */
+.cierre { margin-top: 44px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.cierre section { padding: 20px 22px; border-radius: 22px; background: var(--velo); }
+.cierre h2 { font-size: 21px; margin-bottom: 10px; }
+.cierre ul, .cierre ol { margin: 0; padding-left: 20px; display: grid; gap: 7px; color: var(--tinta-2); }
+.cierre li b { color: var(--tinta); }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="v23" viewBox="39 -677 1090 691"><path d="M569 0L41 0L41-160L304-325Q320-335 337-348Q354-361 368.5-378Q383-395 392-415.5Q401-436 401-461Q401-487 389.5-505Q378-523 356.5-532.5Q335-542 304-542Q269-542 247.5-531Q226-520 214.5-500.5Q203-481 199-456Q195-431 195-404L40-437Q38-512 70-565.5Q102-619 162.5-648Q223-677 307-677Q381-677 438.5-654Q496-631 528.5-585.5Q561-540 561-472Q561-422 544-381.5Q527-341 500-310Q473-279 440.5-255.5Q408-232 378-215L231-133L231-124L569-130M847 14Q780 14 730.5 1Q681-12 648-36.5Q615-61 596.5-97Q578-133 573-178L718-224Q720-197 729.5-175.5Q739-154 756-139Q773-124 797-116.5Q821-109 851-109Q886-109 912.5-119.5Q939-130 953.5-151.5Q968-173 968-205Q968-245 939.5-271.5Q911-298 852-308Q793-318 702-308L702-397L921-526L921-535L608-532L608-661L1084-661L1084-514L878-385L878-375Q973-382 1027.5-358Q1082-334 1105.5-291Q1129-248 1129-199Q1129-133 1098.5-85.5Q1068-38 1005.5-12Q943 14 847 14"/></symbol></svg>
+
+<div class="pagina">
+  <p class="etapa">Etapa 5 · Sitio público</p>
+  <h1>La portada de <b>jaffett23.com</b></h1>
+  <p class="entrada">Tres formas de abrir el sitio. Las tres usan el mismo sistema (vidrio sobre blanco, magenta, lima, el 23) y dicen lo mismo; cambia qué se ve primero. Los nombres, puntos y tablas son de ejemplo.</p>
+
+  <div class="pestanas" role="tablist" aria-label="Variante">
+    <button role="tab" id="p-a" aria-selected="true" aria-controls="v-a">A · El marcador</button>
+    <button role="tab" id="p-b" aria-selected="false" aria-controls="v-b">B · La app</button>
+    <button role="tab" id="p-c" aria-selected="false" aria-controls="v-c">C · La tabla</button>
+  </div>
+  <p class="resumen" id="resumen"></p>
+
+  <div class="ventana">
+    <!-- ================= A ================= -->
+    <div class="portada" id="v-a" role="tabpanel" aria-labelledby="p-a">
+      <div class="dentro">
+        <header class="cab"><span class="marca"><span class="bola"><svg><use href="#v23"/></svg></span>Jaffett23</span><nav><span>Ligas</span><span>Cómo se juega</span><span>Reglas</span></nav><span class="entrar">Entrar</span></header>
+        <div class="a-hero">
+          <div>
+            <span class="sello">Sin costo · sin apuestas · sin premios</span>
+            <h1 style="margin-top:16px">Atínale al <b>marcador.</b></h1>
+            <p class="sub">Predice el marcador exacto de cada partido y compite contra tu país, tus amigos y una inteligencia artificial. Pruébalo aquí mismo.</p>
+            <div class="botones"><span class="boton rosa">Crear mi cuenta</span><span class="boton vidrio">Descargar la app</span></div>
+          </div>
+          <div class="vidrio prueba" aria-label="Prueba cómo se puntúa">
+            <div class="arriba"><span>Tu predicción</span><span>Partido de ejemplo</span></div>
+            <div class="fila"><span class="camisa" style="--c1:#0B3D91;--c2:#F5C400"></span><span class="nombre">Locales</span><span class="paso"><button data-eq="l" data-d="-1" aria-label="Menos goles del local">−</button><output id="pl">2</output><button data-eq="l" data-d="1" aria-label="Más goles del local">+</button></span></div>
+            <div class="fila"><span class="camisa" style="--c1:#C8102E;--c2:#FFFFFF"></span><span class="nombre">Visitantes</span><span class="paso"><button data-eq="v" data-d="-1" aria-label="Menos goles del visitante">−</button><output id="pv">0</output><button data-eq="v" data-d="1" aria-label="Más goles del visitante">+</button></span></div>
+            <div class="real"><span>Terminó</span><b>2 – 1</b></div>
+            <ul class="puntos">
+              <li id="q-l"><span>Goles del local</span><span>+1</span></li>
+              <li id="q-v"><span>Goles del visitante</span><span>+1</span></li>
+              <li id="q-r"><span>Quién gana</span><span>+1</span></li>
+            </ul>
+            <div class="total"><span id="q-frase">Sumas</span><b id="q-total">2</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="seccion" style="padding-top:0"><div class="dentro">
+        <h2>Seis ligas, una cuenta</h2><p class="baja">Elige cuáles juegas. Cada una tiene su tabla por jornada y por temporada.</p>
+        <ul class="ligas"><li><i style="--v:70"></i>NFL</li><li><i style="--v:40"></i>Liga MX</li><li><i style="--v:55"></i>LaLiga</li><li><i style="--v:25"></i>Premier League</li><li><i style="--v:85"></i>Serie A</li><li><i style="--v:60"></i>Champions League</li></ul>
+      </div></div>
+      <div class="seccion" style="padding-top:0"><div class="dentro">
+        <h2>Tres juegos</h2><p class="baja">Con las mismas ligas y los mismos amigos.</p>
+        <div class="rejilla">
+          <div class="vidrio juego"><span class="icono" style="background:var(--magenta);color:#fff">3</span><h3>Quiniela</h3><p>Hasta tres puntos por partido: los goles de cada equipo y quién gana.</p></div>
+          <div class="vidrio juego"><span class="icono" style="background:var(--tinta);color:#fff">♥</span><h3>Último en pie</h3><p>Un equipo por jornada, que tiene que ganar. Cinco vidas y no puedes repetir.</p></div>
+          <div class="vidrio juego"><span class="robot" style="--t:44px"></span><h3>Pronos</h3><p>La cuenta de la casa llena su quiniela con un modelo. ¿Le ganas?</p></div>
+        </div>
+      </div></div>
+      <div class="dentro"><footer class="pie"><b>Jaffett23</b><span>Reglas</span><span>Términos</span><span>Privacidad</span><span>ayuda@jaffett23.com</span><span>Solo mayores de 18</span></footer></div>
+    </div>
+
+    <!-- ================= B ================= -->
+    <div class="portada" id="v-b" role="tabpanel" aria-labelledby="p-b" hidden>
+      <div class="dentro">
+        <header class="cab"><span class="marca"><span class="bola"><svg><use href="#v23"/></svg></span>Jaffett23</span><nav><span>Ligas</span><span>Juegos</span><span>Reglas</span></nav><span class="entrar">Entrar</span></header>
+        <div class="b-hero">
+          <span class="sello">Nueva versión · iPhone, Android y web</span>
+          <h1>La quiniela de tus amigos, en <b>tu bolsillo.</b></h1>
+          <p class="sub">Llena tu jornada en un minuto, míralo en vivo y entérate cuando alguien te rebasa. Sin costo, sin apuestas y sin premios.</p>
+          <div class="botones"><span class="boton tinta"><span><small>Descárgala en</small>App Store</span></span><span class="boton tinta"><span><small>Disponible en</small>Google Play</span></span><span class="boton vidrio">Jugar en la web</span></div>
+          <div class="escena">
+            <div class="vidrio flota uno"><span class="blob" style="--c:#FFB3D9"></span><span>Te rebasó Mariana<small>Jornada 16 · 14 pts</small></span></div>
+            <div class="vidrio flota dos"><span class="robot"></span><span>Le ganaste a Pronos<small>11 a 9 esta jornada</small></span></div>
+            <div class="vidrio flota tres"><span class="sello" style="padding:4px 9px">3 pts</span><span>¡Marcador exacto!<small>Locales 2 – 1 Visitantes</small></span></div>
+            <div class="tel"><div class="pantalla">
+              <span class="hola">Hola, Braulio</span>
+              <div class="vidrio tarjeta-liga"><div class="t"><span>LaLiga · J16</span><span class="cierra">Cierra en 2 h</span></div>
+                <div class="mini"><span class="camisa" style="--c1:#0B3D91;--c2:#F5C400"></span>Locales<output>2</output></div>
+                <div class="mini"><span class="camisa" style="--c1:#C8102E;--c2:#fff"></span>Visitantes<output>1</output></div></div>
+              <div class="vidrio tarjeta-liga"><div class="t"><span>NFL · Semana 14</span><span class="fino">Faltan 6</span></div>
+                <div class="mini"><span class="camisa" style="--c1:#1B5E20;--c2:#FDD835"></span>Locales<output class="vacia">·</output></div>
+                <div class="mini"><span class="camisa" style="--c1:#4A148C;--c2:#fff"></span>Visitantes<output class="vacia">·</output></div></div>
+              <div style="height:26px"></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+      <div class="b-tira"><div class="dentro"><div><b>6 ligas</b><span>NFL, Liga MX, LaLiga, Premier, Serie A y Champions</span></div><div><b>3 juegos</b><span>Quiniela, Último en pie y Pronos</span></div><div><b>Grupos</b><span>Privados con código o públicos, hasta 100</span></div><div><b>$0</b><span>Sin costo, sin apuestas, sin premios</span></div></div></div>
+      <div class="seccion"><div class="dentro">
+        <h2>Todo lo que trae</h2><p class="baja">Lo mismo en el teléfono y en la web.</p>
+        <div class="rejilla">
+          <div class="vidrio juego"><span class="icono" style="background:var(--magenta);color:#fff">▶</span><h3>En vivo</h3><p>Tus puntos se mueven con cada gol, y la tabla de tus amigos también.</p></div>
+          <div class="vidrio juego"><span class="blob" style="--t:44px;--c:#9FE3C1"></span><h3>Tu Blobatar</h3><p>Un personaje único por cuenta. Vístelo con las Chispas que ganas jugando.</p></div>
+          <div class="vidrio juego"><span class="icono" style="background:var(--lima);color:var(--lima-tinta)">✦</span><h3>Pozo Social</h3><p>En tu grupo, cada quien pone Chispas y se las llevan los mejores de la jornada.</p></div>
+          <div class="vidrio juego"><span class="icono" style="background:var(--azul);color:#fff">!</span><h3>Avisos</h3><p>Antes del cierre, al terminar tu jornada y cuando alguien te invita.</p></div>
+        </div>
+      </div></div>
+      <div class="dentro"><footer class="pie"><b>Jaffett23</b><span>Reglas</span><span>Términos</span><span>Privacidad</span><span>ayuda@jaffett23.com</span><span>Solo mayores de 18</span></footer></div>
+    </div>
+
+    <!-- ================= C ================= -->
+    <div class="portada" id="v-c" role="tabpanel" aria-labelledby="p-c" hidden>
+      <div class="dentro">
+        <header class="cab"><span class="marca"><span class="bola"><svg><use href="#v23"/></svg></span>Jaffett23</span><nav><span>Ligas</span><span>Grupos</span><span>Reglas</span></nav><span class="entrar">Entrar</span></header>
+        <div class="c-hero">
+          <div>
+            <h1>¿Quién sabe <em>más</em> de futbol?</h1>
+            <p class="sub">Arma un grupo con tus amigos, llenen la jornada y que hable la tabla. Solo presunción: sin costo, sin apuestas y sin premios.</p>
+            <div class="botones"><span class="boton rosa">Armar mi grupo</span><span class="boton vidrio">Tengo un código</span></div>
+          </div>
+          <div class="vidrio tabla">
+            <div class="t"><span>Los de la oficina · Jornada 16</span><span>Pts</span></div>
+            <ol>
+              <li><span class="n">1</span><span class="blob" style="--c:#FFB3D9"></span><span class="u">Mariana</span><b>14</b></li>
+              <li class="tu"><span class="n">2</span><span class="blob" style="--c:#9FE3C1"></span><span class="u">Tú</span><b>13</b></li>
+              <li><span class="n">3</span><span class="robot"></span><span class="u">Pronos23 <span class="ia">IA</span></span><b>11</b></li>
+              <li><span class="n">4</span><span class="blob" style="--c:#FFD48A"></span><span class="u">Luis</span><b>9</b></li>
+              <li><span class="n">5</span><span class="blob" style="--c:#B9C8FF"></span><span class="u">Benjamín</span><b>7</b></li>
+            </ol>
+            <p class="fino nota">Grupo de ejemplo. En tu país compites igual, contra todos.</p>
+          </div>
+        </div>
+      </div>
+      <div class="seccion" style="padding-top:0"><div class="dentro">
+        <div class="c-rival"><span class="robot" style="--t:96px"></span><div><h2>Y además, contra Pronos</h2><p>La cuenta de Jaffett23 llena todas las quinielas con un modelo estadístico, antes del cierre como cualquiera, y aparece en todas las tablas. Sin ventajas.</p></div></div>
+      </div></div>
+      <div class="seccion" style="padding-top:0"><div class="dentro">
+        <h2>Tres tablas por liga</h2><p class="baja">Tu país, tus amigos y cada grupo en el que juegas.</p>
+        <ul class="ligas"><li><i style="--v:70"></i>NFL</li><li><i style="--v:40"></i>Liga MX</li><li><i style="--v:55"></i>LaLiga</li><li><i style="--v:25"></i>Premier League</li><li><i style="--v:85"></i>Serie A</li><li><i style="--v:60"></i>Champions League</li></ul>
+        <div class="botones" style="margin-top:24px"><span class="boton tinta"><span><small>Descárgala en</small>App Store</span></span><span class="boton tinta"><span><small>Disponible en</small>Google Play</span></span></div>
+      </div></div>
+      <div class="dentro"><footer class="pie"><b>Jaffett23</b><span>Reglas</span><span>Términos</span><span>Privacidad</span><span>ayuda@jaffett23.com</span><span>Solo mayores de 18</span></footer></div>
+    </div>
+  </div>
+
+  <div class="cierre">
+    <section><h2>Lo que las tres comparten</h2><ul>
+      <li><b>Cabecera</b> con el 23, tres enlaces y «Entrar».</li>
+      <li><b>«Sin costo, sin apuestas y sin premios»</b> en la primera pantalla.</li>
+      <li><b>Las seis ligas</b> con su anillo, sin logotipos ni escudos.</li>
+      <li><b>Pie</b> con reglas, términos, privacidad, el correo de ayuda y «solo mayores de 18».</li>
+      <li>Los botones de las tiendas serán las <b>insignias oficiales</b> de Apple y Google; aquí son un sustituto.</li>
+    </ul></section>
+    <section><h2>Lo que necesito que decidas</h2><ol>
+      <li><b>¿Cuál variante?</b> Se pueden mezclar: por ejemplo, la A con el teléfono de la B más abajo.</li>
+      <li><b>¿Qué hace el botón principal?</b> Crear cuenta en la web, o mandar a la tienda.</li>
+      <li><b>¿La app web va en el mismo dominio</b> (jaffett23.com/app) o en uno aparte (app.jaffett23.com)?</li>
+      <li><b>¿El Pozo Social sale en la portada?</b> Solo aparece en la B.</li>
+    </ol></section>
+  </div>
+</div>
+
+<script>
+const RES = {
+  a: "<b>A · El marcador.</b> Lo primero es jugar: una tarjeta donde mueves el marcador y ves cuántos puntos sumas. Explica la regla sin un párrafo. Es la más cercana a la portada de la v1.",
+  b: "<b>B · La app.</b> Lo primero es el producto: el teléfono con el Inicio, los avisos flotando y las tiendas. Es la que más empuja la descarga.",
+  c: "<b>C · La tabla.</b> Lo primero es la competencia: un titular grande y la tabla de un grupo con Pronos dentro. Es la que más empuja a invitar amigos.",
+};
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function elegir(k) {
+  for (const t of tabs) { const si = t.id === "p-" + k; t.setAttribute("aria-selected", si); document.getElementById(t.getAttribute("aria-controls")).hidden = !si; }
+  document.getElementById("resumen").innerHTML = RES[k];
+  try { localStorage.setItem("portada-variante", k); } catch {}
+}
+tabs.forEach((t) => t.addEventListener("click", () => elegir(t.id.slice(2))));
+let ini = "a"; try { ini = localStorage.getItem("portada-variante") || "a"; } catch {}
+elegir(RES[ini] ? ini : "a");
+
+// La regla de la casa: +1 local, +1 visitante, +1 resultado. Máximo 3, sin bono.
+const REAL = { l: 2, v: 1 }, pred = { l: 2, v: 0 };
+function pintar() {
+  document.getElementById("pl").textContent = pred.l; document.getElementById("pv").textContent = pred.v;
+  const l = pred.l === REAL.l, v = pred.v === REAL.v, r = Math.sign(pred.l - pred.v) === Math.sign(REAL.l - REAL.v);
+  document.getElementById("q-l").className = l ? "si" : ""; document.getElementById("q-v").className = v ? "si" : ""; document.getElementById("q-r").className = r ? "si" : "";
+  const total = l + v + r;
+  document.getElementById("q-total").textContent = total;
+  document.getElementById("q-frase").textContent = l && v ? "Marcador exacto: sumas" : "Sumas";
+}
+document.querySelectorAll(".paso button").forEach((b) => b.addEventListener("click", () => {
+  const k = b.dataset.eq; pred[k] = Math.max(0, Math.min(20, pred[k] + Number(b.dataset.d))); pintar();
+}));
+pintar();
+</script>
