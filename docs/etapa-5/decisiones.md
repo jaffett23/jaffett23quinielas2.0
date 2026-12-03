@@ -238,3 +238,19 @@ tronaban al arrancar con «Faltan EXPO_PUBLIC_SUPABASE_URL o EXPO_PUBLIC_SUPABAS
 teléfono volvía a la versión integrada sin decir nada (lo enseñó «Enviar diagnóstico»). Arreglo:
 las dos variables públicas se dieron de alta en Expo para preview, production y development.
 **Después de publicar, se comprueba que el paquete lleve la URL de Supabase** antes de avisar.
+
+### Compilación de Android para la prueba cerrada de Play (preparada el 3 de diciembre de 2026)
+
+Revisado antes de lanzarla: el paquete de Android se arma limpio con `expo export` (5.9 MB) y lleva la
+URL de Supabase; `com.jaffett23.app`, versión 2.0.0, `runtimeVersion` por versión de la app. Hasta hoy
+no hay registro de una compilación `production` de Android: la primera saldrá con `versionCode` 20.
+`eas.json` quedó así:
+- `production` › Android: `app-bundle` (el .aab que pide Play) y `environment: production`, para que
+  lea las variables públicas dadas de alta en Expo.
+- `submit.production` › Android: pista `alpha` (la prueba cerrada de Play) y `releaseStatus: draft`:
+  la versión llega como borrador y Braulio la envía a revisión desde Play Console.
+- `cli.version` ≥ 28.0.0 (con la 16 falló la primera OTA).
+Comando: `cd apps/movil && npx eas-cli@latest build -p android --profile production`; para subirla al
+terminar, `npx eas-cli@latest submit -p android --latest` (pide la llave de la cuenta de servicio de
+Google si no está en EAS; si no, el .aab se sube a mano en Play Console › Prueba cerrada).
+Avisos de tipos pendientes en `src/ui/Blobatar.tsx` (estilos CSS de Reanimated): no frenan la compilación.
