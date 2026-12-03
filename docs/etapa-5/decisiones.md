@@ -157,3 +157,17 @@ y la v2 no tiene tabla por estado.
 
 Ensayo hecho en la v2: 24 cuentas nuevas, 2 fusiones, 2,757 predicciones y 2,578 puntos iguales a
 la v1 partido por partido; `deshacer()` probado. Decisiones y resultado en `33-migracion-v1.md`.
+
+### 3 de diciembre de 2026
+
+- **Último en pie, cerrado para todos** hasta que todos lo puedan jugar al mismo tiempo (036): la
+  fila `ultimo_en_pie` de `funciones_activas` en false. La base rechaza elegir y crear grupos de
+  Último en pie (`uep_cerrado`) y no manda el recordatorio; la app enseña «Pronto · Arranca para
+  todos al mismo tiempo». Se abre con un `update` de esa fila, sin compilar ni publicar.
+- **Todos sin Chispas el día del lanzamiento**: `migracion_v1.sin_chispas('todos sin chispas')`,
+  paso 4 del relevo (supabase/migracion-v1/LEEME.md). Ensayada dentro de una transacción deshecha.
+- **Grupos de prueba borrados** («Prueba» ×2 y «La de la oficina») y nombres nuevos conservados
+  para el relevo (`migracion_v1.ajustes_grupo`). Imágenes de grupo: la portada por defecto.
+- **El hueco al abrir una pestaña** era el «jalar para recargar»: react-query vuelve a pedir los
+  datos al abrir, `refreshing={isRefetching}` encendía el girador sin que nadie jalara y iOS
+  empujaba el contenido. Ahora gira solo al jalar (`ui/recarga.ts`), en las ocho pantallas.

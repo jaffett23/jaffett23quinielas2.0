@@ -18,6 +18,7 @@ import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { Luces } from "@/ui/Luces";
 import { Vidrio } from "@/ui/Vidrio";
+import { useJalar } from "@/ui/recarga";
 
 export default function PestanaPronos() {
   const margen = useSafeAreaInsets();
@@ -30,12 +31,13 @@ export default function PestanaPronos() {
   const d = pronos.data;
   const enFicha = d?.partidos.find((p) => p.partido_id === fichaId) ?? null;
 
+  const jalar = useJalar(() => pronos.refetch());
   return (
     <View style={e.pantalla}>
       <Luces />
       <ScrollView
         contentContainerStyle={[e.contenido, { paddingTop: margen.top + 16, paddingBottom: margen.bottom + 110 }]}
-        refreshControl={<RefreshControl refreshing={pronos.isRefetching} onRefresh={() => void pronos.refetch()} tintColor={color.magenta} />}
+        refreshControl={<RefreshControl {...jalar} tintColor={color.magenta} />}
         showsVerticalScrollIndicator={false}
       >
         <View style={e.columna}>

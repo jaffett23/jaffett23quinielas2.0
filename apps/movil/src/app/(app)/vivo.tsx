@@ -20,6 +20,7 @@ import { Vidrio } from "@/ui/Vidrio";
 import { useEnVivo, useGuardarVivo } from "@/vivo/datos";
 import { Noticias } from "@/vivo/Noticias";
 import { Escenario, Fichas, FilaHoy, Siguiente } from "@/vivo/Partidos";
+import { useJalar } from "@/ui/recarga";
 
 export default function EnVivo() {
   const router = useRouter();
@@ -48,12 +49,13 @@ export default function EnVivo() {
     </View>
   ) : null;
 
+  const jalar = useJalar(() => vivo.refetch());
   return (
     <View style={e.pantalla}>
       <Luces />
       <ScrollView
         contentContainerStyle={[e.contenido, { paddingTop: margen.top + 16, paddingBottom: margen.bottom + 110 }]}
-        refreshControl={<RefreshControl refreshing={vivo.isRefetching} onRefresh={() => void vivo.refetch()} tintColor={color.magenta} />}
+        refreshControl={<RefreshControl {...jalar} tintColor={color.magenta} />}
         showsVerticalScrollIndicator={false}
       >
         <View style={e.columna}>

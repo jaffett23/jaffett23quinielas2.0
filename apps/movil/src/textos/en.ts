@@ -44,6 +44,7 @@ export const en: Textos = {
     ultimoEnPie: "Survivor",
     fantasy: "Fantasy",
     pronto: "Soon",
+    uepPronto: "It starts for everyone at the same time.",
     agregarLiga: "Add league",
     pts: "pts",
     enPie: "left",

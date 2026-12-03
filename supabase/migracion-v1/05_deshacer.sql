@@ -16,6 +16,15 @@ begin
   end if;
   select array_agg(distinct mp.v2) into tocados from migracion_v1.mapa_partidos mp;
 
+  -- Antes de borrar: lo que se hizo con los grupos durante el ensayo se anota para la siguiente migración.
+  insert into migracion_v1.ajustes_grupo (v1, accion, nombre)
+  select mg.v1, case when g.id is null then 'borrar' else 'nombre' end, g.nombre
+  from migracion_v1.mapa_grupos mg
+  join migracion_v1.copia c on c.tabla = 'public.grupos' and (c.fila->>'id')::bigint = mg.v1
+  left join public.grupos g on g.id = mg.v2
+  where g.id is null or g.nombre <> left(c.fila->>'nombre', 40)
+  on conflict (v1) do update set accion = excluded.accion, nombre = excluded.nombre, anotado_en = now();
+
   delete from public.grupos g using migracion_v1.mapa_grupos mg where g.id = mg.v2;
   get diagnostics n_grupos = row_count;
 

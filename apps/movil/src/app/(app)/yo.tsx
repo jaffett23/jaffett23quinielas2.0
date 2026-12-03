@@ -29,6 +29,7 @@ import { Vidrio } from "@/ui/Vidrio";
 import { AvisoBorrado, AvisoSuspension, Cuenta } from "@/yo/Cuenta";
 import { Tienda } from "@/yo/Tienda";
 import { AVISOS, type Yo as DatosYo, useCambiarAjustes, usePonerLiga, useYo, zonaDelAparato } from "@/yo/datos";
+import { useJalar } from "@/ui/recarga";
 
 const Chispa = ({ tono, tamano = 14 }: { tono: string; tamano?: number }) => <Svg width={tamano} height={tamano} viewBox="0 0 16 16"><Path d="M9 1L3 9h4l-1 6 6-8H8l1-6z" fill={tono} /></Svg>;
 
@@ -179,12 +180,13 @@ export default function Yo() {
   useEffect(() => { if (pedida === "amigos") setPestana("amigos"); }, [pedida]);
   const y = yo.data;
   const usuario = y?.usuario ?? perfil?.usuario ?? "";
+  const jalar = useJalar(() => yo.refetch());
   return (
     <View style={e.pantalla}>
       <Luces />
       <ScrollView
         contentContainerStyle={[e.contenido, { paddingTop: margen.top + 16, paddingBottom: margen.bottom + 110 }]}
-        refreshControl={<RefreshControl refreshing={yo.isRefetching} onRefresh={() => void yo.refetch()} tintColor={color.magenta} />}
+        refreshControl={<RefreshControl {...jalar} tintColor={color.magenta} />}
         showsVerticalScrollIndicator={false}
       >
         <View style={e.columna}>

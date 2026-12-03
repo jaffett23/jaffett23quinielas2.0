@@ -10,7 +10,8 @@ solo lectura (comprobado: un `create table` en la v1 contesta «read-only transa
 | `02_mapear.sql` | Equipos por votos, partidos, jornadas y personas | `migracion_v1` |
 | `03_migrar.sql` | Cuentas, perfiles, ligas, favoritos, amistades, grupos, predicciones, coronas, insignia de fundador y archivo; recalifica | v2 y `archivo_v1` |
 | `04_verificar.sql` | Personas, predicciones y puntos partido por partido contra la v1 | — |
-| `05_deshacer.sql` | Devuelve la v2 a como estaba (cuentas nuevas en cascada, fusiones por bitácora) | v2 |
+| `05_deshacer.sql` | Devuelve la v2 a como estaba (cuentas nuevas en cascada, fusiones por bitácora) y anota lo que se hizo con los grupos en el ensayo | v2 |
+| `06_lanzamiento.sql` | Todos sin Chispas: libro, saldos, inventario y blobatares desvestidos | v2 |
 
 Cada archivo define su función y termina con un `select` que la corre. Una vez definidas:
 
@@ -26,7 +27,15 @@ select migracion_v1.deshacer();   -- solo si hace falta
 
 1. La v1 en solo lectura (o en mantenimiento) para que nadie prediga durante el traslado.
 2. `deshacer()` del ensayo, `copiar()`, `mapear()`, `migrar()`, `verificar()`.
-3. Revisar que `verificar()` diga lo mismo que en el ensayo y apuntar el dominio a la v2.
-4. Borrar el secreto `v1_conexion` del Vault. La v1 se conserva un mes y luego se pausa.
+3. Revisar que `verificar()` diga lo mismo que en el ensayo.
+4. `select migracion_v1.sin_chispas('todos sin chispas');` y apuntar el dominio a la v2.
+5. Borrar el secreto `v1_conexion` del Vault. La v1 se conserva un mes y luego se pausa.
 
 Decisiones y resultado del ensayo: `docs/etapa-5/33-migracion-v1.md`.
+
+## Lo que se decide en el ensayo y se respeta después
+
+`migracion_v1.ajustes_grupo` guarda, por id de la v1, los grupos que se borraron y los que
+cambiaron de nombre durante el ensayo. `deshacer()` los anota antes de borrar y `migrar()` los
+aplica. Anotados el 3 de diciembre de 2026: se borran «Prueba» (v1 #6) y «La de la oficina»
+(v1 #8); conservan su nombre nuevo «Liga Mx 🇲🇽» (#1), «La Liga EA 🇪🇸» (#5) y «La Champions 🇪🇺» (#7).

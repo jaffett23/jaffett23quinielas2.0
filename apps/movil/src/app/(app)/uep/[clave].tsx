@@ -5,7 +5,8 @@
  * (los partidos de la jornada, cada uno con sus dos equipos tocables), quién
  * sigue en pie en tu país y tu historial.
  */
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
+import { useFuncion } from "@/ui/funciones";
 import { useMemo, useState } from "react";
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -22,15 +23,20 @@ import { Luces } from "@/ui/Luces";
 import { useAhora } from "@/ui/reloj";
 import { Segmento } from "@/ui/Segmento";
 import { Vidrio } from "@/ui/Vidrio";
+import { useJalar } from "@/ui/recarga";
 
 type Pestana = "elegir" | "pie" | "historial";
 
 const ERRORES: Record<string, string> = {
-  cerrado: t.uep.errCerrado, equipo_repetido: t.uep.errRepetido, eleccion_ya_cerrada: t.uep.errYaJuega, eliminado: t.uep.errFuera,
+  cerrado: t.uep.errCerrado, equipo_repetido: t.uep.errRepetido, eleccion_ya_cerrada: t.uep.errYaJuega, eliminado: t.uep.errFuera, uep_cerrado: t.home.uepPronto,
 };
 
 export default function UltimoEnPie() {
   const { clave } = useLocalSearchParams<{ clave: string }>();
+  // Cerrado para todos (funciones_activas, 036): un enlace o un aviso viejo no abre la pantalla.
+  const { activa, cargando } = useFuncion("ultimo_en_pie");
+  if (cargando) return null;
+  if (!activa) return <Redirect href="/" />;
   return <Ambito liga={clave}><Pantalla key={clave} clave={clave} /></Ambito>;
 }
 
@@ -67,6 +73,7 @@ function Pantalla({ clave }: { clave: string }) {
     });
   };
 
+  const jalar = useJalar(async () => { await Promise.all([uep.refetch(), vista === "pie" ? tabla.refetch() : null]); });
   if (uep.isPending) return <View style={e.pantalla}><Luces /><ActivityIndicator color={color.magenta} style={{ marginTop: margen.top + 80 }} /></View>;
   if (!d) return <View style={e.pantalla}><Luces /><Text style={[e.vacio, { marginTop: margen.top + 80 }]}>{uep.isError ? t.aviso.sinConexion : t.uep.sinUep}</Text></View>;
 
@@ -75,7 +82,7 @@ function Pantalla({ clave }: { clave: string }) {
       <Luces />
       <ScrollView
         contentContainerStyle={[e.contenido, { paddingTop: margen.top + 12, paddingBottom: margen.bottom + 110 }]}
-        refreshControl={<RefreshControl refreshing={uep.isRefetching} onRefresh={() => { void uep.refetch(); if (vista === "pie") void tabla.refetch(); }} tintColor={color.magenta} />}
+        refreshControl={<RefreshControl {...jalar} tintColor={color.magenta} />}
         showsVerticalScrollIndicator={false}
       >
         <View style={e.columna}>

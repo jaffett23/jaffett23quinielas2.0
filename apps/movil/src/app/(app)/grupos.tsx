@@ -17,6 +17,7 @@ import { AvisosExpulsion } from "@/grupos/Sacar";
 import { color, fuente } from "@/tema";
 import { t } from "@/textos";
 import { Luces } from "@/ui/Luces";
+import { useJalar } from "@/ui/recarga";
 
 export default function Grupos() {
   const router = useRouter();
@@ -28,12 +29,13 @@ export default function Grupos() {
   const vacio = !grupos.isPending && lista.length === 0;
   const abrir = (id: string) => router.navigate(`/grupo/${id}`);
 
+  const jalar = useJalar(() => grupos.refetch());
   return (
     <View style={e.pantalla}>
       <Luces />
       <ScrollView
         contentContainerStyle={[e.contenido, { paddingTop: margen.top + 16, paddingBottom: margen.bottom + 110 }]}
-        refreshControl={<RefreshControl refreshing={grupos.isRefetching} onRefresh={() => void grupos.refetch()} tintColor={color.magenta} />}
+        refreshControl={<RefreshControl {...jalar} tintColor={color.magenta} />}
         showsVerticalScrollIndicator={false}
       >
         <View style={e.columna}>

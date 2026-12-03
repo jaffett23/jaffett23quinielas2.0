@@ -34,6 +34,15 @@ create table if not exists migracion_v1.estado (
   migrado_en timestamptz,
   resumen jsonb
 );
+-- Lo que se decidió durante el ensayo sobre los grupos (borrar uno, cambiarle el nombre) se
+-- guarda aquí por su id de la v1, y se respeta en cada migración: el día del relevo la copia de la
+-- v1 llega fresca, pero no se resucita un grupo de prueba ni se pierde un nombre nuevo.
+create table if not exists migracion_v1.ajustes_grupo (
+  v1 bigint primary key,
+  accion text not null check (accion in ('borrar', 'nombre')),
+  nombre text,
+  anotado_en timestamptz not null default now()
+);
 create schema if not exists archivo_v1;
 revoke all on schema archivo_v1 from public, anon, authenticated;
 
@@ -153,10 +162,11 @@ begin
   -- ── Grupos: código nuevo, la IA dentro si Claudini23 estaba ─────────────────
   drop table if exists migracion_v1.mapa_grupos;
   create table migracion_v1.mapa_grupos (v1 bigint primary key, v2 uuid not null default gen_random_uuid());
-  insert into migracion_v1.mapa_grupos (v1) select (fila->>'id')::bigint from migracion_v1.copia where tabla = 'public.grupos' and (fila->>'activa')::boolean;
+  insert into migracion_v1.mapa_grupos (v1) select (fila->>'id')::bigint from migracion_v1.copia where tabla = 'public.grupos' and (fila->>'activa')::boolean
+    and (fila->>'id')::bigint not in (select v1 from migracion_v1.ajustes_grupo where accion = 'borrar');
 
   insert into public.grupos (id, nombre, liga_id, modalidad, publico, admin_id, creado_en, con_ia)
-  select mg.v2, left(g.fila->>'nombre', 40), l.id, 'quiniela', false,
+  select mg.v2, coalesce((select a.nombre from migracion_v1.ajustes_grupo a where a.v1 = mg.v1 and a.accion = 'nombre'), left(g.fila->>'nombre', 40)), l.id, 'quiniela', false,
     coalesce(
       (select mu.v2 from migracion_v1.copia gm join migracion_v1.mapa_usuarios mu on mu.v1 = (gm.fila->>'usuario_id')::uuid and mu.v2 is not null and mu.v2 <> public.pronos_id()
         where gm.tabla = 'public.grupo_miembros' and (gm.fila->>'grupo_id')::bigint = mg.v1 and gm.fila->>'rol' = 'admin' order by (gm.fila->>'unido_en') limit 1),

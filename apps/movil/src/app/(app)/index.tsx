@@ -23,8 +23,10 @@ import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { Cierre } from "@/ui/Cierre";
 import { Luces } from "@/ui/Luces";
+import { useFuncion } from "@/ui/funciones";
 import { useAhora } from "@/ui/reloj";
 import { Vidrio } from "@/ui/Vidrio";
+import { useJalar } from "@/ui/recarga";
 
 const MEDIA_HORA = 30 * 60_000;
 
@@ -37,6 +39,7 @@ export default function Home() {
   const quieto = useReducedMotion();
   const ahora = useAhora();
   const [juego, setJuego] = useState<Juego>("quiniela");
+  const uepAbierto = useFuncion("ultimo_en_pie").activa;
   const resumen = useResumenHome();
   const pronto = useCierranPronto();
 
@@ -45,14 +48,15 @@ export default function Home() {
   const urgentes = (pronto.data ?? []).filter((p) => new Date(p.inicia_en).getTime() > ahora);
   const uepUrgentes = conUep.filter((l) => !l.uep_equipo && (l.uep_vidas ?? 5) > 0 && l.uep_cierra_en && new Date(l.uep_cierra_en).getTime() - ahora < MEDIA_HORA).length;
 
-  const recargar = () => { void resumen.refetch(); void pronto.refetch(); };
+  const recargar = () => Promise.all([resumen.refetch(), pronto.refetch()]);
 
+  const jalar = useJalar(() => recargar());
   return (
     <View style={e.pantalla}>
       <Luces />
       <ScrollView
         contentContainerStyle={[e.contenido, { paddingTop: margen.top + 12, paddingBottom: margen.bottom + 110 }]}
-        refreshControl={<RefreshControl refreshing={resumen.isRefetching} onRefresh={recargar} tintColor={color.magenta} />}
+        refreshControl={<RefreshControl {...jalar} tintColor={color.magenta} />}
         showsVerticalScrollIndicator={false}
       >
         <View style={e.columna}>
@@ -63,7 +67,7 @@ export default function Home() {
             alCambiar={setJuego}
             opciones={[
               { valor: "quiniela", rotulo: t.home.quinielas, cuenta: urgentes.length },
-              { valor: "uep", rotulo: t.home.ultimoEnPie, cuenta: uepUrgentes },
+              { valor: "uep", rotulo: t.home.ultimoEnPie, cuenta: uepAbierto ? uepUrgentes : 0, apagada: !uepAbierto },
               { valor: "fantasy", rotulo: t.home.fantasy, apagada: true },
             ]}
           />
@@ -75,14 +79,23 @@ export default function Home() {
                 {ligas.map((l) => <FilaQuiniela key={l.liga_id} liga={l} alTocar={() => router.navigate(`/liga/${l.clave}`)} />)}
               </>
             )}
-            {juego === "uep" && conUep.map((l) => <FilaUltimoEnPie key={l.liga_id} liga={l} alTocar={() => router.navigate(`/uep/${l.clave}`)} />)}
+            {juego === "uep" && !uepAbierto && (
+              <Vidrio style={e.fantasy}>
+                <View style={e.prontoTexto}>
+                  <Text style={e.fantasyTitulo}>{t.home.ultimoEnPie}</Text>
+                  <Text style={e.prontoNota}>{t.home.uepPronto}</Text>
+                </View>
+                <Cierre texto={t.home.pronto} />
+              </Vidrio>
+            )}
+            {juego === "uep" && uepAbierto && conUep.map((l) => <FilaUltimoEnPie key={l.liga_id} liga={l} alTocar={() => router.navigate(`/uep/${l.clave}`)} />)}
             {juego === "fantasy" && (
               <Vidrio style={e.fantasy}>
                 <Text style={e.fantasyTitulo}>{t.home.fantasy}</Text>
                 <Cierre texto={t.home.pronto} />
               </Vidrio>
             )}
-            {juego !== "fantasy" && !resumen.isPending && <AgregarLiga usuarioId={sesion?.user.id} juego={ligas.map((l) => l.liga_id)} />}
+            {juego !== "fantasy" && (juego !== "uep" || uepAbierto) && !resumen.isPending && <AgregarLiga usuarioId={sesion?.user.id} juego={ligas.map((l) => l.liga_id)} />}
           </Animated.View>
         </View>
       </ScrollView>
@@ -97,5 +110,7 @@ const e = StyleSheet.create({
   columna: { width: "100%", maxWidth: 520, gap: 12 },
   lista: { gap: 8 },
   fantasy: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: 22, borderRadius: radio.tarjeta },
+  prontoTexto: { flex: 1, gap: 2, paddingRight: 12 },
+  prontoNota: { fontFamily: fuente.texto, fontSize: 13, color: color.tinta2 },
   fantasyTitulo: { fontFamily: fuente.titulo, fontSize: 21, color: color.tinta },
 });

@@ -25,6 +25,7 @@ import { horasPorConfirmar } from "@jaffett23/reglas";
 import { useAhora } from "@/ui/reloj";
 import { Segmento } from "@/ui/Segmento";
 import { Vidrio } from "@/ui/Vidrio";
+import { useJalar } from "@/ui/recarga";
 
 type Pestana = "partidos" | "tabla" | "equipos";
 
@@ -73,13 +74,14 @@ function Pantalla({ clave }: { clave: string }) {
     setAviso(null);
     guardado.mutate(v, { onError: (err) => setAviso(/cerrado/.test(String((err as { message?: string }).message)) ? t.liga.yaCerro : t.aviso.algoFallo) });
   };
-  const recargar = () => { void liga.refetch(); void jornada.refetch(); if (pestana === "tabla") void tabla.refetch(); if (pestana === "equipos") void equipos.refetch(); };
+  const recargar = () => Promise.all([liga.refetch(), jornada.refetch(), pestana === "tabla" ? tabla.refetch() : null, pestana === "equipos" ? equipos.refetch() : null]);
   const enFicha = partidos.find((p) => p.partido_id === fichaId) ?? null;
   const actual = liga.data?.jornadas.find((j) => j.id === jornadaId);
   const jornadaCorta = actual ? (actual.nombre.match(/^(\S)\S*\s+(\d+)$/)?.slice(1).join("") ?? actual.nombre.slice(0, 3)) : "J";
   const miFila = tabla.data?.find((f) => f.soy_yo);
   const fijarMiFila = pestana === "tabla" && miFila != null && (tabla.data?.length ?? 0) >= 3 && miFila.puesto > 3 && (tabla.data?.length ?? 0) > 9;
 
+  const jalar = useJalar(() => recargar());
   if (liga.isPending) return <View style={e.pantalla}><Luces /><ActivityIndicator color={color.magenta} style={{ marginTop: margen.top + 80 }} /></View>;
   if (!liga.data) return <View style={e.pantalla}><Luces /><Text style={[e.vacio, { marginTop: margen.top + 80 }]}>{t.aviso.sinConexion}</Text></View>;
 
@@ -88,7 +90,7 @@ function Pantalla({ clave }: { clave: string }) {
       <Luces />
       <ScrollView
         contentContainerStyle={[e.contenido, { paddingTop: margen.top + 12, paddingBottom: margen.bottom + (fijarMiFila ? 170 : 110) }]}
-        refreshControl={<RefreshControl refreshing={jornada.isRefetching} onRefresh={recargar} tintColor={color.magenta} />}
+        refreshControl={<RefreshControl {...jalar} tintColor={color.magenta} />}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >

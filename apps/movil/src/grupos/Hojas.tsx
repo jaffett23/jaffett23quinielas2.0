@@ -12,6 +12,7 @@ import { Segmento } from "@/ui/Segmento";
 import { buscarPorCodigo, compartir, type Juego, useArranques, useCrearGrupo, useGruposPublicos, useLigasParaGrupo, useUnirse, type VistaGrupo } from "./datos";
 import { CaraGrupo, FondoGrupo } from "./Cara";
 import { Hoja } from "./Piezas";
+import { useFuncion } from "@/ui/funciones";
 
 const juegoTexto = (j: Juego) => (j === "ultimo_en_pie" ? t.home.ultimoEnPie : t.grupos.quiniela);
 const falla = (err: unknown, mapa: Record<string, string>) => {
@@ -47,7 +48,8 @@ export function CrearGrupo({ visible, alCerrar, alAbrirGrupo }: { visible: boole
   const ligas = useLigasParaGrupo();
   const crear = useCrearGrupo();
   const elegida = ligas.data?.find((l) => l.clave === liga) ?? null;
-  const conUep = !!elegida?.modalidades.includes("ultimo_en_pie");
+  const uepAbierto = useFuncion("ultimo_en_pie").activa;
+  const conUep = uepAbierto && !!elegida?.modalidades.includes("ultimo_en_pie");
   const esUep = juego === "ultimo_en_pie" && conUep;
   const arranques = useArranques(liga, visible && esUep);
   const arranqueElegido = arranca ?? arranques.data?.[0]?.id ?? null;
@@ -59,7 +61,7 @@ export function CrearGrupo({ visible, alCerrar, alAbrirGrupo }: { visible: boole
     setAviso(null);
     crear.mutate({ nombre: nombre.trim(), liga, juego: esUep ? "ultimo_en_pie" : "quiniela", publico: publico === "publico", arranca: esUep ? arranqueElegido : null }, {
       onSuccess: (r) => { setCreado(r); setPaso(3); },
-      onError: (err) => setAviso(falla(err, { nombre_invalido: t.grupos.errNombre, arranque_invalido: t.grupos.errArranque, modalidad_no_disponible: t.grupos.errJuego })),
+      onError: (err) => setAviso(falla(err, { nombre_invalido: t.grupos.errNombre, arranque_invalido: t.grupos.errArranque, modalidad_no_disponible: t.grupos.errJuego, uep_cerrado: t.home.uepPronto })),
     });
   };
 
@@ -72,8 +74,8 @@ export function CrearGrupo({ visible, alCerrar, alAbrirGrupo }: { visible: boole
           <Text style={e.etiqueta}>{t.grupos.liga}</Text>
           {ligas.isPending ? <ActivityIndicator color={color.magenta} /> : <Chips opciones={(ligas.data ?? []).map((l) => ({ valor: l.clave, rotulo: l.nombre }))} valor={liga} alElegir={(v) => { setLiga(v); setArranca(null); }} />}
           <Text style={e.etiqueta}>{t.grupos.juego}</Text>
-          <Chips<Juego> opciones={[{ valor: "quiniela", rotulo: t.grupos.quiniela }, { valor: "ultimo_en_pie", rotulo: t.home.ultimoEnPie, apagada: !!elegida && !conUep }]} valor={esUep ? "ultimo_en_pie" : "quiniela"} alElegir={setJuego} />
-          {elegida && !conUep ? <Text style={e.nota}>{elegida.nombre} {t.grupos.sinUep}</Text> : null}
+          <Chips<Juego> opciones={[{ valor: "quiniela", rotulo: t.grupos.quiniela }, { valor: "ultimo_en_pie", rotulo: t.home.ultimoEnPie, apagada: !uepAbierto || (!!elegida && !conUep) }]} valor={esUep ? "ultimo_en_pie" : "quiniela"} alElegir={setJuego} />
+          {!uepAbierto ? <Text style={e.nota}>{t.home.ultimoEnPie} · {t.home.uepPronto}</Text> : elegida && !conUep ? <Text style={e.nota}>{elegida.nombre} {t.grupos.sinUep}</Text> : null}
           {esUep ? (
             <>
               <Text style={e.etiqueta}>{t.grupos.arrancaEn}</Text>

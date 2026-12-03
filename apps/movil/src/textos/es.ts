@@ -43,6 +43,7 @@ export const es = {
     ultimoEnPie: "Último en pie",
     fantasy: "Fantasy",
     pronto: "Pronto",
+    uepPronto: "Arranca para todos al mismo tiempo.",
     agregarLiga: "Agregar liga",
     pts: "pts",
     enPie: "en pie",

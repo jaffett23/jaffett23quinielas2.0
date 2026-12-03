@@ -24,6 +24,7 @@ import { Boton } from "@/ui/Boton";
 import { Luces } from "@/ui/Luces";
 import { Segmento } from "@/ui/Segmento";
 import { Vidrio } from "@/ui/Vidrio";
+import { useJalar } from "@/ui/recarga";
 
 type Pestana = "tabla" | "jornada" | "miembros";
 
@@ -51,9 +52,10 @@ function Pantalla({ id }: { id: string }) {
   // Con algo en juego, lo que se viene a ver es la jornada.
   const enJuego = !!jornada.data?.partidos.some((p) => p.estatus === "en_curso");
   const pestana: Pestana = elegida ?? (enJuego ? "jornada" : "tabla");
-  const recargar = () => { void grupo.refetch(); void tabla.refetch(); void jornada.refetch(); void enPie.refetch(); void enPieJornada.refetch(); };
+  const recargar = () => Promise.all([grupo.refetch(), tabla.refetch(), jornada.refetch(), enPie.refetch(), enPieJornada.refetch()]);
   const volver = () => router.navigate("/grupos");
 
+  const jalar = useJalar(() => recargar());
   if (grupo.isPending) return <View style={e.pantalla}><Luces /><ActivityIndicator color={color.magenta} style={{ marginTop: margen.top + 80 }} /></View>;
   if (!g) return (
     <View style={e.pantalla}><Luces />
@@ -68,7 +70,7 @@ function Pantalla({ id }: { id: string }) {
       <Luces />
       <ScrollView
         contentContainerStyle={[e.contenido, { paddingTop: margen.top + 12, paddingBottom: margen.bottom + 110 }]}
-        refreshControl={<RefreshControl refreshing={grupo.isRefetching} onRefresh={recargar} tintColor={color.magenta} />}
+        refreshControl={<RefreshControl {...jalar} tintColor={color.magenta} />}
         showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled"
       >
         <View style={e.columna}>
