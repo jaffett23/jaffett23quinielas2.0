@@ -6,7 +6,7 @@
  *   Miembros → quiénes están, invitar con el código y lo que puede quien administra.
  */
 import { calificar } from "@jaffett23/reglas";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { InvitarAmigos } from "@/amigos/EnGrupos";
 import { color, fuente, radio } from "@/tema";
@@ -15,6 +15,7 @@ import { useNombre } from "@/persona/datos";
 import { Cara } from "@/persona/Persona";
 import { Blobatar } from "@/ui/Blobatar";
 import { Boton } from "@/ui/Boton";
+import { Chispa } from "@/ui/Chispa";
 import { Segmento } from "@/ui/Segmento";
 import { Vidrio } from "@/ui/Vidrio";
 import { compartir, type Grupo, type JornadaGrupo, type Miembro, type PartidoGrupo, type TablaGrupo, useEditarGrupo, useSalir } from "./datos";
@@ -48,7 +49,19 @@ function puntosDe(p: PartidoGrupo, local: number, visitante: number, guardados: 
   return calificar(p.goles_local, p.goles_visitante, local, visitante, p.penales).total;
 }
 
-export function TablaJornada({ jornada, tabla, jornadaId, cargando }: { jornada: JornadaGrupo | null | undefined; tabla: TablaGrupo | null | undefined; jornadaId: number | null; cargando: boolean }) {
+/** Lo que cada quien lleva en la jornada mientras se juega: lo calificado y lo que marca el partido ahora. */
+export function puntosEnVivo(jornada: JornadaGrupo | null | undefined): Record<string, number> {
+  const r: Record<string, number> = {};
+  for (const p of jornada?.partidos ?? []) {
+    if (p.estatus === "cancelado" || !p.empezo) continue;
+    for (const m of p.marcadores ?? []) r[m.usuario] = (r[m.usuario] ?? 0) + (puntosDe(p, m.local, m.visitante, m.puntos) ?? 0);
+  }
+  return r;
+}
+
+/** `pozo` es lo que la jornada enseña del Pozo Social: la franja de arriba, su columna y la nota de abajo. */
+type PozoEnTabla = { franja: ReactNode; celda: ((usuario: string) => ReactNode) | null; nota: string | null };
+export function TablaJornada({ jornada, tabla, jornadaId, cargando, pozo }: { jornada: JornadaGrupo | null | undefined; tabla: TablaGrupo | null | undefined; jornadaId: number | null; cargando: boolean; pozo?: PozoEnTabla }) {
   if (cargando || !tabla) return <ActivityIndicator color={color.magenta} style={{ marginTop: 30 }} />;
   if (!jornada) return <Text style={e.vacio}>{t.home.sinJornada}</Text>;
   const terminada = tabla.jornadas.find((j) => j.id === jornadaId)?.terminada ?? false;
@@ -71,7 +84,7 @@ export function TablaJornada({ jornada, tabla, jornadaId, cargando }: { jornada:
     });
     return { ...f, total, celdas };
   }).sort((a, b) => b.total - a.total || a.usuario.localeCompare(b.usuario));
-  const filas: FilaMatriz[] = conPuesto(base);
+  const filas: FilaMatriz[] = conPuesto(base).map((f) => (pozo?.celda ? { ...f, extra: pozo.celda(f.usuario) } : f));
   const columnas = partidos.map((p) => ({
     clave: String(p.partido_id),
     titulo: (
@@ -85,11 +98,14 @@ export function TablaJornada({ jornada, tabla, jornadaId, cargando }: { jornada:
   return (
     <View style={e.caja} testID="grupo-jornada">
       {terminada ? <Podio filas={filas} /> : null}
+      {pozo?.franja ?? null}
       <View style={e.rotulo}>
         <Text style={e.rotuloTexto}>{terminada ? t.grupos.jornadaTerminada : empezo ? t.grupos.jornadaEnJuego : t.grupos.jornadaPorJugar}</Text>
         <Text style={e.tenue}>{t.grupos.seVeAlEmpezar}</Text>
       </View>
-      <Matriz columnas={columnas} filas={filas} rotuloTotal={t.home.pts} rotuloGente={`${filas.length} ${filas.length === 1 ? t.liga.jugador : t.liga.jugadores}`} ancho={46} altoCab={46} />
+      <Matriz columnas={columnas} filas={filas} rotuloTotal={t.home.pts} rotuloGente={`${filas.length} ${filas.length === 1 ? t.liga.jugador : t.liga.jugadores}`} ancho={46} altoCab={46}
+        extra={pozo?.celda ? { titulo: <Chispa tono={color.magenta} tamano={12} />, ancho: 46 } : undefined} />
+      {pozo?.nota ? <Text style={e.tenue}>{pozo.nota}</Text> : null}
       {!empezo ? <Text style={e.tenue}>{partidos.reduce((s, p) => s + p.llenaron, 0)} {t.grupos.marcadoresLlenos}</Text> : null}
     </View>
   );

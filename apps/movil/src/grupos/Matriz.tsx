@@ -11,8 +11,8 @@ import { useNombre } from "@/persona/datos";
 import { Cara } from "@/persona/Persona";
 import { Vidrio } from "@/ui/Vidrio";
 
-export type FilaMatriz = { usuario: string; es_ia: boolean; semilla: number | null; soy_yo: boolean; puesto: number; total: number; celdas: ReactNode[] };
-type Props = { columnas: { clave: string; titulo: ReactNode }[]; filas: FilaMatriz[]; rotuloTotal: string; rotuloGente: string; ancho?: number; alFinal?: boolean; altoCab?: number };
+export type FilaMatriz = { usuario: string; es_ia: boolean; semilla: number | null; soy_yo: boolean; puesto: number; total: number; celdas: ReactNode[]; extra?: ReactNode };
+type Props = { columnas: { clave: string; titulo: ReactNode }[]; filas: FilaMatriz[]; rotuloTotal: string; rotuloGente: string; ancho?: number; alFinal?: boolean; altoCab?: number; extra?: { titulo: ReactNode; ancho: number } };
 
 const ALTO = 40;
 
@@ -30,13 +30,13 @@ export function Podio({ filas }: { filas: FilaMatriz[] }) {
   return <View style={e.podio} testID="grupo-podio">{lugar(filas[1]!, false)}{lugar(filas[0]!, true)}{lugar(filas[2]!, false)}</View>;
 }
 
-export function Matriz({ columnas, filas, rotuloTotal, rotuloGente, ancho = 38, alFinal, altoCab = 26 }: Props) {
+export function Matriz({ columnas, filas, rotuloTotal, rotuloGente, ancho = 38, alFinal, altoCab = 26, extra }: Props) {
   const tira = useRef<ComponentRef<typeof ScrollView>>(null);
   const nombre = useNombre();
   const fondo = (f: FilaMatriz) => (f.soy_yo ? e.yo : null);
   return (
     <Vidrio style={e.caja}>
-      <View style={e.fijo}>
+      <View style={[e.fijo, extra && e.fijoCorto]}>
         <View style={[e.celdaGente, { height: altoCab }]}><Text style={e.cab} numberOfLines={1}>{rotuloGente}</Text></View>
         {filas.map((f) => (
           <View key={f.usuario} style={[e.celdaGente, e.linea, fondo(f), f.soy_yo && e.yoIzq]} testID={f.soy_yo ? "matriz-yo" : undefined}>
@@ -57,6 +57,12 @@ export function Matriz({ columnas, filas, rotuloTotal, rotuloGente, ancho = 38, 
           ))}
         </View>
       </ScrollView>
+      {extra ? (
+        <View style={{ width: extra.ancho }}>
+          <View style={[e.celda, { height: altoCab }]}>{typeof extra.titulo === "string" ? <Text style={e.cab}>{extra.titulo}</Text> : extra.titulo}</View>
+          {filas.map((f) => <View key={f.usuario} style={[e.celda, e.linea, fondo(f), { height: ALTO }]}>{f.extra ?? null}</View>)}
+        </View>
+      ) : null}
       <View style={e.fijoDer}>
         <View style={[e.celdaTotal, { height: altoCab }]}><Text style={[e.cab, e.cabTotal]}>{rotuloTotal}</Text></View>
         {filas.map((f) => <View key={f.usuario} style={[e.celdaTotal, e.linea, fondo(f), f.soy_yo && e.yoDer]}><Text style={[e.total, f.soy_yo && e.textoYo]}>{f.total}</Text></View>)}
@@ -68,6 +74,7 @@ export function Matriz({ columnas, filas, rotuloTotal, rotuloGente, ancho = 38, 
 const e = StyleSheet.create({
   caja: { flexDirection: "row", paddingVertical: 6, paddingHorizontal: 4, borderRadius: 20 },
   fijo: { width: 150 },
+  fijoCorto: { width: 134 },
   medio: { flex: 1 },
   fijoDer: { width: 48 },
   celdaGente: { height: ALTO, flexDirection: "row", alignItems: "center", gap: 6, paddingLeft: 6 },

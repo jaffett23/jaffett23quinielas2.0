@@ -208,3 +208,22 @@ la v1 partido por partido; `deshacer()` probado. Decisiones y resultado en `33-m
   preguntado a Intl), solo para partidos programados; queda fijada, enseña lo que dice el
   proveedor y se suelta con su acción. La base ya lo hacía desde la 033 (`admin_corregir_hora`).
   No es pantalla nueva: es una acción más con el componente `Accion` de siempre.
+- **Pozo Social** (040), decidido por Braulio el 3 de diciembre de 2026 sobre
+  `docs/etapa-5/34-pozo-social.html`: variante B (la franja y el premio dentro de la pestaña
+  Jornada) con la píldora de la C en la cabecera del grupo, que abre la hoja para armar y entrar.
+  Solo por jornada; cuota de 10 a 200 Chispas de 10 en 10; **un solo reparto**: 60 · 30 · 10 con
+  tres o más dentro y todo al primero con dos («más de tres» se leyó como «tres o más»); con
+  menos de dos se cancela y se devuelve. Solo grupos de quiniela, públicos o privados. Lo arma
+  quien administra, entrar es opcional (tampoco entra solo quien lo arma), cierra con el primer
+  partido de la jornada, los empates juntan sus casillas y las parten, y lo que sobra del
+  redondeo va al mejor colocado. Nadie arranca con saldo de regalo. **Solo Chispas ganadas**:
+  todo asiento va con origen `ganada`; nunca Coin ni equivalente en dinero. Quien sale del grupo
+  antes del cierre recupera su cuota; después del cierre sigue en el pozo. Un grupo que se borra
+  devuelve lo no repartido. `pozos_resolver()` corre en cada pasada de la ingesta; la regla del
+  reparto está dos veces a propósito —en la base, que paga, y en `packages/reglas/src/pozo.ts`,
+  que enseña «si terminara ahora»— y el caso del ensayo está en las pruebas de las dos. Avisos:
+  al armarse (familia social), al cobrar (resultado) y al cancelarse. Interruptor `pozo` en
+  `funciones_activas`. Los grupos automáticos por liga y país se descartaron: las tablas ya lo
+  cubren. **Pendiente de decidir**: las reglas oficiales y los términos no nombran el pozo.
+  Riesgo anotado: dos cuentas de la misma persona pueden pasarse Chispas por un pozo de dos;
+  solo mueve Chispas ganadas, que no compran nada con valor.

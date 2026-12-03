@@ -27,7 +27,9 @@ import { correrPronos, type ResultadoPronos } from "./pronos-corrida.ts";
 
 export type Modo = "vivo" | "completo" | "manual";
 export type ResultadoLiga = { liga: string; partidos?: number; cambios?: number; ms: number; error?: string };
-export type Resultado = { modo: Modo; ligas: ResultadoLiga[]; calificados: number; detalles: ResultadoDetalles; ligaDatos: ResultadoLigaDatos; noticias: ResultadoNoticias; pronos: ResultadoPronos; cuentas: ResultadoCuentas | null; cotejo: ResultadoCotejo | null; consumo: Consumo[]; incidencias: ResultadoIncidencias; avisos: ResultadoAvisos; ms: number };
+/** Lo que hizo `pozos_resolver()` (040): pozos que cerraron, se repartieron o se cancelaron por falta de gente. */
+export type ResultadoPozos = { cerrados: number; repartidos: number; cancelados: number };
+export type Resultado = { modo: Modo; ligas: ResultadoLiga[]; calificados: number; detalles: ResultadoDetalles; ligaDatos: ResultadoLigaDatos; noticias: ResultadoNoticias; pronos: ResultadoPronos; pozos: ResultadoPozos | { error: string }; cuentas: ResultadoCuentas | null; cotejo: ResultadoCotejo | null; consumo: Consumo[]; incidencias: ResultadoIncidencias; avisos: ResultadoAvisos; ms: number };
 
 type Respuesta = { partidos: number; cambios: number };
 
@@ -74,6 +76,8 @@ export async function correr(base: Base, modo: Modo, pedidas: string[] = [], aho
   const noticias = await correrNoticias(base).catch((e): ResultadoNoticias => ({ feeds: 0, guardadas: 0, errores: [e instanceof Error ? e.message : String(e)] }));
   // Pronos llena lo que empieza en 48 horas, y después se resuelven los retos y los resúmenes.
   const pronos = await correrPronos(base, ahora.getTime()).catch((e): ResultadoPronos => ({ pendientes: 0, lineas: 0, llenados: 0, sinLinea: 0, razonesEscritas: 0, retos: null, logros: {}, resumenes: 0, errores: [e instanceof Error ? e.message : String(e)] }));
+  // Los pozos de los grupos: cierran con el primer partido y se reparten con la jornada ya calificada.
+  const pozos = await rpc<ResultadoPozos>(base, "pozos_resolver").catch((e): { error: string } => ({ error: e instanceof Error ? e.message : String(e) }));
   // Las cuentas que pidieron borrarse hace más de 14 días, solo en la pasada completa.
   const cuentas = modo === "vivo" ? null : await borrarCuentasVencidas(base).catch((e): ResultadoCuentas => ({ vencidas: 0, borradas: 0, errores: [e instanceof Error ? e.message : String(e)] }));
   // Al final, lo que el proveedor dice que llevamos hoy: es lo que lee el medidor.
@@ -82,5 +86,5 @@ export async function correr(base: Base, modo: Modo, pedidas: string[] = [], aho
   const incidencias = await avisarIncidencias(base).catch((e): ResultadoIncidencias => ({ enviadas: 0, a: 0, error: e instanceof Error ? e.message : String(e) }));
   // Las notificaciones al final: para entonces ya se calificó, se resolvieron los retos y cerraron las jornadas.
   const avisos = await correrAvisos(base).catch((e): ResultadoAvisos => ({ generados: 0, enviados: 0, mensajes: 0, errores: [e instanceof Error ? e.message : String(e)] }));
-  return { modo, ligas, calificados, detalles, ligaDatos, noticias, pronos, cuentas, cotejo, consumo, incidencias, avisos, ms: Date.now() - t0 };
+  return { modo, ligas, calificados, detalles, ligaDatos, noticias, pronos, pozos, cuentas, cotejo, consumo, incidencias, avisos, ms: Date.now() - t0 };
 }

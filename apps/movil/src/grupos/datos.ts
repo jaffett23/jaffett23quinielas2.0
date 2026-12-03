@@ -35,6 +35,10 @@ export type PartidoGrupo = {
 };
 export type JornadaGrupo = { miembros: number; partidos: PartidoGrupo[] };
 export type UepGrupo = { jornada_id: number; filas: FilaEnPie[] };
+/** El pozo de una jornada (040). `estado` ya viene con «cerrado» si el primer partido empezó. */
+export type EnPozoGrupo = { usuario: string; semilla: number | null; soy_yo: boolean; puntos: number };
+export type Pozo = { id: number; cuota: number; estado: "abierto" | "cerrado" | "repartido" | "cancelado"; motivo: "admin" | "pocos" | "grupo" | null; soy_admin: boolean; estoy: boolean; dentro: EnPozoGrupo[]; premios: Record<string, number> };
+export type GrupoPozo = { activo: boolean; empezo: boolean; cierra: string | null; soy_miembro: boolean; puedo_armar: boolean; saldo: number; pozo: Pozo | null };
 export type LigaParaGrupo = { clave: string; nombre: string; modalidades: Juego[] };
 export type Arranque = { id: number; numero: number; nombre: string; empieza: string };
 
@@ -53,6 +57,9 @@ export const useGrupoJornada = (id: string, jornada: number | null, activa: bool
   useQuery({ queryKey: ["grupo", id, "jornada", jornada], enabled: activa && jornada != null, refetchInterval: 60_000, queryFn: () => rpc<JornadaGrupo | null>("grupo_jornada", { p_grupo: id, p_jornada: jornada }) });
 export const useGrupoUep = (id: string, jornada: number | null, activa: boolean) =>
   useQuery({ queryKey: ["grupo", id, "uep", jornada], enabled: activa, refetchInterval: 60_000, queryFn: () => rpc<UepGrupo | null>("grupo_uep", { p_grupo: id, p_jornada: jornada }) });
+
+export const useGrupoPozo = (id: string, jornada: number | null, activa: boolean) =>
+  useQuery({ queryKey: ["grupo", id, "pozo", jornada], enabled: activa && jornada != null, refetchInterval: 60_000, queryFn: () => rpc<GrupoPozo | null>("grupo_pozo", { p_grupo: id, p_jornada: jornada }) });
 
 export function useLigasParaGrupo() {
   return useQuery({
@@ -78,6 +85,7 @@ function useEscritura<V, R>(hacer: (v: V) => Promise<R>) {
       void consultas.invalidateQueries({ queryKey: ["grupos"] });
       void consultas.invalidateQueries({ queryKey: ["grupo"] });
       void consultas.invalidateQueries({ queryKey: ["home"] });
+      void consultas.invalidateQueries({ queryKey: ["yo"] }); // el saldo de Chispas, cuando se entra o se sale de un pozo
     },
   });
 }
@@ -93,6 +101,11 @@ export const useSacar = () => useEscritura((v: { grupo: string; usuario: string;
 export const useReadmitir = () => useEscritura((v: { grupo: string; usuario: string }) => rpc<null>("readmitir_en_grupo", { p_grupo: v.grupo, p_usuario: v.usuario }));
 export const useReclamar = () => useEscritura((v: { id: number; detalle: string }) => rpc<null>("reclamar_expulsion", { p_id: v.id, p_detalle: v.detalle || null }));
 export const useDescartar = () => useEscritura((id: number) => rpc<null>("descartar_expulsion", { p_id: id }));
+
+export const useCrearPozo = () => useEscritura((v: { grupo: string; jornada: number; cuota: number }) => rpc<number>("crear_pozo", { p_grupo: v.grupo, p_jornada: v.jornada, p_cuota: v.cuota }));
+export const useEntrarPozo = () => useEscritura((pozo: number) => rpc<null>("entrar_al_pozo", { p_pozo: pozo }));
+export const useSalirPozo = () => useEscritura((pozo: number) => rpc<null>("salir_del_pozo", { p_pozo: pozo }));
+export const useCancelarPozo = () => useEscritura((pozo: number) => rpc<null>("cancelar_pozo", { p_pozo: pozo }));
 
 /** Pasar el código: la hoja de compartir del teléfono; en la web, al portapapeles. true si se copió. */
 export async function compartir(texto: string): Promise<boolean> {

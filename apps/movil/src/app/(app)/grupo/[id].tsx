@@ -10,8 +10,9 @@ import { useState } from "react";
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
-import { compartir, useFavorito, useGrupo, useGrupoJornada, useGrupoTabla, useGrupoUep, useUnirse } from "@/grupos/datos";
-import { Miembros, TablaJornada, TablaTemporada } from "@/grupos/Interior";
+import { compartir, useFavorito, useGrupo, useGrupoJornada, useGrupoPozo, useGrupoTabla, useGrupoUep, useUnirse } from "@/grupos/datos";
+import { Miembros, puntosEnVivo, TablaJornada, TablaTemporada } from "@/grupos/Interior";
+import { celdaPozo, FranjaPozo, HojaPozo, notaPozo, PildoraPozo, vistaPozo } from "@/grupos/Pozo";
 import { Marca } from "@/grupos/Piezas";
 import { estiloPortada, PortadaGrupo } from "@/grupos/Portada";
 import { BarraJornadas } from "@/liga/BarraJornadas";
@@ -47,12 +48,15 @@ function Pantalla({ id }: { id: string }) {
   const jornada = useGrupoJornada(id, jornadaId, !!g && !uep);
   const enPie = useGrupoUep(id, null, !!g && uep);
   const enPieJornada = useGrupoUep(id, jornadaId, !!g && uep && jornadaId != null);
+  // El Pozo Social es de la jornada que se está mirando, y solo de los grupos de quiniela.
+  const pozo = useGrupoPozo(id, jornadaId, !!g && !uep);
+  const [hojaPozo, setHojaPozo] = useState(false);
   const unirse = useUnirse();
   const favorito = useFavorito();
   // Con algo en juego, lo que se viene a ver es la jornada.
   const enJuego = !!jornada.data?.partidos.some((p) => p.estatus === "en_curso");
   const pestana: Pestana = elegida ?? (enJuego ? "jornada" : "tabla");
-  const recargar = () => Promise.all([grupo.refetch(), tabla.refetch(), jornada.refetch(), enPie.refetch(), enPieJornada.refetch()]);
+  const recargar = () => Promise.all([grupo.refetch(), tabla.refetch(), jornada.refetch(), pozo.refetch(), enPie.refetch(), enPieJornada.refetch()]);
   const volver = () => router.navigate("/grupos");
 
   const jalar = useJalar(() => recargar());
@@ -64,6 +68,8 @@ function Pantalla({ id }: { id: string }) {
   );
 
   const humanos = g.miembros.filter((m) => !m.es_ia).length;
+  const vPozo = vistaPozo(pozo.data, puntosEnVivo(jornada.data));
+  const abrirPozo = () => setHojaPozo(true);
   return (
     <Ambito liga={g.liga_clave} grupo={g.id}>
     <View style={e.pantalla}>
@@ -95,6 +101,7 @@ function Pantalla({ id }: { id: string }) {
               ) : null}
               {copiado ? <Text style={e.sub}>{t.grupos.copiado}</Text> : null}
               <View style={{ flex: 1 }} />
+              <PildoraPozo d={pozo.data} v={vPozo} alAbrir={abrirPozo} />
               {g.soy_miembro ? (
                 <Pressable onPress={() => favorito.mutate({ grupo: g.id, favorito: !g.favorito })} hitSlop={8} accessibilityRole="button" accessibilityState={{ selected: g.favorito }} accessibilityLabel={t.grupos.favorito}>
                   <Marca texto={g.favorito ? `★ ${t.grupos.favorito}` : `☆ ${t.grupos.favorito}`} tono={g.favorito ? "toca" : undefined} />
@@ -116,9 +123,11 @@ function Pantalla({ id }: { id: string }) {
                 ? <EnPie filas={enPie.data?.filas} cargando={enPie.isPending} deporte={g.deporte} />
                 : <><BarraJornadas jornadas={g.jornadas} valor={jornadaId} alCambiar={setJornadaElegida} /><EnPie filas={enPieJornada.data?.filas} cargando={enPieJornada.isPending} deporte={g.deporte} /></>
             ) : pestana === "tabla" ? <TablaTemporada tabla={tabla.data} cargando={tabla.isPending} />
-            : <><BarraJornadas jornadas={g.jornadas} valor={jornadaId} alCambiar={setJornadaElegida} /><TablaJornada jornada={jornada.data} tabla={tabla.data} jornadaId={jornadaId} cargando={jornada.isPending} /></>}
+            : <><BarraJornadas jornadas={g.jornadas} valor={jornadaId} alCambiar={setJornadaElegida} /><TablaJornada jornada={jornada.data} tabla={tabla.data} jornadaId={jornadaId} cargando={jornada.isPending}
+                pozo={{ franja: <FranjaPozo d={pozo.data} v={vPozo} humanos={humanos} alAbrir={abrirPozo} />, celda: vPozo ? (u) => celdaPozo(pozo.data, vPozo, u) : null, nota: notaPozo(pozo.data, vPozo) }} /></>}
         </View>
       </ScrollView>
+      <HojaPozo visible={hojaPozo} alCerrar={() => setHojaPozo(false)} grupo={g.id} jornadaId={jornadaId} jornadaNombre={g.jornadas.find((j) => j.id === jornadaId)?.nombre ?? ""} humanos={humanos} d={pozo.data} v={vPozo} />
     </View>
     </Ambito>
   );

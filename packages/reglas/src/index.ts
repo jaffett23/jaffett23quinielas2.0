@@ -10,3 +10,4 @@ export * from "./duelo.ts";
 export * from "./blobatar.ts";
 export * from "./accesorios.ts";
 export * from "./horas.ts";
+export * from "./pozo.ts";
