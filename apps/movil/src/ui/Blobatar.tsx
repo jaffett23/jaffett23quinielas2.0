@@ -34,13 +34,16 @@ type Props = { usuario: string; semilla?: number | null; esIa?: boolean; tamano?
 const GELATINA = { "0%": { transform: [{ scaleX: 1 }, { scaleY: 1 }] }, "35%": { transform: [{ scaleX: 1.035 }, { scaleY: 0.965 }] }, "70%": { transform: [{ scaleX: 0.975 }, { scaleY: 1.025 }] }, "100%": { transform: [{ scaleX: 1 }, { scaleY: 1 }] } };
 const PARPADEO = { "0%": { transform: [{ scaleY: 1 }] }, "93%": { transform: [{ scaleY: 1 }] }, "96.5%": { transform: [{ scaleY: 0.08 }] }, "100%": { transform: [{ scaleY: 1 }] } };
 
+/** Reanimated pide el tiempo como `${number}s`; `toFixed` devuelve texto, así que se regresa a número antes de armarlo. */
+const segundos = (s: number) => `${Number(s.toFixed(2))}s` as const;
+
 /** Cada quien empieza en un punto distinto del ciclo: una lista no tiembla al unísono. */
-const desfase = (n: number, s: number) => `-${(((n % 997) / 997) * s).toFixed(2)}s`;
+const desfase = (n: number, s: number) => segundos(-((n % 997) / 997) * s);
 
 function Gelatina({ n, ritmo, quieto, tamano, children }: { n: number; ritmo: number; quieto: boolean; tamano: number; children: ReactNode }) {
   if (quieto) return <View style={{ width: tamano, height: tamano }}>{children}</View>;
   return (
-    <Animated.View style={{ width: tamano, height: tamano, transformOrigin: "50% 92%", animationName: GELATINA, animationDuration: `${ritmo.toFixed(2)}s`, animationDelay: desfase(n, ritmo), animationIterationCount: "infinite", animationTimingFunction: "ease-in-out" }}>
+    <Animated.View style={{ width: tamano, height: tamano, transformOrigin: "50% 92%", animationName: GELATINA, animationDuration: segundos(ritmo), animationDelay: desfase(n, ritmo), animationIterationCount: "infinite", animationTimingFunction: "ease-in-out" }}>
       {children}
     </Animated.View>
   );
@@ -116,7 +119,7 @@ function Figura({ usuario, semilla, puestos, tamano, entero, quieto }: { usuario
         </Svg>
       </View>
       {parpadea ? (
-        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { transformOrigin: `50% ${((61 / 120) * 100).toFixed(1)}%`, animationName: PARPADEO, animationDuration: `${d.parpadeo.toFixed(2)}s`, animationDelay: desfase(n, d.parpadeo), animationIterationCount: "infinite", animationTimingFunction: "linear" }]}>
+        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { transformOrigin: `50% ${((61 / 120) * 100).toFixed(1)}%`, animationName: PARPADEO, animationDuration: segundos(d.parpadeo), animationDelay: desfase(n, d.parpadeo), animationIterationCount: "infinite", animationTimingFunction: "linear" }]}>
           <Svg width={tamano} height={tamano} viewBox={ENTERO}><Ojos d={d} y={61} /></Svg>
         </Animated.View>
       ) : null}
