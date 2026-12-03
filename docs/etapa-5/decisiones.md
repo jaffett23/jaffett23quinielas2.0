@@ -178,3 +178,11 @@ la v1 partido por partido; `deshacer()` probado. Decisiones y resultado en `33-m
   Editor —la contraseña solo se escribe ahí—, y correrla otra vez la deja lista si un revisor la
   borró. Ensayada: 3 puntos calificados, fuera de la tabla de México (11 filas sin ella), su propia
   tabla con una sola fila, búsqueda «no_encontrado» y grupo privado.
+- **Android firma con la llave de subida de la v1.** La v2 comparte `com.jaffett23.app` con la v1
+  y Play solo acepta la llave de subida registrada (SHA-256 `CB:50:E6:43…C7:FB:0A:1F`); EAS había
+  generado una propia (`B0:69:EF:C1…32:6C:F5:F0`) al compilar la primera vez. Braulio subió el
+  keystore de la v1 en expo.dev → Credentials → Android, como «Llave de subida v1», predeterminada
+  (el formulario pide terminación `.jks`: basta una copia renombrada). El `versionCode` remoto de
+  EAS pasó de 1 a 19: la v1 ya publicó el 2 y `production` autoincrementa, así que la primera
+  compilación para Play sale con 20. Una app de prueba de la v2 ya instalada en Android se
+  desinstala una vez: cambia la firma.
