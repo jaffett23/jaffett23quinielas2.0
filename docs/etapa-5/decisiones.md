@@ -171,3 +171,10 @@ la v1 partido por partido; `deshacer()` probado. Decisiones y resultado en `33-m
 - **El hueco al abrir una pestaña** era el «jalar para recargar»: react-query vuelve a pedir los
   datos al abrir, `refreshing={isRefetching}` encendía el girador sin que nadie jalara y iOS
   empujaba el contenido. Ahora gira solo al jalar (`ui/recarga.ts`), en las ocho pantallas.
+- **La cuenta de revisión de Apple y Google** (037): correo y contraseña, juega como cualquiera y
+  no compite con nadie. Su país es «ZZ · Revisión», inactivo, así que ninguna tabla por país la
+  cuenta; no sale al buscar ni en «Quizá los conozcas», y sus grupos son privados aunque pida
+  público. Se crea o se restaura a mano con `crear_cuenta_revision(correo, contraseña)` en el SQL
+  Editor —la contraseña solo se escribe ahí—, y correrla otra vez la deja lista si un revisor la
+  borró. Ensayada: 3 puntos calificados, fuera de la tabla de México (11 filas sin ella), su propia
+  tabla con una sola fila, búsqueda «no_encontrado» y grupo privado.
