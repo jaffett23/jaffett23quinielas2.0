@@ -224,6 +224,17 @@ la v1 partido por partido; `deshacer()` probado. Decisiones y resultado en `33-m
   que enseña «si terminara ahora»— y el caso del ensayo está en las pruebas de las dos. Avisos:
   al armarse (familia social), al cobrar (resultado) y al cancelarse. Interruptor `pozo` en
   `funciones_activas`. Los grupos automáticos por liga y país se descartaron: las tablas ya lo
-  cubren. **Pendiente de decidir**: las reglas oficiales y los términos no nombran el pozo.
+  cubren. **Textos legales** (3 de diciembre, aprobado por Braulio como cambio MENOR, versión
+  2026-12-v2, sin reaceptación): términos §4 y §5 y reglas §13 y §14 nombran el pozo; «no se
+  transfieren» lleva la excepción del reparto.
   Riesgo anotado: dos cuentas de la misma persona pueden pasarse Chispas por un pozo de dos;
   solo mueve Chispas ganadas, que no compran nada con valor.
+
+### Las actualizaciones por OTA salían sin las variables públicas (3 de diciembre de 2026)
+
+Con `eas update --environment preview` (eas-cli 28) el paquete NO lee `apps/movil/.env`: solo las
+variables dadas de alta en Expo para ese entorno, y no había ninguna. Todas las actualizaciones
+tronaban al arrancar con «Faltan EXPO_PUBLIC_SUPABASE_URL o EXPO_PUBLIC_SUPABASE_LLAVE» y el
+teléfono volvía a la versión integrada sin decir nada (lo enseñó «Enviar diagnóstico»). Arreglo:
+las dos variables públicas se dieron de alta en Expo para preview, production y development.
+**Después de publicar, se comprueba que el paquete lleve la URL de Supabase** antes de avisar.

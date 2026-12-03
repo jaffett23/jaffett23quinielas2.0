@@ -37,7 +37,7 @@ const terminos: TextoLegal = {
     { id: "chispas", titulo: "4. Chispas, accessories and challenges", bloques: [
       { p: "**Chispas** are the game's currency. You earn them by playing —for example, with weekly challenges and achievements— and they are used to buy accessories for your Blobatar and for anything the game announces costs Chispas." },
       { lista: [
-        "**They have no monetary value.** They cannot be bought with money, sold, transferred between accounts or exchanged for money, goods or services, inside or outside Jaffett23.",
+        "**They have no monetary value.** They cannot be bought with money, sold or exchanged for money, goods or services, inside or outside Jaffett23. They are not transferred between accounts, except through the payout of a Social Pot.",
         "They are a license to use within the game, not property. We may adjust a balance when there is an error or abuse, always recording why.",
         "The accessories you get are only for use on your Blobatar.",
         "When you delete your account, your Chispas and accessories are lost, with no compensation of any kind.",
@@ -51,6 +51,7 @@ const terminos: TextoLegal = {
         "Someone removed this way cannot rejoin that group and can appeal to Jaffett23, not to the manager. We review every appeal and may lift the ban or take management away from whoever abuses it.",
         "If the manager stops playing that league, management passes to the longest-standing member who does play it.",
       ] },
+      { p: "**Social Pot.** Whoever manages a quiniela group can set up a pot for a round. Joining is optional and costs the fee set by whoever set it up, which is paid only with Chispas earned by playing. When the round ends, the app splits the pot among the best placed of those who joined. The pot is part of the game: it is not a bet, it involves no money, and what is split are Chispas, which have no monetary value and cannot be exchanged for anything. Using several accounts to pass Chispas through a pot is grounds for removal." },
     ] },
     { id: "resultados", titulo: "6. Results may be wrong", bloques: [
       { p: "We take schedules, kickoff times and scores from external providers and check them against a second source. Even so, they may arrive late, incomplete or wrong." },
@@ -273,9 +274,21 @@ const reglas: TextoLegal = {
       { p: "Pronos is the Jaffett23 account that plays against everyone. It fills in its pick'ems with a statistical model, before closing like anyone else, and competes in the rankings under the same rules, with no advantages or exceptions." },
     ] },
     { id: "chispas", titulo: "13. Challenges and Chispas", bloques: [
-      { p: "Weekly challenges and achievements pay Chispas, the game's currency. Chispas are used in your Blobatar's accessory store. They have no monetary value, cannot be bought or transferred and cannot be exchanged for anything outside the game. The amount of each challenge is published in the app and may change." },
+      { p: "Weekly challenges and achievements pay Chispas, the game's currency. Chispas are used in your Blobatar's accessory store. They have no monetary value, cannot be bought, cannot be transferred —except through the payout of a Social Pot— and cannot be exchanged for anything outside the game. The amount of each challenge is published in the app and may change." },
     ] },
-    { id: "cambios", titulo: "14. If these rules change", bloques: [
+    { id: "pozo", titulo: "14. The Social Pot", bloques: [
+      { lista: [
+        "It is set up by whoever manages a quiniela group, for a round that has not started. There is one pot per group and round.",
+        "The fee goes from 10 to 200 Chispas, in steps of 10. It is paid only with Chispas earned by playing.",
+        "Joining is optional. You can join or leave until the first match of the round starts; if you leave, you get your fee back. Pronos does not join.",
+        "With three or more people in, **60%** goes to first place, **30%** to second and **10%** to third, by that round's points. With two, it all goes to first place. With fewer than two, the pot is cancelled and the fee is returned.",
+        "Those who tie pool what their places are owed and split it evenly. If one Chispa is left over from rounding, it goes to the best placed.",
+        "The manager can cancel the pot before the first match, and everyone gets their fee back.",
+        "If you leave the group before the pot closes, you get your fee back. If you leave after, you still take part in that pot.",
+        "If a score is corrected after the payout, the payout is not redone.",
+      ] },
+    ] },
+    { id: "cambios", titulo: "15. If these rules change", bloques: [
       { p: "These rules carry a version and date. A change affecting how points are earned is announced before it takes effect and is never applied retroactively: what has already been played stays as it was." },
     ] },
   ],

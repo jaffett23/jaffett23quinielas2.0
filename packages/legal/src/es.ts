@@ -36,7 +36,7 @@ const terminos: TextoLegal = {
     { id: "chispas", titulo: "4. Chispas, accesorios y retos", bloques: [
       { p: "Las **Chispas** son la moneda del juego. Se ganan jugando —por ejemplo, con retos semanales y logros— y sirven para comprar accesorios para tu Blobatar y para lo que dentro del juego se anuncie que cuesta Chispas." },
       { lista: [
-        "**No tienen valor económico.** No se compran con dinero, no se venden, no se transfieren entre cuentas y no se canjean por dinero, bienes ni servicios, dentro ni fuera de Jaffett23.",
+        "**No tienen valor económico.** No se compran con dinero, no se venden y no se canjean por dinero, bienes ni servicios, dentro ni fuera de Jaffett23. No se transfieren entre cuentas, salvo por el reparto de un Pozo Social.",
         "Son una licencia de uso dentro del juego, no una propiedad. Podemos ajustar un saldo cuando haya un error o un abuso, siempre con registro de por qué.",
         "Los accesorios que obtengas son solo para usarlos en tu Blobatar.",
         "Al borrar tu cuenta se pierden tus Chispas y tus accesorios, sin compensación de ningún tipo.",
@@ -50,6 +50,7 @@ const terminos: TextoLegal = {
         "Quien sale así no puede volver a entrar a ese grupo y puede reclamar ante Jaffett23, no ante quien administra. Revisamos cada reclamo y podemos levantar el veto o quitarle la administración a quien abuse de ella.",
         "Si quien administra deja de jugar esa liga, la administración pasa al miembro más antiguo que sí la juegue.",
       ] },
+      { p: "**Pozo Social.** Quien administra un grupo de quiniela puede armar un pozo para una jornada. Entrar es opcional y cuesta la cuota que fijó quien lo armó, que se paga solo con Chispas ganadas jugando. Al terminar la jornada, la app reparte el pozo entre los mejores colocados de quienes entraron. El pozo es parte del juego: no es una apuesta, no involucra dinero y lo que se reparte son Chispas, que no tienen valor económico ni se canjean por nada. Usar varias cuentas para pasarse Chispas por un pozo es motivo de baja." },
     ] },
     { id: "resultados", titulo: "6. Los resultados pueden estar mal", bloques: [
       { p: "Los calendarios, los horarios y los marcadores los tomamos de proveedores externos y los cotejamos con una segunda fuente. Aun así pueden llegar tarde, incompletos o equivocados." },
@@ -270,9 +271,21 @@ const reglas: TextoLegal = {
       { p: "Pronos es la cuenta de Jaffett23 que juega contra todos. Llena sus quinielas con un modelo estadístico, antes del cierre como cualquiera, y compite en las tablas con las mismas reglas, sin ventajas ni excepciones." },
     ] },
     { id: "chispas", titulo: "13. Retos y Chispas", bloques: [
-      { p: "Los retos semanales y los logros pagan Chispas, la moneda del juego. Las Chispas sirven para la tienda de accesorios de tu Blobatar. No tienen valor económico, no se compran, no se transfieren y no se canjean por nada fuera del juego. Los montos de cada reto se publican en la app y pueden cambiar." },
+      { p: "Los retos semanales y los logros pagan Chispas, la moneda del juego. Las Chispas sirven para la tienda de accesorios de tu Blobatar. No tienen valor económico, no se compran, no se transfieren —salvo por el reparto de un Pozo Social— y no se canjean por nada fuera del juego. Los montos de cada reto se publican en la app y pueden cambiar." },
     ] },
-    { id: "cambios", titulo: "14. Si estas reglas cambian", bloques: [
+    { id: "pozo", titulo: "14. El Pozo Social", bloques: [
+      { lista: [
+        "Lo arma quien administra un grupo de quiniela, para una jornada que no haya empezado. Hay un pozo por grupo y jornada.",
+        "La cuota va de 10 a 200 Chispas, de 10 en 10. Solo se paga con Chispas ganadas jugando.",
+        "Entrar es opcional. Puedes entrar o salirte hasta que empiece el primer partido de la jornada; si te sales, recuperas tu cuota. Pronos no entra.",
+        "Con tres o más personas dentro, se reparte **60 %** al primero, **30 %** al segundo y **10 %** al tercero, según los puntos de esa jornada. Con dos, todo es para el primero. Con menos de dos, el pozo se cancela y la cuota se devuelve.",
+        "Quienes empatan juntan lo que toca a sus lugares y lo parten por igual. Si sobra una Chispa por el redondeo, va al mejor colocado.",
+        "Quien administra puede cancelar el pozo antes del primer partido, y todos recuperan su cuota.",
+        "Si sales del grupo antes de que cierre el pozo, recuperas tu cuota. Si sales después, sigues participando en ese pozo.",
+        "Si un marcador se corrige después del reparto, el reparto no se rehace.",
+      ] },
+    ] },
+    { id: "cambios", titulo: "15. Si estas reglas cambian", bloques: [
       { p: "Estas reglas llevan versión y fecha. Un cambio que afecte cómo se ganan los puntos se anuncia antes de que empiece a valer y nunca se aplica hacia atrás: lo ya jugado se queda como estaba." },
     ] },
   ],

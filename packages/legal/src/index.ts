@@ -10,7 +10,7 @@ import type { Cual, Idioma, TextoLegal } from "./tipos.ts";
 
 export * from "./tipos.ts";
 
-export const VERSION = "2026-12-v1";
+export const VERSION = "2026-12-v2";
 export const VIGENTE_DESDE = "2026-12-03";
 /** La fecha del último cambio material. La misma que `config.terminos_material_desde` en la base. */
 export const MATERIAL_DESDE = "2026-12-03";
