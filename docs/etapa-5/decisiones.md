@@ -186,3 +186,8 @@ la v1 partido por partido; `deshacer()` probado. Decisiones y resultado en `33-m
   EAS pasó de 1 a 19: la v1 ya publicó el 2 y `production` autoincrementa, así que la primera
   compilación para Play sale con 20. Una app de prueba de la v2 ya instalada en Android se
   desinstala una vez: cambia la firma.
+- **Notificaciones en Android, probadas en un Samsung real el 3 de diciembre de 2026**: la
+  compilación `preview` de EAS, la credencial FCM V1 del proyecto de Firebase `jaffett23quinielas`
+  (subida a Expo el 1 de diciembre), el permiso y el alta del teléfono. Un aviso de prueba mandado
+  por Expo: ticket y recibo `ok`, llegó, sonó y al tocarlo abrió Pronos. Falta leer los recibos de
+  Expo en el servidor (hoy solo se lee el ticket).
