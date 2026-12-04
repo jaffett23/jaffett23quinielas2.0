@@ -297,7 +297,7 @@ En la NFL no hay teclas de más y menos: el marcador se escribe.
 - **Ya se anuncia**: `APP_WEB.lista` está en `true`, así que la portada enseña «Entrar» y «Jugar en
   la web».
 
-## Capturas de la ficha y tarjeta del clip (4 de diciembre de 2026) · por elegir
+## Capturas de la ficha y tarjeta del clip (4 de diciembre de 2026)
 
 - **Seis capturas × tres variantes** (A marcador, B 23, C tinta, las mismas familias que el encabezado) en
   `marca/tienda-apple/capturas/`, 1206 × 2622 (medida de 6,1" y 6,3"), comparativa en `comparativa-capturas.png`.
@@ -310,3 +310,9 @@ En la NFL no hay teclas de más y menos: el marcador se escribe.
 - **Clip de App:** tres variantes de la imagen de la tarjeta (1800 × 1200) en `marca/tienda-apple/clip/`. **El clip
   en sí no existe**: App Store Connect pide una compilación con un clip, y eso es un objetivo nativo nuevo (otra
   compilación, y Expo SDK 58 no lo trae de fábrica: sin verificar). Antes de decidir hay que pesar si vale una compilación.
+
+**Decidido por Braulio el 4 de diciembre de 2026:**
+
+1. **Capturas: variante C (tinta).** Se suben `marca/tienda-apple/capturas/1…6-*-c.png`.
+2. **El marcador en vivo simulado de la captura 3 se queda** (partido real, marcador inventado).
+3. **El clip de App entra en la última compilación que se haga antes de mandar la app a revisión**, no en una aparte. Pendiente entonces: el objetivo nativo, el `apple-app-site-association` y elegir la variante de la imagen de la tarjeta (A, B o C).

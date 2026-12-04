@@ -84,7 +84,8 @@ Pruebas en verde: reglas 122, ingesta 54, legal 4 y sitio 14.
 - [ ] Reescribir las notas para App Review: dónde están reportar y bloquear, la cuenta de
       revisión, por qué «Gambling: Sí», que las Chispas no se compran, y actualizar la
       declaración de la v1 («solo rankings, sin premios») ahora que hay moneda virtual.
-- [ ] Capturas de pantalla de la v2.
+- [ ] Subir las capturas de la v2: **variante C**, `marca/tienda-apple/capturas/*-c.png` (elegida el 4 de diciembre de 2026). Cotejarlas antes con la app nativa.
+- [ ] **Clip de App** (decidido el 4 de diciembre de 2026): se agrega a la última compilación antes de mandar a revisión. Entonces: objetivo nativo del clip, `apple-app-site-association` en el dominio, y cargar `marca/tienda-apple/clip/` (imagen, subtítulo y acción) en App Store Connect.
 - [ ] No pulsar «Añadir a revisión» hasta tener la compilación final y la fecha del relevo.
 
 **Una actualización retenida.** El riel de escritorio y lo que salga de las pruebas en la web
