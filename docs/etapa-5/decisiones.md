@@ -272,3 +272,20 @@ En la NFL no hay teclas de más y menos: el marcador se escribe.
 - **Las ligas de Inicio van por el cierre más próximo** (pedido de Braulio). La regla es `ordenarPorCierre` en `@jaffett23/reglas`: cuenta el cierre de la jornada o el de un adelantado o aplazado, el que llegue antes; un cierre pasado no cuenta; las ligas sin cierre van al final en el orden del catálogo. Vale para Quinielas y para Último en pie.
 - **El icono adaptable de Android pierde el marco**: `assets/icono-android.png` es solo el 23 magenta. **No sale por actualización: entra en la siguiente compilación de Android**, y no se compila solo por esto.
 - **«Apertura - Semi-finals»**: el proveedor antepuso el torneo a la fase y la jornada se guardó con ese nombre. `rondaFutbol` ya lo separa («Semifinales», con la clave intacta) y las dos jornadas guardadas así se corrigieron en la base.
+
+## La app web vive en /app, dentro del sitio
+
+- **Es la misma app de Expo, exportada para navegador**, no una segunda app. `apps/sitio/scripts/app-web.mjs`
+  corre antes de `next build`, exporta `apps/movil` a `apps/sitio/public/app` (fuera del repositorio) y
+  aborta si el paquete no lleva la dirección de la base. La dirección base la dice
+  `experiments.baseUrl: "/app"` en `apps/movil/app.json`; no afecta a iOS ni a Android.
+- **Cualquier ruta bajo /app que no sea un archivo es su `index.html`** (el `fallback` de
+  `next.config.ts`): la app es de una sola página y sus rutas las resuelve ella.
+- **`/app` exacto, en un teléfono, va a la tienda** (iPhone a la App Store, Android de teléfono a
+  Google Play); una computadora, una tableta o un rastreador abren la web. Lo decide
+  `lib/app-destino.ts`, puro y con pruebas; lo aplica `proxy.ts` con un 307. Una ruta interior nunca
+  se redirige: ahí aterriza el regreso de Google y de Apple.
+- **El regreso de Google y Apple en la web es `<origen>/app/`**, y esa dirección tiene que estar en
+  la lista de redirecciones permitidas de Supabase Auth.
+- **Todavía no se anuncia**: `APP_WEB.lista` sigue en `false` hasta elegir la forma de escritorio
+  (`docs/etapa-5/37-app-web-escritorio.html`).

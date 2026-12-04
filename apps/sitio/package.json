@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/app-web.mjs && next build",
+    "app-web": "node scripts/app-web.mjs",
     "start": "next start",
     "tipos": "tsc -p ."
   },

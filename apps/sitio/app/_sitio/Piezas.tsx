@@ -27,7 +27,7 @@ export function Cabecera() {
       <nav>
         <Link href="/#trae">{T.nav.trae}</Link>
         <Link href="/reglas">{T.nav.reglas}</Link>
-        {APP_WEB.lista ? <Link className="pt-entrar" href={APP_WEB.ruta}>{T.nav.entrar}</Link> : null}
+        {APP_WEB.lista ? <a className="pt-entrar" href={APP_WEB.ruta}>{T.nav.entrar}</a> : null}
       </nav>
     </header>
   );
@@ -38,7 +38,7 @@ export function Tiendas() {
     <div className="pt-tiendas">
       <a href={TIENDAS.apple} rel="noopener"><img src="/tiendas/app-store-es-mx.svg" alt={T.tiendas.apple} width={150} height={50} /></a>
       <a href={TIENDAS.google} rel="noopener"><img src="/tiendas/google-play-es-419.png" alt={T.tiendas.google} width={168} height={50} /></a>
-      {APP_WEB.lista ? <Link className="pt-web" href={APP_WEB.ruta}>{T.tiendas.web}</Link> : null}
+      {APP_WEB.lista ? <a className="pt-web" href={APP_WEB.ruta}>{T.tiendas.web}</a> : null}
     </div>
   );
 }
