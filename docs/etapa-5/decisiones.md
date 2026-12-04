@@ -296,3 +296,17 @@ En la NFL no hay teclas de más y menos: el marcador se escribe.
 - **La app web invita a descargar la app** (decidido el mismo día): la tarjeta del riel.
 - **Ya se anuncia**: `APP_WEB.lista` está en `true`, así que la portada enseña «Entrar» y «Jugar en
   la web».
+
+## Capturas de la ficha y tarjeta del clip (4 de diciembre de 2026) · por elegir
+
+- **Seis capturas × tres variantes** (A marcador, B 23, C tinta, las mismas familias que el encabezado) en
+  `marca/tienda-apple/capturas/`, 1206 × 2622 (medida de 6,1" y 6,3"), comparativa en `comparativa-capturas.png`.
+  Son la **interfaz real de la app (web, 402 × 827 a 3×)** con la barra de estado y la isla dibujadas aparte.
+  Cómo se hicieron y cómo repetirlas: `scripts/tienda-capturas/LEEME.md`.
+- **Datos:** partidos, equipos y marcadores finales son reales; la persona, los marcadores llenados, los grupos y
+  los amigos son inventados. **El partido «en juego» de la captura 3 es un partido real con marcador inventado.**
+  Las razones de Pronos son genéricas, sin cifras de los equipos.
+- **No probado en un iPhone:** son capturas de la web; falta cotejarlas con la app nativa antes de subirlas.
+- **Clip de App:** tres variantes de la imagen de la tarjeta (1800 × 1200) en `marca/tienda-apple/clip/`. **El clip
+  en sí no existe**: App Store Connect pide una compilación con un clip, y eso es un objetivo nativo nuevo (otra
+  compilación, y Expo SDK 58 no lo trae de fábrica: sin verificar). Antes de decidir hay que pesar si vale una compilación.
