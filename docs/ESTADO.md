@@ -190,9 +190,17 @@ prueba en el iPhone.
 **Por decidir:** si Android lleva algo equivalente (notificación persistente) o solo widget;
 qué enseña el widget de inicio; si entra el reloj.
 
-### 2. Coin y la vida extra
+### 2. Coin, los corazones extra y los ítems del avatar
 
-**Qué es.** La moneda de pago y lo primero que compraría: una vida más en Último en pie.
+**Qué es.** La moneda de pago. **Chispas y Coin son dos monedas distintas** (precisado por
+Braulio el 4 de diciembre de 2026):
+
+| | Chispas | Coin |
+|---|---|---|
+| Cómo se obtiene | Jugando | Se compra |
+| Valor | Ninguno | Lo que cuesta comprarla; no se canjea de vuelta |
+| Para qué sirve | Jugar: accesorios, cuotas del pozo | **Hasta ahora, solo dos cosas:** dos corazones extra en Último en pie e ítems para tu avatar |
+| Entra a un pozo | Sí, solo las ganadas | **Nunca** |
 
 **Qué existe hoy.**
 - `monedas_libro.origen` ya distingue `ganada` de `comprada`, y `monedas_saldo` lleva las
@@ -201,29 +209,37 @@ qué enseña el widget de inicio; si entra el reloj.
   encenderla mientras Coin no se venda.
 - `uep_estado` ya cuenta vidas compradas (008) y la app ya las pinta: corazones azules,
   después de los rojos; la primera que se pierde es la última comprada.
-- Decidido: la vida extra **solo con Coin**, una por edición, y se puede comprar estando fuera.
-- Decidido el 4 de diciembre de 2026: **las Chispas no se venden.** Coin es otra moneda.
+- Los 42 accesorios de hoy se compran con Chispas o se ganan. Ninguno pide Coin.
+
+**Lo que cambia con la precisión de hoy.** La etapa 4 había dejado «una vida extra por
+edición, 300». Ahora son **dos corazones extra**. Queda por escribir si el tope de dos es por
+edición o por temporada, y si se compran juntos o de uno en uno; la fila `vida_extra` y su
+tope se ajustan cuando se decida.
 
 **Qué falta construir.**
-- Compras dentro de la app en las dos tiendas (los productos, los precios por país, la
+- Compras dentro de la app en las dos tiendas: los productos, los precios por país, la
   validación del recibo **en el servidor** antes de asentar nada en el libro, reembolsos y
-  restaurar compras). La librería está por elegir y es nativa.
-- La función que compra la vida con Coin y la suma a la edición, con su tope.
+  restaurar compras. La librería está por elegir y es nativa.
+- La función que compra un corazón con Coin y lo suma a la edición, con su tope de dos.
+- Ítems del avatar que se pagan con Coin: una columna de moneda en `articulos` (hoy el
+  precio es siempre en Chispas) y decidir cuáles son: piezas nuevas y exclusivas, o también
+  las de hoy por otra vía.
 - La pantalla: dónde se ve el saldo de Coin, la tienda de Coin y el botón dentro de Último en pie.
 - Panel: el libro de Coin, reembolsos y la señal de abuso.
-- Legal: términos y reglas (hoy dicen que nada se compra), aviso de privacidad (el
-  procesador de pagos es la tienda), y es **cambio material**: obliga a reaceptar.
+- Legal: términos y reglas (hoy dicen que nada se compra), aviso de privacidad, y es
+  **cambio material**: obliga a reaceptar.
 - Tiendas: declarar compras dentro de la app; revisar la clasificación de edad.
 
-**Lo que no se negocia:** Coin nunca entra a un pozo ni a una cuota de grupo, y no se canjea
-por nada con valor.
+**Lo que no se negocia:** Coin nunca entra a un pozo ni a una cuota de grupo, no se canjea
+por nada con valor y no compra ventaja en la quiniela. Los corazones son de Último en pie y
+de nada más.
 
 **Depende de:** que Último en pie esté abierto. Y de lo fiscal: la etapa 1 dejó dicho que
 con el primer ingreso hay que dar de alta una actividad adicional ante el SAT, y que el plan
 de API-Sports debe ser comercial.
 
-**Compilación:** sí. **Por decidir:** precios y paquetes de Coin, qué más se compra con Coin
-(accesorios exclusivos), y si llega antes o después de los anuncios.
+**Compilación:** sí. **Por decidir:** precios y paquetes de Coin, el tope exacto de los dos
+corazones, qué ítems se pagan con Coin y si llega antes o después de los anuncios.
 
 ### 3. Fantasy
 
@@ -337,60 +353,81 @@ Se dejó fuera de los 42 porque «espera a que existan los equipos favoritos».
   lanzamiento es en América; la Unión Europea quedó para después por su regulación).
 
 **La Ligue 1 y cinco ligas de América Latina.**
-- Existe: activar una liga es dar de alta filas, y la etapa 1 anotó que el precio de
-  API-Sports no depende del número de ligas (**a revisar con el plan vigente**). De la v1
-  hay 151 predicciones de Ligue 1 archivadas en `archivo_v1.predicciones_ligue1`,
-  recuperables. `/quiniela-ligue-1` hoy redirige a la portada.
+- Existe: activar una liga es dar de alta filas. **El precio de API-Sports no depende de las
+  ligas, sino de los deportes** (confirmado por Braulio el 4 de diciembre de 2026): hoy se
+  pagan dos, futbol y NFL, y todas las ligas de futbol van en la misma suscripción. Lo que
+  sí se reparte entre más ligas es el cupo diario de 7,500 peticiones. De la v1 hay 151
+  predicciones de Ligue 1 archivadas en `archivo_v1.predicciones_ligue1`, recuperables.
+  `/quiniela-ligue-1` hoy redirige a la portada.
 - Falta por liga: el alta en `ligas` y `packages/ingesta/src/ligas.ts`, los colores y el
   patrón de cada equipo, las ediciones de Último en pie, una fuente de noticias, su página
   pública y **medir qué cobertura real da el proveedor** (la Liga MX, por ejemplo, no trae
-  bajas). El cupo diario se reparte entre más ligas.
+  bajas).
 - **Por decidir: cuáles son las cinco.** No están nombradas en ningún documento.
 
 **Compilación:** ninguna de las tres.
 
 ### 8. Minijuegos, en el lugar de Pronos
 
-**Qué es.** Juegos cortos dentro de la app. **Braulio decidió el 4 de diciembre de 2026 que
-van en el lugar que hoy ocupa Pronos.** La etapa 1 los tenía en la fase 2 y la etapa 2
-reservó el nombre `minijuegos_partidas`, sin crear.
+**Qué es.** Juegos cortos dentro de la app, en la pestaña que hoy ocupa Pronos.
 
-**Lo que esa decisión mueve, y hay que resolver antes de dibujar nada:**
-- **A dónde va Pronos.** La pestaña de hoy tiene tres cosas: el duelo de la temporada, la
-  jornada partido a partido con su razón, y los retos con las Chispas. Opciones para el
-  artefacto: Pronos como una sección dentro de la pestaña nueva; el duelo en Yo (ya hay un
-  número ahí) y la jornada dentro de cada liga; o los retos se quedan y Pronos pasa a ser un
-  rival más dentro de los minijuegos.
-- **La barra.** Hoy: En vivo, Grupos, el 23, Pronos y Yo, con su icono y su texto en
-  `textos` (`nav.pronos`) y en el riel de escritorio. Cambia el nombre, el icono y la ruta.
+**Decidido por Braulio el 4 de diciembre de 2026:**
+- **Van después del lanzamiento.** La 2.0.0 sale con la pestaña de Pronos como está, así que
+  la ficha de las tiendas que se prepara hoy no cambia.
+- **Pronos sigue jugando, con toda su dinámica**: el duelo, la jornada partido a partido con
+  su razón, los retos y su lugar en tablas, grupos y podios. **Solo cambia su ubicación**, y
+  dónde queda se revisa cuando llegue el momento.
+
+**Los juegos que puso Braulio como ejemplo:**
+
+| Juego | Qué es | Lo que hay que resolver |
+|---|---|---|
+| **Perfect 11** | Armar tu once ideal. **Se puede guardar o no**: jugar por jugar, o dejarlo guardado | De qué liga o de todas, con qué formaciones, si el once guardado se enseña en tu ficha y si se compara con el de tus amigos. Pide el catálogo de jugadores por equipo, que hoy solo llega dentro de las alineaciones |
+| **Penaltis** | Tirar o atajar penales con un gesto | Contra quién (Pronos de portero es lo natural), cuántos tiros, y la física del gesto |
+| **Canastas** | Encestar deslizando el dedo | Es basquetbol, un deporte que la app no tiene: va como juego suelto, sin liga detrás |
+| **Jugadas de tocho** | Elegir o trazar la jugada de futbol bandera y ver si avanza | Si es de estrategia (elegir entre jugadas) o de trazo libre |
+| **Flag** | Quitar la banderola o esquivar al defensor | Reflejos y tiempo de reacción |
+
+**Cinco más, propuestas (ninguna decidida):**
+
+| Juego | Qué es | Por qué encaja |
+|---|---|---|
+| **Mayor o menor** | Dos equipos o dos jugadores y un dato: ¿quién tiene más goles, más yardas, más puntos? Se sigue hasta fallar | Usa datos que ya llegan (posiciones, goleadores, líderes). Es el más barato de construir y el que más se repite |
+| **Adivina la prenda** | Sale un jersey o un casco con sus dos colores y su patrón, sin nombre: ¿de quién es? | Solo existe aquí: es nuestro sistema de identidad convertido en juego, y enseña a leer la app. Sin un solo escudo |
+| **Gol de campo** | Patear un gol de campo de la NFL deslizando el dedo, con distancia y viento que cambian | El gemelo de los penaltis para la NFL: las dos mitades de la app tienen su juego de puntería |
+| **Atajadas** | Eres el portero: los tiros llegan cada vez más rápido y hay que ir al lado correcto | Reflejos puros, partidas de veinte segundos. Comparte la física con Penaltis |
+| **Trivia relámpago contra Pronos** | Cinco preguntas de la jornada, diez segundos cada una; Pronos contesta las mismas | Le da a Pronos un lugar natural dentro de la pestaña nueva, y las preguntas salen de lo que ya está en la base |
+
+**Lo que la mudanza mueve, para cuando toque:**
+- **A dónde va Pronos.** Opciones para el artefacto: una sección dentro de la pestaña nueva;
+  el duelo en Yo (ya hay un número ahí) y la jornada dentro de cada liga; o los retos se
+  quedan donde están y Pronos entra como rival dentro de los minijuegos.
+- **La barra.** Hoy: En vivo, Grupos, el 23, Pronos y Yo, con su icono y su texto
+  (`nav.pronos`) y en el riel de escritorio. Cambian el nombre, el icono y la ruta.
 - **Lo que apunta a Pronos:** el aviso que al tocarlo abre Pronos, los retos, la portada del
-  sitio y los textos de la ficha de las tiendas, que hoy lo presentan como una de las
-  secciones. Si cambia antes de publicar la 2.0.0, la descripción y las capturas cambian con él.
-- Pronos **sigue existiendo como jugador** en tablas, grupos y podios: eso no depende de la
-  pestaña.
+  sitio y los textos y capturas de las tiendas.
 
 **Qué falta, además.**
-- **Cuáles son los minijuegos.** No hay ninguno definido. Para el artefacto: trivia de la
-  jornada, adivinar el marcador de un partido histórico, mayor o menor con estadísticas
-  reales, penales contra Pronos.
 - Si pagan Chispas, cuánto y con qué tope diario: una fuente nueva de Chispas mueve la
-  economía de la tienda y del pozo, y la señal de abuso del panel.
-- Base: partidas, puntajes y la llave que impide cobrar dos veces. **El resultado lo decide
-  el servidor**, no el teléfono.
-- De dónde salen las preguntas y los datos, y quién los revisa.
-- Legal: sin azar con premio. Un juego de habilidad que paga Chispas sin valor se queda
-  dentro de lo que ya dicen los términos; cualquier cosa con suerte se revisa antes.
+  economía de la tienda y del pozo, y la señal de abuso del panel. Coin no entra aquí.
+- Base: el nombre `minijuegos_partidas` está reservado desde la etapa 2, sin crear. Hacen
+  falta partidas, puntajes, mejores marcas y la llave que impide cobrar dos veces. **Lo que
+  se cobra lo valida el servidor**, no el teléfono: un juego de puntería corre en el aparato
+  y se puede falsear, así que el pago va con tope y no con el puntaje tal cual.
+- Tablas por juego: país, amigos y grupos, como todo lo demás.
+- Los juegos de gesto se construyen con Reanimated y Gesture Handler, a 60/120 fps y con
+  hápticos; con «reducir movimiento» siguen siendo jugables.
+- De dónde salen las preguntas de la trivia y quién las revisa.
+- Legal: son juegos de habilidad que, como mucho, pagan Chispas sin valor. Nada con azar y
+  premio. Los jugadores reales se nombran como dato, sin fotos; los equipos, con su prenda.
 
-**Compilación:** depende de los juegos; con lo que ya hay instalado (Reanimated, gestos,
-SVG y hápticos), no.
-
-**Por decidir, lo primero:** si esto entra antes o después del lanzamiento. Si es antes,
-cambia la ficha de la tienda que se está preparando.
+**Compilación:** con lo instalado hoy (Reanimated, gestos, SVG y hápticos), no. Si algún
+juego pide un motor gráfico o sonido, sí.
 
 ## Decidido que no
 
 - **Chat entre usuarios** (4 de diciembre de 2026).
-- **Vender Chispas** (4 de diciembre de 2026). Coin es otra moneda y sigue en el plan.
+- **Vender Chispas** (4 de diciembre de 2026). Coin es otra moneda, la que sí se compra.
 - Ranking por estado.
 - Escudos y logotipos, tampoco en En vivo.
 - La línea del mercado a la vista.

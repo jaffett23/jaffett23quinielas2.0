@@ -47,7 +47,7 @@ previsto: fines de febrero o marzo de 2027.
 | Sitio, panel y tareas | Next.js **16.4** (App Router; `proxy.ts`, no `middleware.ts`) · React 19.3 · CSS propio, **sin Tailwind** |
 | Base | Supabase `jaffett23-v2` (`wsqazxvtfuopzsoalkyt`) · Postgres · RLS en todas las tablas · región `us-east-1` |
 | Hosting | Vercel, proyecto `jaffett23-v2`, raíz `apps/sitio` · dos crons en `apps/sitio/vercel.json` |
-| Datos deportivos | **API-Sports**, plan Pro: futbol y NFL son dos suscripciones con cupo separado (7,500 al día cada una) · ESPN solo como segunda fuente de horarios |
+| Datos deportivos | **API-Sports**, plan Pro: se paga por deporte, no por liga. Futbol y NFL son dos suscripciones con cupo separado (7,500 al día cada una) · ESPN solo como segunda fuente de horarios |
 | Notificaciones | Servicio de push de Expo (APNs y FCM V1) |
 | Actualizaciones | EAS Update · `runtimeVersion` por versión de la app · canales `preview` y `production` |
 | Moderación de imágenes | OpenAI `omni-moderation`, desde la Edge Function `revisar-imagen` |
@@ -130,11 +130,13 @@ El iPhone de pruebas corre el canal `preview`; la prueba cerrada de Android, `pr
 
 **Chispas, Coin y el pozo**
 
-- **Chispas:** la moneda del juego. Se ganan jugando, no tienen valor, **no se compran, no se
-  venden y no se canjean** (confirmado por Braulio el 4 de diciembre de 2026: las Chispas no
-  se van a vender).
-- **Coin** (la moneda de pago) existe en el modelo y **no se enseña ni se vende**. La vida
-  extra de Último en pie solo se compraría con Coin, así que está apagada.
+- **Chispas y Coin son dos monedas distintas.**
+- **Chispas:** para jugar. Se ganan jugando, no tienen valor, **no se compran, no se venden y
+  no se canjean** (confirmado por Braulio el 4 de diciembre de 2026).
+- **Coin:** la moneda de pago. Se compra y, hasta ahora, sirve solo para dos cosas: **dos
+  corazones extra en Último en pie** e **ítems para tu avatar**. Nunca entra a un pozo ni a
+  una cuota de grupo. **Hoy no se enseña ni se vende**: llega después del lanzamiento, y
+  mientras tanto la vida extra está apagada en el catálogo.
 - **La moneda es un libro contable:** asientos inmutables con una llave que impide pagar dos
   veces. Un ajuste es un asiento nuevo, de ±1,000 como mucho, y el saldo nunca baja de cero.
 - **Pozo Social:** solo en grupos de quiniela y por jornada. Cuota de 10 a 200 Chispas, de 10
