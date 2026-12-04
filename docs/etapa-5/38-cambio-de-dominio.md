@@ -61,7 +61,9 @@ repositorio de la v1 (solo lectura); lo marcado **(sin verificar)** no se pudo c
 1. **Apagar las tareas de la v1:** Vercel › proyecto `jaffett23` › Settings › Cron Jobs › desactivar (sin
    verificar que exista ese interruptor; si no, quitar `crons` de `vercel.json` de la v1 y redesplegar, que lo
    hace Braulio: ese repositorio es solo de referencia).
-2. **La v1 en solo lectura** y la migración: pasos 1 a 3 de `supabase/migracion-v1/LEEME.md`
+2. **La v1 en solo lectura** (la v1 no trae modo de mantenimiento; se congela su base, en el SQL Editor del proyecto de la v1:
+   `alter database postgres set default_transaction_read_only = on;`, y para devolverla `alter database postgres reset default_transaction_read_only;`;
+   sin verificar cuánto tardan en reconectarse las conexiones ya abiertas del pool) y la migración: pasos 1 a 3 de `supabase/migracion-v1/LEEME.md`
    (`deshacer`, `copiar`, `mapear`, `migrar`, `verificar`). Parar si `verificar()` no dice lo mismo que el ensayo.
 3. **Todos sin Chispas y Último en pie en cero** (decidido el 4 dic 2026, opción B). En este orden, en el SQL Editor de la v2:
    `select migracion_v1.sin_chispas('todos sin chispas');` y luego `select public.uep_arrancar('uep en cero');`
@@ -89,6 +91,7 @@ repositorio de la v1 (solo lectura); lo marcado **(sin verificar)** no se pudo c
 
 ## C · Si algo sale mal
 
+- **La v1 congelada:** `alter database postgres reset default_transaction_read_only;` en el SQL Editor de la v1.
 - **Dominio:** devolver `jaffett23.com` y `www` al proyecto `jaffett23` (un minuto) y reactivar sus tareas.
 - **Datos:** `select migracion_v1.deshacer();` deja la v2 como antes de migrar. La v1 no se escribió nunca.
 - Lo que no se deshace: lo que la gente haya hecho en la v2 después del cambio. Por eso la verificación 7 y 8 va
