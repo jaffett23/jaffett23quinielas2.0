@@ -322,3 +322,14 @@ En la NFL no hay teclas de más y menos: el marcador se escribe.
 - **Derechos sobre el contenido: «Sí, tiene los derechos necesarios sobre su contenido de terceros»** (cambiado por Braulio). La app muestra noticias con titular, fuente y foto acreditada, y datos de API-Sports y ESPN; contestar «No» sería inexacto. **Sin verificar:** con qué licencia se muestran las fotos de las noticias; si Apple pide documentos, ese es el punto débil (la salida es quitar la foto y dejar titular, fuente y enlace).
 - Nombre «Jaffett23 · Quinielas» (21/30), subtítulo «Predice el marcador exacto» (26/30), categoría Deportes, clasificación **18+**, contrato de licencia estándar de Apple: se quedan.
 - **Encriptación:** `ITSAppUsesNonExemptEncryption: false` ya está en `app.json`; no se sube documentación.
+
+## Privacidad de la app en App Store Connect (4 de diciembre de 2026)
+
+Se cotejó la declaración de la v1 contra `packages/legal` (aviso de privacidad v2) y el código. Correcciones:
+
+1. **Quitada «Ubicación aproximada»**: el aviso dice «no usamos tu ubicación»; el país lo elige la persona.
+2. **«Interacción con el producto»: vinculada, para «Funcionalidad de la app»** (antes: no vinculada, «Análisis de datos»). Predicciones, puntos y estadísticas están atados a la cuenta y no hay analítica. Sin rastreo.
+3. **Agregado «Otros datos de diagnóstico»** (vinculado, funcionalidad): «Enviar diagnóstico» (`enviar_diagnostico`) transmite versión, sistema y registro de actualizaciones, ligado al usuario.
+4. **Agregado «Otro contenido del usuario»** (vinculado, funcionalidad): nombres de usuario y de grupo que otros ven.
+- Se mantienen: correo, ID de usuario, ID del dispositivo (token de notificaciones), fotos (imagen de grupo) y otros datos (fecha de nacimiento, país), todos vinculados y para funcionalidad. **Ningún dato se usa para rastrear.**
+- **Orden decidido por Braulio: se manda a revisión DESPUÉS del relevo.** Así `jaffett23.com/privacidad` (URL de privacidad) y `/reglas` (URL de soporte) ya sirven los textos de la v2 cuando Apple los abre. Hoy sirven los de la v1 (comprobado: sin OpenAI, Pronos ni Blobatar). **No mandar a revisión antes de verificar que esas dos URL muestran la v2.**
