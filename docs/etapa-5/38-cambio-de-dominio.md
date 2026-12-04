@@ -42,9 +42,9 @@ repositorio de la v1 (solo lectura); lo marcado **(sin verificar)** no se pudo c
       producción. Si no, corregirlo. Verificar con un despliegue de producción que el último commit esté vivo.
 - [ ] **Variables de producción:** agregar `RESEND_API_KEY`, `CORREO_REMITENTE` y, si aplica,
       `EXPO_ACCESS_TOKEN`. `SITIO_URL=https://jaffett23.com` se agrega **el día**, no antes.
-- [ ] **Quitar el `noindex`** (`apps/sitio/app/layout.tsx`) y **agregar `robots.ts` y `sitemap.ts`** (las páginas
-      por liga). Se despliegan antes del cambio; no se ven hasta que el dominio apunte aquí.
-- [ ] **Redirecciones de las rutas de la v1** (`next.config.ts`), a decidir con Braulio: llevar `/quiniela`,
+- [x] **Quitar el `noindex`** y **agregar `robots.ts` y `sitemap.ts`** (hecho el 4 dic 2026, aprobado por Braulio; la
+      portada, las seis ligas y los legales; `/panel`, `/api` y `/app` no se indexan). No se ven hasta el cambio.
+- [x] **Redirecciones de las rutas de la v1** (hecho el 4 dic 2026, aprobado; temporales, en `next.config.ts`): llevar `/quiniela`,
       `/bienvenida`, `/vivo` y `/tabla` a `/` (la portada, que ofrece «Jugar en la web» y las tiendas). **No a
       `/app`**: en un teléfono `/app` redirige a la tienda y, mientras la 2.0.0 no esté aprobada, mostraría la
       1.0.2. Sin verificar cómo reacciona la `WKWebView` de la 1.0.2 a la portada nueva.

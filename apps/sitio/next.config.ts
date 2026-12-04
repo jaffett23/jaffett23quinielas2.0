@@ -5,6 +5,11 @@ const config: NextConfig = {
   redirects: async () => [
     { source: "/champions", destination: "/quiniela-champions-league", permanent: true },
     { source: "/quiniela-ligue-1", destination: "/", permanent: false },
+    // Las pantallas de la v1: la 1.0.2 de las tiendas es un envoltorio web que carga estas rutas de
+    // jaffett23.com. Al relevo irían a 404; van a la portada (no a /app, que en un teléfono manda a la
+    // tienda). Temporales: se quitan cuando la 2.0.0 sea la que está instalada (docs/etapa-5/38).
+    ...["/quiniela", "/bienvenida", "/vivo", "/tabla", "/entrar", "/registro", "/registro/:resto*", "/grupos", "/grupos/:resto*", "/amigos", "/invitacion/:resto*", "/p/:resto*", "/confirmar", "/nueva-contrasena"]
+      .map((source) => ({ source, destination: "/", permanent: false })),
   ],
   // La app web (la app de Expo exportada a public/app por scripts/app-web.mjs) es de una sola
   // página: cualquier ruta bajo /app que no sea un archivo es su index.html.

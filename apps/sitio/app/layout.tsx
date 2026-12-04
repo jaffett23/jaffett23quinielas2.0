@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-export const metadata: Metadata = { title: "Jaffett23", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Jaffett23", metadataBase: new URL("https://jaffett23.com") };
 
 export default function Raiz({ children }: { children: ReactNode }) {
   return (
