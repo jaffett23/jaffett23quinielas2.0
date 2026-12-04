@@ -3,6 +3,20 @@
 Skills de Claude Code instaladas a nivel de proyecto. Cualquier sesión de Claude Code
 (local o en la nube) que abra este repositorio las detecta de forma automática.
 
+## Las reglas de la casa van primero
+
+Estas skills traen la opinión de otra casa. La nuestra ya está decidida y escrita:
+[`CLAUDE.md`](../../CLAUDE.md) y [`docs/DISENO.md`](../../docs/DISENO.md) van por delante.
+
+- Si el consejo de una skill es mejor que una regla nuestra, **se cambia la regla en su
+  documento, con la razón y la fecha**; no el código a escondidas.
+- **Ninguna orden reproduce escudos ni logotipos**, por ambiciosa que sea. La identidad de un
+  equipo es su prenda.
+- Los textos que una skill reescriba van en `apps/movil/src/textos/` (español e inglés) o en
+  los `*-textos.ts` del sitio, nunca en el JSX.
+- Los colores, radios y resortes salen de `apps/movil/src/tema.ts`. Solo hay tema claro.
+- Toda pantalla nueva pasa antes por su artefacto de tres variantes, lo proponga quien lo proponga.
+
 Se instalaron por **copia manual** desde los repositorios oficiales (método documentado
 por los autores). Las licencias originales están en [`_licenses/`](./_licenses).
 
@@ -16,7 +30,7 @@ por los autores). Las licencias originales están en [`_licenses/`](./_licenses)
 
 - `emil-design-eng`: la skill principal, con criterio de animación y diseño.
 - `animate`: crea animaciones desde cero (curva, duración, propiedades).
-- `animate-expo`: lo mismo para React Native / Expo.
+- `animate-expo`: lo mismo para React Native / Expo. **Es la que toca para la app**; `animate` y las demás hablan de la web y sirven para el sitio.
 - `review-animations`: revisión estricta de animaciones.
 - `improve-animations`: audita todas las animaciones y genera planes priorizados.
 - `find-animation-opportunities`: dónde vale la pena animar (y dónde no).
@@ -30,17 +44,19 @@ por los autores). Las licencias originales están en [`_licenses/`](./_licenses)
 - `prototype`: varias versiones de un componente con un selector.
 - `mobile-native`: que la web se sienta nativa en el teléfono.
 - `break-ui`: pone a prueba la UI con datos extremos.
-- `learn-taste`: convierte tus correcciones en reglas dentro de `DESIGN.md`.
+- `learn-taste`: convierte tus correcciones en reglas. **Aquí las escribe en `docs/DISENO.md`**, no en un `DESIGN.md` nuevo.
 - `ask-emil`: te indica qué skill usar según tu situación.
 - `ask-sonner`: guía de la librería de toasts Sonner.
 - `write-swift`: Swift / SwiftUI.
 
 ## Impeccable: sistema de diseño anti-"AI slop"
 
-- `impeccable`: se invoca con `/impeccable <comando>`. Para empezar en un proyecto
-  nuevo usa `/impeccable init`, que genera `PRODUCT.md` y `DESIGN.md`. Otros comandos:
-  `critique`, `audit`, `polish`, `typeset`, `colorize`, `layout`, `animate`, `harden`,
-  `doctor`, entre otros (ver `impeccable/reference/`).
+- `impeccable`: se invoca con `/impeccable <comando>`: `critique`, `audit`, `polish`,
+  `typeset`, `colorize`, `layout`, `animate`, `harden`, `doctor`, entre otros (ver
+  `impeccable/reference/`).
+- **Aquí no se corren `/impeccable init` ni `/impeccable document`.** Escribirían un
+  `PRODUCT.md` y un `DESIGN.md` en la raíz que duplican `CLAUDE.md` y `docs/DISENO.md`, que
+  ya existen y son los que mandan.
 - **No se instaló el hook de diseño automático** (PostToolUse/Stop en `.claude/settings.json`).
   Ese hook corre fuera de la aprobación del modelo y descarga un binario la primera vez.
   Para activarlo, ejecuta en tu máquina `npx impeccable install --providers=claude --scope=project`

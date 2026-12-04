@@ -146,15 +146,251 @@ revisa con cuidado contra los dos paquetes.
 
 ## Después del lanzamiento
 
-Coin y la vida extra, Fantasy (hoy una tarjeta con «Pronto»), widgets y Live Activities,
-la probabilidad en vivo y la de la NFL, las bajas de la NFL, los retos de Último en pie,
-el jersey con tus colores, portugués, italiano y francés, y la Ligue 1 con las ligas de
-América Latina.
+Nada de esto entra en la 2.0.0. Cada tema dice qué existe ya, qué falta y qué hay que decidir
+antes de empezar. Como toda pantalla nueva, cada uno arranca con su artefacto de tres variantes.
+El orden de los ocho es el de la lista, no una prioridad decidida.
+
+### 1. Widgets y Live Activities
+
+**Qué es.** El partido en curso fuera de la app: en la pantalla de bloqueo, en la Isla
+Dinámica del iPhone y, con la tarjeta chica, en el Apple Watch y en CarPlay; y un widget de
+inicio en iOS y en Android con lo que cierra pronto y tus puntos.
+
+**Qué existe hoy.** En la v2, nada: ni librería, ni tablas, ni funciones. Los tokens de Live
+Activities de la v1 no se migran. Lo que sí hay es **el concepto y el contrato de la v1**,
+con sus errores ya pagados, y la etapa 2 decidió rehacer la implementación «con el soporte de
+widgets de Expo» (SDK 56 en adelante). **Sin verificar: qué paquete exacto y qué cubre hoy en
+el SDK 58**; es lo primero que se comprueba.
+
+**Lo que la v1 enseñó y se respeta:**
+- Un partido en curso con predicción, **uno a la vez por aparato**; los demás se turnan.
+- Cuál se elige: fuera lo de una liga que no juegas; primero el de uno de tus equipos, luego
+  el que más puntos tenga en juego, luego el que empezó primero. Se decide al arrancar.
+- La arranca, la actualiza y la termina **el servidor**, y solo cuando cambia el estado:
+  Apple limita las actualizaciones por hora.
+- Un iPhone tiene varios tokens a lo largo del tiempo y el de la actividad también cambia: el
+  servidor se queda con el último. Una actividad «viva» caduca a las doce horas.
+- Cuatro presentaciones: pantalla de bloqueo, Isla desplegada, Isla cerrada y tarjeta chica.
+- **Prendas con los colores del equipo, nunca escudos.**
+
+**Qué falta construir.**
+- Base: tablas para los tokens de arranque y de actividad por aparato, la huella del último
+  estado enviado y los olvidos; funciones para registrar, elegir partido y dar de baja.
+- Ingesta: un paso nuevo tras `calificar()` que mande a APNs (Live Activities van directo a
+  Apple, no por el servicio de push de Expo: **sin verificar si Expo ya lo ofrece**). La
+  llave de APNs es la misma de la v1.
+- App: la extensión de widget (SwiftUI en iOS; en Android el widget es otra pieza), el alta
+  de tokens y un interruptor en Yo › Ajustes.
+- Regla pura con pruebas en `packages/reglas` (qué partido, qué se enseña, cuándo se manda).
+- Aviso de privacidad: sin encargado nuevo si va directo a Apple.
+
+**Compilación:** sí, y es la más cara del proyecto en nativo. Sin Mac no hay simulador: se
+prueba en el iPhone.
+
+**Por decidir:** si Android lleva algo equivalente (notificación persistente) o solo widget;
+qué enseña el widget de inicio; si entra el reloj.
+
+### 2. Coin y la vida extra
+
+**Qué es.** La moneda de pago y lo primero que compraría: una vida más en Último en pie.
+
+**Qué existe hoy.**
+- `monedas_libro.origen` ya distingue `ganada` de `comprada`, y `monedas_saldo` lleva las
+  ganadas aparte. El pozo solo mira las ganadas.
+- `articulos` tiene la fila `vida_extra`: tipo vida, 300, **apagada**. El panel no deja
+  encenderla mientras Coin no se venda.
+- `uep_estado` ya cuenta vidas compradas (008) y la app ya las pinta: corazones azules,
+  después de los rojos; la primera que se pierde es la última comprada.
+- Decidido: la vida extra **solo con Coin**, una por edición, y se puede comprar estando fuera.
+- Decidido el 4 de diciembre de 2026: **las Chispas no se venden.** Coin es otra moneda.
+
+**Qué falta construir.**
+- Compras dentro de la app en las dos tiendas (los productos, los precios por país, la
+  validación del recibo **en el servidor** antes de asentar nada en el libro, reembolsos y
+  restaurar compras). La librería está por elegir y es nativa.
+- La función que compra la vida con Coin y la suma a la edición, con su tope.
+- La pantalla: dónde se ve el saldo de Coin, la tienda de Coin y el botón dentro de Último en pie.
+- Panel: el libro de Coin, reembolsos y la señal de abuso.
+- Legal: términos y reglas (hoy dicen que nada se compra), aviso de privacidad (el
+  procesador de pagos es la tienda), y es **cambio material**: obliga a reaceptar.
+- Tiendas: declarar compras dentro de la app; revisar la clasificación de edad.
+
+**Lo que no se negocia:** Coin nunca entra a un pozo ni a una cuota de grupo, y no se canjea
+por nada con valor.
+
+**Depende de:** que Último en pie esté abierto. Y de lo fiscal: la etapa 1 dejó dicho que
+con el primer ingreso hay que dar de alta una actividad adicional ante el SAT, y que el plan
+de API-Sports debe ser comercial.
+
+**Compilación:** sí. **Por decidir:** precios y paquetes de Coin, qué más se compra con Coin
+(accesorios exclusivos), y si llega antes o después de los anuncios.
+
+### 3. Fantasy
+
+**Qué es.** El tercer juego del selector de Inicio: armar una plantilla de jugadores reales y
+sumar por lo que hagan en la cancha.
+
+**Qué existe hoy.** La tarjeta «Pronto» en Inicio (`home/SelectorJuego.tsx` ya tiene el tipo
+`fantasy`), y `grupos.modalidad` ya admite `fantasy`. Los nombres `fantasy_plantillas` y
+`estadisticas_jugador` están **reservados, sin crear**. No hay reglas escritas.
+
+**Qué falta, y es casi todo.**
+- **Las reglas**, que no existen: por liga o entre ligas, tamaño de la plantilla,
+  presupuesto o elección libre, capitán, cambios, cuándo cierra, cómo puntúa cada posición
+  en futbol y en NFL, desempates.
+- Datos: estadísticas por jugador en cada partido. API-Sports las tiene en futbol (ya
+  llegan las calificaciones para «los mejores del partido»); **en la NFL hay que medir qué
+  trae y con qué retraso**. El costo en peticiones sube: hoy el detalle de un domingo de NFL
+  ya ronda las 1,100.
+- Base: plantillas, jugadores, precios, puntajes por jugador y por jornada, tablas.
+- App: elegir plantilla, la jornada en vivo y las tablas. Es el juego con más pantallas.
+- Grupos de Fantasy, retos y avisos propios.
+
+**Riesgo legal.** Sin premios sigue siendo un juego de conocimiento. La etapa 1 anotó que el
+piloto de fantasy diario con dinero de Google en México terminó en junio de 2026: Fantasy
+aquí es **sin dinero** o no es.
+
+**Compilación:** no hace falta por sí mismo. **Por decidir:** todo lo de reglas, y si
+arranca con una sola liga.
+
+### 4. La probabilidad en vivo y la de la NFL
+
+**Qué es.** Hoy la barra de probabilidad es la predicción del proveedor **antes** del
+partido y no se mueve; por eso va rotulada «antes del partido». La NFL no tiene esa
+predicción en API-Sports y su partido no enseña barra. Falta: que la barra se mueva durante
+el juego y que la NFL tenga una.
+
+**Qué existe hoy.** `partido_detalle.prediccion` para el futbol; la regla del titular en
+`packages/reglas/src/previa.ts`; ESPN ya se consulta, pero solo para cotejar horas.
+
+**Qué falta.**
+- Fuente: la etapa 4 la apuntó a ESPN («fase 2, con ESPN»). **Sin verificar qué publica hoy
+  ESPN de probabilidad en vivo, para qué ligas, y bajo qué condiciones de uso**: ESPN no
+  tiene contrato y la etapa 1 dijo que no sirve como base de una app con ingresos.
+- Alternativa propia: calcularla con el modelo de Pronos más el marcador y el minuto. No
+  depende de terceros y hay que validarla contra resultados reales.
+- Guardarla por partido en cada pasada de 5 minutos y enseñarla en En vivo y en la ficha.
+- Fase 2 de la etapa 1: la curva en el tiempo y el campo gráfico con jugada a jugada, que
+  piden otro proveedor o plan.
+
+**Regla que no cambia:** es probabilidad, nunca momio, nunca una casa.
+
+**Compilación:** no. **Por decidir:** fuente ajena o cálculo propio; si la curva entra.
+
+### 5. Las bajas de la NFL
+
+**Qué es.** En el futbol la previa enseña lesionados y suspendidos (salvo en la Liga MX, que
+el proveedor no cubre). En la NFL, no.
+
+**Qué existe hoy.** `partido_detalle.bajas` y `traducirMotivoBaja` para el futbol. De la NFL
+se sabe que el proveedor las manda **en inglés y por equipo**, no por partido.
+
+**Qué falta.**
+- Ingesta: pedirlas por equipo a menos de 24 horas del partido y otra vez cerca del inicio,
+  y colgarlas del partido. Cuesta peticiones del cupo de la NFL.
+- Traducción por partes, como las anotaciones (`nfl-texto.ts`): el estatus (fuera, dudoso,
+  cuestionable, reserva de lesionados) y la zona del cuerpo; lo que no se reconozca se deja
+  como llegó. Con pruebas sobre datos reales.
+- La previa de la NFL con su bloque de bajas, y Pronos puede usarlas como contexto.
+
+**Compilación:** no. Es el más chico de los ocho.
+
+### 6. Los retos de Último en pie
+
+**Qué es.** Hoy los cuatro retos son de quiniela (gánale a Pronos 40, el que él falló 60,
+cinco resultados 25, todo a tiempo 10). Último en pie no paga Chispas por nada.
+
+**Qué existe hoy.** `retos_tipos` (los retos son filas, con su ámbito y su monto),
+`resolver_retos`, el panel de Retos y la familia de avisos. Quedaron fuera dos candidatos de
+quiniela: racha de tres y contra la corriente.
+
+**Qué falta.**
+- Decidir cuáles. Ideas a poner en el artefacto: sobrevivir N jornadas seguidas, elegir a un
+  visitante y acertar, terminar la edición con todas las vidas, ganar con el equipo que
+  menos gente eligió.
+- `resolver_retos` aprende a leer `uep_elecciones` y `uep_estado`.
+- La pestaña de Pronos o la de Último en pie enseña esos retos.
+- Los espectadores: si cobran o no.
+
+**Depende de:** abrir Último en pie para todos. **Compilación:** no.
+
+### 7. El jersey con tus colores, tres idiomas más y ligas nuevas
+
+**El jersey con tus colores.** Un accesorio que viste al Blobatar con la prenda de tu equipo.
+Se dejó fuera de los 42 porque «espera a que existan los equipos favoritos».
+- Existe: la tabla `equipos_favoritos`, `config.favoritos_por_liga` (3) y el dibujo de la
+  prenda (`ui/Prenda.tsx`, dos colores y un patrón).
+- Falta: **la pantalla para elegir favoritos** (no hay ninguna en la v2), la pieza en
+  `accesorios.ts` que reciba colores y patrón en vez de ser fija, y decidir en qué ranura va,
+  cómo se obtiene y qué pasa con varios favoritos.
+- Los favoritos sirven además para lo del punto 1 (qué partido va a la pantalla de bloqueo).
+- Sin escudo: es la prenda con colores, igual que en toda la app.
+
+**Portugués, italiano y francés.** La etapa 1 pidió la arquitectura lista.
+- Existe: `textos/es.ts` y `en.ts`, que la app elige por el idioma del teléfono;
+  `packages/legal` en dos lenguas con una prueba que las compara; el ajuste de idioma de los
+  avisos.
+- Falta por idioma: el archivo de textos de la app, los del sitio y las páginas por liga,
+  los tres textos legales (manda el español), los avisos, la traducción de la NFL y de las
+  bajas, las fichas de las dos tiendas y **la voz de Pronos, que hoy solo escribe en español**.
+- Por decidir: quién revisa cada traducción, y si un idioma nuevo abre países nuevos (el
+  lanzamiento es en América; la Unión Europea quedó para después por su regulación).
+
+**La Ligue 1 y cinco ligas de América Latina.**
+- Existe: activar una liga es dar de alta filas, y la etapa 1 anotó que el precio de
+  API-Sports no depende del número de ligas (**a revisar con el plan vigente**). De la v1
+  hay 151 predicciones de Ligue 1 archivadas en `archivo_v1.predicciones_ligue1`,
+  recuperables. `/quiniela-ligue-1` hoy redirige a la portada.
+- Falta por liga: el alta en `ligas` y `packages/ingesta/src/ligas.ts`, los colores y el
+  patrón de cada equipo, las ediciones de Último en pie, una fuente de noticias, su página
+  pública y **medir qué cobertura real da el proveedor** (la Liga MX, por ejemplo, no trae
+  bajas). El cupo diario se reparte entre más ligas.
+- **Por decidir: cuáles son las cinco.** No están nombradas en ningún documento.
+
+**Compilación:** ninguna de las tres.
+
+### 8. Minijuegos, en el lugar de Pronos
+
+**Qué es.** Juegos cortos dentro de la app. **Braulio decidió el 4 de diciembre de 2026 que
+van en el lugar que hoy ocupa Pronos.** La etapa 1 los tenía en la fase 2 y la etapa 2
+reservó el nombre `minijuegos_partidas`, sin crear.
+
+**Lo que esa decisión mueve, y hay que resolver antes de dibujar nada:**
+- **A dónde va Pronos.** La pestaña de hoy tiene tres cosas: el duelo de la temporada, la
+  jornada partido a partido con su razón, y los retos con las Chispas. Opciones para el
+  artefacto: Pronos como una sección dentro de la pestaña nueva; el duelo en Yo (ya hay un
+  número ahí) y la jornada dentro de cada liga; o los retos se quedan y Pronos pasa a ser un
+  rival más dentro de los minijuegos.
+- **La barra.** Hoy: En vivo, Grupos, el 23, Pronos y Yo, con su icono y su texto en
+  `textos` (`nav.pronos`) y en el riel de escritorio. Cambia el nombre, el icono y la ruta.
+- **Lo que apunta a Pronos:** el aviso que al tocarlo abre Pronos, los retos, la portada del
+  sitio y los textos de la ficha de las tiendas, que hoy lo presentan como una de las
+  secciones. Si cambia antes de publicar la 2.0.0, la descripción y las capturas cambian con él.
+- Pronos **sigue existiendo como jugador** en tablas, grupos y podios: eso no depende de la
+  pestaña.
+
+**Qué falta, además.**
+- **Cuáles son los minijuegos.** No hay ninguno definido. Para el artefacto: trivia de la
+  jornada, adivinar el marcador de un partido histórico, mayor o menor con estadísticas
+  reales, penales contra Pronos.
+- Si pagan Chispas, cuánto y con qué tope diario: una fuente nueva de Chispas mueve la
+  economía de la tienda y del pozo, y la señal de abuso del panel.
+- Base: partidas, puntajes y la llave que impide cobrar dos veces. **El resultado lo decide
+  el servidor**, no el teléfono.
+- De dónde salen las preguntas y los datos, y quién los revisa.
+- Legal: sin azar con premio. Un juego de habilidad que paga Chispas sin valor se queda
+  dentro de lo que ya dicen los términos; cualquier cosa con suerte se revisa antes.
+
+**Compilación:** depende de los juegos; con lo que ya hay instalado (Reanimated, gestos,
+SVG y hápticos), no.
+
+**Por decidir, lo primero:** si esto entra antes o después del lanzamiento. Si es antes,
+cambia la ficha de la tienda que se está preparando.
 
 ## Decidido que no
 
 - **Chat entre usuarios** (4 de diciembre de 2026).
-- **Vender Chispas** (4 de diciembre de 2026).
+- **Vender Chispas** (4 de diciembre de 2026). Coin es otra moneda y sigue en el plan.
 - Ranking por estado.
 - Escudos y logotipos, tampoco en En vivo.
 - La línea del mercado a la vista.

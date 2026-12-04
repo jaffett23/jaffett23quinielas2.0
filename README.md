@@ -1,40 +1,59 @@
 # Jaffett23 · v2
 
-Quinielas deportivas contra tu país, tus grupos y una IA. App para iOS, Android y web.
+Quinielas deportivas contra tu país, tus amigos, tus grupos y Pronos. Una app para iOS,
+Android y web, un sitio con el panel y las tareas programadas, y una base de Supabase.
+Sin costo, sin apuestas y sin premios.
+
+## Por dónde empezar
+
+| Documento | Qué responde |
+|---|---|
+| [`CLAUDE.md`](./CLAUDE.md) | Qué es el proyecto, cómo se trabaja, el stack, los comandos, las reglas del negocio, las convenciones, el mapa y lo que nunca se hace |
+| [`docs/ARQUITECTURA.md`](./docs/ARQUITECTURA.md) | Las piezas, la base y sus funciones, la ingesta, el sitio, el panel, las variables y los despliegues |
+| [`docs/DISENO.md`](./docs/DISENO.md) | Los valores y las reglas visuales ya decididas |
+| [`docs/ESTADO.md`](./docs/ESTADO.md) | Qué está hecho, qué falta, qué sigue abierto y lo que viene después del lanzamiento |
+| [`docs/TRAMPAS.md`](./docs/TRAMPAS.md) | Errores ya cometidos aquí, para no repetirlos |
+| `docs/etapa-1` a `etapa-5` | Los artefactos numerados y las decisiones de cada etapa, con su fecha |
+
+Si algo de este archivo contradice a `CLAUDE.md`, manda `CLAUDE.md`.
 
 ## Estructura
 
 ```
-apps/movil        la app de Expo: iOS, Android y la versión web de la app
-apps/sitio        Next.js: landing, páginas por liga, legales, panel y crons
-packages/reglas   puntuación, tablas y Último en pie · puro y con pruebas
-packages/datos    cliente de Supabase y tipos de la base
-supabase/         migraciones de la base de la v2
-docs/             decisiones por etapa
+apps/movil        la app de Expo: iOS, Android y la web que se sirve en /app
+apps/sitio        Next.js: portada, páginas por liga, legales, panel y la tarea programada
+packages/reglas   las reglas puras, con pruebas
+packages/ingesta  de los proveedores a la base
+packages/datos    el cliente de Supabase y los tipos
+packages/legal    términos, privacidad y reglas, en español e inglés
+supabase/         migraciones, la función del filtro de imágenes y el relevo de la v1
+scripts/          utilidades · marca/ lo que se sube a las tiendas
 ```
 
-## Comandos
+## Para arrancar
+
+Hace falta Node 22.18 o más.
 
 ```bash
-npm install          # una vez, en la raíz
-npm test             # las pruebas de las reglas
-npm run web          # la app en el navegador
-npm run movil        # la app para el teléfono (app de desarrollo)
-npm run sitio        # el sitio
-npm run tipos        # comprobar tipos en todo el repositorio
+npm install
 ```
 
-## Reglas del proyecto
+```bash
+npm test
+```
 
-- **Postgres decide, la app pregunta.** Cierres, puntos, vidas y monedas se validan en
-  la base. La app no escribe ninguno directo.
-- **La llave secreta de Supabase no sale del servidor.** La app solo lleva la publicable.
-- **Una regla que se puede equivocar va en `packages/reglas`, con su prueba.**
-- **Las decisiones viven en `docs/`**, con la fecha en que se validaron.
-- Archivos, variables y comentarios en español.
+```bash
+npm run web
+```
 
-## Base de datos
+```bash
+npm run sitio
+```
 
-Proyecto de Supabase `jaffett23-v2`. Las migraciones de `supabase/migrations/` se aplican
-en orden. La base de la v1 (`quinielas.jaffett23`) sigue en producción y no se toca
-hasta el relevo.
+El resto de los comandos, incluido cómo se publica una actualización, está en `CLAUDE.md`.
+
+## Tres reglas que no se rompen
+
+- **Postgres decide, la app pregunta.** Cierres, puntos, vidas y monedas se validan en la base.
+- **La llave secreta de Supabase no sale del servidor.**
+- **La base de la v1 no se escribe.** Sigue en producción hasta el relevo.
