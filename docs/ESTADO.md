@@ -99,7 +99,7 @@ revisa con cuidado contra los dos paquetes.
    - Confirmar que las noticias de la Serie A aparecen en la app (la fuente entró en la 042).
    - El cuestionario de edad y de contenido de Google Play para la v2.
    - Pedir producción en Google Play: Braulio decidió esperar más días.
-2. **La lista del día del cambio de dominio**: apuntar `jaffett23.com` a la v2, quitar
+2. **La lista del día del cambio de dominio** (escrita el 4 de diciembre en `docs/etapa-5/38-cambio-de-dominio.md`; faltan sus pendientes de la sección A): apuntar `jaffett23.com` a la v2, quitar
    `noindex`, las redirecciones de Supabase para el dominio final, quitar `exp://**` y las
    direcciones de Expo Go, los archivos de asociación de las apps si se usan enlaces
    universales, y el orden exacto con la migración.
