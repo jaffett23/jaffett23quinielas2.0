@@ -93,7 +93,8 @@ function Fila({ a, alTocar }: { a: Aviso; alTocar: () => void }) {
   );
 }
 
-export function Campana() {
+/** `enRiel`: en la pantalla grande es un renglón del riel —icono, «Avisos» y la cuenta— y no un botón suelto. */
+export function Campana({ enRiel = false }: { enRiel?: boolean } = {}) {
   const router = useRouter();
   const [abierta, setAbierta] = useState(false);
   const sinLeer = usePendientesSociales().data?.avisos ?? 0;
@@ -102,12 +103,13 @@ export function Campana() {
   const tocar = (a: Aviso) => { if (!a.leido) leer.mutate([a.id]); setAbierta(false); irA(router, a.destino); };
   return (
     <>
-      <Pressable onPress={() => setAbierta(true)} style={e.campana} hitSlop={6} accessibilityRole="button" accessibilityLabel={sinLeer ? `${t.avisos.titulo}: ${sinLeer} ${t.avisos.sinLeer}` : t.avisos.titulo} testID="campana">
+      <Pressable onPress={() => setAbierta(true)} style={enRiel ? e.rielFila : e.campana} hitSlop={6} accessibilityRole="button" accessibilityLabel={sinLeer ? `${t.avisos.titulo}: ${sinLeer} ${t.avisos.sinLeer}` : t.avisos.titulo} testID="campana">
         <Svg width={22} height={22} viewBox="0 0 24 24" fill="none">
           <Path d="M6 16.5V11a6 6 0 1112 0v5.5l1.6 1.7H4.4L6 16.5z" stroke={color.tinta} strokeWidth={1.8} strokeLinejoin="round" />
           <Path d="M10 20.3a2.1 2.1 0 004 0" stroke={color.tinta} strokeWidth={1.8} strokeLinecap="round" />
         </Svg>
-        {sinLeer > 0 ? <View style={e.globo}><Text style={e.globoTexto}>{sinLeer > 9 ? "9+" : sinLeer}</Text></View> : null}
+        {enRiel ? <Text style={e.rielTexto}>{t.avisos.titulo}</Text> : null}
+        {sinLeer > 0 ? <View style={enRiel ? e.globoRiel : e.globo}><Text style={e.globoTexto}>{sinLeer > 9 ? "9+" : sinLeer}</Text></View> : null}
       </Pressable>
       <Hoja visible={abierta} alCerrar={() => setAbierta(false)} testID="hoja-bandeja">
         <View style={e.cabeza}>
@@ -178,6 +180,9 @@ const e = StyleSheet.create({
   enlace: { fontFamily: fuente.textoFuerte, fontSize: 12.5, color: color.magentaTinta },
   aviso: { flexDirection: "row", gap: 10, padding: 12, borderRadius: 14, backgroundColor: color.velo },
   avisoNuevo: { backgroundColor: "#FDEAF4" },
+  rielFila: { flexDirection: "row", alignItems: "center", gap: 13, height: 46, paddingHorizontal: 13, borderRadius: 14 },
+  rielTexto: { flex: 1, fontFamily: fuente.textoFuerte, fontSize: 15, color: color.tinta2 },
+  globoRiel: { minWidth: 20, height: 20, paddingHorizontal: 6, borderRadius: 10, backgroundColor: color.magenta, alignItems: "center", justifyContent: "center" },
   sinLeer: { width: 8, height: 8, borderRadius: 4, backgroundColor: color.magenta, marginTop: 6 },
   leido: { width: 8 },
   medio: { flex: 1, minWidth: 0, gap: 2 },

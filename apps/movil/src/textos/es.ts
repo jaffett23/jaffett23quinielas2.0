@@ -313,6 +313,7 @@ export const es = {
     abrirAjustes: "Abrir ajustes del teléfono", falloAlta: "Diste permiso, pero este teléfono no se pudo dar de alta para los avisos. Mientras, llegan a la campana de Inicio. El motivo:", reintentar: "Intentar de nuevo", soloApp: "Las notificaciones llegan a la app instalada en el teléfono. Aquí los avisos se ven en la campana de Home.",
   },
   nav: { vivo: "En vivo", grupos: "Grupos", home: "Inicio", pronos: "Pronos", yo: "Yo" },
+  web: { llevala: "Llévala contigo", llevalaNota: "Avisos antes del cierre, solo en la app.", appStore: "App Store", googlePlay: "Google Play" },
   aviso: {
     correoInvalido: "Escribe un correo válido.",
     contrasenaCorta: "La contraseña necesita al menos 8 caracteres.",

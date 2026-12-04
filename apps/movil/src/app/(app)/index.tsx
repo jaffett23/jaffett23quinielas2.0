@@ -27,6 +27,7 @@ import { Luces } from "@/ui/Luces";
 import { useFuncion } from "@/ui/funciones";
 import { useAhora } from "@/ui/reloj";
 import { Vidrio } from "@/ui/Vidrio";
+import { useEscritorio } from "@/ui/pantalla";
 import { useJalar } from "@/ui/recarga";
 
 const MEDIA_HORA = 30 * 60_000;
@@ -38,6 +39,8 @@ export default function Home() {
   const router = useRouter();
   const margen = useSafeAreaInsets();
   const quieto = useReducedMotion();
+  // En la pantalla grande la campana vive en el riel (ui/BarraLateral).
+  const escritorio = useEscritorio();
   const ahora = useAhora();
   const [juego, setJuego] = useState<Juego>("quiniela");
   const uepAbierto = useFuncion("ultimo_en_pie").activa;
@@ -65,7 +68,7 @@ export default function Home() {
         showsVerticalScrollIndicator={false}
       >
         <View style={e.columna}>
-          <View style={e.arriba}><Campana /></View>
+          {escritorio ? null : <View style={e.arriba}><Campana /></View>}
           <AvisoSuspension y={yo.data} />
           <SelectorJuego
             valor={juego}

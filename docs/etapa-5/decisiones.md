@@ -287,5 +287,12 @@ En la NFL no hay teclas de más y menos: el marcador se escribe.
   se redirige: ahí aterriza el regreso de Google y de Apple.
 - **El regreso de Google y Apple en la web es `<origen>/app/`**, y esa dirección tiene que estar en
   la lista de redirecciones permitidas de Supabase Auth.
-- **Todavía no se anuncia**: `APP_WEB.lista` sigue en `false` hasta elegir la forma de escritorio
-  (`docs/etapa-5/37-app-web-escritorio.html`).
+- **En pantalla grande, la variante B: barra lateral** (elegida por Braulio el 4 de diciembre de 2026,
+  `docs/etapa-5/37-app-web-escritorio.html`). Solo en la web y desde 900 de ancho (`ui/pantalla.ts`):
+  la barra de abajo se vuelve un riel a la izquierda (`ui/BarraLateral.tsx`) con la marca, las cinco
+  secciones escritas —Inicio primero—, los avisos y la tarjeta «Llévala contigo» con las dos tiendas.
+  Las pantallas no cambian: siguen en su columna de 520. La campana de Inicio se quita ahí porque
+  ya está en el riel. Por debajo de 900, la app es la del teléfono.
+- **La app web invita a descargar la app** (decidido el mismo día): la tarjeta del riel.
+- **Ya se anuncia**: `APP_WEB.lista` está en `true`, así que la portada enseña «Entrar» y «Jugar en
+  la web».

@@ -18,8 +18,10 @@ type BottomTabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>["tab
 
 const ORDEN = ["vivo", "grupos", "index", "pronos", "yo"] as const;
 type Ruta = (typeof ORDEN)[number];
+export type RutaPestana = Ruta;
 
-function Icono({ ruta, activo }: { ruta: Ruta; activo: boolean }) {
+/** El dibujo de cada pestaña; lo comparte el riel de la pantalla grande (BarraLateral). */
+export function IconoPestana({ ruta, activo }: { ruta: Ruta; activo: boolean }) {
   const tinta = activo ? color.azul : color.tinta2;
   const acento = activo ? color.azul : color.magenta;
   const tenue = { fill: tinta, opacity: 0.2 };
@@ -102,7 +104,7 @@ export function BarraInferior({ state, navigateToTab }: BottomTabBarProps) {
             </Pressable>
           ) : (
             <Pressable key={ruta} style={e.pestana} onPress={() => ir(ruta)} accessibilityRole="tab" accessibilityState={{ selected: activa === ruta }} testID={`tab-${ruta}`}>
-              <Icono ruta={ruta} activo={activa === ruta} />
+              <IconoPestana ruta={ruta} activo={activa === ruta} />
               {(cuenta[ruta] ?? 0) > 0 ? <View style={e.globo} testID={`pendientes-${ruta}`}><Text style={e.globoTexto}>{cuenta[ruta]}</Text></View> : null}
               <Text style={[e.rotulo, activa === ruta && e.rotuloActivo]}>{ROTULO[ruta]}</Text>
             </Pressable>

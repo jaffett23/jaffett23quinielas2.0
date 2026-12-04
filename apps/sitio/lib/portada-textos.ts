@@ -14,7 +14,7 @@ export const TIENDAS = {
  * La app web vive en este mismo dominio, en /app. Mientras no exista, la portada no la ofrece:
  * un botón que no lleva a nada es peor que ninguno. Se enciende aquí y solo aquí.
  */
-export const APP_WEB = { ruta: "/app", lista: false } as const;
+export const APP_WEB = { ruta: "/app", lista: true } as const;
 
 export const PORTADA = {
   meta: {

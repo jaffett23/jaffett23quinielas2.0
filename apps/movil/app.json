@@ -31,6 +31,7 @@
       "googleServicesFile": "./google-services.json"
     },
     "web": {
+      "lang": "es",
       "output": "single",
       "bundler": "metro"
     },

@@ -1,4 +1,5 @@
-/** Las cinco pestañas. Solo entra quien tiene sesión y perfil. */
+/** Las cinco pestañas. Solo entra quien tiene sesión y perfil. En la pantalla grande de la web
+ *  la barra de abajo se vuelve un riel a la izquierda (ui/pantalla.ts). */
 import { Redirect, Tabs } from "expo-router";
 import { View } from "react-native";
 import { AvisosProvider } from "@/avisos/Avisos";
@@ -7,11 +8,14 @@ import { useSesion } from "@/sesion/Sesion";
 import { TerminosNuevos } from "@/sesion/TerminosNuevos";
 import { color } from "@/tema";
 import { BarraInferior } from "@/ui/BarraInferior";
+import { BarraLateral } from "@/ui/BarraLateral";
+import { useEscritorio } from "@/ui/pantalla";
 
 export const unstable_settings = { initialRouteName: "index" };
 
 export default function Pestanas() {
   const { estado } = useSesion();
+  const escritorio = useEscritorio();
   if (estado === "cargando") return <View style={{ flex: 1, backgroundColor: color.fondo }} />;
   if (estado === "sin_sesion") return <Redirect href="/acceso" />;
   if (estado === "sin_perfil") return <Redirect href="/completar" />;
@@ -20,8 +24,8 @@ export default function Pestanas() {
     <AvisosProvider>
     <PersonaProvider>
     <Tabs
-      tabBar={(props) => <BarraInferior {...props} />}
-      screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: color.fondo } }}
+      tabBar={(props) => (escritorio ? <BarraLateral {...props} /> : <BarraInferior {...props} />)}
+      screenOptions={{ headerShown: false, tabBarPosition: escritorio ? "left" : "bottom", sceneStyle: { backgroundColor: color.fondo } }}
     >
       <Tabs.Screen name="vivo" />
       <Tabs.Screen name="grupos" />

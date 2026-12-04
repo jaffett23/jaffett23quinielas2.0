@@ -314,6 +314,7 @@ export const en: Textos = {
     abrirAjustes: "Open phone settings", falloAlta: "You allowed them, but this phone couldn’t be registered for notifications. Meanwhile they arrive in the bell on Home. The reason:", reintentar: "Try again", soloApp: "Notifications arrive in the app installed on your phone. Here you see them in the bell on Home.",
   },
   nav: { vivo: "Live", grupos: "Groups", home: "Home", pronos: "Pronos", yo: "Me" },
+  web: { llevala: "Take it with you", llevalaNota: "Alerts before the deadline, only in the app.", appStore: "App Store", googlePlay: "Google Play" },
   aviso: {
     correoInvalido: "Enter a valid email.",
     contrasenaCorta: "The password needs at least 8 characters.",
