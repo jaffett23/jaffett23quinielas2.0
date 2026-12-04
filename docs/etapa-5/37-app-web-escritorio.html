@@ -1,0 +1,196 @@
+<title>App web en escritorio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Layout: un conmutador de tres variantes; cada una es la portada completa dentro de una
+   «ventana» (cabecera, primera pantalla, secciones y pie). Abajo, qué comparten y las preguntas.
+   Un solo tema a propósito: el producto es Light Mode sobre blanco puro (docs/etapa-3/decisiones.md). */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78;
+  --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --fondo: #FFFFFF; --azul: #1F86EA; --hielo: #5CB0FF;
+  --lima: #D8FF5E; --lima-tinta: #24330A; --verde: #18A058;
+  --linea: rgba(20, 10, 40, .10); --velo: rgba(20, 10, 40, .06);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vidrio: linear-gradient(140deg, rgba(255,255,255,.86), rgba(255,255,255,.56));
+  --vidrio-sombra: 0 14px 34px -16px rgba(40,20,70,.26), 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 .5px rgba(20,10,40,.08);
+  --luz: radial-gradient(60% 50% at 8% 0%, rgba(239,48,147,.16), transparent 70%), radial-gradient(55% 55% at 100% 30%, rgba(92,176,255,.24), transparent 70%);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--fondo); }
+body { color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pagina { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 800; letter-spacing: -.03em; line-height: 1.04; margin: 0; text-wrap: balance; }
+.pagina > h1 { font-size: clamp(30px, 5vw, 46px); margin-bottom: 14px; }
+.pagina > h1 b { color: var(--magenta); }
+.entrada { color: var(--tinta-2); max-width: 66ch; margin: 0 0 22px; }
+
+/* conmutador */
+.pestanas { display: flex; gap: 4px; padding: 4px; margin: 0 0 18px; border-radius: 99px; background: rgba(240,238,246,.92); backdrop-filter: blur(10px); width: fit-content; max-width: 100%; }
+.pestanas button { padding: 9px 16px; border-radius: 99px; font-weight: 700; font-size: 14px; color: var(--tinta-2); white-space: nowrap; }
+.pestanas button[aria-selected="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px -3px rgba(20,10,40,.3); }
+.resumen { color: var(--tinta-2); margin: 0 0 14px; max-width: 70ch; min-height: 3em; }
+.resumen b { color: var(--tinta); }
+
+/* la ventana que contiene cada portada */
+.ventana { border-radius: 26px; overflow: hidden; box-shadow: 0 30px 70px -40px rgba(40,20,70,.45), 0 0 0 1px var(--linea); background: var(--fondo); }
+.portada { background: var(--luz), var(--fondo); }
+.dentro { max-width: 1040px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); }
+
+/* piezas compartidas */
+.cab { display: flex; align-items: center; gap: 18px; padding-block: 18px; }
+.marca { display: flex; align-items: center; gap: 9px; font-family: var(--titulo); font-weight: 800; font-size: 19px; letter-spacing: -.02em; }
+.bola { width: 34px; aspect-ratio: 1; border-radius: 50%; background: var(--magenta); display: grid; place-items: center; box-shadow: 0 6px 16px -6px var(--magenta); flex: none; }
+.bola svg { width: 62%; fill: #fff; }
+.cab nav { margin-left: auto; display: flex; gap: 20px; font-weight: 600; font-size: 14px; color: var(--tinta-2); }
+.cab .entrar { padding: 8px 16px; border-radius: 14px; background: var(--tinta); color: #fff; font-weight: 700; font-size: 14px; }
+@media (max-width: 700px) { .cab nav { display: none; } .cab .entrar { margin-left: auto; } }
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0 22px; border-radius: 14px; font-weight: 700; font-size: 16px; }
+.boton.rosa { background: var(--magenta); color: #fff; box-shadow: 0 10px 24px -10px var(--magenta); }
+.boton.tinta { background: var(--tinta); color: #fff; }
+.boton.vidrio { background: var(--vidrio); box-shadow: var(--vidrio-sombra); }
+.boton small { display: block; font-size: 10.5px; font-weight: 500; opacity: .75; line-height: 1; }
+.boton span { text-align: left; line-height: 1.1; }
+.botones { display: flex; flex-wrap: wrap; gap: 10px; }
+.sello { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-weight: 700; font-size: 12.5px; }
+.fino { font-size: 13px; color: var(--tinta-2); }
+.vidrio { background: var(--vidrio); box-shadow: var(--vidrio-sombra); border-radius: 24px; backdrop-filter: blur(14px); }
+.ligas { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.ligas li { display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 99px; background: var(--vidrio); box-shadow: var(--vidrio-sombra); font-weight: 700; font-size: 14px; }
+.ligas i { width: 26px; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--magenta) calc(var(--v) * 1%), var(--hielo) 0); -webkit-mask: radial-gradient(circle, transparent 52%, #000 54%); mask: radial-gradient(circle, transparent 52%, #000 54%); }
+.seccion { padding-block: clamp(36px, 6vw, 64px); }
+.seccion > h2, .seccion .dentro > h2 { font-size: clamp(26px, 4vw, 38px); margin-bottom: 8px; }
+.seccion .baja { color: var(--tinta-2); max-width: 58ch; margin: 0 0 22px; }
+.rejilla { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.juego { padding: 20px; display: grid; gap: 8px; align-content: start; }
+.juego h3 { font-size: 21px; }
+.juego p { margin: 0; color: var(--tinta-2); }
+.juego .icono { width: 44px; aspect-ratio: 1; border-radius: 14px; display: grid; place-items: center; font-family: var(--titulo); font-weight: 800; font-size: 18px; }
+.pie { border-top: 1px solid var(--linea); padding-block: 22px 28px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--tinta-2); }
+.pie b { color: var(--tinta); margin-right: auto; }
+.camisa { width: 30px; height: 30px; flex: none; border-radius: 9px 9px 7px 7px; background: linear-gradient(90deg, var(--c1) 0 33%, var(--c2) 33% 66%, var(--c1) 66%); box-shadow: 0 0 0 1px rgba(0,0,0,.12) inset; }
+.blob { width: var(--t, 30px); aspect-ratio: 1; flex: none; border-radius: 46% 54% 52% 48% / 55% 48% 52% 45%; background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.85) 0 9%, transparent 10%), var(--c, var(--hielo)); box-shadow: 0 0 0 1.5px var(--tinta) inset; position: relative; }
+.blob::after { content: ""; position: absolute; left: 30%; right: 30%; top: 48%; height: 12%; background: radial-gradient(circle, var(--tinta) 55%, transparent 60%) left / 30% 100% no-repeat, radial-gradient(circle, var(--tinta) 55%, transparent 60%) right / 30% 100% no-repeat; }
+.robot { width: var(--t, 30px); aspect-ratio: 1; flex: none; border-radius: 30%; background: var(--lima); box-shadow: 0 0 0 1.5px var(--tinta) inset; position: relative; }
+.robot::after { content: ""; position: absolute; left: 24%; right: 24%; top: 44%; height: 16%; background: radial-gradient(circle, var(--tinta) 55%, transparent 60%) left / 30% 100% no-repeat, radial-gradient(circle, var(--tinta) 55%, transparent 60%) right / 30% 100% no-repeat; }
+
+/* ---------- la app en pantalla grande ---------- */
+.rueda { overflow-x: auto; border-radius: 18px; box-shadow: 0 30px 70px -40px rgba(40,20,70,.45), 0 0 0 1px var(--linea); }
+.navegador { min-width: 980px; background: var(--fondo); }
+.nv-barra { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: #F1EFF5; border-bottom: 1px solid var(--linea); }
+.nv-barra i { width: 11px; height: 11px; border-radius: 50%; background: #D3CFDD; }
+.nv-barra span { margin-left: 14px; flex: 1; max-width: 420px; padding: 5px 14px; border-radius: 99px; background: #fff; font-size: 12.5px; color: var(--tinta-2); }
+.nv-pagina { position: relative; height: 716px; overflow: hidden; background: var(--luz), var(--fondo); }
+.selector { display: flex; padding: 4px; border-radius: 99px; background: var(--vidrio); box-shadow: var(--vidrio-sombra); font-weight: 700; font-size: 13.5px; }
+.selector span { flex: 1; text-align: center; padding: 9px 6px; border-radius: 99px; color: var(--tinta-3); white-space: nowrap; }
+.selector .on { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px -3px rgba(20,10,40,.3); }
+.liga { display: flex; align-items: center; gap: 14px; padding: 8px 16px; border-radius: 22px; }
+.liga .lt { grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; } .liga .lt b { grid-column: 1 / -1; }
+.liga.elegida { box-shadow: var(--vidrio-sombra), 0 0 0 2px var(--magenta); }
+.anillo { width: 50px; aspect-ratio: 1; border-radius: 50%; flex: none; display: grid; place-items: center; background: radial-gradient(circle, #fff 59%, transparent 60%), conic-gradient(var(--magenta) calc(var(--v) * 1%), rgba(20,10,40,.08) 0); }
+.anillo b { font-size: 12px; font-weight: 700; }
+.lt { flex: 1; min-width: 0; display: grid; gap: 2px; justify-items: start; }
+.lt b { font-family: var(--titulo); font-size: 17px; letter-spacing: -.02em; }
+.lt span { font-size: 13px; color: var(--tinta-2); }
+.cierra { padding: 3px 9px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta) !important; font-size: 11.5px !important; font-weight: 700; white-space: nowrap; }
+.lp { text-align: right; } .lp b { display: block; font-family: var(--titulo); font-size: 22px; line-height: 1; } .lp span { font-size: 12px; color: var(--tinta-2); }
+.agregar { border: 1.5px dashed var(--tinta-3); border-radius: 22px; padding: 14px; text-align: center; color: var(--tinta-2); font-weight: 600; font-size: 14px; }
+.camp { position: relative; width: 26px; height: 26px; display: inline-grid; } .camp svg { width: 100%; }
+.camp em, .avis em { font-style: normal; background: var(--magenta); color: #fff; font-size: 10.5px; font-weight: 700; min-width: 17px; height: 17px; border-radius: 99px; display: grid; place-items: center; }
+.camp em { position: absolute; top: -6px; right: -7px; }
+/* A */
+.a-col { width: 440px; margin: 0 auto; padding-top: 12px; display: grid; gap: 8px; }
+.a-col .arriba { display: flex; justify-content: flex-end; }
+.barra-inf { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: 440px; display: flex; justify-content: space-around; align-items: flex-end; padding: 8px 10px; border-radius: 26px; }
+.bi { display: grid; justify-items: center; gap: 3px; color: var(--tinta-2); font-weight: 600; } .bi svg { width: 22px; height: 22px; } .bi small { font-size: 11px; }
+.bi.centro .bola { width: 54px; margin-top: -26px; } .bi.centro small { color: var(--azul); }
+/* B */
+.b-marco { display: grid; grid-template-columns: 236px 1fr; grid-template-rows: 100%; height: 100%; }
+.lateral { padding: 20px 16px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid var(--linea); background: rgba(255,255,255,.5); }
+.lateral .marca { margin-bottom: 18px; } .lateral nav { display: grid; gap: 4px; }
+.li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; font-weight: 600; color: var(--tinta-2); font-size: 15px; }
+.li svg { width: 22px; height: 22px; flex: none; } .li.on { background: #fff; color: var(--tinta); box-shadow: var(--vidrio-sombra); font-weight: 700; }
+.mini23 .bola { width: 22px; box-shadow: none; } .mini23 { display: grid; }
+.li.avis { margin-top: 10px; } .li.avis em { margin-left: auto; }
+.descarga { margin-top: auto; padding: 14px; border-radius: 18px; display: grid; gap: 3px; } .descarga b { font-family: var(--titulo); } .descarga span { font-size: 12.5px; color: var(--tinta-2); }
+.b-col { width: 520px; margin: 0 auto; padding-top: 22px; display: grid; gap: 9px; align-content: start; }
+/* C */
+.c-cab { display: flex; align-items: center; gap: 20px; padding: 12px 26px; border-bottom: 1px solid var(--linea); background: rgba(255,255,255,.6); }
+.c-cab nav { display: flex; gap: 4px; margin-right: auto; margin-left: 10px; font-weight: 600; font-size: 14.5px; color: var(--tinta-2); }
+.c-cab nav span { padding: 8px 14px; border-radius: 99px; } .c-cab nav .on { background: var(--tinta); color: #fff; }
+.c-marco { display: grid; grid-template-columns: 400px 1fr; gap: 22px; padding: 20px 26px; }
+.c-izq { display: grid; gap: 9px; align-content: start; } .c-izq .liga { padding: 10px 14px; } .c-izq .anillo { width: 44px; }
+.c-der { border-radius: 26px; background: rgba(255,255,255,.55); box-shadow: var(--vidrio-sombra); padding: 20px; display: grid; gap: 12px; align-content: start; }
+.det-cab { display: flex; justify-content: space-between; align-items: center; } .det-cab h3 { font-size: 26px; } .det-cab span { font-size: 13.5px; color: var(--tinta-2); }
+.parts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.part { padding: 12px 14px; border-radius: 20px; display: grid; gap: 8px; }
+.pe { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 14.5px; } .pe span:nth-child(2) { flex: 1; }
+.caja { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; font-family: var(--titulo); font-weight: 800; font-size: 20px; background: #fff; box-shadow: 0 0 0 1.5px var(--tinta) inset; }
+.caja.vacia { box-shadow: none; border: 1.5px dashed var(--tinta-3); color: var(--tinta-3); }
+.desliza { display: none; font-size: 12.5px; color: var(--tinta-2); margin: 8px 0 0; }
+@media (max-width: 1040px) { .desliza { display: block; } }
+.tabla-c { width: 100%; border-collapse: collapse; font-size: 14px; } .tabla-c th, .tabla-c td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; } .tabla-c th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-2); }
+.ancha { grid-column: 1 / -1; } .ancha .sc { overflow-x: auto; }
+/* cierre */
+.cierre { margin-top: 44px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.cierre section { padding: 20px 22px; border-radius: 22px; background: var(--velo); }
+.cierre h2 { font-size: 21px; margin-bottom: 10px; }
+.cierre ul, .cierre ol { margin: 0; padding-left: 20px; display: grid; gap: 7px; color: var(--tinta-2); }
+.cierre li b { color: var(--tinta); }
+.pestanas { overflow-x: auto; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="v23" viewBox="39 -677 1090 691"><path d="M569 0L41 0L41-160L304-325Q320-335 337-348Q354-361 368.5-378Q383-395 392-415.5Q401-436 401-461Q401-487 389.5-505Q378-523 356.5-532.5Q335-542 304-542Q269-542 247.5-531Q226-520 214.5-500.5Q203-481 199-456Q195-431 195-404L40-437Q38-512 70-565.5Q102-619 162.5-648Q223-677 307-677Q381-677 438.5-654Q496-631 528.5-585.5Q561-540 561-472Q561-422 544-381.5Q527-341 500-310Q473-279 440.5-255.5Q408-232 378-215L231-133L231-124L569-130M847 14Q780 14 730.5 1Q681-12 648-36.5Q615-61 596.5-97Q578-133 573-178L718-224Q720-197 729.5-175.5Q739-154 756-139Q773-124 797-116.5Q821-109 851-109Q886-109 912.5-119.5Q939-130 953.5-151.5Q968-173 968-205Q968-245 939.5-271.5Q911-298 852-308Q793-318 702-308L702-397L921-526L921-535L608-532L608-661L1084-661L1084-514L878-385L878-375Q973-382 1027.5-358Q1082-334 1105.5-291Q1129-248 1129-199Q1129-133 1098.5-85.5Q1068-38 1005.5-12Q943 14 847 14"/></symbol></svg>
+<div class="pagina">
+  <p class="etapa">Etapa 5 · Sitio público</p>
+  <h1>La app en <b>pantalla grande</b></h1>
+  <p class="entrada">La app web es la misma app del teléfono, abierta en jaffett23.com/app. Ya compila y arranca en el navegador. En un teléfono se ve igual que la app; lo que hay que decidir es qué hace con el espacio de una computadora. El ejemplo es Inicio, con las ligas ya ordenadas por cierre; los equipos son de ejemplo.</p>
+  <div class="pestanas" role="tablist" aria-label="Variante">
+    <button role="tab" id="p-a" aria-selected="true" aria-controls="v-a">A · La columna</button>
+    <button role="tab" id="p-b" aria-selected="false" aria-controls="v-b">B · Barra lateral</button>
+    <button role="tab" id="p-c" aria-selected="false" aria-controls="v-c">C · Dos columnas</button>
+  </div>
+  <p class="resumen" id="resumen"></p>
+  <div id="v-a" role="tabpanel" aria-labelledby="p-a"><div class="rueda"><div class="navegador"><div class="nv-barra"><i></i><i></i><i></i><span>jaffett23.com/app</span></div><div class="nv-pagina"><div class="a-col"><div class="arriba"><span class="camp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></svg><em>5</em></span></div><div class="selector"><span class="on">Quinielas</span><span>Último en pie</span><span class="off">Fantasy</span></div><div class="vidrio liga"><span class="anillo" style="--v:0"><b>0/10</b></span><div class="lt"><b>Serie A</b><span>Jornada 14</span><span class="cierra">Cierra en 18:50</span></div><div class="lp"><b>101</b><span>3.º</span></div></div><div class="vidrio liga"><span class="anillo" style="--v:40"><b>4/10</b></span><div class="lt"><b>LaLiga</b><span>Jornada 15</span><span class="cierra">Cierra en 19:05</span></div><div class="lp"><b>87</b><span>3.º</span></div></div><div class="vidrio liga"><span class="anillo" style="--v:0"><b>0/10</b></span><div class="lt"><b>Premier League</b><span>Jornada 14</span><span class="cierra">Cierra en 1 d 11:35</span></div><div class="lp"><b>77</b><span>3.º</span></div></div><div class="vidrio liga"><span class="anillo" style="--v:7"><b>1/14</b></span><div class="lt"><b>NFL</b><span>Semana 13</span><span class="cierra">Cierra en 2 d 17:05</span></div><div class="lp"><b>110</b><span>4.º</span></div></div><div class="vidrio liga"><span class="anillo" style="--v:0"><b>0/18</b></span><div class="lt"><b>Champions League</b><span>Jornada 6</span><span class="cierra">Cierra en 4 d</span></div><div class="lp"><b>64</b><span>3.º</span></div></div><div class="vidrio liga"><span class="anillo" style="--v:100"><b>4/4</b></span><div class="lt"><b>Liga MX</b><span>Semifinales</span></div><div class="lp"><b>107</b><span>2.º</span></div></div><div class="agregar">+ Agregar liga</div></div><div class="vidrio barra-inf"><span class="bi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg><small>En vivo</small></span><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 7h11M9 12h11M9 17h7"/><path d="M4 7h.01M4 12h.01M4 17h.01"/></svg><small>Grupos</small></span><span class="bi centro"><span class="bola"><svg><use href="#v23"/></svg></span><small>Inicio</small></span><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 8V4.5M9.5 13.5h.01M14.5 13.5h.01"/></svg><small>Pronos</small></span><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 10.5h.01M14.5 10.5h.01M9 14.5c1.8 1.6 4.2 1.6 6 0"/></svg><small>Yo</small></span></div></div></div></div></div>
+  <div id="v-b" role="tabpanel" aria-labelledby="p-b" hidden><div class="rueda"><div class="navegador"><div class="nv-barra"><i></i><i></i><i></i><span>jaffett23.com/app</span></div><div class="nv-pagina"><div class="b-marco"><aside class="lateral"><span class="marca"><span class="bola"><svg><use href="#v23"/></svg></span>Jaffett23</span><nav><span class="li on"><span class="mini23"><span class="bola"><svg><use href="#v23"/></svg></span></span>Inicio</span><span class="li"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>En vivo</span><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 7h11M9 12h11M9 17h7"/><path d="M4 7h.01M4 12h.01M4 17h.01"/></svg>Grupos</span><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 8V4.5M9.5 13.5h.01M14.5 13.5h.01"/></svg>Pronos</span><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 10.5h.01M14.5 10.5h.01M9 14.5c1.8 1.6 4.2 1.6 6 0"/></svg>Yo</span></nav><span class="li avis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></svg>Avisos<em>5</em></span><div class="vidrio descarga"><b>Llévala contigo</b><span>Avisos antes del cierre, solo en la app.</span></div></aside><div class="b-col"><div class="selector"><span class="on">Quinielas</span><span>Último en pie</span><span class="off">Fantasy</span></div><div class="vidrio liga"><span class="anillo" style="--v:0"><b>0/10</b></span><div class="lt"><b>Serie A</b><span>Jornada 14</span><span class="cierra">Cierra en 18:50</span></div><div class="lp"><b>101</b><span>3.º</span></div></div><div class="vidrio liga"><span class="anillo" style="--v:40"><b>4/10</b></span><div class="lt"><b>LaLiga</b><span>Jornada 15</span><span class="cierra">Cierra en 19:05</span></div><div class="lp"><b>87</b><span>3.º</span></div></div><div class="vidrio liga"><span class="anillo" style="--v:0"><b>0/10</b></span><div class="lt"><b>Premier League</b><span>Jornada 14</span><span class="cierra">Cierra en 1 d 11:35</span></div><div class="lp"><b>77</b><span>3.º</span></div></div><div class="vidrio liga"><span class="anillo" style="--v:7"><b>1/14</b></span><div class="lt"><b>NFL</b><span>Semana 13</span><span class="cierra">Cierra en 2 d 17:05</span></div><div class="lp"><b>110</b><span>4.º</span></div></div><div class="vidrio liga"><span class="anillo" style="--v:0"><b>0/18</b></span><div class="lt"><b>Champions League</b><span>Jornada 6</span><span class="cierra">Cierra en 4 d</span></div><div class="lp"><b>64</b><span>3.º</span></div></div><div class="vidrio liga"><span class="anillo" style="--v:100"><b>4/4</b></span><div class="lt"><b>Liga MX</b><span>Semifinales</span></div><div class="lp"><b>107</b><span>2.º</span></div></div><div class="agregar">+ Agregar liga</div></div></div></div></div></div></div>
+  <div id="v-c" role="tabpanel" aria-labelledby="p-c" hidden><div class="rueda"><div class="navegador"><div class="nv-barra"><i></i><i></i><i></i><span>jaffett23.com/app</span></div><div class="nv-pagina"><header class="c-cab"><span class="marca"><span class="bola"><svg><use href="#v23"/></svg></span>Jaffett23</span><nav><span class="on">Inicio</span><span>En vivo</span><span>Grupos</span><span>Pronos</span></nav><span class="camp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></svg><em>5</em></span><span class="blob" style="--c:#9FE3C1;--t:34px"></span></header><div class="c-marco"><div class="c-izq"><div class="selector"><span class="on">Quinielas</span><span>Último en pie</span><span class="off">Fantasy</span></div><div class="vidrio liga"><span class="anillo" style="--v:0"><b>0/10</b></span><div class="lt"><b>Serie A</b><span>Jornada 14</span><span class="cierra">Cierra en 18:50</span></div><div class="lp"><b>101</b><span>3.º</span></div></div><div class="vidrio liga elegida"><span class="anillo" style="--v:40"><b>4/10</b></span><div class="lt"><b>LaLiga</b><span>Jornada 15</span><span class="cierra">Cierra en 19:05</span></div><div class="lp"><b>87</b><span>3.º</span></div></div><div class="vidrio liga"><span class="anillo" style="--v:0"><b>0/10</b></span><div class="lt"><b>Premier League</b><span>Jornada 14</span><span class="cierra">Cierra en 1 d 11:35</span></div><div class="lp"><b>77</b><span>3.º</span></div></div><div class="vidrio liga"><span class="anillo" style="--v:7"><b>1/14</b></span><div class="lt"><b>NFL</b><span>Semana 13</span><span class="cierra">Cierra en 2 d 17:05</span></div><div class="lp"><b>110</b><span>4.º</span></div></div><div class="vidrio liga"><span class="anillo" style="--v:0"><b>0/18</b></span><div class="lt"><b>Champions League</b><span>Jornada 6</span><span class="cierra">Cierra en 4 d</span></div><div class="lp"><b>64</b><span>3.º</span></div></div><div class="vidrio liga"><span class="anillo" style="--v:100"><b>4/4</b></span><div class="lt"><b>Liga MX</b><span>Semifinales</span></div><div class="lp"><b>107</b><span>2.º</span></div></div><div class="agregar">+ Agregar liga</div></div><div class="c-der"><div class="det-cab"><div><h3>LaLiga</h3><span>Jornada 15 · 4 de 10 llenos</span></div><span class="cierra">Cierra en 19:05</span></div><div class="parts"><div class="vidrio part"><div class="pe"><span class="camisa" style="--c1:#0B3D91;--c2:#F5C400;width:24px;height:24px"></span><span>Locales</span><output class="caja">2</output></div><div class="pe"><span class="camisa" style="--c1:#C8102E;--c2:#FFFFFF;width:24px;height:24px"></span><span>Visitantes</span><output class="caja">1</output></div></div><div class="vidrio part"><div class="pe"><span class="camisa" style="--c1:#1B5E20;--c2:#FDD835;width:24px;height:24px"></span><span>Locales</span><output class="caja">1</output></div><div class="pe"><span class="camisa" style="--c1:#4A148C;--c2:#FFFFFF;width:24px;height:24px"></span><span>Visitantes</span><output class="caja">1</output></div></div><div class="vidrio part"><div class="pe"><span class="camisa" style="--c1:#E65100;--c2:#111111;width:24px;height:24px"></span><span>Locales</span><output class="caja vacia">·</output></div><div class="pe"><span class="camisa" style="--c1:#006064;--c2:#FFFFFF;width:24px;height:24px"></span><span>Visitantes</span><output class="caja vacia">·</output></div></div><div class="vidrio part"><div class="pe"><span class="camisa" style="--c1:#880E4F;--c2:#FFD54F;width:24px;height:24px"></span><span>Locales</span><output class="caja vacia">·</output></div><div class="pe"><span class="camisa" style="--c1:#1A237E;--c2:#FFFFFF;width:24px;height:24px"></span><span>Visitantes</span><output class="caja vacia">·</output></div></div></div><p class="fino">Y 6 partidos más.</p></div></div></div></div></div></div>
+  <p class="desliza">La ventana es de computadora: deslízala de lado para verla completa.</p>
+  <div class="cierre">
+    <section class="ancha"><h2>Qué cuesta cada una</h2><div class="sc"><table class="tabla-c">
+      <thead><tr><th></th><th>Qué cambia</th><th>Trabajo</th><th>Riesgo</th></tr></thead><tbody>
+      <tr><td><b>A · La columna</b></td><td>Nada: es lo que la app ya hace hoy en el navegador</td><td>El menor. Solo publicar y arreglar lo que falle en web</td><td>Bajo. Se ve como un teléfono en medio de la pantalla</td></tr>
+      <tr><td><b>B · Barra lateral</b></td><td>La barra de abajo pasa al lado, con nombre y avisos; el contenido sigue en una columna</td><td>Medio. Una pieza nueva de navegación; las pantallas no cambian</td><td>Bajo. Las pantallas son las mismas del teléfono</td></tr>
+      <tr><td><b>C · Dos columnas</b></td><td>Cabecera arriba; la lista a la izquierda y la liga elegida abierta a la derecha</td><td>El mayor. Cada sección necesita su versión de dos columnas</td><td>Medio. Son pantallas que solo existen en escritorio y hay que mantenerlas</td></tr>
+    </tbody></table></div></section>
+    <section><h2>Lo que las tres comparten</h2><ul>
+      <li><b>En un teléfono no cambia nada</b>: jaffett23.com/app manda a la tienda, como quedamos.</li>
+      <li><b>La misma cuenta y los mismos datos</b> que la app.</li>
+      <li><b>Sin notificaciones</b> en el navegador en esta primera versión: los avisos de cierre llegan por la app.</li>
+    </ul></section>
+    <section><h2>Lo que necesito que decidas</h2><ol>
+      <li><b>¿Cuál variante?</b> Mi recomendación es la B: usa el ancho sin duplicar pantallas, y deja la puerta abierta a la C más adelante.</li>
+      <li><b>¿La app web invita a descargar la app?</b> Por ejemplo, la tarjeta «Llévala contigo» de la B.</li>
+    </ol></section>
+  </div>
+</div>
+<script>
+const RES = {
+  a: "<b>A · La columna.</b> La app tal cual, centrada, con su barra abajo. Es lo que ya existe.",
+  b: "<b>B · Barra lateral.</b> La navegación se va a la izquierda, como en una app de escritorio, y el contenido se queda en una columna cómoda de leer.",
+  c: "<b>C · Dos columnas.</b> Cabecera arriba y dos paneles: eliges una liga a la izquierda y la llenas a la derecha sin cambiar de pantalla.",
+};
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function elegir(k) {
+  for (const t of tabs) { const si = t.id === "p-" + k; t.setAttribute("aria-selected", si); document.getElementById(t.getAttribute("aria-controls")).hidden = !si; }
+  document.getElementById("resumen").innerHTML = RES[k];
+  try { localStorage.setItem("web-variante", k); } catch {}
+}
+tabs.forEach((t) => t.addEventListener("click", () => elegir(t.id.slice(2))));
+let ini = "a"; try { ini = localStorage.getItem("web-variante") || "a"; } catch {}
+elegir(RES[ini] ? ini : "a");
+</script>
