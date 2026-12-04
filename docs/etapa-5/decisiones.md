@@ -238,3 +238,16 @@ tronaban al arrancar con «Faltan EXPO_PUBLIC_SUPABASE_URL o EXPO_PUBLIC_SUPABAS
 teléfono volvía a la versión integrada sin decir nada (lo enseñó «Enviar diagnóstico»). Arreglo:
 las dos variables públicas se dieron de alta en Expo para preview, production y development.
 **Después de publicar, se comprueba que el paquete lleve la URL de Supabase** antes de avisar.
+
+## La portada del sitio (4 de diciembre de 2026)
+
+Braulio eligió entre las tres variantes de `35-portada-sitio.html`:
+
+- **Variante B, «La app»**: el teléfono con el Inicio, los avisos alrededor y las tiendas.
+- **El botón principal manda a la tienda.** Van las insignias oficiales de Apple (es-MX) y de Google Play (es-419), sin redibujar, en `apps/sitio/public/tiendas/`.
+- **La app web vive en el mismo dominio, en `/app`.** Mientras no exista, la portada no la ofrece: se enciende con `APP_WEB.lista` en `apps/sitio/lib/portada-textos.ts`, que prende a la vez «Jugar en la web» y «Entrar».
+- **El Pozo Social sale en la portada**, con la nota de que las Chispas no se compran, no se cambian por dinero y no son un premio.
+
+Los textos viven en `apps/sitio/lib/portada-textos.ts`; el JSX no lleva ninguno. El sitio sigue con `noindex` hasta el día del cambio de dominio.
+
+**Pendiente de decidir:** en la v1, `jaffett23.com/app` es la dirección impresa en el anuncio de la App Store (manda a la tienda desde un aparato de Apple). Al pasar la app web a `/app` hay que conservar ese comportamiento para los teléfonos.

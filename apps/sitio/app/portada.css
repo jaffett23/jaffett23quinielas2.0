@@ -1,0 +1,128 @@
+/* La portada del sitio · variante B («La app»). Todo cuelga de .pt para no tocar el panel ni
+   los legales. Un solo tema a propósito: el producto es claro sobre blanco puro
+   (docs/etapa-3/decisiones.md). Orden: fichas, piezas, primera pantalla, tira, secciones, pie. */
+.pt {
+  --magenta: #EF3093; --magenta-tinta: #C81F78;
+  --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --fondo: #FFFFFF; --azul: #1F86EA; --hielo: #5CB0FF;
+  --lima: #D8FF5E; --lima-tinta: #24330A;
+  --linea: rgba(20, 10, 40, .10); --velo: rgba(20, 10, 40, .06);
+  --f-titulo: var(--fuente-titulo), "Arial Black", system-ui, sans-serif;
+  --f-texto: var(--fuente-texto), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vidrio: linear-gradient(140deg, rgba(255,255,255,.86), rgba(255,255,255,.56));
+  --vidrio-sombra: 0 14px 34px -16px rgba(40,20,70,.26), 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 .5px rgba(20,10,40,.08);
+  --luz: radial-gradient(60% 50% at 8% 0%, rgba(239,48,147,.16), transparent 70%), radial-gradient(55% 55% at 100% 30%, rgba(92,176,255,.24), transparent 70%);
+  --sale: cubic-bezier(.22, 1, .36, 1);
+  min-height: 100dvh; background: var(--luz), var(--fondo); background-repeat: no-repeat;
+  background-size: 100% 1100px, 100% 1100px, auto;
+  color: var(--tinta); font-family: var(--f-texto); font-size: 16px; line-height: 1.5;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  overflow-x: clip;
+}
+.pt *, .pt *::before, .pt *::after { box-sizing: border-box; }
+.pt a { color: inherit; text-decoration: none; }
+.pt a:focus-visible { outline: 2px solid var(--magenta); outline-offset: 3px; border-radius: 6px; }
+.pt h1, .pt h2, .pt h3 { font-family: var(--f-titulo); font-weight: 800; letter-spacing: -.03em; line-height: 1.04; margin: 0; text-wrap: balance; }
+.pt p { margin: 0; }
+.pt-dentro { max-width: 1080px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+
+/* ---------- piezas ---------- */
+.pt-cab { display: flex; align-items: center; gap: 22px; padding-block: 18px; }
+.pt-marca { display: flex; align-items: center; gap: 10px; font-family: var(--f-titulo); font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+.pt-bola { width: 36px; aspect-ratio: 1; border-radius: 50%; background: var(--magenta); display: grid; place-items: center; box-shadow: 0 6px 16px -6px var(--magenta); flex: none; }
+.pt-bola svg { width: 62%; fill: #fff; display: block; }
+.pt-cab nav { margin-left: auto; display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 15px; color: var(--tinta-2); }
+.pt-cab nav a { padding: 8px 12px; border-radius: 12px; transition: color .15s, background-color .15s; }
+.pt-cab nav a.pt-entrar { background: var(--tinta); color: #fff; font-weight: 700; padding-inline: 16px; margin-left: 6px; }
+@media (hover: hover) { .pt-cab nav a:not(.pt-entrar):hover { color: var(--tinta); background: var(--velo); } }
+.pt-sello { display: inline-flex; gap: 8px; align-items: center; padding: 6px 13px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-weight: 700; font-size: 13px; }
+.pt-vidrio { background: var(--vidrio); box-shadow: var(--vidrio-sombra); border-radius: 24px; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.pt-camisa { width: 22px; height: 22px; flex: none; border-radius: 7px 7px 6px 6px; background: linear-gradient(90deg, var(--c1) 0 33%, var(--c2) 33% 66%, var(--c1) 66%); box-shadow: 0 0 0 1px rgba(0,0,0,.12) inset; }
+.pt-blob { width: var(--t, 32px); aspect-ratio: 1; flex: none; border-radius: 46% 54% 52% 48% / 55% 48% 52% 45%; background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.85) 0 9%, transparent 10%), var(--c, var(--hielo)); box-shadow: 0 0 0 1.5px var(--tinta) inset; position: relative; }
+.pt-robot { width: var(--t, 32px); aspect-ratio: 1; flex: none; border-radius: 30%; background: var(--lima); box-shadow: 0 0 0 1.5px var(--tinta) inset; position: relative; }
+.pt-blob::after, .pt-robot::after { content: ""; position: absolute; left: 28%; right: 28%; top: 46%; height: 14%; background: radial-gradient(circle, var(--tinta) 55%, transparent 60%) left / 30% 100% no-repeat, radial-gradient(circle, var(--tinta) 55%, transparent 60%) right / 30% 100% no-repeat; }
+
+/* las insignias oficiales de las tiendas: misma altura, sin redibujar */
+.pt-tiendas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
+.pt-tiendas a { display: block; border-radius: 9px; transition: transform .16s var(--sale); }
+.pt-tiendas a:active { transform: scale(.97); }
+.pt-tiendas img { display: block; height: 50px; width: auto; }
+.pt-web { display: inline-flex; align-items: center; height: 50px; padding: 0 20px; border-radius: 12px; font-weight: 700; background: var(--vidrio); box-shadow: var(--vidrio-sombra); }
+
+/* ---------- primera pantalla ---------- */
+.pt-hero { text-align: center; padding-top: clamp(22px, 5vw, 54px); display: grid; justify-items: center; gap: 20px; }
+.pt-hero h1 { font-size: clamp(42px, 7.6vw, 84px); max-width: 13ch; }
+.pt-hero h1 b { color: var(--magenta); font-weight: inherit; }
+.pt-sub { font-size: clamp(17px, 2vw, 19px); color: var(--tinta-2); max-width: 50ch; }
+.pt-escena { position: relative; width: 100%; display: flex; justify-content: center; margin-top: 18px; padding-top: 20px; }
+.pt-tel { width: 300px; max-width: 80%; border-radius: 44px 44px 0 0; padding: 12px 12px 0; background: var(--tinta); box-shadow: 0 30px 60px -30px rgba(40,20,70,.6); }
+.pt-pantalla { border-radius: 33px 33px 0 0; background: var(--luz), #fff; padding: 24px 14px 30px; display: grid; gap: 10px; text-align: left; }
+.pt-hola { font-family: var(--f-titulo); font-weight: 800; font-size: 23px; letter-spacing: -.02em; }
+.pt-liga { padding: 12px; border-radius: 20px; display: grid; gap: 8px; }
+.pt-liga-t { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+.pt-cierra { padding: 3px 9px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.pt-faltan { font-size: 12.5px; font-weight: 600; color: var(--tinta-2); white-space: nowrap; }
+.pt-mini { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; }
+.pt-caja { margin-left: auto; width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-family: var(--f-titulo); font-weight: 800; box-shadow: 0 0 0 1.5px var(--tinta) inset; background: #fff; font-variant-numeric: tabular-nums; }
+.pt-caja.vacia { box-shadow: none; border: 1.5px dashed var(--tinta-3); }
+.pt-flota { position: absolute; padding: 12px 15px; border-radius: 18px; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14.5px; text-align: left; line-height: 1.25; }
+.pt-flota small { display: block; font-weight: 500; color: var(--tinta-2); font-size: 12.5px; }
+.pt-flota.uno { left: 3%; top: 32%; } .pt-flota.dos { right: 2%; top: 12%; } .pt-flota.tres { right: 5%; bottom: 14%; }
+.pt-flota .pt-sello { padding: 4px 9px; font-family: var(--f-titulo); }
+@media (max-width: 860px) { .pt-flota { display: none; } }
+
+/* ---------- la tira oscura ---------- */
+.pt-tira { background: var(--tinta); color: #fff; position: relative; }
+.pt-tira ul { list-style: none; margin-block: 0; display: grid; gap: 20px 24px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); padding-block: 30px; }
+.pt-tira b { display: block; font-family: var(--f-titulo); font-size: 28px; letter-spacing: -.02em; line-height: 1.1; }
+.pt-tira span { color: rgba(255,255,255,.72); font-size: 14.5px; }
+
+/* ---------- secciones ---------- */
+.pt-seccion { padding-block: clamp(44px, 7vw, 80px); scroll-margin-top: 12px; }
+.pt-seccion h2 { font-size: clamp(28px, 4.4vw, 42px); margin-bottom: 8px; }
+.pt-baja { color: var(--tinta-2); max-width: 58ch; margin-bottom: 24px !important; font-size: 17px; }
+.pt-rejilla { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); list-style: none; margin: 0; padding: 0; }
+.pt-pieza { padding: 22px; display: grid; gap: 9px; align-content: start; }
+.pt-pieza h3 { font-size: 22px; }
+.pt-pieza p { color: var(--tinta-2); }
+.pt-icono { width: 44px; aspect-ratio: 1; border-radius: 14px; display: grid; place-items: center; }
+.pt-icono svg { width: 22px; height: 22px; display: block; }
+.pt-icono.vivo { background: var(--magenta); color: #fff; }
+.pt-icono.pozo { background: var(--lima); color: var(--lima-tinta); }
+.pt-icono.avisos { background: var(--azul); color: #fff; }
+.pt-nota { margin-top: 16px !important; font-size: 13.5px; color: var(--tinta-2); max-width: 70ch; }
+
+.pt-final { background: var(--tinta); color: #fff; border-radius: 30px; padding: clamp(28px, 5vw, 48px); display: grid; gap: 22px; justify-items: center; text-align: center; background-image: radial-gradient(60% 90% at 0% 0%, rgba(239,48,147,.35), transparent 70%), radial-gradient(50% 80% at 100% 100%, rgba(92,176,255,.28), transparent 70%); }
+.pt-final h2 { font-size: clamp(30px, 5vw, 48px); margin: 0; }
+.pt-final p { color: rgba(255,255,255,.74); font-size: 17px; margin-top: 8px; }
+.pt-final .pt-tiendas img { box-shadow: 0 0 0 1px rgba(255,255,255,.28); border-radius: 9px; }
+
+/* ---------- pie ---------- */
+.pt-pie { margin-top: clamp(40px, 6vw, 64px); border-top: 1px solid var(--linea); padding-block: 24px 30px; font-size: 14px; color: var(--tinta-2); display: grid; gap: 14px; }
+.pt-pie-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
+.pt-pie-fila b { color: var(--tinta); font-family: var(--f-titulo); font-size: 16px; margin-right: auto; }
+.pt-pie a { padding-block: 6px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color .15s, text-decoration-color .15s; }
+@media (hover: hover) { .pt-pie a:hover { color: var(--tinta); text-decoration-color: currentColor; } }
+.pt-correo { user-select: all; }
+.pt-marcas { font-size: 12px; color: var(--tinta-3); max-width: 90ch; }
+
+/* ---------- movimiento · la entrada, una vez, y los avisos que flotan ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .pt-hero > * { animation: pt-entra .7s var(--sale) both; }
+  .pt-hero > :nth-child(2) { animation-delay: .06s; }
+  .pt-hero > :nth-child(3) { animation-delay: .12s; }
+  .pt-hero > :nth-child(4) { animation-delay: .18s; }
+  .pt-hero > .pt-escena { animation-name: pt-sube; animation-duration: .9s; animation-delay: .22s; }
+  .pt-flota { animation: pt-aviso .6s var(--sale) both, pt-flota 6s ease-in-out infinite; animation-delay: .75s, 1.4s; }
+  .pt-flota.dos { animation-delay: .95s, 2.2s; animation-duration: .6s, 7s; }
+  .pt-flota.tres { animation-delay: 1.15s, 1.8s; animation-duration: .6s, 6.5s; }
+}
+@keyframes pt-entra { from { opacity: 0; transform: translateY(14px); } }
+@keyframes pt-sube { from { opacity: 0; transform: translateY(46px); } }
+@keyframes pt-aviso { from { opacity: 0; scale: .9; } }
+@keyframes pt-flota { 50% { translate: 0 -7px; } }
+
+@media (max-width: 520px) {
+  .pt-cab nav a:not(.pt-entrar):first-child { display: none; }
+  .pt-tiendas img { height: 46px; }
+}
