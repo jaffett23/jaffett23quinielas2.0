@@ -316,3 +316,9 @@ En la NFL no hay teclas de más y menos: el marcador se escribe.
 1. **Capturas: variante C (tinta).** Se suben `marca/tienda-apple/capturas/1…6-*-c.png`.
 2. **El marcador en vivo simulado de la captura 3 se queda** (partido real, marcador inventado).
 3. **El clip de App entra en la última compilación que se haga antes de mandar la app a revisión**, no en una aparte. Pendiente entonces: el objetivo nativo, el `apple-app-site-association` y elegir la variante de la imagen de la tarjeta (A, B o C).
+
+## Información de la app en App Store Connect (4 de diciembre de 2026)
+
+- **Derechos sobre el contenido: «Sí, tiene los derechos necesarios sobre su contenido de terceros»** (cambiado por Braulio). La app muestra noticias con titular, fuente y foto acreditada, y datos de API-Sports y ESPN; contestar «No» sería inexacto. **Sin verificar:** con qué licencia se muestran las fotos de las noticias; si Apple pide documentos, ese es el punto débil (la salida es quitar la foto y dejar titular, fuente y enlace).
+- Nombre «Jaffett23 · Quinielas» (21/30), subtítulo «Predice el marcador exacto» (26/30), categoría Deportes, clasificación **18+**, contrato de licencia estándar de Apple: se quedan.
+- **Encriptación:** `ITSAppUsesNonExemptEncryption: false` ya está en `app.json`; no se sube documentación.
