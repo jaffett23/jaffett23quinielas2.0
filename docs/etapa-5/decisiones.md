@@ -266,3 +266,9 @@ Lo que se llena en la página es de **práctica**: vive en el navegador y no lle
 Los datos salen de `liga_publica(clave)` (migración 041), que anon puede llamar: junta lo que ya era público y añade el marcador de Pronos solo con `inicia_en <= now()`. La página es estática y se refresca cada dos minutos. La regla de títulos y descripciones es `apps/sitio/lib/ligas-publicas.ts`, con pruebas.
 
 En la NFL no hay teclas de más y menos: el marcador se escribe.
+
+## Inicio ordenado por cierre, y el icono de Android sin marco (4 de diciembre de 2026)
+
+- **Las ligas de Inicio van por el cierre más próximo** (pedido de Braulio). La regla es `ordenarPorCierre` en `@jaffett23/reglas`: cuenta el cierre de la jornada o el de un adelantado o aplazado, el que llegue antes; un cierre pasado no cuenta; las ligas sin cierre van al final en el orden del catálogo. Vale para Quinielas y para Último en pie.
+- **El icono adaptable de Android pierde el marco**: `assets/icono-android.png` es solo el 23 magenta. **No sale por actualización: entra en la siguiente compilación de Android**, y no se compila solo por esto.
+- **«Apertura - Semi-finals»**: el proveedor antepuso el torneo a la fase y la jornada se guardó con ese nombre. `rondaFutbol` ya lo separa («Semifinales», con la clave intacta) y las dos jornadas guardadas así se corrigieron en la base.

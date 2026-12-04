@@ -57,16 +57,20 @@ const PREVIAS = /^(1st|2nd|3rd) Qualifying Round$|^Play-offs$|^Preliminary/;
 export function rondaFutbol(liga: LigaApi, ronda: string, torneoVigente?: string): Ronda | null {
   if (PREVIAS.test(ronda)) return null;
   const regular = ronda.match(/^(.*) - (\d+)$/);
+  // El proveedor a veces antepone el torneo a la fase: «Apertura - Semi-finals». La fase se
+  // nombra sin él («Semifinales»); la clave se queda como llegó, que es la identidad de la jornada.
+  const conTorneo = regular ? null : ronda.match(/^(Apertura|Clausura) - (.+)$/);
+  const fase = conTorneo?.[2] ?? ronda;
   let temporada: string, nombreTemporada: string;
   if (liga.clave === "liga-mx") {
-    const torneo = regular?.[1] ?? torneoVigente ?? "Apertura";
+    const torneo = regular?.[1] ?? conTorneo?.[1] ?? torneoVigente ?? "Apertura";
     const anio = torneo === "Clausura" ? liga.temporada + 1 : liga.temporada;
     temporada = `${torneo.toLowerCase()}-${anio}`; nombreTemporada = `${torneo} ${anio}`;
   } else {
     temporada = `${liga.temporada}`; nombreTemporada = `${liga.temporada}-${String(liga.temporada + 1).slice(2)}`;
   }
   if (regular) return { temporada, nombreTemporada, clave: ronda, nombre: `Jornada ${regular[2]}`, tipo: "regular", cuentaParaTabla: true };
-  return { temporada, nombreTemporada, clave: ronda, nombre: FASES[ronda] ?? ronda, tipo: "eliminatoria", cuentaParaTabla: true };
+  return { temporada, nombreTemporada, clave: ronda, nombre: FASES[fase] ?? fase, tipo: "eliminatoria", cuentaParaTabla: true };
 }
 
 const POSTEMPORADA: Record<string, string> = {

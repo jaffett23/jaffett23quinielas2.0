@@ -6,7 +6,7 @@
  * en filas compactas; en Último en pie, tus vidas y tu elección por liga.
  */
 import { useRouter } from "expo-router";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import Animated, { FadeIn, useReducedMotion } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -16,6 +16,7 @@ import { AvisoSuspension } from "@/yo/Cuenta";
 import { useYo } from "@/yo/datos";
 import { useCierranPronto, useResumenHome } from "@/home/datos";
 import { FilaQuiniela, FilaUltimoEnPie } from "@/home/FilaLiga";
+import { ordenarPorCierre } from "@jaffett23/reglas";
 import { type Juego, SelectorJuego } from "@/home/SelectorJuego";
 import { TiraUrgente } from "@/home/TiraUrgente";
 import { useSesion } from "@/sesion/Sesion";
@@ -43,8 +44,12 @@ export default function Home() {
   const resumen = useResumenHome();
   const pronto = useCierranPronto();
 
-  const ligas = resumen.data ?? [];
-  const conUep = ligas.filter((l) => l.modalidades.includes("ultimo_en_pie"));
+  const ligas = useMemo(() => resumen.data ?? [], [resumen.data]);
+  // Primero la que cierra antes (@jaffett23/reglas). El minuto, no el segundo: el orden no cambia
+  // más rápido que eso y así la lista no se recalcula con cada tic del reloj.
+  const minuto = Math.floor(ahora / 60_000) * 60_000;
+  const porCierre = useMemo(() => ordenarPorCierre(ligas, minuto, (l) => [l.cierra_en, l.aparte_cierra_en]), [ligas, minuto]);
+  const conUep = useMemo(() => ordenarPorCierre(ligas.filter((l) => l.modalidades.includes("ultimo_en_pie")), minuto, (l) => [l.uep_cierra_en]), [ligas, minuto]);
   const urgentes = (pronto.data ?? []).filter((p) => new Date(p.inicia_en).getTime() > ahora);
   const uepUrgentes = conUep.filter((l) => !l.uep_equipo && (l.uep_vidas ?? 5) > 0 && l.uep_cierra_en && new Date(l.uep_cierra_en).getTime() - ahora < MEDIA_HORA).length;
 
@@ -76,7 +81,7 @@ export default function Home() {
             {juego === "quiniela" && (
               <>
                 <TiraUrgente partidos={urgentes} />
-                {ligas.map((l) => <FilaQuiniela key={l.liga_id} liga={l} alTocar={() => router.navigate(`/liga/${l.clave}`)} />)}
+                {porCierre.map((l) => <FilaQuiniela key={l.liga_id} liga={l} alTocar={() => router.navigate(`/liga/${l.clave}`)} />)}
               </>
             )}
             {juego === "uep" && !uepAbierto && (

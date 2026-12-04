@@ -128,3 +128,12 @@ test("armarCarga: un partido adelantado no cuela su jornada entre las demás", (
   ], [equipo("laliga", 2288, "A"), equipo("laliga", 2312, "B")], new Date("2026-11-28T00:00:00Z"));
   assert.deepEqual(c.jornadas.map((j) => j.nombre), ["Jornada 9", "Jornada 14", "Jornada 15", "Jornada 23"]);
 });
+
+test("una fase con el torneo delante se nombra sin él y conserva su clave", () => {
+  const r = rondaFutbol(liga("liga-mx"), "Apertura - Semi-finals")!;
+  assert.equal(r.nombre, "Semifinales");
+  assert.equal(r.clave, "Apertura - Semi-finals");
+  assert.equal(r.tipo, "eliminatoria");
+  assert.equal(rondaFutbol(liga("liga-mx"), "Clausura - Final")!.nombre, "Final");
+  assert.equal(rondaFutbol(liga("liga-mx"), "Apertura - 7")!.nombre, "Jornada 7");
+});
