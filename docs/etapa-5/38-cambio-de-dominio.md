@@ -63,7 +63,12 @@ repositorio de la v1 (solo lectura); lo marcado **(sin verificar)** no se pudo c
    hace Braulio: ese repositorio es solo de referencia).
 2. **La v1 en solo lectura** y la migración: pasos 1 a 3 de `supabase/migracion-v1/LEEME.md`
    (`deshacer`, `copiar`, `mapear`, `migrar`, `verificar`). Parar si `verificar()` no dice lo mismo que el ensayo.
-3. **`sin_chispas`** (paso 4 del LEEME, primera mitad).
+3. **Todos sin Chispas y Último en pie en cero** (decidido el 4 dic 2026, opción B). En este orden, en el SQL Editor de la v2:
+   `select migracion_v1.sin_chispas('todos sin chispas');` y luego `select public.uep_arrancar('uep en cero');`
+   (migración 043, ya aplicada; ensayada en transacción). La segunda borra las elecciones y estados de prueba,
+   fija en cada edición la jornada de arranque (la primera sin partidos empezados) y abre el interruptor.
+   Quien elige desde ahí es oficial con 5 vidas. Liga MX queda sin arranque (Liguilla) hasta el próximo torneo.
+   Se corre **una vez**: si se repitiera con gente ya jugando, borraría sus elecciones.
 4. **`SITIO_URL=https://jaffett23.com`** en las variables de producción de `jaffett23-v2` y un redespliegue de
    producción.
 5. **El dominio:** en Vercel, quitar `jaffett23.com` y `www.jaffett23.com` del proyecto `jaffett23` y agregarlos a
