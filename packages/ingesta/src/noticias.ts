@@ -8,18 +8,19 @@
  * - Una fuente que falla no detiene a las demás.
  * - Las fuentes viven en `noticias_fuentes` (027) y se encienden y apagan desde el
  *   panel. Si la tabla no contesta, se usan las de `FEEDS`, que son las de arranque.
- * Serie A no tiene feed propio en español que responda: queda sin noticias.
+ * La Serie A va con Mundo Deportivo (042): Marca y AS no tienen un feed suyo que se actualice.
  */
 import { rpc, type Base } from "./base.ts";
 
 export type Feed = { liga: string; fuente: string; url: string };
-/** Las de arranque: la misma lista que siembra la 027. Solo se usan si la tabla no contesta. */
+/** Las de arranque: la misma lista que siembran la 027 y la 042. Solo se usan si la tabla no contesta. */
 export const FEEDS: Feed[] = [
   { liga: "nfl", fuente: "Marca", url: "https://www.marca.com/mx/rss/nfl.xml" },
   { liga: "liga-mx", fuente: "Marca", url: "https://www.marca.com/mx/rss/futbol/liga-mx.xml" },
   { liga: "premier", fuente: "Marca", url: "https://www.marca.com/mx/rss/futbol/premier-league.xml" },
   { liga: "laliga", fuente: "AS", url: "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/subsection/primera/" },
   { liga: "champions", fuente: "AS", url: "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/subsection/champions/" },
+  { liga: "serie-a", fuente: "Mundo Deportivo", url: "https://www.mundodeportivo.com/feed/rss/futbol/serie-a" },
 ];
 
 export type Noticia = { liga: string; titular: string; resumen: string | null; fuente: string; url: string; imagen: string | null; credito: string | null; publicada: string };
