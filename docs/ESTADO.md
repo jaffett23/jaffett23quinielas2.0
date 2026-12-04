@@ -211,19 +211,23 @@ Braulio el 4 de diciembre de 2026):
   después de los rojos; la primera que se pierde es la última comprada.
 - Los 42 accesorios de hoy se compran con Chispas o se ganan. Ninguno pide Coin.
 
-**Lo que cambia con la precisión de hoy.** La etapa 4 había dejado «una vida extra por
-edición, 300». Ahora son **dos corazones extra**. Queda por escribir si el tope de dos es por
-edición o por temporada, y si se compran juntos o de uno en uno; la fila `vida_extra` y su
-tope se ajustan cuando se decida.
+**Decidido por Braulio el 4 de diciembre de 2026:**
+- **Dos corazones extra por temporada, y se compran de uno en uno.** Sustituye a lo que dejó
+  la etapa 4 («una vida extra por edición, 300»). Ojo al construirlo: en LaLiga, la Premier y
+  la Serie A hay dos ediciones por temporada, así que el tope se cuenta sobre la temporada
+  entera y no sobre cada edición.
+- **Los accesorios de hoy se quedan en Chispas.** Coin comprará **accesorios nuevos**, que se
+  elegirán en su momento.
 
 **Qué falta construir.**
 - Compras dentro de la app en las dos tiendas: los productos, los precios por país, la
   validación del recibo **en el servidor** antes de asentar nada en el libro, reembolsos y
   restaurar compras. La librería está por elegir y es nativa.
-- La función que compra un corazón con Coin y lo suma a la edición, con su tope de dos.
-- Ítems del avatar que se pagan con Coin: una columna de moneda en `articulos` (hoy el
-  precio es siempre en Chispas) y decidir cuáles son: piezas nuevas y exclusivas, o también
-  las de hoy por otra vía.
+- La función que compra **un** corazón con Coin, lo suma a la edición en curso y rechaza el
+  tercero de la temporada. La fila `vida_extra` de hoy (300, apagada) se ajusta a esto.
+- Los accesorios nuevos de Coin: una columna de moneda en `articulos` (hoy el precio es
+  siempre en Chispas), su dibujo en `accesorios.ts` y su lugar en la tienda. Las 42 piezas de
+  hoy no cambian de moneda.
 - La pantalla: dónde se ve el saldo de Coin, la tienda de Coin y el botón dentro de Último en pie.
 - Panel: el libro de Coin, reembolsos y la señal de abuso.
 - Legal: términos y reglas (hoy dicen que nada se compra), aviso de privacidad, y es
@@ -238,8 +242,8 @@ de nada más.
 con el primer ingreso hay que dar de alta una actividad adicional ante el SAT, y que el plan
 de API-Sports debe ser comercial.
 
-**Compilación:** sí. **Por decidir:** precios y paquetes de Coin, el tope exacto de los dos
-corazones, qué ítems se pagan con Coin y si llega antes o después de los anuncios.
+**Compilación:** sí. **Por decidir:** precios y paquetes de Coin, el precio de cada corazón,
+cuáles son los accesorios nuevos y si llega antes o después de los anuncios.
 
 ### 3. Fantasy
 
