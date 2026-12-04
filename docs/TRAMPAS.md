@@ -1,0 +1,198 @@
+# Trampas
+
+Errores ya cometidos en este proyecto. Cada uno costó horas o una compilación; se escriben
+para no pagarlos dos veces. **Trampa nueva, entrada nueva**: qué pasó, por qué y qué se hace
+desde entonces.
+
+Escrito el 4 de diciembre de 2026.
+
+## Actualizaciones (OTA) y compilaciones
+
+**Una actualización no lee `apps/movil/.env`.** Con `eas update --environment preview` el
+paquete solo lleva las variables dadas de alta en Expo para ese entorno. No había ninguna:
+todas las actualizaciones tronaban al arrancar con «Faltan EXPO_PUBLIC_SUPABASE_URL…» y el
+teléfono volvía en silencio a la versión integrada. *Desde entonces:* las dos variables
+públicas están en Expo para `preview`, `production` y `development`, y **después de publicar
+se comprueba que el paquete lleve la dirección de la base** (los dos `grep` de `CLAUDE.md`)
+antes de avisar.
+
+**`eas-cli` viejo publica actualizaciones que el teléfono marca como fallidas.** Pasó con la
+16. *Desde entonces:* siempre `npx -y eas-cli@28` o la versión actual.
+
+**Una actualización que falla no avisa.** El teléfono se queda con lo que tenía. Lo único
+que lo enseña es Yo › Ajustes › versión y «Enviar diagnóstico» (`diagnosticos_app`).
+
+**Lo nativo no viaja por actualización.** El icono, la imagen de arranque del sistema, un
+permiso nuevo en `app.json` y cualquier librería con código nativo (`expo-image-picker`,
+`expo-image-manipulator`…) esperan a la siguiente compilación. Antes de prometer «sale por
+OTA», se mira si el cambio toca `app.json` o `package.json`.
+
+**La v2 reemplaza a la v1 en el teléfono donde se instale.** Comparten `com.jaffett23.app`.
+
+**Android firma con la llave de subida de la v1.** EAS generó una propia en la primera
+compilación y Play la rechaza: solo acepta la registrada. El keystore de la v1 está en
+expo.dev como predeterminado (el formulario pide terminación `.jks`: basta una copia
+renombrada). Una app de prueba firmada con la otra llave se desinstala una vez.
+
+**El `versionCode` de Android es remoto y la v1 ya gastó números.** La primera compilación
+para Play salió con 20.
+
+**Expo Go en Android no recibe notificaciones remotas.** Hace falta una compilación propia.
+
+## La app
+
+**`aspectRatio` con ancho en porcentaje, dentro de una hoja, mide cero en el iPhone.** Las
+ocho portadas de la casa salían en blanco. *Desde entonces:* se mide con `onLayout` y se pasan
+números.
+
+**`refreshing={isRefetching}` empuja el contenido cada vez que se abre una pestaña.**
+TanStack Query vuelve a pedir al abrir, el girador se enciende sin que nadie jale e iOS
+desplaza la pantalla. *Desde entonces:* `ui/recarga.ts`, que gira solo al jalar. Pantalla
+nueva con «jalar para recargar», usa eso.
+
+**Dos llaves iguales en un `StyleSheet.create` no dan error: gana la última.** Pasó con
+`renglon` en `Avisos.tsx`.
+
+**La imagen de arranque y la capa animada deben medir lo mismo.** `ANCHO_ARRANQUE` y
+`imageWidth` de `app.json` son el mismo número. Si cambia uno, cambia el otro, o el 23 salta
+de tamaño en el relevo.
+
+**Un texto largo en una columna angosta se corta.** «Usuario bloqueado» no cabía en la tabla
+del grupo; quedó «Bloqueado». Los textos de una celda se prueban a 390 px con el caso más largo.
+
+**Las imágenes de las noticias se cargan desde el servidor de la fuente**, y algunos bloquean
+el enlace en caliente. Si no carga, queda el titular solo: no es un error nuestro y no se
+«arregla» copiando la imagen.
+
+## La app web y el sitio
+
+**Vercel solo instala las dependencias del sitio.** El build que exporta la app falló con
+«module `expo` is not installed». *Desde entonces:* `scripts/app-web.mjs` instala el
+monorepo si no encuentra Expo, y aborta si el paquete exportado no lleva la dirección de la
+base o no hay `index.html`.
+
+**Con `experiments.baseUrl: "/app"`, el regreso de Google y Apple en la web es
+`<origen>/app/`**, con la diagonal final, y esa dirección exacta tiene que estar en la lista
+de redirecciones de Supabase Auth para cada dominio.
+
+**`/app` se redirige con 307, no con 308.** Un permanente se queda en la caché del teléfono.
+Y solo `/app` exacto: una ruta interior es donde aterriza el regreso del acceso.
+
+**Este Next.js no es el del entrenamiento** (`apps/sitio/AGENTS.md`). El archivo es
+`proxy.ts`, no `middleware.ts`. Antes de escribir, se lee `node_modules/next/dist/docs/`.
+
+**Un módulo con prueba no importa nada del marco.** `node --test` no resolvió un import
+hacia un archivo del sitio que arrastraba a Next. *Desde entonces:* la regla pura devuelve
+una clave (`"apple"`, `"google"`) y quien la usa la convierte en la dirección.
+
+**Comprobar un cambio contra un build viejo.** Una redirección «no funcionaba» y era el
+build anterior. Se reconstruye antes de medir.
+
+## La base
+
+**Una política de `UPDATE` abre más de lo que parece.** Las dos que tenía `grupos` dejaban
+cambiar la liga del grupo o la propia fecha de ingreso escribiendo a la tabla. *Desde
+entonces:* las ediciones van por función (`editar_grupo`, `marcar_favorito`) y las tablas no
+tienen políticas de escritura.
+
+**Una función de disparador es ejecutable desde fuera si no se le quita el permiso** (006).
+Función nueva con privilegios, se revisa quién la puede ejecutar.
+
+**Antes de agregar una columna, se busca si el dato ya existe.** La 021 guardó los avisos en
+una columna nueva cuando la 002 ya tenía `preferencias_avisos`; la 022 lo deshizo.
+
+**Una función que nadie llama es una puerta abierta.** `editar_perfil` dejaba cambiar el
+usuario sin límite. Se borró.
+
+**El proxy de las sesiones en la nube reemplaza `Authorization` en toda llamada a Supabase
+con la llave secreta.** Desde ahí ninguna llamada lleva la sesión de una persona (Auth
+contesta «missing sub claim»): no se puede probar lo que depende de quién llama sin un
+rodeo, y un rodeo publicado se despublica al terminar.
+
+**El proyecto usa las llaves nuevas de Supabase y tokens ES256.** La Edge Function va con
+`fetch` y la llave secreta en `apikey`, como la ingesta; el cliente de siempre no sirve ahí.
+
+**Sin la llave del filtro, la imagen no se publica**: contesta «No se pudo revisar», que no
+cuenta como rechazo. Un fallo del servicio no puede castigar a nadie.
+
+**La plantilla «Magic Link» de Supabase tiene que llevar `{{ .Token }}`.** Si no,
+`/borrar-cuenta` manda un enlace en vez del código.
+
+**El largo del código del correo lo decide Supabase**, no nosotros: la app acepta de 6 a 8
+dígitos.
+
+## La ingesta y los proveedores
+
+**Las jornadas se numeran por su número, no por la fecha del primer partido.** Un adelantado
+de la Jornada 23 se colaba entre la 14 y la 15.
+
+**Una jornada vieja y vacía chocó con el número provisional de los cuartos** y la Liga MX
+dejó de actualizarse dos días (032). La ingesta limpia sola esos restos; la señal es «tres
+corridas seguidas con error» en Salud.
+
+**El proveedor antepone el torneo a la fase**: «Apertura - Semi-finals» se guardó como nombre
+de jornada. `rondaFutbol` lo separa.
+
+**Las horas de API-Sports se equivocan**, sobre todo cuando pone todos los partidos de una
+jornada a la misma hora. *Desde entonces:* el cotejo con ESPN (033) corrige con 10 minutos o
+más de diferencia y un solo candidato claro, y «Hora por confirmar» aparece con tres o más
+partidos a la misma hora exacta a más de 7 días.
+
+**Un aplazado no reprogramado puede quedar como «cancelado»** en el proveedor. Las
+predicciones siguen en esa fila y se califican solas si se reprograma.
+
+**En un cambio, `player` es quien sale y `assist` quien entra.** Una tarjeta sin id de
+jugador es del cuerpo técnico.
+
+**Los nombres no coinciden entre alineación y eventos** («A. Tchouaméni» y «Aurelien
+Tchouameni»). Cada bloque pinta el suyo; cruzarlos pide el id.
+
+**El proveedor no dice en qué orden van sus «últimos cinco».** Los calculamos nosotros.
+
+**Futbol y NFL son dos suscripciones con cupos separados.** Un domingo con 13 partidos de
+NFL ronda las 1,100 peticiones solo de detalle.
+
+**Un ticket de Expo no es una entrega.** Dice «lo recibí»; el recibo, 15 minutos después,
+dice si Apple o Firebase lo entregaron. `DeviceNotRegistered` da de baja; lo demás no castiga
+al teléfono.
+
+**Si se cae la corrida entera, no avisa nadie.** El aviso de incidencias lo manda la propia
+corrida. Lo que queda es el registro de Vercel.
+
+## La migración desde la v1
+
+**Los textos de la v1 arrastran reglas que la v2 no tiene.** Los términos decían «tu
+estado»; la ficha de la App Store nombraba la Ligue 1, CarPlay, las Live Activities y los
+escudos en En vivo. Todo texto que venga de la v1 se lee contra la v2 antes de usarse.
+
+**Los códigos de grupo de la v1 tienen 6 caracteres y la app solo acepta 8.** Se generan
+nuevos al migrar.
+
+**ESPN y API-Sports no comparten identificadores ni nombres.** Los equipos se emparejan por
+votos entre partidos cercanos, no por nombre.
+
+**La v1 nunca se escribe.** La conexión arranca cada sesión en solo lectura, y se comprobó.
+
+## Las tiendas
+
+**El número bajo un campo de App Store Connect es lo que SOBRA, no lo que mide el texto.**
+Un texto promocional de 138 caracteres enseña «32» (170 − 138).
+
+**Las imágenes de la ficha de Apple no llevan canal alfa**, ni precios, ni direcciones web,
+ni nombres de otras plataformas.
+
+**La ficha de Apple declara 18+ con «Gambling: Sí»** por enseñar una probabilidad derivada
+del mercado, no por la quiniela. Lo que cambie eso es un cambio de producto, no de ficha.
+
+**Google Play exige 12 probadores durante 14 días** en una cuenta personal antes de dejar
+pedir producción, y una página pública para borrar la cuenta (`/borrar-cuenta`).
+
+**El secreto de «Entrar con Apple» caduca cada 6 meses** (`npm run apple-secreto`).
+
+## Herramientas de trabajo
+
+**Un comando que borra con comodín puede ser bloqueado por el entorno.** En vez de borrar,
+el script acepta a dónde escribir (`--guias=<carpeta>`).
+
+**Un bloque de código largo puede verse cortado en la pantalla de quien lee.** Lo que hay
+que copiar entero se entrega también como archivo.
