@@ -34,8 +34,9 @@ previsto: fines de febrero o marzo de 2027.
 - **Se prueba en el navegador a 390 px antes de pedir una prueba en el teléfono**, con cuentas
   temporales que se borran al terminar. Lo que se probó y lo que no, se escribe.
 - **Las reglas en la base se ensayan dentro de una transacción que se deshace.**
-- **Ramas:** se trabaja y se sube solo a la rama que indique la sesión. Sin pull requests
-  salvo que Braulio los pida.
+- **Ramas:** se trabaja sobre `main` (decidido por Braulio el 4 de diciembre de 2026). Vercel
+  despliega producción desde ahí, y las tareas programadas solo corren en producción. Sin
+  pull requests salvo que Braulio los pida.
 
 ## Stack
 

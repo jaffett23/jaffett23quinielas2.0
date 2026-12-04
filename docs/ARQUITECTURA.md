@@ -229,7 +229,7 @@ también en el teléfono de quien administra, fuera del tope.
 
 | Qué | Dónde | Cómo sale |
 |---|---|---|
-| Sitio, panel, tarea y app web | Vercel, `jaffett23-v2`, raíz `apps/sitio` | Solo, con cada `push` a la rama de producción del proyecto |
+| Sitio, panel, tarea y app web | Vercel, `jaffett23-v2`, raíz `apps/sitio` | Solo, con cada `push` a `main` |
 | App de iOS y Android | EAS Build, cuenta de Expo `jaffett23` | A mano y contadas. Perfil `preview` (interna, APK en Android) y `production` (`autoIncrement`, versión remota) |
 | Cambios de la app sin código nativo | EAS Update | A mano, con `eas-cli@28`, a `preview` o `production` |
 | Base | Supabase | Migraciones aplicadas en orden |
