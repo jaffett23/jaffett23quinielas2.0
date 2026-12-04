@@ -251,3 +251,18 @@ Braulio eligió entre las tres variantes de `35-portada-sitio.html`:
 Los textos viven en `apps/sitio/lib/portada-textos.ts`; el JSX no lleva ninguno. El sitio sigue con `noindex` hasta el día del cambio de dominio.
 
 **Pendiente de decidir:** en la v1, `jaffett23.com/app` es la dirección impresa en el anuncio de la App Store (manda a la tienda desde un aparato de Apple). Al pasar la app web a `/app` hay que conservar ese comportamiento para los teléfonos.
+
+## Las páginas por liga (4 de diciembre de 2026)
+
+Braulio eligió entre las tres variantes de `36-paginas-por-liga.html`:
+
+- **Variante B, «Juega aquí»**: los partidos abiertos se llenan en la misma página y una barra manda a la tienda.
+- **Se conservan las direcciones de la v1**: `/quiniela-nfl`, `/quiniela-liga-mx`, `/quiniela-laliga`, `/quiniela-premier-league`, `/quiniela-serie-a` y `/quiniela-champions-league`. `/champions` redirige a la suya; `/quiniela-ligue-1` (liga que la v2 no trae) va a la portada.
+- **No se enseña la tabla de jugadores** a quien no tiene cuenta.
+- **Sí se enseña lo que puso Pronos**, solo en los partidos que ya empezaron.
+
+Lo que se llena en la página es de **práctica**: vive en el navegador y no llega a ninguna cuenta. La página lo dice («Aquí es de práctica y no se guarda»); no se promete que los marcadores esperan en la app, porque no es cierto.
+
+Los datos salen de `liga_publica(clave)` (migración 041), que anon puede llamar: junta lo que ya era público y añade el marcador de Pronos solo con `inicia_en <= now()`. La página es estática y se refresca cada dos minutos. La regla de títulos y descripciones es `apps/sitio/lib/ligas-publicas.ts`, con pruebas.
+
+En la NFL no hay teclas de más y menos: el marcador se escribe.

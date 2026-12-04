@@ -1,0 +1,54 @@
+/* La página de una liga · variante B («Juega aquí»). Usa las fichas y piezas de portada.css
+   (.pt) y añade lo suyo con el prefijo lg-. Orden: cabeza, partidos, barra, lo demás. */
+.pt .lg-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pt .lg-hero { text-align: center; display: grid; justify-items: center; gap: 16px; padding-block: clamp(20px, 5vw, 48px) clamp(22px, 4vw, 34px); }
+.pt .lg-hero h1 { font-size: clamp(38px, 6.6vw, 70px); max-width: 14ch; }
+.pt .lg-hero h1 b { color: var(--magenta); font-weight: inherit; }
+.pt .lg-hero .pt-sub { max-width: 56ch; }
+
+.pt .lg-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+.pt .lg-partido { min-width: 0; padding: 14px 16px 16px; border-radius: 22px; background: var(--vidrio); box-shadow: var(--vidrio-sombra); display: grid; gap: 10px; align-content: start; }
+.pt .lg-partido.cerrado { background: var(--velo); box-shadow: none; }
+.pt .lg-arriba { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 20px; }
+.pt .lg-est { font-size: 13px; font-weight: 700; color: var(--tinta-2); white-space: nowrap; }
+.pt .lg-est.vivo { color: var(--magenta-tinta); display: inline-flex; align-items: center; gap: 6px; }
+.pt .lg-est.vivo i { width: 8px; height: 8px; border-radius: 50%; background: var(--magenta); animation: lg-late 1.4s ease-in-out infinite; }
+@keyframes lg-late { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .pt .lg-est.vivo i { animation: none; } }
+.pt .lg-chapa { font-size: 12.5px; font-weight: 600; color: var(--tinta-2); }
+.pt .lg-partido:not(.cerrado) .lg-chapa { color: var(--lima-tinta); background: var(--lima); padding: 2px 9px; border-radius: 99px; font-weight: 700; }
+.pt .lg-lado { display: flex; align-items: center; gap: 10px; font-weight: 700; min-height: 46px; min-width: 0; }
+.pt .lg-lado .pt-camisa { width: 26px; height: 26px; border-radius: 8px 8px 7px 7px; }
+.pt .lg-nombre { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pt .lg-real { width: 46px; text-align: center; font-family: var(--f-titulo); font-weight: 800; font-size: 26px; font-variant-numeric: tabular-nums; }
+.pt .lg-paso { display: flex; align-items: center; gap: 6px; flex: none; }
+.pt .lg-paso button { width: 46px; height: 46px; border-radius: 13px; border: 0; background: var(--velo); color: var(--tinta); display: grid; place-items: center; cursor: pointer; transition: transform .12s var(--sale), background-color .15s; }
+.pt .lg-paso button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.pt .lg-paso button:active:not(:disabled) { transform: scale(.93); }
+.pt .lg-paso button:disabled { opacity: .35; cursor: default; }
+.pt .lg-paso button:focus-visible, .pt .lg-caja:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+@media (hover: hover) { .pt .lg-paso button:hover:not(:disabled) { background: rgba(20, 10, 40, .11); } }
+.pt .lg-caja { width: 52px; height: 46px; border-radius: 13px; border: 0; padding: 0; text-align: center; font-family: var(--f-titulo); font-weight: 800; font-size: 24px; color: var(--tinta); background: #fff; box-shadow: 0 0 0 1.5px var(--tinta) inset; font-variant-numeric: tabular-nums; }
+.pt .lg-caja::placeholder { color: var(--tinta-3); }
+.pt .lg-pronos { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--tinta-2); border-top: 1px solid var(--linea); padding-top: 10px; }
+.pt .lg-pronos .pt-robot { --t: 22px; }
+.pt .lg-horas { font-size: 13px; color: var(--tinta-2); margin-top: 10px; }
+.pt .lg-vacia { padding: 26px; text-align: center; color: var(--tinta-2); }
+
+.pt .lg-barra { margin-top: 16px; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; justify-content: space-between; position: sticky; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 2; background: linear-gradient(140deg, rgba(255,255,255,.94), rgba(255,255,255,.82)); }
+.pt .lg-barra b { display: block; font-family: var(--f-titulo); font-size: 21px; letter-spacing: -.02em; }
+.pt .lg-barra span { font-size: 14px; color: var(--tinta-2); }
+.pt .lg-barra .pt-tiendas img { height: 44px; }
+@media (max-width: 560px) { .pt .lg-barra { padding: 10px 12px; gap: 8px; justify-content: center; text-align: center; } .pt .lg-barra span { display: none; } .pt .lg-barra b { font-size: 17px; } .pt .lg-barra .pt-tiendas { gap: 8px; } .pt .lg-barra .pt-tiendas img { height: 36px; } }
+
+.pt .lg-mas { width: 44px; aspect-ratio: 1; border-radius: 14px; display: grid; place-items: center; font-family: var(--f-titulo); font-weight: 800; font-size: 18px; }
+.pt .lg-mas.local { background: var(--magenta); color: #fff; }
+.pt .lg-mas.visita { background: var(--azul); color: #fff; }
+.pt .lg-mas.resultado { background: var(--lima); color: var(--lima-tinta); }
+.pt .lg-enlace { color: var(--magenta-tinta); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+.pt .lg-otras h2 { font-size: clamp(24px, 3.4vw, 32px); margin-bottom: 14px; }
+.pt .lg-otras ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pt .lg-otras a, .pt .lg-otras span { display: block; padding: 10px 17px; border-radius: 99px; font-weight: 700; font-size: 15px; background: var(--vidrio); box-shadow: var(--vidrio-sombra); transition: transform .14s var(--sale); }
+.pt .lg-otras span { background: var(--tinta); color: #fff; box-shadow: none; }
+.pt .lg-otras a:active { transform: scale(.97); }
