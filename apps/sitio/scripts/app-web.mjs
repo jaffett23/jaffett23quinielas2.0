@@ -14,6 +14,15 @@ const aqui = dirname(fileURLToPath(import.meta.url));
 const movil = resolve(aqui, "../../movil");
 const destino = resolve(aqui, "../public/app");
 
+// En Vercel la instalación solo trae lo del sitio: si falta Expo, se instala el monorepo entero
+// desde la raíz (la caché de compilación lo conserva para la siguiente).
+const raiz = resolve(aqui, "../../..");
+if (!existsSync(join(raiz, "node_modules/expo/package.json")) && !existsSync(join(movil, "node_modules/expo/package.json"))) {
+  console.log("app-web: falta Expo; instalando las dependencias del monorepo");
+  const i = spawnSync("npm", ["install", "--no-audit", "--no-fund"], { cwd: raiz, stdio: "inherit" });
+  if (i.status !== 0) { console.error("app-web: la instalación del monorepo falló"); process.exit(i.status ?? 1); }
+}
+
 if (existsSync(destino)) rmSync(destino, { recursive: true });
 const r = spawnSync("npx", ["expo", "export", "--platform", "web", "--output-dir", destino], { cwd: movil, stdio: "inherit", env: { ...process.env, CI: "1" } });
 if (r.status !== 0) { console.error("app-web: la exportación de Expo falló"); process.exit(r.status ?? 1); }
