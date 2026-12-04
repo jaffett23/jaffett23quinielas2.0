@@ -85,7 +85,7 @@ Pruebas en verde: reglas 122, ingesta 54, legal 4 y sitio 14.
       revisión, por qué «Gambling: Sí», que las Chispas no se compran, y actualizar la
       declaración de la v1 («solo rankings, sin premios») ahora que hay moneda virtual.
 - [ ] Subir las capturas de la v2: **variante C**, `marca/tienda-apple/capturas/*-c.png` (elegida el 4 de diciembre de 2026). Cotejarlas antes con la app nativa.
-- [ ] **Clip de App** (decidido el 4 de diciembre de 2026): se agrega a la última compilación antes de mandar a revisión. Entonces: objetivo nativo del clip, `apple-app-site-association` en el dominio, y cargar `marca/tienda-apple/clip/` (imagen, subtítulo y acción) en App Store Connect.
+- [x] ~~Clip de App en la 2.0.0~~ → **aplazado a la 2.1** (decidido el 4 de diciembre de 2026): objetivo nativo experimental (`@bacons/apple-targets`), sin OTA, y pone en riesgo la compilación del lanzamiento. Las imágenes de la tarjeta ya existen en `marca/tienda-apple/clip/`. Cuando toque: diseño de la pantalla del clip (tres variantes), `apple-app-site-association` en jaffett23.com y credenciales del objetivo nuevo.
 - [ ] No pulsar «Añadir a revisión» hasta tener la compilación final y la fecha del relevo.
 
 **Una actualización retenida.** El riel de escritorio y lo que salga de las pruebas en la web

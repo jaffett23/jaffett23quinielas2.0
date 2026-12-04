@@ -333,3 +333,5 @@ Se cotejó la declaración de la v1 contra `packages/legal` (aviso de privacidad
 4. **Agregado «Otro contenido del usuario»** (vinculado, funcionalidad): nombres de usuario y de grupo que otros ven.
 - Se mantienen: correo, ID de usuario, ID del dispositivo (token de notificaciones), fotos (imagen de grupo) y otros datos (fecha de nacimiento, país), todos vinculados y para funcionalidad. **Ningún dato se usa para rastrear.**
 - **Orden decidido por Braulio: se manda a revisión DESPUÉS del relevo.** Así `jaffett23.com/privacidad` (URL de privacidad) y `/reglas` (URL de soporte) ya sirven los textos de la v2 cuando Apple los abre. Hoy sirven los de la v1 (comprobado: sin OpenAI, Pronos ni Blobatar). **No mandar a revisión antes de verificar que esas dos URL muestran la v2.**
+
+**Corrección del 4 de diciembre de 2026: el clip de App se aplaza a la 2.1** (decidido por Braulio, a propuesta de este asistente). Sustituye lo decidido arriba sobre meterlo en la última compilación de la 2.0.0.

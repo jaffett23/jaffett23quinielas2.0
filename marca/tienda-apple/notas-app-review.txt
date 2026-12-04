@@ -1,0 +1,15 @@
+NOTAS PARA APP REVIEW · 2.0.0 (inglés) — versión corregida el 4 de diciembre de 2026
+Cambios contra la de la v1: ya no habla de «odds»; añade dónde están reportar/bloquear, las Chispas y el pozo, y el borrado real (14 días).
+
+Review account: sign in with the email and password above ("Entrar" → email + password). No verification code is needed.
+The account is fully functional (predict scores, view standings, create and join groups, delete account) but it is isolated: it does not appear in public rankings, search or friend suggestions, so reviewer activity does not affect real users.
+
+Jaffett23 is a free score-prediction game. There is no entry fee, no betting, no real-money transactions and no prizes.
+Some match cards show the win probability (home / draw / away percentages) supplied by our sports-data provider, labeled as such. The app never shows betting odds, bookmaker names or links to betting sites.
+"Chispas" are a virtual currency earned by playing: they cannot be bought, sold or redeemed and have no monetary value. The optional group pot uses only earned Chispas. (Gambling is answered "Yes" only because users predict sports results and compete in rankings; nothing of monetary value is staked or won.)
+
+User-generated content (Guideline 1.2): users can report and block other users and groups. Report/Block appear on a person's profile and in the group menu; blocked people show as "Blocked" in rankings. Group images are screened by an automated filter before anyone sees them. Reports are reviewed within 48 hours. There is no chat between users.
+
+Age: 18+ only, checked with the date of birth at sign-up.
+To delete the account: Yo → Settings → "Borrar mi cuenta" (in-app, no email needed). The account is deleted after a 14-day grace period that the user can cancel. If the review account is deleted, we can restore it immediately.
+Contact: ayuda@jaffett23.com
