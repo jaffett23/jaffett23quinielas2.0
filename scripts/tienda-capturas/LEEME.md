@@ -1,4 +1,4 @@
-# Capturas de la ficha de la App Store (iPhone 6.3", 1206 × 2622) y tarjeta del clip
+# Capturas de la ficha de la App Store (iPhone 6.3", 6.5" y 6.9") y tarjeta del clip
 
 Se corre **desde la raíz del repo**. No escribe nada en Supabase.
 
@@ -9,4 +9,7 @@ Se corre **desde la raíz del repo**. No escribe nada en Supabase.
    navegador (`mocks.mjs`, `arnes.mjs`): partidos y equipos reales; persona, marcadores, grupos y amigos inventados;
    el partido «en juego» de En vivo es un partido real con marcador inventado.
 4. `node scripts/tienda-capturas/componer.mjs` → `marca/tienda-apple/capturas/` (3 variantes × 6 pantallas).
+   Otros tamaños, misma composición: `ANCHO=1284 ALTO=2778 VARIANTES=c node scripts/tienda-capturas/componer.mjs marca/tienda-apple/capturas/iphone-6.5`
+   y `ANCHO=1320 ALTO=2868 … iphone-6.9`. **Apple revisa cada tamaño por separado**: si uno se queda con
+   capturas viejas, rechaza (5 de diciembre de 2026).
 5. `node scripts/tienda-capturas/clip.mjs` → `marca/tienda-apple/clip/` (1800 × 1200, 3 variantes, sin texto).

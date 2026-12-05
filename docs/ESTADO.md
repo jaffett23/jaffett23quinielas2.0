@@ -21,7 +21,7 @@ de iOS está en revisión de Apple. El registro completo, con cifras, está en
 | 4 | Las pantallas, el panel, los avisos | Cerrada (1 de diciembre) |
 | 5 | Imagen de grupo, arranque, legales, migración, pozo, sitio, app web, tiendas | **En curso**: relevo hecho el 4 de diciembre; faltan las tiendas |
 
-Pruebas en verde: reglas 122, ingesta 54, legal 4 y sitio 14.
+Pruebas en verde: reglas 122, ingesta 54, legal 4 y sitio 17.
 
 ## Hecho
 
@@ -91,8 +91,11 @@ Pruebas en verde: reglas 122, ingesta 54, legal 4 y sitio 14.
 **La revisión de Apple de la 2.0.0** (enviada el 5 de diciembre de 2026)
 
 - [x] Compilación 2.0.0 (3) subida y elegida; capturas de iPhone y de iPad; enviada a revisión.
-- [ ] Esperar la respuesta. Si Apple rechaza, contestar en el Centro de resoluciones antes de
-      tocar código.
+- [x] **Rechazada el 5 de diciembre** por dos cosas de la ficha (2.3.3 capturas de 6.5" de la v1;
+      1.5 URL de soporte). Arreglo en `docs/etapa-5/decisiones.md`: capturas C en 6.5" y 6.9",
+      y la página nueva `jaffett23.com/ayuda`.
+- [ ] Braulio sube las capturas de 6.5" y 6.9", cambia la URL de soporte a `/ayuda`, contesta
+      en el Centro de resoluciones y vuelve a enviar la misma compilación 2.0.0 (3).
 - [ ] Al aprobarse: Braulio publica a mano; cambiar la contraseña de la cuenta de revisión (se
       vio en una captura) y ponerla en App Store Connect; quitar de Supabase Auth la
       redirección de `vercel.app`; borrar `v1_conexion` del Vault.
@@ -169,6 +172,10 @@ compila la 21 solo por el icono sin marco: recomendación, esperar a otra razón
 - Que el relevo del arranque no salte de tamaño en Android 12 o superior.
 
 ## Sin verificar al escribir esto
+
+- `npm run tipos` falla en la app por `src/ui/BarraLateral.tsx:52` (el estilo de `Pressable` con
+  `hovered`, del commit `0ae5702`). El sitio y los paquetes pasan. No rompe el paquete (Metro no
+  revisa tipos), pero hay que arreglarlo antes del siguiente cambio de la app.
 
 - Si `ANTHROPIC_API_KEY` está en Vercel; sin ella, Pronos escribe con plantilla.
   `RESEND_API_KEY` y `CORREO_REMITENTE` sí se pusieron el 4 de diciembre.

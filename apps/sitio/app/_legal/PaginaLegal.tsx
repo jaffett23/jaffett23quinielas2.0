@@ -7,13 +7,14 @@ import { type Bloque, type Cual, type Idioma, pieLegal, textoLegal, trozos } fro
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-const MAGENTA = "#EF3093", TINTA = "#0C0B12", TINTA2 = "#5F5C6B", LINEA = "rgba(20,10,40,.10)";
+export const MAGENTA = "#EF3093", TINTA = "#0C0B12", TINTA2 = "#5F5C6B", LINEA = "rgba(20,10,40,.10)";
 
 function Rico({ texto }: { texto: string }): ReactNode {
   return trozos(texto).map((x, i) => (x.negrita ? <strong key={i}>{x.t}</strong> : <span key={i}>{x.t}</span>));
 }
 
-function PintaBloque({ b }: { b: Bloque }) {
+/** Un bloque de texto (párrafo, lista o tabla). Lo usa también /ayuda. */
+export function PintaBloque({ b }: { b: Bloque }) {
   if ("p" in b) return <p style={{ margin: "0 0 12px" }}><Rico texto={b.p} /></p>;
   if ("lista" in b) return <ul style={{ margin: "0 0 12px", paddingLeft: 20, display: "grid", gap: 6 }}>{b.lista.map((x, i) => <li key={i}><Rico texto={x} /></li>)}</ul>;
   if ("numerada" in b) return <ol style={{ margin: "0 0 12px", paddingLeft: 22, display: "grid", gap: 6 }}>{b.numerada.map((x, i) => <li key={i}><Rico texto={x} /></li>)}</ol>;

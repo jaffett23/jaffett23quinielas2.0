@@ -73,6 +73,7 @@ export const PORTADA = {
     baja: "Descarga la app, elige tus ligas y reta a tus amigos.",
   },
   pie: {
+    ayuda: "Ayuda",
     reglas: "Reglas",
     terminos: "Términos",
     privacidad: "Privacidad",

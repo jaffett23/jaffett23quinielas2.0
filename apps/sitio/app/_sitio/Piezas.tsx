@@ -49,6 +49,7 @@ export function Pie({ nota }: { nota: ReactNode }) {
     <footer className="pt-pie">
       <div className="pt-pie-fila">
         <b>{T.marca}</b>
+        <Link href="/ayuda">{T.pie.ayuda}</Link>
         <Link href="/reglas">{T.pie.reglas}</Link>
         <Link href="/terminos">{T.pie.terminos}</Link>
         <Link href="/privacidad">{T.pie.privacidad}</Link>

@@ -227,6 +227,15 @@ de un segundo y sin registros: el 4 de diciembre falló cuatro veces mientras
 app sea de teléfono, y no deja «Añadir a revisión» sin ellas. Se hacen con el arnés de
 `scripts/tienda-capturas/` a 864 × 1152 y escala 2.3889.
 
+**Las capturas de App Store Connect van por tamaño de pantalla, y cada espacio guarda las suyas.**
+Se subieron las de la v2 en 6.3" y el espacio de 6.5" se quedó con las de la v1: Apple rechazó la
+2.0.0 por eso (2.3.3, 5 de diciembre de 2026). *Desde entonces:* se generan los tres tamaños de
+iPhone (6.9", 6.5" y 6.3") y en «Ver todos los tamaños en el gestor de contenido» se revisa que
+ninguno conserve capturas viejas.
+
+**La URL de soporte tiene que ser una página de soporte** (guía 1.5): `/reglas` no cuenta. Es
+`jaffett23.com/ayuda`.
+
 **Una contraseña que sale en una captura ya no es secreta.** La de la cuenta de revisión se
 vio en la conversación del 4 de diciembre. *Desde entonces:* se cambia en cuanto Apple
 apruebe, y en las capturas que se comparten se tapa antes.

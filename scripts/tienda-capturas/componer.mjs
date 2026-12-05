@@ -46,14 +46,20 @@ const VAR={
  c:(img,t,s,ac)=>`<div class="l" style="background:#0C0B12;color:#fff"><div class="deco" style="background:radial-gradient(70% 40% at 50% 105%,rgba(239,48,147,.55),transparent 70%),radial-gradient(40% 30% at 5% 0%,rgba(31,134,234,.4),transparent 70%),radial-gradient(40% 30% at 98% 5%,rgba(216,255,94,.16),transparent 70%)"></div><div class="deco">${decoPrendas(.85)}</div><div class="t"><h1>${titulo(t,ac,0,"#D8FF5E")}</h1><p style="color:#c9c6d4">${s}</p></div>${telefono(img)}</div>`,
 };
 const sal=process.argv[2]||"marca/tienda-apple/capturas"; mkdirSync(sal,{recursive:true});
+// Tamaño final en píxeles (por omisión 1206 × 2622, el iPhone de 6.3"). Apple pidió además 6.5"
+// (1284 × 2778) y conviene 6.9" (1320 × 2868): el dibujo es el mismo, a otra escala, y lo que
+// sobra se recorta por abajo, donde el teléfono ya va cortado. VARIANTES=c saca solo la C.
+const ANCHO=Number(process.env.ANCHO||1206), ALTO=Number(process.env.ALTO||2622);
+const ESC=ANCHO/603, VH=Math.ceil(ALTO/ESC);
+const VARIANTES=(process.env.VARIANTES||"abc").split("");
 const nav=await chromium.launch();
-for(const [i,[clave,t,s,ac]] of PANT.entries()) for(const v of ["a","b","c"]){
+for(const [i,[clave,t,s,ac]] of PANT.entries()) for(const v of VARIANTES){
   const img="data:image/png;base64,"+readFileSync(`marca/tienda-apple/capturas/pantallas/${clave}.png`).toString("base64");
-  const pg=await nav.newPage({viewport:{width:603,height:1311},deviceScaleFactor:2});
+  const pg=await nav.newPage({viewport:{width:603,height:VH},deviceScaleFactor:ESC});
   await pg.setContent(`<style>${CSS}</style><body>${VAR[v](img,t,s,ac)}`); await pg.evaluate(()=>document.fonts.ready); await pg.waitForTimeout(300);
   const png=await pg.screenshot({type:"png"});
   const f=`${sal}/${i+1}-${clave}-${v}.png`;
-  const info=await sharp(png).flatten({background:"#fff"}).removeAlpha().png({compressionLevel:9}).toFile(f);
+  const info=await sharp(png).resize(ANCHO,ALTO,{fit:"cover",position:"top"}).flatten({background:"#fff"}).removeAlpha().png({compressionLevel:9}).toFile(f);
   console.log(f,info.width,"x",info.height,info.channels); await pg.close();
 }
 await nav.close();

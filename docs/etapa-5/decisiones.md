@@ -353,3 +353,26 @@ migración; el registro completo, con cifras y lo que quedó sin verificar, est�
   manual**: la publica Braulio cuando Apple apruebe.
 - Capturas: variante C en iPhone; en iPad de 13", seis hechas con el mismo arnés, porque Apple
   las pidió al ver `supportsTablet: true`.
+
+## Apple rechaza la 2.0.0 (3) y cómo se arregla (5 de diciembre de 2026)
+
+Revisada en un iPad Air (5.ª generación). Dos motivos, **los dos de la ficha**: no hace falta otra
+compilación, se arregla en App Store Connect y se vuelve a enviar.
+
+1. **2.3.3 · Las capturas de iPhone de 6.5" no enseñan la versión actual.** La variante C se hizo a
+   1206 × 2622 (iPhone de 6.3"); en el espacio de 6.5" seguían las de la v1. Se generaron las seis
+   de la variante C en **6.5" (1284 × 2778)** y en **6.9" (1320 × 2868)** con el mismo compositor
+   (`componer.mjs` acepta `ANCHO`, `ALTO` y `VARIANTES`), en `marca/tienda-apple/capturas/iphone-6.5/`
+   y `iphone-6.9/`. Se suben por «Ver todos los tamaños en el gestor de contenido» y se quitan las de
+   la v1.
+2. **1.5 · La URL de soporte (`/reglas`) no es una página de soporte.** Se hizo
+   **`jaffett23.com/ayuda`** (`?lang=en` en inglés): el correo `ayuda@jaffett23.com` con botón,
+   qué mandar para que se pueda ayudar, «Enviar diagnóstico», y las preguntas de siempre (costo,
+   cierre, puntos, el código que no llega, reportar y bloquear, avisos, usuario y país, borrar la
+   cuenta, edad). Usa la plantilla de los textos legales, sin diseño nuevo, por eso no pasó por
+   artefacto de tres variantes; los textos, en `apps/sitio/lib/ayuda-textos.ts`, con su prueba. Va
+   también en el pie de la portada y en el mapa del sitio. **La URL de soporte pasa a ser
+   `https://jaffett23.com/ayuda`.** Probada a 390 px en el navegador, en los dos idiomas.
+
+Apple ofreció aprobarla como «Bug Fix Submission» y dejar el arreglo para la siguiente versión.
+No se usó: los dos arreglos son de la ficha y salen hoy.
