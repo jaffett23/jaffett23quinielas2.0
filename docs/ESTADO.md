@@ -137,8 +137,19 @@ compila la 21 solo por el icono sin marco: recomendación, esperar a otra razón
    jornada de razones y resúmenes.
 5. **Unos días con la v1 congelada** antes de soltarla: `deshacer()` y la vuelta del dominio
    siguen disponibles mientras la 2.0.0 no se publique.
-6. **Las 4 vulnerabilidades de `npm audit`** (3 moderadas, 1 crítica): ver de qué paquete son
-   antes de tocar dependencias.
+6. ~~**Las 4 vulnerabilidades de `npm audit`**~~: revisadas el 5 de diciembre de 2026. Son dos
+   paquetes, y **ninguno llega a producción** (ni al paquete de la app, ni al sitio, ni a la
+   ingesta): solo corren en la computadora o en EAS al compilar y publicar.
+   - `cross-spawn` 7.0.6 (la «crítica»), por `expo-updates` › `@expo/spawn-async` y por las
+     herramientas de depuración de React Native. Según `npm audit`: inyección de órdenes **en
+     Windows** si un argumento lo controla un tercero. Aquí los argumentos son fijos. El
+     arreglo (7.1.2) cabe en el rango que piden (`^7.0.6`), pero `npm update cross-spawn`
+     también reescribe en el lockfile 45 binarios opcionales de otros sistemas: se hace junto
+     con la siguiente actualización de dependencias, no suelto.
+   - `minimatch` 10.2.6, por `@expo/fingerprint` (y de ahí los avisos de `expo` y
+     `@expo/fingerprint`): denegación de servicio con patrones armados a propósito; los
+     patrones son nuestros. El «arreglo» que propone npm es bajar a Expo 52: **no se hace**.
+     Se va cuando Expo actualice su dependencia.
 
 ## Pendiente de probar
 
