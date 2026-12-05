@@ -143,7 +143,8 @@ Corrida en este orden: `copiar()`, `mapear()`, `migrar()`, `verificar()`.
 
 Después de la aprobación de Apple:
 
-1. Braulio publica la versión (liberación manual).
+1. ~~Braulio publica la versión (liberación manual)~~: aprobada y publicada el 5 de diciembre
+   (`docs/etapa-5/40-lanzamiento-ios-2.0.0.md`).
 2. Cambiar la contraseña de la cuenta de revisión y actualizarla en App Store Connect.
 3. Quitar la redirección `…vercel.app/app/` de Supabase Auth.
 4. Borrar el secreto `v1_conexion` del Vault.
@@ -153,8 +154,8 @@ Después de la aprobación de Apple:
    `5fc911d5`, commit `95ee36a`, **solo Android**; el `grep` dio 1.
 7. Play Console: cuestionario de edad y contenido, seguridad de los datos, cuenta de demostración
    y pedir producción cuando Braulio decida.
-8. Las 4 vulnerabilidades de `npm audit` (3 moderadas, 1 crítica): sin revisar; no se tocó nada
-   antes de compilar.
+8. ~~Las 4 vulnerabilidades de `npm audit`~~: revisadas el 5 de diciembre; ninguna llega a
+   producción (`docs/ESTADO.md`).
 
 **Revertir** (si hace falta antes de publicar): `select migracion_v1.deshacer();`, devolver el
 dominio al proyecto `jaffett23`, reactivar los crones de la v1 y quitar el congelamiento de su base.

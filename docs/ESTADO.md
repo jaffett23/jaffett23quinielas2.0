@@ -1,15 +1,16 @@
 # Estado
 
-Qué está hecho, qué falta y qué sigue abierto. **Foto del 5 de diciembre de 2026, el día
-después del relevo.** Este
+Qué está hecho, qué falta y qué sigue abierto. **Foto del 5 de diciembre de 2026 por la tarde:
+la 2.0.0 de iOS ya está en la App Store.** Este
 documento envejece rápido: antes de fiarse de una línea, se mira el código o `git log`. El
 detalle de cada pantalla, con lo que se probó, está en `docs/etapa-4/decisiones.md` y
 `docs/etapa-5/decisiones.md`.
 
 Meta original: publicar la 2.0.0 en las dos tiendas y hacer el relevo entre fines de febrero y
 marzo de 2027. **Braulio lo adelantó: el relevo se hizo el 4 de diciembre de 2026** y la 2.0.0
-de iOS está en revisión de Apple. El registro completo, con cifras, está en
-`docs/etapa-5/39-relevo-4-dic-2026.md`.
+de iOS se **publicó en la App Store el 5 de diciembre** (rechazada una vez por la ficha,
+aprobada al reenviar). Los registros, con cifras: `docs/etapa-5/39-relevo-4-dic-2026.md` y
+`docs/etapa-5/40-lanzamiento-ios-2.0.0.md`.
 
 ## En una mirada
 
@@ -19,7 +20,7 @@ de iOS está en revisión de Apple. El registro completo, con cifras, está en
 | 2 | Stack, modelo de datos, esqueleto | Cerrada (28 de noviembre) |
 | 3 | Sistema de diseño | Cerrada (28 de noviembre) |
 | 4 | Las pantallas, el panel, los avisos | Cerrada (1 de diciembre) |
-| 5 | Imagen de grupo, arranque, legales, migración, pozo, sitio, app web, tiendas | **En curso**: relevo hecho el 4 de diciembre; faltan las tiendas |
+| 5 | Imagen de grupo, arranque, legales, migración, pozo, sitio, app web, tiendas | **En curso**: relevo hecho el 4 de diciembre, iOS publicada el 5; falta Android en Play |
 
 Pruebas en verde: reglas 122, ingesta 54, legal 4 y sitio 17.
 
@@ -76,8 +77,8 @@ Pruebas en verde: reglas 122, ingesta 54, legal 4 y sitio 17.
 
 - Android: llave de subida de la v1 en Expo; compilación con `versionCode` 20 en la prueba
   cerrada (canal `production`). Más de 12 probadores desde el 26 de noviembre.
-- iPhone: **2.0.0 (3), perfil `production`, commit `fcfe455`, enviada a revisión** en la
-  madrugada del 5 de diciembre (UTC), con liberación manual. Lleva el arranque en blanco liso.
+- iPhone: **2.0.0 (3), perfil `production`, commit `fcfe455`, publicada en la App Store el 5
+  de diciembre de 2026** (liberación manual, por Braulio). Lleva el arranque en blanco liso.
   Capturas de iPhone (variante C) y de iPad de 13" subidas.
 - Ficha de Apple: imágenes de encabezado y de búsqueda subidas, texto promocional puesto,
   China continental quitada de la disponibilidad. Los textos de la ficha, en
@@ -88,15 +89,17 @@ Pruebas en verde: reglas 122, ingesta 54, legal 4 y sitio 17.
 
 ## En curso
 
-**La revisión de Apple de la 2.0.0** (enviada el 5 de diciembre de 2026)
+**La revisión de Apple de la 2.0.0**: ✔ aprobada y publicada el 5 de diciembre de 2026
 
 - [x] Compilación 2.0.0 (3) subida y elegida; capturas de iPhone y de iPad; enviada a revisión.
 - [x] **Rechazada el 5 de diciembre** por dos cosas de la ficha (2.3.3 capturas de 6.5" de la v1;
       1.5 URL de soporte). Arreglo en `docs/etapa-5/decisiones.md`: capturas C en 6.5" y 6.9",
       y la página nueva `jaffett23.com/ayuda`.
-- [ ] Braulio sube las capturas de 6.5" y 6.9", cambia la URL de soporte a `/ayuda`, contesta
-      en el Centro de resoluciones y vuelve a enviar la misma compilación 2.0.0 (3).
-- [ ] Al aprobarse: Braulio publica a mano; cambiar la contraseña de la cuenta de revisión (se
+- [x] Braulio subió las capturas de 6.5" y 6.9", cambió la URL de soporte a `/ayuda` y reenvió
+      la misma compilación 2.0.0 (3). Aprobada el mismo día; Braulio la publicó a mano.
+- [x] Aviso de Último en pie en la cola (`novedad-2.0.0-uep`, 27 cuentas) y correo del
+      lanzamiento listo para 16 (`marca/correos/`); el correo lo manda Braulio. Ver `40-…`.
+- [ ] Después de publicar: cambiar la contraseña de la cuenta de revisión (se
       vio en una captura) y ponerla en App Store Connect; quitar de Supabase Auth la
       redirección de `vercel.app`; borrar `v1_conexion` del Vault.
 
@@ -129,8 +132,11 @@ compila la 21 solo por el icono sin marco: recomendación, esperar a otra razón
 2. **Cerrar lo abierto en tiendas y panel**
    - Braulio prueba «Corregir la hora» en el panel (pide su segundo factor).
    - Confirmar que las noticias de la Serie A aparecen en la app (la fuente entró en la 042).
+   - **Pedir producción en Google Play, ahora la primera de la lista.** Con la v2 en la App
+     Store, quien usa Android se queda en la 1.0.2 (una TWA de `jaffett23.com`), y `/app` en
+     un Android manda a Play: un círculo. Hoy solo `jaffett23.com/app/acceso` abre la app web.
+     Ver la sección 5 de `docs/etapa-5/40-lanzamiento-ios-2.0.0.md`.
    - El cuestionario de edad y de contenido de Google Play para la v2.
-   - Pedir producción en Google Play: Braulio decidió esperar más días.
    - Google Play: seguridad de los datos y la cuenta de demostración.
    - Probar «Entrar con Google» en la compilación de Play (huella SHA-1 de la llave de firma).
 3. ~~**La lista del día del cambio de dominio**~~ y ~~**el relevo**~~: hechos el 4 de

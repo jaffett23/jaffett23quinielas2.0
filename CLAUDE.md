@@ -7,13 +7,14 @@ sin apuestas y sin premios.**
 
 La v2 es una reconstrucción completa: una app de Expo para iOS, Android y web, un sitio de
 Next.js con el panel y las tareas programadas, y una base nueva de Supabase. **Reemplaza a la
-v1 en las mismas fichas de tienda** (mismo identificador, `com.jaffett23.app`). Lanzamiento
-previsto: fines de febrero o marzo de 2027.
+v1 en las mismas fichas de tienda** (mismo identificador, `com.jaffett23.app`). El relevo se
+hizo el 4 de diciembre de 2026; la 2.0.0 de iOS está en la App Store desde el 5 de diciembre y
+la de Android espera su paso a producción en Google Play.
 
 | | |
 |---|---|
-| Sitio y app web de la v2 | https://jaffett23-v2-jaffett23-s-projects.vercel.app (protegido por Vercel, con `noindex`) |
-| Producción de hoy | https://jaffett23.com, que sigue siendo la **v1** hasta el día del relevo |
+| Sitio y app web de la v2 | **https://jaffett23.com** (la app web en `/app`) · desde el relevo del 4 de diciembre de 2026 |
+| La v1 | congelada en solo lectura desde el relevo · `beta.jaffett23.com` · Android sigue en Play con la 1.0.2 hasta que la v2 pase a producción |
 | Repositorio de la v1 | `jaffett23/jaffett23` · solo referencia, no se edita desde aquí |
 | Contacto | Braulio Robles · ayuda@jaffett23.com |
 
@@ -126,8 +127,8 @@ El iPhone de pruebas corre el canal `preview`; la prueba cerrada de Android, `pr
   **espectador**, en lista aparte y sin podio, hasta la siguiente edición.
 - **Una sola elección por jornada**, que vale para el país y para todos los grupos.
 - Un aplazado anula la elección sin costo. Desempate: más vidas, luego diferencia de goles.
-- **Hoy está cerrado para todos** (`funciones_activas`, clave `ultimo_en_pie`, 036). Se abre
-  con un `update`, sin compilar.
+- **Abierto para todos desde el 4 de diciembre de 2026** (`funciones_activas`, clave
+  `ultimo_en_pie`; 043 fijó la jornada de arranque de cada edición). Se cierra con un `update`.
 
 **Chispas, Coin y el pozo**
 
@@ -245,7 +246,7 @@ packages/reglas/           las reglas puras · puntos, tablas, Último en pie, P
 packages/ingesta/          API-Sports → base · detalle, noticias, Pronos, avisos, incidencias
 packages/datos/            el cliente de Supabase y los tipos de la base
 packages/legal/            términos, privacidad y reglas · español e inglés, versionados
-supabase/migrations/       001 a 042, se aplican en orden
+supabase/migrations/       001 a 043, se aplican en orden
 supabase/functions/        revisar-imagen · el filtro de la imagen de grupo
 supabase/migracion-v1/     los seis pasos del relevo desde la v1 y su LEEME
 scripts/                   apple-secreto.mjs · tienda-apple.mjs

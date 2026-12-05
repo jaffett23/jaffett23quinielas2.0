@@ -240,6 +240,23 @@ ninguno conserve capturas viejas.
 vio en la conversación del 4 de diciembre. *Desde entonces:* se cambia en cuanto Apple
 apruebe, y en las capturas que se comparten se tapa antes.
 
+**Después de un rechazo, «Añadir a revisión» sale en gris.** La versión sigue dentro del envío
+rechazado, y un envío con problemas sin resolver no acepta nada nuevo. Se reenvía desde el envío
+(Revisión de apps › el envío › «Resubmit to App Review»), no desde la página de la versión.
+
+**Mientras la v1 siga en Google Play, `/app` en un Android lleva a la v1.** `proxy.ts` manda los
+teléfonos a su tienda, y en Play la ficha todavía tiene la 1.0.2, una TWA de `jaffett23.com`.
+*Desde entonces:* a quien usa Android se le da `jaffett23.com/app/acceso` (una ruta interior
+siempre abre la web) hasta que la 2.0.0 de Android esté en producción.
+
+**Un correo a todos es solo para quien aceptó correos.** La casilla del registro (y la de la v1)
+queda en `perfiles_privado.acepta_email_en`; nulo es no. Pronos (`es_ia`) y la cuenta de revisión
+(`es_revision`) nunca van. Un anuncio dentro de la app va por `avisos_log` con una clave única,
+así respeta interruptor, tope, horario y bandeja (`docs/etapa-5/40-lanzamiento-ios-2.0.0.md`).
+
+**Los tokens de push de la v1 no son de Expo.** Eran APNs directos y suscripciones web: no se
+pueden usar desde la v2. Un aviso de hoy solo suena en quien ya abrió la v2 y dio permiso.
+
 ## Herramientas de trabajo
 
 **Un comando que borra con comodín puede ser bloqueado por el entorno.** En vez de borrar,

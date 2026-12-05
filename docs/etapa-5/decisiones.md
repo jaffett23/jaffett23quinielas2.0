@@ -376,3 +376,23 @@ compilación, se arregla en App Store Connect y se vuelve a enviar.
 
 Apple ofreció aprobarla como «Bug Fix Submission» y dejar el arreglo para la siguiente versión.
 No se usó: los dos arreglos son de la ficha y salen hoy.
+
+## La 2.0.0 en la App Store, el aviso y el correo del lanzamiento (5 de diciembre de 2026)
+
+- **Apple aprobó** la 2.0.0 (3) al reenviarla con las capturas nuevas y `/ayuda`, y **Braulio la
+  publicó** el mismo día (liberación manual).
+- **Braulio pidió** un correo a todos con tres puntos (la actualización, Último en pie y uno a
+  elegir) y una notificación. El tercero elegido: **«Todo lo tuyo se vino contigo»** (puntos,
+  grupos, amigos y reconocimientos migrados; la Ligue 1 no; Chispas en cero), porque es lo que
+  más le importa a quien viene de la v1.
+- **El correo va solo a quien aceptó correos** (16 de 27): decisión de la sesión, por la casilla
+  del registro. Si Braulio quiere mandarlo a las 27 como aviso de servicio, se decide y se
+  escribe aquí.
+- **El aviso** salió por la cola de siempre (`avisos_log`, familia `uep`, clave
+  `novedad-2.0.0-uep`): 1 sonó, 26 esperan en la campana.
+- **Probado:** el correo a 390 px en Chromium (vista en `marca/correos/`); el conteo de
+  destinatarios con la misma consulta del SQL Editor; el aviso, en la base después de la pasada
+  de las 17:35. **Sin probar:** cómo se ve el correo en Gmail y en Mail de iPhone, y que el aviso
+  se vea en la campana de otra cuenta.
+- Registro completo: `docs/etapa-5/40-lanzamiento-ios-2.0.0.md`.
+
