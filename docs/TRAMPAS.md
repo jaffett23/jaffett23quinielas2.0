@@ -189,6 +189,27 @@ pedir producción, y una página pública para borrar la cuenta (`/borrar-cuenta
 
 **El secreto de «Entrar con Apple» caduca cada 6 meses** (`npm run apple-secreto`).
 
+**La primera compilación de producción de iOS no corre sin pantalla.** Con
+`--non-interactive` se detuvo en «Distribution Certificate is not validated for
+non-interactive builds», y aun así subió el número de compilación (la buena del 4 de
+diciembre de 2026 fue la 3, no la 1). *Desde entonces:* la primera de cada perfil la lanza
+Braulio en su computadora, con su Apple ID; las siguientes reutilizan las credenciales.
+
+**`eas submit` sin pantalla necesita `ascAppId`** (`6808300755`) en el perfil de `submit`
+de `eas.json`. Y puede fallar con `INTERNAL_SERVER_ERROR: Failed to start the job` en menos
+de un segundo y sin registros: el 4 de diciembre falló cuatro veces mientras
+`status.expo.dev` marcaba servicios degradados, y la quinta, una hora después, pasó.
+*Desde entonces:* ante ese error se mira `status.expo.dev`, se reintenta más tarde con
+`eas submit --id <compilación>`, y el plan B es Transporter en una Mac.
+
+**Con `supportsTablet: true`, Apple exige capturas de iPad de 13"** (2064 × 2752) aunque la
+app sea de teléfono, y no deja «Añadir a revisión» sin ellas. Se hacen con el arnés de
+`scripts/tienda-capturas/` a 864 × 1152 y escala 2.3889.
+
+**Una contraseña que sale en una captura ya no es secreta.** La de la cuenta de revisión se
+vio en la conversación del 4 de diciembre. *Desde entonces:* se cambia en cuanto Apple
+apruebe, y en las capturas que se comparten se tapa antes.
+
 ## Herramientas de trabajo
 
 **Un comando que borra con comodín puede ser bloqueado por el entorno.** En vez de borrar,

@@ -1,12 +1,15 @@
 # Estado
 
-Qué está hecho, qué falta y qué sigue abierto. **Foto del 4 de diciembre de 2026.** Este
+Qué está hecho, qué falta y qué sigue abierto. **Foto del 5 de diciembre de 2026, el día
+después del relevo.** Este
 documento envejece rápido: antes de fiarse de una línea, se mira el código o `git log`. El
 detalle de cada pantalla, con lo que se probó, está en `docs/etapa-4/decisiones.md` y
 `docs/etapa-5/decisiones.md`.
 
-Meta: publicar la 2.0.0 en las dos tiendas y hacer el relevo de la v1 entre fines de febrero
-y marzo de 2027.
+Meta original: publicar la 2.0.0 en las dos tiendas y hacer el relevo entre fines de febrero y
+marzo de 2027. **Braulio lo adelantó: el relevo se hizo el 4 de diciembre de 2026** y la 2.0.0
+de iOS está en revisión de Apple. El registro completo, con cifras, está en
+`docs/etapa-5/39-relevo-4-dic-2026.md`.
 
 ## En una mirada
 
@@ -16,7 +19,7 @@ y marzo de 2027.
 | 2 | Stack, modelo de datos, esqueleto | Cerrada (28 de noviembre) |
 | 3 | Sistema de diseño | Cerrada (28 de noviembre) |
 | 4 | Las pantallas, el panel, los avisos | Cerrada (1 de diciembre) |
-| 5 | Imagen de grupo, arranque, legales, migración, pozo, sitio, app web, tiendas | **En curso** |
+| 5 | Imagen de grupo, arranque, legales, migración, pozo, sitio, app web, tiendas | **En curso**: relevo hecho el 4 de diciembre; faltan las tiendas |
 
 Pruebas en verde: reglas 122, ingesta 54, legal 4 y sitio 14.
 
@@ -27,7 +30,9 @@ Pruebas en verde: reglas 122, ingesta 54, legal 4 y sitio 14.
 - Acceso: registro en cuatro pasos con código, Google, Apple y recuperar contraseña por código.
 - Inicio: lo urgente primero, ligas ordenadas por cierre, adelantados y aplazados aparte.
 - Dentro de una liga: Partidos · Tabla · Liga, la ficha del partido con sus pestañas, la previa.
-- Último en pie por dentro, con ediciones y espectadores. **Cerrado para todos por interruptor.**
+- Último en pie por dentro, con ediciones y espectadores. **Abierto para todos desde el 4 de
+  diciembre de 2026, en cero** (043, `uep_arrancar`): cada edición arranca en su primera
+  jornada sin partidos empezados.
 - Grupos: crear por pasos, código, catálogo de públicos, tabla, jornada, miembros, sacar con
   seis candados, imagen de grupo con filtro y el Pozo Social.
 - En vivo: el Escenario, lo que sigue y las noticias.
@@ -54,29 +59,46 @@ Pruebas en verde: reglas 122, ingesta 54, legal 4 y sitio 14.
   retos, logros, pozos, avisos con recibos, incidencias por correo y por push.
 - La segunda fuente de horas (ESPN).
 - La Edge Function del filtro de imágenes, con su llave puesta.
-- 42 migraciones aplicadas.
+- 43 migraciones aplicadas.
 
-**La migración**
+**El relevo (4 de diciembre de 2026)**
 
-- Ensayada el 2 de diciembre: 24 cuentas nuevas y 2 fusiones, 2,757 predicciones y 2,578
-  puntos iguales a la v1 partido por partido; `deshacer()` probado.
-- Decidido: todos arrancan sin Chispas el día del lanzamiento.
+- Migración de verdad: 25 cuentas nuevas, 2 fusiones y 1 omitida; 2,818 predicciones;
+  **2,587 puntos iguales a la v1 y 0 partidos con diferencia**. Todos en cero Chispas.
+- `jaffett23.com` y `www` apuntan a la v2; `SITIO_URL` puesta; Supabase Auth con el dominio
+  final; acceso probado por Braulio con correo, Google y Apple.
+- La v1: crones apagados y base congelada en solo lectura. `beta.jaffett23.com` sigue en la v1.
+- La ingesta de la v2 corre sola en producción (comprobado en `ingesta_corridas`).
+- El ensayo del 2 de diciembre (24 cuentas, 2,757 predicciones, 2,578 puntos) queda como
+  antecedente.
 
 **Las tiendas**
 
 - Android: llave de subida de la v1 en Expo; compilación con `versionCode` 20 en la prueba
   cerrada (canal `production`). Más de 12 probadores desde el 26 de noviembre.
-- iPhone: compilación `preview` instalada; la versión 2.0.0 creada en App Store Connect.
+- iPhone: **2.0.0 (3), perfil `production`, commit `fcfe455`, enviada a revisión** en la
+  madrugada del 5 de diciembre (UTC), con liberación manual. Lleva el arranque en blanco liso.
+  Capturas de iPhone (variante C) y de iPad de 13" subidas.
 - Ficha de Apple: imágenes de encabezado y de búsqueda subidas, texto promocional puesto,
   China continental quitada de la disponibilidad. Los textos de la ficha, en
   `marca/tienda-apple/ficha-2.0.0.txt`.
-- La cuenta de revisión para Apple y Google (037).
-- Supabase Auth: las dos direcciones `/app/` en la lista de redirecciones y la plantilla
-  «Magic Link» con el código.
+- La cuenta de revisión para Apple y Google (037), comprobada el 4 de diciembre.
+- Supabase Auth: Site URL `https://jaffett23.com`, redirecciones `jaffett23://**` y las `/app/`,
+  sin `exp://**` ni `localhost`; la plantilla «Magic Link» con el código.
 
 ## En curso
 
-**La ficha de la App Store para la 2.0.0**
+**La revisión de Apple de la 2.0.0** (enviada el 5 de diciembre de 2026)
+
+- [x] Compilación 2.0.0 (3) subida y elegida; capturas de iPhone y de iPad; enviada a revisión.
+- [ ] Esperar la respuesta. Si Apple rechaza, contestar en el Centro de resoluciones antes de
+      tocar código.
+- [ ] Al aprobarse: Braulio publica a mano; cambiar la contraseña de la cuenta de revisión (se
+      vio en una captura) y ponerla en App Store Connect; quitar de Supabase Auth la
+      redirección de `vercel.app`; borrar `v1_conexion` del Vault.
+
+Lo que se listó antes de enviar. **Sin verificar uno por uno**: se envió a revisión, así que
+Braulio los dio por buenos.
 
 - [ ] Pegar la descripción, las novedades y las palabras clave nuevas (las que hay son de la v1).
 - [ ] Anotar qué variante de imagen se subió (A, B o C) en `docs/etapa-5/decisiones.md`.
@@ -86,11 +108,14 @@ Pruebas en verde: reglas 122, ingesta 54, legal 4 y sitio 14.
       declaración de la v1 («solo rankings, sin premios») ahora que hay moneda virtual.
 - [ ] Subir las capturas de la v2: **variante C**, `marca/tienda-apple/capturas/*-c.png` (elegida el 4 de diciembre de 2026). Cotejarlas antes con la app nativa.
 - [x] ~~Clip de App en la 2.0.0~~ → **aplazado a la 2.1** (decidido el 4 de diciembre de 2026): objetivo nativo experimental (`@bacons/apple-targets`), sin OTA, y pone en riesgo la compilación del lanzamiento. Las imágenes de la tarjeta ya existen en `marca/tienda-apple/clip/`. Cuando toque: diseño de la pantalla del clip (tres variantes), `apple-app-site-association` en jaffett23.com y credenciales del objetivo nuevo.
-- [ ] No pulsar «Añadir a revisión» hasta tener la compilación final y la fecha del relevo.
+- [x] ~~No pulsar «Añadir a revisión» hasta tener la compilación final y la fecha del relevo~~:
+      las dos llegaron el 4 de diciembre.
 
-**Una actualización retenida.** El riel de escritorio y lo que salga de las pruebas en la web
-se publican juntos, por decisión de Braulio. Es la primera después de `baseUrl: "/app"`: se
-revisa con cuidado contra los dos paquetes.
+**Android.** La prueba cerrada corre la 2.0.0 (versionCode 20). Falta publicar la OTA al
+canal `production` con lo que ya está en `main` (el riel de escritorio incluido; es la
+primera después de `baseUrl: "/app"`, se revisa contra los dos paquetes con el `grep`), y
+decidir si se compila la 21 solo por el icono sin marco. Recomendación: OTA ahora y la 21
+cuando haya otra razón nativa.
 
 ## Falta, en el orden acordado
 
@@ -99,13 +124,17 @@ revisa con cuidado contra los dos paquetes.
    - Confirmar que las noticias de la Serie A aparecen en la app (la fuente entró en la 042).
    - El cuestionario de edad y de contenido de Google Play para la v2.
    - Pedir producción en Google Play: Braulio decidió esperar más días.
-2. **La lista del día del cambio de dominio** (escrita el 4 de diciembre en `docs/etapa-5/38-cambio-de-dominio.md`; faltan sus pendientes de la sección A): apuntar `jaffett23.com` a la v2, quitar
-   `noindex`, las redirecciones de Supabase para el dominio final, quitar `exp://**` y las
-   direcciones de Expo Go, los archivos de asociación de las apps si se usan enlaces
-   universales, y el orden exacto con la migración.
+   - Google Play: seguridad de los datos y la cuenta de demostración.
+   - Probar «Entrar con Google» en la compilación de Play (huella SHA-1 de la llave de firma).
+2. ~~**La lista del día del cambio de dominio**~~ y ~~**el relevo**~~: hechos el 4 de
+   diciembre de 2026 (`docs/etapa-5/39-relevo-4-dic-2026.md`). Quedan los archivos de
+   asociación si algún día se usan enlaces universales.
 3. **Medir el costo de Pronos** con la llave del modelo de lenguaje: cuánto cuesta una
    jornada de razones y resúmenes.
-4. **El relevo**: `supabase/migracion-v1/LEEME.md`, paso por paso.
+4. **Unos días con la v1 congelada** antes de soltarla: `deshacer()` y la vuelta del dominio
+   siguen disponibles mientras la 2.0.0 no se publique.
+5. **Las 4 vulnerabilidades de `npm audit`** (3 moderadas, 1 crítica): ver de qué paquete son
+   antes de tocar dependencias.
 
 ## Pendiente de probar
 
@@ -121,10 +150,12 @@ revisa con cuidado contra los dos paquetes.
 
 ## Sin verificar al escribir esto
 
-- Si `ANTHROPIC_API_KEY`, `RESEND_API_KEY` y `CORREO_REMITENTE` ya están en Vercel. Sin la
-  primera, Pronos escribe con plantilla; sin las otras dos, no sale el correo de incidencias.
-- El estado del último despliegue de Vercel: el último que se comprobó en verde fue el del
-  riel de escritorio.
+- Si `ANTHROPIC_API_KEY` está en Vercel; sin ella, Pronos escribe con plantilla.
+  `RESEND_API_KEY` y `CORREO_REMITENTE` sí se pusieron el 4 de diciembre.
+- El valor exacto de `SITIO_URL` (Vercel lo oculta): debe ser `https://jaffett23.com`, sin
+  barra final.
+- Por qué la pasada de `vivo` solo toca la liga 3.
+- Por qué falló cuatro veces EAS Submit el 4 de diciembre (se sospecha la caída de Expo).
 - La marca «Jaffett23» y el nombre «Pronos» ante el IMPI y en las tiendas.
 - Los cupos de los demás planes de API-Sports.
 
@@ -134,15 +165,16 @@ revisa con cuidado contra los dos paquetes.
 - La revisión del nombre de un grupo público antes de salir en el catálogo: hoy sale directo
   y se revisa si alguien lo reporta.
 - El reinicio de equipos en un Último en pie de grupo que dure más jornadas que equipos hay.
-- Cuándo se abre Último en pie para todos.
 - El saldo de bienvenida para quienes vienen de la v1: hoy no se migra ninguna moneda.
 - Las imágenes de grupo de la v1: hoy entran con la portada por defecto.
 - Códigos de recuperación del segundo factor del panel: hoy se quita el factor desde Supabase.
 
 ## Para la siguiente compilación (no se compila solo por esto)
 
-- El icono adaptable de Android sin marco.
-- La imagen de arranque del sistema en blanco liso.
+- Android: el icono adaptable sin marco (ya está en `main`; la 2.0.0 de iOS no lo necesita).
+- ~~La imagen de arranque del sistema en blanco liso~~: ya va en la 20 de Android y en la
+  2.0.0 (3) de iOS (comprobado con `git diff a09e78e fcfe455`: solo cambió el icono).
+- `ascAppId: "6808300755"` en `eas.json`, para que `eas submit` corra sin preguntar.
 - Cualquier librería nativa nueva que se decida de aquí a entonces.
 
 ## Después del lanzamiento

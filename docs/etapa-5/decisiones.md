@@ -335,3 +335,21 @@ Se cotejó la declaración de la v1 contra `packages/legal` (aviso de privacidad
 - **Orden decidido por Braulio: se manda a revisión DESPUÉS del relevo.** Así `jaffett23.com/privacidad` (URL de privacidad) y `/reglas` (URL de soporte) ya sirven los textos de la v2 cuando Apple los abre. Hoy sirven los de la v1 (comprobado: sin OpenAI, Pronos ni Blobatar). **No mandar a revisión antes de verificar que esas dos URL muestran la v2.**
 
 **Corrección del 4 de diciembre de 2026: el clip de App se aplaza a la 2.1** (decidido por Braulio, a propuesta de este asistente). Sustituye lo decidido arriba sobre meterlo en la última compilación de la 2.0.0.
+
+## El relevo y el envío a revisión (4 y 5 de diciembre de 2026)
+
+**Decidido por Braulio: el relevo se adelantó al 4 de diciembre de 2026** (la meta era fines de
+febrero o marzo de 2027). Se hizo siguiendo `38-cambio-de-dominio.md` y el LEEME de la
+migración; el registro completo, con cifras y lo que quedó sin verificar, está en
+`39-relevo-4-dic-2026.md`.
+
+- Migración de verdad: 2,587 puntos iguales a la v1 y 0 partidos con diferencia. Todos en cero
+  Chispas.
+- **Último en pie se abrió el mismo día, en cero** (043): cada edición arranca en su primera
+  jornada sin partidos empezados; la NFL en la 18, la Liga MX con el próximo torneo.
+- Se cumplió el orden decidido arriba: antes de mandar a revisión se comprobó que
+  `jaffett23.com/privacidad` y `/reglas` ya sirven los textos de la v2.
+- iOS 2.0.0 (3) enviada a revisión en la madrugada del 5 de diciembre (UTC), con **liberación
+  manual**: la publica Braulio cuando Apple apruebe.
+- Capturas: variante C en iPhone; en iPad de 13", seis hechas con el mismo arnés, porque Apple
+  las pidió al ver `supportsTablet: true`.
