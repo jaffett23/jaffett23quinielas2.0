@@ -27,6 +27,18 @@ permiso nuevo en `app.json` y cualquier librería con código nativo (`expo-imag
 `expo-image-manipulator`…) esperan a la siguiente compilación. Antes de prometer «sale por
 OTA», se mira si el cambio toca `app.json` o `package.json`.
 
+**El canal `production` lo escuchan las dos tiendas con la misma `runtimeVersion`.** Una OTA
+sin `--platform` le llega también a la compilación de iOS que esté en revisión de Apple.
+*Desde entonces:* mientras Apple revisa, las OTA de Android van con `--platform android`.
+Una OTA más vieja que el paquete integrado no se carga (el teléfono solo toma una más
+nueva), así que `bee78fe9` (4 de diciembre) no toca a la 2.0.0 (3) de iOS.
+
+**`experiments.baseUrl` también entra en el paquete nativo**, no solo en la web: `expo-router`
+lleva `"/app"` en `appendBaseUrl` y `stripBaseUrl`, y los recursos quedan registrados como
+`/app/assets/...`. En el teléfono no estorba (los recursos van por hash), pero
+`stripBaseUrl` le quita `/app` a cualquier ruta que empiece así: **ninguna ruta de la app
+puede empezar por `/app`** (p. ej. `/apuestas` o `/apple`).
+
 **La v2 reemplaza a la v1 en el teléfono donde se instale.** Comparten `com.jaffett23.app`.
 
 **Android firma con la llave de subida de la v1.** EAS generó una propia en la primera

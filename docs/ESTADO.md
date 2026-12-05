@@ -111,11 +111,12 @@ Braulio los dio por buenos.
 - [x] ~~No pulsar «Añadir a revisión» hasta tener la compilación final y la fecha del relevo~~:
       las dos llegaron el 4 de diciembre.
 
-**Android.** La prueba cerrada corre la 2.0.0 (versionCode 20). Falta publicar la OTA al
-canal `production` con lo que ya está en `main` (el riel de escritorio incluido; es la
-primera después de `baseUrl: "/app"`, se revisa contra los dos paquetes con el `grep`), y
-decidir si se compila la 21 solo por el icono sin marco. Recomendación: OTA ahora y la 21
-cuando haya otra razón nativa.
+**Android.** La prueba cerrada corre la 2.0.0 (versionCode 20) y, desde el 5 de diciembre de
+2026, la OTA `5fc911d5` del canal `production` (commit `95ee36a`, **solo Android**): Inicio por
+cierre, las fases con el torneo delante y todo lo de la app web. Paquete comprobado con el
+`grep` (base y llave publicable). Es la primera OTA de Android con `baseUrl: "/app"`; se
+revisó que en el teléfono no estorba (abajo, en «Pendiente de probar»). Falta decidir si se
+compila la 21 solo por el icono sin marco: recomendación, esperar a otra razón nativa.
 
 ## Falta, en el orden acordado
 
@@ -142,6 +143,11 @@ cuando haya otra razón nativa.
 
 ## Pendiente de probar
 
+- **Que la OTA `5fc911d5` cargue en un Android de la prueba cerrada** (Yo › Ajustes › versión).
+  Lleva `baseUrl: "/app"` dentro del paquete nativo, igual que la 2.0.0 (3) de iOS. Revisado
+  en el código el 5 de diciembre, sin aparato: los recursos se resuelven por hash con
+  `expo-updates`, `usePathname` no lleva la base, la vuelta de Google y Apple es
+  `jaffett23://` y ninguna ruta empieza por `/app`.
 - La app web en un escritorio con sesión real: Google y Apple, y todas las secciones.
 - La entrada de verdad al panel se probó por Braulio; las pantallas se construyeron con el
   atajo de desarrollo.

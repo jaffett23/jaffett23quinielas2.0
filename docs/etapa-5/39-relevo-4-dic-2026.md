@@ -149,8 +149,8 @@ Después de la aprobación de Apple:
 5. **Vercel › `jaffett23-v2` › Settings › Git:** poner `main` como rama de producción y
    comprobar que el siguiente push salga con `target: production`. Mientras no, cada cambio
    del sitio se publica con «Redeploy» o «Promote to Production» a mano.
-6. Publicar la OTA de Android al canal `production`; verificar el paquete con el `grep` de
-   `CLAUDE.md`.
+6. ~~Publicar la OTA de Android al canal `production`~~: hecho el 5 de diciembre, grupo
+   `5fc911d5`, commit `95ee36a`, **solo Android**; el `grep` dio 1.
 7. Play Console: cuestionario de edad y contenido, seguridad de los datos, cuenta de demostración
    y pedir producción cuando Braulio decida.
 8. Las 4 vulnerabilidades de `npm audit` (3 moderadas, 1 crítica): sin revisar; no se tocó nada
