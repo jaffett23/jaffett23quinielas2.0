@@ -119,21 +119,25 @@ cuando haya otra razón nativa.
 
 ## Falta, en el orden acordado
 
-1. **Cerrar lo abierto en tiendas y panel**
+1. **Que un push a `main` publique en producción.** Hoy sale como vista previa (comprobado
+   con `7074e87` el 5 de diciembre); la producción es un redespliegue a mano de `fcfe455`.
+   Braulio revisa Vercel › `jaffett23-v2` › Settings › Git. Mientras tanto, cada cambio del
+   sitio se promueve a mano. **Va antes que lo demás:** `CLAUDE.md` dice lo contrario.
+2. **Cerrar lo abierto en tiendas y panel**
    - Braulio prueba «Corregir la hora» en el panel (pide su segundo factor).
    - Confirmar que las noticias de la Serie A aparecen en la app (la fuente entró en la 042).
    - El cuestionario de edad y de contenido de Google Play para la v2.
    - Pedir producción en Google Play: Braulio decidió esperar más días.
    - Google Play: seguridad de los datos y la cuenta de demostración.
    - Probar «Entrar con Google» en la compilación de Play (huella SHA-1 de la llave de firma).
-2. ~~**La lista del día del cambio de dominio**~~ y ~~**el relevo**~~: hechos el 4 de
+3. ~~**La lista del día del cambio de dominio**~~ y ~~**el relevo**~~: hechos el 4 de
    diciembre de 2026 (`docs/etapa-5/39-relevo-4-dic-2026.md`). Quedan los archivos de
    asociación si algún día se usan enlaces universales.
-3. **Medir el costo de Pronos** con la llave del modelo de lenguaje: cuánto cuesta una
+4. **Medir el costo de Pronos** con la llave del modelo de lenguaje: cuánto cuesta una
    jornada de razones y resúmenes.
-4. **Unos días con la v1 congelada** antes de soltarla: `deshacer()` y la vuelta del dominio
+5. **Unos días con la v1 congelada** antes de soltarla: `deshacer()` y la vuelta del dominio
    siguen disponibles mientras la 2.0.0 no se publique.
-5. **Las 4 vulnerabilidades de `npm audit`** (3 moderadas, 1 crítica): ver de qué paquete son
+6. **Las 4 vulnerabilidades de `npm audit`** (3 moderadas, 1 crítica): ver de qué paquete son
    antes de tocar dependencias.
 
 ## Pendiente de probar

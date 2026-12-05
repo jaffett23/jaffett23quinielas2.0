@@ -88,6 +88,12 @@ una clave (`"apple"`, `"google"`) y quien la usa la convierte en la dirección.
 **Comprobar un cambio contra un build viejo.** Una redirección «no funcionaba» y era el
 build anterior. Se reconstruye antes de medir.
 
+**Un push a `main` no garantiza producción en Vercel.** El 4 y el 5 de diciembre de 2026
+los pushes a `main` salieron como vista previa (`target: null`, alias `…-git-main-…`) y la
+producción siguió en el último redespliegue manual. *Desde entonces:* después de cada push
+se mira el despliegue con `list_deployments` y se confirma `target: production` antes de
+decir que algo está publicado.
+
 ## La base
 
 **Una política de `UPDATE` abre más de lo que parece.** Las dos que tenía `grupos` dejaban
