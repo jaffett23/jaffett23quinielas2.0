@@ -13,8 +13,9 @@ una vez del riesgo de hacerlo en fin de semana y se siguió adelante.
 - **Un push a `main` NO publica en producción** (comprobado el 5 de diciembre: el commit
   `7074e87` salió como vista previa, con el alias `…-git-main-…`, igual que `fcfe455`). La
   producción de hoy es un redespliegue hecho a mano desde el panel (`fcfe455`). Las tareas
-  programadas sí corren, porque hay un despliegue de producción. **Sin verificar:** qué rama
-  tiene puesta Vercel › `jaffett23-v2` › Settings › Git como rama de producción.
+  programadas sí corren, porque hay un despliegue de producción. La causa: la rama de
+  producción de Vercel seguía siendo `claude/install-project-skills-gy91qz`. Braulio la
+  cambió a `main` el 5 de diciembre.
 - Sitio: rutas de la v1 (`/quiniela`, `/bienvenida`, `/vivo`, `/tabla`, `/entrar`, `/registro*`,
   `/grupos*`, `/amigos`, `/invitacion/*`, `/p/*`, `/confirmar`, `/nueva-contrasena`) redirigen
   a `/` con 307; se quitó el `noindex` y se añadieron `robots.txt` y `sitemap.xml` (11 direcciones)
@@ -146,9 +147,8 @@ Después de la aprobación de Apple:
 2. Cambiar la contraseña de la cuenta de revisión y actualizarla en App Store Connect.
 3. Quitar la redirección `…vercel.app/app/` de Supabase Auth.
 4. Borrar el secreto `v1_conexion` del Vault.
-5. **Vercel › `jaffett23-v2` › Settings › Git:** poner `main` como rama de producción y
-   comprobar que el siguiente push salga con `target: production`. Mientras no, cada cambio
-   del sitio se publica con «Redeploy» o «Promote to Production» a mano.
+5. ~~Poner `main` como rama de producción en Vercel~~: hecho el 5 de diciembre, en Settings ›
+   Environments › Production › Branch Tracking.
 6. ~~Publicar la OTA de Android al canal `production`~~: hecho el 5 de diciembre, grupo
    `5fc911d5`, commit `95ee36a`, **solo Android**; el `grep` dio 1.
 7. Play Console: cuestionario de edad y contenido, seguridad de los datos, cuenta de demostración

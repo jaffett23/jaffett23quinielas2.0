@@ -120,10 +120,9 @@ compila la 21 solo por el icono sin marco: recomendación, esperar a otra razón
 
 ## Falta, en el orden acordado
 
-1. **Que un push a `main` publique en producción.** Hoy sale como vista previa (comprobado
-   con `7074e87` el 5 de diciembre); la producción es un redespliegue a mano de `fcfe455`.
-   Braulio revisa Vercel › `jaffett23-v2` › Settings › Git. Mientras tanto, cada cambio del
-   sitio se promueve a mano. **Va antes que lo demás:** `CLAUDE.md` dice lo contrario.
+1. ~~**Que un push a `main` publique en producción**~~: Braulio cambió la rama de producción
+   a `main` el 5 de diciembre (Settings › Environments › Production › Branch Tracking); antes
+   era `claude/install-project-skills-gy91qz`.
 2. **Cerrar lo abierto en tiendas y panel**
    - Braulio prueba «Corregir la hora» en el panel (pide su segundo factor).
    - Confirmar que las noticias de la Serie A aparecen en la app (la fuente entró en la 042).

@@ -100,11 +100,14 @@ una clave (`"apple"`, `"google"`) y quien la usa la convierte en la dirección.
 **Comprobar un cambio contra un build viejo.** Una redirección «no funcionaba» y era el
 build anterior. Se reconstruye antes de medir.
 
-**Un push a `main` no garantiza producción en Vercel.** El 4 y el 5 de diciembre de 2026
-los pushes a `main` salieron como vista previa (`target: null`, alias `…-git-main-…`) y la
-producción siguió en el último redespliegue manual. *Desde entonces:* después de cada push
-se mira el despliegue con `list_deployments` y se confirma `target: production` antes de
-decir que algo está publicado.
+**Cambiar de rama de trabajo no cambia la rama de producción de Vercel.** Cuando se pasó a
+trabajar sobre `main` (4 de diciembre de 2026), Vercel seguía publicando en producción la
+rama `claude/install-project-skills-gy91qz`, y cada push a `main` salía como vista previa
+(`target: null`, alias `…-git-main-…`); la producción se mantenía con «Redeploy» a mano. Se
+arregló el 5 de diciembre en Settings › **Environments** › Production › **Branch Tracking**
+(ya no está en Settings › Git). La API de Vercel no enseña ese campo. *Desde entonces:*
+después de cada push se mira el despliegue y se confirma `target: production` y el alias
+`jaffett23.com` antes de decir que algo está publicado.
 
 ## La base
 
