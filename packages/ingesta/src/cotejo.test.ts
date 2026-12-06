@@ -47,6 +47,25 @@ test("no corrige: local y visitante al revés, hora sin confirmar, ya jugado, do
   assert.deepEqual(correcciones(p, [ev("2026-12-20T21:00Z", "Cruz Azul", "Toluca")]), []);
 });
 
+test("un pospuesto encuentra su fecha nueva aunque esté a meses de la vieja", () => {
+  // El Rayo–Athletic de la Jornada 8: API-Sports lo dejó en octubre; ESPN lo tiene el 9 de diciembre.
+  const p = [{ id: 775, inicia_en: "2026-10-10T12:00:00Z", local: ["Rayo Vallecano", "Rayo"], visitante: ["Athletic Club", "Athletic"], estatus: "pospuesto" as const }];
+  const diciembre = [
+    ev("2026-12-05T15:15Z", "Rayo Vallecano", "Levante", { porJugar: false }),
+    ev("2026-12-09T19:00Z", "Rayo Vallecano", "Athletic Club"),
+    ev("2026-12-12T15:15Z", "Villarreal", "Rayo Vallecano"),
+  ];
+  assert.deepEqual(correcciones(p, diciembre), [{ partido: 775, inicia_en: "2026-12-09T19:00:00.000Z" }]);
+  // Sin él en ESPN, al revés, sin hora confirmada, ya jugado o con dos por jugar: nada.
+  assert.deepEqual(correcciones(p, diciembre.filter((e) => !e.local.includes("Rayo Vallecano") || e.visitante[0] !== "Athletic Club")), []);
+  assert.deepEqual(correcciones(p, [ev("2026-12-09T19:00Z", "Athletic Club", "Rayo Vallecano")]), []);
+  assert.deepEqual(correcciones(p, [ev("2026-12-09T19:00Z", "Rayo Vallecano", "Athletic Club", { horaValida: false })]), []);
+  assert.deepEqual(correcciones(p, [ev("2026-12-09T19:00Z", "Rayo Vallecano", "Athletic Club", { porJugar: false })]), []);
+  assert.deepEqual(correcciones(p, [ev("2026-12-09T19:00Z", "Rayo Vallecano", "Athletic Club"), ev("2026-12-16T19:00Z", "Rayo Vallecano", "Athletic Club")]), []);
+  // Un programado no se sale de su ventana de 5 días: el mismo evento no lo toca.
+  assert.deepEqual(correcciones([{ ...p[0]!, estatus: "programado" as const }], diciembre), []);
+});
+
 test("leerEventos toma local y visitante de ESPN", () => {
   const e = leerEventos({ events: [{ date: "2026-12-06T03:00Z", status: { type: { state: "pre" } },
     competitions: [{ timeValid: true, competitors: [{ homeAway: "away", team: { displayName: "Toluca" } }, { homeAway: "home", team: { displayName: "Cruz Azul", shortDisplayName: "Cruz Azul" } }] }] }] });

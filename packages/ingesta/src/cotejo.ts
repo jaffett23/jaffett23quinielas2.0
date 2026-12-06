@@ -9,6 +9,14 @@
  * API-Sports cambia la hora que mandaba, la ingesta le vuelve a hacer caso (ver la 033).
  * Solo se corrige con UN candidato claro y con la hora confirmada en ESPN (`timeValid`).
  *
+ * Los POSPUESTOS (044) también se cotejan, y sin la ventana de 5 días: su fecha es la vieja
+ * y la nueva puede estar a meses. El Rayo–Athletic de la Jornada 8 de LaLiga era del 10 de
+ * octubre; API-Sports lo dejó interrumpido con esa fecha y ESPN ya lo tenía el 9 de
+ * diciembre. Ahí el candidato es el partido POR JUGAR de esos dos equipos, en ese orden, en
+ * los próximos 14 días, y tiene que ser uno solo. La base lo vuelve `programado` con la hora
+ * de ESPN (`horas_segunda_fuente`) y, mientras API-Sports siga mandando la fecha vieja, lo
+ * que diga del estatus es del partido viejo y no se le hace caso (`ingesta_liga`).
+ *
  * ESPN no acepta rangos en `dates`: un día o un mes. Se piden los meses que tocan.
  */
 import { rpc, type Base } from "./base.ts";
@@ -23,7 +31,7 @@ const VENTANA_MS = 5 * 86_400_000;
 const MINIMO_MS = 10 * 60_000;
 
 export type EventoEspn = { fecha: string; horaValida: boolean; porJugar: boolean; local: string[]; visitante: string[] };
-export type PartidoCotejo = { id: number; inicia_en: string; local: string[]; visitante: string[] };
+export type PartidoCotejo = { id: number; inicia_en: string; local: string[]; visitante: string[]; estatus?: "programado" | "pospuesto" };
 export type Correccion = { partido: number; inicia_en: string };
 
 /** Palabras que no distinguen a un equipo: «Club», «FC», «de»… «Real» y «Atlético» sí distinguen (Madrid). */
@@ -45,12 +53,17 @@ export function mismoEquipo(a: string[], b: string[]): boolean {
   return false;
 }
 
-/** Lo que hay que corregir: un solo candidato claro, por jugar, con hora confirmada y distinta. */
+/**
+ * Lo que hay que corregir: un solo candidato claro, por jugar, con hora confirmada y distinta.
+ * Un programado busca a 5 días de su hora; un pospuesto, el único por jugar de esos dos equipos.
+ */
 export function correcciones(partidos: PartidoCotejo[], eventos: EventoEspn[]): Correccion[] {
   const salida: Correccion[] = [];
   for (const p of partidos) {
     const t = Date.parse(p.inicia_en);
-    const candidatos = eventos.filter((e) => Math.abs(Date.parse(e.fecha) - t) <= VENTANA_MS && mismoEquipo(p.local, e.local) && mismoEquipo(p.visitante, e.visitante));
+    const pospuesto = p.estatus === "pospuesto";
+    const candidatos = eventos.filter((e) => (pospuesto ? e.porJugar : Math.abs(Date.parse(e.fecha) - t) <= VENTANA_MS)
+      && mismoEquipo(p.local, e.local) && mismoEquipo(p.visitante, e.visitante));
     if (candidatos.length !== 1) continue;
     const e = candidatos[0]!;
     if (!e.porJugar || !e.horaValida) continue;

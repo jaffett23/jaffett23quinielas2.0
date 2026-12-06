@@ -23,7 +23,7 @@ async function futbol(liga: LigaApi, ahora: Date): Promise<Carga> {
   const filas: Fila[] = [];
   for (const f of fixtures) {
     const ronda = rondaFutbol(liga, f.league.round, torneoPorFecha(regulares, f.fixture.date));
-    if (ronda) filas.push({ ronda, partido: partidoFutbol(f, ronda) });
+    if (ronda) filas.push({ ronda, partido: partidoFutbol(f, ronda, ahora) });
   }
   return armarCarga(liga, filas, equipos.map((e) => equipo(liga.clave, e.team.id, e.team.name, e.team.code)), ahora);
 }

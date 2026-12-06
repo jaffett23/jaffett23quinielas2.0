@@ -162,6 +162,17 @@ partidos a la misma hora exacta a más de 7 días.
 **Un aplazado no reprogramado puede quedar como «cancelado»** en el proveedor. Las
 predicciones siguen en esa fila y se califican solas si se reprograma.
 
+**Un interrumpido puede quedarse «interrumpido» meses.** El Rayo–Athletic de la Jornada 8 de
+LaLiga (10 de octubre de 2026) se suspendió antes de empezar y API-Sports lo dejó en `INT`, 0–0
+y con la fecha vieja; ESPN ya lo tenía el 9 de diciembre. La ingesta traducía `INT` a «en
+curso»: la app lo enseñó en vivo dos meses, LaLiga y su Último en pie se quedaron en la
+Jornada 8 y la pasada de 5 minutos pidió LaLiga 288 veces al día. «Atorado» lo decía en Salud
+desde octubre, sin correo. *Desde entonces* (044, 6 de diciembre de 2026): `INT`/`SUSP` es
+«en curso» solo 4 horas y después pospuesto; un pospuesto con la fecha vieja ya pasada no
+detiene ninguna jornada; el cotejo con ESPN busca la fecha nueva de los pospuestos y los
+vuelve programados; y mientras API-Sports mande la hora vieja, su estatus no pisa al nuestro.
+Si el día del partido API-Sports sigue sin actualizarlo, el marcador se pone en el panel.
+
 **En un cambio, `player` es quien sale y `assist` quien entra.** Una tarjeta sin id de
 jugador es del cuerpo técnico.
 

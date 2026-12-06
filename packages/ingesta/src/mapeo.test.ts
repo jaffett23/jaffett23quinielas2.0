@@ -4,6 +4,7 @@ import { armarCarga, equipo, estatusAmericano, estatusFutbol, minutoFutbol, part
 import { LIGAS } from "./ligas.ts";
 
 const liga = (c: string) => LIGAS.find((l) => l.clave === c)!;
+const AHORA = new Date("2026-12-06T00:00:00Z");
 
 const fixture = (o: { id?: number; ronda?: string; corto?: string; gl?: number | null; gv?: number | null; pl?: number | null; pv?: number | null; fecha?: string; local?: number; visita?: number }) => ({
   fixture: { id: o.id ?? 1, date: o.fecha ?? "2026-07-17T01:00:00+00:00", venue: { name: "Estadio Victoria", city: "Aguascalientes" }, status: { short: o.corto ?? "FT", elapsed: 90, extra: null } },
@@ -23,6 +24,34 @@ test("estatus: lo que no conocemos es programado, nunca final", () => {
   assert.equal(estatusFutbol("XYZ"), "programado");
   assert.equal(estatusAmericano("AOT"), "final");
   assert.equal(estatusAmericano("Q3"), "en_curso");
+});
+
+test("estatus: interrumpido o suspendido es en curso unas horas, después pospuesto", () => {
+  const inicio = "2026-10-10T12:00:00+00:00";
+  assert.equal(estatusFutbol("INT"), "en_curso");
+  assert.equal(estatusFutbol("INT", inicio, new Date("2026-10-10T13:10:00Z")), "en_curso");
+  assert.equal(estatusFutbol("SUSP", inicio, new Date("2026-10-10T15:59:00Z")), "en_curso");
+  assert.equal(estatusFutbol("SUSP", inicio, new Date("2026-10-10T16:01:00Z")), "pospuesto");
+  assert.equal(estatusFutbol("INT", inicio, new Date("2026-12-06T00:00:00Z")), "pospuesto");
+  // Lo demás no depende del reloj: un 2H de hace dos meses sigue siendo lo que diga el proveedor.
+  assert.equal(estatusFutbol("2H", inicio, new Date("2026-12-06T00:00:00Z")), "en_curso");
+  assert.equal(estatusFutbol("NS", inicio, new Date("2026-12-06T00:00:00Z")), "programado");
+});
+
+test("el Rayo–Athletic de la Jornada 8: INT de octubre llega pospuesto y sin marcador", () => {
+  const r = rondaFutbol(liga("laliga"), "Regular Season - 8")!;
+  const base = fixture({ id: 1570410, ronda: "Regular Season - 8", corto: "INT", gl: 0, gv: 0, fecha: "2026-10-10T12:00:00+00:00", local: 728, visita: 531 });
+  // Así lo manda API-Sports: «Match Interrupted», sin minuto, con la fecha de octubre.
+  const f = { ...base, fixture: { ...base.fixture, status: { short: "INT", elapsed: null, extra: null } } };
+  const p = partidoFutbol(f, r, AHORA);
+  assert.equal(p.estatus, "pospuesto");
+  assert.equal(p.goles_local, null);
+  assert.equal(p.goles_visitante, null);
+  assert.equal(p.minuto, null);
+  // El mismo partido, recién interrumpido, sí está en curso y con su marcador.
+  const vivo = partidoFutbol(f, r, new Date("2026-10-10T12:30:00Z"));
+  assert.equal(vivo.estatus, "en_curso");
+  assert.equal(vivo.goles_local, 0);
 });
 
 test("Liga MX: el torneo es la temporada", () => {
@@ -64,11 +93,11 @@ test("NFL: pretemporada no cuenta, el Pro Bowl no existe", () => {
 
 test("partido de futbol: penales y marcador", () => {
   const r = rondaFutbol(liga("liga-mx"), "Quarter-finals", "Apertura")!;
-  const p = partidoFutbol(fixture({ corto: "PEN", gl: 1, gv: 1, pl: 4, pv: 5 }), r);
+  const p = partidoFutbol(fixture({ corto: "PEN", gl: 1, gv: 1, pl: 4, pv: 5 }), r, AHORA);
   assert.equal(p.estatus, "final");
   assert.equal(p.penales, "visitante");
   assert.equal(p.goles_local, 1);
-  const n = partidoFutbol(fixture({ corto: "NS", gl: null, gv: null }), r);
+  const n = partidoFutbol(fixture({ corto: "NS", gl: null, gv: null }), r, AHORA);
   assert.equal(n.goles_local, null);
   assert.equal(n.penales, null);
   assert.equal(n.id, "futbol:1");
@@ -102,7 +131,7 @@ test("armarCarga: numera por fecha y elige la temporada vigente", () => {
   const l = liga("liga-mx");
   const mk = (ronda: string, fecha: string, corto: string, id: number, torneo?: string) => {
     const r = rondaFutbol(l, ronda, torneo)!;
-    return { ronda: r, partido: partidoFutbol(fixture({ id, ronda, fecha, corto }), r) };
+    return { ronda: r, partido: partidoFutbol(fixture({ id, ronda, fecha, corto }), r, AHORA) };
   };
   const filas = [
     mk("Apertura - 2", "2026-07-24T01:00:00+00:00", "FT", 2),
@@ -119,7 +148,7 @@ test("armarCarga: numera por fecha y elige la temporada vigente", () => {
 
 test("armarCarga: un partido adelantado no cuela su jornada entre las demás", () => {
   const l = liga("laliga");
-  const mk = (ronda: string, fecha: string, id: number) => { const r = rondaFutbol(l, ronda)!; return { ronda: r, partido: partidoFutbol(fixture({ id, ronda, fecha, corto: "NS" }), r) }; };
+  const mk = (ronda: string, fecha: string, id: number) => { const r = rondaFutbol(l, ronda)!; return { ronda: r, partido: partidoFutbol(fixture({ id, ronda, fecha, corto: "NS" }), r, AHORA) }; };
   const c = armarCarga(l, [
     mk("Regular Season - 14", "2026-11-28T20:00:00+00:00", 1),
     mk("Regular Season - 23", "2026-12-02T20:00:00+00:00", 2),

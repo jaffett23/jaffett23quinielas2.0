@@ -31,13 +31,31 @@ const FUTBOL: Record<string, Estatus> = {
   PST: "pospuesto",
   CANC: "cancelado", ABD: "cancelado", AWD: "cancelado", WO: "cancelado",
 };
+
+/**
+ * Interrumpido (`INT`) y suspendido (`SUSP`) son «en curso» solo mientras pueden reanudarse
+ * ese mismo día. El Rayo–Athletic de la Jornada 8 de LaLiga (10 de octubre de 2026) se
+ * suspendió antes de empezar y API-Sports lo dejó en `INT`, con su fecha vieja, dos meses:
+ * la app lo enseñaba en vivo, 0–0, y la jornada no terminaba nunca. Pasadas estas horas
+ * desde el inicio es un pospuesto: se puntúa cuando se juegue, y la fecha nueva la trae la
+ * segunda fuente (`cotejo.ts`). Las mismas 4 horas que «atorado» en `incidencias()`.
+ */
+export const INTERRUMPIDO_MAX_MS = 4 * 3600_000;
+const INTERRUMPIDOS = new Set(["INT", "SUSP"]);
 const AMERICANO: Record<string, Estatus> = {
   NS: "programado",
   Q1: "en_curso", Q2: "en_curso", Q3: "en_curso", Q4: "en_curso", OT: "en_curso", HT: "en_curso", BT: "en_curso",
   FT: "final", AOT: "final",
   PST: "pospuesto", CANC: "cancelado",
 };
-export const estatusFutbol = (corto: string): Estatus => FUTBOL[corto] ?? "programado";
+/**
+ * El estatus de un partido de futbol. Con `inicia` y `ahora`, un interrumpido o suspendido
+ * que lleva más de `INTERRUMPIDO_MAX_MS` así deja de estar en curso: es un pospuesto.
+ */
+export function estatusFutbol(corto: string, inicia?: string, ahora?: Date): Estatus {
+  if (INTERRUMPIDOS.has(corto) && inicia && ahora && ahora.getTime() - Date.parse(inicia) > INTERRUMPIDO_MAX_MS) return "pospuesto";
+  return FUTBOL[corto] ?? "programado";
+}
 export const estatusAmericano = (corto: string): Estatus => AMERICANO[corto] ?? "programado";
 
 // ── Rondas ─────────────────────────────────────────────────────────────────
@@ -107,8 +125,8 @@ export function minutoFutbol(corto: string, transcurrido?: number | null, extra?
   return extra ? `${transcurrido}+${extra}'` : `${transcurrido}'`;
 }
 
-export function partidoFutbol(f: FixtureFutbol, ronda: Ronda): PartidoIngesta {
-  const estatus = estatusFutbol(f.fixture.status.short);
+export function partidoFutbol(f: FixtureFutbol, ronda: Ronda, ahora: Date): PartidoIngesta {
+  const estatus = estatusFutbol(f.fixture.status.short, f.fixture.date, ahora);
   const pl = f.score.penalty.home, pv = f.score.penalty.away;
   const penales = f.fixture.status.short === "PEN" && pl != null && pv != null && pl !== pv ? (pl > pv ? "local" : "visitante") : null;
   const conMarcador = estatus === "final" || estatus === "en_curso";
