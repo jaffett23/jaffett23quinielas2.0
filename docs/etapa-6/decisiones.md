@@ -117,3 +117,14 @@ de Braulio con su fecha, y entonces se construye.
   grande de la B cuando estás fuera), la tienda (recomendada C, vitrina de Coin y monedero con
   el libro) y la compra cuando no alcanza (recomendada B, eliges paquete y confirmas). Espera
   la elección de Braulio.
+- **Elegido por Braulio el 7 de diciembre de 2026 (artefacto 44):** moneda **B** (disco dorado
+  con la Chispa calada, color `oro`); corazón **A** (píldora «+♥» junto a las vidas; fuera, la
+  tarjeta «Volver»); tienda **C** (vitrina de Coin y monedero con el libro) pero **el «+» del
+  saldo de Coin abre los paquetes**; compra **B** (eliges paquete y confirmas aparte). Aviso
+  cuando se acredita un pago pendiente, fuera del tope de 3 al día: sí. En la web se ve el
+  saldo y se gasta, sin paquetes: sí.
+- **Precios propuestos por Braulio el mismo día (en dólares, por confirmar moneda base):**
+  1 Coin ≈ 1 USD. Corazón: 10 Coin, con **50 % de descuento de lanzamiento** (5 Coin) porque
+  las temporadas ya empezaron. Paquetes: 10 Coin a 10 USD, 20 Coin a 18 USD (−10 %), 100 Coin
+  a 80 USD (−20 %). Abierto: moneda base (pesos o dólares), el paquete de 100 frente al tope
+  de corazones y cuándo termina la promoción.
