@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bajas de la NFL · tres variantes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 41. El bloque de bajas de la NFL en la previa del partido.
+   Tres teléfonos, uno por variante, con la hoja de la ficha abierta en «Previa». Arriba, un
+   conmutador con tres momentos reales del proveedor (viernes, domingo y lunes). Los datos son
+   las respuestas crudas de API-Sports del 7 de diciembre de 2026, y la traducción la hace aquí
+   mismo, en el navegador, la regla que se propone para packages/reglas. Solo tema claro. */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78;
+  --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --fondo: #FFFFFF; --azul: #1F86EA; --hielo: #5CB0FF;
+  --lima: #D8FF5E; --lima-tinta: #24330A;
+  --rojo: #E5484D; --rojo-tinta: #B42318; --verde: #18A058; --ambar: #F5A524; --ambar-tinta: #B87400;
+  --linea: rgba(20, 10, 40, .10); --velo: rgba(20, 10, 40, .06);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vidrio: linear-gradient(140deg, rgba(255,255,255,.82), rgba(255,255,255,.52));
+  --vidrio-sombra: 0 10px 30px -14px rgba(40,20,70,.22), 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 .5px rgba(20,10,40,.07);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--fondo); }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pagina { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; font-weight: 600; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+h1 b { color: var(--magenta); }
+.entrada { color: var(--tinta-2); max-width: 68ch; margin: 0 0 10px; }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.indice a { display: inline-block; padding: 7px 14px; border-radius: 99px; background: var(--velo); color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+.indice a:hover { background: color-mix(in srgb, var(--magenta) 12%, white); color: var(--magenta-tinta); }
+
+.seccion { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--linea); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -.025em; line-height: 1.05; margin: 0 0 8px; text-wrap: balance; }
+.seccion > p { color: var(--tinta-2); max-width: 70ch; margin: 0 0 22px; }
+
+.estados { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; padding: 10px 0; margin: 0 0 18px; background: color-mix(in srgb, var(--fondo) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--fondo); }
+.conmutador { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--velo); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.conmutador button { border: 0; background: none; padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--tinta-2); white-space: nowrap; transition: background .2s, color .2s, box-shadow .2s; }
+.conmutador button[aria-pressed="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+.leyenda-estado { margin: 8px 0 0; font-size: 13.5px; color: var(--tinta-2); max-width: 86ch; }
+
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 1060px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+.var { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.var-cab { display: flex; align-items: baseline; gap: 10px; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 20px; letter-spacing: -.015em; margin: 0; }
+.var-idea { margin: 2px 0 0; color: var(--tinta-2); font-size: 14px; min-height: 6.2em; }
+@media (max-width: 1060px) { .var-idea { min-height: 0; } }
+.notas { margin: 0 auto; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--tinta-2); max-width: 350px; width: 100%; }
+.notas li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; }
+.notas li::before { content: "+"; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo); }
+
+/* ── El teléfono y la hoja de la ficha ───────────────────────────────────── */
+.tel { position: relative; width: 100%; max-width: 350px; height: 740px; margin: 0 auto; border-radius: 46px; background: #F1EEF4; border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30,10,40,.28); overflow: hidden; isolation: isolate; display: flex; flex-direction: column; font-size: 13px; line-height: 1.3; }
+.tel::before, .tel::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(50px); pointer-events: none; }
+.tel::before { width: 240px; height: 240px; left: -80px; top: 10px; background: rgba(239,48,147,.30); }
+.tel::after { width: 270px; height: 270px; right: -100px; top: 60px; background: rgba(92,176,255,.36); }
+.tras { flex: none; padding: 22px 16px 12px; display: flex; align-items: center; gap: 10px; opacity: .55; }
+.tras-aro { width: 34px; height: 34px; border-radius: 50%; border: 3px solid transparent; background: conic-gradient(var(--hielo), var(--magenta) 70%, var(--linea) 70%) border-box; -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px)); }
+.tras-nombre { font-family: var(--titulo); font-weight: 800; font-size: 19px; letter-spacing: -.02em; }
+.hoja { position: relative; flex: 1; min-height: 0; margin: 0 8px; border-radius: 30px 30px 0 0; background: #fff; box-shadow: 0 -10px 40px -10px rgba(20,10,40,.25); display: flex; flex-direction: column; }
+.asa { width: 36px; height: 4px; border-radius: 2px; background: var(--linea); margin: 9px auto 6px; flex: none; }
+.duelo { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; padding: 2px 14px 10px; }
+.duelo-eq { display: grid; justify-items: center; gap: 2px; }
+.duelo-eq b { font-family: var(--titulo); font-weight: 800; font-size: 15px; letter-spacing: -.02em; }
+.duelo-hora { text-align: center; }
+.duelo-hora b { display: block; font-family: var(--titulo); font-weight: 800; font-size: 21px; font-variant-numeric: tabular-nums; }
+.duelo-hora span { font-size: 11px; color: var(--tinta-2); }
+.segmento { flex: none; margin: 0 14px 10px; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 99px; background: var(--velo); }
+.segmento span { text-align: center; padding: 7px 0; border-radius: 99px; font-weight: 600; font-size: 12.5px; color: var(--tinta-2); }
+.segmento span.on { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+.cuerpo { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 14px 22px; display: flex; flex-direction: column; gap: 12px; scrollbar-width: none; overscroll-behavior: contain; }
+.cuerpo::-webkit-scrollbar { display: none; }
+.cuerpo > * { flex: none; }
+
+.rotulo { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--tinta-3); }
+.titulo { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 20px; }
+.titulo .nota { font-size: 11px; color: var(--tinta-2); }
+.tenue { color: var(--tinta-2); }
+.num { font-family: var(--titulo); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.cara { display: flex; align-items: center; padding: 6px 0; border-top: 1px solid var(--linea); font-size: 12px; }
+.cara > :first-child, .cara > :last-child { width: 70px; font-variant-numeric: tabular-nums; }
+.cara > :last-child { text-align: right; }
+.cara .rot { flex: 1; text-align: center; color: var(--tinta-2); }
+.cara .gana { font-family: var(--titulo); font-weight: 800; font-size: 14px; }
+.cara .pierde { font-weight: 600; color: var(--tinta-2); }
+.casco { display: inline-block; flex: none; vertical-align: middle; }
+
+/* Estatus: un tinte por significado y nada más */
+.e-fuera { color: var(--rojo-tinta); }
+.e-duda { color: var(--ambar-tinta); }
+.e-inactivo { color: var(--tinta); }
+.e-tecnica, .e-lista { color: var(--tinta-3); }
+.punto { width: 7px; height: 7px; border-radius: 50%; flex: none; display: inline-block; }
+.p-fuera { background: var(--rojo); } .p-duda { background: var(--ambar); } .p-inactivo { background: var(--tinta); } .p-tecnica { background: var(--tinta-3); } .p-lista { background: transparent; box-shadow: inset 0 0 0 1.5px var(--tinta-3); }
+
+.vacio-prov { display: flex; gap: 8px; align-items: flex-start; padding: 9px 10px; border-radius: 12px; background: var(--velo); font-size: 11.5px; color: var(--tinta-2); }
+.vacio-prov svg { flex: none; margin-top: 1px; }
+
+/* ── A · Desplegable ─────────────────────────────────────────────────────── */
+.acorde { border-radius: 16px; background: var(--velo); overflow: hidden; }
+.acorde-cab { width: 100%; border: 0; background: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; text-align: left; }
+.acorde-cab b { font-weight: 700; font-size: 13.5px; }
+.acorde-res { font-size: 11.5px; color: var(--tinta-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.acorde-res i { font-style: normal; font-family: var(--titulo); font-weight: 800; font-size: 15px; color: var(--tinta); margin-left: 6px; }
+.acorde-cuerpo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 14px 12px; }
+.a-col { min-width: 0; display: grid; gap: 7px; align-content: start; }
+.a-cab { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12px; }
+.a-baja b { display: block; font-weight: 600; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.a-baja span { display: block; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.a-lista { border: 0; background: none; padding: 0; text-align: left; font-size: 11px; color: var(--tinta-2); text-decoration: underline; text-decoration-color: var(--linea); text-underline-offset: 3px; }
+.a-lista-cuerpo { display: grid; gap: 4px; font-size: 11px; color: var(--tinta-2); }
+
+/* ── B · Por estatus ─────────────────────────────────────────────────────── */
+.b-bloque { display: grid; gap: 10px; }
+.b-grupo { border-radius: 18px; padding: 4px 12px; background: var(--velo); }
+.b-grupo-cab { display: flex; align-items: center; gap: 7px; padding: 8px 0 6px; font-weight: 700; font-size: 12.5px; }
+.b-grupo-cab .cuenta { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.b-fila { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 9px; padding: 8px 0; border-top: 1px solid var(--linea); }
+.b-nombre { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.b-nombre b { font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pos { flex: none; font-size: 9.5px; font-weight: 700; letter-spacing: .04em; color: var(--tinta-2); padding: 1px 5px; border-radius: 6px; background: rgba(20,10,40,.07); }
+.b-det { font-size: 11px; color: var(--tinta-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.b-der { text-align: right; font-size: 11px; color: var(--tinta-2); white-space: nowrap; }
+.b-der b { display: block; font-weight: 700; font-size: 11.5px; color: var(--tinta); }
+.practica { display: inline-flex; gap: 2px; vertical-align: middle; margin-right: 4px; }
+.practica i { width: 9px; height: 4px; border-radius: 2px; background: var(--linea); }
+.practica i.si { background: var(--ambar); }
+.b-pie { width: 100%; border: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 12px; border-radius: 14px; background: none; box-shadow: inset 0 0 0 1px var(--linea); font-size: 12px; text-align: left; }
+.b-pie span { color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.b-sin { padding: 10px 0 12px; font-size: 12px; color: var(--tinta-2); border-top: 1px solid var(--linea); }
+
+/* ── C · Frente a frente ─────────────────────────────────────────────────── */
+.c-marcador { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 12px 12px 10px; border-radius: 18px; background: var(--velo); }
+.c-lado { display: flex; align-items: center; gap: 8px; }
+.c-lado.der { flex-direction: row-reverse; text-align: right; }
+.c-lado .num { font-size: 30px; line-height: 1; }
+.c-lado small { display: block; font-size: 10.5px; color: var(--tinta-2); line-height: 1.25; white-space: nowrap; }
+.c-centro { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--tinta-3); text-align: center; }
+.c-barra { grid-column: 1 / -1; display: flex; height: 6px; gap: 2px; border-radius: 4px; overflow: hidden; }
+.c-barra i { display: block; }
+.c-tabla { display: grid; }
+.c-unidad { display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr); gap: 6px; padding: 9px 0; border-top: 1px solid var(--linea); align-items: start; }
+.c-unidad .rot { text-align: center; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: var(--tinta-3); padding-top: 5px; }
+.c-pilas { display: flex; flex-wrap: wrap; gap: 4px; align-content: flex-start; }
+.c-pilas.izq { justify-content: flex-end; }
+.chip { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; border: 0; padding: 4px 7px; border-radius: 99px; background: #fff; box-shadow: inset 0 0 0 1px var(--linea); font-size: 11px; font-weight: 600; white-space: nowrap; }
+.chip .pos { padding: 0 3px; background: none; }
+.chip span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.chip[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--tinta); }
+.chip.f { background: color-mix(in srgb, var(--rojo) 10%, white); }
+.chip.d { background: color-mix(in srgb, var(--ambar) 14%, white); }
+.c-ninguna { font-size: 11px; color: var(--tinta-3); padding-top: 4px; }
+.c-det { margin-top: -2px; padding: 10px 12px; border-radius: 14px; background: var(--velo); font-size: 12px; display: grid; gap: 2px; }
+.c-det b { font-weight: 700; font-size: 13px; }
+.c-lista { font-size: 11.5px; color: var(--tinta-2); text-align: center; padding-top: 2px; }
+
+/* Las tablas de abajo */
+.tabla-envoltura { overflow-x: auto; border-radius: 18px; box-shadow: inset 0 0 0 1px var(--linea); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; min-width: 640px; }
+th, td { text-align: left; padding: 9px 12px; border-top: 1px solid var(--linea); vertical-align: top; }
+thead th { border-top: 0; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2); font-weight: 700; background: var(--velo); }
+td code { font-size: 12px; color: var(--tinta-2); word-break: break-word; }
+.fuera-regla td { opacity: .45; }
+@media (max-width: 700px) {
+  table { min-width: 0; } thead { display: none; }
+  tbody tr { display: grid; gap: 4px; padding: 10px 12px; border-top: 1px solid var(--linea); }
+  tbody tr:first-child { border-top: 0; }
+  td { border: 0; padding: 0; }
+}
+.preguntas { display: grid; gap: 14px; padding: 0; margin: 0; list-style: none; counter-reset: p; max-width: 78ch; }
+.preguntas li { counter-increment: p; display: grid; grid-template-columns: 34px 1fr; gap: 10px; }
+.preguntas li::before { content: counter(p); font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); line-height: 1.2; }
+.preguntas b { display: block; }
+.preguntas span { color: var(--tinta-2); font-size: 14px; }
+.leyenda-color { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--tinta-2); margin: 0 0 18px; }
+.leyenda-color span { display: inline-flex; align-items: center; gap: 6px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="pagina">
+  <p class="etapa">Etapa 6 · 41 · Bajas de la NFL · paso 2</p>
+  <h1>Quién no juega, <b>en la previa de la NFL</b></h1>
+  <p class="entrada">El bloque de bajas dentro de la ficha del partido, pestaña «Previa». Tres formas de enseñarlo, con datos reales de API-Sports del 7 de diciembre de 2026 y traducidos aquí mismo por la regla que se propone. El conmutador cambia el momento: lo que el proveedor tiene el viernes, el domingo y el lunes.</p>
+  <ul class="indice">
+    <li><a href="#variantes">Las tres variantes</a></li>
+    <li><a href="#traduccion">Cómo se traduce</a></li>
+    <li><a href="#regla">Qué entra a un partido</a></li>
+    <li><a href="#preguntas">Lo que hay que decidir</a></li>
+  </ul>
+
+  <section class="seccion" id="variantes">
+    <h2>Las tres variantes</h2>
+    <p>Las tres comparten lo de arriba de la hoja y la fila «Bajas» del cara a cara, que ya existe en el futbol. Cambia solo el bloque. Todo se puede tocar.</p>
+    <div class="estados">
+      <div class="conmutador" role="group" aria-label="Momento" id="conmutador"></div>
+      <p class="leyenda-estado" id="leyenda"></p>
+    </div>
+    <div class="leyenda-color">
+      <span><i class="punto p-fuera"></i>Fuera</span>
+      <span><i class="punto p-duda"></i>En duda</span>
+      <span><i class="punto p-inactivo"></i>Inactivo por lesión</span>
+      <span><i class="punto p-tecnica"></i>Decisión técnica</span>
+      <span><i class="punto p-lista"></i>Lista de lesionados</span>
+    </div>
+    <div class="tres">
+      <article class="var">
+        <div>
+          <div class="var-cab"><span class="var-letra">A</span><h3 class="var-nombre">El desplegable</h3></div>
+          <p class="var-idea">Igual que en el futbol: cerrado, con la cuenta de cada lado; abierto, dos columnas. La lista de lesionados se queda en una línea al pie de cada columna.</p>
+        </div>
+        <div class="tel" id="telA"></div>
+        <ul class="notas">
+          <li>Cero piezas nuevas: es el <code>Desplegable</code> y la <code>ListaBajas</code> de hoy, con un estatus más.</li>
+          <li>La previa sigue corta; quien no quiere bajas no las ve.</li>
+          <li class="menos">En dos columnas de 150 px no cabe la posición ni la práctica: se pierde lo que hace útil a la NFL.</li>
+          <li class="menos">Cerrado, «3 · 7» no dice si son titulares o suplentes.</li>
+        </ul>
+      </article>
+      <article class="var">
+        <div>
+          <div class="var-cab"><span class="var-letra">B</span><h3 class="var-nombre">Por estatus</h3></div>
+          <p class="var-idea">Siempre abierto y en una columna: primero los que no juegan, luego los dudosos con su práctica, luego los inactivos. La lista de lesionados va al final, plegada.</p>
+        </div>
+        <div class="tel" id="telB"></div>
+        <ul class="notas">
+          <li>Cabe todo: posición, zona, práctica del viernes y semana de regreso.</li>
+          <li>Se lee en el orden en que importa para tu marcador.</li>
+          <li>La barrita de práctica (completa, limitada, nada) se entiende sin palabras.</li>
+          <li class="menos">La hoja se alarga: con 7 bajas por lado, el bloque mide dos pantallas.</li>
+        </ul>
+      </article>
+      <article class="var">
+        <div>
+          <div class="var-cab"><span class="var-letra">C</span><h3 class="var-nombre">Frente a frente</h3></div>
+          <p class="var-idea">Un marcador de bajas arriba y, debajo, las dos plantillas una contra otra por unidad: ataque, defensa y especiales. Cada baja es una píldora; al tocarla, su detalle.</p>
+        </div>
+        <div class="tel" id="telC"></div>
+        <ul class="notas">
+          <li>Responde de un vistazo «¿a quién le pega más?», que es lo que decide un marcador.</li>
+          <li>Compacto aunque haya muchas: las píldoras se acomodan.</li>
+          <li class="menos">Pide la posición: una petición más por equipo y semana (<code>/players</code>), y 3 de cada 10 bajas no la traen.</li>
+          <li class="menos">La zona del cuerpo queda a un toque.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="seccion" id="traduccion">
+    <h2>Cómo se traduce</h2>
+    <p>Cada registro del momento elegido, tal como llegó y como se enseña. El estatus se arma leyendo la descripción por partes; el campo <code>status</code> solo desempata. Los renglones tenues son los que la regla deja fuera de este partido.</p>
+    <div class="tabla-envoltura"><table>
+      <thead><tr><th>Jugador</th><th>Llegó (<code>status</code> · <code>description</code>)</th><th>Se enseña</th></tr></thead>
+      <tbody id="tablaTraduccion"></tbody>
+    </table></div>
+  </section>
+
+  <section class="seccion" id="regla">
+    <h2>Qué entra a un partido</h2>
+    <p>El proveedor no dice a qué partido va cada baja y no limpia lo viejo. La regla, pura y con sus pruebas en <code>packages/reglas</code>:</p>
+    <ul class="preguntas">
+      <li><div><b>Con semana: entra solo si es la semana del partido y el rival coincide.</b><span>«Out for Week 13 vs. Houston» entra al Steelers–Texans de la semana 13. «Questionable for Week 14 vs. Atlanta» no entra al Browns–Bengals, aunque llegue en la misma respuesta.</span></div></li>
+      <li><div><b>Sin semana (lista de lesionados, PUP, NFI): entra como «fuera por tiempo».</b><span>Si su fecha es de esta temporada. Los dos registros de 2021 que trae Washington se descartan.</span></div></li>
+      <li><div><b>Un equipo que llega vacío no borra lo que había.</b><span>Desde la medición del paso 1, el hueco cambió de equipos: en la mañana del 7 vinieron vacíos Jaguars, Patriots, Giants y Raiders; ocho horas después Patriots y Giants ya traían datos, pero Cowboys, Chargers y Rams llegaron en cero. Se guarda la última respuesta con datos y, si nunca hubo, el lado dice que el proveedor no los manda (estado «Lunes»).</span></div></li>
+    </ul>
+  </section>
+
+  <section class="seccion" id="preguntas">
+    <h2>Lo que hay que decidir</h2>
+    <ul class="preguntas">
+      <li><div><b>Cuál variante, o qué mezcla.</b><span>Mi recomendación: <strong>B</strong>, con el marcador de bajas de C en vez de la fila del cara a cara. La NFL vive de la posición y de la práctica del viernes, y A no tiene dónde ponerlas.</span></div></li>
+      <li><div><b>¿Los inactivos por decisión técnica cuentan como baja?</b><span>Jugadores sin lesión reportada que el cuerpo técnico deja fuera (64 en la semana 13; el Browns–Bengals tiene 11). Recomiendo enseñarlos aparte y sin sumarlos al número de bajas, como en las tres variantes.</span></div></li>
+      <li><div><b>¿Se enseña la lista de lesionados?</b><span>Llega a ser la mitad de cada respuesta y casi nunca cambia el partido. Las tres la pliegan; la otra opción es quitarla.</span></div></li>
+      <li><div><b>¿Se pide la posición?</b><span><code>/players</code> una vez por semana y equipo: 32 peticiones a la semana. B la usa como etiqueta; C la necesita.</span></div></li>
+      <li><div><b>¿Pronos las usa?</b><span>Como contexto para su razón («Houston llega sin Hunter»), no para el marcador, que sigue saliendo del modelo. Esto se decide en un paso aparte.</span></div></li>
+    </ul>
+  </section>
+</main>
+
+<script>
+const DATOS = {"equipos": {"PIT": {"nombre": "Steelers", "c1": "#000000", "c2": "#ffb612", "ciudad": "Pittsburgh"}, "HOU": {"nombre": "Texans", "c1": "#021018", "c2": "#eb0028", "ciudad": "Houston"}, "CLE": {"nombre": "Browns", "c1": "#472a08", "c2": "#ff3c00", "ciudad": "Cleveland"}, "CIN": {"nombre": "Bengals", "c1": "#fb4f14", "c2": "#000000", "ciudad": "Cincinnati"}, "JAX": {"nombre": "Jaguars", "c1": "#007487", "c2": "#d7a22a", "ciudad": "Jacksonville"}}, "estados": [{"clave": "viernes", "boton": "Viernes · el reporte", "leyenda": "Texans en Pittsburgh, semana 13. Lo que el proveedor tenía tras el reporte oficial del jueves y el viernes (3 y 4 de diciembre).", "local": "PIT", "visitante": "HOU", "semana": 13, "hora": "19:20", "dia": "dom 6 de dic", "regs": {"PIT": [{"n": "Brandin Echols", "pos": "CB", "f": "2026-12-04", "s": "Sidelined", "d": "Quadriceps - Out for Week 13 vs. Houston. Expected Return - Week 14"}, {"n": "Jack Sawyer", "pos": "LB", "f": "2026-12-04", "s": "Sidelined", "d": "Knee - Out for Week 13 vs. Houston. Expected Return - Week 14"}, {"n": "Donte Kent", "pos": null, "f": "2026-12-03", "s": "PUP", "d": "Undisclosed - Physically Unable to Perform. Expected Return - Week 14"}, {"n": "Sebastian Joseph-Day", "pos": "DT", "f": "2026-12-03", "s": "I.L.", "d": "I.L. - Triceps"}, {"n": "Jack Driscoll", "pos": null, "f": "2026-12-03", "s": "I.L.", "d": "I.L. - Undisclosed"}, {"n": "Pat Freiermuth", "pos": "TE", "f": "2026-12-03", "s": "Questionable", "d": "Illness - Full Practice on Friday. Questionable for Week 13 vs. Houston"}, {"n": "DeShon Elliott", "pos": "S", "f": "2026-12-03", "s": "I.L.", "d": "I.L. - Knee"}, {"n": "Derrick Harmon", "pos": "DT", "f": "2026-12-02", "s": "I.L.", "d": "I.L. - Foot"}, {"n": "Ben Skowronek", "pos": "WR", "f": "2026-11-26", "s": "I.L.", "d": "I.L. - Calf"}, {"n": "Mason McCormick", "pos": null, "f": "2026-11-18", "s": "I.L.", "d": "I.L. - Ankle"}, {"n": "Cole Burgess", "pos": null, "f": "2026-10-02", "s": "I.L.", "d": "I.L. - Undisclosed"}, {"n": "Daequan Hardy", "pos": null, "f": "2026-10-02", "s": "I.L.", "d": "I.L. - Undisclosed"}, {"n": "Logan Lee", "pos": null, "f": "2026-10-02", "s": "I.L.", "d": "I.L. - Undisclosed"}], "HOU": [{"n": "Jake Hummel", "pos": "LB", "f": "2026-12-05", "s": "I.L.", "d": "I.L. - Abdomen"}, {"n": "Nathaniel Dell", "pos": "WR", "f": "2026-12-04", "s": "Questionable", "d": "Shoulder - Limited Practice on Friday. Questionable for Week 13 at Pittsburgh"}, {"n": "Nikko Remigio", "pos": "WR", "f": "2026-12-04", "s": "Sidelined", "d": "Concussion - Out for Week 13 at Pittsburgh. Expected Return - Week 14"}, {"n": "Kayshon Boutte", "pos": "WR", "f": "2026-12-04", "s": "Sidelined", "d": "Hip - Out for Week 13 at Pittsburgh. Expected Return - Week 14"}, {"n": "Jake Hansen", "pos": "LB", "f": "2026-12-04", "s": "Sidelined", "d": "Back - Out for Week 13 at Pittsburgh. Expected Return - Week 14"}, {"n": "Danielle Hunter", "pos": "DE", "f": "2026-12-04", "s": "Sidelined", "d": "Hamstring - Out for Week 13 at Pittsburgh. Expected Return - Week 14"}, {"n": "British Brooks", "pos": "RB", "f": "2026-12-02", "s": "I.L.", "d": "I.L. - Hamstring"}, {"n": "Sam Hagen", "pos": null, "f": "2026-12-02", "s": "I.L.", "d": "I.L. - Undisclosed"}, {"n": "Marvin Harrison Jr.", "pos": "WR", "f": "2026-12-02", "s": "Questionable", "d": "Hamstring - Full Practice on Friday. Questionable for Week 13 at Pittsburgh"}, {"n": "Azeez Al-Shaair", "pos": "LB", "f": "2026-11-30", "s": "I.L.", "d": "I.L. - Groin"}, {"n": "Jaylin Noel", "pos": "WR", "f": "2026-10-28", "s": "I.L.", "d": "I.L. - Toe"}, {"n": "Ali Gaye", "pos": "DE", "f": "2026-10-02", "s": "I.L.", "d": "I.L. - Knee"}, {"n": "Graham Mertz", "pos": "QB", "f": "2026-10-02", "s": "I.L.", "d": "I.L. - Knee - ACL"}, {"n": "Solomon Byrd", "pos": "DE", "f": "2026-10-02", "s": "I.L.", "d": "I.L. - Ankle"}, {"n": "K.C. Ossai", "pos": "LB", "f": "2026-10-02", "s": "I.L.", "d": "I.L. - Undisclosed"}, {"n": "E.J. Speed", "pos": null, "f": "2026-10-02", "s": "PUP", "d": "Quadriceps - Physically Unable to Perform"}, {"n": "Jayden Higgins", "pos": null, "f": "2026-10-02", "s": "I.L.", "d": "I.L. - Knee - ACL"}, {"n": "Dylan Horton", "pos": "DE", "f": "2026-10-02", "s": "I.L.", "d": "I.L. - Achilles"}]}}, {"clave": "domingo", "boton": "Domingo · inactivos", "leyenda": "Bengals en Cleveland, semana 13. Ya con los inactivos del día del partido (6 de diciembre); el proveedor mezcla lo de la semana 14, que la regla deja fuera.", "local": "CLE", "visitante": "CIN", "semana": 13, "hora": "12:00", "dia": "dom 6 de dic", "regs": {"CLE": [{"n": "Carson Schwesinger", "pos": "LB", "f": "2026-12-06", "s": "Sidelined", "d": "Lower Leg - Out for Week 14 vs. Atlanta"}, {"n": "Parker Brailsford", "pos": null, "f": "2026-12-06", "s": "Sidelined", "d": "Coach&apos;s Decision - Inactive for Week 13 vs. Cincinnati"}, {"n": "Noah Igbinoghene", "pos": "CB", "f": "2026-12-06", "s": "Sidelined", "d": "Coach&apos;s Decision - Inactive for Week 13 vs. Cincinnati"}, {"n": "Toriano Pride", "pos": null, "f": "2026-12-06", "s": "Questionable", "d": "Concussion - Questionable for Week 14 vs. Atlanta"}, {"n": "Jimmy Horn Jr.", "pos": null, "f": "2026-12-06", "s": "Sidelined", "d": "Coach&apos;s Decision - Inactive for Week 13 vs. Cincinnati"}, {"n": "Malachi Corley", "pos": "WR", "f": "2026-12-06", "s": "Quadriceps", "d": "Inactive for Week 13 vs. Cincinnati"}, {"n": "Taylen Green", "pos": "QB", "f": "2026-12-06", "s": "Sidelined", "d": "Coach&apos;s Decision - Inactive for Week 13 vs. Cincinnati"}, {"n": "Justin Jefferson", "pos": "LB", "f": "2026-12-06", "s": "Sidelined", "d": "Coach&apos;s Decision - Inactive for Week 13 vs. Cincinnati"}, {"n": "Deshaun Watson", "pos": "QB", "f": "2026-12-06", "s": "I.L.", "d": "I.L. - Knee - ACL"}, {"n": "Derek Barnett", "pos": "DE", "f": "2026-12-06", "s": "Hamstring", "d": "Inactive for Week 13 vs. Cincinnati"}, {"n": "Teven Jenkins", "pos": null, "f": "2026-12-02", "s": "I.L.", "d": "I.L. - Back"}, {"n": "Joe Royer", "pos": null, "f": "2026-12-02", "s": "NFI", "d": "Personal - NFI-R for Week 14 vs. Atlanta"}, {"n": "Michael Burton", "pos": "FB", "f": "2026-11-14", "s": "I.L.", "d": "I.L. - Calf"}, {"n": "Kalia Davis", "pos": null, "f": "2026-10-27", "s": "I.L.", "d": "I.L. - Quadriceps"}, {"n": "Damarri Mathis", "pos": null, "f": "2026-10-02", "s": "I.L.", "d": "I.L. - Undisclosed"}, {"n": "Jeremiah Owusu-Koramoah", "pos": null, "f": "2026-10-02", "s": "PUP", "d": "Neck - Physically Unable to Perform"}, {"n": "Alex Wright", "pos": null, "f": "2026-10-02", "s": "I.L.", "d": "I.L. - Achilles"}, {"n": "Edefuan Ulofoshio", "pos": "LB", "f": "2026-10-02", "s": "I.L.", "d": "I.L. - Biceps"}], "CIN": [{"n": "Jalen Davis", "pos": "CB", "f": "2026-12-06", "s": "Sidelined", "d": "Coach&apos;s Decision - Inactive for Week 13 at Cleveland"}, {"n": "Brian Parker II", "pos": "OT", "f": "2026-12-06", "s": "Sidelined", "d": "Coach&apos;s Decision - Inactive for Week 13 at Cleveland"}, {"n": "Demetrius Knight II", "pos": "LB", "f": "2026-12-06", "s": "Knee", "d": "Inactive for Week 13 at Cleveland"}, {"n": "Tee Higgins", "pos": "WR", "f": "2026-12-06", "s": "Hamstring", "d": "Inactive for Week 13 at Cleveland"}, {"n": "Landon Robinson", "pos": "DT", "f": "2026-12-06", "s": "Sidelined", "d": "Coach&apos;s Decision - Inactive for Week 13 at Cleveland"}, {"n": "Connor Lew", "pos": null, "f": "2026-12-06", "s": "Sidelined", "d": "Coach&apos;s Decision - Inactive for Week 13 at Cleveland"}, {"n": "Cashius Howell", "pos": "DE", "f": "2026-12-03", "s": "I.L.", "d": "I.L. - Wrist"}, {"n": "Oren Burks", "pos": "LB", "f": "2026-11-21", "s": "I.L.", "d": "I.L. - Groin"}, {"n": "Tanner Hudson", "pos": "TE", "f": "2026-10-19", "s": "I.L.", "d": "I.L. - Pectoral"}]}}, {"clave": "lunes", "boton": "Lunes · un lado vacío", "leyenda": "Steelers en Jacksonville, semana 14, pedido hoy. Pittsburgh no tiene nada de esta semana todavía; Jacksonville no devuelve ni un registro: es el hueco del proveedor.", "local": "JAX", "visitante": "PIT", "semana": 14, "hora": "19:15", "dia": "lun 14 de dic", "regs": {"JAX": null, "PIT": [{"n": "Brandin Echols", "pos": "CB", "f": "2026-12-04", "s": "Sidelined", "d": "Quadriceps - Out for Week 13 vs. Houston. Expected Return - Week 14"}, {"n": "Jack Sawyer", "pos": "LB", "f": "2026-12-04", "s": "Sidelined", "d": "Knee - Out for Week 13 vs. Houston. Expected Return - Week 14"}, {"n": "Donte Kent", "pos": null, "f": "2026-12-03", "s": "PUP", "d": "Undisclosed - Physically Unable to Perform. Expected Return - Week 14"}, {"n": "Sebastian Joseph-Day", "pos": "DT", "f": "2026-12-03", "s": "I.L.", "d": "I.L. - Triceps"}, {"n": "Jack Driscoll", "pos": null, "f": "2026-12-03", "s": "I.L.", "d": "I.L. - Undisclosed"}, {"n": "Pat Freiermuth", "pos": "TE", "f": "2026-12-03", "s": "Questionable", "d": "Illness - Full Practice on Friday. Questionable for Week 13 vs. Houston"}, {"n": "DeShon Elliott", "pos": "S", "f": "2026-12-03", "s": "I.L.", "d": "I.L. - Knee"}, {"n": "Derrick Harmon", "pos": "DT", "f": "2026-12-02", "s": "I.L.", "d": "I.L. - Foot"}, {"n": "Ben Skowronek", "pos": "WR", "f": "2026-11-26", "s": "I.L.", "d": "I.L. - Calf"}, {"n": "Mason McCormick", "pos": null, "f": "2026-11-18", "s": "I.L.", "d": "I.L. - Ankle"}, {"n": "Cole Burgess", "pos": null, "f": "2026-10-02", "s": "I.L.", "d": "I.L. - Undisclosed"}, {"n": "Daequan Hardy", "pos": null, "f": "2026-10-02", "s": "I.L.", "d": "I.L. - Undisclosed"}, {"n": "Logan Lee", "pos": null, "f": "2026-10-02", "s": "I.L.", "d": "I.L. - Undisclosed"}]}}]};
+
+// ── La traducción que se propone para packages/reglas ───────────────────────
+const ZONAS = {
+  "knee": "rodilla", "ankle": "tobillo", "hamstring": "isquiotibial", "thigh": "muslo", "calf": "pantorrilla", "groin": "ingle", "foot": "pie", "back": "espalda",
+  "shoulder": "hombro", "hip": "cadera", "head": "cabeza", "hand": "mano", "wrist": "muñeca", "arm": "brazo", "leg": "pierna", "lower leg": "pierna", "toe": "dedo del pie",
+  "ribs": "costillas", "neck": "cuello", "elbow": "codo", "concussion": "conmoción", "quadriceps": "cuádriceps", "biceps": "bíceps", "triceps": "tríceps", "forearm": "antebrazo",
+  "pectoral": "pectoral", "finger": "dedo", "illness": "enfermedad", "abdomen": "abdomen", "achilles": "tendón de Aquiles", "chest": "pecho",
+  "acl": "ligamento cruzado", "mcl": "ligamento colateral", "meniscus": "menisco", "ac joint": "acromioclavicular",
+  "personal": "motivos personales", "undisclosed": "sin revelar",
+};
+const decodificar = (s) => s.replace(/&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+const zonaEs = (z) => z ? z.split(" - ").map((p) => ZONAS[p.trim().toLowerCase()] ?? p.trim()).join(", ") : null;
+const SIN_ZONA = new Set(["coach's decision", "undisclosed", "personal"]);
+
+function leer(r) {
+  const d = decodificar(r.d), s = decodificar(r.s);
+  const semana = +(d.match(/Week (\d+)/)?.[1] ?? 0) || null;
+  const rival = d.match(/Week \d+ (vs\.|at) ([^.]+)/);
+  const regreso = +(d.match(/Expected Return - Week (\d+)/)?.[1] ?? 0) || null;
+  const practica = d.match(/(Full|Limited) Practice on (\w+)/);
+  let tipo, zona = null;
+  if (/^I\.L\./.test(d)) { tipo = "lista"; zona = d.replace(/^I\.L\.\s*-\s*/, ""); }
+  else if (/Physically Unable to Perform|NFI-R/.test(d)) { tipo = "lista"; zona = d.split(" - ")[0]; }
+  else if (/^Coach's Decision/.test(d)) { tipo = "tecnica"; }
+  else if (/^Inactive for/.test(d)) { tipo = "inactivo"; zona = s; }
+  else if (/Out for Week/.test(d)) { tipo = "fuera"; zona = d.split(/ - (?=(?:Out|Limited|Full))/)[0]; }
+  else if (/Questionable for Week/.test(d)) { tipo = "duda"; zona = d.split(/ - (?=(?:Questionable|Limited|Full))/)[0]; }
+  else { tipo = s === "Questionable" ? "duda" : "fuera"; zona = d; }
+  if (zona && SIN_ZONA.has(zona.toLowerCase()) && tipo !== "lista") zona = zona.toLowerCase() === "undisclosed" ? null : zona;
+  const subtipo = /Physically Unable/.test(d) ? "pup" : /NFI-R/.test(d) ? "nfi" : /^I\.L\./.test(d) ? "il" : null;
+  return { nombre: r.n, corto: r.n.split(" ").slice(1).join(" ") || r.n, pos: r.pos, fecha: r.f, crudo: { s, d }, tipo, subtipo, zona: zonaEs(zona), semana, sede: rival?.[1] ?? null, rival: rival?.[2] ?? null, regreso, practica: practica ? { nivel: practica[1] === "Full" ? 2 : 1, dia: practica[2] } : null };
+}
+const DIAS = { Friday: "viernes", Saturday: "sábado", Thursday: "jueves", Wednesday: "miércoles" };
+function textoEstatus(b) {
+  return { fuera: "Fuera", duda: "En duda", inactivo: "Inactivo", tecnica: "Decisión técnica", lista: b.subtipo === "pup" ? "No apto físicamente" : b.subtipo === "nfi" ? "Lesión ajena al juego" : "Lista de lesionados" }[b.tipo];
+}
+function textoPractica(p) { return p ? `${p.nivel === 2 ? "Entrenó completo" : "Entrenó limitado"} el ${DIAS[p.dia] ?? p.dia}` : null; }
+function textoBaja(b) { return [textoEstatus(b), b.zona, b.regreso ? `vuelve en la semana ${b.regreso}` : null].filter(Boolean).join(" · "); }
+
+// Qué entra a este partido
+function paraPartido(estado, abrev) {
+  const regs = estado.regs[abrev];
+  if (regs == null) return null;
+  const todas = regs.map(leer);
+  const otro = DATOS.equipos[abrev === estado.local ? estado.visitante : estado.local].ciudad;
+  const entra = (b) => b.semana == null ? b.fecha >= "2026-07-01" : b.semana === estado.semana && b.tipo !== "lista" && (b.rival == null || b.rival === otro);
+  return { todas, entra, jugadas: todas.filter((b) => entra(b) && b.tipo !== "lista"), lista: todas.filter((b) => b.tipo === "lista" && (b.semana == null || b.semana >= estado.semana) && b.fecha >= "2026-07-01") };
+}
+const ORDEN = { fuera: 0, duda: 1, inactivo: 2, tecnica: 3 };
+const UNIDAD = (pos) => !pos ? "sin" : /^(QB|RB|FB|WR|TE|OT|OG|OL|C|G|T)$/.test(pos) ? "ataque" : /^(K|P|LS)$/.test(pos) ? "especiales" : "defensa";
+
+// ── Piezas ────────────────────────────────────────────────────────────────
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+function casco(c1, c2, tam, espejo) {
+  return `<svg class="casco" width="${tam}" height="${tam}" viewBox="0 0 32 32" fill="none" aria-hidden="true" style="${espejo ? "transform:scaleX(-1)" : ""}">
+    <path d="M4.2 19.6L3.4 15.2C3.1 12.2 4.6 9 7.8 7.1C10 5.8 12.6 5.4 15.2 5.6C19.2 5.9 22.1 8 23.6 11.4C23.9 12 23.5 12.7 22.8 12.8L19.4 13.3C18.7 13.4 18.2 14 18.2 14.7L18 17.5C18 18.2 18.5 18.8 19.2 19L22.4 19.8C23.1 20 23.5 20.6 23.3 21.3L22.4 24.4C22 25.6 20.9 26.3 19.6 26.3H14.6C13.2 26.3 12 25.6 11.3 24.4L9.8 21.9C9.4 21.2 8.7 20.8 7.9 20.8L5.4 20.7C4.7 20.7 4.3 20.2 4.2 19.6Z" fill="${c1}"/>
+    <path d="M4.2 19.6L3.4 15.2C3.1 12.2 4.6 9 7.8 7.1C10 5.8 12.6 5.4 15.2 5.6C19.2 5.9 22.1 8 23.6 11.4C23.9 12 23.5 12.7 22.8 12.8L21 13.1C19.8 9.9 17.6 8.3 14.9 8.1C11.2 7.9 7.8 9.6 6.4 13C5.8 14.5 5.8 16 6.1 17.7L6.7 20.7H5.4C4.7 20.7 4.3 20.2 4.2 19.6Z" fill="${c2}"/>
+    <circle cx="14.2" cy="20.2" r="1.35" fill="${c2}"/>
+    <path d="M4.2 19.6L3.4 15.2C3.1 12.2 4.6 9 7.8 7.1C10 5.8 12.6 5.4 15.2 5.6C19.2 5.9 22.1 8 23.6 11.4C23.9 12 23.5 12.7 22.8 12.8L19.4 13.3C18.7 13.4 18.2 14 18.2 14.7L18 17.5C18 18.2 18.5 18.8 19.2 19L22.4 19.8C23.1 20 23.5 20.6 23.3 21.3L22.4 24.4C22 25.6 20.9 26.3 19.6 26.3H14.6C13.2 26.3 12 25.6 11.3 24.4L9.8 21.9C9.4 21.2 8.7 20.8 7.9 20.8L5.4 20.7C4.7 20.7 4.3 20.2 4.2 19.6Z" stroke="#000" stroke-opacity=".2"/>
+    <path d="M18.8 15.3H26.8C27.7 15.3 28.2 16 28 16.9L26.8 23.3C26.6 24 26 24.5 25.2 24.5H20.6M21.4 19.9H27.4" stroke="#6B6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+}
+const cascoDe = (abrev, tam, espejo) => { const q = DATOS.equipos[abrev]; return casco(q.c1, q.c2, tam, espejo); };
+const iconoNube = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.6 4.2 4.2 0 0 0 7 18Z" stroke="currentColor" stroke-width="1.7"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`;
+const sinProveedor = (abrev) => `<div class="vacio-prov">${iconoNube}<span>${esc(DATOS.equipos[abrev].nombre)}: el proveedor no mandó bajas.</span></div>`;
+
+function marco(estado, bloque, lados) {
+  const L = estado.local, V = estado.visitante;
+  const n = (x) => x == null ? "–" : x.jugadas.filter((b) => b.tipo === "fuera" || b.tipo === "duda" || b.tipo === "inactivo").length;
+  const nl = n(lados[L]), nv = n(lados[V]);
+  const cls = (a, b) => a === "–" || b === "–" ? "pierde" : a < b ? "gana" : a > b ? "pierde" : "pierde";
+  return `
+    <div class="tras"><span class="tras-aro"></span><span class="tras-nombre">NFL</span></div>
+    <div class="hoja">
+      <div class="asa"></div>
+      <div class="duelo">
+        <div class="duelo-eq">${cascoDe(L, 44)}<b>${esc(DATOS.equipos[L].nombre)}</b></div>
+        <div class="duelo-hora"><b>${estado.hora}</b><span>${estado.dia}</span></div>
+        <div class="duelo-eq">${cascoDe(V, 44, true)}<b>${esc(DATOS.equipos[V].nombre)}</b></div>
+      </div>
+      <div class="segmento"><span>Tu marcador</span><span class="on">Previa</span></div>
+      <div class="cuerpo">
+        ${bloque.conCara === false ? "" : `<div>
+          <div class="titulo"><span class="rotulo">Cara a cara</span><span class="nota">${L} · ${V}</span></div>
+          <div class="cara"><span class="${cls(nl, nv)}">${nl}</span><span class="rot">Bajas</span><span class="${cls(nv, nl)}">${nv}</span></div>
+        </div>`}
+        ${bloque.html}
+      </div>
+    </div>`;
+}
+
+// ── A · El desplegable ──────────────────────────────────────────────────────
+const estadoA = { abierto: true, lista: {} };
+function varianteA(estado, lados) {
+  const L = estado.local, V = estado.visitante;
+  const cuenta = (x) => x == null ? "–" : x.jugadas.filter((b) => b.tipo !== "tecnica").length;
+  const col = (abrev, local) => {
+    const x = lados[abrev];
+    let cuerpo;
+    if (x == null) cuerpo = `<span class="tenue" style="font-size:11px">El proveedor no mandó bajas.</span>`;
+    else {
+      const jug = [...x.jugadas].sort((a, b) => ORDEN[a.tipo] - ORDEN[b.tipo]);
+      cuerpo = jug.length === 0 ? `<span class="tenue" style="font-size:11.5px">Sin bajas esta semana.</span>` : jug.map((b) => `
+        <div class="a-baja"><b>${esc(b.nombre)}</b><span class="e-${b.tipo}">${esc([textoEstatus(b), b.zona].filter(Boolean).join(" · "))}</span></div>`).join("");
+      if (x.lista.length) {
+        const k = abrev, ab = estadoA.lista[k];
+        cuerpo += `<button class="a-lista" data-a-lista="${k}" aria-expanded="${!!ab}">+${x.lista.length} en lista de lesionados</button>`;
+        if (ab) cuerpo += `<div class="a-lista-cuerpo">${x.lista.map((b) => `<span>${esc(b.nombre)} · ${esc(b.zona ?? "")}</span>`).join("")}</div>`;
+      }
+    }
+    return `<div class="a-col"><div class="a-cab">${cascoDe(abrev, 16, !local)}${abrev}</div>${cuerpo}</div>`;
+  };
+  return {
+    html: `<div class="acorde">
+      <button class="acorde-cab" data-a-toggle aria-expanded="${estadoA.abierto}"><b>Bajas</b><span class="acorde-res">${L} ${cuenta(lados[L])} · ${V} ${cuenta(lados[V])}<i>${estadoA.abierto ? "–" : "+"}</i></span></button>
+      ${estadoA.abierto ? `<div class="acorde-cuerpo">${col(L, true)}${col(V, false)}</div>` : ""}
+    </div>
+    <div class="acorde"><button class="acorde-cab"><b>Entre ellos</b><span class="acorde-res">${L} 1 · ${V} 0<i>+</i></span></button></div>`,
+  };
+}
+
+// ── B · Por estatus ─────────────────────────────────────────────────────────
+const estadoB = { lista: false };
+function varianteB(estado, lados) {
+  const L = estado.local, V = estado.visitante;
+  const todas = [];
+  for (const [abrev, local] of [[L, true], [V, false]]) if (lados[abrev]) for (const b of lados[abrev].jugadas) todas.push({ ...b, abrev, local });
+  const grupo = (tipo, titulo) => {
+    const g = todas.filter((b) => b.tipo === tipo).sort((a, b) => (a.local === b.local ? 0 : a.local ? -1 : 1));
+    if (!g.length) return "";
+    const nl = g.filter((b) => b.local).length, nv = g.length - nl;
+    return `<div class="b-grupo">
+      <div class="b-grupo-cab"><i class="punto p-${tipo}"></i>${titulo}<span class="cuenta">${L} ${nl} · ${V} ${nv}</span></div>
+      ${g.map((b) => `<div class="b-fila">
+        ${cascoDe(b.abrev, 22, !b.local)}
+        <div style="min-width:0">
+          <div class="b-nombre"><b>${esc(b.nombre)}</b>${b.pos ? `<span class="pos">${b.pos}</span>` : ""}</div>
+          <div class="b-det">${b.practica ? `<span class="practica" aria-hidden="true"><i class="${b.practica.nivel >= 1 ? "si" : ""}"></i><i class="${b.practica.nivel >= 2 ? "si" : ""}"></i></span>${esc(textoPractica(b.practica))}` : esc(tipo === "tecnica" ? "Sin lesión reportada" : (b.zona ?? "Sin motivo"))}</div>
+        </div>
+        <div class="b-der">${b.practica ? `<b>${esc(b.zona ?? "")}</b>` : b.regreso ? `<b>Sem. ${b.regreso}</b>regresa` : ""}</div>
+      </div>`).join("")}
+    </div>`;
+  };
+  const vacios = [L, V].filter((a) => lados[a] == null).map(sinProveedor).join("");
+  const nada = todas.length === 0 && [L, V].some((a) => lados[a] != null)
+    ? `<div class="b-grupo"><div class="b-grupo-cab">Esta semana<span class="cuenta"></span></div><div class="b-sin">${[L, V].filter((a) => lados[a] != null).map((a) => `${esc(DATOS.equipos[a].nombre)}: nada reportado esta semana.`).join("<br>")}</div></div>` : "";
+  const nl = lados[L]?.lista.length ?? 0, nv = lados[V]?.lista.length ?? 0;
+  const lista = nl + nv ? `<button class="b-pie" data-b-lista aria-expanded="${estadoB.lista}"><b>Lista de lesionados</b><span>${L} ${lados[L] ? nl : "–"} · ${V} ${lados[V] ? nv : "–"}&nbsp;&nbsp;<b>${estadoB.lista ? "–" : "+"}</b></span></button>
+    ${estadoB.lista ? `<div class="b-grupo">${[[L, true], [V, false]].flatMap(([a, loc]) => (lados[a]?.lista ?? []).map((b) => `<div class="b-fila">${cascoDe(a, 22, !loc)}<div style="min-width:0"><div class="b-nombre"><b>${esc(b.nombre)}</b>${b.pos ? `<span class="pos">${b.pos}</span>` : ""}</div><div class="b-det">${esc([textoEstatus(b), b.zona].filter(Boolean).join(" · "))}</div></div><div class="b-der">${b.regreso ? `<b>Sem. ${b.regreso}</b>regresa` : ""}</div></div>`)).join("")}</div>` : ""}` : "";
+  return {
+    html: `<div class="b-bloque">
+      <div class="titulo"><span class="rotulo">Bajas</span><span class="nota">Semana ${estado.semana}</span></div>
+      ${vacios}${nada}
+      ${grupo("fuera", "Fuera")}${grupo("duda", "En duda")}${grupo("inactivo", "Inactivos")}${grupo("tecnica", "Decisión técnica")}
+      ${lista}
+    </div>`,
+  };
+}
+
+// ── C · Frente a frente ─────────────────────────────────────────────────────
+const estadoC = { elegido: null };
+function varianteC(estado, lados) {
+  const L = estado.local, V = estado.visitante;
+  const pesan = (x) => x ? x.jugadas.filter((b) => b.tipo !== "tecnica") : [];
+  const cuenta = (x, t) => pesan(x).filter((b) => b.tipo === t).length;
+  const lado = (abrev, der) => {
+    const x = lados[abrev];
+    const total = x ? pesan(x).length : "–";
+    const sub = x ? [cuenta(x, "fuera") && `${cuenta(x, "fuera")} fuera`, cuenta(x, "duda") && `${cuenta(x, "duda")} en duda`, cuenta(x, "inactivo") && `${cuenta(x, "inactivo")} inactivos`].filter(Boolean).join("<br>") || "sin bajas" : "sin datos";
+    return `<div class="c-lado ${der ? "der" : ""}">${cascoDe(abrev, 30, der)}<span class="num">${total}</span><small>${sub}</small></div>`;
+  };
+  const tramos = (x, invertir) => { const t = ["fuera", "duda", "inactivo"].map((k) => [k, cuenta(x, k)]); return invertir ? t.reverse() : t; };
+  const color = { fuera: "var(--rojo)", duda: "var(--ambar)", inactivo: "var(--tinta)" };
+  const barra = `<div class="c-barra" aria-hidden="true">${[...tramos(lados[L]).map(([k, n]) => n ? `<i style="flex:${n};background:${color[k]}"></i>` : ""), `<i style="flex:${Math.max(0.0001, 0)};"></i>`, ...tramos(lados[V], true).map(([k, n]) => n ? `<i style="flex:${n};background:${color[k]};opacity:.55"></i>` : "")].join("")}${pesan(lados[L]).length + pesan(lados[V]).length === 0 ? `<i style="flex:1;background:var(--linea)"></i>` : ""}</div>`;
+  const unidades = [["ataque", "Ataque"], ["defensa", "Defensa"], ["especiales", "Especiales"], ["sin", "Sin posición"]];
+  const chips = (abrev, u) => {
+    const x = lados[abrev];
+    if (!x) return "";
+    return pesan(x).filter((b) => UNIDAD(b.pos) === u).sort((a, b) => ORDEN[a.tipo] - ORDEN[b.tipo]).map((b) => {
+      const id = `${abrev}:${b.nombre}`;
+      return `<button class="chip ${b.tipo === "fuera" ? "f" : b.tipo === "duda" ? "d" : ""}" data-c="${esc(id)}" aria-pressed="${estadoC.elegido === id}"><i class="punto p-${b.tipo}"></i>${b.pos ? `<span class="pos">${b.pos}</span>` : ""}<span>${esc(b.corto)}</span></button>`;
+    }).join("");
+  };
+  let filas = "";
+  for (const [u, rot] of unidades) {
+    const a = chips(L, u), b = chips(V, u);
+    if (!a && !b) continue;
+    filas += `<div class="c-unidad"><div class="c-pilas izq">${a || `<span class="c-ninguna">—</span>`}</div><div class="rot">${rot}</div><div class="c-pilas">${b || `<span class="c-ninguna">—</span>`}</div></div>`;
+    const sel = estadoC.elegido && [[L, lados[L]], [V, lados[V]]].flatMap(([ab, x]) => x ? pesan(x).filter((q) => UNIDAD(q.pos) === u && `${ab}:${q.nombre}` === estadoC.elegido).map((q) => ({ ...q, ab })) : [])[0];
+    if (sel) filas += `<div class="c-det"><b>${esc(sel.nombre)}${sel.pos ? ` · ${sel.pos}` : ""}</b><span class="e-${sel.tipo}">${esc(textoBaja(sel))}</span>${sel.practica ? `<span class="tenue">${esc(textoPractica(sel.practica))}</span>` : ""}</div>`;
+  }
+  const vacios = [L, V].filter((a) => lados[a] == null).map(sinProveedor).join("");
+  const tecL = lados[L]?.jugadas.filter((b) => b.tipo === "tecnica").length ?? 0, tecV = lados[V]?.jugadas.filter((b) => b.tipo === "tecnica").length ?? 0;
+  const nl = lados[L]?.lista.length ?? 0, nv = lados[V]?.lista.length ?? 0;
+  const pie = [tecL + tecV ? `Decisión técnica: ${L} ${tecL} · ${V} ${tecV}` : "", nl + nv ? `Lista de lesionados: ${L} ${lados[L] ? nl : "–"} · ${V} ${lados[V] ? nv : "–"}` : ""].filter(Boolean).join("<br>");
+  return {
+    conCara: false,
+    html: `<div class="titulo"><span class="rotulo">Bajas</span><span class="nota">Semana ${estado.semana}</span></div>
+      <div class="c-marcador">${lado(L, false)}<div class="c-centro">vs</div>${lado(V, true)}${barra}</div>
+      ${vacios}
+      ${filas ? `<div class="c-tabla">${filas}</div>` : ""}
+      ${pie ? `<div class="c-lista">${pie}</div>` : ""}`,
+  };
+}
+
+// ── Pintar ────────────────────────────────────────────────────────────────
+let actual = 0;
+function pintar() {
+  const estado = DATOS.estados[actual];
+  const lados = { [estado.local]: paraPartido(estado, estado.local), [estado.visitante]: paraPartido(estado, estado.visitante) };
+  for (const [id, fn] of [["telA", varianteA], ["telB", varianteB], ["telC", varianteC]]) {
+    const tel = document.getElementById(id);
+    const scroll = tel.querySelector(".cuerpo")?.scrollTop ?? 0;
+    tel.innerHTML = marco(estado, fn(estado, lados), lados);
+    tel.querySelector(".cuerpo").scrollTop = scroll;
+  }
+  document.getElementById("leyenda").textContent = estado.leyenda;
+  document.querySelectorAll("#conmutador button").forEach((b, i) => b.setAttribute("aria-pressed", i === actual));
+  // La tabla de traducción
+  const filas = [];
+  for (const abrev of [estado.local, estado.visitante]) {
+    const x = lados[abrev];
+    if (!x) { filas.push(`<tr><td><b>${DATOS.equipos[abrev].nombre}</b></td><td colspan="2"><code>results: 0</code> · el proveedor no mandó nada</td></tr>`); continue; }
+    for (const b of x.todas) {
+      const dentro = x.jugadas.includes(b) || x.lista.includes(b);
+      filas.push(`<tr class="${dentro ? "" : "fuera-regla"}"><td><b>${esc(b.nombre)}</b><br><span class="tenue">${abrev}${b.pos ? " · " + b.pos : ""} · ${b.fecha}</span></td><td><code>${esc(b.crudo.s)}</code><br><code>${esc(b.crudo.d)}</code></td><td><span class="e-${b.tipo}">${esc(textoBaja(b))}</span>${b.practica ? `<br><span class="tenue">${esc(textoPractica(b.practica))}</span>` : ""}${dentro ? "" : `<br><span class="tenue">Fuera de este partido: ${b.fecha < "2026-07-01" ? "de otra temporada" : `semana ${b.semana}`}</span>`}</td></tr>`);
+    }
+  }
+  document.getElementById("tablaTraduccion").innerHTML = filas.join("");
+}
+const conm = document.getElementById("conmutador");
+DATOS.estados.forEach((e, i) => { const b = document.createElement("button"); b.textContent = e.boton; b.onclick = () => { actual = i; estadoC.elegido = null; pintar(); }; conm.appendChild(b); });
+document.addEventListener("click", (ev) => {
+  const t = ev.target.closest("[data-a-toggle],[data-a-lista],[data-b-lista],[data-c]");
+  if (!t) return;
+  if (t.hasAttribute("data-a-toggle")) estadoA.abierto = !estadoA.abierto;
+  else if (t.dataset.aLista) estadoA.lista[t.dataset.aLista] = !estadoA.lista[t.dataset.aLista];
+  else if (t.hasAttribute("data-b-lista")) estadoB.lista = !estadoB.lista;
+  else if (t.dataset.c) estadoC.elegido = estadoC.elegido === t.dataset.c ? null : t.dataset.c;
+  pintar();
+});
+pintar();
+</script>
+</body>
+</html>

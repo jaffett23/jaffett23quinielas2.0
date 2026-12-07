@@ -202,8 +202,12 @@ cuatro con bajas reales:
 | Giants | 0 | 6 · 1 · 3 |
 | Raiders | 0 | 5 · 2 · 2 |
 
-Los cuatro son los ids 1 a 4 del proveedor; si es casualidad o un fallo de su lado, **sin
-verificar**. Antes de construir hay que volver a pedirlos otro día. Si el hueco sigue, hay
+**El hueco rota.** Ocho horas después (13:45 UTC) se volvieron a pedir las 32: Patriots y
+Giants ya traían 15 y 21 registros, Jaguars y Raiders seguían en cero, y ahora **Cowboys,
+Chargers y Rams** (que en la mañana traían 13, 17 y 22) llegaron vacíos. No es un equipo
+roto: es el proveedor que a ratos contesta vacío. Por eso **una respuesta vacía nunca
+sustituye a una con datos**: se guarda la última con datos y se reintenta en la siguiente
+corrida. Antes de construir conviene volver a pedirlos otro día. Si el hueco sigue, hay
 tres salidas, a decidir:
 
 - **Enseñar el bloque solo cuando haya datos** y, si un lado viene vacío, no pintar nada de
