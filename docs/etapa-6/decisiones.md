@@ -107,3 +107,7 @@ de Braulio con su fecha, y entonces se construye.
   corazón comprado; Pronos no compra; el comprado se ve azul; si la tienda reembolsa Coin ya
   gastada, **se pierde lo comprado con ella**. Abierta la regla 1 (comprar con cero vidas y
   siendo espectador).
+- **Decidido por Braulio el 7 de diciembre de 2026 (regla 1):** el corazón lo compra
+  **cualquiera, también con cero vidas y también siendo espectador**. Un oficial eliminado
+  vuelve a la edición pagando (y al podio); lo limita el tope de dos por temporada. Paso 1
+  **cerrado**: sigue el paso 2 (artefacto 44, tres variantes).
