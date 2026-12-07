@@ -128,3 +128,10 @@ de Braulio con su fecha, y entonces se construye.
   las temporadas ya empezaron. Paquetes: 10 Coin a 10 USD, 20 Coin a 18 USD (−10 %), 100 Coin
   a 80 USD (−20 %). Abierto: moneda base (pesos o dólares), el paquete de 100 frente al tope
   de corazones y cuándo termina la promoción.
+- **Precios cerrados por Braulio el 7 de diciembre de 2026, en pesos mexicanos** (precio base de
+  las tiendas en MXN, IVA incluido): el corazón vale **10 Coin**; paquetes **10 Coin a $100**
+  (un corazón), **20 Coin a $180** (dos, −10 %) y **30 Coin a $240** (tres, −20 %). El de 100
+  Coin se descartó: no se alcanza a gastar con el tope. **Promoción de lanzamiento: el corazón
+  a 5 Coin (−50 %) hasta que arranque la vuelta 2 de LaLiga, la Premier y la Serie A**; se ve
+  tachado, sin cuenta regresiva. Sin verificar: que $100, $180 y $240 existan como escalones en
+  las dos tiendas. **Paso 2 cerrado**; sigue el paso 3 (migración 051).
