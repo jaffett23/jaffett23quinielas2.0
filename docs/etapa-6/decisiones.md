@@ -111,3 +111,9 @@ de Braulio con su fecha, y entonces se construye.
   **cualquiera, también con cero vidas y también siendo espectador**. Un oficial eliminado
   vuelve a la edición pagando (y al podio); lo limita el tope de dos por temporada. Paso 1
   **cerrado**: sigue el paso 2 (artefacto 44, tres variantes).
+- **Paso 2 · artefacto `44-coin.html`, 7 de diciembre de 2026.** Tres variantes de cuatro
+  piezas: la moneda (recomendada B, disco dorado con la Chispa calada; color nuevo `oro`), el
+  corazón en Último en pie (recomendada A, la píldora «+♥» junto a las vidas, con la tarjeta
+  grande de la B cuando estás fuera), la tienda (recomendada C, vitrina de Coin y monedero con
+  el libro) y la compra cuando no alcanza (recomendada B, eliges paquete y confirmas). Espera
+  la elección de Braulio.
