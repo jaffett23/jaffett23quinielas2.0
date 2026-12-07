@@ -516,3 +516,13 @@ Lo pidió Braulio para que la gente deje su marcador antes de que API-Sports pub
   igual que Android. Sin transparencia, como pide Apple.
 - **Es nativo: llega con la siguiente compilación (la 2.1.0)**, en las dos tiendas. El icono de
   512 de la ficha de Google Play no sale de la compilación: se sube a mano.
+
+## La ficha de Google Play al día con la v2 (7 de diciembre de 2026)
+
+- **Descripciones:** breve y completa reescritas con Último en pie, «De visita», las bajas de la NFL y las
+  tablas de amigos; fuera la Ligue 1 y «tu estado», que la v2 no tiene; sin Coin ni compras.
+- **Capturas:** las seis de la App Store (variante C) con marco de Android, a 1080 × 2160
+  (`marca/tienda-play/capturas/`).
+- **Gráfico de funciones:** tres variantes en `marca/tienda-play/comparativa.png`. **Elegida por Braulio el
+  7 de diciembre de 2026: A · La jornada** (claro, «Predice. Sobrevive. Gánale a Pronos.», marcador y
+  tarjeta de Último en pie). Se sube `marca/tienda-play/play-grafico-a.png`.
