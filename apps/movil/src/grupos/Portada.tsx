@@ -4,7 +4,7 @@
  * administra ve «Cambiar». Mientras una foto se revisa, solo quien la subió la ve,
  * atenuada y con el anillo; los demás siguen viendo la imagen anterior.
  */
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from "react-native-svg";
 import { color, fuente, radio } from "@/tema";
@@ -17,6 +17,9 @@ import { FONDO_PORTADA, PORTADAS, type Portada, PortadaCasa } from "./portadas";
 
 export const ALTO_PORTADA = 168;
 
+/** Lo más que se espera a que la hoja termine de irse antes de abrir la galería (el fundido dura ~300 ms). */
+const ESPERA_HOJA_MS = 650;
+
 const fecha = (iso: string) => new Date(iso).toLocaleDateString(localeApp, { weekday: "long", day: "numeric", month: "long" });
 
 type Resultado = { tipo: "rechazada"; vetada: string | null } | { tipo: "fallo" } | { tipo: "error"; texto: string };
@@ -27,9 +30,28 @@ export function PortadaGrupo({ g, soyAdmin, arriba, abajo }: { g: ConCara & { id
   const [resultado, setResultado] = useState<Resultado | null>(null);
   const subir = useSubirFoto(g.id);
 
-  const alElegirFoto = async () => {
+  // La galería no se abre en el mismo instante en que se cierra la hoja: en iOS, presentar una
+  // pantalla mientras un modal se retira no hace nada (ni error), y así «Subir foto» parecía muerto
+  // (7 dic 2026: la hoja se abría y las portadas se guardaban, pero nunca llegó una foto a la base).
+  // En iOS se espera al aviso de la hoja ya cerrada, con un respaldo por si no llega; en Android y en
+  // la web se abre al momento (la web exige que salga del mismo toque).
+  const galeriaPendiente = useRef(false);
+  const respaldo = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const abrirGaleriaPendiente = () => {
+    if (!galeriaPendiente.current) return;
+    galeriaPendiente.current = false;
+    if (respaldo.current) { clearTimeout(respaldo.current); respaldo.current = null; }
+    void alElegirFoto();
+  };
+  const pedirFoto = () => {
     setHoja(false);
     setResultado(null);
+    if (Platform.OS !== "ios") { void alElegirFoto(); return; }
+    galeriaPendiente.current = true;
+    respaldo.current = setTimeout(abrirGaleriaPendiente, ESPERA_HOJA_MS);
+  };
+
+  const alElegirFoto = async () => {
     let foto: Awaited<ReturnType<typeof elegirFoto>>;
     try { foto = await elegirFoto(); } catch { setResultado({ tipo: "error", texto: t.grupos.imagen.errSubir }); return; }
     if (!foto) return;
@@ -95,12 +117,12 @@ export function PortadaGrupo({ g, soyAdmin, arriba, abajo }: { g: ConCara & { id
         </View>
       ) : null}
 
-      {soyAdmin ? <HojaImagen g={g} visible={hoja} alCerrar={() => setHoja(false)} alSubir={() => void alElegirFoto()} /> : null}
+      {soyAdmin ? <HojaImagen g={g} visible={hoja} alCerrar={() => setHoja(false)} alTerminarDeCerrar={abrirGaleriaPendiente} alSubir={pedirFoto} /> : null}
     </>
   );
 }
 
-function HojaImagen({ g, visible, alCerrar, alSubir }: { g: ConCara & { id: string }; visible: boolean; alCerrar: () => void; alSubir: () => void }) {
+function HojaImagen({ g, visible, alCerrar, alTerminarDeCerrar, alSubir }: { g: ConCara & { id: string }; visible: boolean; alCerrar: () => void; alTerminarDeCerrar: () => void; alSubir: () => void }) {
   const portada = usePortada(g.id);
   const cupo = useCupoImagen(g.id, visible);
   const [error, setError] = useState<string | null>(null);
@@ -112,7 +134,7 @@ function HojaImagen({ g, visible, alCerrar, alSubir }: { g: ConCara & { id: stri
   const quedan = cupo.data?.quedan;
   const sinFotos = !!vetada || quedan === 0;
   return (
-    <Hoja visible={visible} alCerrar={() => { setError(null); alCerrar(); }} testID="hoja-imagen">
+    <Hoja visible={visible} alCerrar={() => { setError(null); alCerrar(); }} alTerminarDeCerrar={alTerminarDeCerrar} testID="hoja-imagen">
       <Text style={e.titulo}>{t.grupos.imagen.titulo}</Text>
       <Text style={e.nota}>{t.grupos.imagen.sub}</Text>
       {/* Medidas en números y no en porcentajes: en el iPhone, «22.6 %» con aspectRatio dentro de la

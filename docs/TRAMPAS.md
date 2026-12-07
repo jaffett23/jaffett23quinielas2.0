@@ -57,6 +57,15 @@ para Play salió con 20.
 ocho portadas de la casa salían en blanco. *Desde entonces:* se mide con `onLayout` y se pasan
 números.
 
+**En iOS no se abre una pantalla del sistema mientras una hoja se está cerrando.** «Subir
+foto» de la imagen de grupo cerraba la hoja (un `Modal` con fundido) y llamaba a la galería en
+el mismo instante: iOS no la presentaba y tampoco daba error. La hoja se abría y las portadas
+se guardaban, pero nunca llegó una foto a la base (visto el 7 de diciembre de 2026 en los
+registros: muchas `imagen_grupo_cupo` y ninguna `imagen_grupo_preparar`). *Desde entonces:*
+`Hoja` acepta `alTerminarDeCerrar` (el `onDismiss` del `Modal`) y en iOS la galería, la
+cámara, un selector de archivos o un diálogo del sistema se abren ahí, con un respaldo por
+tiempo. En Android y en la web se abren al momento: la web exige que salgan del mismo toque.
+
 **`refreshing={isRefetching}` empuja el contenido cada vez que se abre una pestaña.**
 TanStack Query vuelve a pedir al abrir, el girador se enciende sin que nadie jale e iOS
 desplaza la pantalla. *Desde entonces:* `ui/recarga.ts`, que gira solo al jalar. Pantalla

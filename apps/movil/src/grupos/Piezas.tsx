@@ -70,10 +70,13 @@ export function Puertas({ alCrear, alCodigo, alExplorar, llena }: { alCrear: () 
 }
 
 /** La hoja flotante de la casa, para crear, entrar con código y explorar. */
-export function Hoja({ visible, alCerrar, children, testID }: { visible: boolean; alCerrar: () => void; children: ReactNode; testID?: string }) {
+/** `alTerminarDeCerrar`: cuando la hoja ya se fue de la pantalla (solo iOS lo avisa). Hace falta para
+ *  abrir otra pantalla del sistema justo después, como la galería: iOS no presenta nada mientras un
+ *  modal se está retirando, y lo ignora sin error. */
+export function Hoja({ visible, alCerrar, alTerminarDeCerrar, children, testID }: { visible: boolean; alCerrar: () => void; alTerminarDeCerrar?: () => void; children: ReactNode; testID?: string }) {
   const margen = useSafeAreaInsets();
   return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={alCerrar} statusBarTranslucent>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={alCerrar} onDismiss={alTerminarDeCerrar} statusBarTranslucent>
       <KeyboardAvoidingView style={e.fondo} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <Pressable style={StyleSheet.absoluteFill} onPress={alCerrar} accessibilityRole="button" accessibilityLabel={t.grupos.cerrar} />
         <View style={[e.hoja, { marginBottom: margen.bottom + 12 }]} testID={testID}>
