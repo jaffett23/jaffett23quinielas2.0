@@ -62,3 +62,20 @@ de Braulio con su fecha, y entonces se construye.
      «Quiniela» y «Último en pie», y «De visita» enseña la prenda de tu equipo.
   2. **15 Chispas.**
   3. **Elegir a un local lo pierde cuando empieza tu partido**, no al cerrar la jornada.
+- **Paso 3 · construido el 7 de diciembre de 2026.**
+  - Regla: `packages/reglas/src/retos-uep.ts` (`estadoDeVisita`, `fichaDeVisita`,
+    `marchaDeVisita`), 7 pruebas.
+  - Base: migración 048. `retos_tipos.juego`; `de_visita` (15, jornada, `uep`);
+    `el_que_fallo` apagado una sola vez (queda en `auditoria`); `pronos_abierto` parchado
+    para dar solo los de quiniela, así **ninguna app instalada recibe un tipo que no conoce**
+    y la 048 se puede aplicar antes o después de la OTA; `resolver_retos` reescrito (crea
+    cada reto en su juego y resuelve «De visita»); `avisos_generar` parchado («De visita»
+    avisa solo al cobrar, por el interruptor de Último en pie, a `/uep/<liga>`);
+    `reto_uep(liga, jornada)` para la app. Ensayo: `/mnt/project-files/ensayos/048-retos-uep-ensayo.sql`.
+  - App: `Retos` (Pronos) parte la lista en «Quiniela» y «Último en pie»; `PartidoUep` pone
+    la ficha «+15» y el tinte `limaVelo` en los visitantes elegibles. Sin la 048, `reto_uep`
+    no existe, la app recibe null y se ve como hoy.
+  - Probado en el navegador a 390 px con el arnés: Pronos sin elegir, en vivo, cobrado,
+    local y sin Último en pie; Último en pie sin elegir, visitante, local y cobrado. Sin
+    desborde. **Sin probar:** el ensayo de la 048 contra la base (el conector pidió una
+    confirmación que no llegó) y el teléfono. OTA `preview` b280108c.
