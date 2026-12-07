@@ -39,6 +39,8 @@ de Braulio con su fecha, y entonces se construye.
     reales (Seahawks–Cowboys con y sin datos de Dallas, Steelers–Texans y Browns–Bengals):
     sin desborde y con el detalle al tocar. **Sin probar:** en el teléfono, y la ingesta contra
     la base hasta que se aplique la 047.
+- **Cerrado el 7 de diciembre de 2026.** 047 y 049 aplicadas, OTA `production` `d44b7998`
+  (iOS y Android, desde `69fbb54`). Braulio lo probó en el teléfono y funciona.
 
 ## 2. Los retos de Último en pie
 

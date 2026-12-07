@@ -223,7 +223,7 @@ los de las secciones de este documento, que no siguen ese orden:
 
 | Turno | Tema | Sección |
 |---|---|---|
-| 1 | Las bajas de la NFL | 5 |
+| 1 | Las bajas de la NFL · **cerrado el 7 dic 2026** | 5 |
 | 2 | Los retos de Último en pie | 6 |
 | 3 | Coin, los corazones extra y los ítems del avatar | 2 |
 | 4 | Widgets y Live Activities | 1 |
@@ -382,6 +382,10 @@ el juego y que la NFL tenga una.
 **Compilación:** no. **Por decidir:** fuente ajena o cálculo propio; si la curva entra.
 
 ### 5. Las bajas de la NFL
+
+**Cerrado el 7 de diciembre de 2026.** Construido (047 y 049, OTA `production` `d44b7998`) y
+probado por Braulio en el teléfono. Lo que sigue en esta sección es el planteamiento original;
+el detalle de lo hecho está en `docs/etapa-6/decisiones.md`.
 
 **Qué es.** En el futbol la previa enseña lesionados y suspendidos (salvo en la Liga MX, que
 el proveedor no cubre). En la NFL, no.
