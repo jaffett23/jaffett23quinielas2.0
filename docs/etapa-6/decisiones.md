@@ -79,3 +79,9 @@ de Braulio con su fecha, y entonces se construye.
     local y sin Último en pie; Último en pie sin elegir, visitante, local y cobrado. Sin
     desborde. **Sin probar:** el ensayo de la 048 contra la base (el conector pidió una
     confirmación que no llegó) y el teléfono. OTA `preview` b280108c.
+  - **Ensayo de la 048 corrido por Braulio el 7 de diciembre de 2026**: las siete
+    comprobaciones en true; NFL Semana 13 «logrado» (49ers de visita, 33–23), Serie A J14
+    «perdido» (Lazio de local), LaLiga y Premier J15 «abierto».
+  - **Decidido por Braulio el 7 de diciembre de 2026: «De visita» no paga hacia atrás.** Solo
+    existe en jornadas cuyo primer partido empieza después de aplicar la 048
+    (`retos_tipos.desde`); `reto_uep` devuelve null en las que ya habían empezado.

@@ -6,6 +6,7 @@
 --     Último en pie: **De visita**, elige a un visitante y sobrevive. 15 Chispas por jornada.
 --   · Elegir a un local lo pierde cuando empieza tu partido. Sin elegir, al cerrar la jornada.
 --   · Los espectadores cobran igual. Pronos no cobra retos, como siempre.
+--   · No paga hacia atrás: solo jornadas que empiezan después de aplicar la 048 (`retos_tipos.desde`).
 --   · `chispas_doradas` ya cuenta todos los retos: aquí no cambia nada (solo su texto, en la app).
 --   · Se ve en Pronos (en su propio grupo) y dentro de Último en pie (variante B del
 --     artefacto 42): lo lee `reto_uep(liga, jornada)`.
@@ -38,8 +39,11 @@ do $$ begin
   end if;
 end $$;
 
-insert into public.retos_tipos (tipo, ambito, monedas, orden, activo, juego)
-values ('de_visita', 'jornada', 15, 5, true, 'uep')
+-- `desde`: un reto nuevo no paga hacia atrás (decidido por Braulio el 7 de diciembre de 2026).
+-- Solo se crea en jornadas cuyo primer partido empieza después de aplicar esta migración.
+alter table public.retos_tipos add column if not exists desde timestamptz;
+insert into public.retos_tipos (tipo, ambito, monedas, orden, activo, juego, desde)
+values ('de_visita', 'jornada', 15, 5, true, 'uep', now())
 on conflict (tipo) do nothing;
 
 -- Se apaga una sola vez: si alguien lo vuelve a encender desde el panel, correr esto otra vez no lo apaga.
@@ -94,6 +98,7 @@ begin
   from public.jornadas j join public.retos_tipos t on t.activo and t.ambito = 'jornada' and t.juego = 'uep'
   where public.funcion_activa('ultimo_en_pie') and j.tipo = 'regular' and public.uep_edicion_de_jornada(j.id) is not null
     and exists (select 1 from public.partidos p where p.jornada_id = j.id and p.inicia_en between now() - interval '21 days' and now())
+    and (t.desde is null or (select min(p.inicia_en) from public.partidos p where p.jornada_id = j.id) >= t.desde)
   on conflict (jornada_id, tipo) do nothing;
 
   create temp table if not exists _resueltos (reto_id integer, usuario_id uuid, logrado boolean) on commit drop;
@@ -252,6 +257,8 @@ begin
   if not found then return null; end if;
   v_edicion := public.uep_edicion_de_jornada(v_jornada.id);
   if v_edicion is null then return null; end if;
+  -- Una jornada que ya había empezado cuando nació el reto no lo tiene.
+  if t.desde is not null and (select min(p.inicia_en) from public.partidos p where p.jornada_id = v_jornada.id) < t.desde then return null; end if;
 
   select * into v_reto from public.retos where jornada_id = v_jornada.id and tipo = 'de_visita';
   if found then select * into v_ru from public.retos_usuario where reto_id = v_reto.id and usuario_id = v_yo; end if;
