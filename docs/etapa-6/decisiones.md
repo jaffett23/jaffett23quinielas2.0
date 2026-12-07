@@ -91,3 +91,10 @@ de Braulio con su fecha, y entonces se construye.
   - **Probado por Braulio en el teléfono el 7 de diciembre de 2026: funciona.** Queda por
     comprobar en la base, después de la jornada 15 de la Premier (13 de diciembre), que el
     primer «De visita» se resuelva y pague.
+
+## 3. Coin, los corazones extra y los accesorios de pago
+
+- **Paso 1 · escrito el 7 de diciembre de 2026** (`43-coin-paso-1.md`), sin código. Espera
+  validación de Braulio en dos puntos: si se vende una moneda (Coin) o compra directa del
+  corazón y de cada accesorio (§9.1, recomendada la compra directa), y las reglas sueltas del
+  corazón (§9.5). Librería propuesta: `expo-iap` con validación en nuestro servidor.
