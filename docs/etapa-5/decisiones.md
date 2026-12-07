@@ -504,3 +504,15 @@ Lo pidió Braulio para que la gente deje su marcador antes de que API-Sports pub
 - **Mientras no se adopten**, Pronos no los llena y el marcador en vivo no llega: las dos cosas
   dependen del número del proveedor. Si el jueves a mediodía siguen sin adoptarse, hay que
   decidir otra salida.
+
+## El icono de iOS también pierde el marco (7 de diciembre de 2026)
+
+- **Pedido de Braulio**: el logo debía quedar sin el marco rosa, y la 2.0.0 de iOS lo seguía
+  enseñando. La causa: el 4 de diciembre solo se cambió `icono-android.png`; `icono.png` (el de
+  iOS, la App Store y el icono de respaldo de Android) se quedó con el marco de I3, y ninguna
+  compilación de iOS ni de Android se ha hecho desde entonces.
+- **`assets/icono.png` es ahora el mismo 23 magenta sobre blanco, sin marco**, en el mismo lugar
+  y al mismo tamaño que tenía (690 de 1024, centrado). No es diseño nuevo: es I3 sin la orilla,
+  igual que Android. Sin transparencia, como pide Apple.
+- **Es nativo: llega con la siguiente compilación (la 2.1.0)**, en las dos tiendas. El icono de
+  512 de la ficha de Google Play no sale de la compilación: se sube a mano.

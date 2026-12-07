@@ -124,8 +124,8 @@ para las imágenes de las tiendas, donde además los colores de las prendas son 
 ## 6. Los personajes
 
 - **El 23.** Es un trazo (`marca/veintitres.ts`), no texto: no depende de que la fuente haya
-  cargado. Icono: fondo blanco y el 23 magenta; en iOS con marco rosa en la orilla, en el
-  icono adaptable de Android solo el 23.
+  cargado. Icono: fondo blanco y el 23 magenta, **sin marco** en iOS y en Android
+  (el marco rosa se quitó en Android el 4 y en iOS el 7 de diciembre de 2026).
 - **Blobatar** (`ui/Blobatar.tsx`, `BlobatarGrande.tsx`): silueta de gelatina con brillo,
   contorno oscuro, ojos, y manos y pies de línea curva. Su ADN sale de un número por persona
   que se guarda al nacer la cuenta: decide silueta, color, ojos, boca y ritmo, y **no cambia**.

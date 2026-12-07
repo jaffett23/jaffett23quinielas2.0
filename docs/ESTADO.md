@@ -206,7 +206,10 @@ compila la 21 solo por el icono sin marco: recomendación, esperar a otra razón
 
 ## Para la siguiente compilación (no se compila solo por esto)
 
-- Android: el icono adaptable sin marco (ya está en `main`; la 2.0.0 de iOS no lo necesita).
+- **El icono sin marco rosa, en las dos tiendas** (ya está en `main`): Android desde el 4 de
+  diciembre (`icono-android.png`), iOS desde el 7 (`icono.png`). Las compilaciones que hay (la
+  20 de Android y la 2.0.0 de iOS) son de antes y por eso siguen con marco. El icono de 512 de
+  la ficha de Play se sube a mano en la consola: `icono-sin-marco/play-icono-512.png`.
 - ~~La imagen de arranque del sistema en blanco liso~~: ya va en la 20 de Android y en la
   2.0.0 (3) de iOS (comprobado con `git diff a09e78e fcfe455`: solo cambió el icono).
 - `ascAppId: "6808300755"` en `eas.json`, para que `eas submit` corra sin preguntar.
