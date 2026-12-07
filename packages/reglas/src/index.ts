@@ -15,3 +15,4 @@ export * from "./orden-cierre.ts";
 export * from "./pronos-uep.ts";
 export * from "./bajas-nfl.ts";
 export * from "./retos-uep.ts";
+export * from "./coin.ts";
