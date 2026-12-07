@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De visita · tres variantes</title>
+<meta name="claude:search" content="Propuesta de diseño con tres variantes para mostrar un reto de una app de quinielas: elegir a un equipo visitante y sobrevivir. Tres teléfonos simulados lado a lado, con conmutadores de pantalla y de momento de la jornada. Incluye una tabla de cómo se resuelve el reto y las preguntas por decidir.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 42. «De visita», el primer reto de Último en pie.
+   Decidido el 7 de diciembre de 2026 (paso 1): sustituye a «El que él falló» en la lista de
+   retos de Pronos, cobra también a los espectadores y se ve en Pronos y dentro de Último en
+   pie. Aquí: tres formas de enseñarlo, en las dos pantallas y en sus seis estados. Los valores
+   salen de apps/movil/src/tema.ts. Solo tema claro. */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78; --magenta-velo: #FDEAF4;
+  --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --fondo: #FFFFFF; --azul: #1F86EA; --hielo: #5CB0FF;
+  --lima: #D8FF5E; --lima-tinta: #24330A;
+  --rojo: #E5484D; --rojo-tinta: #B42318; --verde: #18A058; --ambar: #F5A524; --ambar-tinta: #B87400;
+  --linea: rgba(20, 10, 40, .10); --velo: rgba(20, 10, 40, .07);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vidrio: linear-gradient(140deg, rgba(255,255,255,.86), rgba(255,255,255,.56));
+  --vidrio-sombra: 0 10px 30px -14px rgba(40,20,70,.22), 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 .5px rgba(20,10,40,.07);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--fondo); }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+code { font-size: .9em; background: var(--velo); padding: 1px 5px; border-radius: 6px; }
+.pagina { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; font-weight: 600; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+h1 b { color: var(--magenta); }
+.entrada { color: var(--tinta-2); max-width: 70ch; margin: 0 0 10px; }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.indice a { display: inline-block; padding: 7px 14px; border-radius: 99px; background: var(--velo); color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+.indice a:hover { background: color-mix(in srgb, var(--magenta) 12%, white); color: var(--magenta-tinta); }
+
+.seccion { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--linea); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -.025em; line-height: 1.05; margin: 0 0 8px; text-wrap: balance; }
+.seccion > p { color: var(--tinta-2); max-width: 72ch; margin: 0 0 22px; }
+
+.estados { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; padding: 10px 0; margin: 0 0 22px; background: color-mix(in srgb, var(--fondo) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: grid; gap: 8px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--fondo); }
+.conmutador { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--velo); max-width: 100%; overflow-x: auto; scrollbar-width: none; justify-self: start; }
+.conmutador::-webkit-scrollbar { display: none; }
+.conmutador button { border: 0; background: none; padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--tinta-2); white-space: nowrap; transition: background .2s, color .2s, box-shadow .2s; }
+.conmutador button[aria-pressed="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+.conmutador.pantallas button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+.leyenda-estado { margin: 0; font-size: 13.5px; color: var(--tinta-2); max-width: 90ch; min-height: 1.5em; }
+
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 1060px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+.var { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.var-cab { display: flex; align-items: baseline; gap: 10px; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 20px; letter-spacing: -.015em; margin: 0; }
+.var-idea { margin: 2px 0 0; color: var(--tinta-2); font-size: 14px; min-height: 9em; }
+@media (max-width: 1060px) { .var-idea { min-height: 0; } }
+.notas { margin: 0 auto; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--tinta-2); max-width: 350px; width: 100%; }
+.notas li { position: relative; padding-left: 22px; }
+.notas li::before { content: "+"; position: absolute; left: 2px; top: 0; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo); }
+
+/* ── El teléfono ─────────────────────────────────────────────────────────── */
+.tel { position: relative; width: 100%; max-width: 350px; height: 740px; margin: 0 auto; border-radius: 46px; background: #fff; border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30,10,40,.28); overflow: hidden; isolation: isolate; display: flex; flex-direction: column; font-size: 13px; line-height: 1.3; }
+.tel::before, .tel::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(50px); pointer-events: none; }
+.tel::before { width: 240px; height: 240px; left: -90px; top: -20px; background: rgba(239,48,147,.22); }
+.tel::after { width: 270px; height: 270px; right: -110px; top: 40px; background: rgba(92,176,255,.30); }
+.reloj { flex: none; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 6px 28px 0; font-weight: 700; font-size: 13px; }
+.reloj i { width: 22px; height: 11px; border-radius: 3px; border: 1.5px solid var(--tinta); position: relative; }
+.reloj i::after { content: ""; position: absolute; inset: 1.5px 5px 1.5px 1.5px; background: var(--tinta); border-radius: 1px; }
+.cuerpo { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 12px 110px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none; overscroll-behavior: contain; }
+.cuerpo::-webkit-scrollbar { display: none; }
+.cuerpo > * { flex: none; }
+.vidrio { background: var(--vidrio); box-shadow: var(--vidrio-sombra); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+
+/* La barra inferior */
+.barra { position: absolute; left: 10px; right: 10px; bottom: 12px; height: 66px; border-radius: 30px; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; z-index: 3; }
+.barra span { display: grid; justify-items: center; gap: 3px; font-size: 9.5px; font-weight: 600; color: var(--tinta-2); }
+.barra span b { width: 20px; height: 18px; border-radius: 6px; background: var(--velo); }
+.barra span.on { color: var(--azul); }
+.barra span.on b { background: color-mix(in srgb, var(--azul) 22%, white); }
+.barra .sello { width: 50px; height: 50px; border-radius: 50%; background: var(--magenta); color: #fff; font-family: var(--titulo); font-weight: 800; font-size: 22px; display: grid; place-items: center; margin: -26px auto 0; box-shadow: 0 8px 20px -6px rgba(239,48,147,.7); letter-spacing: -.04em; }
+
+/* Pronos */
+.p-titulo { font-family: var(--titulo); font-weight: 800; font-size: 26px; letter-spacing: -.03em; padding: 0 4px; margin: 0; }
+.chips { display: flex; gap: 6px; overflow: hidden; }
+.chip { padding: 0 12px; height: 32px; display: grid; place-items: center; border-radius: 99px; background: var(--velo); font-weight: 700; font-size: 11.5px; white-space: nowrap; }
+.chip.on { background: var(--tinta); color: #fff; }
+.duelo { border-radius: 22px; padding: 10px 14px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; text-align: center; }
+.duelo small { display: block; font-size: 10.5px; color: var(--tinta-2); font-weight: 600; }
+.duelo b { font-family: var(--titulo); font-weight: 800; font-size: 30px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.duelo .m { color: #3F5A0B; } .duelo .s { color: #1B1530; }
+.duelo .g { font-family: var(--titulo); color: var(--tinta-3); font-size: 18px; }
+.cinta { border-radius: 14px; padding: 8px 12px; background: var(--lima); color: var(--lima-tinta); display: flex; justify-content: space-between; font-weight: 700; font-size: 11.5px; }
+.rejilla { border-radius: 22px; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
+.rejilla > div { padding: 10px 6px; display: grid; justify-items: center; gap: 6px; border-top: 1px solid var(--linea); }
+.rejilla > div:nth-child(-n+2) { border-top: 0; }
+.rejilla > div:nth-child(odd) { border-right: 1px solid var(--linea); }
+.rejilla .eqs { font-family: var(--titulo); font-weight: 800; font-size: 12.5px; display: flex; gap: 5px; align-items: center; }
+.rejilla .cas { display: flex; gap: 4px; }
+.rejilla .cas i { width: 22px; height: 26px; border-radius: 7px; background: var(--lima); display: grid; place-items: center; font-style: normal; font-family: var(--titulo); font-weight: 800; color: var(--lima-tinta); font-size: 13px; }
+.rejilla .cas i.s { background: #1B1530; color: #fff; }
+.rejilla .cas em { width: 6px; }
+.rejilla::after { content: ""; position: absolute; inset: auto 0 0; height: 40px; background: linear-gradient(transparent, rgba(255,255,255,.92)); }
+.rot { font-weight: 800; font-size: 12px; padding: 0 6px; }
+.lista { border-radius: 20px; padding: 0 4px; }
+.reto { display: flex; align-items: center; gap: 10px; padding: 10px; position: relative; }
+.reto + .reto { border-top: 1px solid var(--linea); }
+.reto .tx { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.reto .ti { font-weight: 800; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+.reto .no { font-size: 11px; color: var(--tinta-2); }
+.reto.perdido { opacity: .55; }
+.reto.perdido .ti span { text-decoration: line-through; }
+.reto.tocable { cursor: pointer; }
+.reto .flecha { color: var(--tinta-3); font-weight: 700; }
+.avance { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+.avance .b { flex: 1; height: 6px; border-radius: 3px; background: var(--velo); overflow: hidden; }
+.avance .b i { display: block; height: 6px; background: var(--lima-tinta); border-radius: 3px; }
+.avance span { font-weight: 800; font-size: 10.5px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.premio { min-width: 56px; display: grid; justify-items: center; gap: 1px; padding: 6px 8px; border-radius: 14px; background: var(--lima); color: var(--lima-tinta); }
+.premio b { font-family: var(--titulo); font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 3px; font-variant-numeric: tabular-nums; }
+.premio small { font-size: 8.5px; font-weight: 800; }
+.premio.cobrado { background: var(--verde); color: #fff; }
+.premio.mudo { background: var(--velo); color: var(--tinta-2); }
+.corazon { flex: none; }
+.estado-vivo { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; font-size: 11px; }
+.estado-vivo::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.v-gana { color: var(--verde); } .v-empata { color: var(--ambar-tinta); } .v-pierde { color: var(--rojo-tinta); }
+
+/* Grupos de B */
+.grupo-rot { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 12px; padding: 0 6px; margin-top: 2px; }
+.grupo-rot .tenue { font-weight: 600; color: var(--tinta-3); font-size: 11px; margin-left: auto; }
+
+/* Tarjeta de C */
+.tarjeta-reto { border-radius: 22px; padding: 12px; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; position: relative; overflow: hidden; }
+.tarjeta-reto .marco { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: rgba(255,255,255,.8); border: 1.5px dashed color-mix(in srgb, var(--magenta) 45%, transparent); position: relative; }
+.tarjeta-reto .marco.lleno { border: 1.5px solid var(--magenta); background: var(--magenta-velo); }
+.tarjeta-reto .marco .flechita { position: absolute; right: -6px; bottom: -6px; width: 20px; height: 20px; border-radius: 50%; background: var(--tinta); color: #fff; display: grid; place-items: center; font-size: 11px; font-weight: 800; }
+.tarjeta-reto .ti { font-family: var(--titulo); font-weight: 800; font-size: 16px; letter-spacing: -.02em; }
+.tarjeta-reto .no { font-size: 11.5px; color: var(--tinta-2); }
+.tarjeta-reto.cobrada { background: linear-gradient(140deg, rgba(24,160,88,.16), rgba(255,255,255,.7)); }
+.tarjeta-reto.perdida { opacity: .6; }
+
+/* Último en pie */
+.cabeza { border-radius: 24px; padding: 12px 14px; display: grid; gap: 5px; position: relative; }
+.cabeza .f { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.cabeza .liga { font-family: var(--titulo); font-weight: 800; font-size: 21px; letter-spacing: -.02em; }
+.cabeza .sub { font-size: 11px; color: var(--tinta-2); }
+.cabeza .sub b { color: var(--tinta); }
+.corazones { display: flex; gap: 3px; }
+.situacion { border-radius: 18px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
+.situacion .tx { flex: 1; font-size: 12px; }
+.situacion .tx b { display: block; font-size: 13px; }
+.espectador { border-radius: 16px; padding: 9px 12px; background: #E6F1FD; font-size: 11.5px; color: var(--tinta-2); }
+.espectador b { display: block; color: #0F5FAE; font-size: 12px; }
+.segmento { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border-radius: 99px; background: var(--velo); }
+.segmento span { text-align: center; padding: 7px 0; border-radius: 99px; font-weight: 600; font-size: 12px; color: var(--tinta-2); }
+.segmento span.on { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+.partido { border-radius: 22px; padding: 8px; display: grid; gap: 6px; }
+.partido .cab { display: flex; justify-content: space-between; padding: 2px 6px 0; font-size: 10.5px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.partido .cab b { color: var(--tinta); }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.mitad { position: relative; display: grid; justify-items: center; gap: 3px; padding: 10px 6px; border-radius: 16px; background: rgba(255,255,255,.75); border: 1.5px solid transparent; }
+.mitad .n { font-family: var(--titulo); font-weight: 800; font-size: 13.5px; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.mitad .d { font-size: 10px; color: var(--tinta-2); }
+.mitad.mia { border-color: var(--magenta); background: var(--magenta-velo); }
+.mitad.mia .d { color: var(--magenta-tinta); font-weight: 800; }
+.mitad.apagada { opacity: .45; }
+.mitad.visita-reto { background: linear-gradient(160deg, rgba(216,255,94,.42), rgba(255,255,255,.75) 60%); }
+.mitad.mia.visita-reto { background: linear-gradient(160deg, rgba(216,255,94,.5), var(--magenta-velo) 60%); }
+.forma { display: flex; gap: 3px; }
+.forma i { width: 5px; height: 5px; border-radius: 50%; }
+.ficha-chispa { position: absolute; top: 5px; right: 5px; height: 18px; padding: 0 6px 0 4px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-family: var(--titulo); font-weight: 800; font-size: 10.5px; display: flex; align-items: center; gap: 2px; font-variant-numeric: tabular-nums; }
+.ficha-chispa.cobrado { background: var(--verde); color: #fff; }
+.tira { border-radius: 18px; padding: 8px 8px 8px 12px; display: flex; align-items: center; gap: 10px; }
+.tira .tx { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.tira .ti { font-weight: 800; font-size: 12.5px; }
+.tira .no { font-size: 10.5px; color: var(--tinta-2); }
+.tira.perdido { opacity: .55; } .tira.perdido .ti { text-decoration: line-through; }
+.pastilla { height: 26px; padding: 0 9px 0 7px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); display: inline-flex; align-items: center; gap: 4px; font-family: var(--titulo); font-weight: 800; font-size: 12px; font-variant-numeric: tabular-nums; border: 0; }
+.pastilla.cobrado { background: var(--verde); color: #fff; }
+.pastilla.mudo { background: var(--velo); color: var(--tinta-2); }
+.pastilla.perdido { background: var(--velo); color: var(--tinta-3); text-decoration: line-through; }
+.hojita { position: absolute; left: 8px; right: 8px; bottom: 0; z-index: 6; border-radius: 30px 30px 0 0; background: #fff; box-shadow: 0 -12px 40px -8px rgba(20,10,40,.28); padding: 8px 18px 28px; transform: translateY(105%); transition: transform .42s cubic-bezier(.2,.9,.25,1); }
+.hojita.abierta { transform: none; }
+.hojita .asa { width: 36px; height: 4px; border-radius: 2px; background: var(--linea); margin: 0 auto 12px; }
+.hojita h4 { margin: 0 0 4px; font-family: var(--titulo); font-weight: 800; font-size: 20px; letter-spacing: -.02em; display: flex; align-items: center; gap: 8px; }
+.hojita p { margin: 0 0 12px; color: var(--tinta-2); font-size: 12.5px; }
+.velo-tel { position: absolute; inset: 0; z-index: 5; background: rgba(12,11,18,.18); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.velo-tel.abierto { opacity: 1; pointer-events: auto; }
+.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.pasos div { border-radius: 14px; background: var(--velo); padding: 8px; text-align: center; font-size: 10.5px; color: var(--tinta-2); display: grid; gap: 4px; justify-items: center; }
+.pasos div.on { background: var(--magenta-velo); color: var(--magenta-tinta); font-weight: 700; }
+.pasos div.ok { background: rgba(24,160,88,.14); color: var(--verde); font-weight: 700; }
+.pasos div.mal { background: rgba(229,72,77,.12); color: var(--rojo-tinta); font-weight: 700; }
+
+/* Tablas de abajo */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-2); font-weight: 700; }
+.marco-tabla { overflow-x: auto; border-radius: 18px; border: 1px solid var(--linea); }
+.preguntas { display: grid; gap: 14px; padding: 0; margin: 0; list-style: none; counter-reset: p; max-width: 80ch; }
+.preguntas li { counter-increment: p; display: grid; grid-template-columns: 34px 1fr; gap: 12px; }
+.preguntas li::before { content: counter(p); width: 30px; height: 30px; border-radius: 50%; background: var(--magenta); color: #fff; font-weight: 800; display: grid; place-items: center; font-family: var(--titulo); }
+.preguntas b { display: block; }
+.preguntas span { color: var(--tinta-2); }
+@media (prefers-reduced-motion: reduce) { .hojita, .velo-tel { transition: none; } }
+</style>
+</head>
+<body>
+<main class="pagina">
+  <p class="etapa">Etapa 6 · 42 · Retos de Último en pie · paso 2</p>
+  <h1>Elige a un visitante, <b>sobrevive y cobra</b></h1>
+  <p class="entrada">«De visita» (15 Chispas por jornada) toma el lugar de «El que él falló» en la lista de retos de Pronos y también se ve dentro de Último en pie. Hay tres maneras de enseñarlo. Arriba eliges la pantalla y el momento de la jornada. Los datos son de una jornada de LaLiga y en cada teléfono se pueden tocar los retos.</p>
+  <ul class="indice">
+    <li><a href="#variantes">Las tres variantes</a></li>
+    <li><a href="#reglas">Cómo se resuelve</a></li>
+    <li><a href="#preguntas">Lo que hay que decidir</a></li>
+  </ul>
+
+  <section class="seccion" id="variantes">
+    <h2>Las tres variantes</h2>
+    <p>En Pronos, el teléfono está desplazado hasta el final, donde viven los retos. En Último en pie se ve la pestaña «Elegir». Lo demás de las dos pantallas queda como está hoy.</p>
+    <div class="estados">
+      <div class="conmutador pantallas" role="group" aria-label="Pantalla" id="pantallas"></div>
+      <div class="conmutador" role="group" aria-label="Momento" id="momentos"></div>
+      <p class="leyenda-estado" id="leyenda" aria-live="polite"></p>
+    </div>
+    <div class="tres">
+      <article class="var">
+        <div>
+          <div class="var-cab"><span class="var-letra">A</span><h3 class="var-nombre">Una fila más</h3></div>
+          <p class="var-idea">En Pronos, «De visita» es una fila más de la lista, en el segundo lugar, con un corazón que dice de qué juego es y una flecha que lleva a la liga. En Último en pie es esa misma fila, sola, bajo tu situación.</p>
+        </div>
+        <div class="tel" id="telA"></div>
+        <ul class="notas">
+          <li>Es la pieza <code>Retos</code> de hoy con un tipo más. Lo único nuevo es la tira en Último en pie.</li>
+          <li>Se ve igual en las dos pantallas: quien lo vio en una lo reconoce en la otra.</li>
+          <li class="menos">Al elegir, la tira está lejos de los partidos: el reto no se ve donde se decide.</li>
+        </ul>
+      </article>
+      <article class="var">
+        <div>
+          <div class="var-cab"><span class="var-letra">B</span><h3 class="var-nombre">En el partido</h3></div>
+          <p class="var-idea">En Último en pie no se agrega ninguna fila: cada visitante elegible lleva su «+15» y un tinte lima. En Pronos, la lista se parte en dos grupos con su nombre («Quiniela» y «Último en pie»), y el reto enseña la prenda de tu equipo.</p>
+        </div>
+        <div class="tel" id="telB"></div>
+        <ul class="notas">
+          <li>El reto se ve justo donde decides: no hay nada que leer.</li>
+          <li>Si eliges a un local, los «+15» desaparecen. Se entiende sin ningún texto.</li>
+          <li class="menos">Agrega un detalle a cada partido. Con 16 partidos de la NFL son 16 fichas lima.</li>
+          <li class="menos">En Pronos la lista crece: dos rótulos por un solo reto.</li>
+        </ul>
+      </article>
+      <article class="var">
+        <div>
+          <div class="var-cab"><span class="var-letra">C</span><h3 class="var-nombre">La ficha del visitante</h3></div>
+          <p class="var-idea">En Pronos, «De visita» es una tarjeta propia encima de los otros retos, con un hueco para la prenda que se llena al elegir y el estado en vivo de tu equipo. En Último en pie, una pastilla junto a los corazones abre una hoja con los tres pasos del reto.</p>
+        </div>
+        <div class="tel" id="telC"></div>
+        <ul class="notas">
+          <li>En Pronos es el reto que más se nota: el hueco vacío invita a elegir.</li>
+          <li>En Último en pie la cabecera ya resume tu edición, y el reto entra ahí sin empujar los partidos hacia abajo.</li>
+          <li class="menos">Agrega una pieza nueva (la tarjeta) y una hoja nueva.</li>
+          <li class="menos">Es el único reto con tarjeta y los otros tres pueden parecer de menos.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="seccion" id="reglas">
+    <h2>Cómo se resuelve</h2>
+    <p>Esto lo decide la base, igual en las tres variantes. El reto de cada jornada se crea dentro de <code>resolver_retos</code> y se paga con <code>monedas_asentar</code>, que tiene una llave para no pagar dos veces.</p>
+    <div class="marco-tabla">
+      <table>
+        <thead><tr><th>Caso</th><th>Qué pasa con «De visita»</th></tr></thead>
+        <tbody>
+          <tr><td>Eliges a un visitante y gana</td><td><b>Cobrado</b>, 15 Chispas, cuando la base califica el partido.</td></tr>
+          <tr><td>Eliges a un visitante y empata o pierde</td><td><b>No logrado</b> en ese momento. Además pierdes una vida, como siempre.</td></tr>
+          <tr><td>Eliges a un local</td><td>Mientras puedas cambiar tu elección, el reto sigue abierto. Cuando empieza el partido de tu equipo, queda <b>no logrado</b>.</td></tr>
+          <tr><td>No eliges</td><td>Queda <b>no logrado</b> cuando cierra la jornada.</td></tr>
+          <tr><td>Tu partido se pospone</td><td>La elección se anula sin costo y el reto vuelve a estar abierto: si quedan partidos, puedes elegir otro.</td></tr>
+          <tr><td>Eres espectador</td><td><b>Cobra igual</b> (decidido el 7 de diciembre).</td></tr>
+          <tr><td>Ya no te quedan vidas</td><td>No se te ofrece y no aparece en tu lista.</td></tr>
+          <tr><td>Champions, o una liga fuera de su temporada regular</td><td>No hay Último en pie, así que el reto no sale en esa liga dentro de Pronos.</td></tr>
+          <tr><td>Pronos</td><td>No cobra retos, como hoy.</td></tr>
+          <tr><td>«Visitante»</td><td>Es el <code>visitante_id</code> del partido, lo que ya dice la tarjeta de Último en pie. Sale igual en la NFL y en la Liga MX.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="seccion" id="preguntas">
+    <h2>Lo que hay que decidir</h2>
+    <ol class="preguntas">
+      <li><div><b>¿A, B o C?</b><span>También se pueden mezclar, por ejemplo la lista de A en Pronos con las fichas de B en Último en pie, que es lo que yo haría.</span></div></li>
+      <li><div><b>¿15 Chispas?</b><span>«El que él falló» daba 60, pero se cobraba poco. «De visita» se podrá cobrar casi cada jornada en cuatro ligas. El monto se cambia en el panel sin publicar nada.</span></div></li>
+      <li><div><b>Si eliges a un local, ¿se pierde cuando empieza tu partido o cuando cierra la jornada?</b><span>Recomiendo cuando empieza tu partido: a partir de ahí ya no se puede cumplir, y así lo dicen las reglas de los retos.</span></div></li>
+    </ol>
+  </section>
+</main>
+
+<script>
+/* ── Datos de la escena: LaLiga, jornada 15 ──────────────────────────────── */
+const EQ = {
+  rso: { n: "Real Sociedad", c: ["#1F5DB8", "#FFFFFF"], p: "rayas", puesto: 7, forma: "GEGPG" },
+  bar: { n: "Barcelona", c: ["#A3123A", "#1B3C8C"], p: "rayas", puesto: 1, forma: "GGGEG" },
+  bet: { n: "Betis", c: ["#13854A", "#FFFFFF"], p: "rayas", puesto: 6, forma: "EGPGE" },
+  ray: { n: "Rayo", c: ["#FFFFFF", "#D3202C"], p: "banda", puesto: 11, forma: "PEGPE" },
+  atm: { n: "Atlético", c: ["#C8202F", "#FFFFFF"], p: "rayas", puesto: 3, forma: "GGEGG" },
+  val: { n: "Valencia", c: ["#FFFFFF", "#111111"], p: "liso", puesto: 15, forma: "PPEGP" },
+};
+const PARTIDOS = [
+  { id: 1, l: "rso", v: "bar", dia: "sáb 13", hora: "14:00" },
+  { id: 2, l: "bet", v: "ray", dia: "sáb 13", hora: "16:15" },
+  { id: 3, l: "atm", v: "val", dia: "dom 14", hora: "12:00" },
+];
+const USADOS = { bet: "J12" }; // Betis ya se usó en la jornada 12
+
+/* Los momentos. Cada uno: qué eligió, cómo va el partido, estado del reto. */
+const MOMENTOS = {
+  sin:     { nombre: "Sin elegir",           leyenda: "Viernes. La jornada está abierta y todavía no eliges.", eleccion: null, partido: null, reto: "abierto" },
+  visita:  { nombre: "Visitante en juego",   leyenda: "Sábado, minuto 67. Elegiste a Barcelona, que juega de visita y va ganando 0–1.", eleccion: { p: 1, eq: "bar" }, partido: { id: 1, gl: 0, gv: 1, min: 67 }, reto: "abierto", vivo: "gana" },
+  local:   { nombre: "Elegiste local",       leyenda: "Viernes. Elegiste a Atlético, que juega en casa. Todavía puedes cambiarlo antes de que empiece su partido.", eleccion: { p: 3, eq: "atm" }, partido: null, reto: "abierto", local: true },
+  cobrado: { nombre: "Cobrado",              leyenda: "Sábado por la noche. Barcelona ganó 1–2 de visita: sigues en pie y cobraste 15 Chispas.", eleccion: { p: 1, eq: "bar" }, partido: { id: 1, gl: 1, gv: 2, fin: true }, reto: "logrado" },
+  perdido: { nombre: "No logrado",           leyenda: "Sábado por la noche. Barcelona empató 1–1: pierdes una vida y el reto queda como no logrado.", eleccion: { p: 1, eq: "bar" }, partido: { id: 1, gl: 1, gv: 1, fin: true }, reto: "perdido" },
+  espect:  { nombre: "Espectador",           leyenda: "Entraste en la jornada 13, a la edición ya empezada: juegas como espectador. El reto cobra igual.", eleccion: null, partido: null, reto: "abierto", espectador: true },
+};
+const MONTO = 15;
+
+/* ── Dibujos ─────────────────────────────────────────────────────────────── */
+function prenda(k, tam = 28) {
+  const e = EQ[k]; const [c1, c2] = e.c; const id = "p" + k + tam + Math.random().toString(36).slice(2, 6);
+  const patron = e.p === "rayas" ? `<pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="3" height="6" fill="${c1}"/><rect x="3" width="3" height="6" fill="${c2}"/></pattern>`
+    : e.p === "banda" ? `<pattern id="${id}" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="${c1}"/><path d="M-4 30 L30 -4 L40 6 L6 40Z" fill="${c2}"/></pattern>` : "";
+  const relleno = e.p === "liso" ? c1 : `url(#${id})`;
+  return `<svg class="prenda" width="${tam}" height="${tam}" viewBox="0 0 32 32" aria-hidden="true"><defs>${patron}</defs><path d="M11 3 L6 5 L1 11 L5 15 L8 13 L8 29 L24 29 L24 13 L27 15 L31 11 L26 5 L21 3 Q16 7 11 3Z" fill="${relleno}" stroke="rgba(12,11,18,.55)" stroke-width="1.2" stroke-linejoin="round"/><path d="M11 3 Q16 7 21 3" fill="none" stroke="${c2 === "#FFFFFF" ? "#1B1530" : c2}" stroke-width="1.6"/></svg>`;
+}
+const chispa = (c = "currentColor", t = 12) => `<svg width="${t}" height="${t}" viewBox="0 0 12 12" aria-hidden="true"><path d="M6.6.6 2.2 6.8h3L4.6 11.4 9.8 5H6.6Z" fill="${c}"/></svg>`;
+const corazon = (lleno = true, t = 14, c = "var(--rojo)") => `<svg class="corazon" width="${t}" height="${t}" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.2 2.4 8.7A3.4 3.4 0 0 1 8 4a3.4 3.4 0 0 1 5.6 4.7Z" fill="${lleno ? c : "none"}" stroke="${c}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+const forma = (f) => `<span class="forma">${f.split("").map((x) => `<i style="background:${x === "G" ? "var(--verde)" : x === "P" ? "var(--rojo)" : "var(--tinta-3)"}"></i>`).join("")}</span>`;
+
+const reloj = `<div class="reloj"><span>9:41</span><i></i></div>`;
+const barra = (on) => `<nav class="barra vidrio" aria-hidden="true">${["En vivo", "Grupos", "", "Pronos", "Yo"].map((x, i) => i === 2 ? `<span><span class="sello">23</span></span>` : `<span class="${x === on ? "on" : ""}"><b></b>${x}</span>`).join("")}</nav>`;
+
+/* ── El estado del reto, común a las tres ───────────────────────────────── */
+function estado(m, enUep = false) {
+  const eq = m.eleccion ? EQ[m.eleccion.eq] : null;
+  const p = m.partido;
+  let nota = enUep ? "Elige a un visitante y sobrevive." : "Elige a un visitante en Último en pie y sobrevive.";
+  let vivo = "";
+  if (m.local) nota = `${eq.n} juega en casa.`;
+  else if (m.reto === "logrado") nota = `${eq.n} ganó ${p.gl}–${p.gv} de visita.`;
+  else if (m.reto === "perdido") nota = `${eq.n} empató ${p.gl}–${p.gv}.`;
+  else if (p && !p.fin) { nota = `${eq.n}, de visita · ${p.min}′ ${p.gl}–${p.gv}`; vivo = m.vivo; }
+  return { eq, nota, vivo };
+}
+const textoVivo = { gana: "va ganando", empata: "va empatando", pierde: "va perdiendo" };
+function premio(m, extra = "") {
+  if (m.local) return `<div class="premio mudo ${extra}"><b>${chispa("var(--tinta-3)")}${MONTO}</b></div>`;
+  if (m.reto === "logrado") return `<div class="premio cobrado ${extra}"><b>${chispa("#fff")}${MONTO}</b><small>Cobrado</small></div>`;
+  if (m.reto === "perdido") return `<div class="premio ${extra}"><b>${chispa("var(--lima-tinta)")}${MONTO}</b><small>No logrado</small></div>`;
+  return `<div class="premio ${extra}"><b>${chispa("var(--lima-tinta)")}${MONTO}</b></div>`;
+}
+
+/* ── Los otros tres retos de quiniela (se quedan) ───────────────────────── */
+const otros = {
+  ganale: `<div class="reto"><div class="tx"><span class="ti"><span>Gánale a Pronos</span></span><span class="no">Termina la jornada con más puntos que él. El empate no cobra.</span><span class="avance"><span>Vas 9 · Pronos va 11</span></span></div><div class="premio"><b>${chispa("var(--lima-tinta)")}40</b></div></div>`,
+  cinco: `<div class="reto"><div class="tx"><span class="ti"><span>Cinco resultados</span></span><span class="no">Acierta 5 resultados en la semana, entre todas tus ligas.</span><span class="avance"><span class="b"><i style="width:60%"></i></span><span>3/5</span></span></div><div class="premio"><b>${chispa("var(--lima-tinta)")}25</b></div></div>`,
+  tiempo: `<div class="reto"><div class="tx"><span class="ti"><span>Todo a tiempo</span></span><span class="no">Llena todos los partidos de la jornada antes de que empiece el primero.</span><span class="avance"><span class="b"><i style="width:100%"></i></span><span>10/10</span></span></div><div class="premio"><b>${chispa("var(--lima-tinta)")}10</b></div></div>`,
+};
+
+/* La parte de Pronos que queda arriba de los retos */
+function pronosArriba() {
+  const casillas = (a, b, c, d) => `<span class="cas"><i>${a}</i><i>${b}</i><em></em><i class="s">${c}</i><i class="s">${d}</i></span>`;
+  return `
+    <h2 class="p-titulo">Pronos</h2>
+    <div class="chips"><span class="chip">NFL</span><span class="chip">Liga MX</span><span class="chip on">LaLiga</span><span class="chip">Premier</span></div>
+    <div class="duelo vidrio"><div><small>Tú</small><b class="m">142</b></div><span class="g">–</span><div><small>Pronos</small><b class="s">151</b></div></div>
+    <div class="cinta"><span>Jornada 15</span><span>Tú 9 · Pronos 11</span></div>
+    <div class="rejilla vidrio">
+      <div><span class="eqs">${prenda("rso", 16)}RSO · BAR${prenda("bar", 16)}</span>${casillas(1, 2, 1, 1)}</div>
+      <div><span class="eqs">${prenda("bet", 16)}BET · RAY${prenda("ray", 16)}</span>${casillas(2, 0, 2, 1)}</div>
+      <div><span class="eqs">${prenda("atm", 16)}ATM · VAL${prenda("val", 16)}</span>${casillas(2, 0, 3, 0)}</div>
+      <div><span class="eqs">${prenda("val", 16)}GIR · SEV${prenda("rso", 16)}</span>${casillas(1, 1, 1, 0)}</div>
+    </div>`;
+}
+
+/* La parte de Último en pie que es igual en las tres */
+function uepCabeza(m, extraDerecha = "", conCorazones = true) {
+  const vidas = m.reto === "perdido" ? 3 : 4;
+  const cor = Array.from({ length: 5 }, (_, i) => corazon(i < vidas, 15)).join("");
+  return `
+    <div class="cabeza vidrio">
+      <div class="f"><span class="liga">LaLiga</span>${conCorazones ? `<span class="corazones" aria-label="${vidas} vidas">${cor}</span>` : ""}</div>
+      <div class="f"><span class="sub">Jornada 15 · Vuelta 1 de 2</span><span class="sub"><b>${m.espectador ? "41 de 58" : "41 de 58"}</b> en pie${m.espectador ? "" : " · 12.º"}</span>${extraDerecha}</div>
+    </div>`;
+}
+function uepSituacion(m) {
+  const { eq } = estado(m);
+  let t = "<b>Te falta elegir</b>Cierra en 1 d 6 h";
+  if (m.eleccion && m.partido && !m.partido.fin) t = `<b>${eq.n} ${textoVivo[m.vivo]}</b>${m.partido.min}′ · ${m.partido.gl}–${m.partido.gv}`;
+  else if (m.reto === "logrado") t = `<b>Sigues en pie</b>${eq.n} ganó ${m.partido.gl}–${m.partido.gv}`;
+  else if (m.reto === "perdido") t = `<b>Perdiste una vida</b>${eq.n} empató ${m.partido.gl}–${m.partido.gv}`;
+  else if (m.eleccion) t = `<b>Elegiste a ${eq.n}</b>Cambia hasta el dom 14, 12:00`;
+  const icono = m.eleccion ? prenda(m.eleccion.eq, 30) : `<span style="width:30px;height:30px;border-radius:50%;border:2px dashed var(--tinta-3);display:block"></span>`;
+  const esp = m.espectador ? `<div class="espectador"><b>Juegas de espectador</b>La edición empezó en la jornada 1. La siguiente arranca en la 20.</div>` : "";
+  return `<div class="situacion vidrio">${icono}<span class="tx">${t}</span></div>${esp}`;
+}
+function uepPartidos(m, opciones = {}) {
+  return PARTIDOS.map((p) => {
+    const vivoAqui = m.partido && m.partido.id === p.id;
+    const cab = vivoAqui
+      ? (m.partido.fin ? `<span>${p.dia} · ${p.hora}</span><span>Final <b>${m.partido.gl}–${m.partido.gv}</b></span>` : `<span>${p.dia} · ${p.hora}</span><span style="color:var(--magenta-tinta);font-weight:700">● ${m.partido.min}′ <b>${m.partido.gl}–${m.partido.gv}</b></span>`)
+      : `<span>${p.dia} · ${p.hora}</span><span>Cierra en ${p.id === 3 ? "2 d 0 h" : "1 d 6 h"}</span>`;
+    const yaJuega = m.eleccion && m.partido && (m.partido.fin || !m.partido.fin) && m.eleccion.p === m.partido.id;
+    const mitad = (k, local) => {
+      const mio = m.eleccion && m.eleccion.eq === k;
+      const usado = USADOS[k];
+      const bloqueado = (yaJuega && !mio) || (vivoAqui && !mio);
+      const libre = !usado && !bloqueado;
+      const lugar = local ? "Local" : "Visita";
+      const det = mio ? "Tu equipo" : usado ? `Usado en ${usado}` : `${lugar} · ${EQ[k].puesto}.º`;
+      let ficha = "";
+      const tinte = opciones.fichas && !local && (libre || mio) && !(m.local) && m.reto !== "perdido";
+      if (opciones.fichas && !local && !m.local && (libre || mio)) {
+        if (m.reto === "logrado" && mio) ficha = `<span class="ficha-chispa cobrado">${chispa("#fff", 10)}${MONTO}</span>`;
+        else if (m.reto === "abierto") ficha = `<span class="ficha-chispa">+${MONTO}</span>`;
+      }
+      return `<div class="mitad ${mio ? "mia" : ""} ${!libre && !mio ? "apagada" : ""} ${tinte ? "visita-reto" : ""}">${ficha}${prenda(k, 30)}<span class="n">${EQ[k].n}</span><span class="d">${det}</span>${!mio && !usado ? forma(EQ[k].forma) : ""}</div>`;
+    };
+    return `<div class="partido vidrio"><div class="cab">${cab}</div><div class="dos">${mitad(p.l, true)}${mitad(p.v, false)}</div></div>`;
+  }).join("");
+}
+const segmento = `<div class="segmento"><span class="on">Elegir</span><span>En pie</span><span>Historial</span></div>`;
+
+/* ── Variante A · Una fila más ───────────────────────────────────────────── */
+function filaA(m, enUep) {
+  const { nota, vivo } = estado(m, enUep);
+  const perdido = m.reto === "perdido";
+  const vivoTxt = vivo ? `<span class="estado-vivo v-${vivo}">${textoVivo[vivo]}</span>` : "";
+  const flecha = enUep ? "" : `<span class="flecha" aria-hidden="true">›</span>`;
+  return `<div class="reto tocable ${perdido ? "perdido" : ""}" role="link" tabindex="0" aria-label="De visita, abre Último en pie"><div class="tx"><span class="ti">${corazon(true, 12)}<span>De visita</span></span><span class="no">${nota}</span>${vivoTxt}</div>${premio(m)}${flecha}</div>`;
+}
+function telA(pantalla, m) {
+  if (pantalla === "pronos") {
+    return `${reloj}<div class="cuerpo">${pronosArriba()}<span class="rot">Retos</span><div class="lista vidrio">${otros.ganale}${filaA(m)}${otros.cinco}${otros.tiempo}</div></div>${barra("Pronos")}`;
+  }
+  return `${reloj}<div class="cuerpo">${uepCabeza(m)}${uepSituacion(m)}<div class="lista vidrio">${filaA(m, true)}</div>${segmento}${uepPartidos(m)}</div>${barra("")}`;
+}
+
+/* ── Variante B · En el partido ──────────────────────────────────────────── */
+function filaB(m) {
+  const { eq, nota, vivo } = estado(m);
+  const perdido = m.reto === "perdido";
+  const icono = eq ? prenda(m.eleccion.eq, 24) : `<span style="width:24px;height:24px;border-radius:8px;border:1.5px dashed var(--tinta-3);display:block;flex:none"></span>`;
+  const vivoTxt = vivo ? `<span class="estado-vivo v-${vivo}">${textoVivo[vivo]}</span>` : "";
+  return `<div class="reto tocable ${perdido ? "perdido" : ""}" role="link" tabindex="0">${icono}<div class="tx"><span class="ti"><span>De visita</span></span><span class="no">${nota}</span>${vivoTxt}</div>${premio(m)}</div>`;
+}
+function telB(pantalla, m) {
+  if (pantalla === "pronos") {
+    return `${reloj}<div class="cuerpo">${pronosArriba()}
+      <span class="grupo-rot">Quiniela</span><div class="lista vidrio">${otros.ganale}${otros.cinco}${otros.tiempo}</div>
+      <span class="grupo-rot">${corazon(true, 12)}Último en pie<span class="tenue">LaLiga · J15</span></span><div class="lista vidrio">${filaB(m)}</div></div>${barra("Pronos")}`;
+  }
+  return `${reloj}<div class="cuerpo">${uepCabeza(m)}${uepSituacion(m)}${segmento}${uepPartidos(m, { fichas: true })}</div>${barra("")}`;
+}
+
+/* ── Variante C · La ficha del visitante ─────────────────────────────────── */
+function tarjetaC(m) {
+  const { eq, nota, vivo } = estado(m);
+  const lleno = !!eq;
+  const marco = `<div class="marco ${lleno ? "lleno" : ""}">${lleno ? prenda(m.eleccion.eq, 34) : `<span style="font-family:var(--titulo);font-weight:800;color:var(--magenta);font-size:20px">?</span>`}${!m.local ? `<span class="flechita" aria-hidden="true">→</span>` : ""}</div>`;
+  const vivoTxt = vivo ? `<span class="estado-vivo v-${vivo}">${textoVivo[vivo]}</span>` : "";
+  const clase = m.reto === "logrado" ? "cobrada" : m.reto === "perdido" ? "perdida" : "";
+  return `<div class="tarjeta-reto vidrio ${clase}" role="link" tabindex="0">${marco}<div style="display:grid;gap:2px;min-width:0"><span class="ti">De visita</span><span class="no">${nota}</span>${vivoTxt}</div>${premio(m)}</div>`;
+}
+function pastillaC(m) {
+  const clase = m.reto === "logrado" ? "cobrado" : m.reto === "perdido" ? "perdido" : m.local ? "mudo" : "";
+  const c = m.reto === "logrado" ? "#fff" : m.local || m.reto === "perdido" ? "var(--tinta-3)" : "var(--lima-tinta)";
+  return `<button class="pastilla ${clase}" data-hoja aria-label="De visita, ${MONTO} Chispas">${chispa(c, 12)}${MONTO}</button>`;
+}
+function hojaC(m) {
+  const { eq } = estado(m);
+  const eligio = !!m.eleccion && !m.local;
+  const p1 = eligio ? "ok" : m.local ? "mal" : "on";
+  const p2 = m.reto === "logrado" ? "ok" : m.reto === "perdido" ? "mal" : eligio ? "on" : "";
+  const p3 = m.reto === "logrado" ? "ok" : m.reto === "perdido" ? "mal" : "";
+  return `<div class="velo-tel" data-cerrar></div><div class="hojita" role="dialog" aria-label="De visita"><div class="asa"></div>
+    <h4>De visita ${premio(m, "").replace('class="premio', 'style="margin-left:auto" class="premio')}</h4>
+    <p>${m.espectador ? "Como espectador también cobras." : "Jornada 15 · LaLiga"}</p>
+    <div class="pasos">
+      <div class="${p1}">${eq ? prenda(m.eleccion.eq, 22) : `<span style="width:22px;height:22px;border-radius:7px;border:1.5px dashed currentColor;display:block"></span>`}${m.local ? "Local" : eligio ? "Visitante" : "Elige visitante"}</div>
+      <div class="${p2}">${corazon(m.reto !== "perdido", 20, "currentColor")}${m.reto === "perdido" ? "Sin ganar" : "Que gane"}</div>
+      <div class="${p3}">${chispa("currentColor", 20)}${m.reto === "logrado" ? `+${MONTO}` : "Cobra"}</div>
+    </div></div>`;
+}
+function telC(pantalla, m) {
+  if (pantalla === "pronos") {
+    return `${reloj}<div class="cuerpo">${pronosArriba()}<span class="rot">Retos</span>${tarjetaC(m)}<div class="lista vidrio">${otros.ganale}${otros.cinco}${otros.tiempo}</div></div>${barra("Pronos")}`;
+  }
+  const vidas = m.reto === "perdido" ? 3 : 4;
+  const cor = Array.from({ length: 5 }, (_, i) => corazon(i < vidas, 15)).join("");
+  const cabeza = `
+    <div class="cabeza vidrio">
+      <div class="f"><span class="liga">LaLiga</span><span style="display:flex;align-items:center;gap:8px">${pastillaC(m)}<span class="corazones">${cor}</span></span></div>
+      <div class="f"><span class="sub">Jornada 15 · Vuelta 1 de 2</span><span class="sub"><b>41 de 58</b> en pie${m.espectador ? "" : " · 12.º"}</span></div>
+    </div>`;
+  return `${reloj}<div class="cuerpo">${cabeza}${uepSituacion(m)}${segmento}${uepPartidos(m)}</div>${barra("")}${hojaC(m)}`;
+}
+
+/* ── Pintar ──────────────────────────────────────────────────────────────── */
+const PANTALLAS = { pronos: "Pronos", uep: "Último en pie" };
+let pantalla = "pronos", momento = "sin";
+function pintar() {
+  const m = MOMENTOS[momento];
+  document.getElementById("telA").innerHTML = telA(pantalla, m);
+  document.getElementById("telB").innerHTML = telB(pantalla, m);
+  document.getElementById("telC").innerHTML = telC(pantalla, m);
+  document.getElementById("leyenda").textContent = m.leyenda;
+  for (const b of document.querySelectorAll("#pantallas button")) b.setAttribute("aria-pressed", b.dataset.v === pantalla);
+  for (const b of document.querySelectorAll("#momentos button")) b.setAttribute("aria-pressed", b.dataset.v === momento);
+  // En Pronos, el teléfono baja hasta los retos.
+  for (const id of ["telA", "telB", "telC"]) {
+    const c = document.querySelector(`#${id} .cuerpo`);
+    if (c) c.scrollTop = pantalla === "pronos" ? c.scrollHeight : 0;
+  }
+}
+function botones(cont, datos, alTocar) {
+  cont.innerHTML = Object.entries(datos).map(([v, x]) => `<button data-v="${v}" aria-pressed="false">${typeof x === "string" ? x : x.nombre}</button>`).join("");
+  cont.addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) { alTocar(b.dataset.v); pintar(); } });
+}
+botones(document.getElementById("pantallas"), PANTALLAS, (v) => (pantalla = v));
+botones(document.getElementById("momentos"), MOMENTOS, (v) => (momento = v));
+
+/* Tocar un reto en Pronos lleva a Último en pie; en C, la pastilla abre la hoja. */
+document.addEventListener("click", (ev) => {
+  const tel = ev.target.closest(".tel"); if (!tel) return;
+  if (ev.target.closest("[data-hoja]")) { tel.querySelector(".hojita").classList.add("abierta"); tel.querySelector(".velo-tel").classList.add("abierto"); return; }
+  if (ev.target.closest("[data-cerrar]")) { tel.querySelector(".hojita").classList.remove("abierta"); tel.querySelector(".velo-tel").classList.remove("abierto"); return; }
+  if (pantalla === "pronos" && ev.target.closest('[role="link"]')) { pantalla = "uep"; pintar(); }
+});
+document.addEventListener("keydown", (ev) => {
+  if ((ev.key === "Enter" || ev.key === " ") && ev.target.matches('[role="link"]') && pantalla === "pronos") { ev.preventDefault(); pantalla = "uep"; pintar(); }
+  if (ev.key === "Escape") document.querySelectorAll(".hojita.abierta, .velo-tel.abierto").forEach((n) => n.classList.remove("abierta", "abierto"));
+});
+pintar();
+</script>
+</body>
+</html>

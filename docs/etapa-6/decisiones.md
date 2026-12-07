@@ -42,5 +42,16 @@ de Braulio con su fecha, y entonces se construye.
 ## 2. Los retos de Último en pie
 
 - **Paso 1 · descubrimiento.** Presentado el 7 de diciembre de 2026:
-  `docs/etapa-6/42-retos-uep-paso-1.md`. Espera validación de Braulio (qué retos, montos,
-  espectadores, el logro `chispas_doradas` y dónde se ven).
+  `docs/etapa-6/42-retos-uep-paso-1.md`. **Decidido por Braulio el 7 de diciembre de 2026:**
+  1. **Se quedan tres retos de quiniela**: `ganale`, `cinco_resultados` y `todo_a_tiempo`.
+     **`el_que_fallo` se apaga** (`activo = false`; los abiertos se resuelven como estaban) y
+     su lugar lo toma un solo reto de Último en pie: **A · De visita** (elige a un visitante y
+     sobrevive, por jornada). Monto inicial 15 Chispas, sin confirmar; se cambia en el panel.
+     B, C, D, E, F y G no entran.
+  2. **Los espectadores cobran «De visita».**
+  3. **`chispas_doradas` cuenta todos los retos**; su texto pasa a «Cobra 10 retos».
+  4. **«De visita» se ve en la pestaña de Pronos**, en la lista de retos (sustituye a uno de
+     quiniela), además de dentro de Último en pie.
+  - Consecuencia: como el reto nuevo sí sale en `pronos_pantalla`, la app tiene que conocerlo
+    **antes** de que exista la fila. Orden: OTA que ignora tipos desconocidos y trae los
+    textos (en `preview` y `production`), y después la migración 048.
