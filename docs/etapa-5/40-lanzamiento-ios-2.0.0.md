@@ -85,4 +85,6 @@ Android: 307 a la ficha)**, y en Play sigue la 1.0.2, que es una TWA que carga
 círculo: portada → Play → la misma TWA → portada. `/app/acceso` sí abre la app web (200), y es
 la dirección que lleva el correo. Se cierra del todo cuando la 2.0.0 de Android pase a
 producción en Play. Mientras tanto, la otra salida es que `destinoDeApp` mande Android a la web
-hasta ese día (un cambio de una línea, con su prueba): **sin decidir**.
+hasta ese día (un cambio de una línea, con su prueba). **Decidido por Braulio el 7 de diciembre
+de 2026 y hecho:** `ANDROID_A_PLAY = false` en `apps/sitio/lib/app-destino.ts`; un teléfono
+Android abre la app web hasta que Play publique la 2.0.0, y ese día se vuelve a poner en `true`.

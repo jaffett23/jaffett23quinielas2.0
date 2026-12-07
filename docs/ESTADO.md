@@ -22,7 +22,7 @@ aprobada al reenviar). Los registros, con cifras: `docs/etapa-5/39-relevo-4-dic-
 | 4 | Las pantallas, el panel, los avisos | Cerrada (1 de diciembre) |
 | 5 | Imagen de grupo, arranque, legales, migración, pozo, sitio, app web, tiendas | **En curso**: relevo hecho el 4 de diciembre, iOS publicada el 5; falta Android en Play |
 
-Pruebas en verde: reglas 122, ingesta 54, legal 4 y sitio 17.
+Pruebas en verde: reglas 122, ingesta 54, legal 4 y sitio 19.
 
 ## Hecho
 
@@ -134,7 +134,9 @@ compila la 21 solo por el icono sin marco: recomendación, esperar a otra razón
    - Confirmar que las noticias de la Serie A aparecen en la app (la fuente entró en la 042).
    - **Pedir producción en Google Play, ahora la primera de la lista.** Con la v2 en la App
      Store, quien usa Android se queda en la 1.0.2 (una TWA de `jaffett23.com`), y `/app` en
-     un Android manda a Play: un círculo. Hoy solo `jaffett23.com/app/acceso` abre la app web.
+     un Android mandaba a Play: un círculo. **Desde el 7 de diciembre de 2026 (decidido por
+     Braulio), `/app` en un Android abre la app web** (`ANDROID_A_PLAY = false` en
+     `apps/sitio/lib/app-destino.ts`); se vuelve a encender el día que Play publique la 2.0.0.
      Ver la sección 5 de `docs/etapa-5/40-lanzamiento-ios-2.0.0.md`.
    - El cuestionario de edad y de contenido de Google Play para la v2.
    - Google Play: seguridad de los datos y la cuenta de demostración.
@@ -210,11 +212,27 @@ compila la 21 solo por el icono sin marco: recomendación, esperar a otra razón
 - `ascAppId: "6808300755"` en `eas.json`, para que `eas submit` corra sin preguntar.
 - Cualquier librería nativa nueva que se decida de aquí a entonces.
 
-## Después del lanzamiento
+## Después del lanzamiento (etapa 6)
 
 Nada de esto entra en la 2.0.0. Cada tema dice qué existe ya, qué falta y qué hay que decidir
-antes de empezar. Como toda pantalla nueva, cada uno arranca con su artefacto de tres variantes.
-El orden de los ocho es el de la lista, no una prioridad decidida.
+antes de empezar. Como toda pantalla nueva, cada uno arranca con su artefacto de tres variantes,
+y cada paso espera la validación de Braulio antes del siguiente.
+
+**El orden de trabajo, decidido por Braulio el 7 de diciembre de 2026.** Los números de abajo son
+los de las secciones de este documento, que no siguen ese orden:
+
+| Turno | Tema | Sección |
+|---|---|---|
+| 1 | Las bajas de la NFL | 5 |
+| 2 | Los retos de Último en pie | 6 |
+| 3 | Coin, los corazones extra y los ítems del avatar | 2 |
+| 4 | Widgets y Live Activities | 1 |
+| 5 | La probabilidad en vivo y la de la NFL | 4 |
+| 6 | Fantasy | 3 |
+| 7 | Minijuegos, en el lugar de Pronos | 8 |
+| 8 | El jersey con tus colores, tres idiomas más y ligas nuevas | 7 |
+
+Coin (3) y los widgets (4) piden compilación nativa: se juntan para una sola.
 
 ### 1. Widgets y Live Activities
 
