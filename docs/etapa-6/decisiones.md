@@ -98,3 +98,6 @@ de Braulio con su fecha, y entonces se construye.
   validación de Braulio en dos puntos: si se vende una moneda (Coin) o compra directa del
   corazón y de cada accesorio (§9.1, recomendada la compra directa), y las reglas sueltas del
   corazón (§9.5). Librería propuesta: `expo-iap` con validación en nuestro servidor.
+- **Decidido por Braulio el 7 de diciembre de 2026: Coin como moneda** (opción A del §9.1), lo
+  del 4 de diciembre. Se venden paquetes de Coin y con Coin se compran los corazones y los
+  accesorios nuevos. Quedan abiertos §9.2 (dónde vive Coin) y §9.5 (reglas del corazón).
