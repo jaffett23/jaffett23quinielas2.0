@@ -86,3 +86,6 @@ de Braulio con su fecha, y entonces se construye.
   - **Decidido por Braulio el 7 de diciembre de 2026: «De visita» no paga hacia atrás.** Solo
     existe en jornadas cuyo primer partido empieza después de aplicar la 048
     (`retos_tipos.desde`); `reto_uep` devuelve null en las que ya habían empezado.
+  - **Probado por Braulio en el teléfono el 7 de diciembre de 2026: funciona.** Queda por
+    comprobar en la base, después de la jornada 15 de la Premier (13 de diciembre), que el
+    primer «De visita» se resuelva y pague.
