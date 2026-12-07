@@ -439,3 +439,25 @@ Lo pidió Braulio. Una acción dentro de una pantalla que ya existe, así que no
   sin cuentas): un final abre en «Tu marcador»; un partido sin marcador y otro con marcador, los
   dos sin empezar, abren en «Previa». No se probó En vivo ni Pronos por separado (el valor es fijo)
   ni en un teléfono.
+
+
+## Pronos: los partidos de dos en dos (7 de diciembre de 2026)
+
+Lo pidió Braulio, para que los retos de Chispas queden más cerca. Cambia cómo se acomoda una
+lista dentro de una pantalla que ya existe, así que no pasó por artefacto.
+
+- **`RejillaPartidos`** acomoda los partidos de dos en dos en un solo vidrio, con una línea entre
+  columnas y otra entre renglones (un vidrio por tarjeta serían diez desenfoques). Con número
+  impar, la última celda queda vacía.
+- **`TarjetaPartido`** reemplaza a `FilaPartido`: arriba los equipos; en medio la hora, el minuto
+  con el marcador real, o el final; abajo tu marcador (lima) y el de Pronos (noche) o su candado.
+  La columna de quien se lo llevó queda enmarcada, como antes. Se quitaron el renglón «Te lo
+  llevas» (lo dice el marco) y la hora junto al candado (ya está arriba). Textos cortos nuevos en
+  `t.pronos.corto` («Ya llenó», «Aún no llena», «No jugó»).
+- **La razón de Pronos pasó a la ficha**: `FichaPartido` recibe `razonPronos` y la enseña debajo
+  de «Pronos y tus amigos» cuando el partido ya cerró. Solo la pasa la pestaña de Pronos.
+- **Medido a 390 px** con el arnés de `scripts/tienda-capturas` (respuestas simuladas, sin
+  cuentas): una jornada cerrada de LaLiga con 10 partidos pasó de 1,709 px a 594 px de lista, y
+  los retos de y = 2,223 a y = 1,104. Una jornada mezclada de 7 partidos (finales, en juego,
+  candado, sin llenar, Pronos sin llenar), de 858 a 475 px. Probado también con la NFL (marcadores
+  de dos cifras y «3C 08:12») y la ficha con la razón. No se probó en un teléfono.

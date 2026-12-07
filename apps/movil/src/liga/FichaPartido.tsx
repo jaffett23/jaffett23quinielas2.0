@@ -28,9 +28,9 @@ import { textoDia, textoHora } from "./fechas";
 import { useMarcador } from "./usoMarcador";
 
 type Pestana = "tuya" | "partido" | "alineaciones";
-type Props = { partido: Partido | null; deporte: string; max: number; guardar: (v: { partido: number; local: number; visitante: number }) => void; alCerrar: () => void; inicial?: Pestana };
+type Props = { partido: Partido | null; deporte: string; max: number; guardar: (v: { partido: number; local: number; visitante: number }) => void; alCerrar: () => void; inicial?: Pestana; razonPronos?: string | null };
 
-export function FichaPartido({ partido, deporte, max, guardar, alCerrar, inicial }: Props) {
+export function FichaPartido({ partido, deporte, max, guardar, alCerrar, inicial, razonPronos }: Props) {
   const margen = useSafeAreaInsets();
   const quieto = useReducedMotion();
   return (
@@ -40,7 +40,7 @@ export function FichaPartido({ partido, deporte, max, guardar, alCerrar, inicial
         {partido && (
           <Animated.View entering={quieto ? undefined : SlideInDown.springify().damping(18).stiffness(170)} style={[e.hoja, { marginBottom: margen.bottom + 12 }]} testID="ficha">
             <View style={e.asa} />
-            <Cuerpo key={partido.partido_id} p={partido} deporte={deporte} max={max} guardar={guardar} inicial={inicial} />
+            <Cuerpo key={partido.partido_id} p={partido} deporte={deporte} max={max} guardar={guardar} inicial={inicial} razonPronos={razonPronos} />
           </Animated.View>
         )}
       </View>
@@ -48,7 +48,7 @@ export function FichaPartido({ partido, deporte, max, guardar, alCerrar, inicial
   );
 }
 
-function Cuerpo({ p, deporte, max, guardar, inicial }: { p: Partido; deporte: string; max: number; guardar: Props["guardar"]; inicial?: Pestana }) {
+function Cuerpo({ p, deporte, max, guardar, inicial, razonPronos }: { p: Partido; deporte: string; max: number; guardar: Props["guardar"]; inicial?: Pestana; razonPronos?: string | null }) {
   const ahora = useAhora();
   const nombre = useNombre();
   const ficha = useFicha(p.partido_id);
@@ -170,6 +170,7 @@ function Cuerpo({ p, deporte, max, guardar, inicial }: { p: Partido; deporte: st
                       ))}
                     </View>
                   ) : <Text style={e.tenue}>{t.liga.nadieLleno}</Text>}
+                  {f.cerrado && razonPronos ? <Text style={e.razon}><Text style={e.razonFuerte}>{t.pronos.suRazon}</Text> {razonPronos}</Text> : null}
                   {f.cerrado && votos > 0 ? (
                     <>
                       <View style={e.reparto}>{tramo(f.reparto!.local, color.azul)}{tramo(f.reparto!.empate, color.tinta3)}{tramo(f.reparto!.visitante, color.magenta)}</View>
@@ -242,6 +243,8 @@ const e = StyleSheet.create({
   fichaTexto: { fontFamily: fuente.textoNegro, fontSize: 10, color: "#fff" },
   candado: { flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 9, paddingHorizontal: 10, borderRadius: 14, borderWidth: 1.5, borderStyle: "dashed", borderColor: "#BDB8C6" },
   candadoTexto: { flex: 1, fontFamily: fuente.texto, fontSize: 12, color: color.tinta2 },
+  razon: { fontFamily: fuente.texto, fontSize: 12.5, lineHeight: 17.5, color: color.tinta2, marginTop: 8 },
+  razonFuerte: { fontFamily: fuente.textoNegro, color: color.tinta },
   otro: { flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 6 },
   otroLinea: { borderTopWidth: 1, borderTopColor: color.linea },
   otroNombre: { fontFamily: fuente.textoFuerte, fontSize: 13, color: color.tinta, flexShrink: 1 },

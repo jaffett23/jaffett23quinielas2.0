@@ -226,6 +226,7 @@ export const es = {
     aunNoJuega: "Pronos empieza a llenar 48 horas antes de cada partido.",
     seAbre: "Se abre", yaLleno: "Pronos ya llenó", noHaLlenado: "Pronos aún no llena", noJugo: "Pronos no jugó", sinLlenar: "Sin llenar", llenar: "Llenar",
     teLoLlevas: "Te lo llevas", seLoLleva: "Se lo lleva Pronos", parejos: "Empatados", suRazon: "Pronos:",
+    corto: { yaLleno: "Ya llenó", noHaLlenado: "Aún no llena", noJugo: "No jugó", final: "Final" },
     jornadaTuya: "Ganaste la jornada", jornadaSuya: "Pronos ganó la jornada", jornadaPareja: "Jornada empatada", vas: "Vas", va: "va", pts: "pts",
     retos: "Retos", chispas: "Chispas", cobrado: "Cobrado", perdido: "No logrado", enJuego: "En juego",
     reto: {

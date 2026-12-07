@@ -227,6 +227,7 @@ export const en: Textos = {
     aunNoJuega: "Pronos starts picking 48 hours before each match.",
     seAbre: "Opens", yaLleno: "Pronos has picked", noHaLlenado: "Pronos hasn't picked yet", noJugo: "Pronos didn't play", sinLlenar: "No pick", llenar: "Pick",
     teLoLlevas: "You take it", seLoLleva: "Pronos takes it", parejos: "Tied", suRazon: "Pronos:",
+    corto: { yaLleno: "Picked", noHaLlenado: "Not yet", noJugo: "Didn't play", final: "Final" },
     jornadaTuya: "You won the round", jornadaSuya: "Pronos won the round", jornadaPareja: "Round tied", vas: "You have", va: "has", pts: "pts",
     retos: "Challenges", chispas: "Chispas", cobrado: "Paid", perdido: "Missed", enJuego: "In play",
     reto: {

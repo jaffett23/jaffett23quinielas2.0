@@ -2,9 +2,10 @@
  * JAFFETT23 · Pronos, el rival de IA · variante A (el duelo)
  * ---------------------------------------------------------------------------
  * Arriba, la temporada: tus puntos contra los suyos. Debajo, la jornada partido
- * a partido: tu marcador, el real y el de Pronos, que se abre cuando el partido
- * empieza. Al final, los retos y su resumen de la jornada. Tocar un partido
- * abre la ficha de siempre.
+ * a partido, de dos en dos (7 dic 2026, para que los retos queden cerca): tu
+ * marcador, el real y el de Pronos, que se abre cuando el partido empieza. Al
+ * final, los retos y su resumen de la jornada. Tocar un partido abre la ficha
+ * de siempre, con la razón de Pronos.
  */
 import { useState } from "react";
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -12,12 +13,11 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BarraJornadas } from "@/liga/BarraJornadas";
 import { FichaPartido } from "@/liga/FichaPartido";
 import { useGuardarPronos, usePronos } from "@/pronos/datos";
-import { CintaJornada, Duelo, FilaPartido, Resumen, Retos } from "@/pronos/Piezas";
+import { CintaJornada, Duelo, RejillaPartidos, Resumen, Retos } from "@/pronos/Piezas";
 import { useSesion } from "@/sesion/Sesion";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { Luces } from "@/ui/Luces";
-import { Vidrio } from "@/ui/Vidrio";
 import { useJalar } from "@/ui/recarga";
 
 export default function PestanaPronos() {
@@ -63,13 +63,7 @@ export default function PestanaPronos() {
                 <BarraJornadas jornadas={d.jornadas} valor={d.jornada?.id ?? null} alCambiar={setJornada} />
                 <CintaJornada d={d} />
                 {d.partidos.length ? (
-                  <Vidrio style={e.lista}>
-                    <View testID="pronos-partidos">
-                      {d.partidos.filter((p) => p.estatus !== "cancelado").map((p, i) => (
-                        <View key={p.partido_id} style={i > 0 && e.linea}><FilaPartido p={p} deporte={d.liga.deporte} alAbrir={() => setFichaId(p.partido_id)} /></View>
-                      ))}
-                    </View>
-                  </Vidrio>
+                  <RejillaPartidos partidos={d.partidos.filter((p) => p.estatus !== "cancelado")} deporte={d.liga.deporte} alAbrir={setFichaId} />
                 ) : <Text style={e.vacio}>{t.pronos.sinPartidos}</Text>}
                 {d.resumen ? <Resumen r={d.resumen} /> : null}
                 <Retos retos={d.retos} />
@@ -77,7 +71,7 @@ export default function PestanaPronos() {
             )}
         </View>
       </ScrollView>
-      <FichaPartido partido={enFicha} deporte={d?.liga.deporte ?? "futbol"} max={d?.liga.marcador_max ?? 20} guardar={(v) => guardar.mutate(v)} alCerrar={() => setFichaId(null)} />
+      <FichaPartido partido={enFicha} deporte={d?.liga.deporte ?? "futbol"} max={d?.liga.marcador_max ?? 20} guardar={(v) => guardar.mutate(v)} alCerrar={() => setFichaId(null)} razonPronos={enFicha?.pronos?.razon ?? null} />
     </View>
   );
 }
@@ -92,7 +86,5 @@ const e = StyleSheet.create({
   ligaSi: { backgroundColor: color.tinta },
   ligaTexto: { fontFamily: fuente.textoNegro, fontSize: 12, color: color.tinta },
   ligaTextoSi: { color: "#fff" },
-  lista: { borderRadius: 20, paddingVertical: 2 },
-  linea: { borderTopWidth: 1, borderTopColor: color.linea },
   vacio: { fontFamily: fuente.texto, fontSize: 13, color: color.tinta2, textAlign: "center", marginTop: 24 },
 });
