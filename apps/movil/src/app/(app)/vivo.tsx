@@ -84,7 +84,7 @@ export default function EnVivo() {
         </View>
       </ScrollView>
       <FichaPartido partido={enFicha} deporte={enFicha?.deporte ?? "futbol"} max={enFicha?.marcador_max ?? 20} guardar={(v) => guardar.mutate(v)} alCerrar={() => setFichaId(null)}
-        inicial={enFicha && enFicha.mi_local == null && (enFicha.estatus === "programado" || enFicha.estatus === "pospuesto") ? "tuya" : "partido"} />
+        inicial="partido" />
     </View>
   );
 }

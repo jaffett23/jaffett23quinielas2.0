@@ -423,3 +423,19 @@ sale en la tabla del país y en la de los grupos (`es_ia`), así que no pasó po
   de Último en pie con Pronos (`grupos.con_ia`). Sin «Corazón en pie»: `otorgar_logros` ya lo excluye.
 - **Pendiente de medir:** si al ir siempre por el favorito se queda sin equipos fuertes a media
   edición. Es el riesgo que aceptó la opción 1.
+
+
+## La ficha de un partido sin empezar abre en la previa (7 de diciembre de 2026)
+
+Lo pidió Braulio. Una acción dentro de una pantalla que ya existe, así que no pasó por artefacto.
+
+- **Sin empezar** (`abierto()`: programado o pospuesto y antes de su hora), la ficha abre en
+  «Previa», desde cualquier lugar: la liga, En vivo y Pronos. **Ya empezado o terminado**, abre
+  donde antes: «Tu marcador» en la liga y en Pronos, «Partido» en En vivo.
+- Reemplaza la regla de En vivo de la etapa 4 («en "Tu marcador" si aún no lo llenaste»): ahora
+  la previa va primero aunque falte tu marcador, y llenarlo es un toque más.
+- Está en `Cuerpo` de `apps/movil/src/liga/FichaPartido.tsx`; En vivo pasa `inicial="partido"`.
+- Probado en el navegador a 390 px con el arnés de `scripts/tienda-capturas` (respuestas simuladas,
+  sin cuentas): un final abre en «Tu marcador»; un partido sin marcador y otro con marcador, los
+  dos sin empezar, abren en «Previa». No se probó En vivo ni Pronos por separado (el valor es fijo)
+  ni en un teléfono.

@@ -52,8 +52,9 @@ function Cuerpo({ p, deporte, max, guardar, inicial }: { p: Partido; deporte: st
   const ahora = useAhora();
   const nombre = useNombre();
   const ficha = useFicha(p.partido_id);
-  const [pestana, setPestana] = useState<Pestana>(inicial ?? "tuya");
   const seEscribe = abierto(p, ahora);
+  // Sin empezar, la ficha abre en la previa; ya empezado, en tu marcador (7 de diciembre de 2026).
+  const [pestana, setPestana] = useState<Pestana>(() => inicial ?? (seEscribe ? "partido" : "tuya"));
   const m = useMarcador(p, max, guardar);
   const vivo = p.estatus === "en_curso", final = p.estatus === "final";
   const detalle = useDetalle(p.partido_id, vivo);
