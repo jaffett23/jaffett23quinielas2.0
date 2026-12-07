@@ -23,6 +23,7 @@ type Pendiente = {
   partido_id: number; externo: string; liga: string; deporte: string; marcador_max: number; inicia_en: string; local: string; visitante: string;
   mercado: Mercado | null; mercado_en: string | null;
   previa: { prediccion?: { forma?: [number, number]; ataque?: [number, number]; defensa?: [number, number] }; bajas?: { nfl?: boolean; local: unknown[] | null; visitante: unknown[] | null } } | null;
+  /* 049: en la NFL `bajas` llega de `bajas_nfl` con nfl: true. */
 };
 type ProbabilidadesBase = { local: number | string; empate: number | string | null; visitante: number | string } | null;
 type PendienteUep = {

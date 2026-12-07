@@ -38,14 +38,13 @@ export type Dato = { c: string; l: string; v: string };
 export type Detalle = {
   eventos?: Evento[]; estadisticas?: Estadistica[]; alineaciones?: { local: Alineacion; visitante: Alineacion } | null; previos?: Previo[];
   anotaciones?: Anotacion[]; datos?: Dato[];
-  figuras?: Figura[]; prediccion?: Prediccion | null; bajas?: { local: Baja[]; visitante: Baja[] } | BajasNfl; lideres?: LiderJuego[];
+  figuras?: Figura[]; prediccion?: Prediccion | null; bajas?: { local: Baja[]; visitante: Baja[] }; bajas_nfl?: BajasNfl; lideres?: LiderJuego[];
 };
 export type Figura = { nombre: string; lado: "local" | "visitante"; calificacion: number; minutos: number; goles: number; asistencias: number; tiros: number; pases: number };
 export type Prediccion = { local: number; empate: number; visitante: number; forma: [number, number]; ataque: [number, number]; defensa: [number, number]; total: [number, number] };
 export type Baja = { jugador: string; duda: boolean; motivo: string | null };
-/** Las de la NFL (047): por lado, `null` si el proveedor no las mandó. */
-export type BajasNfl = { nfl: true; local: BajaNfl[] | null; visitante: BajaNfl[] | null };
-export const esBajasNfl = (b: Detalle["bajas"]): b is BajasNfl => !!b && "nfl" in b && b.nfl === true;
+/** Las de la NFL (047, 049), en su propia llave: por lado, `null` si el proveedor no las mandó. */
+export type BajasNfl = { local: BajaNfl[] | null; visitante: BajaNfl[] | null };
 export type LiderJuego = { grupo: "pase" | "carrera" | "recepcion"; jugador: string; lado: "local" | "visitante"; linea: string };
 
 type EquipoFila = { equipo: string; abrev?: string; nombre?: string; c1?: string | null; c2?: string | null; patron?: string | null; forma?: string };

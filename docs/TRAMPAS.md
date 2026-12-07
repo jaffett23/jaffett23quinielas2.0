@@ -8,6 +8,13 @@ Escrito el 4 de diciembre de 2026.
 
 ## Actualizaciones (OTA) y compilaciones
 
+**Un dato nuevo no va en una llave que la versión publicada ya lee.** La 047 guardó las bajas
+de la NFL en `partido_detalle.datos.bajas`, la llave del futbol, con otra forma y un lado en
+`null`; la versión de la tienda contaba `bajas.visitante.length` y se cerraba al abrir el
+partido (7 de diciembre de 2026). *Desde entonces:* las bajas de la NFL van en `bajas_nfl`
+(049), y antes de guardar algo nuevo en `partido_detalle` se busca quién lee esa llave en la
+app **publicada**, no solo en la de `preview`.
+
 **Una actualización no lee `apps/movil/.env`.** Con `eas update --environment preview` el
 paquete solo lleva las variables dadas de alta en Expo para ese entorno. No había ninguna:
 todas las actualizaciones tronaban al arrancar con «Faltan EXPO_PUBLIC_SUPABASE_URL…» y el

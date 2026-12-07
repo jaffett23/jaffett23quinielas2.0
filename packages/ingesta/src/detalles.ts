@@ -17,7 +17,7 @@ import { LIGAS } from "./ligas.ts";
 import { bajas, detalleAmericano, detalleFutbol, lideresJuego, prediccion, previos, type FixtureDetalle, type PrediccionApi } from "./detalle.ts";
 
 type Pendiente = { partido_id: number; externo: string; liga: string; deporte: string; local_externo: string; visitante_externo: string; detalle: boolean; previos: boolean; termino: boolean; prediccion?: boolean; bajas?: boolean;
-  /** 047: las bajas de la NFL, con la jornada y lo que ya había guardado. */
+  /** 047 y 049: las bajas de la NFL, con la jornada y lo que ya había guardado (`bajas_nfl`). */
   bajas_nfl?: boolean; inicia_en?: string; jornada?: string | null; bajas_previas?: { local?: BajaNfl[] | null; visitante?: BajaNfl[] | null } | null };
 type Posicion = { equipo: number; jugador: number; posicion: string | null; actualizado_en: string };
 const SEMANA_MS = 6 * 86_400_000;
@@ -138,8 +138,10 @@ async function bajasNfl(base: Base, lista: Pendiente[], guardar: Guardado[], int
       const nuevas = r ? bajasDelPartido(r, semana, inicio, posiciones) : null;
       return nuevas ?? previo ?? null;
     };
+    // En su propia llave: la versión publicada de la app lee `bajas` con la forma del futbol
+    // y se cerraba con un lado en null (7 de diciembre de 2026, docs/TRAMPAS.md).
     guardar.push({ partido_id: p.partido_id, cerrado: false, datos: {
-      bajas: { nfl: true, local: lado(p.local_externo, p.bajas_previas?.local), visitante: lado(p.visitante_externo, p.bajas_previas?.visitante) },
+      bajas_nfl: { local: lado(p.local_externo, p.bajas_previas?.local), visitante: lado(p.visitante_externo, p.bajas_previas?.visitante) },
       bajas_en: new Date().toISOString(),
     } });
   }

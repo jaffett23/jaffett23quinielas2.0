@@ -27,8 +27,9 @@ de Braulio con su fecha, y entonces se construye.
     zona). 9 pruebas sobre las respuestas reales de `docs/proveedores/muestras/`.
   - Ingesta (`detalles.ts`): bajas por equipo a 48 h, 24 h y 75 min; plantilla con posiciones
     cada 6 días por equipo; un equipo que llega vacío conserva lo guardado. Se guardan en
-    `partido_detalle.datos.bajas` como `{ nfl: true, local, visitante }`; `null` en un lado es
-    «el proveedor no las mandó».
+    `partido_detalle.datos.bajas_nfl` como `{ local, visitante }`; `null` en un lado es «el
+    proveedor no las mandó». (La 047 las ponía en `bajas`, la llave del futbol, y la versión
+    publicada se cerraba al abrir el partido; se corrigió el mismo día con la 049.)
   - Base: migración 047 (`nfl_posiciones` y `detalle_pendiente` con las columnas de la NFL).
   - App: `BloqueBajasNfl` en `liga/Previa.tsx`; en la NFL sustituye a la fila «Bajas» del cara
     a cara. Colores nuevos en `tema.ts`: `ambar`, `ambarTinta`, `rojoVelo`, `ambarVelo`.

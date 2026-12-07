@@ -10,7 +10,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { color, fuente, radio } from "@/tema";
 import { idioma, t } from "@/textos";
 import { Prenda } from "@/ui/Prenda";
-import { esBajasNfl, type Baja, type BajasNfl, type Detalle, type Ficha, type Figura, type LiderJuego, type Partido, type Prediccion } from "./datos";
+import { type Baja, type BajasNfl, type Detalle, type Ficha, type Figura, type LiderJuego, type Partido, type Prediccion } from "./datos";
 import { Previos, Titulo } from "./DetallePartido";
 
 const prenda = (p: Partido, deporte: string, local: boolean, tamano: number) => local
@@ -119,13 +119,14 @@ export function Previa({ p, f, d, deporte }: { p: Partido; f: Ficha | undefined;
   const [abierta, setAbierta] = useState<"bajas" | "previos" | null>(null);
   const alternar = (k: "bajas" | "previos") => setAbierta((a) => (a === k ? null : k));
   const previos = d?.previos ?? [];
-  const bajasFutbol = d?.bajas && !esBajasNfl(d.bajas) ? d.bajas : undefined;
+  // Solo si las dos listas existen: una forma inesperada no debe tumbar la ficha.
+  const bajasFutbol = Array.isArray(d?.bajas?.local) && Array.isArray(d?.bajas?.visitante) ? d!.bajas : undefined;
   const ganados = previos.filter((x) => (x.cruzado ? x.gv > x.gl : x.gl > x.gv)).length, perdidos = previos.filter((x) => (x.cruzado ? x.gl > x.gv : x.gv > x.gl)).length;
   return (
     <>
       {d?.prediccion ? <Titular pr={d.prediccion} p={p} /> : null}
       {f ? <CaraACara p={p} f={f} pr={d?.prediccion} bajas={bajasFutbol} /> : null}
-      {esBajasNfl(d?.bajas) ? <BloqueBajasNfl b={d.bajas} p={p} deporte={deporte} /> : null}
+      {d?.bajas_nfl ? <BloqueBajasNfl b={d.bajas_nfl} p={p} deporte={deporte} /> : null}
       {bajasFutbol ? (
         <Desplegable titulo={t.liga.bajas} resumen={`${p.local} ${bajasFutbol.local.length} · ${p.visitante} ${bajasFutbol.visitante.length}`} abierto={abierta === "bajas"} alTocar={() => alternar("bajas")} testID="previa-bajas">
           <View style={e.bajas}><ListaBajas lista={bajasFutbol.local} p={p} deporte={deporte} local /><ListaBajas lista={bajasFutbol.visitante} p={p} deporte={deporte} local={false} /></View>
