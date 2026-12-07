@@ -5,6 +5,7 @@
 import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ANDROID_A_PLAY } from "../../lib/app-destino";
 import { APP_WEB, PORTADA as T, TIENDAS } from "../../lib/portada-textos";
 
 const titulo = Bricolage_Grotesque({ subsets: ["latin"], weight: ["700", "800"], variable: "--fuente-titulo", display: "swap" });
@@ -37,7 +38,8 @@ export function Tiendas() {
   return (
     <div className="pt-tiendas">
       <a href={TIENDAS.apple} rel="noopener"><img src="/tiendas/app-store-es-mx.svg" alt={T.tiendas.apple} width={150} height={50} /></a>
-      <a href={TIENDAS.google} rel="noopener"><img src="/tiendas/google-play-es-419.png" alt={T.tiendas.google} width={168} height={50} /></a>
+      {/* En Play sigue la 1.0.2 hasta que la 2.0.0 pase a producción: mientras tanto, Android juega en la web (app-destino.ts). */}
+      {ANDROID_A_PLAY ? <a href={TIENDAS.google} rel="noopener"><img src="/tiendas/google-play-es-419.png" alt={T.tiendas.google} width={168} height={50} /></a> : null}
       {APP_WEB.lista ? <a className="pt-web" href={APP_WEB.ruta}>{T.tiendas.web}</a> : null}
     </div>
   );

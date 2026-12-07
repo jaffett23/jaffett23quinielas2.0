@@ -88,3 +88,5 @@ producción en Play. Mientras tanto, la otra salida es que `destinoDeApp` mande 
 hasta ese día (un cambio de una línea, con su prueba). **Decidido por Braulio el 7 de diciembre
 de 2026 y hecho:** `ANDROID_A_PLAY = false` en `apps/sitio/lib/app-destino.ts`; un teléfono
 Android abre la app web hasta que Play publique la 2.0.0, y ese día se vuelve a poner en `true`.
+El mismo interruptor esconde la insignia de Google Play en la portada y en las páginas por liga
+(`app/_sitio/Piezas.tsx`): quien usa Android entra por «Jugar en la web».
