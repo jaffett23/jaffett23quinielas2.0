@@ -101,3 +101,9 @@ de Braulio con su fecha, y entonces se construye.
 - **Decidido por Braulio el 7 de diciembre de 2026: Coin como moneda** (opción A del §9.1), lo
   del 4 de diciembre. Se venden paquetes de Coin y con Coin se compran los corazones y los
   accesorios nuevos. Quedan abiertos §9.2 (dónde vive Coin) y §9.5 (reglas del corazón).
+- **Decidido por Braulio el 7 de diciembre de 2026 (§9.2 y §9.5):** Coin en su **libro
+  propio**. No se compra un corazón mientras se juega tu partido; el logro «Corazón» no cuenta
+  si sin los comprados habrías caído; los retos de Último en pie pagan aunque te haya salvado un
+  corazón comprado; Pronos no compra; el comprado se ve azul; si la tienda reembolsa Coin ya
+  gastada, **se pierde lo comprado con ella**. Abierta la regla 1 (comprar con cero vidas y
+  siendo espectador).
