@@ -196,27 +196,22 @@ $$;
 
 do $$
 declare d text;
+  -- Anclas de una sola línea: el SQL Editor puede cambiar los saltos de línea de un texto pegado.
   a1 constant text := $a$select g.id, 'retos', 'reto:' || ru.reto_id, 'push',$a$;
   a2 constant text := $a$when 'todo_a_tiempo' then (case when g.i = 'en' then 'All on time' else 'Todo a tiempo' end) else r.tipo end$a$;
-  a3 constant text := $a$'/pronos', public.avisos_ajustar(now(), g.z, false)
-  from public.retos_usuario ru join public.retos r on r.id = ru.reto_id join _gente g on g.id = ru.usuario_id
-  where ru.resuelto_en > now() - interval '2 days'$a$;
+  a3 constant text := $a$'/pronos', public.avisos_ajustar(now(), g.z, false)$a$;
+  a4 constant text := $a$where ru.resuelto_en > now() - interval '2 days'$a$;
 begin
   d := pg_get_functiondef('public.avisos_generar()'::regprocedure);
   if position('048: De visita' in d) > 0 then return; end if;
-  if (length(d) - length(replace(d, a1, ''))) / length(a1) <> 1 or (length(d) - length(replace(d, a2, ''))) / length(a2) <> 1
-     or (length(d) - length(replace(d, a3, ''))) / length(a3) <> 1 then
-    raise exception 'No se pudo parchar avisos_generar: alguna ancla no aparece exactamente una vez';
-  end if;
+  if (length(d) - length(replace(d, a1, ''))) / length(a1) <> 1 then raise exception 'No se pudo parchar avisos_generar: el ancla 1 no aparece exactamente una vez'; end if;
+  if (length(d) - length(replace(d, a2, ''))) / length(a2) <> 1 then raise exception 'No se pudo parchar avisos_generar: el ancla 2 no aparece exactamente una vez'; end if;
+  if (length(d) - length(replace(d, a3, ''))) / length(a3) <> 1 then raise exception 'No se pudo parchar avisos_generar: el ancla 3 no aparece exactamente una vez'; end if;
+  if (length(d) - length(replace(d, a4, ''))) / length(a4) <> 1 then raise exception 'No se pudo parchar avisos_generar: el ancla 4 no aparece exactamente una vez'; end if;
   d := replace(d, a1, $p$select g.id, case when r.tipo = 'de_visita' then 'uep' else 'retos' end, 'reto:' || ru.reto_id, 'push',$p$);
-  d := replace(d, a2, $p$when 'todo_a_tiempo' then (case when g.i = 'en' then 'All on time' else 'Todo a tiempo' end)
-                           when 'de_visita' then (case when g.i = 'en' then 'Away day' else 'De visita' end) else r.tipo end$p$);
-  d := replace(d, a3, $p$case when r.tipo = 'de_visita' then '/uep/' || (select l.clave from public.jornadas j join public.temporadas te on te.id = j.temporada_id
-                                                             join public.ligas l on l.id = te.liga_id where j.id = r.jornada_id) else '/pronos' end,
-         public.avisos_ajustar(now(), g.z, false)
-  from public.retos_usuario ru join public.retos r on r.id = ru.reto_id join _gente g on g.id = ru.usuario_id
-  where ru.resuelto_en > now() - interval '2 days'
-    and (ru.logrado or r.tipo <> 'de_visita')  -- 048: De visita solo avisa cuando cobra$p$);
+  d := replace(d, a2, $p$when 'todo_a_tiempo' then (case when g.i = 'en' then 'All on time' else 'Todo a tiempo' end) when 'de_visita' then (case when g.i = 'en' then 'Away day' else 'De visita' end) else r.tipo end$p$);
+  d := replace(d, a3, $p$case when r.tipo = 'de_visita' then '/uep/' || (select l.clave from public.jornadas j join public.temporadas te on te.id = j.temporada_id join public.ligas l on l.id = te.liga_id where j.id = r.jornada_id) else '/pronos' end, public.avisos_ajustar(now(), g.z, false)$p$);
+  d := replace(d, a4, $p$where ru.resuelto_en > now() - interval '2 days' and (ru.logrado or r.tipo <> 'de_visita') /* 048: De visita solo avisa cuando cobra */$p$);
   execute d;
 end $$;
 

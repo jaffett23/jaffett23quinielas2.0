@@ -120,6 +120,12 @@ después de cada push se mira el despliegue y se confirma `target: production` y
 
 ## La base
 
+**Un parche con un ancla de varias líneas falla en el SQL Editor.** La 048 parchaba
+`avisos_generar` buscando un texto de tres líneas: contra la base, por el conector, aparecía
+una vez; pegado en el SQL Editor, cero, y abortó con «alguna ancla no aparece exactamente una
+vez» (7 de diciembre de 2026). *Desde entonces:* toda ancla de un `replace` sobre
+`pg_get_functiondef` es de **una sola línea**, y cada una avisa por separado si no aparece.
+
 **Una política de `UPDATE` abre más de lo que parece.** Las dos que tenía `grupos` dejaban
 cambiar la liga del grupo o la propia fecha de ingreso escribiendo a la tabla. *Desde
 entonces:* las ediciones van por función (`editar_grupo`, `marcar_favorito`) y las tablas no
