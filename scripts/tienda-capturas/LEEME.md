@@ -13,3 +13,10 @@ Se corre **desde la raíz del repo**. No escribe nada en Supabase.
    y `ANCHO=1320 ALTO=2868 … iphone-6.9`. **Apple revisa cada tamaño por separado**: si uno se queda con
    capturas viejas, rechaza (5 de diciembre de 2026).
 5. `node scripts/tienda-capturas/clip.mjs` → `marca/tienda-apple/clip/` (1800 × 1200, 3 variantes, sin texto).
+
+## Google Play (7 de diciembre de 2026)
+
+- **Capturas de teléfono:** la misma composición C, con marco de Android (cámara perforada, barra de estado y de
+  gestos de Android) y a 1080 × 2160, la medida que Play ya aceptó en octubre:
+  `ANCHO=1080 ALTO=2160 VARIANTES=c MARCO=android node scripts/tienda-capturas/componer.mjs marca/tienda-play/capturas`
+- **Gráfico de funciones** (1024 × 500, sin alfa), tres variantes: `node scripts/tienda-play.mjs` → `marca/tienda-play/`.

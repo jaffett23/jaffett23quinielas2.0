@@ -37,7 +37,13 @@ p{font-weight:600;font-size:19px;margin-top:14px;line-height:1.25}
 .deco{position:absolute;inset:0}
 `;
 const status=`<div class="hora">9:41</div><div class="ico"><svg width="19" height="13" viewBox="0 0 19 13" fill="#0C0B12"><rect x="0" y="8" width="3.4" height="5" rx="1"/><rect x="5.2" y="5.5" width="3.4" height="7.5" rx="1"/><rect x="10.4" y="3" width="3.4" height="10" rx="1"/><rect x="15.6" y="0" width="3.4" height="13" rx="1"/></svg><svg width="26" height="13" viewBox="0 0 26 13"><rect x=".5" y=".5" width="22" height="12" rx="3.6" fill="none" stroke="#0C0B12" opacity=".4"/><rect x="2" y="2" width="19" height="9" rx="2.4" fill="#0C0B12"/><rect x="23.5" y="4.3" width="2" height="4.4" rx="1" fill="#0C0B12" opacity=".4"/></svg></div>`;
-function telefono(img){return `<div class="tel"><div class="pan"><div class="tira"><div><img src="${img}" style="margin-top:0"></div></div><img src="${img}" style="position:absolute;left:0;top:51px"><div class="isla"></div>${status}<div class="ind"></div></div></div>`;}
+// MARCO=android (Google Play, 7 dic 2026): cámara perforada en vez de la isla, la barra de estado
+// de Android y la barra de gestos fina. El dibujo de la pantalla es el mismo.
+const ANDROID=process.env.MARCO==="android";
+const statusAndroid=`<div class="hora" style="left:40px;top:16px;font-size:16px">9:41</div><div class="ico" style="right:36px;top:18px;gap:7px"><svg width="16" height="13" viewBox="0 0 16 13" fill="#0C0B12"><path d="M8 13L0 4.3C2.2 2.3 5 1 8 1s5.8 1.3 8 3.3z"/></svg><svg width="14" height="13" viewBox="0 0 14 13" fill="#0C0B12"><path d="M14 0v13H0z"/></svg><svg width="9" height="15" viewBox="0 0 9 15"><rect x="2.5" y="0" width="4" height="2" rx=".6" fill="#0C0B12"/><rect x="0" y="1.6" width="9" height="13.4" rx="1.8" fill="#0C0B12"/></svg></div>`;
+function telefono(img){
+  const marco=ANDROID?`<div style="position:absolute;left:50%;top:16px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#000;box-shadow:inset 0 0 0 3px #1c1b24"></div>${statusAndroid}<div class="ind" style="width:110px;height:4px;margin-left:-55px;bottom:10px"></div>`:`<div class="isla"></div>${status}<div class="ind"></div>`;
+  return `<div class="tel"${ANDROID?' style="border-radius:58px"':''}><div class="pan"${ANDROID?' style="border-radius:46px"':''}><div class="tira"><div><img src="${img}" style="margin-top:0"></div></div><img src="${img}" style="position:absolute;left:0;top:51px">${marco}</div></div>`;}
 function titulo(t,acento,color,ac){return t.replace(acento,`<span style="color:${ac}">${acento}</span>`);}
 const decoPrendas=(op)=>[ [2,360,-14,0],[538,330,12,1],[0,1120,10,2],[540,1130,-12,3],[534,740,8,4],[4,760,-9,5] ].map(([x,y,g,i])=>`<span style="position:absolute;left:${x}px;top:${y}px;transform:rotate(${g}deg);opacity:${op}">${prenda(i+3,58)}</span>`).join("");
 const VAR={
