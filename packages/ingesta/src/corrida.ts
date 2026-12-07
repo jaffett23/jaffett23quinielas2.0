@@ -23,7 +23,7 @@ import { avisarIncidencias, type ResultadoIncidencias } from "./incidencias.ts";
 import { LIGAS } from "./ligas.ts";
 import { correrLigaDatos, type ResultadoLigaDatos } from "./ligas-datos.ts";
 import { correrNoticias, type ResultadoNoticias } from "./noticias.ts";
-import { correrPronos, type ResultadoPronos } from "./pronos-corrida.ts";
+import { correrPronos, resultadoUepVacio, type ResultadoPronos } from "./pronos-corrida.ts";
 
 export type Modo = "vivo" | "completo" | "manual";
 export type ResultadoLiga = { liga: string; partidos?: number; cambios?: number; ms: number; error?: string };
@@ -75,7 +75,7 @@ export async function correr(base: Base, modo: Modo, pedidas: string[] = [], aho
   // Las noticias no gastan cupo de API-Sports: son RSS, y se piden como mucho cada media hora.
   const noticias = await correrNoticias(base).catch((e): ResultadoNoticias => ({ feeds: 0, guardadas: 0, errores: [e instanceof Error ? e.message : String(e)] }));
   // Pronos llena lo que empieza en 48 horas, y después se resuelven los retos y los resúmenes.
-  const pronos = await correrPronos(base, ahora.getTime()).catch((e): ResultadoPronos => ({ pendientes: 0, lineas: 0, llenados: 0, sinLinea: 0, razonesEscritas: 0, retos: null, logros: {}, resumenes: 0, errores: [e instanceof Error ? e.message : String(e)] }));
+  const pronos = await correrPronos(base, ahora.getTime()).catch((e): ResultadoPronos => ({ pendientes: 0, lineas: 0, llenados: 0, sinLinea: 0, razonesEscritas: 0, uep: resultadoUepVacio(), retos: null, logros: {}, resumenes: 0, errores: [e instanceof Error ? e.message : String(e)] }));
   // Los pozos de los grupos: cierran con el primer partido y se reparten con la jornada ya calificada.
   const pozos = await rpc<ResultadoPozos>(base, "pozos_resolver").catch((e): { error: string } => ({ error: e instanceof Error ? e.message : String(e) }));
   // Las cuentas que pidieron borrarse hace más de 14 días, solo en la pasada completa.

@@ -396,3 +396,30 @@ No se usó: los dos arreglos son de la ficha y salen hoy.
   se vea en la campana de otra cuenta.
 - Registro completo: `docs/etapa-5/40-lanzamiento-ios-2.0.0.md`.
 
+
+## Pronos juega Último en pie (7 de diciembre de 2026)
+
+Braulio eligió la **opción 1 de tres** («Pronos como un jugador más»; las otras eran «jefe final»
+fuera de la tabla y varias versiones de Pronos con estilos rivales). Sin pantalla nueva: Pronos ya
+sale en la tabla del país y en la de los grupos (`es_ia`), así que no pasó por artefacto.
+
+- **Cómo elige:** el favorito más claro que todavía tenga libre, por **probabilidad de ganar** (el
+  empate cuesta vida). Primero la línea del mercado sin margen; sin línea, la predicción del
+  proveedor. Es avaro a propósito: no guarda equipos fuertes. Regla pura en
+  `packages/reglas/src/pronos-uep.ts`, con 15 pruebas.
+- **Cuándo:** una vez por jornada, sin cambiarla después. La ventana se abre a 24 horas del primer
+  partido por jugar; espera a tener datos de todos los partidos salvo que falten 12 horas o menos.
+  A los partidos sin línea se les pide una vez por hora dentro de la ventana (unas 10 a 16
+  peticiones por liga y jornada, contra un cupo de 7,500 al día).
+- **Reglas iguales a las de cualquiera:** el cuerpo de `elegir_ultimo_en_pie` pasó a
+  `uep_elegir_por(usuario, …)` (migración **045**) y la app y Pronos eligen por la misma función:
+  cierre, vidas, equipo repetido y ciclo nuevo los decide Postgres.
+- **Nunca es espectador:** en una edición ya empezada espera a su jornada de arranque
+  (`coalesce(arranca, primera)`) o a la siguiente edición. Con lo que había el 7 de diciembre:
+  NFL desde la Semana 18, Serie A desde la 15, LaLiga desde la 16 y Premier desde la 20
+  (edición 2). Excepción: un grupo con Pronos que ya arrancó, porque ahí ya cuenta y no elegir le
+  cuesta vidas.
+- **País:** sale en la tabla de **México**, su país, igual que en la quiniela. **Grupos:** en los
+  de Último en pie con Pronos (`grupos.con_ia`). Sin «Corazón en pie»: `otorgar_logros` ya lo excluye.
+- **Pendiente de medir:** si al ir siempre por el favorito se queda sin equipos fuertes a media
+  edición. Es el riesgo que aceptó la opción 1.

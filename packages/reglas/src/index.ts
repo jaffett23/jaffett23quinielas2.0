@@ -12,3 +12,4 @@ export * from "./accesorios.ts";
 export * from "./horas.ts";
 export * from "./pozo.ts";
 export * from "./orden-cierre.ts";
+export * from "./pronos-uep.ts";
