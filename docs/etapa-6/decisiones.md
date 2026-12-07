@@ -211,3 +211,6 @@ de Braulio con su fecha, y entonces se construye.
   de pago «nunca daría ventaja en las tablas», y un corazón comprado sí la da en la tabla de
   Último en pie del país. Se le preguntó a Braulio cómo resolverlo; la recomendación es cambiar
   los términos como cambio material y que la reaceptación coincida con el encendido.
+- **Decidido por Braulio el 7 de diciembre de 2026 a las 13:54 de CDMX:** los términos se cambian
+  el día que se encienda Coin, como cambio material, y ese día todos vuelven a aceptar. Hasta
+  entonces los textos publicados no se tocan.
