@@ -65,7 +65,7 @@ de escribir algo del sitio se lee la guía que toque en `node_modules/next/dist/
 ```bash
 npm install                        # una vez, en la raíz · son workspaces de npm
 npm test                           # reglas (122), ingesta (54) y legal (4)
-node --test "apps/sitio/lib/**/*.test.ts"   # las 17 del sitio · no entran en `npm test`
+node --test "apps/sitio/lib/**/*.test.ts"   # las 19 del sitio · no entran en `npm test`
 npm run tipos                      # tsc en todos los paquetes
 npm run web                        # la app en el navegador
 npm run movil                      # la app para el teléfono (app de desarrollo)
