@@ -10,7 +10,7 @@ export const ACCION: Record<string, string> = {
   ingesta_manual: "Corrió la ingesta a mano", marcador_corregido: "Corrigió un marcador", marcador_soltado: "Soltó un marcador fijado",
   partido_movido: "Movió un partido de jornada", jornada_soltada: "Soltó la jornada de un partido",
   hora_corregida: "Corrigió la hora de un partido", hora_soltada: "Soltó la hora de un partido",
-  chispas_ajustadas: "Ajustó un saldo de Chispas", articulo_cambiado: "Cambió una pieza de la tienda", pieza_regalada: "Regaló una pieza", pieza_quitada: "Quitó una pieza",
+  chispas_ajustadas: "Ajustó un saldo de Chispas", coin_ajustada: "Ajustó un saldo de Coin", articulo_cambiado: "Cambió una pieza de la tienda", pieza_regalada: "Regaló una pieza", pieza_quitada: "Quitó una pieza",
   reto_cambiado: "Cambió un reto", noticia_oculta: "Ocultó una noticia", noticia_mostrada: "Volvió a mostrar una noticia", palabra_bloqueada: "Bloqueó una palabra",
   palabra_desbloqueada: "Desbloqueó una palabra", fuente_agregada: "Agregó una fuente de noticias", fuente_cambiada: "Cambió una fuente de noticias",
   fuente_encendida: "Encendió una fuente de noticias", fuente_apagada: "Apagó una fuente de noticias",
@@ -87,3 +87,10 @@ export const MOVIMIENTO: Record<string, string> = { reto: "Reto", compra_articul
 export const cifra = new Intl.NumberFormat("es-MX", { useGrouping: "always" } as Intl.NumberFormatOptions);
 /** «+40», «−250»: un asiento con su signo. */
 export const conSigno = (n: number) => (n > 0 ? `+${cifra.format(n)}` : `−${cifra.format(-n)}`);
+
+/** Coin (051): qué dice cada asiento de su libro y de dónde vino cada compra. */
+export const MOVIMIENTO_COIN: Record<string, string> = {
+  compra_tienda: "Compra en la tienda", corazon: "Corazón de Último en pie", articulo: "Pieza de Coin", reembolso: "Reembolso de la tienda",
+  retiro: "Retirado por un reembolso", deuda: "Cobro de lo pendiente", ajuste_admin: "Ajuste a mano",
+};
+export const TIENDA: Record<string, string> = { apple: "App Store", google: "Google Play" };

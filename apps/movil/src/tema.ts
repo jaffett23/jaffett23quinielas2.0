@@ -20,6 +20,15 @@ export const color = {
   ambarVelo: "rgba(245, 165, 36, 0.16)",
   /** El tinte de los visitantes que pagan «De visita» en Último en pie (7 dic 2026). */
   limaVelo: "rgba(216, 255, 94, 0.32)",
+  /** Coin, la moneda de pago (Etapa 6, artefacto 44, moneda B · 7 dic 2026). */
+  oro: "#F2B01E",
+  oroTinta: "#6E4A00",
+  oroCanto: "#B87400",
+  oroClaro: "#FFE08A",
+  oroVelo: "rgba(242, 176, 30, 0.16)",
+  /** Lo comprado en Último en pie: el corazón extra y su hueco. */
+  azulVelo: "rgba(31, 134, 234, 0.10)",
+  azulTinta: "#0F5FAE",
   linea: "rgba(20, 10, 40, 0.10)",
   velo: "rgba(20, 10, 40, 0.07)",
 } as const;

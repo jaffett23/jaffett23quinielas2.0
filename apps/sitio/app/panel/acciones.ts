@@ -70,6 +70,11 @@ export const ajustarChispas = async (f: FormData) => {
   return hacer(f, "admin_ajustar_chispas", { p_cuenta: texto(f, "cuenta"), p_monto: Number.isFinite(monto) ? Math.trunc(monto) : 0, p_motivo: texto(f, "motivo") },
     monto > 0 ? `Abonadas ${monto} Chispas.` : `Descontadas ${-monto} Chispas.`);
 };
+export const ajustarCoin = async (f: FormData) => {
+  const monto = Math.abs(Number(texto(f, "monto"))) * (texto(f, "sentido") === "descontar" ? -1 : 1);
+  return hacer(f, "admin_ajustar_coin", { p_cuenta: texto(f, "cuenta"), p_monto: Number.isFinite(monto) ? Math.trunc(monto) : 0, p_motivo: texto(f, "motivo") },
+    monto > 0 ? `Abonadas ${monto} Coin.` : `Descontadas ${-monto} Coin.`);
+};
 export const cambiarArticulo = async (f: FormData) => hacer(f, "admin_articulo_cambiar", {
   p_articulo: Number(texto(f, "articulo")), p_motivo: texto(f, "motivo"), p_precio: texto(f, "precio") ? Number(texto(f, "precio")) : null, p_activo: siNo(texto(f, "activo")),
 }, texto(f, "activo") === "no" ? "Pieza apagada: sale de la tienda y quien la tiene la conserva." : texto(f, "activo") === "si" ? "Pieza encendida: vuelve a la tienda." : "Precio cambiado: vale para las compras nuevas.");

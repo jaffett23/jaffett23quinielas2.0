@@ -325,6 +325,19 @@ export const en: Textos = {
     negado: "You told the system no. To get them, turn them on in your phone's settings; meanwhile they arrive in the bell on Home.",
     abrirAjustes: "Open phone settings", falloAlta: "You allowed them, but this phone couldn’t be registered for notifications. Meanwhile they arrive in the bell on Home. The reason:", reintentar: "Try again", soloApp: "Notifications arrive in the app installed on your phone. Here you see them in the bell on Home.",
   },
+  coin: {
+    nombre: "Coin", corazonExtra: "Extra heart", de: "of", tienes: "You have", teFaltan: "You need", volver: "Get back in",
+    comprar: "Buy", listo: "Done", antes: "Was", sinMovimientos: "No activity yet.", pendiente: "From a refund",
+    abrir: "Open your Coin", agregar: "Add Coin",
+    ligas: { nfl: "NFL", "liga-mx": "Liga MX", laliga: "LaLiga", premier: "Premier League", "serie-a": "Serie A", champions: "Champions League" } as Record<string, string>,
+    tiendas: { apple: "App Store", google: "Google Play" } as Record<string, string>,
+    motivo: { compra_tienda: "Pack of", corazon: "Heart", articulo: "Item", reembolso: "Refund", retiro: "Taken back by a refund", deuda: "Balance collected", ajuste_admin: "Adjustment" },
+    err: {
+      precio_cambio: "The price changed. Check it and tap again.", saldo_insuficiente: "Not enough Coin.",
+      coin_con_deuda: "You owe Coin from a refund.", corazon_en_juego: "Your match already started.",
+      corazon_tope: "You already have both for this season.", ya_lo_tienes: "You already have it.",
+    } as Record<string, string>,
+  },
   nav: { vivo: "Live", grupos: "Groups", home: "Home", pronos: "Pronos", yo: "Me" },
   web: { llevala: "Take it with you", llevalaNota: "Alerts before the deadline, only in the app.", appStore: "App Store", googlePlay: "Google Play" },
   aviso: {

@@ -96,3 +96,9 @@ export type ImagenFila = {
   categorias: { marcadas?: string[]; cifras?: Record<string, number>; motivo?: string } | null; creado_en: string; rechazos_7d: number; vetada_hasta: string | null;
 };
 export type ImagenReportada = { grupo_id: string; grupo: string; publico: boolean; url: string | null; portada: string | null; reportes: number; ultimo: string; administra: string | null };
+/** Coin de una cuenta (admin_coin, 051). */
+export type CoinCuenta = {
+  id: string; usuario: string; saldo: number; deuda: number; reembolsos_90: number;
+  compras: { id: number; tienda: "apple" | "google"; producto: string; coin: number; entorno: "produccion" | "pruebas"; estado: "acreditada" | "reembolsada"; comprada_en: string; reembolsada_en: string | null }[];
+  movimientos: { id: number; monto: number; motivo: string; referencia: string; fecha: string; detalle: string | null }[];
+};

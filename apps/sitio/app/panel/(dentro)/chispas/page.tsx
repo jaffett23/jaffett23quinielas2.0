@@ -68,7 +68,7 @@ function Detalle({ l, volver }: { l: Libro; volver: string }) {
         <p className="marcador-grande" style={{ margin: 0 }}>{cifra.format(l.chispas)} <span className="tenue" style={{ fontSize: 14, fontWeight: 600 }}>Chispas</span></p>
         <dl>
           <dt>Ganó en 7 días</dt><dd>{cifra.format(l.ganado_7)}{l.senal ? <> <span className="chip alerta">{l.senal.veces}× la mediana</span></> : null}</dd>
-          <dt>Coin</dt><dd>{cifra.format(l.coin)} <span className="tenue">· no se vende en fase 1</span></dd>
+          <dt>Coin</dt><dd><Link href={`/panel/coin?cuenta=${l.id}`}>Ver su Coin</Link></dd>
           {l.es_ia ? <><dt>Cuenta</dt><dd>Pronos: no se ajusta</dd></> : null}
         </dl>
       </div>

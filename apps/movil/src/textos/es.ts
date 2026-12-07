@@ -324,6 +324,19 @@ export const es = {
     negado: "Le dijiste que no al sistema. Para recibirlas, actívalas en los ajustes del teléfono; mientras, llegan a la campana de Home.",
     abrirAjustes: "Abrir ajustes del teléfono", falloAlta: "Diste permiso, pero este teléfono no se pudo dar de alta para los avisos. Mientras, llegan a la campana de Inicio. El motivo:", reintentar: "Intentar de nuevo", soloApp: "Las notificaciones llegan a la app instalada en el teléfono. Aquí los avisos se ven en la campana de Home.",
   },
+  coin: {
+    nombre: "Coin", corazonExtra: "Corazón extra", de: "de", tienes: "Tienes", teFaltan: "Te faltan", volver: "Volver",
+    comprar: "Comprar", listo: "Listo", antes: "Antes", sinMovimientos: "Sin movimientos.", pendiente: "Por un reembolso",
+    abrir: "Abrir tu Coin", agregar: "Agregar Coin",
+    ligas: { nfl: "NFL", "liga-mx": "Liga MX", laliga: "LaLiga", premier: "Premier League", "serie-a": "Serie A", champions: "Champions League" } as Record<string, string>,
+    tiendas: { apple: "App Store", google: "Google Play" } as Record<string, string>,
+    motivo: { compra_tienda: "Paquete de", corazon: "Corazón", articulo: "Pieza", reembolso: "Reembolso", retiro: "Retirado por reembolso", deuda: "Pendiente cobrado", ajuste_admin: "Ajuste" },
+    err: {
+      precio_cambio: "El precio cambió. Revísalo y vuelve a tocar.", saldo_insuficiente: "No te alcanza.",
+      coin_con_deuda: "Tienes Coin pendiente por un reembolso.", corazon_en_juego: "Tu partido ya empezó.",
+      corazon_tope: "Ya tienes los dos de esta temporada.", ya_lo_tienes: "Ya la tienes.",
+    } as Record<string, string>,
+  },
   nav: { vivo: "En vivo", grupos: "Grupos", home: "Inicio", pronos: "Pronos", yo: "Yo" },
   web: { llevala: "Llévala contigo", llevalaNota: "Avisos antes del cierre, solo en la app.", appStore: "App Store", googlePlay: "Google Play" },
   aviso: {

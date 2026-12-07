@@ -5,7 +5,8 @@
  * Chispas. Debajo, tres pestañas: el resumen de tu temporada (los cuatro números,
  * tus ligas y tus Chispas) y los ajustes (mis ligas, avisos, idioma, zona y la
  * cuenta) y, en medio, la tienda: cada accesorio puesto sobre tu Blobatar.
- * Coin no se enseña en la fase 1.
+ * Coin (Etapa 6): la píldora dorada junto a las Chispas abre el monedero, y la tienda
+ * lleva arriba la vitrina de Coin. Todo escondido mientras `funciones_activas.coin` esté apagado.
  */
 import { dueloDe } from "@jaffett23/reglas";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -31,6 +32,9 @@ import { AvisoBorrado, AvisoSuspension, Cuenta } from "@/yo/Cuenta";
 import { Tienda } from "@/yo/Tienda";
 import { AVISOS, type Yo as DatosYo, useCambiarAjustes, usePonerLiga, useYo, zonaDelAparato } from "@/yo/datos";
 import { useJalar } from "@/ui/recarga";
+import { useFuncion } from "@/ui/funciones";
+import { useMonedero } from "@/coin/datos";
+import { HojaMonedero, SaldoCoin } from "@/coin/Monedero";
 
 
 function Losa({ rotulo, cifra, nota, testID }: { rotulo: string; cifra: string; nota?: string; testID?: string }) {
@@ -180,7 +184,11 @@ export default function Yo() {
   useEffect(() => { if (pedida === "amigos") setPestana("amigos"); }, [pedida]);
   const y = yo.data;
   const usuario = y?.usuario ?? perfil?.usuario ?? "";
-  const jalar = useJalar(() => yo.refetch());
+  const coinActiva = useFuncion("coin").activa;
+  const monedero = useMonedero(coinActiva);
+  const m = coinActiva && monedero.data?.activa ? monedero.data : null;
+  const [verMonedero, setVerMonedero] = useState(false);
+  const jalar = useJalar(async () => { await Promise.all([yo.refetch(), coinActiva ? monedero.refetch() : null]); });
   return (
     <View style={e.pantalla}>
       <Luces />
@@ -196,10 +204,13 @@ export default function Yo() {
               <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
                 <Text style={e.usuario} numberOfLines={1} adjustsFontSizeToFit testID="usuario-actual">{usuario}</Text>
                 <Text style={e.tenue} numberOfLines={1}>{y?.pais ?? perfil?.pais_codigo ?? ""}{y ? ` · ${t.yo.desde} ${textoDia(y.desde)}` : ""}</Text>
-                <View style={e.saldo} accessibilityLabel={`${y?.chispas ?? 0} ${t.yo.chispas}`} testID="yo-saldo">
-                  <Chispa tono={color.limaTinta} tamano={16} />
-                  <Text style={e.saldoCifra}>{y?.chispas ?? 0}</Text>
-                  <Text style={e.saldoRotulo}>{t.yo.chispas}</Text>
+                <View style={e.saldos}>
+                  <View style={e.saldo} accessibilityLabel={`${y?.chispas ?? 0} ${t.yo.chispas}`} testID="yo-saldo">
+                    <Chispa tono={color.limaTinta} tamano={16} />
+                    <Text style={e.saldoCifra}>{y?.chispas ?? 0}</Text>
+                    {m ? null : <Text style={e.saldoRotulo}>{t.yo.chispas}</Text>}
+                  </View>
+                  {m ? <SaldoCoin saldo={m.saldo} alPulsar={() => setVerMonedero(true)} /> : null}
                 </View>
               </View>
             </View>
@@ -211,10 +222,11 @@ export default function Yo() {
             : !y ? <><Text style={e.error}>{t.aviso.sinConexion}</Text><Boton papel="claro" texto={t.acceso.salir} alPulsar={() => void salir()} testID="salir" /></>
             : pestana === "resumen" ? <Resumen y={y} alVerRetos={() => router.navigate("/pronos")} />
             : pestana === "amigos" ? <Amigos yo={y.usuario} />
-            : pestana === "tienda" ? <Tienda y={y} />
+            : pestana === "tienda" ? <Tienda y={y} monedero={m} />
             : <Ajustes y={y} alSalir={() => void salir()} />}
         </View>
       </ScrollView>
+      {m ? <HojaMonedero visible={verMonedero} alCerrar={() => setVerMonedero(false)} m={m} /> : null}
     </View>
   );
 }
@@ -227,7 +239,8 @@ const e = StyleSheet.create({
   personaje: { flexDirection: "row", alignItems: "center", gap: 14 },
   usuario: { fontFamily: fuente.titulo, fontSize: 24, color: color.tinta, letterSpacing: -0.5 },
   tenue: { fontFamily: fuente.texto, fontSize: 11.5, color: color.tinta2 },
-  saldo: { flexDirection: "row", alignItems: "center", alignSelf: "flex-start", gap: 5, marginTop: 4, paddingHorizontal: 11, minHeight: 34, borderRadius: radio.pildora, backgroundColor: color.lima },
+  saldos: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 6, marginTop: 4 },
+  saldo: { flexDirection: "row", alignItems: "center", alignSelf: "flex-start", gap: 5, paddingHorizontal: 11, minHeight: 34, borderRadius: radio.pildora, backgroundColor: color.lima },
   saldoCifra: { fontFamily: fuente.titulo, fontSize: 19, color: color.limaTinta, fontVariant: ["tabular-nums"] },
   saldoRotulo: { fontFamily: fuente.textoNegro, fontSize: 11.5, color: color.limaTinta },
   grupo: { gap: 10 },

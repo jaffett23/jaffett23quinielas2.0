@@ -5,7 +5,8 @@ import { ActivityIndicator, Platform, Pressable, StyleSheet, Text } from "react-
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
 import { color, fuente, gelatina, radio } from "@/tema";
 
-type Papel = "primario" | "claro" | "oscuro" | "texto";
+/** «oro» paga con Coin; «azul» es el corazón comprado de Último en pie (Etapa 6, artefacto 44). */
+type Papel = "primario" | "claro" | "oscuro" | "texto" | "oro" | "azul";
 type Props = {
   texto: string;
   alPulsar: () => void;
@@ -14,9 +15,13 @@ type Props = {
   ocupado?: boolean;
   deshabilitado?: boolean;
   testID?: string;
+  /** Lo que lee el lector de pantalla cuando el texto solo es una cifra. */
+  etiqueta?: string;
+  /** Algo después del texto: el precio en Coin de «Volver», lo tachado de una promoción. */
+  alFinal?: ReactNode;
 };
 
-export function Boton({ texto, alPulsar, papel = "primario", icono, ocupado, deshabilitado, testID }: Props) {
+export function Boton({ texto, alPulsar, papel = "primario", icono, ocupado, deshabilitado, testID, etiqueta, alFinal }: Props) {
   const ancho = useSharedValue(1);
   const alto = useSharedValue(1);
   const estilo = useAnimatedStyle(() => ({ transform: [{ scaleX: ancho.value }, { scaleY: alto.value }] }));
@@ -27,6 +32,7 @@ export function Boton({ texto, alPulsar, papel = "primario", icono, ocupado, des
       <Pressable
         testID={testID}
         accessibilityRole="button"
+        accessibilityLabel={etiqueta}
         accessibilityState={{ disabled: !!inactivo, busy: !!ocupado }}
         disabled={inactivo}
         onPressIn={() => {
@@ -43,8 +49,9 @@ export function Boton({ texto, alPulsar, papel = "primario", icono, ocupado, des
         }}
         style={[e.base, FONDO[papel], deshabilitado && e.apagado]}
       >
-        {ocupado ? <ActivityIndicator color={papel === "claro" || papel === "texto" ? color.tinta : "#fff"} /> : icono}
-        <Text style={[e.texto, papel === "claro" && e.textoTinta, papel === "texto" && e.textoEnlace]}>{texto}</Text>
+        {ocupado ? <ActivityIndicator color={papel === "claro" || papel === "texto" ? color.tinta : papel === "oro" ? color.oroTinta : "#fff"} /> : icono}
+        {texto ? <Text style={[e.texto, papel === "claro" && e.textoTinta, papel === "texto" && e.textoEnlace, papel === "oro" && e.textoOro]}>{texto}</Text> : null}
+        {ocupado ? null : alFinal}
       </Pressable>
     </Animated.View>
   );
@@ -55,12 +62,15 @@ const FONDO = StyleSheet.create({
   oscuro: { backgroundColor: color.tinta },
   claro: { backgroundColor: "rgba(255,255,255,0.86)", borderWidth: 1, borderColor: color.linea },
   texto: { backgroundColor: "transparent", height: 32, paddingHorizontal: 4 },
+  oro: { backgroundColor: color.oro, borderWidth: 1, borderColor: "rgba(184,116,0,0.35)" },
+  azul: { backgroundColor: color.azul },
 });
 
 const e = StyleSheet.create({
   base: { height: 48, borderRadius: radio.boton, paddingHorizontal: 18, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
   texto: { fontFamily: fuente.textoNegro, fontSize: 15, color: "#fff" },
   textoTinta: { color: color.tinta },
+  textoOro: { color: color.oroTinta },
   textoEnlace: { color: color.magentaTinta, fontFamily: fuente.textoFuerte, fontSize: 13 },
   apagado: { opacity: 0.4 },
 });

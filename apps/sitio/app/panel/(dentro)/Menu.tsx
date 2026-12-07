@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const SECCIONES: [string, string][] = [["/panel", "Bandeja"], ["/panel/grupos", "Grupos"], ["/panel/cuentas", "Cuentas"], ["/panel/salud", "Salud"], ["/panel/partidos", "Partidos"], ["/panel/chispas", "Chispas"], ["/panel/tienda", "Tienda"], ["/panel/retos", "Retos"], ["/panel/noticias", "Noticias"], ["/panel/imagenes", "Imágenes"], ["/panel/auditoria", "Auditoría"]];
+const SECCIONES: [string, string][] = [["/panel", "Bandeja"], ["/panel/grupos", "Grupos"], ["/panel/cuentas", "Cuentas"], ["/panel/salud", "Salud"], ["/panel/partidos", "Partidos"], ["/panel/chispas", "Chispas"], ["/panel/coin", "Coin"], ["/panel/tienda", "Tienda"], ["/panel/retos", "Retos"], ["/panel/noticias", "Noticias"], ["/panel/imagenes", "Imágenes"], ["/panel/auditoria", "Auditoría"]];
 
 export function Menu({ usuario, pendientes, incidencias }: { usuario: string; pendientes: number; incidencias: number }) {
   const ruta = usePathname();

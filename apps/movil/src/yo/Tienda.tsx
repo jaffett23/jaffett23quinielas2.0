@@ -15,13 +15,15 @@ import { BlobatarGrande } from "@/ui/BlobatarGrande";
 import { Boton } from "@/ui/Boton";
 import { Vidrio } from "@/ui/Vidrio";
 import { type Articulo, codigoDe, useComprar, useEquipar, useTienda, type Yo } from "./datos";
+import type { Monedero } from "@/coin/datos";
+import { Vitrina } from "@/coin/Monedero";
 
 const nombreDe = (a: Articulo) => t.yo.articulo[a.clave as keyof typeof t.yo.articulo] ?? a.clave;
 const comoDe = (a: Articulo) => t.yo.como[a.clave as keyof typeof t.yo.como] ?? "";
 /** Cómo se vería: lo que llevas, más este en su ranura (lo que la ocupaba se quita). */
 const vistaCon = (puestos: string[], a: Articulo) => [...puestos.filter((c) => PIEZA[c]?.ranura !== a.ranura), a.clave];
 
-export function Tienda({ y }: { y: Yo }) {
+export function Tienda({ y, monedero }: { y: Yo; monedero?: Monedero | null }) {
   const tienda = useTienda(true);
   const comprar = useComprar();
   const equipar = useEquipar();
@@ -33,6 +35,7 @@ export function Tienda({ y }: { y: Yo }) {
   const refrescar = () => void tienda.refetch();
   return (
     <View style={e.grupo} testID="yo-tienda">
+      {monedero ? <Vitrina y={y} m={monedero} /> : null}
       {aviso ? <Text style={e.error} accessibilityLiveRegion="polite" testID="tienda-aviso">{aviso}</Text> : null}
       {RANURAS.map((r) => ({ r, lista: articulos.filter((a) => a.ranura === r) })).filter((x) => x.lista.length).map(({ r, lista }) => (
       <View key={r} style={e.ranura} testID={`ranura-${r}`}>

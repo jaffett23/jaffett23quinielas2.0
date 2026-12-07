@@ -17,7 +17,9 @@ import { t } from "@/textos";
 import { useElegir, useEnPie, useRetoUep, useUep } from "@/uep/datos";
 import { EnPie, Historial } from "@/uep/EnPie";
 import { PartidoUep } from "@/uep/PartidoUep";
-import { Situacion } from "@/uep/Situacion";
+import { detalleFuera, Situacion } from "@/uep/Situacion";
+import { HojaCorazon, Hueco, TarjetaVolver } from "@/coin/Corazon";
+import { useCorazon } from "@/coin/datos";
 import { Corazones } from "@/ui/Corazones";
 import { Luces } from "@/ui/Luces";
 import { useAhora } from "@/ui/reloj";
@@ -52,6 +54,11 @@ function Pantalla({ clave }: { clave: string }) {
   const d = uep.data;
   // «De visita» de la jornada que se elige (048): los «+15» de los visitantes.
   const reto = useRetoUep(clave, d?.jornada?.id);
+  // El corazón extra (Coin, 051): solo con Coin encendido y una jornada en juego.
+  const coinActiva = useFuncion("coin").activa;
+  const corazon = useCorazon(clave, coinActiva && !!d?.jornada);
+  const [hojaCorazon, setHojaCorazon] = useState(false);
+  const ofrece = coinActiva && !!d?.jornada && !!corazon.data?.puede;
 
   // Con la fase regular terminada no hay nada que elegir: se abre en «En pie».
   const vista: Pestana = !d?.jornada && pestana === "elegir" ? "pie" : pestana;
@@ -92,7 +99,12 @@ function Pantalla({ clave }: { clave: string }) {
           <Vidrio style={e.cabeza}>
             <View style={e.cabezaFila}>
               <Text style={e.liga} numberOfLines={1}>{d.nombre}</Text>
-              {d.jornada || d.historial.length > 0 ? <Corazones vidas={d.yo.vidas} compradas={d.yo.compradas} tamano={18} /> : null}
+              {d.jornada || d.historial.length > 0 ? (
+                <View style={e.vidas}>
+                  <Corazones vidas={d.yo.vidas} compradas={d.yo.compradas} tamano={18} />
+                  {ofrece ? <Hueco alPulsar={() => setHojaCorazon(true)} /> : null}
+                </View>
+              ) : null}
             </View>
             <View style={e.cabezaFila}>
               <Text style={e.sub}>{d.jornada ? `${d.jornada.nombre} · ` : ""}{d.edicion.de > 1 ? `${t.uep.vuelta} ${d.edicion.numero} ${t.uep.de} ${d.edicion.de}` : t.home.ultimoEnPie}</Text>
@@ -103,7 +115,7 @@ function Pantalla({ clave }: { clave: string }) {
             </Pressable>
           </Vidrio>
 
-          <Situacion d={d} />
+          {d.yo.fuera && ofrece && corazon.data ? <TarjetaVolver estado={corazon.data} detalle={detalleFuera(d)} alPulsar={() => setHojaCorazon(true)} /> : <Situacion d={d} />}
           {!d.yo.oficial && d.jornada ? (
             <View style={e.espectador} testID="uep-espectador">
               <Text style={e.espectadorTitulo}>{t.uep.espectador}</Text>
@@ -126,6 +138,9 @@ function Pantalla({ clave }: { clave: string }) {
           )}
         </View>
       </ScrollView>
+      {corazon.data ? (
+        <HojaCorazon visible={hojaCorazon} alCerrar={() => setHojaCorazon(false)} liga={clave} nombre={d.nombre} vidas={d.yo.vidas} compradas={d.yo.compradas} estado={corazon.data} />
+      ) : null}
     </View>
   );
 }
@@ -136,6 +151,7 @@ const e = StyleSheet.create({
   columna: { width: "100%", maxWidth: 520, gap: 10 },
   cabeza: { padding: 14, paddingRight: 44, borderRadius: radio.tarjeta, gap: 6 },
   cabezaFila: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" },
+  vidas: { flexDirection: "row", alignItems: "center", gap: 4 },
   liga: { fontFamily: fuente.titulo, fontSize: 22, color: color.tinta, letterSpacing: -0.4, flexShrink: 1 },
   sub: { fontFamily: fuente.texto, fontSize: 12, color: color.tinta2, fontVariant: ["tabular-nums"] },
   subFuerte: { fontFamily: fuente.textoNegro, color: color.tinta },

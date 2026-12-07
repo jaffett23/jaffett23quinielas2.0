@@ -20,6 +20,12 @@ function Caja({ tono, children }: { tono: Tono; children: React.ReactNode }) {
   return <Vidrio style={[e.caja, TONO[tono]]}><View style={e.fila}>{children}</View></Vidrio>;
 }
 
+/** Por qué estás fuera: la jornada y el equipo con que caíste. Lo usa también «Volver» (Coin). */
+export function detalleFuera(d: Uep): string {
+  const caida = d.historial.find((h) => !h.anulada && marchaEleccion(h) === "fallo");
+  return caida ? `${t.uep.caiste} ${caida.jornada} ${t.uep.con} ${caida.equipo.nombre}.` : t.uep.sinVidas;
+}
+
 export function Situacion({ d }: { d: Uep }) {
   const ahora = useAhora();
   const vidas = d.yo.vidas;
@@ -36,12 +42,11 @@ export function Situacion({ d }: { d: Uep }) {
     );
   }
   if (d.yo.fuera) {
-    const caida = d.historial.find((h) => !h.anulada && marchaEleccion(h) === "fallo");
     return (
       <Caja tono="fuera">
         <View style={e.texto}>
           <Text style={e.titulo}>{t.uep.estasFuera}{d.yo.puesto ? ` · ${d.yo.puesto}.º ${t.uep.de} ${d.yo.jugadores}` : ""}</Text>
-          <Text style={e.detalle}>{caida ? `${t.uep.caiste} ${caida.jornada} ${t.uep.con} ${caida.equipo.nombre}.` : t.uep.sinVidas}</Text>
+          <Text style={e.detalle}>{detalleFuera(d)}</Text>
         </View>
       </Caja>
     );

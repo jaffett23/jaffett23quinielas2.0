@@ -177,3 +177,29 @@ de Braulio con su fecha, y entonces se construye.
     app en App Store Connect, no es secreto), `GOOGLE_PLAY_CUENTA` (el JSON de una cuenta de
     servicio con acceso a pedidos en Play Console) y `GOOGLE_RTDN_TOKEN` (una cadena al azar que
     va también en la dirección del push de Pub/Sub).
+- **Paso 4 · la app y el panel, 7 de diciembre de 2026** (validado el paso 3 por Braulio a las
+  13:35 de CDMX). Todo escondido mientras `funciones_activas.coin` siga apagado: con Coin
+  apagado, Último en pie y Yo se ven exactamente como antes (comprobado en el arnés).
+  - **La moneda:** `ui/Coin.tsx` (disco dorado con la Chispa calada, variante B) y los colores
+    `oro`, `oroTinta`, `oroCanto`, `oroClaro`, `oroVelo`, `azulVelo` y `azulTinta` en `tema.ts`.
+    `Boton` gana los papeles `oro` y `azul`, `etiqueta` (lector de pantalla) y `alFinal`.
+  - **Último en pie** (`coin/Corazon.tsx`): la píldora «+♥» late junto a tus vidas cuando se
+    puede comprar (corazón A); cuando estás fuera, la tarjeta «Volver · 5» toma el lugar de tu
+    situación (la de la B). La hoja enseña el corazón, «1 de 2 · liga», tus vidas con el nuevo,
+    el botón dorado con el precio (y el normal tachado en la promoción) y tu saldo. Si no
+    alcanza, «Te faltan N». Al comprar, tus vidas nuevas salen de la respuesta de Postgres.
+  - **Yo** (`coin/Monedero.tsx`): la píldora dorada junto a las Chispas abre el monedero (saldo
+    grande, lo pendiente por un reembolso y el libro con de dónde vino y en qué se fue cada
+    Coin). La tienda lleva arriba la vitrina de Coin (tienda C), con «Te faltan N» y confirmar
+    aparte; si no hay piezas de Coin a la venta, no aparece.
+  - **Los paquetes no se enseñan todavía** (`coin/tienda.ts`, `tiendaDisponible = false`): sus
+    precios los da la tienda del teléfono en la moneda de quien compra y eso llega con
+    expo-iap en la compilación 2.1.0 (paso 6). El «+» del saldo aparece con ellos. En la web
+    nunca hay paquetes.
+  - **Panel** (`/panel/coin`): el saldo de una cuenta, lo pendiente por reembolsos, sus compras
+    (tienda, producto, de prueba o no, reembolsada) y su libro, con el ajuste a mano de ±1,000
+    auditado. Desde Chispas, «Ver su Coin».
+  - **Probado** en el arnés a 390 px con Coin encendido solo ahí: el «+♥», la hoja, comprar,
+    «Te faltan», «Volver», el monedero, la vitrina y confirmar; sin desbordes. Con Coin apagado,
+    las dos pantallas iguales a hoy. 225 pruebas y 30 del sitio en verde, tipos y build limpios.
+    **Sin probar en el teléfono**: hace falta encender Coin, y eso lo decide Braulio.
