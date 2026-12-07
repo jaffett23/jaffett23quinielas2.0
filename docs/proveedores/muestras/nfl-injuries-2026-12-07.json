@@ -1,0 +1,1341 @@
+{
+ "pedido": "GET /injuries?team=N · API American-Football v1",
+ "fecha": "2026-12-07T05:43Z",
+ "nota": "Respuestas crudas, sin tocar. Para las pruebas de la traducción (etapa 6, bajas de la NFL).",
+ "equipos": {
+  "22": {
+   "get": "injuries",
+   "parameters": {
+    "team": "22"
+   },
+   "errors": [],
+   "results": 13,
+   "response": [
+    {
+     "player": {
+      "id": 961,
+      "name": "Brandin Echols",
+      "image": "https://media.api-sports.io/american-football/players/961.png"
+     },
+     "team": {
+      "id": 22,
+      "name": "Pittsburgh Steelers",
+      "logo": "https://media.api-sports.io/american-football/teams/22.png"
+     },
+     "date": "2026-12-04",
+     "status": "Sidelined",
+     "description": "Quadriceps - Out for Week 13 vs. Houston. Expected Return - Week 14"
+    },
+    {
+     "player": {
+      "id": 14295,
+      "name": "Jack Sawyer",
+      "image": "https://media.api-sports.io/american-football/players/14295.png"
+     },
+     "team": {
+      "id": 22,
+      "name": "Pittsburgh Steelers",
+      "logo": "https://media.api-sports.io/american-football/teams/22.png"
+     },
+     "date": "2026-12-04",
+     "status": "Sidelined",
+     "description": "Knee - Out for Week 13 vs. Houston. Expected Return - Week 14"
+    },
+    {
+     "player": {
+      "id": 9154,
+      "name": "Donte Kent",
+      "image": "https://media.api-sports.io/american-football/players/9154.png"
+     },
+     "team": {
+      "id": 22,
+      "name": "Pittsburgh Steelers",
+      "logo": "https://media.api-sports.io/american-football/teams/22.png"
+     },
+     "date": "2026-12-03",
+     "status": "PUP",
+     "description": "Undisclosed - Physically Unable to Perform. Expected Return - Week 14"
+    },
+    {
+     "player": {
+      "id": 2192,
+      "name": "Sebastian Joseph-Day",
+      "image": "https://media.api-sports.io/american-football/players/2192.png"
+     },
+     "team": {
+      "id": 22,
+      "name": "Pittsburgh Steelers",
+      "logo": "https://media.api-sports.io/american-football/teams/22.png"
+     },
+     "date": "2026-12-03",
+     "status": "I.L.",
+     "description": "I.L. - Triceps"
+    },
+    {
+     "player": {
+      "id": 860,
+      "name": "Jack Driscoll",
+      "image": "https://media.api-sports.io/american-football/players/860.png"
+     },
+     "team": {
+      "id": 22,
+      "name": "Pittsburgh Steelers",
+      "logo": "https://media.api-sports.io/american-football/teams/22.png"
+     },
+     "date": "2026-12-03",
+     "status": "I.L.",
+     "description": "I.L. - Undisclosed"
+    },
+    {
+     "player": {
+      "id": 1580,
+      "name": "Pat Freiermuth",
+      "image": "https://media.api-sports.io/american-football/players/1580.png"
+     },
+     "team": {
+      "id": 22,
+      "name": "Pittsburgh Steelers",
+      "logo": "https://media.api-sports.io/american-football/teams/22.png"
+     },
+     "date": "2026-12-03",
+     "status": "Questionable",
+     "description": "Illness - Full Practice on Friday. Questionable for Week 13 vs. Houston"
+    },
+    {
+     "player": {
+      "id": 517,
+      "name": "DeShon Elliott",
+      "image": "https://media.api-sports.io/american-football/players/517.png"
+     },
+     "team": {
+      "id": 22,
+      "name": "Pittsburgh Steelers",
+      "logo": "https://media.api-sports.io/american-football/teams/22.png"
+     },
+     "date": "2026-12-03",
+     "status": "I.L.",
+     "description": "I.L. - Knee"
+    },
+    {
+     "player": {
+      "id": 12557,
+      "name": "Derrick Harmon",
+      "image": "https://media.api-sports.io/american-football/players/12557.png"
+     },
+     "team": {
+      "id": 22,
+      "name": "Pittsburgh Steelers",
+      "logo": "https://media.api-sports.io/american-football/teams/22.png"
+     },
+     "date": "2026-12-02",
+     "status": "I.L.",
+     "description": "I.L. - Foot"
+    },
+    {
+     "player": {
+      "id": 2243,
+      "name": "Ben Skowronek",
+      "image": "https://media.api-sports.io/american-football/players/2243.png"
+     },
+     "team": {
+      "id": 22,
+      "name": "Pittsburgh Steelers",
+      "logo": "https://media.api-sports.io/american-football/teams/22.png"
+     },
+     "date": "2026-11-26",
+     "status": "I.L.",
+     "description": "I.L. - Calf"
+    },
+    {
+     "player": {
+      "id": 17918,
+      "name": "Mason McCormick",
+      "image": "https://media.api-sports.io/american-football/players/17918.png"
+     },
+     "team": {
+      "id": 22,
+      "name": "Pittsburgh Steelers",
+      "logo": "https://media.api-sports.io/american-football/teams/22.png"
+     },
+     "date": "2026-11-18",
+     "status": "I.L.",
+     "description": "I.L. - Ankle"
+    },
+    {
+     "player": {
+      "id": 48266,
+      "name": "Cole Burgess",
+      "image": "https://media.api-sports.io/american-football/players/48266.png"
+     },
+     "team": {
+      "id": 22,
+      "name": "Pittsburgh Steelers",
+      "logo": "https://media.api-sports.io/american-football/teams/22.png"
+     },
+     "date": "2026-10-02",
+     "status": "I.L.",
+     "description": "I.L. - Undisclosed"
+    },
+    {
+     "player": {
+      "id": 10985,
+      "name": "Daequan Hardy",
+      "image": "https://media.api-sports.io/american-football/players/10985.png"
+     },
+     "team": {
+      "id": 22,
+      "name": "Pittsburgh Steelers",
+      "logo": "https://media.api-sports.io/american-football/teams/22.png"
+     },
+     "date": "2026-10-02",
+     "status": "I.L.",
+     "description": "I.L. - Undisclosed"
+    },
+    {
+     "player": {
+      "id": 17824,
+      "name": "Logan Lee",
+      "image": "https://media.api-sports.io/american-football/players/17824.png"
+     },
+     "team": {
+      "id": 22,
+      "name": "Pittsburgh Steelers",
+      "logo": "https://media.api-sports.io/american-football/teams/22.png"
+     },
+     "date": "2026-10-02",
+     "status": "I.L.",
+     "description": "I.L. - Undisclosed"
+    }
+   ]
+  },
+  "17": {
+   "get": "injuries",
+   "parameters": {
+    "team": "17"
+   },
+   "errors": [],
+   "results": 19,
+   "response": [
+    {
+     "player": {
+      "id": 1256,
+      "name": "Harrison Butker",
+      "image": "https://media.api-sports.io/american-football/players/1256.png"
+     },
+     "team": {
+      "id": 17,
+      "name": "Kansas City Chiefs",
+      "logo": "https://media.api-sports.io/american-football/teams/17.png"
+     },
+     "date": "2026-12-03",
+     "status": "Sidelined",
+     "description": "Coach&apos;s Decision - Inactive for Week 13 at L.A. Rams"
+    },
+    {
+     "player": {
+      "id": 25749,
+      "name": "Garrett Nussmeier",
+      "image": "https://media.api-sports.io/american-football/players/25749.png"
+     },
+     "team": {
+      "id": 17,
+      "name": "Kansas City Chiefs",
+      "logo": "https://media.api-sports.io/american-football/teams/17.png"
+     },
+     "date": "2026-12-03",
+     "status": "Sidelined",
+     "description": "Coach&apos;s Decision - Inactive for Week 13 at L.A. Rams"
+    },
+    {
+     "player": {
+      "id": 41920,
+      "name": "Peter Woods",
+      "image": "https://media.api-sports.io/american-football/players/41920.png"
+     },
+     "team": {
+      "id": 17,
+      "name": "Kansas City Chiefs",
+      "logo": "https://media.api-sports.io/american-football/teams/17.png"
+     },
+     "date": "2026-12-03",
+     "status": "Ankle",
+     "description": "Inactive for Week 13 at L.A. Rams"
+    },
+    {
+     "player": {
+      "id": 11895,
+      "name": "Omarr NormanLott",
+      "image": "https://media.api-sports.io/american-football/players/11895.png"
+     },
+     "team": {
+      "id": 17,
+      "name": "Kansas City Chiefs",
+      "logo": "https://media.api-sports.io/american-football/teams/17.png"
+     },
+     "date": "2026-12-03",
+     "status": "Knee",
+     "description": "Inactive for Week 13 at L.A. Rams"
+    },
+    {
+     "player": {
+      "id": 241,
+      "name": "Joshua Ezeudu",
+      "image": "https://media.api-sports.io/american-football/players/241.png"
+     },
+     "team": {
+      "id": 17,
+      "name": "Kansas City Chiefs",
+      "logo": "https://media.api-sports.io/american-football/teams/17.png"
+     },
+     "date": "2026-12-03",
+     "status": "Foot",
+     "description": "Inactive for Week 13 at L.A. Rams"
+    },
+    {
+     "player": {
+      "id": 1218,
+      "name": "Trey Smith",
+      "image": "https://media.api-sports.io/american-football/players/1218.png"
+     },
+     "team": {
+      "id": 17,
+      "name": "Kansas City Chiefs",
+      "logo": "https://media.api-sports.io/american-football/teams/17.png"
+     },
+     "date": "2026-12-03",
+     "status": "Ankle",
+     "description": "Inactive for Week 13 at L.A. Rams"
+    },
+    {
+     "player": {
+      "id": 15411,
+      "name": "R Mason Thomas",
+      "image": "https://media.api-sports.io/american-football/players/15411.png"
+     },
+     "team": {
+      "id": 17,
+      "name": "Kansas City Chiefs",
+      "logo": "https://media.api-sports.io/american-football/teams/17.png"
+     },
+     "date": "2026-12-03",
+     "status": "Questionable",
+     "description": "Ankle - Questionable for Week 14 at Cincinnati"
+    },
+    {
+     "player": {
+      "id": 1004,
+      "name": "Jaylon Moore",
+      "image": "https://media.api-sports.io/american-football/players/1004.png"
+     },
+     "team": {
+      "id": 17,
+      "name": "Kansas City Chiefs",
+      "logo": "https://media.api-sports.io/american-football/teams/17.png"
+     },
+     "date": "2026-12-03",
+     "status": "Ankle",
+     "description": "Inactive for Week 13 at L.A. Rams"
+    },
+    {
+     "player": {
+      "id": 7094,
+      "name": "Jalen Royals",
+      "image": "https://media.api-sports.io/american-football/players/7094.png"
+     },
+     "team": {
+      "id": 17,
+      "name": "Kansas City Chiefs",
+      "logo": "https://media.api-sports.io/american-football/teams/17.png"
+     },
+     "date": "2026-12-02",
+     "status": "I.L.",
+     "description": "I.L. - Ankle"
+    },
+    {
+     "player": {
+      "id": 19796,
+      "name": "Josh Simmons",
+      "image": "https://media.api-sports.io/american-football/players/19796.png"
+     },
+     "team": {
+      "id": 17,
+      "name": "Kansas City Chiefs",
+      "logo": "https://media.api-sports.io/american-football/teams/17.png"
+     },
+     "date": "2026-12-01",
+     "status": "I.L.",
+     "description": "I.L. - Back"
+    },
+    {
+     "player": {
+      "id": 16044,
+      "name": "Brashard Smith",
+      "image": "https://media.api-sports.io/american-football/players/16044.png"
+     },
+     "team": {
+      "id": 17,
+      "name": "Kansas City Chiefs",
+      "logo": "https://media.api-sports.io/american-football/teams/17.png"
+     },
+     "date": "2026-12-01",
+     "status": "I.L.",
+     "description": "I.L. - Hamstring"
+    },
+    {
+     "player": {
+      "id": 12572,
+      "name": "Ben VanSumeren",
+      "image": "https://media.api-sports.io/american-football/players/12572.png"
+     },
+     "team": {
+      "id": 17,
+      "name": "Kansas City Chiefs",
+      "logo": "https://media.api-sports.io/american-football/teams/17.png"
+     },
+     "date": "2026-11-24",
+     "status": "I.L.",
+     "description": "I.L. - Knee"
+    },
+    {
+     "player": {
+      "id": 14004,
+      "name": "Jared Wiley",
+      "image": "https://media.api-sports.io/american-football/players/14004.png"
+     },
+     "team": {
+      "id": 17,
+      "name": "Kansas City Chiefs",
+      "logo": "https://media.api-sports.io/american-football/teams/17.png"
+     },
+     "date": "2026-11-18",
+     "status": "I.L.",
+     "description": "I.L. - Ankle"
+    },
+    {
+     "player": {
+      "id": 157,
+      "name": "Tyquan Thornton",
+      "image": "https://media.api-sports.io/american-football/players/157.png"
+     },
+     "team": {
+      "id": 17,
+      "name": "Kansas City Chiefs",
+      "logo": "https://media.api-sports.io/american-football/teams/17.png"
+     },
+     "date": "2026-10-13",
+     "status": "I.L.",
+     "description": "I.L. - Ankle"
+    },
+    {
+     "player": {
+      "id": 35383,
+      "name": "Jeff Caldwell",
+      "image": "https://media.api-sports.io/american-football/players/35383.png"
+     },
+     "team": {
+      "id": 17,
+      "name": "Kansas City Chiefs",
+      "logo": "https://media.api-sports.io/american-football/teams/17.png"
+     },
+     "date": "2026-10-02",
+     "status": "I.L.",
+     "description": "I.L. - Knee"
+    },
+    {
+     "player": {
+      "id": 7430,
+      "name": "John Michael Gyllenborg",
+      "image": "https://media.api-sports.io/american-football/players/7430.png"
+     },
+     "team": {
+      "id": 17,
+      "name": "Kansas City Chiefs",
+      "logo": "https://media.api-sports.io/american-football/teams/17.png"
+     },
+     "date": "2026-10-02",
+     "status": "I.L.",
+     "description": "I.L. - Knee"
+    },
+    {
+     "player": {
+      "id": 9888,
+      "name": "Jimmy Holiday",
+      "image": "https://media.api-sports.io/american-football/players/9888.png"
+     },
+     "team": {
+      "id": 17,
+      "name": "Kansas City Chiefs",
+      "logo": "https://media.api-sports.io/american-football/teams/17.png"
+     },
+     "date": "2026-10-02",
+     "status": "I.L.",
+     "description": "I.L. - Undisclosed"
+    },
+    {
+     "player": {
+      "id": 2111,
+      "name": "Matt Waletzko",
+      "image": "https://media.api-sports.io/american-football/players/2111.png"
+     },
+     "team": {
+      "id": 17,
+      "name": "Kansas City Chiefs",
+      "logo": "https://media.api-sports.io/american-football/teams/17.png"
+     },
+     "date": "2026-10-02",
+     "status": "I.L.",
+     "description": "I.L. - Undisclosed"
+    },
+    {
+     "player": {
+      "id": 15395,
+      "name": "Ethan Downs",
+      "image": "https://media.api-sports.io/american-football/players/15395.png"
+     },
+     "team": {
+      "id": 17,
+      "name": "Kansas City Chiefs",
+      "logo": "https://media.api-sports.io/american-football/teams/17.png"
+     },
+     "date": "2026-10-02",
+     "status": "I.L.",
+     "description": "I.L. - Knee - ACL"
+    }
+   ]
+  },
+  "18": {
+   "get": "injuries",
+   "parameters": {
+    "team": "18"
+   },
+   "errors": [],
+   "results": 18,
+   "response": [
+    {
+     "player": {
+      "id": 26006,
+      "name": "Antonio Williams",
+      "image": "https://media.api-sports.io/american-football/players/26006.png"
+     },
+     "team": {
+      "id": 18,
+      "name": "Washington Commanders",
+      "logo": "https://media.api-sports.io/american-football/teams/18.png"
+     },
+     "date": "2026-12-06",
+     "status": "Knee - Meniscus",
+     "description": "Inactive for Week 13 at Tennessee"
+    },
+    {
+     "player": {
+      "id": 15028,
+      "name": "Tanoa Togiai",
+      "image": "https://media.api-sports.io/american-football/players/15028.png"
+     },
+     "team": {
+      "id": 18,
+      "name": "Washington Commanders",
+      "logo": "https://media.api-sports.io/american-football/teams/18.png"
+     },
+     "date": "2026-12-06",
+     "status": "Sidelined",
+     "description": "Coach&apos;s Decision - Inactive for Week 13 at Tennessee"
+    },
+    {
+     "player": {
+      "id": 11723,
+      "name": "Athan Kaliakmanis",
+      "image": "https://media.api-sports.io/american-football/players/11723.png"
+     },
+     "team": {
+      "id": 18,
+      "name": "Washington Commanders",
+      "logo": "https://media.api-sports.io/american-football/teams/18.png"
+     },
+     "date": "2026-12-06",
+     "status": "Sidelined",
+     "description": "Coach&apos;s Decision - Inactive for Week 13 at Tennessee"
+    },
+    {
+     "player": {
+      "id": 2426,
+      "name": "Luke McCaffrey",
+      "image": "https://media.api-sports.io/american-football/players/2426.png"
+     },
+     "team": {
+      "id": 18,
+      "name": "Washington Commanders",
+      "logo": "https://media.api-sports.io/american-football/teams/18.png"
+     },
+     "date": "2026-12-06",
+     "status": "Neck",
+     "description": "Inactive for Week 13 at Tennessee"
+    },
+    {
+     "player": {
+      "id": 25745,
+      "name": "Jayden Daniels",
+      "image": "https://media.api-sports.io/american-football/players/25745.png"
+     },
+     "team": {
+      "id": 18,
+      "name": "Washington Commanders",
+      "logo": "https://media.api-sports.io/american-football/teams/18.png"
+     },
+     "date": "2026-12-06",
+     "status": "Questionable",
+     "description": "Ankle - Questionable for Week 14 vs. Houston"
+    },
+    {
+     "player": {
+      "id": 54,
+      "name": "Amik Robertson",
+      "image": "https://media.api-sports.io/american-football/players/54.png"
+     },
+     "team": {
+      "id": 18,
+      "name": "Washington Commanders",
+      "logo": "https://media.api-sports.io/american-football/teams/18.png"
+     },
+     "date": "2026-12-06",
+     "status": "Ankle",
+     "description": "Inactive for Week 13 at Tennessee"
+    },
+    {
+     "player": {
+      "id": 41661,
+      "name": "Esa Pole",
+      "image": "https://media.api-sports.io/american-football/players/41661.png"
+     },
+     "team": {
+      "id": 18,
+      "name": "Washington Commanders",
+      "logo": "https://media.api-sports.io/american-football/teams/18.png"
+     },
+     "date": "2026-12-06",
+     "status": "Sidelined",
+     "description": "Coach&apos;s Decision - Inactive for Week 13 at Tennessee"
+    },
+    {
+     "player": {
+      "id": 19597,
+      "name": "Ale Kaho",
+      "image": "https://media.api-sports.io/american-football/players/19597.png"
+     },
+     "team": {
+      "id": 18,
+      "name": "Washington Commanders",
+      "logo": "https://media.api-sports.io/american-football/teams/18.png"
+     },
+     "date": "2026-12-05",
+     "status": "I.L.",
+     "description": "I.L. - Hamstring"
+    },
+    {
+     "player": {
+      "id": 14294,
+      "name": "Javontae JeanBaptiste",
+      "image": "https://media.api-sports.io/american-football/players/14294.png"
+     },
+     "team": {
+      "id": 18,
+      "name": "Washington Commanders",
+      "logo": "https://media.api-sports.io/american-football/teams/18.png"
+     },
+     "date": "2026-12-02",
+     "status": "I.L.",
+     "description": "I.L. - Pectoral"
+    },
+    {
+     "player": {
+      "id": 1567,
+      "name": "Jeremy McNichols",
+      "image": "https://media.api-sports.io/american-football/players/1567.png"
+     },
+     "team": {
+      "id": 18,
+      "name": "Washington Commanders",
+      "logo": "https://media.api-sports.io/american-football/teams/18.png"
+     },
+     "date": "2026-11-04",
+     "status": "I.L.",
+     "description": "I.L. - Foot"
+    },
+    {
+     "player": {
+      "id": 1023,
+      "name": "Javon Kinlaw",
+      "image": "https://media.api-sports.io/american-football/players/1023.png"
+     },
+     "team": {
+      "id": 18,
+      "name": "Washington Commanders",
+      "logo": "https://media.api-sports.io/american-football/teams/18.png"
+     },
+     "date": "2026-11-04",
+     "status": "I.L.",
+     "description": "I.L. - Knee - MCL"
+    },
+    {
+     "player": {
+      "id": 1311,
+      "name": "Daron Payne",
+      "image": "https://media.api-sports.io/american-football/players/1311.png"
+     },
+     "team": {
+      "id": 18,
+      "name": "Washington Commanders",
+      "logo": "https://media.api-sports.io/american-football/teams/18.png"
+     },
+     "date": "2026-11-03",
+     "status": "I.L.",
+     "description": "I.L. - Foot"
+    },
+    {
+     "player": {
+      "id": 1271,
+      "name": "Terry McLaurin",
+      "image": "https://media.api-sports.io/american-football/players/1271.png"
+     },
+     "team": {
+      "id": 18,
+      "name": "Washington Commanders",
+      "logo": "https://media.api-sports.io/american-football/teams/18.png"
+     },
+     "date": "2026-10-28",
+     "status": "I.L.",
+     "description": "I.L. - Knee"
+    },
+    {
+     "player": {
+      "id": 21475,
+      "name": "Jaylin Lane",
+      "image": "https://media.api-sports.io/american-football/players/21475.png"
+     },
+     "team": {
+      "id": 18,
+      "name": "Washington Commanders",
+      "logo": "https://media.api-sports.io/american-football/teams/18.png"
+     },
+     "date": "2026-10-06",
+     "status": "I.L.",
+     "description": "I.L. - Ankle"
+    },
+    {
+     "player": {
+      "id": 1883,
+      "name": "Laremy Tunsil",
+      "image": "https://media.api-sports.io/american-football/players/1883.png"
+     },
+     "team": {
+      "id": 18,
+      "name": "Washington Commanders",
+      "logo": "https://media.api-sports.io/american-football/teams/18.png"
+     },
+     "date": "2026-10-02",
+     "status": "I.L.",
+     "description": "I.L. - Triceps"
+    },
+    {
+     "player": {
+      "id": 1237,
+      "name": "Leo Chenal",
+      "image": "https://media.api-sports.io/american-football/players/1237.png"
+     },
+     "team": {
+      "id": 18,
+      "name": "Washington Commanders",
+      "logo": "https://media.api-sports.io/american-football/teams/18.png"
+     },
+     "date": "2026-10-02",
+     "status": "I.L.",
+     "description": "I.L. - Neck"
+    },
+    {
+     "player": {
+      "id": 1279,
+      "name": "Logan Thomas",
+      "image": "https://media.api-sports.io/american-football/players/1279.png"
+     },
+     "team": {
+      "id": 18,
+      "name": "Washington Commanders",
+      "logo": "https://media.api-sports.io/american-football/teams/18.png"
+     },
+     "date": "2021-12-05",
+     "status": "Questionable",
+     "description": "Knee"
+    },
+    {
+     "player": {
+      "id": 1307,
+      "name": "Chase Young",
+      "image": "https://media.api-sports.io/american-football/players/1307.png"
+     },
+     "team": {
+      "id": 18,
+      "name": "Washington Commanders",
+      "logo": "https://media.api-sports.io/american-football/teams/18.png"
+     },
+     "date": "2021-11-14",
+     "status": "Sidelined",
+     "description": "Knee"
+    }
+   ]
+  },
+  "9": {
+   "get": "injuries",
+   "parameters": {
+    "team": "9"
+   },
+   "errors": [],
+   "results": 18,
+   "response": [
+    {
+     "player": {
+      "id": 19606,
+      "name": "Carson Schwesinger",
+      "image": "https://media.api-sports.io/american-football/players/19606.png"
+     },
+     "team": {
+      "id": 9,
+      "name": "Cleveland Browns",
+      "logo": "https://media.api-sports.io/american-football/teams/9.png"
+     },
+     "date": "2026-12-06",
+     "status": "Sidelined",
+     "description": "Lower Leg - Out for Week 14 vs. Atlanta"
+    },
+    {
+     "player": {
+      "id": 25567,
+      "name": "Parker Brailsford",
+      "image": "https://media.api-sports.io/american-football/players/25567.png"
+     },
+     "team": {
+      "id": 9,
+      "name": "Cleveland Browns",
+      "logo": "https://media.api-sports.io/american-football/teams/9.png"
+     },
+     "date": "2026-12-06",
+     "status": "Sidelined",
+     "description": "Coach&apos;s Decision - Inactive for Week 13 vs. Cincinnati"
+    },
+    {
+     "player": {
+      "id": 1836,
+      "name": "Noah Igbinoghene",
+      "image": "https://media.api-sports.io/american-football/players/1836.png"
+     },
+     "team": {
+      "id": 9,
+      "name": "Cleveland Browns",
+      "logo": "https://media.api-sports.io/american-football/teams/9.png"
+     },
+     "date": "2026-12-06",
+     "status": "Sidelined",
+     "description": "Coach&apos;s Decision - Inactive for Week 13 vs. Cincinnati"
+    },
+    {
+     "player": {
+      "id": 26082,
+      "name": "Toriano Pride",
+      "image": "https://media.api-sports.io/american-football/players/26082.png"
+     },
+     "team": {
+      "id": 9,
+      "name": "Cleveland Browns",
+      "logo": "https://media.api-sports.io/american-football/teams/9.png"
+     },
+     "date": "2026-12-06",
+     "status": "Questionable",
+     "description": "Concussion - Questionable for Week 14 vs. Atlanta"
+    },
+    {
+     "player": {
+      "id": 17440,
+      "name": "Jimmy Horn Jr.",
+      "image": "https://media.api-sports.io/american-football/players/17440.png"
+     },
+     "team": {
+      "id": 9,
+      "name": "Cleveland Browns",
+      "logo": "https://media.api-sports.io/american-football/teams/9.png"
+     },
+     "date": "2026-12-06",
+     "status": "Sidelined",
+     "description": "Coach&apos;s Decision - Inactive for Week 13 vs. Cincinnati"
+    },
+    {
+     "player": {
+      "id": 6389,
+      "name": "Malachi Corley",
+      "image": "https://media.api-sports.io/american-football/players/6389.png"
+     },
+     "team": {
+      "id": 9,
+      "name": "Cleveland Browns",
+      "logo": "https://media.api-sports.io/american-football/teams/9.png"
+     },
+     "date": "2026-12-06",
+     "status": "Quadriceps",
+     "description": "Inactive for Week 13 vs. Cincinnati"
+    },
+    {
+     "player": {
+      "id": 25424,
+      "name": "Taylen Green",
+      "image": "https://media.api-sports.io/american-football/players/25424.png"
+     },
+     "team": {
+      "id": 9,
+      "name": "Cleveland Browns",
+      "logo": "https://media.api-sports.io/american-football/teams/9.png"
+     },
+     "date": "2026-12-06",
+     "status": "Sidelined",
+     "description": "Coach&apos;s Decision - Inactive for Week 13 vs. Cincinnati"
+    },
+    {
+     "player": {
+      "id": 38684,
+      "name": "Justin Jefferson",
+      "image": "https://media.api-sports.io/american-football/players/38684.png"
+     },
+     "team": {
+      "id": 9,
+      "name": "Cleveland Browns",
+      "logo": "https://media.api-sports.io/american-football/teams/9.png"
+     },
+     "date": "2026-12-06",
+     "status": "Sidelined",
+     "description": "Coach&apos;s Decision - Inactive for Week 13 vs. Cincinnati"
+    },
+    {
+     "player": {
+      "id": 609,
+      "name": "Deshaun Watson",
+      "image": "https://media.api-sports.io/american-football/players/609.png"
+     },
+     "team": {
+      "id": 9,
+      "name": "Cleveland Browns",
+      "logo": "https://media.api-sports.io/american-football/teams/9.png"
+     },
+     "date": "2026-12-06",
+     "status": "I.L.",
+     "description": "I.L. - Knee - ACL"
+    },
+    {
+     "player": {
+      "id": 865,
+      "name": "Derek Barnett",
+      "image": "https://media.api-sports.io/american-football/players/865.png"
+     },
+     "team": {
+      "id": 9,
+      "name": "Cleveland Browns",
+      "logo": "https://media.api-sports.io/american-football/teams/9.png"
+     },
+     "date": "2026-12-06",
+     "status": "Hamstring",
+     "description": "Inactive for Week 13 vs. Cincinnati"
+    },
+    {
+     "player": {
+      "id": 1153,
+      "name": "Teven Jenkins",
+      "image": "https://media.api-sports.io/american-football/players/1153.png"
+     },
+     "team": {
+      "id": 9,
+      "name": "Cleveland Browns",
+      "logo": "https://media.api-sports.io/american-football/teams/9.png"
+     },
+     "date": "2026-12-02",
+     "status": "I.L.",
+     "description": "I.L. - Back"
+    },
+    {
+     "player": {
+      "id": 14262,
+      "name": "Joe Royer",
+      "image": "https://media.api-sports.io/american-football/players/14262.png"
+     },
+     "team": {
+      "id": 9,
+      "name": "Cleveland Browns",
+      "logo": "https://media.api-sports.io/american-football/teams/9.png"
+     },
+     "date": "2026-12-02",
+     "status": "NFI",
+     "description": "Personal - NFI-R for Week 14 vs. Atlanta"
+    },
+    {
+     "player": {
+      "id": 1203,
+      "name": "Michael Burton",
+      "image": "https://media.api-sports.io/american-football/players/1203.png"
+     },
+     "team": {
+      "id": 9,
+      "name": "Cleveland Browns",
+      "logo": "https://media.api-sports.io/american-football/teams/9.png"
+     },
+     "date": "2026-11-14",
+     "status": "I.L.",
+     "description": "I.L. - Calf"
+    },
+    {
+     "player": {
+      "id": 1020,
+      "name": "Kalia Davis",
+      "image": "https://media.api-sports.io/american-football/players/1020.png"
+     },
+     "team": {
+      "id": 9,
+      "name": "Cleveland Browns",
+      "logo": "https://media.api-sports.io/american-football/teams/9.png"
+     },
+     "date": "2026-10-27",
+     "status": "I.L.",
+     "description": "I.L. - Quadriceps"
+    },
+    {
+     "player": {
+      "id": 2060,
+      "name": "Damarri Mathis",
+      "image": "https://media.api-sports.io/american-football/players/2060.png"
+     },
+     "team": {
+      "id": 9,
+      "name": "Cleveland Browns",
+      "logo": "https://media.api-sports.io/american-football/teams/9.png"
+     },
+     "date": "2026-10-02",
+     "status": "I.L.",
+     "description": "I.L. - Undisclosed"
+    },
+    {
+     "player": {
+      "id": 663,
+      "name": "Jeremiah Owusu-Koramoah",
+      "image": "https://media.api-sports.io/american-football/players/663.png"
+     },
+     "team": {
+      "id": 9,
+      "name": "Cleveland Browns",
+      "logo": "https://media.api-sports.io/american-football/teams/9.png"
+     },
+     "date": "2026-10-02",
+     "status": "PUP",
+     "description": "Neck - Physically Unable to Perform"
+    },
+    {
+     "player": {
+      "id": 653,
+      "name": "Alex Wright",
+      "image": "https://media.api-sports.io/american-football/players/653.png"
+     },
+     "team": {
+      "id": 9,
+      "name": "Cleveland Browns",
+      "logo": "https://media.api-sports.io/american-football/teams/9.png"
+     },
+     "date": "2026-10-02",
+     "status": "I.L.",
+     "description": "I.L. - Achilles"
+    },
+    {
+     "player": {
+      "id": 25617,
+      "name": "Edefuan Ulofoshio",
+      "image": "https://media.api-sports.io/american-football/players/25617.png"
+     },
+     "team": {
+      "id": 9,
+      "name": "Cleveland Browns",
+      "logo": "https://media.api-sports.io/american-football/teams/9.png"
+     },
+     "date": "2026-10-02",
+     "status": "I.L.",
+     "description": "I.L. - Biceps"
+    }
+   ]
+  },
+  "30": {
+   "get": "injuries",
+   "parameters": {
+    "team": "30"
+   },
+   "errors": [],
+   "results": 17,
+   "response": [
+    {
+     "player": {
+      "id": 28956,
+      "name": "Jaleel McLaughlin",
+      "image": "https://media.api-sports.io/american-football/players/28956.png"
+     },
+     "team": {
+      "id": 30,
+      "name": "Los Angeles Chargers",
+      "logo": "https://media.api-sports.io/american-football/teams/30.png"
+     },
+     "date": "2026-12-06",
+     "status": "Sidelined",
+     "description": "Coach&apos;s Decision - Inactive for Week 13 at Tampa Bay"
+    },
+    {
+     "player": {
+      "id": 13980,
+      "name": "Derius Davis",
+      "image": "https://media.api-sports.io/american-football/players/13980.png"
+     },
+     "team": {
+      "id": 30,
+      "name": "Los Angeles Chargers",
+      "logo": "https://media.api-sports.io/american-football/teams/30.png"
+     },
+     "date": "2026-12-06",
+     "status": "Concussion",
+     "description": "Inactive for Week 13 at Tampa Bay"
+    },
+    {
+     "player": {
+      "id": 25155,
+      "name": "Daiyan Henley",
+      "image": "https://media.api-sports.io/american-football/players/25155.png"
+     },
+     "team": {
+      "id": 30,
+      "name": "Los Angeles Chargers",
+      "logo": "https://media.api-sports.io/american-football/teams/30.png"
+     },
+     "date": "2026-12-06",
+     "status": "Knee",
+     "description": "Inactive for Week 13 at Tampa Bay"
+    },
+    {
+     "player": {
+      "id": 17083,
+      "name": "Kimani Vidal",
+      "image": "https://media.api-sports.io/american-football/players/17083.png"
+     },
+     "team": {
+      "id": 30,
+      "name": "Los Angeles Chargers",
+      "logo": "https://media.api-sports.io/american-football/teams/30.png"
+     },
+     "date": "2026-12-06",
+     "status": "Knee - MCL",
+     "description": "Inactive for Week 13 at Tampa Bay"
+    },
+    {
+     "player": {
+      "id": 18904,
+      "name": "Logan Taylor",
+      "image": "https://media.api-sports.io/american-football/players/18904.png"
+     },
+     "team": {
+      "id": 30,
+      "name": "Los Angeles Chargers",
+      "logo": "https://media.api-sports.io/american-football/teams/30.png"
+     },
+     "date": "2026-12-06",
+     "status": "Concussion",
+     "description": "Inactive for Week 13 at Tampa Bay"
+    },
+    {
+     "player": {
+      "id": 2593,
+      "name": "Jake Browning",
+      "image": "https://media.api-sports.io/american-football/players/2593.png"
+     },
+     "team": {
+      "id": 30,
+      "name": "Los Angeles Chargers",
+      "logo": "https://media.api-sports.io/american-football/teams/30.png"
+     },
+     "date": "2026-12-06",
+     "status": "Sidelined",
+     "description": "Coach&apos;s Decision - Inactive for Week 13 at Tampa Bay"
+    },
+    {
+     "player": {
+      "id": 418,
+      "name": "Bud Dupree",
+      "image": "https://media.api-sports.io/american-football/players/418.png"
+     },
+     "team": {
+      "id": 30,
+      "name": "Los Angeles Chargers",
+      "logo": "https://media.api-sports.io/american-football/teams/30.png"
+     },
+     "date": "2026-12-06",
+     "status": "Illness",
+     "description": "Inactive for Week 13 at Tampa Bay"
+    },
+    {
+     "player": {
+      "id": 24399,
+      "name": "Brenen Thompson",
+      "image": "https://media.api-sports.io/american-football/players/24399.png"
+     },
+     "team": {
+      "id": 30,
+      "name": "Los Angeles Chargers",
+      "logo": "https://media.api-sports.io/american-football/teams/30.png"
+     },
+     "date": "2026-12-05",
+     "status": "I.L.",
+     "description": "I.L. - Hamstring"
+    },
+    {
+     "player": {
+      "id": 978,
+      "name": "Trey Lance",
+      "image": "https://media.api-sports.io/american-football/players/978.png"
+     },
+     "team": {
+      "id": 30,
+      "name": "Los Angeles Chargers",
+      "logo": "https://media.api-sports.io/american-football/teams/30.png"
+     },
+     "date": "2026-12-03",
+     "status": "I.L.",
+     "description": "I.L. - Groin"
+    },
+    {
+     "player": {
+      "id": 8407,
+      "name": "Isaiah World",
+      "image": "https://media.api-sports.io/american-football/players/8407.png"
+     },
+     "team": {
+      "id": 30,
+      "name": "Los Angeles Chargers",
+      "logo": "https://media.api-sports.io/american-football/teams/30.png"
+     },
+     "date": "2026-12-03",
+     "status": "NFI",
+     "description": "Knee - NFI-R for Week 14 at Las Vegas"
+    },
+    {
+     "player": {
+      "id": 1958,
+      "name": "Trevor Penning",
+      "image": "https://media.api-sports.io/american-football/players/1958.png"
+     },
+     "team": {
+      "id": 30,
+      "name": "Los Angeles Chargers",
+      "logo": "https://media.api-sports.io/american-football/teams/30.png"
+     },
+     "date": "2026-12-03",
+     "status": "I.L.",
+     "description": "I.L. - Concussion"
+    },
+    {
+     "player": {
+      "id": 1788,
+      "name": "Alec Ingold",
+      "image": "https://media.api-sports.io/american-football/players/1788.png"
+     },
+     "team": {
+      "id": 30,
+      "name": "Los Angeles Chargers",
+      "logo": "https://media.api-sports.io/american-football/teams/30.png"
+     },
+     "date": "2026-12-03",
+     "status": "I.L.",
+     "description": "I.L. - Shoulder"
+    },
+    {
+     "player": {
+      "id": 2185,
+      "name": "Rashawn Slater",
+      "image": "https://media.api-sports.io/american-football/players/2185.png"
+     },
+     "team": {
+      "id": 30,
+      "name": "Los Angeles Chargers",
+      "logo": "https://media.api-sports.io/american-football/teams/30.png"
+     },
+     "date": "2026-12-01",
+     "status": "I.L.",
+     "description": "I.L. - Ankle"
+    },
+    {
+     "player": {
+      "id": 2214,
+      "name": "Deane Leonard",
+      "image": "https://media.api-sports.io/american-football/players/2214.png"
+     },
+     "team": {
+      "id": 30,
+      "name": "Los Angeles Chargers",
+      "logo": "https://media.api-sports.io/american-football/teams/30.png"
+     },
+     "date": "2026-11-26",
+     "status": "I.L.",
+     "description": "I.L. - Groin"
+    },
+    {
+     "player": {
+      "id": 25963,
+      "name": "Rodney Shelley",
+      "image": "https://media.api-sports.io/american-football/players/25963.png"
+     },
+     "team": {
+      "id": 30,
+      "name": "Los Angeles Chargers",
+      "logo": "https://media.api-sports.io/american-football/teams/30.png"
+     },
+     "date": "2026-11-21",
+     "status": "I.L.",
+     "description": "I.L. - Ankle"
+    },
+    {
+     "player": {
+      "id": 9228,
+      "name": "Branson Taylor",
+      "image": "https://media.api-sports.io/american-football/players/9228.png"
+     },
+     "team": {
+      "id": 30,
+      "name": "Los Angeles Chargers",
+      "logo": "https://media.api-sports.io/american-football/teams/30.png"
+     },
+     "date": "2026-11-16",
+     "status": "I.L.",
+     "description": "I.L. - Ankle"
+    },
+    {
+     "player": {
+      "id": 2098,
+      "name": "Tyler Biadasz",
+      "image": "https://media.api-sports.io/american-football/players/2098.png"
+     },
+     "team": {
+      "id": 30,
+      "name": "Los Angeles Chargers",
+      "logo": "https://media.api-sports.io/american-football/teams/30.png"
+     },
+     "date": "2026-09-28",
+     "status": "I.L.",
+     "description": "I.L. - Knee"
+    }
+   ]
+  },
+  "1": {
+   "get": "injuries",
+   "parameters": {
+    "team": "1"
+   },
+   "errors": [],
+   "results": 0,
+   "response": []
+  }
+ }
+}
