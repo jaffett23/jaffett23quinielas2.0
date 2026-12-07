@@ -1336,6 +1336,431 @@
    "errors": [],
    "results": 0,
    "response": []
+  },
+  "26": {
+   "get": "injuries",
+   "parameters": {
+    "team": "26"
+   },
+   "errors": [],
+   "results": 18,
+   "response": [
+    {
+     "player": {
+      "id": 2283,
+      "name": "Jake Hummel",
+      "image": "https://media.api-sports.io/american-football/players/2283.png"
+     },
+     "team": {
+      "id": 26,
+      "name": "Houston Texans",
+      "logo": "https://media.api-sports.io/american-football/teams/26.png"
+     },
+     "date": "2026-12-05",
+     "status": "I.L.",
+     "description": "I.L. - Abdomen"
+    },
+    {
+     "player": {
+      "id": 17320,
+      "name": "Nathaniel Dell",
+      "image": "https://media.api-sports.io/american-football/players/17320.png"
+     },
+     "team": {
+      "id": 26,
+      "name": "Houston Texans",
+      "logo": "https://media.api-sports.io/american-football/teams/26.png"
+     },
+     "date": "2026-12-04",
+     "status": "Questionable",
+     "description": "Shoulder - Limited Practice on Friday. Questionable for Week 13 at Pittsburgh"
+    },
+    {
+     "player": {
+      "id": 12084,
+      "name": "Nikko Remigio",
+      "image": "https://media.api-sports.io/american-football/players/12084.png"
+     },
+     "team": {
+      "id": 26,
+      "name": "Houston Texans",
+      "logo": "https://media.api-sports.io/american-football/teams/26.png"
+     },
+     "date": "2026-12-04",
+     "status": "Sidelined",
+     "description": "Concussion - Out for Week 13 at Pittsburgh. Expected Return - Week 14"
+    },
+    {
+     "player": {
+      "id": 25759,
+      "name": "Kayshon Boutte",
+      "image": "https://media.api-sports.io/american-football/players/25759.png"
+     },
+     "team": {
+      "id": 26,
+      "name": "Houston Texans",
+      "logo": "https://media.api-sports.io/american-football/teams/26.png"
+     },
+     "date": "2026-12-04",
+     "status": "Sidelined",
+     "description": "Hip - Out for Week 13 at Pittsburgh. Expected Return - Week 14"
+    },
+    {
+     "player": {
+      "id": 1898,
+      "name": "Jake Hansen",
+      "image": "https://media.api-sports.io/american-football/players/1898.png"
+     },
+     "team": {
+      "id": 26,
+      "name": "Houston Texans",
+      "logo": "https://media.api-sports.io/american-football/teams/26.png"
+     },
+     "date": "2026-12-04",
+     "status": "Sidelined",
+     "description": "Back - Out for Week 13 at Pittsburgh. Expected Return - Week 14"
+    },
+    {
+     "player": {
+      "id": 2357,
+      "name": "Danielle Hunter",
+      "image": "https://media.api-sports.io/american-football/players/2357.png"
+     },
+     "team": {
+      "id": 26,
+      "name": "Houston Texans",
+      "logo": "https://media.api-sports.io/american-football/teams/26.png"
+     },
+     "date": "2026-12-04",
+     "status": "Sidelined",
+     "description": "Hamstring - Out for Week 13 at Pittsburgh. Expected Return - Week 14"
+    },
+    {
+     "player": {
+      "id": 7996,
+      "name": "British Brooks",
+      "image": "https://media.api-sports.io/american-football/players/7996.png"
+     },
+     "team": {
+      "id": 26,
+      "name": "Houston Texans",
+      "logo": "https://media.api-sports.io/american-football/teams/26.png"
+     },
+     "date": "2026-12-02",
+     "status": "I.L.",
+     "description": "I.L. - Hamstring"
+    },
+    {
+     "player": {
+      "id": 20013,
+      "name": "Sam Hagen",
+      "image": "https://media.api-sports.io/american-football/players/20013.png"
+     },
+     "team": {
+      "id": 26,
+      "name": "Houston Texans",
+      "logo": "https://media.api-sports.io/american-football/teams/26.png"
+     },
+     "date": "2026-12-02",
+     "status": "I.L.",
+     "description": "I.L. - Undisclosed"
+    },
+    {
+     "player": {
+      "id": 14251,
+      "name": "Marvin Harrison Jr.",
+      "image": "https://media.api-sports.io/american-football/players/14251.png"
+     },
+     "team": {
+      "id": 26,
+      "name": "Houston Texans",
+      "logo": "https://media.api-sports.io/american-football/teams/26.png"
+     },
+     "date": "2026-12-02",
+     "status": "Questionable",
+     "description": "Hamstring - Full Practice on Friday. Questionable for Week 13 at Pittsburgh"
+    },
+    {
+     "player": {
+      "id": 1026,
+      "name": "Azeez Al-Shaair",
+      "image": "https://media.api-sports.io/american-football/players/1026.png"
+     },
+     "team": {
+      "id": 26,
+      "name": "Houston Texans",
+      "logo": "https://media.api-sports.io/american-football/teams/26.png"
+     },
+     "date": "2026-11-30",
+     "status": "I.L.",
+     "description": "I.L. - Groin"
+    },
+    {
+     "player": {
+      "id": 19311,
+      "name": "Jaylin Noel",
+      "image": "https://media.api-sports.io/american-football/players/19311.png"
+     },
+     "team": {
+      "id": 26,
+      "name": "Houston Texans",
+      "logo": "https://media.api-sports.io/american-football/teams/26.png"
+     },
+     "date": "2026-10-28",
+     "status": "I.L.",
+     "description": "I.L. - Toe"
+    },
+    {
+     "player": {
+      "id": 25803,
+      "name": "Ali Gaye",
+      "image": "https://media.api-sports.io/american-football/players/25803.png"
+     },
+     "team": {
+      "id": 26,
+      "name": "Houston Texans",
+      "logo": "https://media.api-sports.io/american-football/teams/26.png"
+     },
+     "date": "2026-10-02",
+     "status": "I.L.",
+     "description": "I.L. - Knee"
+    },
+    {
+     "player": {
+      "id": 16249,
+      "name": "Graham Mertz",
+      "image": "https://media.api-sports.io/american-football/players/16249.png"
+     },
+     "team": {
+      "id": 26,
+      "name": "Houston Texans",
+      "logo": "https://media.api-sports.io/american-football/teams/26.png"
+     },
+     "date": "2026-10-02",
+     "status": "I.L.",
+     "description": "I.L. - Knee - ACL"
+    },
+    {
+     "player": {
+      "id": 15964,
+      "name": "Solomon Byrd",
+      "image": "https://media.api-sports.io/american-football/players/15964.png"
+     },
+     "team": {
+      "id": 26,
+      "name": "Houston Texans",
+      "logo": "https://media.api-sports.io/american-football/teams/26.png"
+     },
+     "date": "2026-10-02",
+     "status": "I.L.",
+     "description": "I.L. - Ankle"
+    },
+    {
+     "player": {
+      "id": 22956,
+      "name": "K.C. Ossai",
+      "image": "https://media.api-sports.io/american-football/players/22956.png"
+     },
+     "team": {
+      "id": 26,
+      "name": "Houston Texans",
+      "logo": "https://media.api-sports.io/american-football/teams/26.png"
+     },
+     "date": "2026-10-02",
+     "status": "I.L.",
+     "description": "I.L. - Undisclosed"
+    },
+    {
+     "player": {
+      "id": 1541,
+      "name": "E.J. Speed",
+      "image": "https://media.api-sports.io/american-football/players/1541.png"
+     },
+     "team": {
+      "id": 26,
+      "name": "Houston Texans",
+      "logo": "https://media.api-sports.io/american-football/teams/26.png"
+     },
+     "date": "2026-10-02",
+     "status": "PUP",
+     "description": "Quadriceps - Physically Unable to Perform"
+    },
+    {
+     "player": {
+      "id": 12855,
+      "name": "Jayden Higgins",
+      "image": "https://media.api-sports.io/american-football/players/12855.png"
+     },
+     "team": {
+      "id": 26,
+      "name": "Houston Texans",
+      "logo": "https://media.api-sports.io/american-football/teams/26.png"
+     },
+     "date": "2026-10-02",
+     "status": "I.L.",
+     "description": "I.L. - Knee - ACL"
+    },
+    {
+     "player": {
+      "id": 14030,
+      "name": "Dylan Horton",
+      "image": "https://media.api-sports.io/american-football/players/14030.png"
+     },
+     "team": {
+      "id": 26,
+      "name": "Houston Texans",
+      "logo": "https://media.api-sports.io/american-football/teams/26.png"
+     },
+     "date": "2026-10-02",
+     "status": "I.L.",
+     "description": "I.L. - Achilles"
+    }
+   ]
+  },
+  "10": {
+   "get": "injuries",
+   "parameters": {
+    "team": "10"
+   },
+   "errors": [],
+   "results": 9,
+   "response": [
+    {
+     "player": {
+      "id": 734,
+      "name": "Jalen Davis",
+      "image": "https://media.api-sports.io/american-football/players/734.png"
+     },
+     "team": {
+      "id": 10,
+      "name": "Cincinnati Bengals",
+      "logo": "https://media.api-sports.io/american-football/teams/10.png"
+     },
+     "date": "2026-12-06",
+     "status": "Sidelined",
+     "description": "Coach&apos;s Decision - Inactive for Week 13 at Cleveland"
+    },
+    {
+     "player": {
+      "id": 13324,
+      "name": "Brian Parker II",
+      "image": "https://media.api-sports.io/american-football/players/13324.png"
+     },
+     "team": {
+      "id": 10,
+      "name": "Cincinnati Bengals",
+      "logo": "https://media.api-sports.io/american-football/teams/10.png"
+     },
+     "date": "2026-12-06",
+     "status": "Sidelined",
+     "description": "Coach&apos;s Decision - Inactive for Week 13 at Cleveland"
+    },
+    {
+     "player": {
+      "id": 25939,
+      "name": "Demetrius Knight II",
+      "image": "https://media.api-sports.io/american-football/players/25939.png"
+     },
+     "team": {
+      "id": 10,
+      "name": "Cincinnati Bengals",
+      "logo": "https://media.api-sports.io/american-football/teams/10.png"
+     },
+     "date": "2026-12-06",
+     "status": "Knee",
+     "description": "Inactive for Week 13 at Cleveland"
+    },
+    {
+     "player": {
+      "id": 691,
+      "name": "Tee Higgins",
+      "image": "https://media.api-sports.io/american-football/players/691.png"
+     },
+     "team": {
+      "id": 10,
+      "name": "Cincinnati Bengals",
+      "logo": "https://media.api-sports.io/american-football/teams/10.png"
+     },
+     "date": "2026-12-06",
+     "status": "Hamstring",
+     "description": "Inactive for Week 13 at Cleveland"
+    },
+    {
+     "player": {
+      "id": 18652,
+      "name": "Landon Robinson",
+      "image": "https://media.api-sports.io/american-football/players/18652.png"
+     },
+     "team": {
+      "id": 10,
+      "name": "Cincinnati Bengals",
+      "logo": "https://media.api-sports.io/american-football/teams/10.png"
+     },
+     "date": "2026-12-06",
+     "status": "Sidelined",
+     "description": "Coach&apos;s Decision - Inactive for Week 13 at Cleveland"
+    },
+    {
+     "player": {
+      "id": 40709,
+      "name": "Connor Lew",
+      "image": "https://media.api-sports.io/american-football/players/40709.png"
+     },
+     "team": {
+      "id": 10,
+      "name": "Cincinnati Bengals",
+      "logo": "https://media.api-sports.io/american-football/teams/10.png"
+     },
+     "date": "2026-12-06",
+     "status": "Sidelined",
+     "description": "Coach&apos;s Decision - Inactive for Week 13 at Cleveland"
+    },
+    {
+     "player": {
+      "id": 19709,
+      "name": "Cashius Howell",
+      "image": "https://media.api-sports.io/american-football/players/19709.png"
+     },
+     "team": {
+      "id": 10,
+      "name": "Cincinnati Bengals",
+      "logo": "https://media.api-sports.io/american-football/teams/10.png"
+     },
+     "date": "2026-12-03",
+     "status": "I.L.",
+     "description": "I.L. - Wrist"
+    },
+    {
+     "player": {
+      "id": 1027,
+      "name": "Oren Burks",
+      "image": "https://media.api-sports.io/american-football/players/1027.png"
+     },
+     "team": {
+      "id": 10,
+      "name": "Cincinnati Bengals",
+      "logo": "https://media.api-sports.io/american-football/teams/10.png"
+     },
+     "date": "2026-11-21",
+     "status": "I.L.",
+     "description": "I.L. - Groin"
+    },
+    {
+     "player": {
+      "id": 237,
+      "name": "Tanner Hudson",
+      "image": "https://media.api-sports.io/american-football/players/237.png"
+     },
+     "team": {
+      "id": 10,
+      "name": "Cincinnati Bengals",
+      "logo": "https://media.api-sports.io/american-football/teams/10.png"
+     },
+     "date": "2026-10-19",
+     "status": "I.L.",
+     "description": "I.L. - Pectoral"
+    }
+   ]
   }
  }
 }

@@ -13,3 +13,4 @@ export * from "./horas.ts";
 export * from "./pozo.ts";
 export * from "./orden-cierre.ts";
 export * from "./pronos-uep.ts";
+export * from "./bajas-nfl.ts";

@@ -125,6 +125,14 @@ export const es = {
     mejores: "Los mejores del partido", calificacion: "calificación de 0 a 10", asist: "asistencia", asists: "asistencias",
     lideresJuego: "Líderes del juego", grupoNfl: { pase: "Pase", carrera: "Carrera", recepcion: "Recepción" },
     tablaVacia: "Aún no hay puntos en esta liga.",
+    bajasNfl: {
+      semana: "Semana", vs: "vs", sinDatos: "sin datos", sinBajas: "sin bajas", noMando: "el proveedor no mandó bajas.",
+      cuenta: { fuera: "fuera", duda: "en duda", inactivo: "inactivos", tecnica: "por técnico" },
+      tipo: { fuera: "Fuera", duda: "En duda", inactivo: "Inactivo", tecnica: "Decisión técnica" },
+      unidad: { ataque: "Ataque", defensa: "Defensa", especiales: "Especiales", sin: "Sin posición" },
+      vuelve: "vuelve en la semana", entreno: { 1: "Entrenó limitado el", 2: "Entrenó completo el" },
+      dia: { Monday: "lunes", Tuesday: "martes", Wednesday: "miércoles", Thursday: "jueves", Friday: "viernes", Saturday: "sábado", Sunday: "domingo" } as Record<string, string>,
+    },
   },
   uep: {
     vida: "vida", vidas: "vidas", de: "de", con: "con", enPie: "en pie",

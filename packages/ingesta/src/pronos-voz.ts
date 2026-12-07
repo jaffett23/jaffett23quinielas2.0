@@ -21,7 +21,8 @@ export type ParaRazon = {
   probabilidades: { local: number; empate: number | null; visitante: number };
   total: number | null;
   previa?: { forma?: [number, number]; ataque?: [number, number]; defensa?: [number, number] };
-  bajas?: { local: number; visitante: number };
+  /** Cuántos no están de cada lado (null: el proveedor no lo mandó) y, en la NFL, quiénes. */
+  bajas?: { local: number | null; visitante: number | null; quienes?: { local: string[] | null; visitante: string[] | null } };
 };
 export type HechosJornada = {
   jornada_id: number; liga: string; jornada: string;
@@ -82,7 +83,7 @@ export async function escribirRazones(partidos: ParaRazon[]): Promise<{ razones:
       system: PERSONAJE,
       messages: [{ role: "user", content:
         `Ya decidí estos marcadores para la quiniela. Escribe la razón de cada uno: UNA frase de máximo 110 caracteres, que explique por qué ese marcador con el dato que más pese (favorito claro, partido parejo, pocos o muchos goles o puntos, forma, bajas). Que no se repitan las fórmulas entre partidos.\n\n`
-        + `Datos (probabilidades en %, «previa» compara local contra visitante en %, «bajas» es cuántos jugadores no están):\n${JSON.stringify(partidos)}` }],
+        + `Datos (probabilidades en %, «previa» compara local contra visitante en %, «bajas» es cuántos jugadores no están y, si viene «quienes», cuáles; nombra a un jugador solo si viene ahí):\n${JSON.stringify(partidos)}` }],
     });
     if (r.stop_reason === "refusal" || !r.parsed_output) return { razones, escritas: 0, error: `sin_respuesta:${r.stop_reason}` };
     let escritas = 0;

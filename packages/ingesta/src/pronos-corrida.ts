@@ -16,12 +16,13 @@ import { elegirPronosUep, predecirMarcador, sinLineaUep, tocaElegirUep, UEP_PRON
 import { pedir } from "./apisports.ts";
 import { rpc, type Base } from "./base.ts";
 import { mercadoDe, type Casa } from "./mercado.ts";
+import type { BajaNfl } from "@jaffett23/reglas";
 import { escribirRazones, escribirResumen, MODELO_VOZ, type HechosJornada, type ParaRazon } from "./pronos-voz.ts";
 
 type Pendiente = {
   partido_id: number; externo: string; liga: string; deporte: string; marcador_max: number; inicia_en: string; local: string; visitante: string;
   mercado: Mercado | null; mercado_en: string | null;
-  previa: { prediccion?: { forma?: [number, number]; ataque?: [number, number]; defensa?: [number, number] }; bajas?: { local: unknown[]; visitante: unknown[] } } | null;
+  previa: { prediccion?: { forma?: [number, number]; ataque?: [number, number]; defensa?: [number, number] }; bajas?: { nfl?: boolean; local: unknown[] | null; visitante: unknown[] | null } } | null;
 };
 type ProbabilidadesBase = { local: number | string; empate: number | string | null; visitante: number | string } | null;
 type PendienteUep = {
@@ -32,6 +33,21 @@ type PendienteUep = {
 export type ResultadoUep = { pendientes: number; lineas: number; elegidos: number; esperando: number; elecciones: string[] };
 export type ResultadoPronos = { pendientes: number; lineas: number; llenados: number; sinLinea: number; razonesEscritas: number; uep: ResultadoUep; retos: unknown; logros: Record<string, number>; resumenes: number; errores: string[] };
 export const resultadoUepVacio = (): ResultadoUep => ({ pendientes: 0, lineas: 0, elegidos: 0, esperando: 0, elecciones: [] });
+
+/**
+ * Las bajas como hechos para la razón de Pronos: cuántas por lado y, en la NFL,
+ * quiénes con su posición y estatus (decidido por Braulio el 7 de diciembre de
+ * 2026). Un lado que el proveedor no mandó no se cuenta como cero.
+ */
+function paraPronos(b: { nfl?: boolean; local: unknown[] | null; visitante: unknown[] | null }): ParaRazon["bajas"] {
+  if (b.local == null && b.visitante == null) return undefined;
+  const quienes = (l: unknown[] | null) => (l as BajaNfl[] | null)?.filter((x) => x.tipo !== "tecnica").slice(0, 5)
+    .map((x) => `${x.pos ? `${x.pos} ` : ""}${x.jugador} (${x.tipo === "fuera" ? "fuera" : x.tipo === "duda" ? "en duda" : "inactivo"})`) ?? null;
+  return {
+    local: b.local?.length ?? null, visitante: b.visitante?.length ?? null,
+    ...(b.nfl ? { quienes: { local: quienes(b.local), visitante: quienes(b.visitante) } } : {}),
+  };
+}
 
 /** Los numeric de Postgres pueden llegar como texto. */
 const probabilidades = (x: ProbabilidadesBase) => x == null ? null
@@ -73,7 +89,7 @@ export async function correrPronos(base: Base, ahora = Date.now()): Promise<Resu
           probabilidades: { local: pct(p.mercado!.local), empate: p.mercado!.empate == null ? null : pct(p.mercado!.empate), visitante: pct(p.mercado!.visitante) },
           total: p.mercado!.total,
           previa: p.previa?.prediccion ? { forma: p.previa.prediccion.forma, ataque: p.previa.prediccion.ataque, defensa: p.previa.prediccion.defensa } : undefined,
-          bajas: p.previa?.bajas ? { local: p.previa.bajas.local.length, visitante: p.previa.bajas.visitante.length } : undefined,
+          bajas: p.previa?.bajas ? paraPronos(p.previa.bajas) : undefined,
         },
       });
     }

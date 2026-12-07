@@ -4,13 +4,13 @@
  * regla de `packages/reglas/src/previa.ts`; la pantalla siempre dice de quién
  * son. El «consejo» de apuestas del proveedor no se guarda ni se enseña.
  */
-import { titularPrevia, traducirMotivoBaja } from "@jaffett23/reglas";
+import { cuentaBajasNfl, titularPrevia, traducirMotivoBaja, unidadNfl, zonaNflEs, type BajaNfl, type UnidadNfl } from "@jaffett23/reglas";
 import { useState, type ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { color, fuente } from "@/tema";
+import { color, fuente, radio } from "@/tema";
 import { idioma, t } from "@/textos";
 import { Prenda } from "@/ui/Prenda";
-import type { Baja, Detalle, Ficha, Figura, LiderJuego, Partido, Prediccion } from "./datos";
+import { esBajasNfl, type Baja, type BajasNfl, type Detalle, type Ficha, type Figura, type LiderJuego, type Partido, type Prediccion } from "./datos";
 import { Previos, Titulo } from "./DetallePartido";
 
 const prenda = (p: Partido, deporte: string, local: boolean, tamano: number) => local
@@ -64,7 +64,7 @@ function Puntos({ forma, der }: { forma: string; der?: boolean }) {
   );
 }
 
-function CaraACara({ p, f, pr, bajas }: { p: Partido; f: Ficha; pr: Prediccion | null | undefined; bajas: Detalle["bajas"] }) {
+function CaraACara({ p, f, pr, bajas }: { p: Partido; f: Ficha; pr: Prediccion | null | undefined; bajas: { local: Baja[]; visitante: Baja[] } | undefined }) {
   const l = f.equipos.local, v = f.equipos.visitante;
   return (
     <View style={e.bloque}>
@@ -119,14 +119,16 @@ export function Previa({ p, f, d, deporte }: { p: Partido; f: Ficha | undefined;
   const [abierta, setAbierta] = useState<"bajas" | "previos" | null>(null);
   const alternar = (k: "bajas" | "previos") => setAbierta((a) => (a === k ? null : k));
   const previos = d?.previos ?? [];
+  const bajasFutbol = d?.bajas && !esBajasNfl(d.bajas) ? d.bajas : undefined;
   const ganados = previos.filter((x) => (x.cruzado ? x.gv > x.gl : x.gl > x.gv)).length, perdidos = previos.filter((x) => (x.cruzado ? x.gl > x.gv : x.gv > x.gl)).length;
   return (
     <>
       {d?.prediccion ? <Titular pr={d.prediccion} p={p} /> : null}
-      {f ? <CaraACara p={p} f={f} pr={d?.prediccion} bajas={d?.bajas} /> : null}
-      {d?.bajas ? (
-        <Desplegable titulo={t.liga.bajas} resumen={`${p.local} ${d.bajas.local.length} · ${p.visitante} ${d.bajas.visitante.length}`} abierto={abierta === "bajas"} alTocar={() => alternar("bajas")} testID="previa-bajas">
-          <View style={e.bajas}><ListaBajas lista={d.bajas.local} p={p} deporte={deporte} local /><ListaBajas lista={d.bajas.visitante} p={p} deporte={deporte} local={false} /></View>
+      {f ? <CaraACara p={p} f={f} pr={d?.prediccion} bajas={bajasFutbol} /> : null}
+      {esBajasNfl(d?.bajas) ? <BloqueBajasNfl b={d.bajas} p={p} deporte={deporte} /> : null}
+      {bajasFutbol ? (
+        <Desplegable titulo={t.liga.bajas} resumen={`${p.local} ${bajasFutbol.local.length} · ${p.visitante} ${bajasFutbol.visitante.length}`} abierto={abierta === "bajas"} alTocar={() => alternar("bajas")} testID="previa-bajas">
+          <View style={e.bajas}><ListaBajas lista={bajasFutbol.local} p={p} deporte={deporte} local /><ListaBajas lista={bajasFutbol.visitante} p={p} deporte={deporte} local={false} /></View>
         </Desplegable>
       ) : null}
       {previos.length > 0 ? (
@@ -135,6 +137,92 @@ export function Previa({ p, f, d, deporte }: { p: Partido; f: Ficha | undefined;
         </Desplegable>
       ) : null}
     </>
+  );
+}
+
+// ── Las bajas de la NFL: frente a frente ───────────────────────────────────
+// Decidido por Braulio el 7 de diciembre de 2026 (docs/etapa-6/decisiones.md, artefacto 41,
+// variante C): un marcador de bajas por lado y las dos plantillas enfrentadas por unidad;
+// cada baja es una píldora que se toca para ver su detalle. La lista de lesionados no llega
+// aquí (la deja fuera la regla) y la decisión técnica cuenta.
+
+const PUNTO: Record<BajaNfl["tipo"], string> = { fuera: color.rojo, duda: color.ambar, inactivo: color.tinta, tecnica: color.tinta3 };
+const UNIDADES: UnidadNfl[] = ["ataque", "defensa", "especiales", "sin"];
+const ORDEN_TIPO: Record<BajaNfl["tipo"], number> = { fuera: 0, duda: 1, inactivo: 2, tecnica: 3 };
+const tx = t.liga.bajasNfl;
+const apellido = (n: string) => n.split(" ").slice(1).join(" ") || n;
+const zonaDe = (b: BajaNfl) => (idioma === "es" ? zonaNflEs(b.zona) : b.zona);
+
+function textoBajaNfl(b: BajaNfl): string {
+  return [tx.tipo[b.tipo], zonaDe(b), b.regreso ? `${tx.vuelve} ${b.regreso}` : null].filter(Boolean).join(" · ");
+}
+
+function LadoNfl({ lista, p, deporte, local }: { lista: BajaNfl[] | null; p: Partido; deporte: string; local: boolean }) {
+  const c = cuentaBajasNfl(lista);
+  const partes = lista == null ? [tx.sinDatos]
+    : c.total === 0 ? [tx.sinBajas]
+    : (["fuera", "duda", "inactivo", "tecnica"] as const).filter((k) => c[k] > 0).map((k) => `${c[k]} ${tx.cuenta[k]}`);
+  return (
+    <View style={[e.nflLado, !local && e.nflLadoDer]}>
+      {prenda(p, deporte, local, 30)}
+      <Text style={e.nflTotal}>{lista == null ? "–" : c.total}</Text>
+      <View style={[e.nflSub, !local && { alignItems: "flex-end" }]}>{partes.map((x) => <Text key={x} style={e.nflSubTexto} numberOfLines={1}>{x}</Text>)}</View>
+    </View>
+  );
+}
+
+function BloqueBajasNfl({ b, p, deporte }: { b: BajasNfl; p: Partido; deporte: string }) {
+  const [elegido, setElegido] = useState<string | null>(null);
+  const cl = cuentaBajasNfl(b.local), cv = cuentaBajasNfl(b.visitante);
+  const tramos = (c: ReturnType<typeof cuentaBajasNfl>, tenue: boolean) => (["fuera", "duda", "inactivo", "tecnica"] as const)
+    .filter((k) => c[k] > 0).map((k) => <View key={k} style={{ flex: c[k], backgroundColor: PUNTO[k], opacity: tenue ? 0.55 : 1 }} />);
+  const pildoras = (lista: BajaNfl[] | null, lado: "l" | "v", u: UnidadNfl) => (lista ?? [])
+    .filter((x) => unidadNfl(x.pos) === u).sort((a, z) => ORDEN_TIPO[a.tipo] - ORDEN_TIPO[z.tipo])
+    .map((x) => {
+      const id = `${lado}:${x.id ?? x.jugador}`, activo = elegido === id;
+      return (
+        <Pressable key={id} onPress={() => setElegido(activo ? null : id)} accessibilityRole="button" accessibilityState={{ expanded: activo }}
+          accessibilityLabel={`${x.jugador}${x.pos ? `, ${x.pos}` : ""}, ${textoBajaNfl(x)}`}
+          style={[e.pildora, x.tipo === "fuera" && { backgroundColor: color.rojoVelo }, x.tipo === "duda" && { backgroundColor: color.ambarVelo }, activo && e.pildoraActiva]}>
+          <View style={[e.puntoNfl, { backgroundColor: PUNTO[x.tipo] }]} />
+          {x.pos ? <Text style={e.pildoraPos}>{x.pos}</Text> : null}
+          <Text style={e.pildoraNombre} numberOfLines={1}>{apellido(x.jugador)}</Text>
+        </Pressable>
+      );
+    });
+  const elegida = elegido ? [...(b.local ?? []).map((x) => ({ x, id: `l:${x.id ?? x.jugador}` })), ...(b.visitante ?? []).map((x) => ({ x, id: `v:${x.id ?? x.jugador}` }))].find((y) => y.id === elegido)?.x : undefined;
+  const filas = UNIDADES.map((u) => ({ u, l: pildoras(b.local, "l", u), v: pildoras(b.visitante, "v", u) })).filter((f) => f.l.length || f.v.length);
+  return (
+    <View style={e.bloque} testID="previa-bajas-nfl">
+      <Titulo texto={t.liga.bajas} nota={`${p.local} · ${p.visitante}`} />
+      <View style={e.nflMarcador}>
+        <View style={e.nflFila}>
+          <LadoNfl lista={b.local} p={p} deporte={deporte} local />
+          <Text style={e.nflVs}>{tx.vs}</Text>
+          <LadoNfl lista={b.visitante} p={p} deporte={deporte} local={false} />
+        </View>
+        <View style={e.nflBarra}>{cl.total + cv.total > 0 ? <>{tramos(cl, false)}{tramos(cv, true)}</> : <View style={{ flex: 1, backgroundColor: color.linea }} />}</View>
+      </View>
+      {[["local", b.local, p.local_nombre], ["visitante", b.visitante, p.visitante_nombre]].filter(([, l]) => l == null).map(([k, , nombre]) => (
+        <Text key={k as string} style={e.nflAviso}>{nombre as string}: {tx.noMando}</Text>
+      ))}
+      {filas.map((f) => (
+        <View key={f.u}>
+          <View style={e.nflUnidad}>
+            <View style={[e.nflPilas, { justifyContent: "flex-end" }]}>{f.l.length ? f.l : <Text style={e.nflNinguna}>—</Text>}</View>
+            <Text style={e.nflUnidadRot}>{tx.unidad[f.u]}</Text>
+            <View style={e.nflPilas}>{f.v.length ? f.v : <Text style={e.nflNinguna}>—</Text>}</View>
+          </View>
+          {elegida && unidadNfl(elegida.pos) === f.u ? (
+            <View style={e.nflDetalle}>
+              <Text style={e.figuraNombre}>{elegida.jugador}{elegida.pos ? ` · ${elegida.pos}` : ""}</Text>
+              <Text style={[e.tenue, { color: elegida.tipo === "fuera" ? color.rojoTinta : elegida.tipo === "duda" ? color.ambarTinta : color.tinta2 }]}>{textoBajaNfl(elegida)}</Text>
+              {elegida.practica ? <Text style={e.tenue}>{tx.entreno[elegida.practica]} {tx.dia[elegida.dia ?? ""] ?? elegida.dia}</Text> : null}
+            </View>
+          ) : null}
+        </View>
+      ))}
+    </View>
   );
 }
 
@@ -212,7 +300,27 @@ const e = StyleSheet.create({
   abrev: { fontFamily: fuente.textoNegro, fontSize: 12, color: color.tinta },
   baja: { gap: 1 },
   bajaNombre: { fontFamily: fuente.textoFuerte, fontSize: 12.5, color: color.tinta },
-  duda: { color: "#B87400" },
+  duda: { color: color.ambarTinta },
+  nflMarcador: { gap: 10, padding: 12, borderRadius: 18, backgroundColor: color.velo },
+  nflFila: { flexDirection: "row", alignItems: "center", gap: 8 },
+  nflLado: { flex: 1, flexDirection: "row", alignItems: "center", gap: 8, minWidth: 0 },
+  nflLadoDer: { flexDirection: "row-reverse" },
+  nflTotal: { fontFamily: fuente.titulo, fontSize: 30, lineHeight: 32, color: color.tinta, fontVariant: ["tabular-nums"], letterSpacing: -0.6 },
+  nflSub: { flex: 1, minWidth: 0 },
+  nflSubTexto: { fontFamily: fuente.texto, fontSize: 10.5, lineHeight: 13, color: color.tinta2 },
+  nflVs: { fontFamily: fuente.textoNegro, fontSize: 10, letterSpacing: 0.8, textTransform: "uppercase", color: color.tinta3 },
+  nflBarra: { flexDirection: "row", height: 6, gap: 2, borderRadius: 4, overflow: "hidden" },
+  nflAviso: { fontFamily: fuente.texto, fontSize: 11.5, color: color.tinta2, paddingVertical: 9, paddingHorizontal: 10, borderRadius: 12, backgroundColor: color.velo },
+  nflUnidad: { flexDirection: "row", alignItems: "flex-start", gap: 6, paddingVertical: 9, borderTopWidth: 1, borderTopColor: color.linea },
+  nflPilas: { flex: 1, minWidth: 0, flexDirection: "row", flexWrap: "wrap", gap: 4 },
+  nflUnidadRot: { width: 70, textAlign: "center", paddingTop: 5, fontFamily: fuente.textoNegro, fontSize: 9.5, letterSpacing: 0.6, textTransform: "uppercase", color: color.tinta3 },
+  nflNinguna: { fontFamily: fuente.texto, fontSize: 11, color: color.tinta3, paddingTop: 4 },
+  nflDetalle: { gap: 2, marginBottom: 6, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 14, backgroundColor: color.velo },
+  pildora: { flexDirection: "row", alignItems: "center", gap: 4, maxWidth: "100%", paddingVertical: 4, paddingHorizontal: 7, borderRadius: radio.pildora, backgroundColor: color.fondo, borderWidth: 1, borderColor: color.linea },
+  pildoraActiva: { borderColor: color.tinta },
+  puntoNfl: { width: 7, height: 7, borderRadius: 4 },
+  pildoraPos: { fontFamily: fuente.textoNegro, fontSize: 9.5, color: color.tinta2 },
+  pildoraNombre: { flexShrink: 1, fontFamily: fuente.textoFuerte, fontSize: 11, color: color.tinta },
   linea: { borderTopWidth: 1, borderTopColor: color.linea },
   figura: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 8 },
   figuraTexto: { flex: 1, minWidth: 0 },

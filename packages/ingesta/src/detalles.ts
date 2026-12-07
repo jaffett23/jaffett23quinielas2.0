@@ -5,13 +5,22 @@
  * Lo que cuesta: en el futbol, UNA petición por cada 20 partidos (el detalle
  * entero viene junto) y una más, una sola vez, por los enfrentamientos previos
  * de cada partido. En la NFL, dos por partido: anotaciones y estadísticas.
+ * Las bajas de la NFL van por equipo: una petición por lado, tres veces antes del
+ * partido (48 h, 24 h y 75 min), y la plantilla con las posiciones una vez por
+ * semana y equipo (docs/proveedores/nfl-bajas.md).
  * Un partido que falla no detiene a los demás.
  */
 import { pedir } from "./apisports.ts";
 import { rpc, type Base } from "./base.ts";
+import { bajasDelPartido, semanaNfl, type BajaNfl, type BajaNflApi } from "@jaffett23/reglas";
+import { LIGAS } from "./ligas.ts";
 import { bajas, detalleAmericano, detalleFutbol, lideresJuego, prediccion, previos, type FixtureDetalle, type PrediccionApi } from "./detalle.ts";
 
-type Pendiente = { partido_id: number; externo: string; liga: string; deporte: string; local_externo: string; visitante_externo: string; detalle: boolean; previos: boolean; termino: boolean; prediccion?: boolean; bajas?: boolean };
+type Pendiente = { partido_id: number; externo: string; liga: string; deporte: string; local_externo: string; visitante_externo: string; detalle: boolean; previos: boolean; termino: boolean; prediccion?: boolean; bajas?: boolean;
+  /** 047: las bajas de la NFL, con la jornada y lo que ya había guardado. */
+  bajas_nfl?: boolean; inicia_en?: string; jornada?: string | null; bajas_previas?: { local?: BajaNfl[] | null; visitante?: BajaNfl[] | null } | null };
+type Posicion = { equipo: number; jugador: number; posicion: string | null; actualizado_en: string };
+const SEMANA_MS = 6 * 86_400_000;
 export type Guardado = { partido_id: number; datos: object; cerrado: boolean };
 export type ResultadoDetalles = { pedidos: number; guardados: number; errores: string[] };
 
@@ -85,6 +94,54 @@ export async function correrDetalles(base: Base): Promise<ResultadoDetalles> {
       guardar.push({ partido_id: p.partido_id, datos: { ...detalleAmericano(eventos, stats, Number(p.local_externo)), ...lideres }, cerrado: p.termino });
     });
   }
+  const nfl = pendientes.filter((x) => x.deporte === "americano" && x.bajas_nfl);
+  if (nfl.length) await intento("bajas nfl", async () => { pedidos += await bajasNfl(base, nfl, guardar, intento); });
   const guardados = guardar.length ? await rpc<number>(base, "guardar_detalle", { p: unir(guardar) }) : 0;
   return { pedidos, guardados, errores };
+}
+
+/**
+ * Las bajas de la NFL de los partidos que tocan. Una respuesta vacía no borra lo
+ * que ya había: el proveedor contesta vacío a ratos y rota entre equipos.
+ */
+async function bajasNfl(base: Base, lista: Pendiente[], guardar: Guardado[], intento: (que: string, f: () => Promise<void>) => Promise<void>): Promise<number> {
+  let pedidos = 0;
+  const temporada = LIGAS.find((l) => l.clave === "nfl")!.temporada;
+  const equipos = [...new Set(lista.flatMap((p) => [Number(p.local_externo), Number(p.visitante_externo)]))];
+  // Las posiciones: de la base si tienen menos de 6 días; si no, la plantilla del proveedor.
+  const guardadas = await rpc<Posicion[]>(base, "nfl_posiciones", { p_equipos: equipos });
+  const posiciones: Record<number, string> = {};
+  for (const x of guardadas) if (x.posicion) posiciones[x.jugador] = x.posicion;
+  for (const equipo of equipos) {
+    const suyas = guardadas.filter((x) => x.equipo === equipo);
+    if (suyas.length && suyas.every((x) => Date.now() - Date.parse(x.actualizado_en) < SEMANA_MS)) continue;
+    await intento(`plantilla ${equipo}`, async () => {
+      pedidos++;
+      const plantilla = await pedir<{ id: number; position: string | null }>("americano", "/players", { team: equipo, season: temporada });
+      if (!plantilla.length) return;
+      for (const j of plantilla) if (j.position) posiciones[j.id] = j.position;
+      await rpc(base, "guardar_nfl_posiciones", { p_equipo: equipo, p: plantilla.map((j) => ({ jugador: j.id, posicion: j.position })) });
+    });
+  }
+  // Las bajas: una petición por equipo, aunque juegue en dos partidos de la lista.
+  const crudas = new Map<number, BajaNflApi[]>();
+  for (const equipo of equipos) {
+    await intento(`bajas nfl ${equipo}`, async () => {
+      pedidos++;
+      crudas.set(equipo, await pedir<BajaNflApi>("americano", "/injuries", { team: equipo }));
+    });
+  }
+  for (const p of lista) {
+    const semana = semanaNfl(p.jornada ?? null), inicio = p.inicia_en ?? new Date().toISOString();
+    const lado = (externo: string, previo: BajaNfl[] | null | undefined) => {
+      const r = crudas.get(Number(externo));
+      const nuevas = r ? bajasDelPartido(r, semana, inicio, posiciones) : null;
+      return nuevas ?? previo ?? null;
+    };
+    guardar.push({ partido_id: p.partido_id, cerrado: false, datos: {
+      bajas: { nfl: true, local: lado(p.local_externo, p.bajas_previas?.local), visitante: lado(p.visitante_externo, p.bajas_previas?.visitante) },
+      bajas_en: new Date().toISOString(),
+    } });
+  }
+  return pedidos;
 }
