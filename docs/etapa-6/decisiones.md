@@ -203,3 +203,11 @@ de Braulio con su fecha, y entonces se construye.
     «Te faltan», «Volver», el monedero, la vitrina y confirmar; sin desbordes. Con Coin apagado,
     las dos pantallas iguales a hoy. 225 pruebas y 30 del sitio en verde, tipos y build limpios.
     **Sin probar en el teléfono**: hace falta encender Coin, y eso lo decide Braulio.
+- **Paso 4 validado por Braulio** el 7 de diciembre de 2026 a las 13:50 de CDMX («Todo bien»).
+- **Paso 5 · legal y tiendas, 7 de diciembre de 2026.** Dos documentos para validar:
+  `45-coin-legal.md` (los cambios a términos, privacidad y reglas, que entran al código el día
+  que se encienda Coin) y `46-coin-tiendas.md` (la guía para dar de alta los productos, los
+  avisos de servidor y las variables). Hallazgo: los términos publicados prometen que una función
+  de pago «nunca daría ventaja en las tablas», y un corazón comprado sí la da en la tabla de
+  Último en pie del país. Se le preguntó a Braulio cómo resolverlo; la recomendación es cambiar
+  los términos como cambio material y que la reaceptación coincida con el encendido.
