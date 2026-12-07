@@ -1,7 +1,7 @@
 /**
  * Yo › Amigos (variante B, decidida el 1 de diciembre de 2026).
  * Arriba lo que espera respuesta; luego agregar por usuario exacto; luego cada
- * amigo en su tarjeta, con sus puntos en la liga elegida y el cara a cara de la
+ * amigo en su tarjeta, de dos en dos (7 de diciembre de 2026), con sus puntos en la liga elegida y el cara a cara de la
  * temporada (solo las jornadas que jugaron los dos). Tocar una tarjeta abre el
  * detalle: jornada por jornada, su Último en pie y «Quitar de amigos».
  */
@@ -89,24 +89,42 @@ function Barra({ g, e: emp, p }: { g: number; e: number; p: number }) {
   );
 }
 
+/** Una celda de la rejilla: arriba el Blobatar y la diferencia de puntos; luego nombre, puntos y el cara a cara. */
 function Tarjeta({ a, misPuntos, alAbrir }: { a: Amigo; misPuntos: number; alAbrir: () => void }) {
   const jugadas = a.ganadas + a.empatadas + a.perdidas;
   const dif = misPuntos - a.puntos;
   return (
-    <Pressable onPress={alAbrir} accessibilityRole="button" accessibilityLabel={`${t.amigos.caraACara}: ${a.usuario}`} testID={`amigo-${a.usuario}`}>
-      <Vidrio style={e.tarjeta}>
-        <View style={e.fila}>
-          <Blobatar usuario={a.usuario} semilla={a.semilla} tamano={40} />
-          <View style={e.medio}>
-            <Text style={e.nombre} numberOfLines={1}>{a.usuario}</Text>
-            <Text style={e.tenue} numberOfLines={1}>{a.juega ? `${a.puntos} ${t.amigos.pts} · ${a.exactos} ${t.persona.exactos.toLowerCase()}` : t.amigos.noJuega}</Text>
-          </View>
-          {a.juega ? <View style={[e.dif, dif > 0 ? e.difMas : dif < 0 ? e.difMenos : null]}><Text style={[e.difTexto, dif > 0 ? e.difMasTexto : dif < 0 ? e.difMenosTexto : null]}>{dif > 0 ? `+${dif}` : dif < 0 ? `−${-dif}` : "="}</Text></View> : null}
-        </View>
-        <Barra g={a.ganadas} e={a.empatadas} p={a.perdidas} />
-        <Text style={e.tenue}>{jugadas === 0 ? t.amigos.sinJornadas : `${t.amigos.caraACara}: ${a.ganadas}–${a.empatadas}–${a.perdidas}`}</Text>
-      </Vidrio>
+    <Pressable onPress={alAbrir} style={({ pressed }) => [e.tarjeta, pressed && e.tarjetaPulsada]} accessibilityRole="button" accessibilityLabel={`${t.amigos.caraACara}: ${a.usuario}`} testID={`amigo-${a.usuario}`}>
+      <View style={e.tarjetaArriba}>
+        <Blobatar usuario={a.usuario} semilla={a.semilla} tamano={36} />
+        {a.juega ? <View style={[e.dif, dif > 0 ? e.difMas : dif < 0 ? e.difMenos : null]}><Text style={[e.difTexto, dif > 0 ? e.difMasTexto : dif < 0 ? e.difMenosTexto : null]}>{dif > 0 ? `+${dif}` : dif < 0 ? `−${-dif}` : "="}</Text></View> : null}
+      </View>
+      <View style={e.medio}>
+        <Text style={e.nombre} numberOfLines={1}>{a.usuario}</Text>
+        <Text style={e.tenue} numberOfLines={1}>{a.juega ? `${a.puntos} ${t.amigos.pts} · ${a.exactos} ${t.persona.exactos.toLowerCase()}` : t.amigos.noJuega}</Text>
+      </View>
+      <Barra g={a.ganadas} e={a.empatadas} p={a.perdidas} />
+      <Text style={e.tenue} numberOfLines={2}>{jugadas === 0 ? t.amigos.sinJornadas : `${t.amigos.caraACara}: ${a.ganadas}–${a.empatadas}–${a.perdidas}`}</Text>
     </Pressable>
+  );
+}
+
+/** Los amigos de dos en dos, en un solo vidrio (como los partidos de Pronos). Con número impar, la última celda queda vacía. */
+function RejillaAmigos({ amigos, misPuntos, alAbrir }: { amigos: Amigo[]; misPuntos: number; alAbrir: (a: Amigo) => void }) {
+  const filas: [Amigo, Amigo | undefined][] = [];
+  for (let i = 0; i < amigos.length; i += 2) filas.push([amigos[i]!, amigos[i + 1]]);
+  return (
+    <Vidrio style={e.rejilla}>
+      <View testID="amigos-lista">
+        {filas.map(([a, b], i) => (
+          <View key={a.usuario} style={[e.renglonRejilla, i > 0 && e.lineaRejilla]}>
+            <View style={e.celda}><Tarjeta a={a} misPuntos={misPuntos} alAbrir={() => alAbrir(a)} /></View>
+            <View style={e.divisor} />
+            <View style={e.celda}>{b ? <Tarjeta a={b} misPuntos={misPuntos} alAbrir={() => alAbrir(b)} /> : null}</View>
+          </View>
+        ))}
+      </View>
+    </Vidrio>
   );
 }
 
@@ -222,7 +240,7 @@ export function Amigos({ yo }: { yo: string }) {
               ))}
             </ScrollView>
           ) : d.liga_nombre ? <Text style={[e.etiqueta, { paddingHorizontal: 6 }]}>{d.liga_nombre}</Text> : null}
-          {d.amigos.map((a) => <Tarjeta key={a.usuario} a={a} misPuntos={d.mis_puntos} alAbrir={() => setAbierto(a)} />)}
+          <RejillaAmigos amigos={d.amigos} misPuntos={d.mis_puntos} alAbrir={setAbierto} />
         </>
       )}
       <Otros d={d} />
@@ -239,7 +257,14 @@ const e = StyleSheet.create({
   grupo: { gap: 10 },
   caja: { padding: 14, borderRadius: 20, gap: 8 },
   cajaAviso: { borderWidth: 1.5, borderColor: color.magenta },
-  tarjeta: { padding: 14, borderRadius: 20, gap: 8 },
+  rejilla: { borderRadius: 20 },
+  renglonRejilla: { flexDirection: "row", alignItems: "stretch" },
+  lineaRejilla: { borderTopWidth: 1, borderTopColor: color.linea },
+  celda: { flex: 1, minWidth: 0 },
+  divisor: { width: 1, marginVertical: 12, backgroundColor: color.linea },
+  tarjeta: { flex: 1, padding: 12, gap: 7 },
+  tarjetaPulsada: { backgroundColor: color.velo },
+  tarjetaArriba: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 6 },
   etiqueta: { fontFamily: fuente.textoNegro, fontSize: 10.5, letterSpacing: 0.8, textTransform: "uppercase", color: color.tinta3 },
   fila: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 44 },
   linea: { borderTopWidth: 1, borderTopColor: color.linea, paddingTop: 8 },

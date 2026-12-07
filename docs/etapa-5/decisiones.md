@@ -461,3 +461,22 @@ lista dentro de una pantalla que ya existe, así que no pasó por artefacto.
   los retos de y = 2,223 a y = 1,104. Una jornada mezclada de 7 partidos (finales, en juego,
   candado, sin llenar, Pronos sin llenar), de 858 a 475 px. Probado también con la NFL (marcadores
   de dos cifras y «3C 08:12») y la ficha con la razón. No se probó en un teléfono.
+
+
+## Amigos: de dos en dos (7 de diciembre de 2026)
+
+Lo pidió Braulio. Cambia cómo se acomoda una lista dentro de una pantalla que ya existe, así que
+no pasó por artefacto; sigue el mismo patrón que los partidos de Pronos.
+
+- **`RejillaAmigos`** (en `apps/movil/src/amigos/Amigos.tsx`) pone a los amigos de dos en dos en
+  un solo vidrio, con una línea entre columnas y otra entre renglones. Con número impar, la última
+  celda queda vacía. Antes cada amigo era su propio vidrio a todo lo ancho.
+- **La tarjeta se acomodó a media pantalla:** arriba el Blobatar (36) y la diferencia de puntos
+  contigo; luego el usuario, puntos y exactos, la barra del cara a cara y su marcador. «Aún no
+  coinciden en una jornada terminada» cabe en dos renglones. Al tocarla se tiñe y abre la misma
+  hoja de antes.
+- Solicitudes, Agregar, sugerencias y enviadas no cambiaron.
+- **Probado a 390 px** con el arnés de `scripts/tienda-capturas` (respuestas simuladas, sin
+  cuentas): 7 amigos (uno que no juega la liga, uno con usuario de 20 letras y 1,234 puntos, dos
+  sin jornadas juntos) quedan en 4 renglones de 142 a 158 px; la hoja del cara a cara abre al
+  tocar. No se probó en un teléfono.
