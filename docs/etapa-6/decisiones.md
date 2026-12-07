@@ -135,3 +135,45 @@ de Braulio con su fecha, y entonces se construye.
   a 5 Coin (−50 %) hasta que arranque la vuelta 2 de LaLiga, la Premier y la Serie A**; se ve
   tachado, sin cuenta regresiva. Sin verificar: que $100, $180 y $240 existan como escalones en
   las dos tiendas. **Paso 2 cerrado**; sigue el paso 3 (migración 051).
+- **Paso 3 · base y servidor, 7 de diciembre de 2026.**
+  - **Migración 051** (`supabase/migrations/051_coin.sql`): libro propio de Coin (`coin_libro`,
+    inmutable, llave única por usuario, motivo y referencia; `coin_saldo` con deuda),
+    `compras_tienda` (una fila por transacción de tienda), los paquetes en `coin_productos`, el
+    corazón (`corazon_estado`, `comprar_corazon` con el precio que vio la persona) con **perdón**
+    para quien ya estaba fuera, los accesorios de Coin (`articulos.moneda`, `comprar_con_coin`),
+    `coin_acreditar` y `coin_reembolsar` (solo `service_role`), `admin_coin` y
+    `admin_ajustar_coin` (±1,000, auditado). Las Chispas «compradas» quedan prohibidas por una
+    restricción. Ensayo dentro de una transacción deshecha: **29 de 29 casos bien** (Braulio,
+    SQL Editor, 19:29 UTC). **Aplicada por Braulio a las 19:31 UTC** y verificada con lectura:
+    Coin apagado, permisos cerrados, y las vidas de Último en pie idénticas (9 filas, 40 vidas;
+    la fórmula nueva da lo mismo en todas).
+  - **Decidido al construir (avisado a Braulio, se cambia con una fila):** la promoción termina el
+    **17 de enero de 2027, 16:00 UTC**, cuando arranca la J20 de LaLiga (la Premier empieza su
+    vuelta 2 el 5 de enero). **Los corazones comprados cuentan solo en la tabla del país**: las
+    tablas de Último en pie de los grupos ya los ignoraban y así se quedan.
+  - **Reglas puras** en `packages/reglas/src/coin.ts` (precio con promoción, razón por la que no
+    se puede comprar, perdón, vidas, plan de reembolso, acreditar con deuda), 14 pruebas.
+  - **Rutas del sitio** (`apps/sitio/app/api/coin/`), con lo que decide en
+    `apps/sitio/lib/coin-tiendas.ts` (11 pruebas) y lo que habla con las tiendas en
+    `coin-servidor.ts`:
+    - `POST /api/coin/validar`: la app manda la transacción firmada de StoreKit 2 o el token de
+      Google con su sesión; se verifica con la tienda, se comprueba que la compra se hizo para
+      esa cuenta (`appAccountToken` / `obfuscatedAccountIdAndroid` = id de la cuenta) y se
+      acredita. Idempotente. En Google, además, se consume la compra.
+    - `POST /api/coin/apple`: avisos V2 de Apple, firmados. `ONE_TIME_CHARGE` acredita (por si la
+      app se cerró antes de avisar); `REFUND` y `REVOKE` reembolsan.
+    - `POST /api/coin/google?token=…`: avisos de Google Play por Pub/Sub. Una compra completada
+      acredita (sirve para las pendientes) y una anulada reembolsa.
+    - Sandbox de Apple y las cuentas de prueba de Google se acreditan marcadas «pruebas»:
+      App Review compra en Sandbox con la app de producción.
+    - Probado: 30 pruebas del sitio en verde, `next build` limpio y las rutas a mano en local
+      (sin sesión 401, firma falsa 400, token de Pub/Sub malo 401, aviso de prueba 200).
+      **Sin probar**: una compra real de cada tienda; llega con la compilación del paso 6.
+  - **Pendiente, anotado:** `REFUND_REVERSED` de Apple (Apple deshace un reembolso) solo queda en
+    la bitácora; devolver lo retirado pide una función propia. `CONSUMPTION_REQUEST` (Apple
+    pregunta si se usó lo comprado antes de reembolsar) no se contesta: contestarlo necesita la
+    llave de la App Store Server API y es opcional.
+  - **Variables que pone Braulio en Vercel antes del paso 6:** `APPLE_APP_ID` (el número de la
+    app en App Store Connect, no es secreto), `GOOGLE_PLAY_CUENTA` (el JSON de una cuenta de
+    servicio con acceso a pedidos en Play Console) y `GOOGLE_RTDN_TOKEN` (una cadena al azar que
+    va también en la dirección del push de Pub/Sub).

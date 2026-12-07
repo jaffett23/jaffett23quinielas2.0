@@ -10,6 +10,7 @@
     "tipos": "tsc -p ."
   },
   "dependencies": {
+    "@apple/app-store-server-library": "^3.1.0",
     "@jaffett23/datos": "*",
     "@jaffett23/ingesta": "*",
     "@jaffett23/legal": "*",
