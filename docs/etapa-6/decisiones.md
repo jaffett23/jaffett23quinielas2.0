@@ -214,3 +214,13 @@ de Braulio con su fecha, y entonces se construye.
 - **Decidido por Braulio el 7 de diciembre de 2026 a las 13:54 de CDMX:** los términos se cambian
   el día que se encienda Coin, como cambio material, y ese día todos vuelven a aceptar. Hasta
   entonces los textos publicados no se tocan.
+
+## 4. Widgets y Live Activities
+
+- **7 de diciembre de 2026 · Braulio** pide trabajarlo en paralelo con Coin para que lo nativo de
+  los dos entre en una sola compilación, la 2.1.0.
+- **Paso 1 · alcance y viabilidad, 7 de diciembre de 2026:** `48-widgets-paso-1.md`. Hallazgos:
+  `expo-widgets` 58.0.31 cubre widgets de iOS y Android, Live Activities de iOS (con reloj y
+  CarPlay por la tarjeta chica) y notificaciones propias en Android; las Live Activities van
+  directo a APNs con la `.p8` de la v1; la ingesta cada 5 minutos es el cuello de botella y se
+  propone una pasada ligera cada minuto. Espera que Braulio decida D1–D10 antes del paso 2.
