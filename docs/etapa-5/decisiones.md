@@ -480,3 +480,27 @@ no pasó por artefacto; sigue el mismo patrón que los partidos de Pronos.
   cuentas): 7 amigos (uno que no juega la liga, uno con usuario de 20 letras y 1,234 puntos, dos
   sin jornadas juntos) quedan en 4 renglones de 142 a 158 px; la hoja del cara a cara abre al
   tocar. No se probó en un teléfono.
+
+
+## La final de la Liga MX, cargada a mano (7 de diciembre de 2026)
+
+Lo pidió Braulio para que la gente deje su marcador antes de que API-Sports publique la final.
+
+- **Horarios oficiales de la Liga MX** (publicados ese día): ida jueves 10 a las 20:00 (CDMX) en el
+  Banorte, Cruz Azul contra Chivas; vuelta domingo 13 a las 20:07 en el Akron. Chivas cierra en
+  casa por ser 1.º de la tabla (pasó a la final por posición, 1-1 global con Monterrey). ESPN tiene
+  las mismas horas como confirmadas.
+- **050 · la ingesta adopta lo cargado a mano.** Sin ella, la ingesta habría metido los dos
+  partidos otra vez, duplicados, cuando los publicara API-Sports, y cada pasada le habría puesto a
+  la jornada un número negativo. Ahora el renumerado provisional solo toca jornadas que el
+  proveedor conoce, y una jornada o un partido nuevos del proveedor adoptan antes la fila hecha a
+  mano (jornada: misma temporada y nombre; partido: misma liga, local y visitante, a menos de 10
+  días; las dos sin número del proveedor). Desde ahí manda el proveedor, y el cotejo con ESPN.
+- **La carga** es `supabase/a-mano/2026-12-07-final-liga-mx-apertura-2026.sql`: jornada 20
+  «Final» (id 176) y partidos 1920 y 1921, sin número del proveedor.
+- **Ensayado en una transacción que se deshizo**: tras la carga, una pasada sin la final deja las
+  jornadas 1 a 20 y los dos partidos; una pasada con la final adopta jornada y partidos (cero
+  duplicados) y toma la hora del proveedor; otra pasada igual, cero cambios.
+- **Mientras no se adopten**, Pronos no los llena y el marcador en vivo no llega: las dos cosas
+  dependen del número del proveedor. Si el jueves a mediodía siguen sin adoptarse, hay que
+  decidir otra salida.
