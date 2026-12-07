@@ -38,3 +38,9 @@ de Braulio con su fecha, y entonces se construye.
     reales (Seahawks–Cowboys con y sin datos de Dallas, Steelers–Texans y Browns–Bengals):
     sin desborde y con el detalle al tocar. **Sin probar:** en el teléfono, y la ingesta contra
     la base hasta que se aplique la 047.
+
+## 2. Los retos de Último en pie
+
+- **Paso 1 · descubrimiento.** Presentado el 7 de diciembre de 2026:
+  `docs/etapa-6/42-retos-uep-paso-1.md`. Espera validación de Braulio (qué retos, montos,
+  espectadores, el logro `chispas_doradas` y dónde se ven).
