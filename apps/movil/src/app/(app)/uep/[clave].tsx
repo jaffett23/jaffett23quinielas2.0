@@ -14,7 +14,7 @@ import Svg, { Path } from "react-native-svg";
 import { Ambito } from "@/persona/Persona";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
-import { useElegir, useEnPie, useUep } from "@/uep/datos";
+import { useElegir, useEnPie, useRetoUep, useUep } from "@/uep/datos";
 import { EnPie, Historial } from "@/uep/EnPie";
 import { PartidoUep } from "@/uep/PartidoUep";
 import { Situacion } from "@/uep/Situacion";
@@ -50,6 +50,8 @@ function Pantalla({ clave }: { clave: string }) {
   const tabla = useEnPie(clave, pestana === "pie" || !uep.data?.jornada);
   const elegir = useElegir(clave);
   const d = uep.data;
+  // «De visita» de la jornada que se elige (048): los «+15» de los visitantes.
+  const reto = useRetoUep(clave, d?.jornada?.id);
 
   // Con la fase regular terminada no hay nada que elegir: se abre en «En pie».
   const vista: Pestana = !d?.jornada && pestana === "elegir" ? "pie" : pestana;
@@ -62,6 +64,7 @@ function Pantalla({ clave }: { clave: string }) {
   // Con tu equipo ya en juego, la jornada queda decidida: no se puede cambiar.
   const partidoMio = d?.eleccion ? d.partidos.find((p) => p.partido_id === d.eleccion!.partido_id) : undefined;
   const fijo = !!d?.yo.fuera || (!!partidoMio && new Date(partidoMio.inicia_en).getTime() <= ahora);
+  const eligioLocal = !!partidoMio && partidoMio.local.id === d?.eleccion?.equipo_id;
 
   const alElegir = (partido: number, equipo: number) => {
     setAviso(null);
@@ -73,7 +76,7 @@ function Pantalla({ clave }: { clave: string }) {
     });
   };
 
-  const jalar = useJalar(async () => { await Promise.all([uep.refetch(), vista === "pie" ? tabla.refetch() : null]); });
+  const jalar = useJalar(async () => { await Promise.all([uep.refetch(), reto.refetch(), vista === "pie" ? tabla.refetch() : null]); });
   if (uep.isPending) return <View style={e.pantalla}><Luces /><ActivityIndicator color={color.magenta} style={{ marginTop: margen.top + 80 }} /></View>;
   if (!d) return <View style={e.pantalla}><Luces /><Text style={[e.vacio, { marginTop: margen.top + 80 }]}>{uep.isError ? t.aviso.sinConexion : t.uep.sinUep}</Text></View>;
 
@@ -113,7 +116,8 @@ function Pantalla({ clave }: { clave: string }) {
 
           {vista === "elegir" ? (
             d.jornada ? partidos.map((p) => (
-              <PartidoUep key={p.partido_id} p={p} deporte={d.deporte} elegido={d.eleccion?.equipo_id ?? null} usados={usados} bloqueado={fijo} alElegir={alElegir} />
+              <PartidoUep key={p.partido_id} p={p} deporte={d.deporte} elegido={d.eleccion?.equipo_id ?? null} usados={usados} bloqueado={fijo} alElegir={alElegir}
+                reto={reto.data && reto.data.jornada.id === d.jornada?.id ? reto.data : null} eligioLocal={eligioLocal} />
             )) : <Text style={e.vacio}>{t.uep.sinJornada}</Text>
           ) : vista === "pie" ? (
             <EnPie filas={tabla.data} cargando={tabla.isPending} deporte={d.deporte} />

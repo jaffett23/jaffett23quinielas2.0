@@ -18,6 +18,8 @@ export const color = {
   ambarTinta: "#B87400",
   rojoVelo: "rgba(229, 72, 77, 0.10)",
   ambarVelo: "rgba(245, 165, 36, 0.16)",
+  /** El tinte de los visitantes que pagan «De visita» en Último en pie (7 dic 2026). */
+  limaVelo: "rgba(216, 255, 94, 0.32)",
   linea: "rgba(20, 10, 40, 0.10)",
   velo: "rgba(20, 10, 40, 0.07)",
 } as const;

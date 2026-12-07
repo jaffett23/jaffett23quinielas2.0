@@ -6,7 +6,7 @@ import type { JornadaCorta, Partido } from "@/liga/datos";
 
 export type DePronos = { local: number; visitante: number; puntos: number | null; razon: string | null };
 export type PartidoPronos = Partido & { pronos: DePronos | null; pronos_lleno: boolean };
-export type TipoReto = "ganale" | "el_que_fallo" | "cinco_resultados" | "todo_a_tiempo";
+export type TipoReto = "ganale" | "el_que_fallo" | "cinco_resultados" | "todo_a_tiempo" | "de_visita";
 export type Reto = { tipo: TipoReto; monedas: number; estado: "abierto" | "logrado" | "perdido"; avance: number | null; meta: number | null };
 export type Pronos = {
   ligas: { clave: string; nombre: string }[];

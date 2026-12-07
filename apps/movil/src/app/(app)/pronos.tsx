@@ -7,6 +7,7 @@
  * final, los retos y su resumen de la jornada. Tocar un partido abre la ficha
  * de siempre, con la razón de Pronos.
  */
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -15,6 +16,7 @@ import { FichaPartido } from "@/liga/FichaPartido";
 import { useGuardarPronos, usePronos } from "@/pronos/datos";
 import { CintaJornada, Duelo, RejillaPartidos, Resumen, Retos } from "@/pronos/Piezas";
 import { useSesion } from "@/sesion/Sesion";
+import { useRetoUep } from "@/uep/datos";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { Luces } from "@/ui/Luces";
@@ -29,9 +31,12 @@ export default function PestanaPronos() {
   const pronos = usePronos(liga, jornada);
   const guardar = useGuardarPronos(liga, jornada);
   const d = pronos.data;
+  const router = useRouter();
+  // «De visita» de esta liga y esta jornada (048); null si no tiene Último en pie.
+  const retoUep = useRetoUep(d?.liga.clave, d?.jornada?.id);
   const enFicha = d?.partidos.find((p) => p.partido_id === fichaId) ?? null;
 
-  const jalar = useJalar(() => pronos.refetch());
+  const jalar = useJalar(async () => { await Promise.all([pronos.refetch(), retoUep.refetch()]); });
   return (
     <View style={e.pantalla}>
       <Luces />
@@ -66,7 +71,7 @@ export default function PestanaPronos() {
                   <RejillaPartidos partidos={d.partidos.filter((p) => p.estatus !== "cancelado")} deporte={d.liga.deporte} alAbrir={setFichaId} />
                 ) : <Text style={e.vacio}>{t.pronos.sinPartidos}</Text>}
                 {d.resumen ? <Resumen r={d.resumen} /> : null}
-                <Retos retos={d.retos} />
+                <Retos retos={d.retos} uep={retoUep.data} deporte={d.liga.deporte} alAbrirUep={(liga) => router.navigate(`/uep/${liga}`)} />
               </>
             )}
         </View>

@@ -55,3 +55,10 @@ de Braulio con su fecha, y entonces se construye.
   - Consecuencia: como el reto nuevo sí sale en `pronos_pantalla`, la app tiene que conocerlo
     **antes** de que exista la fila. Orden: OTA que ignora tipos desconocidos y trae los
     textos (en `preview` y `production`), y después la migración 048.
+- **Paso 2 · la pieza.** Artefacto `42-retos-uep.html`, presentado el 7 de diciembre de 2026.
+  **Decidido por Braulio el 7 de diciembre de 2026:**
+  1. **Variante B · En el partido**: en Último en pie, cada visitante elegible lleva su «+15» y
+     un tinte lima (desaparecen si eliges a un local); en Pronos, la lista de retos se parte en
+     «Quiniela» y «Último en pie», y «De visita» enseña la prenda de tu equipo.
+  2. **15 Chispas.**
+  3. **Elegir a un local lo pierde cuando empieza tu partido**, no al cerrar la jornada.

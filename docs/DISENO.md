@@ -32,7 +32,7 @@ escribe suelto en un componente.
 | `fondo` | `#FFFFFF` | El fondo, siempre blanco |
 | `azul` | `#1F86EA` | La pestaña seleccionada. Las vidas compradas |
 | `hielo` | `#5CB0FF` | El inicio del aro de avance; la luz del fondo |
-| `lima` | `#D8FF5E` | Lo tuyo y lo que corre: «Tú» en vivo, la cuenta atrás, «Cierra en», la jornada elegida, la barra de Pronos |
+| `lima` | `#D8FF5E` | Lo tuyo y lo que corre: «Tú» en vivo, la cuenta atrás, «Cierra en», la jornada elegida, la barra de Pronos. `limaVelo` (al 32 %): el tinte de los visitantes que pagan «De visita» en Último en pie (7 dic 2026) |
 | `limaTinta` | `#24330A` | Texto sobre lima |
 | `rojo` · `rojoTinta` | `#E5484D` · `#B42318` | Las vidas de Último en pie, lo perdido, lo destructivo |
 | `verde` | `#18A058` | Lo logrado, «va ganando» |

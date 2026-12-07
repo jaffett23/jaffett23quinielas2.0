@@ -72,6 +72,35 @@ export function useElegir(clave: string) {
     onSettled: () => {
       void consultas.invalidateQueries({ queryKey: llave });
       void consultas.invalidateQueries({ queryKey: ["home"] });
+      void consultas.invalidateQueries({ queryKey: ["reto-uep"] });
+    },
+  });
+}
+
+/**
+ * «De visita», el reto de Último en pie (048, `reto_uep`): elige a un visitante y sobrevive.
+ * Lo leen la pestaña de Pronos (con su jornada) y Último en pie (con la suya). null cuando no
+ * aplica, y también si la base todavía no tiene la función: la app no se cae por eso.
+ */
+export type RetoUep = {
+  tipo: "de_visita"; monedas: number; estado: "abierto" | "logrado" | "perdido";
+  liga: string; liga_nombre: string; jornada: { id: number; numero: number; nombre: string };
+  eleccion: {
+    equipo_id: number; partido_id: number; nombre: string; abrev: string; c1: string | null; c2: string | null; patron: string | null;
+    de_visita: boolean; estatus: string; minuto: string | null; inicia_en: string; mios: number | null; suyos: number | null;
+  } | null;
+};
+
+export function useRetoUep(liga: string | null | undefined, jornada: number | null | undefined) {
+  return useQuery({
+    queryKey: ["reto-uep", liga, jornada ?? null],
+    enabled: !!liga,
+    retry: false,
+    refetchInterval: (q) => ((q.state.data as RetoUep | null | undefined)?.eleccion?.estatus === "en_curso" ? 30_000 : 60_000),
+    queryFn: async (): Promise<RetoUep | null> => {
+      const { data, error } = await supabase.rpc("reto_uep", { p_liga: liga, p_jornada: jornada ?? null });
+      if (error) return null;
+      return (data as RetoUep | null) ?? null;
     },
   });
 }

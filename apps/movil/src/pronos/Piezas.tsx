@@ -5,10 +5,11 @@
  *                   arriba, con la hora o el minuto. Lo de Pronos se abre cuando el
  *                   partido empieza: antes, candado.
  *   RejillaPartidos → las tarjetas de dos en dos, para que los retos queden cerca.
- *   Retos         → los cuatro retos con su avance y sus Chispas.
+ *   Retos         → los retos de quiniela con su avance y sus Chispas, y «De visita»
+ *                   (Último en pie) en su propio grupo, con la prenda de tu equipo.
  *   Resumen       → lo que Pronos escribe al cerrar la jornada.
  */
-import { calificar, dueloDe, seLoLleva } from "@jaffett23/reglas";
+import { calificar, dueloDe, marchaDeVisita, seLoLleva } from "@jaffett23/reglas";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Svg, { Path, Rect } from "react-native-svg";
 import { EnVivo } from "@/liga/EnVivo";
@@ -19,6 +20,7 @@ import { t } from "@/textos";
 import { Blobatar } from "@/ui/Blobatar";
 import { Prenda } from "@/ui/Prenda";
 import { Vidrio } from "@/ui/Vidrio";
+import type { RetoUep } from "@/uep/datos";
 import type { PartidoPronos, Pronos, Reto } from "./datos";
 
 const NOCHE = "#14122B";
@@ -172,38 +174,106 @@ export function CintaJornada({ d }: { d: Pronos }) {
   );
 }
 
-export function Retos({ retos }: { retos: Reto[] }) {
-  if (!retos.length) return null;
+type EstadoReto = "abierto" | "logrado" | "perdido";
+
+/** La Chispa con el monto; al cerrarse, «Cobrado» o «No logrado». */
+function Premio({ monedas, estado }: { monedas: number; estado: EstadoReto }) {
+  return (
+    <View style={[e.premio, estado === "logrado" && e.premioCobrado]}>
+      <Chispa tono={estado === "logrado" ? "#fff" : color.limaTinta} />
+      <Text style={[e.premioTexto, estado === "logrado" && { color: "#fff" }]}>{monedas}</Text>
+      {estado !== "abierto" ? <Text style={[e.premioEstado, estado === "logrado" && { color: "#fff" }]}>{estado === "logrado" ? t.pronos.cobrado : t.pronos.perdido}</Text> : null}
+    </View>
+  );
+}
+
+function Corazon({ tamano = 12 }: { tamano?: number }) {
+  return (
+    <Svg width={tamano} height={tamano} viewBox="0 0 16 16">
+      <Path d="M8 14.2 2.4 8.7A3.4 3.4 0 0 1 8 4a3.4 3.4 0 0 1 5.6 4.7Z" fill={color.rojo} />
+    </Svg>
+  );
+}
+
+/**
+ * Los retos de la jornada (variante B del artefacto 42, 7 dic 2026): los de quiniela en su
+ * lista y, si la liga tiene Último en pie en esta jornada, «De visita» en un grupo aparte, con
+ * la prenda de tu equipo. Un tipo que la app no conoce no se enseña.
+ */
+export function Retos({ retos, uep, deporte, alAbrirUep }: { retos: Reto[]; uep?: RetoUep | null; deporte: string; alAbrirUep?: (liga: string) => void }) {
+  const conocidos = retos.filter((r) => r.tipo in t.pronos.reto);
+  if (!conocidos.length && !uep) return null;
   return (
     <View style={e.grupo} testID="pronos-retos">
-      <Text style={e.rotulo}>{t.pronos.retos}</Text>
-      <Vidrio style={e.lista}>
-        {retos.map((r, i) => {
-          const texto = t.pronos.reto[r.tipo];
-          const conBarra = r.estado === "abierto" && r.avance != null && r.meta != null && r.meta > 0 && r.tipo !== "ganale";
-          return (
-            <View key={r.tipo} style={[e.reto, i > 0 && e.linea, r.estado === "perdido" && { opacity: 0.55 }]} testID={`reto-${r.tipo}`}>
-              <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
-                <Text style={[e.retoTitulo, r.estado === "perdido" && e.tachado]}>{texto.titulo}</Text>
-                <Text style={e.tenue}>{texto.nota}</Text>
-                {conBarra ? (
-                  <View style={e.avance}>
-                    <View style={e.barra}><View style={[e.barraLlena, { width: `${Math.min(100, (r.avance! / r.meta!) * 100)}%` }]} /></View>
-                    <Text style={e.avanceTexto}>{Math.min(r.avance!, r.meta!)}/{r.meta}</Text>
+      {conocidos.length ? (
+        <>
+          <Text style={e.rotulo}>{uep ? t.pronos.quiniela : t.pronos.retos}</Text>
+          <Vidrio style={e.lista}>
+            {conocidos.map((r, i) => {
+              const texto = t.pronos.reto[r.tipo];
+              const conBarra = r.estado === "abierto" && r.avance != null && r.meta != null && r.meta > 0 && r.tipo !== "ganale";
+              return (
+                <View key={r.tipo} style={[e.reto, i > 0 && e.linea, r.estado === "perdido" && { opacity: 0.55 }]} testID={`reto-${r.tipo}`}>
+                  <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
+                    <Text style={[e.retoTitulo, r.estado === "perdido" && e.tachado]}>{texto.titulo}</Text>
+                    <Text style={e.tenue}>{texto.nota}</Text>
+                    {conBarra ? (
+                      <View style={e.avance}>
+                        <View style={e.barra}><View style={[e.barraLlena, { width: `${Math.min(100, (r.avance! / r.meta!) * 100)}%` }]} /></View>
+                        <Text style={e.avanceTexto}>{Math.min(r.avance!, r.meta!)}/{r.meta}</Text>
+                      </View>
+                    ) : r.estado === "abierto" && r.tipo === "ganale" && r.avance != null && r.meta != null
+                      ? <Text style={e.avanceTexto}>{t.pronos.vas} {r.avance} · Pronos {t.pronos.va} {r.meta}</Text> : null}
                   </View>
-                ) : r.estado === "abierto" && r.tipo === "ganale" && r.avance != null && r.meta != null
-                  ? <Text style={e.avanceTexto}>{t.pronos.vas} {r.avance} · Pronos {t.pronos.va} {r.meta}</Text> : null}
-              </View>
-              <View style={[e.premio, r.estado === "logrado" && e.premioCobrado]}>
-                <Chispa tono={r.estado === "logrado" ? "#fff" : color.limaTinta} />
-                <Text style={[e.premioTexto, r.estado === "logrado" && { color: "#fff" }]}>{r.monedas}</Text>
-                {r.estado !== "abierto" ? <Text style={[e.premioEstado, r.estado === "logrado" && { color: "#fff" }]}>{r.estado === "logrado" ? t.pronos.cobrado : t.pronos.perdido}</Text> : null}
-              </View>
-            </View>
-          );
-        })}
-      </Vidrio>
+                  <Premio monedas={r.monedas} estado={r.estado} />
+                </View>
+              );
+            })}
+          </Vidrio>
+        </>
+      ) : null}
+      {uep ? (
+        <>
+          <View style={e.grupoUep}>
+            <Corazon />
+            <Text style={[e.rotulo, { paddingHorizontal: 0 }]}>{t.pronos.ultimoEnPie}</Text>
+            <Text style={e.grupoNota} numberOfLines={1}>{uep.liga_nombre} · {uep.jornada.nombre}</Text>
+          </View>
+          <Vidrio style={e.lista}>
+            <FilaDeVisita r={uep} deporte={deporte} alTocar={alAbrirUep ? () => alAbrirUep(uep.liga) : undefined} />
+          </Vidrio>
+        </>
+      ) : null}
     </View>
+  );
+}
+
+/** «De visita»: tu equipo (o el hueco), cómo va y las Chispas. Tocarla abre la liga en Último en pie. */
+function FilaDeVisita({ r, deporte, alTocar }: { r: RetoUep; deporte: string; alTocar?: () => void }) {
+  const el = r.eleccion;
+  const marcha = el?.de_visita && el.estatus === "en_curso" && r.estado === "abierto" ? marchaDeVisita(el.mios, el.suyos) : null;
+  // El marcador va local–visitante, como en todas partes.
+  const marcador = el && el.mios != null && el.suyos != null ? (el.de_visita ? `${el.suyos}–${el.mios}` : `${el.mios}–${el.suyos}`) : "";
+  const v = t.pronos.visita;
+  const nota = !el ? (r.estado === "perdido" ? v.sinElegir : t.pronos.reto.de_visita.nota)
+    : !el.de_visita ? `${el.nombre} ${v.enCasa}`
+    : el.estatus === "en_curso" ? `${el.nombre}, ${v.deVisita} · ${el.minuto ? `${el.minuto}′ ` : ""}${marcador}`
+    : el.estatus === "final" && marcador ? `${el.nombre} ${r.estado === "logrado" ? v.gano : el.mios! < el.suyos! ? v.perdio : v.empato} ${marcador}`
+    : `${el.nombre}, ${v.deVisita}`;
+  const tono = marcha === "gana" ? color.verde : marcha === "empata" ? color.ambarTinta : color.rojoTinta;
+  return (
+    <Pressable onPress={alTocar} disabled={!alTocar} accessibilityRole="link" accessibilityLabel={`${t.pronos.reto.de_visita.titulo}. ${nota}`}
+      style={({ pressed }) => [e.reto, r.estado === "perdido" && { opacity: 0.55 }, pressed && { opacity: 0.7 }]} testID="reto-de_visita">
+      {el ? <Prenda deporte={deporte} c1={el.c1} c2={el.c2} patron={el.patron} tamano={26} /> : <View style={e.hueco} />}
+      <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
+        <Text style={[e.retoTitulo, r.estado === "perdido" && e.tachado]}>{t.pronos.reto.de_visita.titulo}</Text>
+        <Text style={e.tenue}>{nota}</Text>
+        {marcha ? (
+          <View style={e.marcha}><View style={[e.marchaPunto, { backgroundColor: tono }]} /><Text style={[e.marchaTexto, { color: tono }]}>{v[marcha]}</Text></View>
+        ) : null}
+      </View>
+      <Premio monedas={r.monedas} estado={r.estado} />
+    </Pressable>
   );
 }
 
@@ -269,6 +339,12 @@ const e = StyleSheet.create({
   barra: { flex: 1, height: 6, borderRadius: 3, backgroundColor: color.velo, overflow: "hidden" },
   barraLlena: { height: 6, borderRadius: 3, backgroundColor: color.limaTinta },
   avanceTexto: { fontFamily: fuente.textoNegro, fontSize: 11, color: color.tinta2, fontVariant: ["tabular-nums"] },
+  grupoUep: { flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 6, marginTop: 4 },
+  grupoNota: { marginLeft: "auto", fontFamily: fuente.textoFuerte, fontSize: 11, color: color.tinta3, flexShrink: 1 },
+  hueco: { width: 26, height: 26, borderRadius: 8, borderWidth: 1.5, borderStyle: "dashed", borderColor: color.tinta3 },
+  marcha: { flexDirection: "row", alignItems: "center", gap: 5 },
+  marchaPunto: { width: 7, height: 7, borderRadius: 4 },
+  marchaTexto: { fontFamily: fuente.textoNegro, fontSize: 11 },
   premio: { minWidth: 62, alignItems: "center", gap: 1, paddingVertical: 7, paddingHorizontal: 8, borderRadius: 14, backgroundColor: color.lima },
   premioCobrado: { backgroundColor: color.verde },
   premioTexto: { fontFamily: fuente.titulo, fontSize: 16, color: color.limaTinta, fontVariant: ["tabular-nums"] },
