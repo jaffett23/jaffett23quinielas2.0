@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coin · tres variantes</title>
+<meta name="claude:search" content="Propuesta de diseño con tres variantes para la moneda de pago de una app de quinielas: el icono de la moneda, el corazón extra de un juego de supervivencia, la tienda de accesorios del avatar y la hoja de compra. Teléfonos simulados lado a lado con conmutadores de estado.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 44. Coin, el corazón extra y los accesorios de pago.
+   Paso 1 cerrado el 7 de diciembre de 2026 (43-coin-paso-1.md): Coin es una moneda con libro
+   propio; el corazón lo compra cualquiera, también con cero vidas y siendo espectador, dos por
+   temporada, nunca mientras se juega tu partido. Aquí: tres variantes de cada pieza clave.
+   Los valores salen de apps/movil/src/tema.ts; «oro» es nuevo y se propone aquí. */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78;
+  --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --fondo: #FFFFFF; --azul: #1F86EA; --azul-velo: rgba(31,134,234,.12); --hielo: #5CB0FF;
+  --lima: #D8FF5E; --lima-tinta: #24330A;
+  --rojo: #E5484D; --rojo-tinta: #B42318; --verde: #18A058; --ambar: #F5A524; --ambar-tinta: #B87400;
+  --oro: #F2B01E; --oro-claro: #FFD66B; --oro-hondo: #D98A00; --oro-tinta: #6E4A00; --oro-velo: rgba(242,176,30,.16);
+  --linea: rgba(20, 10, 40, .10); --velo: rgba(20, 10, 40, .07);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vidrio: linear-gradient(140deg, rgba(255,255,255,.86), rgba(255,255,255,.56));
+  --vidrio-sombra: 0 10px 30px -14px rgba(40,20,70,.22), 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 .5px rgba(20,10,40,.07);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--fondo); }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+code { font-size: .9em; background: var(--velo); padding: 1px 5px; border-radius: 6px; }
+svg { display: block; }
+.pagina { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.etapa { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 10px; font-weight: 600; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+h1 b { color: var(--oro-hondo); }
+.entrada { color: var(--tinta-2); max-width: 72ch; margin: 0 0 10px; }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.indice a { display: inline-block; padding: 7px 14px; border-radius: 99px; background: var(--velo); color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+.indice a:hover { background: var(--oro-velo); color: var(--oro-tinta); }
+.supuestos { margin: 22px 0 0; padding: 14px 16px; border-radius: 18px; background: var(--velo); font-size: 13.5px; color: var(--tinta-2); max-width: 80ch; }
+.supuestos b { color: var(--tinta); }
+
+.seccion { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--linea); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -.025em; line-height: 1.05; margin: 0 0 8px; text-wrap: balance; }
+.seccion > p { color: var(--tinta-2); max-width: 74ch; margin: 0 0 22px; }
+
+.estados { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; padding: 10px 0; margin: 0 0 22px; background: color-mix(in srgb, var(--fondo) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: grid; gap: 8px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--fondo); }
+.conmutador { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--velo); max-width: 100%; overflow-x: auto; scrollbar-width: none; justify-self: start; }
+.conmutador::-webkit-scrollbar { display: none; }
+.conmutador button { border: 0; background: none; padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--tinta-2); white-space: nowrap; transition: background .2s, color .2s, box-shadow .2s; }
+.conmutador button[aria-pressed="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+.conmutador.momento button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+.leyenda-estado { margin: 0; font-size: 13.5px; color: var(--tinta-2); max-width: 90ch; min-height: 1.5em; }
+
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 1060px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+.var { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.var-cab { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 20px; letter-spacing: -.015em; margin: 0; }
+.recomendada { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); align-self: center; }
+.var-idea { margin: 2px 0 0; color: var(--tinta-2); font-size: 14px; min-height: 7.5em; }
+@media (max-width: 1060px) { .var-idea { min-height: 0; } }
+.notas { margin: 0 auto; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--tinta-2); max-width: 350px; width: 100%; }
+.notas li { position: relative; padding-left: 22px; }
+.notas li::before { content: "+"; position: absolute; left: 2px; top: 0; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo); }
+
+/* ── La moneda, sección 1 ─────────────────────────────────────────────────── */
+.muestra { border-radius: 28px; padding: 22px 18px; background: var(--vidrio); box-shadow: var(--vidrio-sombra); display: grid; gap: 18px; position: relative; overflow: hidden; isolation: isolate; }
+.muestra::before { content: ""; position: absolute; z-index: -1; width: 220px; height: 220px; border-radius: 50%; filter: blur(50px); right: -80px; top: -60px; background: rgba(242,176,30,.25); }
+.tamanos { display: flex; align-items: end; justify-content: center; gap: 22px; }
+.tamanos figure { margin: 0; display: grid; justify-items: center; gap: 6px; font-size: 11px; color: var(--tinta-3); font-weight: 600; }
+.pildoras { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.fila-muestra { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.rotulo-muestra { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta-3); text-align: center; margin: 0 0 -8px; }
+
+/* ── Piezas de la app ─────────────────────────────────────────────────────── */
+.saldo { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px 0 9px; border-radius: 99px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+.saldo b { font-family: var(--titulo); font-weight: 800; font-size: 15px; letter-spacing: -.02em; }
+.saldo small { font-weight: 600; font-size: 11.5px; opacity: .8; }
+.saldo.chispas { background: var(--lima); color: var(--lima-tinta); }
+.saldo.coin { background: linear-gradient(135deg, #FFE59A, var(--oro)); color: var(--oro-tinta); }
+.saldo.coin.vacio { background: var(--oro-velo); }
+.saldo .mas { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: rgba(110,74,0,.16); font-size: 14px; line-height: 1; margin-left: 2px; font-weight: 700; }
+
+.boton { height: 44px; border: 0; border-radius: 14px; padding: 0 16px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
+.boton.oscuro { background: var(--tinta); color: #fff; }
+.boton.oro { background: linear-gradient(180deg, #FFDA73, var(--oro)); color: var(--oro-tinta); box-shadow: 0 6px 16px -8px rgba(217,138,0,.8), inset 0 1px 0 rgba(255,255,255,.6); }
+.boton.azul { background: var(--azul); color: #fff; box-shadow: 0 8px 18px -8px rgba(31,134,234,.8); }
+.boton.claro { background: var(--velo); color: var(--tinta); }
+.boton.texto { background: none; color: var(--tinta-2); height: 36px; }
+.boton.ancho { width: 100%; }
+.boton.chico { height: 34px; border-radius: 12px; padding: 0 12px; font-size: 13px; }
+.boton b { font-family: var(--titulo); font-weight: 800; letter-spacing: -.02em; font-size: 15px; }
+
+/* ── El teléfono ─────────────────────────────────────────────────────────── */
+.tel { position: relative; width: 100%; max-width: 350px; height: 740px; margin: 0 auto; border-radius: 46px; background: #fff; border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30,10,40,.28); overflow: hidden; isolation: isolate; display: flex; flex-direction: column; font-size: 13px; line-height: 1.3; }
+.tel::before, .tel::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(50px); pointer-events: none; }
+.tel::before { width: 240px; height: 240px; left: -90px; top: -20px; background: rgba(239,48,147,.20); }
+.tel::after { width: 270px; height: 270px; right: -110px; top: 40px; background: rgba(92,176,255,.28); }
+.reloj { flex: none; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 6px 28px 0; font-weight: 700; font-size: 13px; }
+.reloj i { width: 22px; height: 11px; border-radius: 3px; border: 1.5px solid var(--tinta); position: relative; }
+.reloj i::after { content: ""; position: absolute; inset: 1.5px 5px 1.5px 1.5px; background: var(--tinta); border-radius: 1px; }
+.cuerpo { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 12px 110px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none; overscroll-behavior: contain; }
+.cuerpo::-webkit-scrollbar { display: none; }
+.cuerpo > * { flex: none; }
+.vidrio { background: var(--vidrio); box-shadow: var(--vidrio-sombra); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+
+.barra { position: absolute; left: 10px; right: 10px; bottom: 12px; height: 66px; border-radius: 30px; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; z-index: 3; }
+.barra span { display: grid; justify-items: center; gap: 3px; font-size: 9.5px; font-weight: 600; color: var(--tinta-2); }
+.barra span b { width: 20px; height: 18px; border-radius: 6px; background: var(--velo); }
+.barra span.on { color: var(--azul); }
+.barra span.on b { background: color-mix(in srgb, var(--azul) 22%, white); }
+.barra .sello { width: 50px; height: 50px; border-radius: 50%; background: var(--magenta); color: #fff; font-family: var(--titulo); font-weight: 800; font-size: 22px; display: grid; place-items: center; margin: -26px auto 0; box-shadow: 0 8px 20px -6px rgba(239,48,147,.7); letter-spacing: -.04em; }
+
+/* La hoja flotante */
+.velo-hoja { position: absolute; inset: 0; z-index: 6; background: rgba(12,11,18,.28); }
+.hoja { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 7; border-radius: 30px; padding: 10px 18px 18px; background: rgba(255,255,255,.94); box-shadow: 0 -10px 40px -10px rgba(30,10,50,.35); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); display: grid; gap: 12px; animation: sube .42s cubic-bezier(.2,1.2,.4,1); }
+.hoja::before { content: ""; width: 36px; height: 5px; border-radius: 3px; background: rgba(20,10,40,.16); justify-self: center; }
+@keyframes sube { from { transform: translateY(40px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hoja, .pop, .late { animation: none !important; } }
+.hoja-cab { display: flex; align-items: center; gap: 12px; }
+.hoja-titulo { font-family: var(--titulo); font-weight: 800; font-size: 21px; letter-spacing: -.025em; margin: 0; line-height: 1.1; }
+.hoja-sub { margin: 2px 0 0; color: var(--tinta-2); font-size: 12.5px; }
+.sistema { border-radius: 22px; background: #F2F1F5; border: 1px dashed #C9C5D0; padding: 16px; display: grid; gap: 8px; justify-items: center; text-align: center; color: var(--tinta-3); font-size: 11.5px; font-weight: 600; }
+.sistema strong { color: var(--tinta-2); font-size: 13px; }
+.sistema .huella { width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--tinta-3); }
+
+/* Último en pie */
+.cabeza { border-radius: 24px; padding: 14px 16px 12px; display: grid; gap: 5px; position: relative; }
+.cabeza-fila { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cabeza .liga { font-family: var(--titulo); font-weight: 800; font-size: 20px; letter-spacing: -.025em; margin: 0; }
+.cabeza .sub { color: var(--tinta-2); font-size: 11.5px; }
+.cabeza .sub b { color: var(--tinta); }
+.equis { position: absolute; top: -6px; right: -4px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: var(--tinta-2); font-size: 12px; background: var(--velo); }
+.corazones { display: flex; gap: 2px; align-items: center; }
+.hueco { display: inline-flex; align-items: center; gap: 1px; height: 22px; padding: 0 7px 0 5px; margin-left: 4px; border-radius: 99px; background: var(--azul-velo); color: var(--azul); font-weight: 800; font-size: 13px; line-height: 1; position: relative; cursor: pointer; }
+.hueco::after { content: ""; position: absolute; inset: 0; border-radius: 99px; box-shadow: 0 0 0 0 rgba(31,134,234,.45); animation: late 2.4s ease-out infinite; }
+@keyframes late { 0% { box-shadow: 0 0 0 0 rgba(31,134,234,.45); } 70%, 100% { box-shadow: 0 0 0 7px rgba(31,134,234,0); } }
+.caja { border-radius: 22px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; }
+.caja .t { font-weight: 700; font-size: 14px; margin: 0; }
+.caja .d { color: var(--tinta-2); font-size: 12px; margin: 2px 0 0; }
+.caja.fuera { box-shadow: inset 0 0 0 1.5px rgba(229,72,77,.35), var(--vidrio-sombra); }
+.caja.riesgo { box-shadow: inset 0 0 0 1.5px rgba(245,165,36,.55), var(--vidrio-sombra); }
+.caja.espectador { background: var(--velo); box-shadow: none; }
+.segmento { display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px; border-radius: 99px; background: var(--velo); }
+.segmento.dos { grid-template-columns: repeat(2, 1fr); }
+.segmento.cuatro { grid-template-columns: repeat(4, 1fr); }
+.segmento span { display: inline-flex; align-items: center; justify-content: center; gap: 4px; text-align: center; padding: 7px 0; border-radius: 99px; font-weight: 700; font-size: 12px; color: var(--tinta-2); }
+.segmento span.on { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+.partido { border-radius: 22px; padding: 10px 12px; display: grid; gap: 8px; }
+.partido .hora { font-size: 10.5px; color: var(--tinta-3); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.equipo { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 14px; }
+.equipo .nom { flex: 1; font-weight: 600; }
+.equipo.elegido { background: var(--tinta); color: #fff; }
+.equipo .pildora { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: var(--velo); color: var(--tinta-2); }
+.equipo.elegido .pildora { background: rgba(255,255,255,.18); color: #fff; }
+.en-juego { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; color: var(--verde); }
+.en-juego::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+.tarjeta-corazon { border-radius: 22px; padding: 12px 12px 12px 14px; display: flex; align-items: center; gap: 12px; box-shadow: inset 0 0 0 1.5px rgba(31,134,234,.28), var(--vidrio-sombra); }
+.tarjeta-corazon .t { font-weight: 700; font-size: 14px; margin: 0; }
+.tarjeta-corazon .d { color: var(--tinta-2); font-size: 11.5px; margin: 1px 0 0; }
+.tarjeta-corazon .cuerpo-t { flex: 1; min-width: 0; }
+.tarjeta-corazon.heroe { flex-direction: column; align-items: stretch; text-align: center; padding: 18px; gap: 10px; background: linear-gradient(170deg, rgba(31,134,234,.10), rgba(255,255,255,.7)); }
+.tarjeta-corazon.heroe .t { font-family: var(--titulo); font-weight: 800; font-size: 19px; letter-spacing: -.02em; }
+.ranuras-vida { display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; }
+.ranura-vida { width: 44px; display: grid; justify-items: center; gap: 4px; font-size: 10px; font-weight: 700; color: var(--tinta-3); }
+.cajita-azul { width: 100%; display: grid; gap: 8px; }
+.compra-slot { border-radius: 18px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; background: var(--azul-velo); }
+.compra-slot.hecha { background: var(--velo); }
+.compra-slot .t { font-weight: 700; font-size: 13px; flex: 1; margin: 0; }
+.candado { font-size: 11.5px; font-weight: 700; color: var(--tinta-2); display: inline-flex; gap: 5px; align-items: center; }
+
+/* Yo y la tienda */
+.yo-cab { display: flex; gap: 12px; align-items: center; padding: 4px 4px 2px; }
+.yo-cab .usuario { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.025em; margin: 0; }
+.yo-cab .saldos { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+.ranura-t { font-weight: 800; font-size: 12.5px; padding: 0 6px; margin: 2px 0 -2px; display: flex; justify-content: space-between; align-items: baseline; }
+.ranura-t small { font-weight: 600; color: var(--tinta-3); font-size: 11px; }
+.rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pieza { border-radius: 22px; padding: 10px 10px 12px; display: grid; justify-items: center; gap: 4px; text-align: center; position: relative; }
+.pieza .rareza { font-size: 9.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); }
+.pieza .nombre { font-family: var(--titulo); font-weight: 700; font-size: 15px; letter-spacing: -.015em; margin: 0 0 4px; }
+.pieza.de-coin { box-shadow: inset 0 0 0 1.5px rgba(242,176,30,.7), var(--vidrio-sombra); background: linear-gradient(170deg, rgba(255,226,140,.30), rgba(255,255,255,.7)); }
+.pieza.de-coin .rareza { color: var(--oro-tinta); }
+.pieza.puesta { box-shadow: inset 0 0 0 2px var(--tinta), var(--vidrio-sombra); }
+.pieza .boton { width: 100%; }
+.falta { width: 100%; border-radius: 14px; background: var(--velo); padding: 6px 8px; display: grid; justify-items: center; gap: 0; }
+.falta b { font-size: 12.5px; }
+.falta small { color: var(--tinta-2); font-size: 11px; display: inline-flex; align-items: center; gap: 3px; }
+.vitrina { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 2px 12px 6px; }
+.vitrina::-webkit-scrollbar { display: none; }
+.vitrina .pieza { flex: none; width: 150px; }
+.vitrina-cab { display: flex; align-items: center; gap: 8px; padding: 0 6px; }
+.vitrina-cab b { font-family: var(--titulo); font-weight: 800; font-size: 17px; letter-spacing: -.02em; color: var(--oro-tinta); }
+.pieza-larga { border-radius: 24px; padding: 12px; display: flex; gap: 12px; align-items: center; text-align: left; }
+.pieza-larga .info { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.pieza-larga .nombre { font-family: var(--titulo); font-weight: 700; font-size: 16px; letter-spacing: -.015em; margin: 0; }
+.saldo-grande { border-radius: 24px; padding: 16px; display: flex; align-items: center; gap: 12px; background: linear-gradient(150deg, #FFF3CC, #FFE08A 60%, #F7C548); box-shadow: 0 14px 30px -16px rgba(217,138,0,.7), inset 0 1px 0 rgba(255,255,255,.8); color: var(--oro-tinta); }
+.saldo-grande .cifra { font-family: var(--titulo); font-weight: 800; font-size: 34px; letter-spacing: -.04em; line-height: 1; }
+.saldo-grande .rot { font-size: 12px; font-weight: 700; opacity: .8; }
+
+/* Paquetes y libro */
+.paquetes { display: grid; gap: 8px; }
+.paquete { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px var(--linea); border: 0; text-align: left; width: 100%; }
+.paquete .cant { font-family: var(--titulo); font-weight: 800; font-size: 18px; letter-spacing: -.02em; flex: 1; display: flex; align-items: center; gap: 6px; }
+.paquete .precio { font-weight: 700; font-size: 13.5px; padding: 6px 10px; border-radius: 10px; background: var(--velo); }
+.paquete.alcanza { box-shadow: 0 0 0 2px var(--oro), 0 8px 20px -12px rgba(217,138,0,.8); }
+.paquete.alcanza .precio { background: var(--tinta); color: #fff; }
+.paquetes-fila { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.paquete-col { border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px var(--linea); padding: 12px 6px 8px; display: grid; justify-items: center; gap: 4px; border: 0; }
+.paquete-col .cant { font-family: var(--titulo); font-weight: 800; font-size: 17px; letter-spacing: -.02em; }
+.paquete-col .precio { font-weight: 700; font-size: 12px; padding: 5px 8px; border-radius: 9px; background: var(--velo); width: 100%; text-align: center; }
+.paquete-col.alcanza { box-shadow: 0 0 0 2px var(--oro); }
+.paquete-col.alcanza .precio { background: var(--tinta); color: #fff; }
+.libro { display: grid; gap: 0; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px var(--linea); overflow: hidden; }
+.libro div { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; font-size: 12.5px; border-top: 1px solid var(--linea); gap: 8px; }
+.libro div:first-child { border-top: 0; }
+.libro .m { font-family: var(--titulo); font-weight: 800; letter-spacing: -.02em; }
+.libro .m.mas { color: var(--verde); }
+.libro small { color: var(--tinta-3); font-size: 11px; display: block; }
+
+.listo { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 8px 0 2px; }
+.pop { animation: pop .6s cubic-bezier(.2,1.6,.4,1); }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } }
+.listo .t { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.025em; margin: 0; }
+.listo .d { color: var(--tinta-2); font-size: 12.5px; margin: 0; }
+.estado-pago { border-radius: 18px; padding: 12px; display: flex; gap: 10px; align-items: center; font-size: 12.5px; }
+.estado-pago.pend { background: rgba(245,165,36,.14); color: var(--ambar-tinta); }
+.estado-pago.mal { background: rgba(229,72,77,.10); color: var(--rojo-tinta); }
+.estado-pago b { display: block; font-size: 13.5px; color: var(--tinta); }
+.girando { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--oro-velo); border-top-color: var(--oro-hondo); animation: gira 0.9s linear infinite; flex: none; }
+@keyframes gira { to { transform: rotate(1turn); } }
+
+/* Tablas de decisión */
+.tabla-dec { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
+.tabla-dec th, .tabla-dec td { text-align: left; padding: 10px 10px; border-top: 1px solid var(--linea); vertical-align: top; }
+.tabla-dec th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-3); border-top: 0; }
+.tabla-envoltura { overflow-x: auto; }
+.preguntas { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; counter-reset: p; max-width: 80ch; }
+.preguntas li { counter-increment: p; position: relative; padding: 12px 14px 12px 46px; border-radius: 18px; background: var(--velo); font-size: 14px; }
+.preguntas li::before { content: counter(p); position: absolute; left: 14px; top: 11px; width: 22px; height: 22px; border-radius: 50%; background: var(--tinta); color: #fff; font-weight: 700; font-size: 12px; display: grid; place-items: center; }
+.preguntas b { color: var(--tinta); }
+.pie { margin-top: 60px; color: var(--tinta-3); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<main class="pagina">
+  <p class="etapa">Etapa 6 · 44 · paso 2</p>
+  <h1>Coin, <b>la moneda de pago</b>: tres variantes de cada pieza</h1>
+  <p class="entrada">Cuatro piezas, cada una con tres variantes: el icono de la moneda, el corazón extra dentro de Último en pie, la tienda con los accesorios de Coin y la hoja de compra. Elige una por pieza, o mézclalas. Los conmutadores cambian el estado de los tres teléfonos a la vez.</p>
+  <ul class="indice">
+    <li><a href="#moneda">1 · La moneda</a></li>
+    <li><a href="#corazon">2 · El corazón</a></li>
+    <li><a href="#tienda">3 · La tienda</a></li>
+    <li><a href="#compra">4 · La compra</a></li>
+    <li><a href="#decidir">Por decidir</a></li>
+  </ul>
+  <div class="supuestos">
+    <b>Cifras de ejemplo, no decididas:</b> el corazón a 100 Coin y tres paquetes, de 100, 250 y 600 Coin, a $29, $69 y $149. En la app, el precio en pesos nunca se escribe a mano: es el que devuelve la tienda. <b>Lo decidido:</b> dos corazones por temporada, de uno en uno; los compra cualquiera, también con cero vidas y siendo espectador; nunca mientras se juega tu partido. Las 42 piezas de hoy siguen en Chispas.
+  </div>
+
+  <!-- ── 1 · La moneda ──────────────────────────────────────────────────── -->
+  <section class="seccion" id="moneda">
+    <h2>1 · La moneda</h2>
+    <p>Coin pide un color que hoy no existe. Propongo <code>oro</code> (<code>#F2B01E</code>, con <code>oroTinta #6E4A00</code> para el texto encima). El ámbar no sirve porque ya significa «en duda». El icono que elijas aquí se usa en los teléfonos de las secciones 2 a 4.</p>
+    <div class="estados">
+      <div class="conmutador momento" role="group" aria-label="Icono en los teléfonos" data-grupo="icono">
+        <button data-v="A">Usar la A en los teléfonos</button><button data-v="B" aria-pressed="true">Usar la B</button><button data-v="C">Usar la C</button>
+      </div>
+    </div>
+    <div class="tres" id="tres-moneda"></div>
+  </section>
+
+  <!-- ── 2 · El corazón ─────────────────────────────────────────────────── -->
+  <section class="seccion" id="corazon">
+    <h2>2 · El corazón extra en Último en pie</h2>
+    <p>Dónde aparece y cómo se pide, en seis situaciones. El corazón comprado se pinta azul después de los rojos, como ya lo hace la app. Al tocar se abre la misma confirmación; aquí la ves en «Al tocar». Si no te alcanza, sigue la sección 4.</p>
+    <div class="estados">
+      <div class="conmutador" role="group" aria-label="Situación" data-grupo="corazon">
+        <button data-v="vivo" aria-pressed="true">Con vidas</button><button data-v="una">Una vida</button><button data-v="fuera">Fuera</button><button data-v="espectador">Espectador</button><button data-v="juego">Tu partido en juego</button><button data-v="tope">Ya compró dos</button>
+      </div>
+      <div class="conmutador momento" role="group" aria-label="Momento" data-grupo="corazonMomento">
+        <button data-v="pantalla" aria-pressed="true">Pantalla</button><button data-v="toque">Al tocar</button>
+      </div>
+      <p class="leyenda-estado" id="leyenda-corazon"></p>
+    </div>
+    <div class="tres" id="tres-corazon"></div>
+  </section>
+
+  <!-- ── 3 · La tienda ──────────────────────────────────────────────────── -->
+  <section class="seccion" id="tienda">
+    <h2>3 · El saldo y los accesorios de Coin</h2>
+    <p>En Yo › Tienda. Las piezas de Coin son nuevas y se elegirán después; aquí van cuatro de muestra (Aureola, Capa, Estelar y Fondo dorado) para ver cómo conviven con las de Chispas. Arriba, el saldo de Coin junto al de Chispas.</p>
+    <div class="estados">
+      <div class="conmutador" role="group" aria-label="Saldo" data-grupo="tienda">
+        <button data-v="sin" aria-pressed="true">Sin Coin</button><button data-v="con">Con 250 Coin</button><button data-v="puesta">Recién comprada</button>
+      </div>
+      <div class="conmutador momento" role="group" aria-label="Momento" data-grupo="tiendaMomento">
+        <button data-v="pantalla" aria-pressed="true">Tienda</button><button data-v="toque">Al tocar el saldo de Coin</button>
+      </div>
+      <p class="leyenda-estado" id="leyenda-tienda"></p>
+    </div>
+    <div class="tres" id="tres-tienda"></div>
+  </section>
+
+  <!-- ── 4 · La compra ──────────────────────────────────────────────────── -->
+  <section class="seccion" id="compra">
+    <h2>4 · Cuando no te alcanza: comprar Coin</h2>
+    <p>El caso difícil: tocas el corazón (100) y solo tienes 40. Lo que cambia entre variantes es cuántas decisiones hay entre «lo quiero» y «lo tengo». La hoja gris es la de Apple o Google: no la dibujamos nosotros y no se puede cambiar.</p>
+    <div class="estados">
+      <div class="conmutador" role="group" aria-label="Paso" data-grupo="compra">
+        <button data-v="falta" aria-pressed="true">1 · Te faltan</button><button data-v="tienda">2 · La tienda cobra</button><button data-v="listo">3 · Listo</button><button data-v="pendiente">Pago pendiente</button><button data-v="fallo">Falló</button>
+      </div>
+      <p class="leyenda-estado" id="leyenda-compra"></p>
+    </div>
+    <div class="tres" id="tres-compra"></div>
+  </section>
+
+  <!-- ── Por decidir ────────────────────────────────────────────────────── -->
+  <section class="seccion" id="decidir">
+    <h2>Por decidir</h2>
+    <p>Mi recomendación va marcada en cada sección. Esto es lo que se decide en este paso:</p>
+    <div class="tabla-envoltura">
+    <table class="tabla-dec">
+      <thead><tr><th>Pieza</th><th>A</th><th>B</th><th>C</th><th>Recomiendo</th></tr></thead>
+      <tbody>
+        <tr><td><b>La moneda</b></td><td>Chispa dorada</td><td>Moneda con la chispa calada</td><td>Gema</td><td><b>B</b>: se distingue de la Chispa por la forma, no solo por el color.</td></tr>
+        <tr><td><b>El corazón</b></td><td>El hueco junto a tus vidas</td><td>Tarjeta bajo tu situación</td><td>La hoja de tus vidas</td><td><b>A</b>, y cuando estás fuera, la tarjeta grande de la B.</td></tr>
+        <tr><td><b>La tienda</b></td><td>Todo en una vitrina</td><td>Pestaña Chispas | Coin</td><td>Vitrina y monedero</td><td><b>C</b>: las piezas de Coin se ven primero y el libro se puede consultar.</td></tr>
+        <tr><td><b>La compra</b></td><td>Exacto, en un paso</td><td>Eliges paquete y confirmas</td><td>Monedero aparte</td><td><b>B</b>: nunca gastas Coin sin confirmarlo.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h2 style="margin-top:40px">Y además</h2>
+    <ul class="preguntas">
+      <li><b>El color oro</b> entra en <code>tema.ts</code> y en <code>DISENO.md</code> como valor nuevo, con su tinta para el texto encima.</li>
+      <li><b>Precios:</b> cuánto Coin cuesta el corazón y qué paquetes se venden. Se ven en pesos con el precio que da la tienda, nunca escrito a mano.</li>
+      <li><b>¿Un paquete del tamaño exacto del corazón?</b> Con el corazón a 100 y el paquete chico de 100, nadie queda con sobrante forzado. Es lo que recomiendo.</li>
+      <li><b>Pago pendiente (OXXO en Android):</b> Google deja pagar en efectivo, y la Coin llega días después. Propongo avisar cuando se acredite, por el interruptor de avisos que ya existe. Este aviso no cuenta para el tope de 3 al día.</li>
+      <li><b>En la web</b> (<code>/app</code>) se ve el saldo y se gasta Coin, pero los paquetes no aparecen: ahí no hay tienda de Apple ni de Google.</li>
+    </ul>
+  </section>
+
+  <p class="pie">Jaffett23 · Etapa 6 · artefacto 44 · 7 de diciembre de 2026 · cifras de ejemplo · sin escudos ni logotipos: las prendas usan colores inventados.</p>
+</main>
+
+<script>
+(() => {
+  const S = { icono: "B", corazon: "vivo", corazonMomento: "pantalla", tienda: "sin", tiendaMomento: "pantalla", compra: "falta" };
+
+  /* ── Iconos ──────────────────────────────────────────────────────────── */
+  const ESTRELLA = "M10 0c.9 5.4 4.6 9.1 10 10-5.4.9-9.1 4.6-10 10-.9-5.4-4.6-9.1-10-10C5.4 9.1 9.1 5.4 10 0z";
+  let uid = 0;
+  const chispa = (t = 13, tono = "#24330A") => `<svg width="${t}" height="${t}" viewBox="0 0 20 20" aria-hidden="true"><path d="${ESTRELLA}" fill="${tono}"/></svg>`;
+  function coin(t = 14, v = S.icono) {
+    const id = "g" + (++uid);
+    const grad = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE48A"/><stop offset=".55" stop-color="#F2B01E"/><stop offset="1" stop-color="#D98A00"/></linearGradient></defs>`;
+    if (v === "A") return `<svg width="${t}" height="${t}" viewBox="0 0 20 20" aria-hidden="true">${grad}<path d="${ESTRELLA}" fill="url(#${id})" stroke="#B87400" stroke-width=".8"/></svg>`;
+    if (v === "C") return `<svg width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true">${grad}<path d="M12 1.5 21 6.8v10.4L12 22.5 3 17.2V6.8z" fill="url(#${id})" stroke="#B87400" stroke-width="1"/><path d="M12 1.5v21M3 6.8l18 10.4M21 6.8 3 17.2" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/><path d="M12 6.5 16.8 9.3v5.4L12 17.5l-4.8-2.8V9.3z" fill="#fff" fill-opacity=".35"/></svg>`;
+    return `<svg width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true">${grad}<circle cx="12" cy="12" r="11" fill="url(#${id})"/><circle cx="12" cy="12" r="11" fill="none" stroke="#B87400" stroke-width="1"/><circle cx="12" cy="12" r="8.4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1"/><path transform="translate(6.5 6.5) scale(.55)" d="${ESTRELLA}" fill="#6E4A00"/></svg>`;
+  }
+  const CORAZON = "M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.5a4.8 4.8 0 0 1 8.5 2.8c0 6.2-8.5 11.2-8.5 11.2z";
+  const corazon = (llena, tinta, t = 18, punteado = false) => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true"><path d="${CORAZON}" fill="${llena ? tinta : "none"}" stroke="${llena ? tinta : (punteado ? "#1F86EA" : "#C9C5D0")}" stroke-width="1.8" ${punteado ? 'stroke-dasharray="2.6 2.2"' : ""}/></svg>`;
+  const corazonMas = (t = 18) => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true"><path d="${CORAZON}" fill="rgba(31,134,234,.10)" stroke="#1F86EA" stroke-width="1.8" stroke-dasharray="2.6 2.2"/><path d="M12 9.6v6M9 12.6h6" stroke="#1F86EA" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+  function corazones(vidas, compradas, t = 18) {
+    const total = 5 + compradas;
+    let h = "";
+    for (let i = 0; i < total; i++) h += corazon(i < vidas, i < 5 ? "#E5484D" : "#1F86EA", t);
+    return h;
+  }
+  const candado = `<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="#5F5C6B"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#5F5C6B" stroke-width="2.2"/></svg>`;
+
+  /* Prenda: jersey con dos colores y un patrón. Colores inventados. */
+  function prenda(c1, c2, patron = "liso", t = 30) {
+    const id = "p" + (++uid);
+    let dentro = "";
+    if (patron === "rayas") dentro = `<g clip-path="url(#${id})">${[8, 14, 20, 26].map((x) => `<rect x="${x}" y="0" width="3" height="40" fill="${c2}"/>`).join("")}</g>`;
+    if (patron === "banda") dentro = `<g clip-path="url(#${id})"><path d="M4 30 30 6l5 5L9 35z" fill="${c2}"/></g>`;
+    if (patron === "mitades") dentro = `<g clip-path="url(#${id})"><rect x="18" y="0" width="20" height="40" fill="${c2}"/></g>`;
+    const forma = "M12 4h12l3 2 7 5-3.5 6-3.5-2V35H9V15l-3.5 2L2 11l7-5z";
+    return `<svg width="${t}" height="${t}" viewBox="0 0 36 38" aria-hidden="true"><defs><clipPath id="${id}"><path d="${forma}"/></clipPath></defs><path d="${forma}" fill="${c1}"/>${dentro}<path d="${forma}" fill="none" stroke="#0C0B12" stroke-opacity=".7" stroke-width="1.4" stroke-linejoin="round"/><path d="M14 4c1 2.2 2.4 3.2 4 3.2s3-1 4-3.2" fill="none" stroke="#0C0B12" stroke-opacity=".7" stroke-width="1.4"/></svg>`;
+  }
+
+  /* Blobatar simplificado con piezas de muestra (no es el dibujo final). */
+  function blob(t = 92, pieza = null, cuerpo = "#9B8CFF") {
+    const id = "b" + (++uid);
+    let fondo = "", detras = "", encima = "";
+    if (pieza === "fondo") fondo = `<circle cx="60" cy="62" r="56" fill="url(#${id}f)"/>${[[22,30],[96,26],[30,96],[100,90],[60,14]].map(([x,y]) => `<path transform="translate(${x-6} ${y-6}) scale(.6)" d="${ESTRELLA}" fill="#fff" fill-opacity=".85"/>`).join("")}`;
+    if (pieza === "capa") detras = `<path d="M30 60c-6 22-8 38-4 50h68c4-12 2-28-4-50z" fill="#C81F78"/><path d="M30 60c-6 22-8 38-4 50h68c4-12 2-28-4-50z" fill="url(#${id}c)" fill-opacity=".5"/>`;
+    if (pieza === "aureola") encima = `<ellipse cx="60" cy="16" rx="24" ry="7" fill="none" stroke="url(#${id}o)" stroke-width="5"/><ellipse cx="60" cy="16" rx="24" ry="7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/>`;
+    if (pieza === "estelar") encima = `<g><path transform="translate(33 37) scale(1.15)" d="${ESTRELLA}" fill="url(#${id}o)" stroke="#6E4A00" stroke-width="1.2"/><path transform="translate(64 37) scale(1.15)" d="${ESTRELLA}" fill="url(#${id}o)" stroke="#6E4A00" stroke-width="1.2"/><path d="M56 48h8" stroke="#6E4A00" stroke-width="2"/></g>`;
+    if (pieza === "gorra") encima = `<path d="M34 34c2-14 14-20 26-20s24 6 26 20z" fill="#1F86EA" stroke="#0C0B12" stroke-width="2"/><path d="M80 33c8 0 14 2 16 5H62z" fill="#1F86EA" stroke="#0C0B12" stroke-width="2"/>`;
+    if (pieza === "lentes") encima = `<g fill="rgba(12,11,18,.85)" stroke="#0C0B12" stroke-width="2"><rect x="36" y="42" width="20" height="13" rx="5"/><rect x="64" y="42" width="20" height="13" rx="5"/></g><path d="M56 47h8" stroke="#0C0B12" stroke-width="2"/>`;
+    return `<svg width="${t}" height="${t}" viewBox="0 0 120 120" aria-hidden="true"><defs>
+      <radialGradient id="${id}f" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#FFE48A"/><stop offset="1" stop-color="#F2B01E"/></radialGradient>
+      <linearGradient id="${id}o" x1="0" x2="1"><stop offset="0" stop-color="#FFE48A"/><stop offset=".5" stop-color="#F2B01E"/><stop offset="1" stop-color="#D98A00"/></linearGradient>
+      <linearGradient id="${id}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+      <radialGradient id="${id}b" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+      ${fondo}${detras}
+      <path d="M60 22c22 0 36 16 36 40 0 22-10 40-36 40S24 84 24 62c0-24 14-40 36-40z" fill="${cuerpo}" stroke="#0C0B12" stroke-width="2.4"/>
+      <path d="M60 22c22 0 36 16 36 40 0 22-10 40-36 40S24 84 24 62c0-24 14-40 36-40z" fill="url(#${id}b)"/>
+      <path d="M40 100c-2 6-6 8-10 8M80 100c2 6 6 8 10 8M25 66c-6 2-10 6-12 12M95 66c6 2 10 6 12 12" fill="none" stroke="#0C0B12" stroke-width="2.4" stroke-linecap="round"/>
+      ${pieza === "lentes" || pieza === "estelar" ? "" : `<ellipse cx="48" cy="50" rx="5" ry="6.5" fill="#0C0B12"/><ellipse cx="72" cy="50" rx="5" ry="6.5" fill="#0C0B12"/><circle cx="49.5" cy="48" r="1.6" fill="#fff"/><circle cx="73.5" cy="48" r="1.6" fill="#fff"/>`}
+      <path d="M52 66c4 4 12 4 16 0" fill="none" stroke="#0C0B12" stroke-width="2.4" stroke-linecap="round"/>
+      ${encima}</svg>`;
+  }
+
+  /* ── Armazón del teléfono ────────────────────────────────────────────── */
+  const barra = (on) => `<nav class="barra vidrio" aria-hidden="true">${["En vivo", "Grupos", "", "Pronos", "Yo"].map((n, i) => i === 2 ? `<div class="sello">23</div>` : `<span class="${n === on ? "on" : ""}"><b></b>${n}</span>`).join("")}</nav>`;
+  const tel = (contenido, { on = "", hoja = "" } = {}) => `<div class="tel" role="img" aria-label="Teléfono simulado"><div class="reloj"><span>9:41</span><i></i></div><div class="cuerpo">${contenido}</div>${barra(on)}${hoja ? `<div class="velo-hoja"></div><div class="hoja">${hoja}</div>` : ""}</div>`;
+  const precio = (n, t = 15) => `${coin(t)}<b>${n}</b>`;
+
+  /* ── 1 · La moneda ───────────────────────────────────────────────────── */
+  const MONEDA = [
+    { v: "A", nombre: "Chispa dorada", idea: "Lo que dejó escrito DISENO.md: la misma estrella de cuatro puntas, en oro. Una sola familia de iconos para las dos monedas.", mas: ["No hay forma nueva que aprender.", "Encaja con la tienda de hoy."], menos: ["Lima y oro, a 13 px, se confunden: la diferencia es solo de color.", "Choca con la regla de la casa: «dos monedas distintas»."] },
+    { v: "B", nombre: "Moneda", idea: "Un disco dorado con canto y la Chispa calada en el centro. Se lee como dinero de juego a cualquier tamaño, y la Chispa dentro dice que es de la familia.", rec: true, mas: ["Forma distinta: se distingue sin depender del color.", "Se reconoce de lejos como «lo que se paga».", "A 13 px se ve un círculo, que no se confunde con la estrella."], menos: ["Un dibujo más que mantener en `ui/`."] },
+    { v: "C", nombre: "Gema", idea: "Un hexágono facetado, como las gemas de muchos juegos. La forma más llamativa de las tres.", mas: ["Muy distinta de la Chispa.", "Se ve premium."], menos: ["Recuerda a los juegos que empujan a gastar: justo el tono que no queremos.", "Las facetas se pierden por debajo de 16 px."] },
+  ];
+  function pintaMoneda() {
+    document.getElementById("tres-moneda").innerHTML = MONEDA.map((m) => `
+      <article class="var">
+        <header><div class="var-cab"><span class="var-letra">${m.v}</span><h3 class="var-nombre">${m.nombre}</h3>${m.rec ? '<span class="recomendada">Recomendada</span>' : ""}</div><p class="var-idea">${m.idea}</p></header>
+        <div class="muestra">
+          <div class="tamanos">${[13, 16, 28, 56].map((t) => `<figure>${coin(t, m.v)}<figcaption>${t}</figcaption></figure>`).join("")}</div>
+          <p class="rotulo-muestra">Junto a las Chispas</p>
+          <div class="pildoras"><span class="saldo chispas">${chispa(15)}<b>120</b></span><span class="saldo coin">${coin(16, m.v)}<b>250</b></span></div>
+          <p class="rotulo-muestra">En un botón</p>
+          <div class="fila-muestra"><button class="boton oro chico" tabindex="-1">${coin(15, m.v)}<b>100</b></button><button class="boton claro chico" tabindex="-1">${chispa(13, "#0C0B12")}<b>60</b></button></div>
+        </div>
+        <ul class="notas">${m.mas.map((x) => `<li>${x}</li>`).join("")}${m.menos.map((x) => `<li class="menos">${x.replace(/`([^`]+)`/g, "<code>$1</code>")}</li>`).join("")}</ul>
+      </article>`).join("");
+  }
+
+  /* ── 2 · El corazón ──────────────────────────────────────────────────── */
+  const SIT = {
+    vivo:       { vidas: 3, compradas: 0, oficial: true,  juego: false, fuera: false, texto: "Tres vidas, ninguna comprada. Lo normal: el corazón se ofrece sin estorbar." },
+    una:        { vidas: 1, compradas: 1, oficial: true,  juego: false, fuera: false, texto: "Ya compró uno (azul, ya perdido) y le queda una vida roja. Puede comprar el segundo y último de la temporada." },
+    fuera:      { vidas: 0, compradas: 0, oficial: true,  juego: false, fuera: true,  texto: "Sin vidas. Decidido el 7 de diciembre: también puede comprar, y vuelve a la edición y al podio." },
+    espectador: { vidas: 4, compradas: 0, oficial: false, juego: false, fuera: false, texto: "Entró tarde: juega en la lista aparte, sin podio. También puede comprar." },
+    juego:      { vidas: 1, compradas: 0, oficial: true,  juego: true,  fuera: false, texto: "Su equipo está jugando y va empatando. Mientras dure el partido no se puede comprar: sería un seguro pagado viendo el marcador." },
+    tope:       { vidas: 4, compradas: 2, oficial: true,  juego: false, fuera: false, texto: "Ya compró los dos de la temporada. No queda nada que ofrecer." },
+  };
+  const quedanDe = (s) => 2 - s.compradas;
+  function cabezaUep(s, extra = "", chevron = false) {
+    const total = 5 + s.compradas;
+    return `<div class="cabeza vidrio"><div class="cabeza-fila"><p class="liga">Premier League</p><div class="corazones" ${chevron ? 'style="cursor:pointer"' : ""}>${corazones(s.vidas, s.compradas, 17)}${extra}${chevron ? '<span style="color:#8E8B99;font-weight:700;margin-left:3px">›</span>' : ""}</div></div>
+      <div class="cabeza-fila"><span class="sub">Jornada 15 · Vuelta 1 de 2</span><span class="sub"><b>1 012 de 1 840</b> en pie${s.oficial && !s.fuera ? " · 214.º" : ""}</span></div></div>`;
+  }
+  function situacionUep(s, variante) {
+    if (s.fuera) {
+      if (variante === "B" || variante === "A") return ""; // la tarjeta heroica la pinta la variante
+      return `<div class="caja vidrio fuera"><div style="flex:1"><p class="t">Estás fuera</p><p class="d">Caíste en la Jornada 14 con Everton.</p></div></div>`;
+    }
+    if (s.juego) return `<div class="caja vidrio riesgo">${prenda("#2C5BD6", "#fff", "banda", 40)}<div style="flex:1"><p class="t">Everton <span style="color:#B87400">empata: tu vida está en riesgo</span></p><p class="d">Everton 1–1 Fulham · 63′</p></div></div>`;
+    return `<div class="caja vidrio">${prenda("#7A1F3D", "#5CB0FF", "liso", 40)}<div style="flex:1"><p class="t">Aston Villa</p><p class="d">visita a Brentford · sáb 13, 9:00</p></div></div>`;
+  }
+  const espectadorCaja = (s) => s.oficial ? "" : `<div class="caja espectador"><div><p class="t">Juegas como espectador</p><p class="d">Esta edición empezó en la Jornada 1. Entras al podio desde la Jornada 20.</p></div></div>`;
+  const partidos = (s) => `<div class="segmento"><span class="on">Elegir</span><span>En pie</span><span>Historial</span></div>
+    <div class="partido vidrio"><span class="hora">${s.juego ? '<span class="en-juego">63′</span>' : "Sáb 13 · 9:00"}</span>
+      <div class="equipo ${s.juego ? "elegido" : ""}">${prenda("#2C5BD6", "#fff", "banda", 26)}<span class="nom">Everton</span><span class="pildora">${s.juego ? "1" : "Local"}</span></div>
+      <div class="equipo">${prenda("#fff", "#0C0B12", "mitades", 26)}<span class="nom">Fulham</span><span class="pildora">${s.juego ? "1" : "Visita"}</span></div></div>
+    <div class="partido vidrio"><span class="hora">Sáb 13 · 9:00</span>
+      <div class="equipo">${prenda("#D7263D", "#fff", "rayas", 26)}<span class="nom">Brentford</span><span class="pildora">Local</span></div>
+      <div class="equipo ${s.juego ? "" : "elegido"}">${prenda("#7A1F3D", "#5CB0FF", "liso", 26)}<span class="nom">Aston Villa</span><span class="pildora">Visita</span></div></div>`;
+  const hojaCorazon = (s) => `
+    <div class="hoja-cab">${corazon(true, "#1F86EA", 46)}<div><p class="hoja-titulo">Corazón extra</p><p class="hoja-sub">${s.compradas + 1} de 2 · Premier 2026-27</p></div></div>
+    <div class="corazones" style="justify-content:center;gap:4px">${corazones(s.vidas, s.compradas, 22)}<span class="pop" style="margin-left:6px">${corazon(true, "#1F86EA", 26)}</span></div>
+    ${s.fuera ? `<p class="hoja-sub" style="text-align:center;margin:0">Vuelves en la Jornada 15.</p>` : ""}
+    <button class="boton oro ancho" tabindex="-1">${precio(100, 17)}</button>
+    <div class="fila-muestra" style="gap:6px;color:#5F5C6B;font-size:12px">Tienes ${coin(13)} <b style="color:#0C0B12">140</b></div>`;
+
+  const CORAZON_VARS = [
+    { v: "A", nombre: "El hueco", rec: true,
+      idea: "Una píldora azul «+♥» justo después de tus vidas: el lugar exacto donde aparecerá el comprado. Late suave. Si no hay nada que comprar, no está.",
+      mas: ["Se explica solo: el hueco dice qué es y dónde va a quedar.", "No ocupa ni un renglón de la pantalla.", "Desaparece en «en juego» y en «tope» sin dejar nada raro."],
+      menos: ["Fuera de la edición, un hueco de 18 px se queda corto: para ese caso, la tarjeta grande de la B."],
+      pinta(s, toque) {
+        const ofrece = !s.juego && quedanDe(s) > 0;
+        const hueco = ofrece ? `<span class="hueco" title="Corazón extra">+${corazon(true, "#1F86EA", 14)}</span>` : "";
+        let c = cabezaUep(s, hueco);
+        if (s.fuera) c += tarjetaHeroe(s);
+        c += situacionUep(s, "A") + espectadorCaja(s) + partidos(s);
+        return tel(c, { hoja: toque && ofrece ? hojaCorazon(s) : "" });
+      } },
+    { v: "B", nombre: "La tarjeta",
+      idea: "Una tarjeta de vidrio con borde azul, entre tu situación y las pestañas: el corazón, cuántos te quedan y el precio en el botón. Cuando estás fuera, se vuelve la protagonista de la pantalla.",
+      mas: ["Imposible no verla: es la más clara para quien no sabe que existe.", "Fuera, «vuelve» es el mensaje correcto y aquí tiene espacio."],
+      menos: ["Un renglón fijo en cada visita, aunque nunca compres: se vuelve publicidad.", "Empuja los partidos hacia abajo, y elegir es lo que viniste a hacer."],
+      pinta(s, toque) {
+        const ofrece = !s.juego && quedanDe(s) > 0;
+        let c = cabezaUep(s);
+        if (s.fuera) c += tarjetaHeroe(s);
+        else {
+          c += situacionUep(s, "B");
+          if (ofrece) c += `<div class="tarjeta-corazon vidrio">${corazonMas(34)}<div class="cuerpo-t"><p class="t">Corazón extra</p><p class="d">${quedanDe(s) === 2 ? "Quedan 2 esta temporada" : "Queda 1 esta temporada"}</p></div><button class="boton oro chico" tabindex="-1">${precio(100, 14)}</button></div>`;
+        }
+        c += espectadorCaja(s) + partidos(s);
+        return tel(c, { hoja: toque && ofrece ? hojaCorazon(s) : "" });
+      } },
+    { v: "C", nombre: "La hoja de tus vidas",
+      idea: "Tus corazones se vuelven un botón: al tocarlos se abre «Tus vidas», con los cinco rojos, los dos azules por comprar y su estado. En la pantalla, solo una flecha discreta junto a los corazones.",
+      mas: ["La pantalla de Último en pie queda exactamente como hoy.", "Un solo lugar para entender las vidas, las rojas y las compradas."],
+      menos: ["Nadie sabe que los corazones se tocan: se descubre por accidente.", "Comprar pide dos toques más."],
+      pinta(s, toque) {
+        let c = cabezaUep(s, "", true);
+        if (s.fuera) c += `<div class="caja vidrio fuera"><div style="flex:1"><p class="t">Estás fuera</p><p class="d">Caíste en la Jornada 14 con Everton.</p></div><span style="color:#1F86EA;font-weight:700;font-size:12px;display:inline-flex;gap:4px;align-items:center">${corazonMas(16)} ›</span></div>`;
+        else c += situacionUep(s, "C");
+        c += espectadorCaja(s) + partidos(s);
+        const slots = [0, 1].map((i) => {
+          const hecha = i < s.compradas;
+          if (hecha) return `<div class="compra-slot hecha">${corazon(true, "#1F86EA", 22)}<p class="t">Comprado</p><span class="candado">J${i ? 11 : 9}</span></div>`;
+          if (s.juego) return `<div class="compra-slot">${corazonMas(22)}<p class="t">Corazón extra</p><span class="candado">${candado} 63′</span></div>`;
+          return `<div class="compra-slot">${corazonMas(22)}<p class="t">Corazón extra</p><button class="boton oro chico" tabindex="-1">${precio(100, 14)}</button></div>`;
+        }).join("");
+        const hoja = `<div class="hoja-cab"><div><p class="hoja-titulo">Tus vidas</p><p class="hoja-sub">Premier 2026-27 · Vuelta 1</p></div></div>
+          <div class="corazones" style="justify-content:center;gap:3px">${corazones(s.vidas, s.compradas, 26)}</div>
+          <div class="cajita-azul">${slots}</div>`;
+        return tel(c, { hoja: toque ? hoja : "" });
+      } },
+  ];
+  function tarjetaHeroe(s) {
+    const ofrece = !s.juego && quedanDe(s) > 0;
+    return `<div class="tarjeta-corazon vidrio heroe"><div style="display:flex;justify-content:center">${corazonMas(56)}</div><p class="t">Estás fuera</p><p class="d" style="margin-top:-6px">Caíste en la Jornada 14 con Everton.</p>${ofrece ? `<button class="boton azul ancho" tabindex="-1">Volver · ${coin(16)}<b>100</b></button>` : ""}</div>`;
+  }
+  function pintaCorazon() {
+    const s = SIT[S.corazon], toque = S.corazonMomento === "toque";
+    document.getElementById("leyenda-corazon").textContent = s.texto + (toque && (s.juego || quedanDe(s) === 0) ? " Al tocar no se abre nada en A y B: no hay qué comprar." : "");
+    document.getElementById("tres-corazon").innerHTML = CORAZON_VARS.map((x) => `
+      <article class="var">
+        <header><div class="var-cab"><span class="var-letra">${x.v}</span><h3 class="var-nombre">${x.nombre}</h3>${x.rec ? '<span class="recomendada">Recomendada</span>' : ""}</div><p class="var-idea">${x.idea}</p></header>
+        ${x.pinta(s, toque)}
+        <ul class="notas">${x.mas.map((m) => `<li>${m}</li>`).join("")}${x.menos.map((m) => `<li class="menos">${m}</li>`).join("")}</ul>
+      </article>`).join("");
+  }
+
+  /* ── 3 · La tienda ───────────────────────────────────────────────────── */
+  const TIENDA_TXT = {
+    sin: "Nunca ha comprado Coin. El saldo de Coin se ve vacío, no escondido: así se descubre.",
+    con: "Compró 250 Coin. Le alcanza para la Aureola y la Estelar; para la Capa le faltan 50.",
+    puesta: "Acaba de comprar la Aureola (250) y la lleva puesta. Ya no le queda Coin.",
+  };
+  const saldoCoin = (n, mas = true) => `<span class="saldo coin ${n ? "" : "vacio"}">${coin(16)}<b>${n}</b>${mas ? '<span class="mas">+</span>' : ""}</span>`;
+  const yoCab = (coinN, puesta, mas = true) => `<div class="yo-cab">${blob(78, puesta ? "aureola" : "gorra")}<div><p class="usuario">braulio23</p><div class="saldos"><span class="saldo chispas">${chispa(15)}<b>120</b></span>${saldoCoin(coinN, mas)}</div></div></div>
+    <div class="segmento cuatro"><span>Resumen</span><span>Amigos</span><span class="on">Tienda</span><span>Ajustes</span></div>`;
+  const PIEZAS_COIN = [
+    { k: "aureola", n: "Aureola", p: 250, r: "Cabeza" },
+    { k: "capa", n: "Capa", p: 300, r: "Cuello" },
+    { k: "estelar", n: "Estelar", p: 200, r: "Cara" },
+    { k: "fondo", n: "Fondo dorado", p: 200, r: "Fondo" },
+  ];
+  function piezaCoin(p, saldo, puestaK, cls = "") {
+    const tengo = puestaK === p.k;
+    const falta = p.p - saldo;
+    let accion;
+    if (tengo) accion = `<button class="boton claro chico ancho" tabindex="-1">Quitarse</button>`;
+    else if (falta > 0) accion = `<div class="falta"><b>Te faltan ${falta}</b><small>${coin(11)} ${p.p}</small></div>`;
+    else accion = `<button class="boton oro chico ancho" tabindex="-1">${precio(p.p, 14)}</button>`;
+    return `<div class="pieza vidrio de-coin ${tengo ? "puesta" : ""} ${cls}">${blob(80, p.k)}<span class="rareza">${tengo ? "Puesto" : "Coin"}</span><p class="nombre">${p.n}</p>${accion}</div>`;
+  }
+  const piezaChispas = (k, n, precioCh, r = "Común") => `<div class="pieza vidrio">${blob(80, k)}<span class="rareza">${r}</span><p class="nombre">${n}</p><button class="boton oscuro chico ancho" tabindex="-1">${chispa(12, "#fff")}<b>${precioCh}</b></button></div>`;
+  const hojaPaquetes = (titulo = "Coin", sub = "") => `<div class="hoja-cab">${coin(40)}<div><p class="hoja-titulo">${titulo}</p>${sub ? `<p class="hoja-sub">${sub}</p>` : ""}</div></div>
+    <div class="paquetes">${[[100, "$29"], [250, "$69"], [600, "$149"]].map(([c, m]) => `<button class="paquete" tabindex="-1"><span class="cant">${coin(18)}${c}</span><span class="precio">${m}</span></button>`).join("")}</div>`;
+
+  const TIENDA_VARS = [
+    { v: "A", nombre: "Una sola vitrina",
+      idea: "Nada cambia de lugar: cada pieza de Coin vive en su ranura, junto a las de Chispas, con borde y botón dorados. El «+» del saldo de Coin abre los paquetes.",
+      mas: ["Cero pantallas nuevas.", "Se compara Chispas contra Coin en la misma ranura."],
+      menos: ["Las piezas de Coin quedan repartidas en siete ranuras: se pierden.", "Mezcla en la misma rejilla lo que se gana y lo que se paga."],
+      pinta(e, toque) {
+        const saldo = e === "sin" ? 0 : e === "con" ? 250 : 0, puesta = e === "puesta" ? "aureola" : null;
+        let c = yoCab(saldo, puesta);
+        c += `<p class="ranura-t">Cabeza</p><div class="rejilla">${piezaCoin(PIEZAS_COIN[0], saldo, puesta)}${piezaChispas("gorra", "Gorra", 60)}</div>`;
+        c += `<p class="ranura-t">Cara</p><div class="rejilla">${piezaChispas("lentes", "Lentes", 60)}${piezaCoin(PIEZAS_COIN[2], saldo, puesta)}</div>`;
+        return tel(c, { on: "Yo", hoja: toque ? hojaPaquetes() : "" });
+      } },
+    { v: "B", nombre: "Dos pestañas",
+      idea: "La tienda se parte en «Chispas» y «Coin». La de Coin abre con tu saldo grande y su botón, y debajo una pieza por renglón, más grande.",
+      mas: ["Las dos monedas, separadas a la vista igual que en el libro.", "La pieza de Coin se luce: se ve más grande."],
+      menos: ["Un nivel más de pestañas dentro de una pestaña de Yo.", "El corazón no vive aquí: si alguien lo busca en la tienda, no lo encuentra."],
+      pinta(e, toque) {
+        const saldo = e === "sin" ? 0 : e === "con" ? 250 : 0, puesta = e === "puesta" ? "aureola" : null;
+        let c = yoCab(saldo, puesta, false);
+        c += `<div class="segmento dos"><span>${chispa(11, "#5F5C6B")} Chispas</span><span class="on">Coin</span></div>`;
+        c += `<div class="saldo-grande">${coin(40)}<div style="flex:1"><div class="cifra">${saldo}</div><div class="rot">Coin</div></div><button class="boton oscuro chico" tabindex="-1">+ Coin</button></div>`;
+        c += PIEZAS_COIN.slice(0, 3).map((p) => {
+          const tengo = puesta === p.k, falta = p.p - saldo;
+          const acc = tengo ? `<button class="boton claro chico" tabindex="-1">Quitarse</button>` : falta > 0 ? `<span class="falta" style="width:auto;padding:6px 10px"><b>Te faltan ${falta}</b></span>` : `<button class="boton oro chico" tabindex="-1">${precio(p.p, 14)}</button>`;
+          return `<div class="pieza-larga vidrio ${tengo ? "puesta" : ""}" style="${tengo ? "box-shadow: inset 0 0 0 2px #0C0B12, var(--vidrio-sombra)" : "box-shadow: inset 0 0 0 1.5px rgba(242,176,30,.6), var(--vidrio-sombra)"}">${blob(70, p.k)}<div class="info"><span class="rareza" style="font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6E4A00">${tengo ? "Puesto" : p.r}</span><p class="nombre">${p.n}</p><span style="font-size:11.5px;color:#5F5C6B;display:inline-flex;gap:3px;align-items:center">${coin(11)} ${p.p}</span></div>${acc}</div>`;
+        }).join("");
+        return tel(c, { on: "Yo", hoja: toque ? hojaPaquetes() : "" });
+      } },
+    { v: "C", nombre: "Vitrina y monedero", rec: true,
+      idea: "Arriba de la tienda, una vitrina que se desliza con las piezas de Coin; debajo, las ranuras de Chispas de siempre. Tocar el saldo de Coin abre tu monedero: saldo, paquetes y el libro de movimientos.",
+      mas: ["Las piezas de Coin se ven primero, sin esconder las de Chispas.", "El libro a la vista: cada Coin sabe de dónde vino y en qué se fue. Da confianza y ahorra correos a soporte.", "El monedero es el único lugar donde se compra Coin."],
+      menos: ["Una hoja nueva: el monedero.", "La vitrina horizontal esconde las piezas después de la segunda."],
+      pinta(e, toque) {
+        const saldo = e === "sin" ? 0 : e === "con" ? 250 : 0, puesta = e === "puesta" ? "aureola" : null;
+        let c = yoCab(saldo, puesta, false);
+        c += `<div class="vitrina-cab">${coin(18)}<b>Coin</b></div><div class="vitrina">${PIEZAS_COIN.map((p) => piezaCoin(p, saldo, puesta)).join("")}</div>`;
+        c += `<p class="ranura-t">Cabeza <small>Chispas</small></p><div class="rejilla">${piezaChispas("gorra", "Gorra", 60)}${piezaChispas("lentes", "Corona", 250, "Raro")}</div>`;
+        const libro = e === "sin" ? `<p class="hoja-sub" style="text-align:center;margin:0">Sin movimientos.</p>` : `<div class="libro">
+            ${e === "puesta" ? `<div><span>Aureola<small>7 dic · 18:52</small></span><span class="m">−250</span></div>` : ""}
+            <div><span>Paquete de 250<small>7 dic · 18:50 · App Store</small></span><span class="m mas">+250</span></div>
+            ${e === "puesta" ? `<div><span>Paquete de 100<small>2 dic · 21:04 · App Store</small></span><span class="m mas">+100</span></div><div><span>Corazón · Premier<small>2 dic · 21:05</small></span><span class="m">−100</span></div>` : ""}
+          </div>`;
+        const hoja = `<div class="saldo-grande">${coin(40)}<div style="flex:1"><div class="cifra">${e === "puesta" ? 0 : saldo}</div><div class="rot">Coin</div></div></div>
+          <div class="paquetes-fila">${[[100, "$29"], [250, "$69"], [600, "$149"]].map(([cn, m]) => `<button class="paquete-col" tabindex="-1">${coin(22)}<span class="cant">${cn}</span><span class="precio">${m}</span></button>`).join("")}</div>${libro}`;
+        return tel(c, { on: "Yo", hoja: toque ? hoja : "" });
+      } },
+  ];
+  function pintaTienda() {
+    const e = S.tienda, toque = S.tiendaMomento === "toque";
+    document.getElementById("leyenda-tienda").textContent = TIENDA_TXT[e] + (toque ? " Al tocar el saldo de Coin." : "");
+    document.getElementById("tres-tienda").innerHTML = TIENDA_VARS.map((x) => `
+      <article class="var">
+        <header><div class="var-cab"><span class="var-letra">${x.v}</span><h3 class="var-nombre">${x.nombre}</h3>${x.rec ? '<span class="recomendada">Recomendada</span>' : ""}</div><p class="var-idea">${x.idea}</p></header>
+        ${x.pinta(e, toque)}
+        <ul class="notas">${x.mas.map((m) => `<li>${m}</li>`).join("")}${x.menos.map((m) => `<li class="menos">${m}</li>`).join("")}</ul>
+      </article>`).join("");
+  }
+
+  /* ── 4 · La compra ───────────────────────────────────────────────────── */
+  const COMPRA_TXT = {
+    falta: "Tocó el corazón con 40 Coin. Le faltan 60.",
+    tienda: "Aparece la hoja de Apple o de Google: Face ID, contraseña o lo que use la persona. Nosotros solo esperamos.",
+    listo: "La tienda cobró, nuestro servidor validó el recibo, asentó la Coin y, si tocaba, compró el corazón.",
+    pendiente: "Android con pago en efectivo (OXXO) o tarjeta en revisión: la tienda no ha cobrado. No se asienta nada hasta que cobre.",
+    fallo: "La tienda rechazó o el servidor no pudo validar. No se cobró nada, o la tienda lo reembolsa sola si no confirmamos en 3 días.",
+  };
+  const fondoUep = () => cabezaUep({ vidas: 1, compradas: 0, oficial: true, fuera: false, juego: false }, `<span class="hueco">+${corazon(true, "#1F86EA", 14)}</span>`) + situacionUep({ vidas: 1, oficial: true }, "A") + partidos({ juego: false });
+  const sistema = (que) => `<div class="sistema"><span class="huella"></span><strong>La hoja de Apple o Google</strong>${que} · $29.00</div>`;
+  const cabCorazon = (sub) => `<div class="hoja-cab">${corazon(true, "#1F86EA", 42)}<div><p class="hoja-titulo">Corazón extra</p><p class="hoja-sub">${sub}</p></div></div>`;
+  const tienes = (n) => `<div class="fila-muestra" style="gap:6px;color:#5F5C6B;font-size:12px">Tienes ${coin(13)} <b style="color:#0C0B12">${n}</b></div>`;
+  const listoCorazon = (resto) => `<div class="listo"><div class="pop">${corazon(true, "#1F86EA", 64)}</div><p class="t">Tienes 2 vidas</p><div class="corazones" style="justify-content:center">${corazones(1, 0, 20)}${corazon(true, "#1F86EA", 20)}</div>${tienes(resto)}</div><button class="boton oscuro ancho" tabindex="-1">Listo</button>`;
+  const pendiente = (txt) => `<div class="estado-pago pend"><span class="girando"></span><div><b>Pago pendiente</b>${txt}</div></div>`;
+  const fallo = `<div class="estado-pago mal"><span style="font-size:20px">✕</span><div><b>No se completó</b>No se te cobró nada.</div></div>`;
+
+  const COMPRA_VARS = [
+    { v: "A", nombre: "Exacto, en un paso",
+      idea: "Un solo botón: compra el paquete más chico que alcanza y, en cuanto llega, el corazón. El botón dice las dos cosas.",
+      mas: ["Lo más rápido: un toque y la hoja de la tienda.", "Sin sobrantes cuando el paquete chico iguala el precio."],
+      menos: ["Gasta Coin sin un segundo «sí»: el botón lo dice, pero hay quien no lo lee.", "Si el paquete chico no alcanza, compra uno más grande sin enseñar los otros."],
+      pinta(e) {
+        let h;
+        if (e === "falta") h = cabCorazon("Te faltan 60") + `<button class="boton oro ancho" tabindex="-1">${coin(16)} 100 + corazón · $29</button>` + tienes(40);
+        else if (e === "tienda") h = cabCorazon("Te faltan 60") + sistema("100 Coin");
+        else if (e === "listo") h = listoCorazon(40);
+        else if (e === "pendiente") h = cabCorazon("Te faltan 60") + pendiente("El corazón se compra solo cuando se acredite.") + `<button class="boton claro ancho" tabindex="-1">Entendido</button>`;
+        else h = cabCorazon("Te faltan 60") + fallo + `<button class="boton oro ancho" tabindex="-1">${coin(16)} 100 + corazón · $29</button>`;
+        return tel(fondoUep(), { hoja: h });
+      } },
+    { v: "B", nombre: "Eliges y confirmas", rec: true,
+      idea: "La hoja del corazón crece hacia abajo con los tres paquetes; el que alcanza va marcado. Al volver de la tienda, tu saldo ya subió y el corazón pide su confirmación, igual que hoy en la tienda de Chispas.",
+      mas: ["Dos «sí» separados: uno con dinero (la tienda) y otro con Coin (nosotros).", "Se ven todos los paquetes sin salir de lo que estabas haciendo.", "Si la compra del corazón falla, la Coin ya está en tu saldo: nada se pierde."],
+      menos: ["Un toque más que la A."],
+      pinta(e) {
+        const paq = (marcado) => `<div class="paquetes">${[[100, "$29"], [250, "$69"], [600, "$149"]].map(([c, m], i) => `<button class="paquete ${i === marcado ? "alcanza" : ""}" tabindex="-1"><span class="cant">${coin(18)}${c}</span><span class="precio">${m}</span></button>`).join("")}</div>`;
+        let h;
+        if (e === "falta") h = cabCorazon("Te faltan 60") + paq(0) + tienes(40);
+        else if (e === "tienda") h = cabCorazon("Te faltan 60") + sistema("100 Coin");
+        else if (e === "listo") h = cabCorazon("1 de 2 · Premier 2026-27") + `<div class="estado-pago" style="background:rgba(24,160,88,.10);color:#0E6B3A"><span class="pop">${coin(26)}</span><div><b>+100 Coin</b>Ya están en tu saldo.</div></div><button class="boton oro ancho" tabindex="-1">${precio(100, 17)}</button>` + tienes(140);
+        else if (e === "pendiente") h = cabCorazon("Te faltan 60") + pendiente("Tu Coin llega cuando se acredite. Te avisamos.") + `<button class="boton claro ancho" tabindex="-1">Entendido</button>`;
+        else h = cabCorazon("Te faltan 60") + fallo + paq(0);
+        return tel(fondoUep(), { hoja: h });
+      } },
+    { v: "C", nombre: "El monedero aparte",
+      idea: "El corazón nunca vende Coin: si no te alcanza, te manda a tu monedero (sección 3, C). Compras ahí, regresas y lo compras. Como un cajero, en otro lugar.",
+      mas: ["Separación total: el dinero entra siempre por el mismo lugar.", "La hoja del corazón queda mínima."],
+      menos: ["Te saca de Último en pie justo cuando querías algo de ahí.", "Tres pantallas para una compra: la que más gente abandona."],
+      pinta(e) {
+        let h, fondo = fondoUep();
+        const mon = (extra) => `<div class="saldo-grande">${coin(40)}<div style="flex:1"><div class="cifra">${e === "listo" ? 140 : 40}</div><div class="rot">Coin</div></div></div>${extra}`;
+        const filas = `<div class="paquetes-fila">${[[100, "$29"], [250, "$69"], [600, "$149"]].map(([cn, m], i) => `<button class="paquete-col ${i === 0 && e === "falta" ? "alcanza" : ""}" tabindex="-1">${coin(22)}<span class="cant">${cn}</span><span class="precio">${m}</span></button>`).join("")}</div>`;
+        if (e === "falta") { h = cabCorazon("Te faltan 60") + `<button class="boton oscuro ancho" tabindex="-1">${coin(16)} Monedero</button>` + tienes(40); }
+        else if (e === "tienda") { fondo = yoCab(40, false, false); h = mon(sistema("100 Coin")); }
+        else if (e === "listo") { fondo = yoCab(140, false, false); h = mon(`<div class="libro"><div><span>Paquete de 100<small>Ahora · Google Play</small></span><span class="m mas">+100</span></div></div><button class="boton azul ancho" tabindex="-1">${corazon(true, "#fff", 16)} Volver a Último en pie</button>`); }
+        else if (e === "pendiente") { fondo = yoCab(40, false, false); h = mon(pendiente("Tu Coin llega cuando se acredite. Te avisamos.")); }
+        else { fondo = yoCab(40, false, false); h = mon(fallo + filas); }
+        return tel(fondo, { on: e === "falta" ? "" : "Yo", hoja: h });
+      } },
+  ];
+  function pintaCompra() {
+    const e = S.compra;
+    document.getElementById("leyenda-compra").textContent = COMPRA_TXT[e];
+    document.getElementById("tres-compra").innerHTML = COMPRA_VARS.map((x) => `
+      <article class="var">
+        <header><div class="var-cab"><span class="var-letra">${x.v}</span><h3 class="var-nombre">${x.nombre}</h3>${x.rec ? '<span class="recomendada">Recomendada</span>' : ""}</div><p class="var-idea">${x.idea}</p></header>
+        ${x.pinta(e)}
+        <ul class="notas">${x.mas.map((m) => `<li>${m}</li>`).join("")}${x.menos.map((m) => `<li class="menos">${m}</li>`).join("")}</ul>
+      </article>`).join("");
+  }
+
+  /* ── Conmutadores ────────────────────────────────────────────────────── */
+  const pinta = { icono: () => { pintaCorazon(); pintaTienda(); pintaCompra(); }, corazon: pintaCorazon, corazonMomento: pintaCorazon, tienda: pintaTienda, tiendaMomento: pintaTienda, compra: pintaCompra };
+  document.querySelectorAll(".conmutador").forEach((g) => {
+    const clave = g.dataset.grupo;
+    g.addEventListener("click", (ev) => {
+      const b = ev.target.closest("button"); if (!b) return;
+      g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      S[clave] = b.dataset.v; pinta[clave]();
+    });
+    g.querySelectorAll("button").forEach((b) => { if (!b.hasAttribute("aria-pressed")) b.setAttribute("aria-pressed", "false"); });
+  });
+  pintaMoneda(); pintaCorazon(); pintaTienda(); pintaCompra();
+})();
+</script>
+</body>
+</html>
