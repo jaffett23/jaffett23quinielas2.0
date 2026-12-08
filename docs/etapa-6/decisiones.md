@@ -266,6 +266,38 @@ de Braulio con su fecha, y entonces se construye.
   quiniela, la Isla compacta enseña **el minuto del partido** (punto lima y «38'») en lugar del
   total de la jornada, y la mínima también el minuto. La Isla desplegada es la de **A**. Todo lo
   demás, aprobado.
+- **Paso 3 · base y servidor, 8 de diciembre de 2026** (validado el paso 2 por Braulio a las 11:08
+  de CDMX, «todo lo demás, bien»). Nada se enciende solo: tres interruptores nuevos, apagados.
+  - **Medido con peticiones reales:** el futbol acepta varias ligas en una sola consulta en vivo
+    (`/fixtures?live=39-140-135-262-2`) y la NFL acepta `/games?live=all` (se filtra la liga 1).
+    El minuto llega entero (`elapsed`), sin segundos: el teléfono cuenta y cada consulta corrige.
+  - **Regla pura** `packages/reglas/src/actividad.ts` (13 pruebas): el turno de cada aparato,
+    el reloj (futbol corre desde el minuto consultado más medio minuto; el añadido se suma; la NFL
+    quieta), las props de cada tarjeta, la huella de lo que se ve y cuándo se manda (si cambió lo
+    visible o el reloj se desfasó más de un minuto), la prioridad de APNs (10 arranque, gol y
+    final; 5 lo demás) y el aviso de arranque (solo cifras).
+  - **Migración 052** (`supabase/migrations/052_actividades.sql`), **aplicada por Braulio el 8 de
+    diciembre de 2026 (~17:23 UTC)** y verificada (tablas con RLS y vacías, los tres interruptores
+    apagados, `en_pantalla` existe, `yo_abierto` devuelve `pantalla`): interruptores
+    `vivo_30s`, `actividades` y `actividad_android` (apagados); `preferencias_avisos.en_pantalla`
+    (el séptimo, encendido de inicio; `cambiar_ajustes` con la llave `pantalla` y `yo_abierto`
+    la lee); tablas `actividades_aparatos` y `actividades` sin acceso directo; funciones de la app
+    (`actividad_aparato`, `actividad_token`, `actividad_cerrada`, `actividad_olvidar`) y del
+    servidor (`actividades_candidatas`, `actividades_anotar`, `marcador_vivo`,
+    `partidos_en_curso_ids`). `actividades` ya admite tipo `fantasy` por jornada (D12 del Fantasy).
+    Ensayo: `ensayos/052-actividades-ensayo.sql` en la carpeta del proyecto, 20 de 20 en una copia
+    local de la base con las 51 migraciones (y la 052 aplicada dos veces: idempotente).
+  - **Servidor:** `vivo-ligero.ts` (la consulta: una petición por deporte con algo en juego, más
+    una por lo que desaparece de la lista, que casi siempre es un final; un final se califica
+    ya), `actividades.ts` (APNs por HTTP/2 con JWT ES256; Android por push de datos de Expo) y
+    `vivo-30.ts`. Ruta `/api/cron/vivo`, cada minuto en `vercel.json`, con dos pasadas separadas
+    por 30 s. Con `vivo_30s` apagado (o sin la 052) contesta al instante sin gastar cupo.
+  - **Probado:** 180 pruebas de reglas, 65 de ingesta (11 nuevas), 30 del sitio, tipos limpios y
+    `next build` con la ruta nueva. **Sin probar:** un envío real a Apple (faltan la llave en
+    Vercel y la compilación con la extensión) y el push de datos de Android.
+  - **Variables que pone Braulio en Vercel** (secretos, no van al chat): `APNS_LLAVE` (el texto de
+    la `.p8` de la v1, la misma que no se revoca), `APNS_LLAVE_ID` (su Key ID) y `APNS_EQUIPO`
+    (`7Q4P7USD7V`).
 
 ## 5. Fantasy
 

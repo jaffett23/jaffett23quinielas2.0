@@ -286,3 +286,15 @@ el script acepta a dónde escribir (`--guias=<carpeta>`).
 
 **Un bloque de código largo puede verse cortado en la pantalla de quien lee.** Lo que hay
 que copiar entero se entrega también como archivo.
+
+## Live Activities (8 de diciembre de 2026, antes de la primera prueba)
+
+Tres trampas que Expo documenta para `expo-widgets` 58 y que `packages/ingesta/src/actividades.ts`
+ya evita. Si alguien reescribe el envío, que no las pierda:
+
+- **`content-state` es `{ name, props }` con `props` en TEXTO JSON.** Con los campos sueltos, Apple
+  contesta 200 y la actividad no cambia. `name` es el de `createLiveActivity` en la app
+  (`PartidoQuiniela`, `PartidoUep`).
+- **Arrancar desde el servidor exige `alert`**, o no arranca, también sin error.
+- **Un token de una compilación interna solo sirve con `api.sandbox.push.apple.com`**, y uno de
+  tienda solo con `api.push.apple.com`. La app manda su `entorno` con cada token.

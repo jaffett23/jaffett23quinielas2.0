@@ -1,0 +1,199 @@
+/**
+ * El partido fuera de la app: Live Activity en iOS y notificación fija en Android.
+ * Decidido por Braulio el 7 y el 8 de diciembre de 2026 (docs/etapa-6/48-widgets-paso-1.md,
+ * 49-widgets.html y decisiones.md §4).
+ *
+ * Tres preguntas, puras, para que el servidor no se equivoque:
+ *   1. ¿Qué partido lleva cada aparato? Uno a la vez. Un partido de tu Último en pie en juego
+ *      gana el turno a la quiniela (D2). En la quiniela: uno de tus equipos primero, luego el
+ *      que más puntos tiene vivos para ti, luego el que empezó primero. Lo que ya se lleva se
+ *      respeta mientras siga en juego, salvo que entre Último en pie.
+ *   2. ¿Qué se enseña? Las props de la tarjeta: marcador, reloj, tu marcador, tus puntos si
+ *      terminara ahora y sus tres casillas; en Último en pie, cómo va tu equipo y tus vidas.
+ *   3. ¿Se manda? Solo si cambió lo que se ve, o si el reloj del teléfono se desfasó más de un
+ *      minuto (D6: se consulta cada 30 segundos, pero a Apple solo va lo que cambia).
+ */
+import { calificar, type Lado } from "./calificacion.ts";
+
+export type EquipoActividad = { abrev: string; c1: string | null; c2: string | null; patron: string | null };
+export type Deporte = "futbol" | "americano";
+export type EstatusPartido = "programado" | "en_curso" | "final" | "pospuesto" | "cancelado";
+
+/** Lo que Postgres da de cada partido candidato de una persona. */
+export type PartidoActividad = {
+  partido_id: number;
+  liga: string;
+  deporte: Deporte;
+  inicia_en: string;
+  estatus: EstatusPartido;
+  goles_local: number | null;
+  goles_visitante: number | null;
+  penales: Lado | null;
+  minuto: string | null;
+  local: EquipoActividad;
+  visitante: EquipoActividad;
+  /** Tu marcador, si llenaste ese partido. */
+  mi_local: number | null;
+  mi_visitante: number | null;
+  /** Juega uno de tus equipos favoritos. */
+  favorito: boolean;
+  /** Tu elección de Último en pie está en este partido, y de qué lado. */
+  uep: Lado | null;
+  /** Tus vidas de Último en pie en esa edición (con las compradas), si hay elección. */
+  vidas: number | null;
+};
+
+export type Tipo = "quiniela" | "uep";
+export type Turno = { partido_id: number; tipo: Tipo };
+
+const enJuego = (p: PartidoActividad) => p.estatus === "en_curso";
+const tienePrediccion = (p: PartidoActividad) => p.mi_local != null && p.mi_visitante != null;
+
+/** Puntos que aún puedes sumar: los marcadores solo suben, el resultado puede cambiar. */
+export function puntosVivos(p: Pick<PartidoActividad, "goles_local" | "goles_visitante" | "mi_local" | "mi_visitante">): number {
+  if (p.mi_local == null || p.mi_visitante == null) return 0;
+  const gl = p.goles_local ?? 0, gv = p.goles_visitante ?? 0;
+  return (gl <= p.mi_local ? 1 : 0) + (gv <= p.mi_visitante ? 1 : 0) + 1;
+}
+
+const porInicio = (a: PartidoActividad, b: PartidoActividad) => Date.parse(a.inicia_en) - Date.parse(b.inicia_en) || a.partido_id - b.partido_id;
+
+/** El turno de un aparato. `actual` es lo que ya lleva, si lleva algo. */
+export function elegirTurno(partidos: PartidoActividad[], actual?: Turno | null): Turno | null {
+  const vivos = partidos.filter(enJuego);
+  const uep = vivos.filter((p) => p.uep != null).sort(porInicio)[0];
+  if (uep) {
+    if (actual?.tipo === "uep" && vivos.some((p) => p.partido_id === actual.partido_id && p.uep != null)) return actual;
+    return { partido_id: uep.partido_id, tipo: "uep" };
+  }
+  if (actual?.tipo === "quiniela" && vivos.some((p) => p.partido_id === actual.partido_id && tienePrediccion(p))) return actual;
+  const quiniela = vivos.filter(tienePrediccion).sort((a, b) =>
+    Number(b.favorito) - Number(a.favorito) || puntosVivos(b) - puntosVivos(a) || porInicio(a, b))[0];
+  return quiniela ? { partido_id: quiniela.partido_id, tipo: "quiniela" } : null;
+}
+
+// ── El reloj ────────────────────────────────────────────────────────────────
+
+export type Reloj = {
+  /** Lo que se lee cuando el reloj no corre: «MT», «Final», «Q2 08:31»… */
+  texto: string;
+  /** Desde cuándo cuenta el teléfono (ms UTC), si corre. El `Text` con `timer` hace el resto. */
+  desde: number | null;
+};
+
+/**
+ * El futbol corre de corrido: con «38'» consultado ahora, el reloj arrancó hace 38 minutos y
+ * medio (el proveedor da minutos enteros; el medio minuto centra el error). «45+2'» cuenta como
+ * 47. En la NFL el reloj se detiene a cada rato: se enseña tal cual, quieto.
+ */
+export function relojDe(p: Pick<PartidoActividad, "deporte" | "estatus" | "minuto">, consultadoEn: number): Reloj {
+  if (p.estatus === "final") return { texto: "Final", desde: null };
+  if (p.estatus !== "en_curso") return { texto: "", desde: null };
+  if (p.deporte === "americano") return { texto: p.minuto ?? "", desde: null };
+  const m = p.minuto?.match(/^(\d+)(?:\+(\d+))?'$/);
+  if (!m) return { texto: p.minuto ?? "", desde: null };
+  const minutos = Number(m[1]) + Number(m[2] ?? 0);
+  return { texto: `${minutos}'`, desde: consultadoEn - minutos * 60_000 - 30_000 };
+}
+
+// ── Lo que se enseña ────────────────────────────────────────────────────────
+
+export type PropsQuiniela = {
+  tipo: "quiniela";
+  partido_id: number;
+  liga: string;
+  local: EquipoActividad;
+  visitante: EquipoActividad;
+  gl: number;
+  gv: number;
+  reloj: Reloj;
+  tu: [number, number];
+  /** Si terminara ahora. */
+  puntos: number;
+  /** Local, visitante y resultado. */
+  casillas: [boolean, boolean, boolean];
+  final: boolean;
+};
+
+export type EstadoUep = "gana" | "empata" | "pierde" | "sigue" | "cae";
+export type PropsUep = {
+  tipo: "uep";
+  partido_id: number;
+  liga: string;
+  local: EquipoActividad;
+  visitante: EquipoActividad;
+  lado: Lado;
+  gl: number;
+  gv: number;
+  reloj: Reloj;
+  estado: EstadoUep;
+  vidas: number;
+  /** Un corazón en juego: va empatando o perdiendo. */
+  riesgo: boolean;
+  final: boolean;
+};
+
+export type Props = PropsQuiniela | PropsUep;
+
+export function propsDe(p: PartidoActividad, tipo: Tipo, consultadoEn: number): Props {
+  const gl = p.goles_local ?? 0, gv = p.goles_visitante ?? 0;
+  const final = p.estatus === "final";
+  const reloj = relojDe(p, consultadoEn);
+  const comun = { partido_id: p.partido_id, liga: p.liga, local: p.local, visitante: p.visitante, gl, gv, reloj, final };
+  if (tipo === "uep" && p.uep) {
+    const mios = p.uep === "local" ? gl : gv, suyos = p.uep === "local" ? gv : gl;
+    // Con penales el partido quedó empatado: para Último en pie, un empate cuesta.
+    const estado: EstadoUep = final ? (mios > suyos ? "sigue" : "cae") : mios > suyos ? "gana" : mios === suyos ? "empata" : "pierde";
+    return { tipo: "uep", ...comun, lado: p.uep, estado, vidas: p.vidas ?? 0, riesgo: estado === "empata" || estado === "pierde" };
+  }
+  const pl = p.mi_local ?? 0, pv = p.mi_visitante ?? 0;
+  const d = calificar(gl, gv, pl, pv, final ? p.penales : null);
+  return { tipo: "quiniela", ...comun, tu: [pl, pv], puntos: d.total, casillas: [d.local === 1, d.visitante === 1, d.resultado === 1] };
+}
+
+// ── Cuándo se manda ─────────────────────────────────────────────────────────
+
+/** Todo lo que se ve, menos el arranque del reloj (que se mira aparte, con tolerancia). */
+export function huella(props: Props): string {
+  const { reloj, ...resto } = props;
+  return JSON.stringify({ ...resto, reloj: reloj.texto && reloj.desde == null ? reloj.texto : reloj.desde == null ? "" : "corre" });
+}
+
+export type Enviado = { huella: string; desde: number | null } | null;
+
+/** El reloj del teléfono puede ir hasta un minuto desfasado antes de corregirlo. */
+export const DESFASE_MAX_MS = 60_000;
+
+export function debeMandar(previo: Enviado, props: Props): boolean {
+  if (!previo) return true;
+  if (previo.huella !== huella(props)) return true;
+  if (props.reloj.desde == null || previo.desde == null) return false;
+  return Math.abs(props.reloj.desde - previo.desde) > DESFASE_MAX_MS;
+}
+
+/**
+ * Prioridad de APNs: 10 para lo que no puede esperar (un gol, el final, el arranque); 5 para lo
+ * demás, que no gasta del presupuesto que Apple da a cada actividad.
+ */
+export function prioridad(previo: Enviado, props: Props): 5 | 10 {
+  if (!previo || props.final) return 10;
+  try {
+    const antes = JSON.parse(previo.huella) as { gl?: number; gv?: number };
+    return antes.gl !== props.gl || antes.gv !== props.gv ? 10 : 5;
+  } catch {
+    return 10;
+  }
+}
+
+/**
+ * Apple exige un aviso para arrancar una actividad desde el servidor. Solo cifras, como todos
+ * los avisos de la casa; la voz se queda en la app.
+ */
+export function avisoArranque(props: Props, idioma: "es" | "en"): { titulo: string; cuerpo: string } {
+  const titulo = `${props.local.abrev} ${props.gl}–${props.gv} ${props.visitante.abrev}`;
+  if (props.tipo === "uep") {
+    const equipo = props.lado === "local" ? props.local.abrev : props.visitante.abrev;
+    return { titulo, cuerpo: idioma === "en" ? `Last one standing · ${equipo} · ${props.vidas} ♥` : `Último en pie · ${equipo} · ${props.vidas} ♥` };
+  }
+  return { titulo, cuerpo: idioma === "en" ? `You ${props.tu[0]}–${props.tu[1]}` : `Tú ${props.tu[0]}–${props.tu[1]}` };
+}
