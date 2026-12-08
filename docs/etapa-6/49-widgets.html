@@ -231,6 +231,9 @@ h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 4
 .otras { display: grid; gap: 6px; }
 .otras .noti { padding: 10px 14px; opacity: .55; font-size: 12px; }
 
+.cuatro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; align-items: start; }
+@media (max-width: 760px) { .cuatro { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+.elegido .estados { grid-template-columns: minmax(0, 1fr); }
 .cierre-doc { margin-top: 64px; padding: 20px; border-radius: 22px; background: var(--velo); color: var(--tinta-2); font-size: 14px; }
 .cierre-doc h2 { font-family: var(--titulo); font-weight: 800; color: var(--tinta); font-size: 22px; letter-spacing: -.02em; margin: 0 0 8px; }
 .cierre-doc ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
@@ -244,12 +247,24 @@ h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 4
   <h1>El partido fuera de la app, en tres formas</h1>
   <p class="entrada">Cada pieza trae tres variantes para elegir o mezclar. El reloj del partido corre en vivo aquí igual que en el teléfono, y los conmutadores de arriba de cada sección mueven el partido de momento.</p>
   <ul class="indice">
+    <li><a href="#elegido">Lo elegido</a></li>
     <li><a href="#quiniela">1 · Live Activity de la quiniela</a></li>
     <li><a href="#uep">2 · Live Activity de Último en pie</a></li>
     <li><a href="#widgets">3 · Widgets de inicio y de bloqueo</a></li>
     <li><a href="#android">4 · Notificación fija de Android</a></li>
   </ul>
   <p class="supuestos"><b>Datos de muestra.</b> Premier, jornada 16. Tu marcador: Arsenal 2–1 Chelsea. Las prendas usan colores, nunca escudos. <b>Lo que no se ve aquí y ya está decidido:</b> la ingesta consulta cada 30 segundos y repone la tarjeta solo si algo cambió; entre una y otra, el minuto lo cuenta el teléfono. <b>Sin verificar:</b> si Bricolage llega dentro del widget; si no, las cifras van en SF Rounded Heavy, que pesa parecido.</p>
+
+  <!-- 0 ─────────────────────────────────────────────────────────── -->
+  <section class="seccion elegido" id="elegido">
+    <h2>Lo elegido</h2>
+    <p>La mezcla que eligió Braulio el 8 de diciembre de 2026. Quiniela: la tarjeta de A con la Isla de C. Último en pie: la tarjeta de C sin el anillo del tiempo, la Isla compacta de B y la desplegada de A. Widgets: Mixto. Android: Línea de tiempo con el marcador más grande.</p>
+    <div class="estados">
+      <div class="conmutador" id="c-eq" role="group" aria-label="Momento del partido"></div>
+      <div class="conmutador" id="c-eu" role="group" aria-label="Cómo va tu equipo en Último en pie"></div>
+    </div>
+    <div class="cuatro" id="g-e"></div>
+  </section>
 
   <!-- 1 ─────────────────────────────────────────────────────────── -->
   <section class="seccion" id="quiniela">
@@ -291,12 +306,12 @@ h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 4
   </section>
 
   <section class="cierre-doc">
-    <h2>Lo que se decide aquí</h2>
+    <h2>Lo que se decidió, 8 de diciembre de 2026</h2>
     <ul>
-      <li><b>Quiniela:</b> A, B o C. Se puede mezclar, por ejemplo la pantalla de bloqueo de C con la Isla de A.</li>
-      <li><b>Último en pie:</b> A, B o C.</li>
-      <li><b>Widgets:</b> qué opción, y si el chico de Último en pie entra como opción configurable.</li>
-      <li><b>Android:</b> A, B o C.</li>
+      <li><b>Quiniela:</b> la tarjeta de A (un partido) con la Isla de C (marcador y total de la jornada). El reloj, de A.</li>
+      <li><b>Último en pie:</b> la tarjeta de C sin el anillo del tiempo, la Isla compacta de B (tus vidas y el marcador) y la desplegada de A.</li>
+      <li><b>Widgets:</b> C, Mixto. Último en pie entra como opción del chico.</li>
+      <li><b>Android:</b> C, Línea de tiempo, con el marcador más grande.</li>
     </ul>
   </section>
 </main>
@@ -384,7 +399,7 @@ h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 4
       const isla = `<span class="izq">${prenda(ARS, 18)}<span class="cifra">${est.gl}–${est.gv}</span>${prenda(CHE, 18)}</span><span class="der"><span class="cifra" style="color:var(--lima)">+${p}</span></span>`;
       const grande = `<div class="isla-grande"><div class="la-cab" style="color:rgba(255,255,255,.6)"><span class="marca">${sello}Premier</span>${relojHtml(est, "")}</div>${marcadorFila(est, 24)}<div class="tuyo"><span class="chip" style="background:rgba(255,255,255,.12)">Tú <b>2–1</b></span><span class="pts" style="font-size:22px;color:var(--lima)">+${p}</span></div></div>`;
       const reloj = `<div class="reloj-w"><div class="tarjeta"><div style="display:flex;justify-content:space-between;opacity:.7"><span>ARS · CHE</span><span data-reloj="q">${textoReloj(est, base)}</span></div><div style="display:flex;justify-content:space-between;align-items:center"><span class="marcador">${est.gl}–${est.gv}</span><span class="pts" style="font-size:18px;color:var(--lima)">+${p}</span></div></div></div>`;
-      return { tarjeta: telBloq(isla, tarjeta), grande, reloj, mini: `<span class="cifra" style="color:var(--lima);font-size:13px">+${p}</span>` };
+      return { card: tarjeta, isla, tarjeta: telBloq(isla, tarjeta), grande, reloj, mini: `<span class="cifra" style="color:var(--lima);font-size:13px">+${p}</span>` };
     }
     if (letra === "B") {
       const t = totalJornada(est);
@@ -392,14 +407,14 @@ h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 4
       const isla = `<span class="izq">${sello}<span>J16</span></span><span class="der"><span class="cifra" style="color:var(--lima)">${t}</span></span>`;
       const grande = `<div class="isla-grande"><div class="total"><span class="grande" style="font-family:var(--titulo);font-weight:800;font-size:36px;letter-spacing:-.03em">${t} <small style="font-size:12px;opacity:.6;font-family:var(--texto)">pts</small></span><span class="chip lima">#38</span></div><div class="filas"><div class="fila-j"><span class="duo">${prenda(ARS, 18)}${prenda(CHE, 18)}</span><span class="nw">ARS <span class="m">${est.gl}–${est.gv}</span> CHE</span><span class="t" style="color:rgba(255,255,255,.6)">tú 2–1</span><span class="pts p" style="color:var(--lima)">+${p}</span></div></div></div>`;
       const reloj = `<div class="reloj-w"><div class="tarjeta"><div style="opacity:.7">Tu jornada · 3 en juego</div><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="marcador" style="color:var(--lima)">${t}</span><span style="opacity:.7">#38</span></div></div></div>`;
-      return { tarjeta: telBloq(isla, tarjeta), grande, reloj, mini: `<span class="cifra" style="color:var(--lima);font-size:13px">${t}</span>` };
+      return { card: tarjeta, isla, tarjeta: telBloq(isla, tarjeta), grande, reloj, mini: `<span class="cifra" style="color:var(--lima);font-size:13px">${t}</span>` };
     }
     const extra = OTROS.reduce((a, o) => a + puntos(o.tu[0], o.tu[1], o.g[0], o.g[1]), 0);
     const tarjeta = `<div class="la blanca">${gol}<div class="la-cab"><span class="marca">${sello}Premier · J16</span>${relojHtml(est)}</div>${marcadorFila(est)}<div class="tuyo"><span class="chip">Tú <b>2–1</b></span><span class="chip lima">+${p} <span style="opacity:.7;font-weight:600">· jornada</span> <b>${totalJornada(est)}</b></span></div><div class="mas2"><span>+2 en juego</span>${OTROS.map((o) => `<span class="nw">${o.l.c} <span class="m">${o.g[0]}–${o.g[1]}</span></span>`).join("")}<span class="sep"></span><span class="pts" style="font-size:15px;color:var(--tinta)">+${extra}</span></div></div>`;
     const isla = `<span class="izq">${prenda(ARS, 18)}<span class="cifra">${est.gl}–${est.gv}</span></span><span class="der"><span class="punto" style="background:var(--lima)"></span><span class="cifra" style="color:var(--lima)">${totalJornada(est)}</span></span>`;
     const grande = `<div class="isla-grande"><div class="la-cab" style="color:rgba(255,255,255,.6)"><span class="marca">${sello}Premier</span>${relojHtml(est)}</div>${marcadorFila(est, 24)}<div class="mas2" style="border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.6)"><span>Tú 2–1 · +${p}</span><span class="sep"></span><span>jornada <span class="m" style="color:var(--lima)">${totalJornada(est)}</span></span></div></div>`;
     const reloj = `<div class="reloj-w"><div class="tarjeta"><div style="display:flex;justify-content:space-between;opacity:.7"><span>ARS · CHE</span><span>+2</span></div><div style="display:flex;justify-content:space-between;align-items:center"><span class="marcador">${est.gl}–${est.gv}</span><span class="pts" style="font-size:18px;color:var(--lima)">${totalJornada(est)}</span></div></div></div>`;
-    return { tarjeta: telBloq(isla, tarjeta), grande, reloj, mini: `<span class="cifra" style="color:var(--lima);font-size:13px">${totalJornada(est)}</span>` };
+    return { card: tarjeta, isla, tarjeta: telBloq(isla, tarjeta), grande, reloj, mini: `<span class="cifra" style="color:var(--lima);font-size:13px">${totalJornada(est)}</span>` };
   }
   const INFO_Q = {
     A: { n: "Un partido", idea: "Como la v1: el partido de más peso para ti, tu marcador y tus puntos si terminara ahora, con las tres casillas del punto. Tarjeta de vidrio blanco.", mas: ["La más clara de leer de un vistazo", "Las tres casillas explican el +1 sin palabras"], menos: ["Lo demás de tu jornada no aparece hasta que termine este"] },
@@ -419,23 +434,23 @@ h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 4
     return `<span class="vidas" aria-label="${quedan} de 5 vidas">${h}</span>`;
   }
   const relojU = (est, cls = "") => est.corre ? `<span class="reloj-p ${cls}" data-reloj="u" style="color:inherit">${textoReloj(est, baseU)}</span>` : `<span class="nw">Final</span>`;
-  function varU(letra) {
+  function varU(letra, sinAro = false) {
     const est = U[S.u];
     const marc = `${est.g[0]}–${est.g[1]}`;
     if (letra === "A") {
       const tarjeta = `<div class="uep ${est.tono}"><div class="la-cab" style="color:inherit;opacity:.85"><span class="marca">${sello}Último en pie · J16</span>${relojU(est)}</div><div style="display:flex;align-items:center;gap:12px">${prenda(NEW, 46)}<div style="flex:1"><p class="estado-uep">${est.txt}</p><div style="font-weight:700;font-size:14px;opacity:.9">NEW <span class="cifra" style="font-size:18px">${marc}</span> TOT</div></div></div><div class="tuyo">${vidasHtml(est, "currentColor", 18)}<span style="font-size:12px;font-weight:600;opacity:.85">${est.menos ? "Te quedan 3" : est.riesgo ? "Una en juego" : "4 vidas"}</span></div></div>`;
       const isla = `<span class="izq">${prenda(NEW, 18)}<span class="cifra">${marc}</span></span><span class="der"><span class="punto" style="background:${est.hex}"></span></span>`;
-      return { tarjeta: telBloq(isla, tarjeta), extra: `<div class="isla-grande" style="background:#000"><div style="display:flex;align-items:center;gap:10px">${prenda(NEW, 30)}<div style="flex:1"><div style="font-weight:700;color:${est.hex}">${est.txt}</div><div style="opacity:.7;font-size:12px">NEW ${marc} TOT</div></div>${vidasHtml(est, "#E5484D", 14)}</div></div>` };
+      return { card: tarjeta, isla, tarjeta: telBloq(isla, tarjeta), extra: `<div class="isla-grande" style="background:#000"><div style="display:flex;align-items:center;gap:10px">${prenda(NEW, 30)}<div style="flex:1"><div style="font-weight:700;color:${est.hex}">${est.txt}</div><div style="opacity:.7;font-size:12px">NEW ${marc} TOT</div></div>${vidasHtml(est, "#E5484D", 14)}</div></div>` };
     }
     if (letra === "B") {
       const tarjeta = `<div class="uep blanca"><div class="la-cab"><span class="marca">${sello}Último en pie · J16</span>${relojU(est)}</div><div style="display:flex;justify-content:center;padding:4px 0">${vidasHtml(est, "#E5484D", 34)}</div><div class="tuyo"><span class="nw" style="display:flex;align-items:center;gap:8px;font-weight:700">${prenda(NEW, 24)} NEW <span class="cifra" style="font-size:20px">${marc}</span> TOT</span><span class="chip" style="background:${est.hex};color:${est.tono === "ambar" ? "#2B1A00" : "#fff"}">${est.txt}</span></div></div>`;
       const isla = `<span class="izq">${corazon(true, "#E5484D", 16)}<span class="cifra">${est.menos ? 3 : 4}</span></span><span class="der"><span class="cifra">${marc}</span><span class="punto" style="background:${est.hex}"></span></span>`;
-      return { tarjeta: telBloq(isla, tarjeta), extra: `<div class="isla-grande"><div style="display:flex;justify-content:center">${vidasHtml(est, "#E5484D", 26)}</div><div style="text-align:center;font-weight:700;color:${est.hex}">${est.txt} · NEW ${marc} TOT</div></div>` };
+      return { card: tarjeta, isla, tarjeta: telBloq(isla, tarjeta), extra: `<div class="isla-grande"><div style="display:flex;justify-content:center">${vidasHtml(est, "#E5484D", 26)}</div><div style="text-align:center;font-weight:700;color:${est.hex}">${est.txt} · NEW ${marc} TOT</div></div>` };
     }
     const frac = est.corre ? Math.min(1, est.min / 90) : 1;
-    const tarjeta = `<div class="uep blanca" style="box-shadow:inset 0 0 0 2px ${est.hex}"><div class="la-cab"><span class="marca">${sello}Último en pie · J16</span>${vidasHtml(est, "#E5484D", 14)}</div><div class="fila-marcador"><div class="eq"><span class="anillo">${aro(frac, est.hex, "rgba(20,10,40,.08)", 64, 5)}<span class="dentro">${prenda(NEW, 36)}</span></span></div><div class="marcador">${est.g[0]}<span class="guion">–</span>${est.g[1]}</div><div class="eq der"><span>TOT</span>${prenda(TOT, 30)}</div></div><div class="tuyo"><span style="font-weight:700;color:${est.tono === "ambar" ? "var(--ambar-tinta)" : est.hex}">${est.txt}</span>${relojU(est)}</div></div>`;
+    const tarjeta = `<div class="uep blanca" style="box-shadow:inset 0 0 0 2px ${est.hex}"><div class="la-cab"><span class="marca">${sello}Último en pie · J16</span>${vidasHtml(est, "#E5484D", 14)}</div><div class="fila-marcador"><div class="eq">${sinAro ? `${prenda(NEW, 40)}<span>NEW</span>` : `<span class="anillo">${aro(frac, est.hex, "rgba(20,10,40,.08)", 64, 5)}<span class="dentro">${prenda(NEW, 36)}</span></span>`}</div><div class="marcador">${est.g[0]}<span class="guion">–</span>${est.g[1]}</div><div class="eq der"><span>TOT</span>${prenda(TOT, 30)}</div></div><div class="tuyo"><span style="font-weight:700;color:${est.tono === "ambar" ? "var(--ambar-tinta)" : est.hex}">${est.txt}</span>${relojU(est)}</div></div>`;
     const isla = `<span class="izq"><span style="display:inline-grid">${aro(frac, est.hex, "rgba(255,255,255,.2)", 24, 3)}</span><span class="cifra">${marc}</span></span><span class="der">${corazon(true, "#E5484D", 14)}<span class="cifra">${est.menos ? 3 : 4}</span></span>`;
-    return { tarjeta: telBloq(isla, tarjeta), extra: `<div class="isla-grande"><div class="fila-marcador"><div class="eq"><span class="anillo" style="width:48px;height:48px">${aro(frac, est.hex, "rgba(255,255,255,.15)", 48, 4)}<span class="dentro">${prenda(NEW, 26)}</span></span></div><div class="marcador" style="font-size:30px">${marc}</div><div class="eq der">${vidasHtml(est, "#E5484D", 13)}</div></div></div>` };
+    return { card: tarjeta, isla, tarjeta: telBloq(isla, tarjeta), extra: `<div class="isla-grande"><div class="fila-marcador"><div class="eq"><span class="anillo" style="width:48px;height:48px">${aro(frac, est.hex, "rgba(255,255,255,.15)", 48, 4)}<span class="dentro">${prenda(NEW, 26)}</span></span></div><div class="marcador" style="font-size:30px">${marc}</div><div class="eq der">${vidasHtml(est, "#E5484D", 13)}</div></div></div>` };
   }
   const INFO_U = {
     A: { n: "Semáforo", idea: "Toda la tarjeta toma el color de cómo va tu equipo. Se lee desde lejos, con el teléfono en la mesa.", mas: ["El estado se entiende sin leer", "Encaja con los tres colores de En vivo"], menos: ["Mucho color en la pantalla de bloqueo durante 90 minutos"] },
@@ -467,7 +482,7 @@ h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 4
   };
 
   /* ── 4 · Android ──────────────────────────────────────────────── */
-  function varA(letra) {
+  function varA(letra, grande = false) {
     const est = Q[S.a], p = puntos(PICK[0], PICK[1], est.gl, est.gv);
     const cab = (t) => `<div class="cab"><span class="ic">23</span><span>Jaffett23 · ${t}</span><span class="flecha"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="#5B6478" stroke-width="2.4" stroke-linecap="round"/></svg></span></div>`;
     const rel = est.corre ? `<span class="reloj-p" data-reloj="a" style="color:var(--magenta-tinta)">${textoReloj(est, baseA)}</span>` : `<span class="reloj-p quieto">${est.txt}</span>`;
@@ -488,6 +503,12 @@ h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 4
       const linea = `<div class="linea-t"><div class="pista"></div><div class="avance" style="width:${minAhora / 90 * 100}%"></div><div class="mt" style="left:50%"></div>${goles.map((g) => `<div class="ev" style="left:${g.m / 90 * 100}%;background:${g.l ? "#E0202B" : "#1846B0"}">${g.m}</div>`).join("")}<span class="et" style="left:0">0'</span><span class="et" style="left:calc(50% - 8px)">45'</span><span class="et" style="right:0">90'</span></div>`;
       ceRr = `<div class="noti">${cab("Premier")}<div style="display:flex;align-items:center;gap:10px">${prenda(ARS, 22)}<b class="cifra" style="font-size:22px">${est.gl}–${est.gv}</b>${prenda(CHE, 22)}<span style="flex:1"></span>${rel}<b class="pts" style="font-size:16px;color:var(--verde)">+${p}</b></div>${linea}</div>`;
       abierta = `<div class="noti">${cab("Premier")}<div class="fila-marcador"><div class="eq">${prenda(ARS, 28)}ARS</div><div class="marcador">${est.gl}<span class="guion">–</span>${est.gv}</div><div class="eq der">CHE${prenda(CHE, 28)}</div></div>${linea}<div class="tuyo"><span class="chip">Tú <b>2–1</b></span>${rel}<b class="pts" style="font-size:22px;color:var(--verde)">+${p}</b></div></div>`;
+    }
+    if (letra === "C" && grande) {
+      const minAhora = est.corre ? Math.min(90, est.min + 1) : (est.k === "descanso" ? 45 : 90);
+      const linea = `<div class="linea-t"><div class="pista"></div><div class="avance" style="width:${minAhora / 90 * 100}%"></div><div class="mt" style="left:50%"></div>${goles.map((g) => `<div class="ev" style="left:${g.m / 90 * 100}%;background:${g.l ? "#E0202B" : "#1846B0"}">${g.m}</div>`).join("")}<span class="et" style="left:0">0'</span><span class="et" style="left:calc(50% - 8px)">45'</span><span class="et" style="right:0">90'</span></div>`;
+      ceRr = `<div class="noti">${cab("Premier")}<div class="fila-marcador"><div class="eq">${prenda(ARS, 28)}ARS</div><div class="marcador" style="font-size:40px">${est.gl}<span class="guion">–</span>${est.gv}</div><div class="eq der">CHE${prenda(CHE, 28)}</div></div>${linea}<div class="tuyo" style="font-size:12.5px">${rel}<span>Tú 2–1 · <b class="pts" style="font-size:17px;color:var(--verde)">+${p}</b></span></div></div>`;
+      abierta = `<div class="noti">${cab("Premier")}<div class="fila-marcador"><div class="eq">${prenda(ARS, 34)}Arsenal</div><div class="marcador" style="font-size:52px">${est.gl}<span class="guion">–</span>${est.gv}</div><div class="eq der">Chelsea${prenda(CHE, 34)}</div></div><div style="text-align:center;font-size:13px">${rel}</div>${linea}<div class="tuyo"><span class="chip">Tú <b>2–1</b></span><span style="display:flex;align-items:center;gap:8px">${casillas(est)}<b class="pts" style="font-size:24px;color:var(--verde)">+${p}</b></span></div></div>`;
     }
     const otras = `<div class="otras"><div class="noti">Mensajes · 2 nuevos</div></div>`;
     return `<div class="sombra"><div class="barra-est"><span>9:47</span><span>5G ▮</span></div><div class="hora-a">9:47</div>${ceRr}${otras}</div><p class="rotulo" style="margin-top:6px">Desplegada</p><div class="sombra" style="padding-top:12px">${abierta}</div>`;
@@ -514,7 +535,8 @@ h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 4
   }
   function pintarQ() {
     const est = Q[S.q];
-    if (est.corre) base = Date.now() - est.min * 60000;
+    if (est.corre && pintarQ.k !== est.k) base = Date.now() - est.min * 60000;
+    pintarQ.k = est.k;
     document.getElementById("ley-q").textContent = est.ley;
     document.getElementById("g-q").innerHTML = ["A", "B", "C"].map((l) => {
       const v = varQ(l);
@@ -523,7 +545,8 @@ h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 4
   }
   function pintarU() {
     const est = U[S.u];
-    if (est.corre) baseU = Date.now() - est.min * 60000;
+    if (est.corre && pintarU.k !== est.k) baseU = Date.now() - est.min * 60000;
+    pintarU.k = est.k;
     document.getElementById("ley-u").textContent = leyU[est.k];
     document.getElementById("g-u").innerHTML = ["A", "B", "C"].map((l) => {
       const v = varU(l);
@@ -541,13 +564,32 @@ h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 4
   }
   function pintarA() {
     const est = Q[S.a];
-    if (est.corre) baseA = Date.now() - est.min * 60000;
+    if (est.corre && pintarA.k !== est.k) baseA = Date.now() - est.min * 60000;
+    pintarA.k = est.k;
     document.getElementById("g-a").innerHTML = ["A", "B", "C"].map((l) => `<article class="var">${cab(l, INFO_A[l], l === "A")}${varA(l)}${notas(INFO_A[l])}</article>`).join("");
   }
-  conmutador("c-q", Q, "q", pintarQ);
-  conmutador("c-u", U, "u", pintarU);
-  conmutador("c-a", Q, "a", pintarA);
-  pintarQ(); pintarU(); pintarW(); pintarA();
+  function pintarE() {
+    const q = { A: varQ("A"), C: varQ("C") }, u = { A: varU("A"), B: varU("B"), C: varU("C", true) };
+    const w = VW.C;
+    const pieza = (t, cuerpo) => `<article class="var"><div class="var-cab"><h3 class="var-nombre">${t}</h3></div>${cuerpo}</article>`;
+    const quin = pieza("Live Activity · quiniela", `${telBloq(q.C.isla, q.A.card)}<p class="rotulo">Isla desplegada · mínima · reloj</p><div class="debajo">${q.C.grande}<div class="pareja"><div class="minis"><span class="isla-mini"><span class="bola">${q.C.mini}</span><span>Isla mínima</span></span></div>${q.A.reloj}</div></div>`);
+    const uep = pieza("Live Activity · Último en pie", `${telBloq(u.B.isla, u.C.card)}<p class="rotulo">Isla desplegada</p><div class="debajo">${u.A.extra}</div>`);
+    const wid = pieza("Widgets · Mixto", `<div class="tel inicio" style="height:auto;min-height:0;padding-bottom:22px"><div class="isla"></div><div class="zona-widgets">${w.chico()}${wUep()}${w.mediano()}</div><div class="iconos"><i></i><i></i><i></i><i></i></div></div><p class="rotulo">Pantalla de bloqueo · Android</p><div class="debajo"><div class="accesorios">${w.circ}${w.rect()}</div><div class="android"><small>Android · mediano</small>${w.android()}</div></div>`);
+    const andr = pieza("Android · notificación fija", varA("C", true));
+    document.getElementById("g-e").innerHTML = quin + uep + wid + andr;
+  }
+  function pintarTodo() {
+    for (const [id, k] of [["c-q", "q"], ["c-a", "a"], ["c-eq", "q"], ["c-u", "u"], ["c-eu", "u"]]) {
+      document.getElementById(id).querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.i) === S[k])));
+    }
+    pintarQ(); pintarU(); pintarA(); pintarE();
+  }
+  conmutador("c-q", Q, "q", pintarTodo);
+  conmutador("c-u", U, "u", pintarTodo);
+  conmutador("c-a", Q, "a", pintarTodo);
+  conmutador("c-eq", Q, "q", () => { S.a = S.q; pintarTodo(); });
+  conmutador("c-eu", U, "u", pintarTodo);
+  pintarQ(); pintarU(); pintarW(); pintarA(); pintarE();
 
   /* El reloj corre cada segundo; la «consulta» repone cada 30 segundos. */
   const pulso = document.getElementById("pulso"), pulsoT = document.getElementById("pulso-t");

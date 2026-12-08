@@ -250,3 +250,15 @@ de Braulio con su fecha, y entonces se construye.
   (A semáforo, B corazones, C anillo), de los widgets (A cierra pronto, B tu jornada, C mixto)
   y de la notificación fija de Android (A marcador, B tus puntos, C línea de tiempo). Espera
   la elección de Braulio.
+- **Elegido por Braulio el 8 de diciembre de 2026 a las 11:01 de CDMX** (compuesto en la sección
+  «Lo elegido» de `49-widgets.html`):
+  - Quiniela: la tarjeta de bloqueo de **A** (un partido, tu marcador, las tres casillas y
+    «si terminara ahora») con la **Isla de C** (compacta: prenda, marcador y total de la jornada
+    con punto lima; desplegada: marcador y «jornada N»; mínima: el total). El reloj, de A.
+  - Último en pie: la tarjeta de **C sin el anillo del tiempo** (borde del color del estado,
+    prenda, marcador, estado y minuto, vidas arriba), la **Isla compacta de B** (tus vidas y
+    el marcador con el punto del estado) y la **desplegada de A**.
+  - Widgets: **C, Mixto** (chico «cierra pronto» o Último en pie a elegir; mediano con cuenta
+    atrás y tu jornada; bloqueo circular con tus puntos y rectangular con el cierre; Android
+    mediano con los dos).
+  - Android: **C, Línea de tiempo, con el marcador más grande** (40 cerrada, 52 desplegada).
