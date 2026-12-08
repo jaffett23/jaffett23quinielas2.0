@@ -318,3 +318,16 @@ ya evita. Si alguien reescribe el envío, que no las pierda:
   `app.json`: la decide `VERSION_APP` del entorno de EAS (`app.config.js`, 8 de diciembre de
   2026). Publicar a `preview` sin `--environment preview` mandaría la OTA a la 2.0.0, y el
   iPhone no la vería.
+
+- **Un `null` en las props de un widget truena `updateTimeline`** («Exception in HostFunction:
+  <unknown>»): UserDefaults no guarda `NSNull`. `registro.ios.ts` limpia los nulos (`sinNulos`)
+  antes de escribir. Pasó el 8 de diciembre de 2026: los widgets salían vacíos.
+- **Nada de componentes anidados dentro de una función `'widget'`** (8 de diciembre de 2026). El
+  React Compiler toma `const Prenda = (...) => <ZStack…/>` por componente y le mete `_c(n)`, su
+  caché; dentro de la extensión `_c` no existe, el diseño truena y, en la compilación de
+  lanzamiento, no hay cuadro rojo: la Live Activity sale **negra** y el widget **en blanco**. Las
+  piezas van como funciones en minúscula que se llaman (`{prenda(p.local, 26)}`).
+  `fuera-espejo.test.ts` lo vigila. Para ver lo que de verdad viaja, los diseños están como texto
+  en el `.hbc` exportado (en UTF-16 si llevan acentos): buscar `function(p,env){`.
+- **En Live Activities el fondo es `activityBackgroundTint`**, no `containerBackground`. Y un
+  `linearGradient` en `containerBackground` de widget no pintó: el de «Cierra pronto» es liso.

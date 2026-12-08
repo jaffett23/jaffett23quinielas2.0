@@ -18,12 +18,18 @@ const CierraPronto = (p: PropsWidgets, env: WidgetEnvironment<ConfigLiga>) => {
   /* espejo:colores */ const C = { magenta: "#EF3093", magentaTinta: "#C81F78" }; /* fin */
   const elegida = env.configuration?.liga;
   const l = (elegida && elegida !== "auto" ? p.ligas.find((x) => x.clave === elegida) : undefined) ?? p.ligas[0];
+  // A más de un día, «5 d, 22 h» (estilo relativo del sistema, en el idioma del teléfono); dentro
+  // del último día, el reloj que corre: «7:41:12». Sin esto se leía «142:21:47».
+  const plazo = (cierre: number) =>
+    cierre - ((env as { timestamp?: number }).timestamp ?? p.escrito) > 86_400_000
+      ? { date: new Date(cierre), dateStyle: "relative" as const }
+      : { timerInterval: { lower: new Date(Math.min(p.escrito, cierre)), upper: new Date(cierre) }, countsDown: true };
   const cifra = (tam: number) => font({ size: tam, weight: "heavy", design: "rounded" });
   const faltan = l ? p.t.faltan.replace("{n}", String(l.faltan)).replace("{m}", String(l.partidos)) : "";
 
-  const Cuenta = ({ tam, color }: { tam: number; color: string }) =>
+  const cuenta = (tam: number, color: string) =>
     l && l.cierre != null ? (
-      <Text timerInterval={{ lower: new Date(Math.min(p.escrito, l.cierre)), upper: new Date(l.cierre) }} countsDown
+      <Text {...plazo(l.cierre)}
         modifiers={[cifra(tam), monospacedDigit(), foregroundStyle(color), lineLimit(1)]} />
     ) : (
       <Text modifiers={[cifra(tam), foregroundStyle(color)]}>{l && l.faltan === 0 ? p.t.listo : "—"}</Text>
@@ -33,7 +39,7 @@ const CierraPronto = (p: PropsWidgets, env: WidgetEnvironment<ConfigLiga>) => {
     return (
       <VStack alignment="leading" spacing={1}>
         <Text modifiers={[font({ size: 13, weight: "semibold" }), lineLimit(1)]}>{l ? `${l.nombre} · ${p.t.cierraEn}` : p.t.sinLigas}</Text>
-        <Cuenta tam={20} color="#FFFFFF" />
+        {cuenta(20, "#FFFFFF")}
       </VStack>
     );
   }
@@ -50,7 +56,7 @@ const CierraPronto = (p: PropsWidgets, env: WidgetEnvironment<ConfigLiga>) => {
       </HStack>
       <Spacer />
       <Text modifiers={[font({ size: 11.5, weight: "bold" }), foregroundStyle(C.magentaTinta), padding({ horizontal: 9, vertical: 3 }), background("#FFFFFF"), cornerRadius(10)]}>{p.t.cierraEn}</Text>
-      <Cuenta tam={26} color="#FFFFFF" />
+      {cuenta(26, "#FFFFFF")}
       <Spacer />
       <Text modifiers={[font({ size: 12, weight: "semibold" }), foregroundStyle("#FFFFFFD9"), lineLimit(1)]}>{faltan}</Text>
     </VStack>

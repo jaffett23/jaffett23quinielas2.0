@@ -17,6 +17,12 @@ const TuJornada = (p: PropsWidgets, env: WidgetEnvironment<ConfigLiga>) => {
   /* espejo:colores */ const C = { magenta: "#EF3093", magentaTinta: "#C81F78", tinta: "#0C0B12", tinta2: "#5F5C6B", tinta3: "#8E8B99", lima: "#D8FF5E", limaTinta: "#24330A" }; /* fin */
   const elegida = env.configuration?.liga;
   const l = (elegida && elegida !== "auto" ? p.ligas.find((x) => x.clave === elegida) : undefined) ?? p.ligas[0];
+  // A más de un día, «5 d, 22 h» (estilo relativo del sistema, en el idioma del teléfono); dentro
+  // del último día, el reloj que corre: «7:41:12». Sin esto se leía «142:21:47».
+  const plazo = (cierre: number) =>
+    cierre - ((env as { timestamp?: number }).timestamp ?? p.escrito) > 86_400_000
+      ? { date: new Date(cierre), dateStyle: "relative" as const }
+      : { timerInterval: { lower: new Date(Math.min(p.escrito, cierre)), upper: new Date(cierre) }, countsDown: true };
   const cifra = (tam: number) => font({ size: tam, weight: "heavy", design: "rounded" });
   const mios = l ? l.mios : 0;
   const pronos = l ? l.pronos : 0;
@@ -52,7 +58,7 @@ const TuJornada = (p: PropsWidgets, env: WidgetEnvironment<ConfigLiga>) => {
         <Spacer />
         <Text modifiers={[font({ size: 11.5, weight: "bold" }), foregroundStyle(C.limaTinta), padding({ horizontal: 9, vertical: 3 }), background(C.lima), cornerRadius(10)]}>{p.t.cierraEn}</Text>
         {l && l.cierre != null ? (
-          <Text timerInterval={{ lower: new Date(Math.min(p.escrito, l.cierre)), upper: new Date(l.cierre) }} countsDown
+          <Text {...plazo(l.cierre)}
             modifiers={[cifra(22), monospacedDigit(), foregroundStyle(tinta), lineLimit(1)]} />
         ) : (
           <Text modifiers={[cifra(22), foregroundStyle(tinta)]}>{l && l.faltan === 0 ? p.t.listo : "—"}</Text>

@@ -48,3 +48,14 @@ test("los nombres cortos de liga son los de las reglas", () => {
   }
   assert.ok(vistos >= 6);
 });
+
+// El React Compiler toma por componente a toda función con Mayúscula que devuelve JSX y le mete
+// `_c(n)`, su caché. Dentro de la extensión `_c` no existe: el diseño truena y el sistema pinta la
+// Live Activity en negro y el widget en blanco (8 de diciembre de 2026). Dentro de una función
+// 'widget', las piezas son funciones en minúscula que se llaman: `{prenda(p.local, 26)}`.
+test("ninguna función 'widget' trae componentes anidados", () => {
+  for (const f of archivos.filter((x) => x.includes("/ios/"))) {
+    const anidados = [...readFileSync(f, "utf8").matchAll(/^[ \t]+(?:const\s+([A-Z]\w*)\s*=\s*\(|function\s+([A-Z]\w*))/gm)].map((m) => m[1] ?? m[2]);
+    assert.deepEqual(anidados, [], `${f}: ${anidados.join(", ")}`);
+  }
+});

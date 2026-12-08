@@ -19,6 +19,12 @@ const UltimoEnPie = (p: PropsWidgets, env: WidgetEnvironment) => {
   const tenue = oscuro ? "#FFFFFFA6" : C.tinta2;
   const vidas = u ? u.vidas : 0;
   const total = Math.max(5, vidas);
+  // A más de un día, «5 d, 22 h» (estilo relativo del sistema, en el idioma del teléfono); dentro
+  // del último día, el reloj que corre: «7:41:12». Sin esto se leía «142:21:47».
+  const plazo = (cierre: number) =>
+    cierre - ((env as { timestamp?: number }).timestamp ?? p.escrito) > 86_400_000
+      ? { date: new Date(cierre), dateStyle: "relative" as const }
+      : { timerInterval: { lower: new Date(Math.min(p.escrito, cierre)), upper: new Date(cierre) }, countsDown: true };
 
   return (
     <VStack alignment="leading" spacing={0} modifiers={[padding({ all: 2 }), frame({ maxWidth: Infinity, maxHeight: Infinity, alignment: "leading" }),
@@ -51,7 +57,7 @@ const UltimoEnPie = (p: PropsWidgets, env: WidgetEnvironment) => {
       {u && u.cierre != null ? (
         <HStack spacing={4} modifiers={[padding({ top: 4 })]}>
           <Text modifiers={[font({ size: 12, weight: "semibold" }), foregroundStyle(tenue)]}>{p.t.cierraEn}</Text>
-          <Text timerInterval={{ lower: new Date(Math.min(p.escrito, u.cierre)), upper: new Date(u.cierre) }} countsDown
+          <Text {...plazo(u.cierre)}
             modifiers={[font({ size: 12, weight: "bold" }), monospacedDigit(), foregroundStyle(tinta), lineLimit(1)]} />
         </HStack>
       ) : null}

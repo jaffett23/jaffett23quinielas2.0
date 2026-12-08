@@ -40,7 +40,7 @@ const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) 
   const velo = oscuro ? "#FFFFFF1F" : "#0C0B1212";
   const cifra = (tam: number) => font({ size: tam, weight: "heavy", design: "rounded" });
 
-  const Prenda = ({ e, t }: { e: PropsQuiniela["local"]; t: number }) => (
+  const prenda = (e: PropsQuiniela["local"], t: number) => (
     <ZStack modifiers={[frame({ width: t, height: t })]}>
       <Image systemName="tshirt.fill" size={t} color={e.c1 ?? C.tinta3} />
       <Image systemName="tshirt" size={t} color={e.c2 ?? "#0C0B1240"} />
@@ -48,7 +48,7 @@ const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) 
   );
 
   // El minuto que corre solo. Sin horas: pasado el 60 se lee «65:12».
-  const Reloj = ({ tam, color, ancho }: { tam: number; color: string; ancho: number }) =>
+  const reloj = (tam: number, color: string, ancho: number) =>
     corre ? (
       <Text
         timerInterval={{ lower: new Date(p.reloj.desde ?? 0), upper: new Date((p.reloj.desde ?? 0) + 4 * 3600 * 1000) }}
@@ -60,22 +60,22 @@ const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) 
       <Text modifiers={[font({ size: tam, weight: "bold" }), foregroundStyle(tenue), lineLimit(1)]}>{quieto}</Text>
     );
 
-  const Sello = () => (
+  const sello = () => (
     <ZStack modifiers={[frame({ width: 18, height: 18 })]}>
       <RoundedRectangle cornerRadius={6} modifiers={[foregroundStyle(C.magenta)]} />
       <Text modifiers={[font({ size: 10, weight: "heavy", design: "rounded" }), foregroundStyle("#FFFFFF")]}>23</Text>
     </ZStack>
   );
 
-  const Casillas = ({ on, off }: { on: string; off: string }) => (
+  const casillas = (on: string, off: string) => (
     <HStack spacing={3}>
       {p.casillas.map((ok, i) => <RoundedRectangle key={i} cornerRadius={3} modifiers={[foregroundStyle(ok ? on : off), frame({ width: 16, height: 6 })]} />)}
     </HStack>
   );
 
-  const Marcador = ({ tam, prenda, color }: { tam: number; prenda: number; color: string }) => (
+  const marcador = (tam: number, tPrenda: number, color: string) => (
     <HStack spacing={8}>
-      <Prenda e={p.local} t={prenda} />
+      {prenda(p.local, tPrenda)}
       <Text modifiers={[font({ size: 15, weight: "bold" }), foregroundStyle(color)]}>{p.local.abrev}</Text>
       <Spacer />
       <Text modifiers={[cifra(tam), monospacedDigit(), foregroundStyle(color)]}>{p.gl}</Text>
@@ -83,11 +83,11 @@ const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) 
       <Text modifiers={[cifra(tam), monospacedDigit(), foregroundStyle(color)]}>{p.gv}</Text>
       <Spacer />
       <Text modifiers={[font({ size: 15, weight: "bold" }), foregroundStyle(color)]}>{p.visitante.abrev}</Text>
-      <Prenda e={p.visitante} t={prenda} />
+      {prenda(p.visitante, tPrenda)}
     </HStack>
   );
 
-  const Tu = ({ fondo, color }: { fondo: string; color: string }) => (
+  const tu = (fondo: string, color: string) => (
     <HStack spacing={5} modifiers={[padding({ horizontal: 10, vertical: 5 }), background(fondo), cornerRadius(14)]}>
       <Text modifiers={[font({ size: 12.5, weight: "semibold" }), foregroundStyle(color)]}>{T.tu}</Text>
       <Text modifiers={[cifra(14), foregroundStyle(color)]}>{`${p.tu[0]}–${p.tu[1]}`}</Text>
@@ -99,17 +99,17 @@ const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) 
     banner: (
       <VStack spacing={10} modifiers={[padding({ all: 14 }), activityBackgroundTint(oscuro ? "#0C0B12D1" : "#FFFFFFDB")]}>
         <HStack spacing={6}>
-          <Sello />
+          {sello()}
           <Text modifiers={[font({ size: 12, weight: "semibold" }), foregroundStyle(tenue)]}>{liga}</Text>
           <Spacer />
           {corre ? <Circle modifiers={[foregroundStyle(oscuro ? C.lima : C.magentaTinta), frame({ width: 6, height: 6 })]} /> : null}
-          <Reloj tam={12} color={oscuro ? C.lima : C.magentaTinta} ancho={44} />
+          {reloj(12, oscuro ? C.lima : C.magentaTinta, 44)}
         </HStack>
-        <Marcador tam={40} prenda={26} color={tinta} />
+        {marcador(40, 26, tinta)}
         <HStack spacing={8}>
-          <Tu fondo={velo} color={tinta} />
+          {tu(velo, tinta)}
           <Spacer />
-          <Casillas on={oscuro ? C.lima : C.verde} off={velo} />
+          {casillas(oscuro ? C.lima : C.verde, velo)}
           <Text modifiers={[cifra(24), foregroundStyle(tinta)]}>{`+${p.puntos}`}</Text>
         </HStack>
       </VStack>
@@ -120,7 +120,7 @@ const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) 
         <HStack>
           <Text modifiers={[font({ size: 11, weight: "semibold" }), foregroundStyle("#FFFFFFB3")]}>{`${p.local.abrev} · ${p.visitante.abrev}`}</Text>
           <Spacer />
-          <Reloj tam={11} color="#FFFFFFB3" ancho={40} />
+          {reloj(11, "#FFFFFFB3", 40)}
         </HStack>
         <HStack>
           <Text modifiers={[cifra(22), monospacedDigit(), foregroundStyle("#FFFFFF")]}>{`${p.gl}–${p.gv}`}</Text>
@@ -132,37 +132,37 @@ const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) 
     // Isla compacta (C con el minuto): tu prenda local y el marcador; el minuto en lima.
     compactLeading: (
       <HStack spacing={5}>
-        <Prenda e={p.local} t={18} />
+        {prenda(p.local, 18)}
         <Text modifiers={[cifra(14), monospacedDigit(), foregroundStyle("#FFFFFF")]}>{`${p.gl}–${p.gv}`}</Text>
       </HStack>
     ),
     compactTrailing: (
       <HStack spacing={4}>
         {corre ? <Circle modifiers={[foregroundStyle(C.lima), frame({ width: 6, height: 6 })]} /> : null}
-        <Reloj tam={14} color={C.lima} ancho={44} />
+        {reloj(14, C.lima, 44)}
       </HStack>
     ),
-    minimal: <Reloj tam={12} color={C.lima} ancho={36} />,
+    minimal: reloj(12, C.lima, 36),
     // Isla desplegada de A.
     expandedLeading: (
       <HStack spacing={6} modifiers={[padding({ leading: 6 })]}>
-        <Sello />
+        {sello()}
         <Text modifiers={[font({ size: 12, weight: "semibold" }), foregroundStyle("#FFFFFF99")]}>{liga}</Text>
       </HStack>
     ),
     expandedTrailing: (
       <HStack spacing={5} modifiers={[padding({ trailing: 6 })]}>
         {corre ? <Circle modifiers={[foregroundStyle(C.lima), frame({ width: 6, height: 6 })]} /> : null}
-        <Reloj tam={12} color={C.lima} ancho={44} />
+        {reloj(12, C.lima, 44)}
       </HStack>
     ),
     expandedBottom: (
       <VStack spacing={10} modifiers={[padding({ horizontal: 6, bottom: 4 })]}>
-        <Marcador tam={32} prenda={24} color="#FFFFFF" />
+        {marcador(32, 24, "#FFFFFF")}
         <HStack>
-          <Tu fondo="#FFFFFF1F" color="#FFFFFF" />
+          {tu("#FFFFFF1F", "#FFFFFF")}
           <Spacer />
-          <Casillas on={C.lima} off="#FFFFFF29" />
+          {casillas(C.lima, "#FFFFFF29")}
           <Text modifiers={[cifra(22), foregroundStyle(C.lima)]}>{`+${p.puntos}`}</Text>
         </HStack>
       </VStack>

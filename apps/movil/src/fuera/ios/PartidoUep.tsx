@@ -35,14 +35,14 @@ const PartidoUep = (p: PropsTarjetaUep, env: LiveActivityEnvironment) => {
   const cifra = (tam: number) => font({ size: tam, weight: "heavy", design: "rounded" });
   const total = Math.max(5, p.vidas);
 
-  const Prenda = ({ e, t }: { e: PropsUep["local"]; t: number }) => (
+  const prenda = (e: PropsUep["local"], t: number) => (
     <ZStack modifiers={[frame({ width: t, height: t })]}>
       <Image systemName="tshirt.fill" size={t} color={e.c1 ?? C.tinta3} />
       <Image systemName="tshirt" size={t} color={e.c2 ?? "#0C0B1240"} />
     </ZStack>
   );
 
-  const Reloj = ({ tam, color }: { tam: number; color: string }) =>
+  const reloj = (tam: number, color: string) =>
     corre ? (
       <Text
         timerInterval={{ lower: new Date(p.reloj.desde ?? 0), upper: new Date((p.reloj.desde ?? 0) + 4 * 3600 * 1000) }}
@@ -55,7 +55,7 @@ const PartidoUep = (p: PropsTarjetaUep, env: LiveActivityEnvironment) => {
     );
 
   // El que está en juego (va empatando o perdiendo) se ve a medias: es el que puedes perder.
-  const Vidas = ({ t }: { t: number }) => (
+  const vidas = (t: number) => (
     <HStack spacing={2}>
       {Array.from({ length: total }, (_, i) => (
         <Image key={i} systemName={i < p.vidas ? "heart.fill" : "heart"} size={t} color={C.rojo}
@@ -64,7 +64,7 @@ const PartidoUep = (p: PropsTarjetaUep, env: LiveActivityEnvironment) => {
     </HStack>
   );
 
-  const Sello = () => (
+  const sello = () => (
     <ZStack modifiers={[frame({ width: 18, height: 18 })]}>
       <RoundedRectangle cornerRadius={6} modifiers={[foregroundStyle(C.magenta)]} />
       <Text modifiers={[font({ size: 10, weight: "heavy", design: "rounded" }), foregroundStyle("#FFFFFF")]}>23</Text>
@@ -79,13 +79,13 @@ const PartidoUep = (p: PropsTarjetaUep, env: LiveActivityEnvironment) => {
       <VStack spacing={10} modifiers={[padding({ all: 14 }), activityBackgroundTint(oscuro ? "#0C0B12D1" : "#FFFFFFE0"),
         strokeBorder({ content: tono, style: { lineWidth: 2 }, shape: "containerRelativeShape" })]}>
         <HStack spacing={6}>
-          <Sello />
+          {sello()}
           <Text modifiers={[font({ size: 12, weight: "semibold" }), foregroundStyle(tenue)]}>{T.ultimoEnPie}</Text>
           <Spacer />
-          <Vidas t={14} />
+          {vidas(14)}
         </HStack>
         <HStack spacing={8}>
-          <Prenda e={p.local} t={p.lado === "local" ? 40 : 30} />
+          {prenda(p.local, p.lado === "local" ? 40 : 30)}
           <Text modifiers={[font({ size: 15, weight: "bold" }), foregroundStyle(tinta)]}>{p.local.abrev}</Text>
           <Spacer />
           <Text modifiers={[cifra(40), monospacedDigit(), foregroundStyle(tinta)]}>{p.gl}</Text>
@@ -93,12 +93,12 @@ const PartidoUep = (p: PropsTarjetaUep, env: LiveActivityEnvironment) => {
           <Text modifiers={[cifra(40), monospacedDigit(), foregroundStyle(tinta)]}>{p.gv}</Text>
           <Spacer />
           <Text modifiers={[font({ size: 15, weight: "bold" }), foregroundStyle(tinta)]}>{p.visitante.abrev}</Text>
-          <Prenda e={p.visitante} t={p.lado === "visitante" ? 40 : 30} />
+          {prenda(p.visitante, p.lado === "visitante" ? 40 : 30)}
         </HStack>
         <HStack>
           <Text modifiers={[font({ size: 15, weight: "bold" }), foregroundStyle(oscuro ? tono : tonoTexto)]}>{estado}</Text>
           <Spacer />
-          <Reloj tam={12} color={tenue} />
+          {reloj(12, tenue)}
         </HStack>
       </VStack>
     ),
@@ -107,7 +107,7 @@ const PartidoUep = (p: PropsTarjetaUep, env: LiveActivityEnvironment) => {
         <HStack>
           <Text modifiers={[font({ size: 11, weight: "semibold" }), foregroundStyle(tono)]}>{estado}</Text>
           <Spacer />
-          <Reloj tam={11} color="#FFFFFFB3" />
+          {reloj(11, "#FFFFFFB3")}
         </HStack>
         <HStack>
           <Text modifiers={[cifra(22), monospacedDigit(), foregroundStyle("#FFFFFF")]}>{marcador}</Text>
@@ -139,16 +139,16 @@ const PartidoUep = (p: PropsTarjetaUep, env: LiveActivityEnvironment) => {
     // Isla desplegada de A: tu prenda, cómo va y tus vidas.
     expandedBottom: (
       <HStack spacing={10} modifiers={[padding({ horizontal: 8, bottom: 4 })]}>
-        <Prenda e={mio} t={30} />
+        {prenda(mio, 30)}
         <VStack alignment="leading" spacing={2}>
           <Text modifiers={[font({ size: 15, weight: "bold" }), foregroundStyle(tono)]}>{estado}</Text>
           <Text modifiers={[font({ size: 12, weight: "medium" }), foregroundStyle("#FFFFFFB3")]}>{`${p.local.abrev} ${marcador} ${p.visitante.abrev}`}</Text>
         </VStack>
         <Spacer />
-        <Vidas t={13} />
+        {vidas(13)}
       </HStack>
     ),
-    expandedTrailing: <Reloj tam={12} color="#FFFFFFB3" />,
+    expandedTrailing: reloj(12, "#FFFFFFB3"),
   };
 };
 
