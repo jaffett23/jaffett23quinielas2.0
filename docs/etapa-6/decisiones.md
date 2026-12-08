@@ -266,3 +266,95 @@ de Braulio con su fecha, y entonces se construye.
   quiniela, la Isla compacta enseña **el minuto del partido** (punto lima y «38'») en lugar del
   total de la jornada, y la mínima también el minuto. La Isla desplegada es la de **A**. Todo lo
   demás, aprobado.
+
+## 5. Fantasy
+
+Paso 1 en `47-fantasy-paso-1.md` (7 de diciembre de 2026). Tabla de precios de prueba con el
+Apertura 2026 en `/mnt/project-files/etapa-6/fantasy/fantasy-liga-mx-precios.xlsx`.
+
+### Lo que decidió Braulio el 8 de diciembre de 2026 a las 11:17 de CDMX (D4 corregida a las 11:21)
+
+| # | Tema | Decisión |
+|---|---|---|
+| D1 | Liga | **Liga MX, Clausura 2027**, sola |
+| D2 | Arranque | Apuntar a la **jornada 1** |
+| D3 | Formato | **A**: una plantilla por persona y edición, con cambios por jornada |
+| D4 | Plantilla y presupuesto | **11 + 3**, máximo 3 por equipo. **Ningún jugador cuesta más de 23.** El presupuesto de cada quien para armar su equipo **empieza en 150 y sube de 5 en 5 hasta 200**; el aumento se gana con **los retos con Pronos**, «para premiar la constancia» |
+| D5 | Cambios | **2 por jornada, más 2 de paga** («no asegura ganar puntos ni perderlos; sigue siendo riesgo y estrategia») |
+| D6 | Precios | Fijos toda la edición; los pone un cálculo y se corrigen en el panel |
+| D7 | Puntos | La tabla de 47 §5.2 como punto de partida; se cierra en este paso |
+| D8 | Desempate | Desarrollar más las tres ideas (abajo) |
+| D9 | Coin | **Coin compra los 2 cambios extra de la semana**, como máximo. Cambia lo escrito en 47, que proponía que Coin nunca tocara Fantasy |
+| D10 | Pozo | No en la primera versión |
+| D11 | Pronos | Sí, **en un paso propio antes del estreno** |
+| D12 | Live Activity | Sí, junto con las de la quiniela y Último en pie, en la misma compilación 2.1.0 |
+
+### Cómo lo leo, hasta que Braulio diga otra cosa
+
+- **El presupuesto (D4)** es de la edición: vuelve a 150 en cada torneo. Cada aumento es un
+  asiento con llave, como las Chispas, para que no se cobre dos veces. Lo suben **solo los retos
+  con Pronos** (+5 cada uno); diez llegan a 200. Propuesta de retos, para premiar la constancia
+  y no la suerte de una semana: «Le ganaste a Pronos en la jornada», «Tres jornadas seguidas
+  por encima de Pronos» y «Jugaste todas las jornadas del mes contra Pronos». Se cierran al
+  definir los retos de Fantasy. Un aumento sirve para cambios nuevos; como los precios son
+  fijos, nadie queda por encima de su tope.
+- **Los cambios (D5 y D9)**: 2 gratis por jornada que no se acumulan; hasta 2 más, cada uno
+  pagado con Coin. Precio por decidir (el corazón vale 10 Coin). Coin solo compra el cambio:
+  no compra presupuesto, ni jugadores, ni puntos. **Los puntos que llegan con un cambio
+  comprado cuentan en todas las tablas** (país, amigos y grupos): un solo puntaje por persona
+  (decidido por Braulio el 8 de diciembre de 2026 a las 11:22 de CDMX). El contrapeso es el
+  desempate de la edición, que cuenta los cambios de paga. Esto suma un
+  tercer uso de Coin: `CLAUDE.md` y los términos de Coin (`45-coin-legal.md`) se actualizan
+  el día que se encienda.
+- **Pronos (D11)** arma su plantilla con 150 y se queda en 150 toda la edición: los retos que
+  suben el tope son contra él.
+
+### El precio por posición: lo que encontró la tabla de prueba
+
+23 es el tope de cualquier jugador. Si además el mejor de **cada** posición vale 23, el mejor defensa (53 puntos) cuesta lo mismo que
+Rondón (110): la plantilla óptima compra defensas de 8 puntos y gasta todo en el ataque. Con
+**topes distintos por posición** el problema se va:
+
+| Topes (POR · DEF · MED · DEL) | 150 | 175 | 200 | Defensas en la óptima con 200 |
+|---|---|---|---|---|
+| 23 · 23 · 23 · 23 (lo pedido) | 57 % | 72 % | 84 % | 8, 11 y 11 puntos |
+| **17 · 16 · 21 · 23 (recomendado)** | **61 %** | **~78 %** | **94 %** | 44, 42 y 30 puntos |
+| 15 · 13 · 19 · 23 | 69 % | ~90 % | 100 % | 53, 52 y 51 puntos |
+
+El porcentaje es de los puntos de la mejor plantilla posible (782 en el Apertura). Con la
+recomendada, subir de 150 a 200 vale unos 15 puntos por jornada: el presupuesto que se gana
+jugando se nota, sin que con 200 todos acaben con la misma plantilla.
+
+### D8 · El desempate, desarrollado
+
+**En la tabla de la edición** (país, amigos y grupos):
+
+| Orden | Criterio | Por qué | En contra |
+|---|---|---|---|
+| 1 | Más puntos | El juego | — |
+| 2 | **Menos cambios hechos, contando los de paga** | Premia la plantilla bien pensada desde el principio y **compensa a Coin**: quien compró cambios pierde el empate | Castiga a quien llegó tarde y armó de cero (los cambios previos a su primera jornada no cuentan) |
+| 3 | Mejor jornada | Premia el gran golpe; es fácil de explicar | Puede repetirse en tablas grandes |
+| 4 | Quien completó su plantilla antes | Nunca empata: es un instante | Premia la prisa, no el juicio |
+
+Otras dos que pesé y no recomiendo: **más jornadas ganadas en su tabla** (en una tabla de país
+casi nadie gana una jornada, así que casi siempre empata) y **más puntos del capitán** (mide
+una sola decisión y se cruza con el criterio 1).
+
+**En la tabla de una jornada:**
+
+| Orden | Criterio |
+|---|---|
+| 1 | Más puntos en la jornada |
+| 2 | Más puntos del capitán en la jornada (la decisión de la semana) |
+| 3 | Menos cambios esa jornada, contando los de paga |
+| 4 | Quien dejó lista su plantilla antes del primer partido de la jornada |
+
+**Recomiendo** los dos órdenes de arriba. Se escriben en `packages/reglas/src/tabla-fantasy.ts`,
+con sus pruebas, como el desempate de la quiniela en `tabla.ts`.
+
+### Lo que sigue en el paso 2
+
+El artefacto `50-fantasy.html`, con tres variantes de armar la plantilla, la jornada en vivo y
+la tabla. La migración de Fantasy será la **053** o posterior: la 052 es la de las actividades
+(hilo de los widgets), que ya deja lugar a una Live Activity de Fantasy (`actividades.tipo =
+'fantasy'`, por jornada).
