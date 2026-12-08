@@ -564,7 +564,42 @@ capitán doble, sin cambios a lo largo del torneo; jornadas de 17 en que se cump
   43 % de las jornadas una plantilla común: el que va adelante sube más rápido.
 - **Muro o goleada** y **Juego limpio** salen una de cada tres o cuatro jornadas.
 
-Abierto: si cada punto sube el presupuesto 1 a 1 o se juntan de 5 en 5 (tarjeta de decisión).
+**Cada punto sube el presupuesto 1, al momento, hasta 200** (decidido por Braulio el 8 de
+diciembre de 2026 a las 16:31 de CDMX). Sustituye el «de 5 en 5» de D4. Con estas reglas se
+cierra el paso 2; sigue el paso 3 (base, reglas puras con sus pruebas y la migración 055).
+
+### Ajuste de los retos, 8 de diciembre de 2026 a las 16:36 de CDMX
+
+Braulio: «El chiste es que los que jueguen consistentemente puedan obtener sus 200 de
+presupuesto a media jornada».
+
+- **Reto 1 pasa a «Seis titulares»:** al menos 6 de tus once titulares fueron titulares en sus
+  partidos (antes, los once). Sigue valiendo 1.
+- **Reto 3, la goleada es de 3 goles o más** entre tus once (antes, más de tres).
+- **Ganarle a Pronos** queda fuera del presupuesto: será un reto que paga **Chispas**, aparte
+  (se escribe con los retos de Chispas, en `retos_tipos`). Pesa más cuando ya tienes los 200.
+- **La banca:** los retos se miden con los once que cuentan; quien entró de la banca por un
+  titular sin minutos cuenta en su lugar (lectura mía, sin confirmar).
+
+**Medido otra vez con el Apertura 2026** (3,000 plantillas al azar de jugadores habituales con
+150, sin cambios en todo el torneo; con cambios, la gente llega antes):
+
+| Cada punto sube | Por jornada | Llega a 200 (mediana) | El 25 % más constante | No llega |
+|---|---|---|---|---|
+| 1 | ~2.0 | nunca | nunca | 99 % |
+| 2 | ~3.9 | J13 | J11 | 12 % |
+| **3** | **~5.9** | **J9** | **J8** | **1 %** |
+
+Con 1 por punto la meta no se cumple: el máximo es 5 por jornada y hacen falta 50. **Decidido por
+Braulio el 8 de diciembre de 2026 a las 16:38 de CDMX: cada punto sube 3** (el peso de cada reto
+queda igual: 3 · 6 · 3 · 3, máximo 15 por jornada; `presupuestoPorPunto` en
+`packages/reglas/src/fantasy.ts`).
+Los retos cumplidos por jornada: seis titulares 11.4 de 17, más de 25 6.4, muro o goleada 3.6,
+juego limpio 5.6.
+
+**Precio del cambio extra: 5 Coin cada uno** (decidido por Braulio el 8 de diciembre de 2026 a
+las 16:38 de CDMX). Dos cambios extra en una semana cuestan 10 Coin, lo mismo que un corazón.
+Vive en `config.fantasy` (`cambio_coin`), así que cambiarlo es un `update`.
 
 ## 6. Tus equipos en En vivo
 
