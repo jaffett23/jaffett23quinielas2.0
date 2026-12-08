@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Widgets y Live Activities · tres variantes</title>
+<meta name="claude:search" content="Propuesta de diseño con tres variantes para el partido en la pantalla de bloqueo de una app de quinielas: Live Activity con Isla Dinámica y tarjeta del reloj, la de un juego de supervivencia, widgets de inicio y de bloqueo, y la notificación fija de Android. Teléfonos simulados con el reloj del partido corriendo y conmutadores de momento.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 49. Widgets y Live Activities, paso 2.
+   Paso 1 (48-widgets-paso-1.md) validado por Braulio el 8 de diciembre de 2026: D1 ver las tres
+   formas aquí; D2 Último en pie con su propia actividad, gana el turno cuando cuesta una vida;
+   D6 cada 30 segundos, el reloj corre en el teléfono; D7 opciones del widget aquí; D8 notificación
+   fija en Android; D9 solo la tarjeta chica en el reloj.
+   VOICE producto: maquetas que parecen enviadas. IDEA la pantalla de bloqueo un sábado de jornada.
+   COLOUR los de apps/movil/src/tema.ts; la Isla siempre es negra (la pinta iOS).
+   TYPE Bricolage 800 en cifras, DM Sans en texto; dentro del widget, sin verificar (fallback SF Rounded).
+   LAYOUT tres columnas de variantes desde 1060 px; una debajo de otra en el teléfono. */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78;
+  --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --fondo: #FFFFFF; --azul: #1F86EA; --hielo: #5CB0FF;
+  --lima: #D8FF5E; --lima-tinta: #24330A;
+  --rojo: #E5484D; --rojo-tinta: #B42318; --verde: #18A058; --ambar: #F5A524; --ambar-tinta: #B87400;
+  --linea: rgba(20,10,40,.10); --velo: rgba(20,10,40,.07);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sis: -apple-system, "SF Pro Display", system-ui, "Segoe UI", sans-serif;
+  --vidrio: linear-gradient(140deg, rgba(255,255,255,.86), rgba(255,255,255,.58));
+  --vidrio-sombra: 0 10px 30px -14px rgba(40,20,70,.22), 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 .5px rgba(20,10,40,.07);
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--fondo); }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+code { font-size: .9em; background: var(--velo); padding: 1px 5px; border-radius: 6px; }
+svg { display: block; }
+.pagina { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.etapa { font-size: 13px; color: var(--tinta-2); margin: 0 0 10px; font-weight: 600; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+.entrada { color: var(--tinta-2); max-width: 74ch; margin: 0 0 10px; }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.indice a { display: inline-block; padding: 7px 14px; border-radius: 99px; background: var(--velo); color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+.indice a:hover { background: rgba(239,48,147,.12); color: var(--magenta-tinta); }
+.supuestos { margin: 22px 0 0; padding: 14px 16px; border-radius: 18px; background: var(--velo); font-size: 13.5px; color: var(--tinta-2); max-width: 86ch; }
+.supuestos b { color: var(--tinta); }
+.seccion { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--linea); scroll-margin-top: 90px; }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -.025em; line-height: 1.05; margin: 0 0 8px; text-wrap: balance; }
+.seccion > p { color: var(--tinta-2); max-width: 76ch; margin: 0 0 22px; }
+.estados { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; padding: 10px 0; margin: 0 0 22px; background: color-mix(in srgb, var(--fondo) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: grid; gap: 8px; }
+.conmutador { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--velo); max-width: 100%; overflow-x: auto; scrollbar-width: none; justify-self: start; }
+.conmutador::-webkit-scrollbar { display: none; }
+.conmutador button { border: 0; background: none; padding: 8px 14px; min-height: 36px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--tinta-2); white-space: nowrap; transition: background .2s, color .2s, box-shadow .2s; }
+.conmutador button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+.leyenda-estado { margin: 0; font-size: 13.5px; color: var(--tinta-2); max-width: 92ch; min-height: 1.5em; }
+.pulso { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--tinta); white-space: nowrap; }
+.pulso i { width: 8px; height: 8px; border-radius: 50%; background: var(--verde); }
+.pulso.repone i { animation: repone .9s ease-out; }
+@keyframes repone { 0% { box-shadow: 0 0 0 0 rgba(24,160,88,.6); } 100% { box-shadow: 0 0 0 10px rgba(24,160,88,0); } }
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 1060px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+.var { display: flex; flex-direction: column; gap: 18px; }
+.var-cab { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 20px; letter-spacing: -.015em; margin: 0; }
+.recomendada { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); align-self: center; }
+.var-idea { margin: 2px 0 0; color: var(--tinta-2); font-size: 14px; min-height: 6em; }
+@media (max-width: 1060px) { .var-idea { min-height: 0; } }
+.notas { margin: 0 auto; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--tinta-2); max-width: 350px; width: 100%; }
+.notas li { position: relative; padding-left: 22px; }
+.notas li::before { content: "+"; position: absolute; left: 2px; top: 0; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo); }
+.rotulo { font-size: 12px; font-weight: 700; color: var(--tinta-3); text-align: center; margin: 0 0 -8px; }
+.cifra { font-family: var(--titulo); font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.nw { white-space: nowrap; }
+
+/* ── El teléfono bloqueado ───────────────────────────────────────────── */
+.tel { position: relative; width: 100%; max-width: 350px; height: 640px; margin: 0 auto; border-radius: 46px; overflow: hidden; isolation: isolate; border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30,10,40,.32); font-family: var(--sis); color: #fff; }
+.tel.bloq { background: radial-gradient(120% 70% at 15% 10%, #F45AA8 0%, transparent 60%), radial-gradient(120% 80% at 90% 40%, #5CB0FF 0%, transparent 60%), linear-gradient(180deg, #7B3FA8, #2A1B4D); }
+.tel.inicio { background: radial-gradient(110% 60% at 20% 0%, #FFD1E8 0%, transparent 60%), radial-gradient(100% 70% at 100% 60%, #CFE6FF 0%, transparent 60%), #F5F2FA; color: var(--tinta); }
+.isla { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); height: 34px; min-width: 120px; border-radius: 20px; background: #000; display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 0 9px; z-index: 5; color: #fff; font-size: 13px; font-weight: 600; transition: min-width .3s; }
+.isla .izq, .isla .der { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.isla .cifra { font-size: 14px; }
+.hora-bloq { text-align: center; padding-top: 62px; }
+.hora-bloq .fecha { font-size: 16px; font-weight: 600; opacity: .9; }
+.hora-bloq .grande { font-size: 84px; font-weight: 700; line-height: .95; letter-spacing: -2px; }
+.bloq-pie { position: absolute; left: 10px; right: 10px; bottom: 26px; display: grid; gap: 8px; }
+.linterna { display: flex; justify-content: space-between; padding: 0 30px; margin-top: 6px; }
+.linterna i { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.18); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.barra-casa { width: 130px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.9); margin: 4px auto 0; }
+
+/* Live Activity en la pantalla de bloqueo: Apple la limita a 160 pt de alto */
+.la { border-radius: 24px; padding: 14px 14px 12px; color: var(--tinta); display: grid; gap: 10px; position: relative; overflow: hidden; }
+.la.blanca { background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); }
+.la.negra { background: rgba(12,11,18,.82); color: #fff; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+.la-cab { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--tinta-2); gap: 8px; }
+.la.negra .la-cab { color: rgba(255,255,255,.6); }
+.sello23 { width: 18px; height: 18px; border-radius: 6px; background: var(--magenta); color: #fff; font-family: var(--titulo); font-weight: 800; font-size: 10px; display: inline-grid; place-items: center; letter-spacing: -.04em; flex: none; }
+.marca { display: inline-flex; align-items: center; gap: 6px; }
+.reloj-p { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: var(--magenta-tinta); font-variant-numeric: tabular-nums; }
+.la.negra .reloj-p { color: var(--lima); }
+.reloj-p::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.reloj-p.quieto::before { display: none; }
+.reloj-p.quieto { color: var(--tinta-2); }
+.la.negra .reloj-p.quieto { color: rgba(255,255,255,.7); }
+.fila-marcador { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 8px; }
+.eq { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+.eq.der { justify-content: flex-end; }
+.marcador { font-family: var(--titulo); font-weight: 800; font-size: 40px; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; display: flex; gap: 8px; align-items: center; }
+.marcador .guion { opacity: .3; font-size: .7em; }
+.tuyo { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 99px; font-size: 12.5px; font-weight: 600; white-space: nowrap; background: var(--velo); }
+.la.negra .chip { background: rgba(255,255,255,.12); }
+.chip b { font-family: var(--titulo); font-weight: 800; font-size: 14px; letter-spacing: -.02em; }
+.chip.lima, .la.negra .chip.lima, .isla-grande .chip.lima { background: var(--lima); color: var(--lima-tinta); }
+.pts { display: inline-flex; align-items: baseline; gap: 3px; font-family: var(--titulo); font-weight: 800; letter-spacing: -.03em; }
+.pts small { font-family: var(--texto); font-weight: 700; font-size: 11px; letter-spacing: 0; opacity: .7; }
+.casillas { display: inline-flex; gap: 3px; }
+.casillas i { width: 16px; height: 6px; border-radius: 3px; background: var(--velo); }
+.la.negra .casillas i { background: rgba(255,255,255,.16); }
+.casillas i.on { background: var(--verde); }
+.la.negra .casillas i.on { background: var(--lima); }
+.gol { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; animation: gol 1.6s ease-out; }
+@keyframes gol { 0% { box-shadow: inset 0 0 0 3px var(--magenta); background: rgba(239,48,147,.12); } 100% { box-shadow: inset 0 0 0 0 transparent; background: transparent; } }
+.filas { display: grid; gap: 6px; }
+.fila-j { display: grid; grid-template-columns: auto minmax(0,1fr) auto auto; gap: 8px; align-items: center; font-size: 13px; }
+.fila-j .m { font-family: var(--titulo); font-weight: 800; font-size: 16px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.fila-j .t { color: var(--tinta-2); font-size: 11.5px; white-space: nowrap; }
+.la.negra .fila-j .t { color: rgba(255,255,255,.6); }
+.fila-j .p { min-width: 30px; text-align: right; }
+.duo { display: inline-flex; align-items: center; }
+.duo > :last-child { margin-left: -6px; }
+.total { display: flex; align-items: baseline; justify-content: space-between; }
+.total .grande { font-family: var(--titulo); font-weight: 800; font-size: 44px; letter-spacing: -.035em; line-height: 1; }
+.mas2 { display: flex; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid var(--linea); font-size: 12.5px; font-weight: 600; color: var(--tinta-2); }
+.mas2 .m { font-family: var(--titulo); font-weight: 800; color: var(--tinta); letter-spacing: -.02em; }
+.mas2 .sep { flex: 1; }
+
+/* Isla desplegada y reloj */
+.debajo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 350px; width: 100%; margin: 0 auto; }
+.isla-grande { background: #000; color: #fff; border-radius: 40px; padding: 14px 18px 16px; font-family: var(--sis); display: grid; gap: 10px; }
+.isla-grande .fila-marcador .marcador { font-size: 32px; }
+.isla-grande .eq { font-size: 14px; }
+.pareja { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+.minis { display: grid; gap: 8px; justify-items: start; }
+.isla-mini { display: inline-flex; align-items: center; gap: 8px; }
+.isla-mini .bola { width: 34px; height: 34px; border-radius: 50%; background: #000; display: grid; place-items: center; color: #fff; }
+.isla-mini span { font-size: 12px; color: var(--tinta-3); font-weight: 600; }
+.reloj-w { width: 176px; height: 150px; border-radius: 40px; background: #000; padding: 9px; box-shadow: 0 0 0 5px #2B2B30, 0 18px 30px -16px rgba(0,0,0,.5); display: flex; align-items: flex-end; font-family: var(--sis); }
+.reloj-w .tarjeta { width: 100%; border-radius: 22px; background: #1C1C1F; color: #fff; padding: 10px 11px; display: grid; gap: 4px; font-size: 11px; }
+.reloj-w .hora { position: absolute; }
+.reloj-w .marcador { font-size: 22px; gap: 5px; }
+
+/* Último en pie */
+.uep { border-radius: 24px; padding: 14px; display: grid; gap: 10px; position: relative; overflow: hidden; color: var(--tinta); transition: background .35s, box-shadow .35s; }
+.uep.blanca { background: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+.uep.verde { background: linear-gradient(160deg, #1FB866, #0F8A47); color: #fff; }
+.uep.ambar { background: linear-gradient(160deg, #FFB938, #E08A00); color: #2B1A00; }
+.uep.rojo { background: linear-gradient(160deg, #F0595E, #C42D33); color: #fff; }
+.uep.gris { background: linear-gradient(160deg, #6E6B78, #47444F); color: #fff; }
+.estado-uep { font-family: var(--titulo); font-weight: 800; font-size: 24px; letter-spacing: -.025em; line-height: 1.05; margin: 0; }
+.vidas { display: inline-flex; gap: 2px; align-items: center; }
+.vidas .late { animation: latido 1s ease-in-out infinite; transform-origin: center; }
+@keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); } }
+.anillo { position: relative; width: 64px; height: 64px; flex: none; }
+.anillo > svg:first-child { position: absolute; inset: 0; }
+.anillo .dentro { position: absolute; inset: 0; display: grid; place-items: center; }
+.punto { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+/* Pantalla de inicio y widgets */
+.iconos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 0; justify-items: center; padding: 0 18px; }
+.iconos i { width: 58px; height: 58px; border-radius: 15px; background: rgba(255,255,255,.65); box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 4px 10px -6px rgba(30,10,50,.25); }
+.iconos i.app { background: var(--magenta); display: grid; place-items: center; color: #fff; font-family: var(--titulo); font-weight: 800; font-size: 25px; letter-spacing: -.05em; font-style: normal; }
+.zona-widgets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 64px 18px 18px; }
+.w { border-radius: 22px; background: #fff; box-shadow: 0 8px 22px -14px rgba(30,10,50,.35); color: var(--tinta); padding: 13px; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 1; overflow: hidden; position: relative; font-family: var(--texto); }
+.w.mediano { grid-column: 1 / -1; aspect-ratio: 2.12; }
+.w .liga { font-size: 12px; font-weight: 700; color: var(--tinta-2); display: flex; align-items: center; gap: 6px; }
+.w .cuenta { font-family: var(--titulo); font-weight: 800; font-size: 26px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+.pastilla { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-weight: 700; font-size: 11.5px; white-space: nowrap; align-self: flex-start; }
+.w .falta { font-size: 12px; color: var(--tinta-2); font-weight: 600; }
+.w .falta b { color: var(--magenta-tinta); }
+.w.tinta { background: var(--tinta); color: #fff; }
+.w.tinta .liga, .w.tinta .falta { color: rgba(255,255,255,.65); }
+.w.magenta { background: linear-gradient(150deg, #F45AA8, var(--magenta)); color: #fff; }
+.w.magenta .liga, .w.magenta .falta { color: rgba(255,255,255,.85); }
+.w.magenta .falta b { color: #fff; }
+.w .grande { font-family: var(--titulo); font-weight: 800; font-size: 46px; letter-spacing: -.04em; line-height: .9; }
+.w .col2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; height: 100%; }
+.w .col2 > div { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+.w .col2 > div + div { border-left: 1px solid var(--linea); padding-left: 12px; }
+.w.tinta .col2 > div + div { border-color: rgba(255,255,255,.15); }
+.duelo { display: grid; gap: 4px; font-size: 11.5px; font-weight: 600; }
+.duelo .barra { height: 8px; border-radius: 4px; background: var(--velo); overflow: hidden; display: flex; }
+.duelo .barra i { display: block; height: 100%; }
+.lista-cierre { display: grid; gap: 6px; }
+.lista-cierre div { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 600; gap: 8px; }
+.lista-cierre div span:last-child { font-variant-numeric: tabular-nums; font-weight: 700; }
+.accesorios { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 12px; align-items: center; padding: 14px; border-radius: 22px; background: linear-gradient(180deg, #4A2A7A, #2A1B4D); color: #fff; font-family: var(--sis); }
+.acc-c { width: 62px; height: 62px; border-radius: 50%; background: rgba(255,255,255,.16); display: grid; place-items: center; position: relative; }
+.acc-c b { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.acc-c small { position: absolute; bottom: 9px; font-size: 8.5px; font-weight: 600; opacity: .8; }
+.acc-r { border-radius: 14px; background: rgba(255,255,255,.16); padding: 7px 10px; font-size: 12.5px; line-height: 1.3; }
+.acc-r b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.android { border-radius: 26px; padding: 14px; background: linear-gradient(180deg, #DCE7F7, #C9D8F0); display: grid; gap: 8px; }
+.android .w { aspect-ratio: auto; min-height: 112px; border-radius: 26px; }
+.android small { font-size: 12px; color: #43506A; font-weight: 600; }
+
+/* Android: el panel de notificaciones */
+.sombra { width: 100%; max-width: 350px; margin: 0 auto; border-radius: 32px; padding: 16px 10px 14px; background: linear-gradient(180deg, #E9EEF6, #DDE4EF); font-family: "Google Sans", Roboto, system-ui, sans-serif; display: grid; gap: 10px; box-shadow: 0 30px 60px -32px rgba(30,10,40,.32); }
+.sombra .barra-est { display: flex; justify-content: space-between; padding: 0 10px; font-size: 13px; font-weight: 600; color: #1D2433; }
+.sombra .hora-a { font-size: 34px; font-weight: 400; color: #1D2433; padding: 0 10px; line-height: 1; }
+.noti { background: #fff; border-radius: 24px; padding: 12px 14px; display: grid; gap: 8px; color: #1D2433; position: relative; overflow: hidden; }
+.noti .cab { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #5B6478; }
+.noti .cab .ic { width: 18px; height: 18px; border-radius: 50%; background: var(--magenta); color: #fff; display: grid; place-items: center; font-family: var(--titulo); font-weight: 800; font-size: 9px; }
+.noti .cab .flecha { margin-left: auto; width: 24px; height: 24px; border-radius: 50%; background: #EEF1F6; display: grid; place-items: center; }
+.noti .sep { height: 1px; background: #EEF1F6; }
+.linea-t { position: relative; height: 34px; }
+.linea-t .pista { position: absolute; left: 0; right: 0; top: 15px; height: 4px; border-radius: 2px; background: #EEF1F6; }
+.linea-t .avance { position: absolute; left: 0; top: 15px; height: 4px; border-radius: 2px; background: var(--magenta); }
+.linea-t .mt { position: absolute; top: 15px; width: 2px; height: 4px; background: #fff; }
+.linea-t .ev { position: absolute; top: 6px; transform: translateX(-50%); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 800; color: #fff; }
+.linea-t .et { position: absolute; top: 26px; font-size: 10px; color: #8A92A6; }
+.desglose { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+.desglose div { border-radius: 12px; padding: 7px 8px; background: #F4F6FA; font-size: 11px; color: #5B6478; display: grid; gap: 2px; }
+.desglose div b { font-family: var(--titulo); font-size: 15px; color: #1D2433; letter-spacing: -.02em; }
+.desglose div.ok { background: rgba(24,160,88,.12); }
+.desglose div.ok b { color: var(--verde); }
+.otras { display: grid; gap: 6px; }
+.otras .noti { padding: 10px 14px; opacity: .55; font-size: 12px; }
+
+.cierre-doc { margin-top: 64px; padding: 20px; border-radius: 22px; background: var(--velo); color: var(--tinta-2); font-size: 14px; }
+.cierre-doc h2 { font-family: var(--titulo); font-weight: 800; color: var(--tinta); font-size: 22px; letter-spacing: -.02em; margin: 0 0 8px; }
+.cierre-doc ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+@media (max-width: 420px) { .tel { height: 610px; } .hora-bloq .grande { font-size: 74px; } .marcador { font-size: 34px; } .eq { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .gol, .vidas .late, .pulso.repone i { animation: none !important; } }
+</style>
+</head>
+<body>
+<main class="pagina">
+  <p class="etapa">Etapa 6 · 49 · paso 2</p>
+  <h1>El partido fuera de la app, en tres formas</h1>
+  <p class="entrada">Cada pieza trae tres variantes para elegir o mezclar. El reloj del partido corre en vivo aquí igual que en el teléfono, y los conmutadores de arriba de cada sección mueven el partido de momento.</p>
+  <ul class="indice">
+    <li><a href="#quiniela">1 · Live Activity de la quiniela</a></li>
+    <li><a href="#uep">2 · Live Activity de Último en pie</a></li>
+    <li><a href="#widgets">3 · Widgets de inicio y de bloqueo</a></li>
+    <li><a href="#android">4 · Notificación fija de Android</a></li>
+  </ul>
+  <p class="supuestos"><b>Datos de muestra.</b> Premier, jornada 16. Tu marcador: Arsenal 2–1 Chelsea. Las prendas usan colores, nunca escudos. <b>Lo que no se ve aquí y ya está decidido:</b> la ingesta consulta cada 30 segundos y repone la tarjeta solo si algo cambió; entre una y otra, el minuto lo cuenta el teléfono. <b>Sin verificar:</b> si Bricolage llega dentro del widget; si no, las cifras van en SF Rounded Heavy, que pesa parecido.</p>
+
+  <!-- 1 ─────────────────────────────────────────────────────────── -->
+  <section class="seccion" id="quiniela">
+    <h2>1 · Live Activity de la quiniela</h2>
+    <p>La decisión D1: ¿sigue un partido, tu jornada entera o un partido con lo demás en una línea? Cada variante enseña la pantalla de bloqueo con la Isla compacta arriba, la Isla desplegada (al mantener presionado) y la tarjeta chica que va al reloj y a CarPlay.</p>
+    <div class="estados">
+      <div class="conmutador" id="c-q" role="group" aria-label="Momento del partido"></div>
+      <p class="leyenda-estado"><span class="pulso" id="pulso"><i></i><span id="pulso-t">Repuesto hace 0 s</span></span> · <span id="ley-q"></span></p>
+    </div>
+    <div class="tres" id="g-q"></div>
+  </section>
+
+  <!-- 2 ─────────────────────────────────────────────────────────── -->
+  <section class="seccion" id="uep">
+    <h2>2 · Live Activity de Último en pie</h2>
+    <p>Tu elección de la jornada: Newcastle contra Tottenham, con 4 de 5 vidas. Por la decisión D2 toma el turno en cuanto te puede costar una vida, aunque tengas un partido de quiniela en juego. Usa los tres colores de siempre: verde va ganando, ámbar va empatando, rojo va perdiendo.</p>
+    <div class="estados">
+      <div class="conmutador" id="c-u" role="group" aria-label="Cómo va tu equipo"></div>
+      <p class="leyenda-estado" id="ley-u"></p>
+    </div>
+    <div class="tres" id="g-u"></div>
+  </section>
+
+  <!-- 3 ─────────────────────────────────────────────────────────── -->
+  <section class="seccion" id="widgets">
+    <h2>3 · Widgets de inicio y de bloqueo</h2>
+    <p>La decisión D7. El widget no consulta nada por su cuenta: dibuja lo que la app le dejó. Solo las cuentas atrás se mantienen exactas sin abrir la app, porque las corre el sistema. Cada opción enseña el chico y el mediano de iOS, los dos de la pantalla de bloqueo y el de Android.</p>
+    <div class="tres" id="g-w"></div>
+  </section>
+
+  <!-- 4 ─────────────────────────────────────────────────────────── -->
+  <section class="seccion" id="android">
+    <h2>4 · Notificación fija de Android</h2>
+    <p>La decisión D8. Se queda arriba del panel mientras dura el partido y se reemplaza en su lugar, sin sonar. Arriba, cerrada; abajo, desplegada. Usa el mismo partido y el mismo momento que la sección 1.</p>
+    <div class="estados">
+      <div class="conmutador" id="c-a" role="group" aria-label="Momento del partido"></div>
+    </div>
+    <div class="tres" id="g-a"></div>
+  </section>
+
+  <section class="cierre-doc">
+    <h2>Lo que se decide aquí</h2>
+    <ul>
+      <li><b>Quiniela:</b> A, B o C. Se puede mezclar, por ejemplo la pantalla de bloqueo de C con la Isla de A.</li>
+      <li><b>Último en pie:</b> A, B o C.</li>
+      <li><b>Widgets:</b> qué opción, y si el chico de Último en pie entra como opción configurable.</li>
+      <li><b>Android:</b> A, B o C.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+{
+  /* ── Piezas ───────────────────────────────────────────────────── */
+  const JERSEY = "M11 4L3.5 8l2.7 6.3 3.3-1.3V28h13V13l3.3 1.3L28.5 8 21 4c-.9 2.1-2.7 3.1-5 3.1S11.9 6.1 11 4z";
+  const MANGAS = "M3.5 8l2.7 6.3 3.3-1.3V8.2L11 4zM28.5 8l-2.7 6.3-3.3-1.3V8.2L21 4z";
+  let uid = 0;
+  function prenda(e, t = 26) {
+    const id = "j" + (++uid);
+    let p = `<path d="${MANGAS}" fill="${e.c2}"/>`;
+    if (e.p === "rayas") p = `<path d="M9.5 0v32M16 0v32M22.5 0v32" stroke="${e.c2}" stroke-width="3.4"/>`;
+    if (e.p === "aros") p = `<path d="M0 12h32M0 18.5h32M0 25h32" stroke="${e.c2}" stroke-width="3.2"/>`;
+    return `<svg width="${t}" height="${t}" viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="${id}"><path d="${JERSEY}"/></clipPath></defs><g clip-path="url(#${id})"><rect width="32" height="32" fill="${e.c1}"/>${p}</g><path d="${JERSEY}" fill="none" stroke="rgba(10,0,20,.25)"/></svg>`;
+  }
+  const CORAZON = "M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.5a4.8 4.8 0 0 1 8.5 2.8c0 6.2-8.5 11.2-8.5 11.2z";
+  const corazon = (llena, tinta, t = 16, cls = "") => `<svg class="${cls}" width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true"><path d="${CORAZON}" fill="${llena ? tinta : "none"}" stroke="${tinta}" stroke-opacity="${llena ? 1 : .45}" stroke-width="1.8"/></svg>`;
+  function aro(frac, color, fondo, t = 30, grosor = 4) {
+    const r = (t - grosor) / 2, c = 2 * Math.PI * r;
+    return `<svg width="${t}" height="${t}" viewBox="0 0 ${t} ${t}" aria-hidden="true"><circle cx="${t / 2}" cy="${t / 2}" r="${r}" fill="none" stroke="${fondo}" stroke-width="${grosor}"/><circle cx="${t / 2}" cy="${t / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="${grosor}" stroke-linecap="round" stroke-dasharray="${c * frac} ${c}" transform="rotate(-90 ${t / 2} ${t / 2})"/></svg>`;
+  }
+  const sello = `<span class="sello23">23</span>`;
+
+  /* ── Datos de muestra ─────────────────────────────────────────── */
+  const ARS = { c: "ARS", n: "Arsenal", c1: "#E0202B", c2: "#FFFFFF" };
+  const CHE = { c: "CHE", n: "Chelsea", c1: "#1846B0", c2: "#0E2D7A" };
+  const LIV = { c: "LIV", c1: "#C8102E", c2: "#9E0B22" };
+  const MCI = { c: "MCI", c1: "#7DC2EE", c2: "#FFFFFF" };
+  const NEW = { c: "NEW", n: "Newcastle", c1: "#111111", c2: "#FFFFFF", p: "rayas" };
+  const TOT = { c: "TOT", n: "Tottenham", c1: "#FFFFFF", c2: "#132257" };
+  const PICK = [2, 1];
+  const puntos = (pl, pv, gl, gv) => (pl === gl) + (pv === gv) + (Math.sign(pl - pv) === Math.sign(gl - gv));
+  const Q = [
+    { k: "arranca", et: "Arranca", min: 1, corre: true, gl: 0, gv: 0, ley: "Arranca al pitazo, sola, con la app cerrada (iOS 17.2 o más)." },
+    { k: "gol", et: "Gol", min: 38, corre: true, gl: 1, gv: 0, gol: true, ley: "Gol de Arsenal: se repone en la siguiente consulta, a 30 segundos como mucho. Suma el punto del resultado." },
+    { k: "descanso", et: "Descanso", corre: false, gl: 1, gv: 0, txt: "Descanso", ley: "El reloj se detiene en el teléfono; no hace falta mandar nada cada minuto." },
+    { k: "empatan", et: "Empatan", min: 67, corre: true, gl: 1, gv: 1, gol: true, ley: "Empata Chelsea: pierdes el punto del resultado y ganas el de su marcador." },
+    { k: "final", et: "Final", corre: false, gl: 2, gv: 1, txt: "Final", ley: "Exacto. Se queda en la pantalla unos minutos con el resultado y se retira sola." },
+  ];
+  const OTROS = [{ l: LIV, v: MCI, g: [1, 1], tu: [2, 2], min: 55 }, { l: NEW, v: TOT, g: [0, 2], tu: [1, 0], min: 71 }];
+  const CERRADOS = 5;
+  const U = [
+    { k: "gana", et: "Va ganando", g: [1, 0], tono: "verde", hex: "#18A058", txt: "Va ganando", min: 52, corre: true },
+    { k: "empata", et: "Va empatando", g: [1, 1], tono: "ambar", hex: "#F5A524", txt: "Va empatando", min: 74, corre: true, riesgo: true },
+    { k: "pierde", et: "Va perdiendo", g: [1, 2], tono: "rojo", hex: "#E5484D", txt: "Va perdiendo", min: 83, corre: true, riesgo: true },
+    { k: "sigues", et: "Ganó", g: [2, 1], tono: "verde", hex: "#18A058", txt: "Sigues en pie", corre: false },
+    { k: "pierdes", et: "Perdió", g: [1, 2], tono: "gris", hex: "#6E6B78", txt: "Una vida menos", corre: false, menos: true },
+  ];
+  const leyU = { gana: "Verde mientras gana. Ningún corazón en juego.", empata: "Un empate también cuesta vida: el corazón en juego late.", pierde: "Rojo y el corazón late más fuerte.", sigues: "Termina en verde y se retira sola.", pierdes: "Te quedan 3. Se retira sola; la siguiente elección se avisa aparte." };
+
+  const S = { q: 1, u: 1, a: 1 };
+  let base = Date.now() - Q[1].min * 60000;
+  let ultimo = Date.now();
+
+  /* ── Reloj del partido ────────────────────────────────────────── */
+  function textoReloj(est, inicio) {
+    if (!est.corre) return est.txt;
+    const s = Math.max(0, Math.floor((Date.now() - inicio) / 1000));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  }
+  const relojHtml = (est, extra = "") => `<span class="reloj-p ${est.corre ? "" : "quieto"} ${extra}" data-reloj="q">${textoReloj(est, base)}</span>`;
+
+  /* ── 1 · Quiniela ─────────────────────────────────────────────── */
+  function marcadorFila(est, tPrenda = 26) {
+    return `<div class="fila-marcador"><div class="eq">${prenda(ARS, tPrenda)}<span>ARS</span></div><div class="marcador">${est.gl}<span class="guion">–</span>${est.gv}</div><div class="eq der"><span>CHE</span>${prenda(CHE, tPrenda)}</div></div>`;
+  }
+  function casillas(est) {
+    const ok = [PICK[0] === est.gl, PICK[1] === est.gv, Math.sign(PICK[0] - PICK[1]) === Math.sign(est.gl - est.gv)];
+    return `<span class="casillas" aria-label="${ok.filter(Boolean).length} de 3">${ok.map((o) => `<i class="${o ? "on" : ""}"></i>`).join("")}</span>`;
+  }
+  function totalJornada(est) { return CERRADOS + puntos(PICK[0], PICK[1], est.gl, est.gv) + OTROS.reduce((a, o) => a + puntos(o.tu[0], o.tu[1], o.g[0], o.g[1]), 0); }
+  function filaOtro(o) {
+    const p = puntos(o.tu[0], o.tu[1], o.g[0], o.g[1]);
+    return `<div class="fila-j"><span class="duo">${prenda(o.l, 20)}${prenda(o.v, 20)}</span><span class="nw">${o.l.c} <span class="m">${o.g[0]}–${o.g[1]}</span> ${o.v.c}</span><span class="t">tú ${o.tu[0]}–${o.tu[1]}</span><span class="pts p">+${p}</span></div>`;
+  }
+  function telBloq(isla, tarjeta) {
+    return `<div class="tel bloq"><div class="isla">${isla}</div><div class="hora-bloq"><div class="fecha">sábado 12 de diciembre</div><div class="grande">9:47</div></div><div class="bloq-pie">${tarjeta}<div class="linterna"><i></i><i></i></div><div class="barra-casa"></div></div></div>`;
+  }
+  function varQ(letra) {
+    const est = Q[S.q], p = puntos(PICK[0], PICK[1], est.gl, est.gv), gol = est.gol ? `<span class="gol"></span>` : "";
+    if (letra === "A") {
+      const tarjeta = `<div class="la blanca">${gol}<div class="la-cab"><span class="marca">${sello}Premier · J16</span>${relojHtml(est)}</div>${marcadorFila(est)}<div class="tuyo"><span class="chip">Tú <b>2–1</b></span><span class="nw" style="display:flex;align-items:center;gap:8px">${casillas(est)}<span class="pts" style="font-size:24px">+${p}</span></span></div></div>`;
+      const isla = `<span class="izq">${prenda(ARS, 18)}<span class="cifra">${est.gl}–${est.gv}</span>${prenda(CHE, 18)}</span><span class="der"><span class="cifra" style="color:var(--lima)">+${p}</span></span>`;
+      const grande = `<div class="isla-grande"><div class="la-cab" style="color:rgba(255,255,255,.6)"><span class="marca">${sello}Premier</span>${relojHtml(est, "")}</div>${marcadorFila(est, 24)}<div class="tuyo"><span class="chip" style="background:rgba(255,255,255,.12)">Tú <b>2–1</b></span><span class="pts" style="font-size:22px;color:var(--lima)">+${p}</span></div></div>`;
+      const reloj = `<div class="reloj-w"><div class="tarjeta"><div style="display:flex;justify-content:space-between;opacity:.7"><span>ARS · CHE</span><span data-reloj="q">${textoReloj(est, base)}</span></div><div style="display:flex;justify-content:space-between;align-items:center"><span class="marcador">${est.gl}–${est.gv}</span><span class="pts" style="font-size:18px;color:var(--lima)">+${p}</span></div></div></div>`;
+      return { tarjeta: telBloq(isla, tarjeta), grande, reloj, mini: `<span class="cifra" style="color:var(--lima);font-size:13px">+${p}</span>` };
+    }
+    if (letra === "B") {
+      const t = totalJornada(est);
+      const tarjeta = `<div class="la negra">${gol}<div class="la-cab"><span class="marca">${sello}Tu jornada · Premier J16</span><span class="nw">3 en juego</span></div><div class="total"><span class="grande">${t}<small style="font-family:var(--texto);font-size:13px;font-weight:600;opacity:.6;letter-spacing:0"> pts</small></span><span class="chip lima">#38 en México</span></div><div class="filas"><div class="fila-j"><span class="duo">${prenda(ARS, 20)}${prenda(CHE, 20)}</span><span class="nw">ARS <span class="m">${est.gl}–${est.gv}</span> CHE</span><span class="t">${est.corre ? `<span data-reloj="q">${textoReloj(est, base)}</span>` : est.txt}</span><span class="pts p" style="color:var(--lima)">+${p}</span></div>${OTROS.map(filaOtro).join("")}</div></div>`;
+      const isla = `<span class="izq">${sello}<span>J16</span></span><span class="der"><span class="cifra" style="color:var(--lima)">${t}</span></span>`;
+      const grande = `<div class="isla-grande"><div class="total"><span class="grande" style="font-family:var(--titulo);font-weight:800;font-size:36px;letter-spacing:-.03em">${t} <small style="font-size:12px;opacity:.6;font-family:var(--texto)">pts</small></span><span class="chip lima">#38</span></div><div class="filas"><div class="fila-j"><span class="duo">${prenda(ARS, 18)}${prenda(CHE, 18)}</span><span class="nw">ARS <span class="m">${est.gl}–${est.gv}</span> CHE</span><span class="t" style="color:rgba(255,255,255,.6)">tú 2–1</span><span class="pts p" style="color:var(--lima)">+${p}</span></div></div></div>`;
+      const reloj = `<div class="reloj-w"><div class="tarjeta"><div style="opacity:.7">Tu jornada · 3 en juego</div><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="marcador" style="color:var(--lima)">${t}</span><span style="opacity:.7">#38</span></div></div></div>`;
+      return { tarjeta: telBloq(isla, tarjeta), grande, reloj, mini: `<span class="cifra" style="color:var(--lima);font-size:13px">${t}</span>` };
+    }
+    const extra = OTROS.reduce((a, o) => a + puntos(o.tu[0], o.tu[1], o.g[0], o.g[1]), 0);
+    const tarjeta = `<div class="la blanca">${gol}<div class="la-cab"><span class="marca">${sello}Premier · J16</span>${relojHtml(est)}</div>${marcadorFila(est)}<div class="tuyo"><span class="chip">Tú <b>2–1</b></span><span class="chip lima">+${p} <span style="opacity:.7;font-weight:600">· jornada</span> <b>${totalJornada(est)}</b></span></div><div class="mas2"><span>+2 en juego</span>${OTROS.map((o) => `<span class="nw">${o.l.c} <span class="m">${o.g[0]}–${o.g[1]}</span></span>`).join("")}<span class="sep"></span><span class="pts" style="font-size:15px;color:var(--tinta)">+${extra}</span></div></div>`;
+    const isla = `<span class="izq">${prenda(ARS, 18)}<span class="cifra">${est.gl}–${est.gv}</span></span><span class="der"><span class="punto" style="background:var(--lima)"></span><span class="cifra" style="color:var(--lima)">${totalJornada(est)}</span></span>`;
+    const grande = `<div class="isla-grande"><div class="la-cab" style="color:rgba(255,255,255,.6)"><span class="marca">${sello}Premier</span>${relojHtml(est)}</div>${marcadorFila(est, 24)}<div class="mas2" style="border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.6)"><span>Tú 2–1 · +${p}</span><span class="sep"></span><span>jornada <span class="m" style="color:var(--lima)">${totalJornada(est)}</span></span></div></div>`;
+    const reloj = `<div class="reloj-w"><div class="tarjeta"><div style="display:flex;justify-content:space-between;opacity:.7"><span>ARS · CHE</span><span>+2</span></div><div style="display:flex;justify-content:space-between;align-items:center"><span class="marcador">${est.gl}–${est.gv}</span><span class="pts" style="font-size:18px;color:var(--lima)">${totalJornada(est)}</span></div></div></div>`;
+    return { tarjeta: telBloq(isla, tarjeta), grande, reloj, mini: `<span class="cifra" style="color:var(--lima);font-size:13px">${totalJornada(est)}</span>` };
+  }
+  const INFO_Q = {
+    A: { n: "Un partido", idea: "Como la v1: el partido de más peso para ti, tu marcador y tus puntos si terminara ahora, con las tres casillas del punto. Tarjeta de vidrio blanco.", mas: ["La más clara de leer de un vistazo", "Las tres casillas explican el +1 sin palabras"], menos: ["Lo demás de tu jornada no aparece hasta que termine este"] },
+    B: { n: "Tu jornada", idea: "Tus puntos acumulados en grande y hasta tres partidos en juego en filas. Tarjeta de tinta. La Isla solo enseña tu total.", mas: ["Una sola actividad toda la tarde, sin turnos", "El lugar en el país se mueve en vivo"], menos: ["El marcador pierde tamaño", "Con cuatro o más partidos a la vez no caben todos"] },
+    C: { n: "Uno y +2", idea: "El partido principal como en A y una línea al pie con los otros en juego y lo que suman. La Isla junta marcador y total.", mas: ["El partido manda y nada se esconde", "La Isla dice las dos cifras que importan"], menos: ["La tarjeta llega al alto máximo que deja Apple (160 pt)"] },
+  };
+
+  /* ── 2 · Último en pie ────────────────────────────────────────── */
+  let baseU = Date.now() - U[1].min * 60000;
+  function vidasHtml(est, tinta, t = 16) {
+    const quedan = est.menos ? 3 : 4;
+    let h = "";
+    for (let i = 0; i < 5; i++) {
+      const enJuego = est.riesgo && i === 3;
+      h += corazon(i < quedan, tinta, t, enJuego ? "late" : "");
+    }
+    return `<span class="vidas" aria-label="${quedan} de 5 vidas">${h}</span>`;
+  }
+  const relojU = (est, cls = "") => est.corre ? `<span class="reloj-p ${cls}" data-reloj="u" style="color:inherit">${textoReloj(est, baseU)}</span>` : `<span class="nw">Final</span>`;
+  function varU(letra) {
+    const est = U[S.u];
+    const marc = `${est.g[0]}–${est.g[1]}`;
+    if (letra === "A") {
+      const tarjeta = `<div class="uep ${est.tono}"><div class="la-cab" style="color:inherit;opacity:.85"><span class="marca">${sello}Último en pie · J16</span>${relojU(est)}</div><div style="display:flex;align-items:center;gap:12px">${prenda(NEW, 46)}<div style="flex:1"><p class="estado-uep">${est.txt}</p><div style="font-weight:700;font-size:14px;opacity:.9">NEW <span class="cifra" style="font-size:18px">${marc}</span> TOT</div></div></div><div class="tuyo">${vidasHtml(est, "currentColor", 18)}<span style="font-size:12px;font-weight:600;opacity:.85">${est.menos ? "Te quedan 3" : est.riesgo ? "Una en juego" : "4 vidas"}</span></div></div>`;
+      const isla = `<span class="izq">${prenda(NEW, 18)}<span class="cifra">${marc}</span></span><span class="der"><span class="punto" style="background:${est.hex}"></span></span>`;
+      return { tarjeta: telBloq(isla, tarjeta), extra: `<div class="isla-grande" style="background:#000"><div style="display:flex;align-items:center;gap:10px">${prenda(NEW, 30)}<div style="flex:1"><div style="font-weight:700;color:${est.hex}">${est.txt}</div><div style="opacity:.7;font-size:12px">NEW ${marc} TOT</div></div>${vidasHtml(est, "#E5484D", 14)}</div></div>` };
+    }
+    if (letra === "B") {
+      const tarjeta = `<div class="uep blanca"><div class="la-cab"><span class="marca">${sello}Último en pie · J16</span>${relojU(est)}</div><div style="display:flex;justify-content:center;padding:4px 0">${vidasHtml(est, "#E5484D", 34)}</div><div class="tuyo"><span class="nw" style="display:flex;align-items:center;gap:8px;font-weight:700">${prenda(NEW, 24)} NEW <span class="cifra" style="font-size:20px">${marc}</span> TOT</span><span class="chip" style="background:${est.hex};color:${est.tono === "ambar" ? "#2B1A00" : "#fff"}">${est.txt}</span></div></div>`;
+      const isla = `<span class="izq">${corazon(true, "#E5484D", 16)}<span class="cifra">${est.menos ? 3 : 4}</span></span><span class="der"><span class="cifra">${marc}</span><span class="punto" style="background:${est.hex}"></span></span>`;
+      return { tarjeta: telBloq(isla, tarjeta), extra: `<div class="isla-grande"><div style="display:flex;justify-content:center">${vidasHtml(est, "#E5484D", 26)}</div><div style="text-align:center;font-weight:700;color:${est.hex}">${est.txt} · NEW ${marc} TOT</div></div>` };
+    }
+    const frac = est.corre ? Math.min(1, est.min / 90) : 1;
+    const tarjeta = `<div class="uep blanca" style="box-shadow:inset 0 0 0 2px ${est.hex}"><div class="la-cab"><span class="marca">${sello}Último en pie · J16</span>${vidasHtml(est, "#E5484D", 14)}</div><div class="fila-marcador"><div class="eq"><span class="anillo">${aro(frac, est.hex, "rgba(20,10,40,.08)", 64, 5)}<span class="dentro">${prenda(NEW, 36)}</span></span></div><div class="marcador">${est.g[0]}<span class="guion">–</span>${est.g[1]}</div><div class="eq der"><span>TOT</span>${prenda(TOT, 30)}</div></div><div class="tuyo"><span style="font-weight:700;color:${est.tono === "ambar" ? "var(--ambar-tinta)" : est.hex}">${est.txt}</span>${relojU(est)}</div></div>`;
+    const isla = `<span class="izq"><span style="display:inline-grid">${aro(frac, est.hex, "rgba(255,255,255,.2)", 24, 3)}</span><span class="cifra">${marc}</span></span><span class="der">${corazon(true, "#E5484D", 14)}<span class="cifra">${est.menos ? 3 : 4}</span></span>`;
+    return { tarjeta: telBloq(isla, tarjeta), extra: `<div class="isla-grande"><div class="fila-marcador"><div class="eq"><span class="anillo" style="width:48px;height:48px">${aro(frac, est.hex, "rgba(255,255,255,.15)", 48, 4)}<span class="dentro">${prenda(NEW, 26)}</span></span></div><div class="marcador" style="font-size:30px">${marc}</div><div class="eq der">${vidasHtml(est, "#E5484D", 13)}</div></div></div>` };
+  }
+  const INFO_U = {
+    A: { n: "Semáforo", idea: "Toda la tarjeta toma el color de cómo va tu equipo. Se lee desde lejos, con el teléfono en la mesa.", mas: ["El estado se entiende sin leer", "Encaja con los tres colores de En vivo"], menos: ["Mucho color en la pantalla de bloqueo durante 90 minutos"] },
+    B: { n: "Corazones", idea: "Tus vidas en grande, y la que está en juego late. El marcador y el estado van abajo.", mas: ["Pone delante lo que de verdad está en juego", "La Isla dice tus vidas"], menos: ["Mientras va ganando, los corazones dicen poco"] },
+    C: { n: "Anillo", idea: "Tu prenda dentro de un anillo que avanza con el partido y cambia de color. Tarjeta blanca con el borde del estado.", mas: ["El anillo cuenta el tiempo que falta para salvarte", "Se parece a la de la quiniela A"], menos: ["El anillo es aproximado con el tiempo añadido"] },
+  };
+
+  /* ── 3 · Widgets ──────────────────────────────────────────────── */
+  const cierreBase = Date.now() + (2 * 3600 + 14 * 60 + 5) * 1000;
+  const cuenta = (seg = 0) => { const s = Math.max(0, Math.floor((cierreBase + seg * 1000 - Date.now()) / 1000)); return `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
+  const cnt = (seg = 0) => `<span data-cuenta="${seg}">${cuenta(seg)}</span>`;
+  const wCierre = (cls = "") => `<div class="w ${cls}"><div class="liga">${sello}Premier · J16</div><div><div class="pastilla">Cierra en</div><div class="cuenta" style="margin-top:6px">${cnt()}</div></div><div class="falta">Te faltan <b>4</b> de 10</div></div>`;
+  const wJornada = (cls = "") => `<div class="w ${cls}"><div class="liga">${sello}Tu jornada</div><div class="grande">11<span style="font-size:14px;font-family:var(--texto);font-weight:600;letter-spacing:0;opacity:.6"> pts</span></div><div class="falta">#38 en México · <b style="color:inherit">+2</b> a Pronos</div></div>`;
+  const wUep = () => `<div class="w"><div class="liga">${sello}Último en pie</div><div style="display:flex;align-items:center;gap:8px">${prenda(NEW, 34)}<span style="font-weight:700">NEW</span></div><div><span class="vidas">${[0, 1, 2, 3, 4].map((i) => corazon(i < 4, "#E5484D", 15)).join("")}</span><div class="falta" style="margin-top:4px">Cierra en ${cnt(3600)}</div></div></div>`;
+  const duelo = `<div class="duelo"><div style="display:flex;justify-content:space-between"><span>Tú 11</span><span>Pronos 9</span></div><div class="barra"><i style="width:55%;background:var(--magenta)"></i><i style="width:45%;background:var(--tinta-3)"></i></div></div>`;
+  const VW = {
+    A: { n: "Cierra pronto", idea: "Todo sobre lo que cierra antes: la cuenta atrás en grande y lo que te falta. Es lo único que siempre está al día sin abrir la app.", mas: ["Nunca enseña un dato viejo", "Te lleva directo a llenar"], menos: ["No dice cómo vas"],
+      chico: () => wCierre(), mediano: () => `<div class="w mediano"><div class="liga">${sello}Cierra pronto</div><div class="lista-cierre"><div><span>Premier · J16</span><span class="pastilla">${cnt()}</span></div><div><span>LaLiga · J17</span><span>${cnt(5400)}</span></div><div><span>NFL · Semana 15</span><span>${cnt(26000)}</span></div></div><div class="falta">Te faltan <b>4</b> en la Premier</div></div>`,
+      circ: `<div class="acc-c">${aro(.6, "#fff", "rgba(255,255,255,.25)", 56, 5)}<b style="position:absolute">6</b><small>de 10</small></div>`, rect: () => `<div class="acc-r">Premier cierra en<br><b>${cnt()}</b></div>`,
+      android: () => `<div class="w mediano" style="aspect-ratio:auto"><div class="liga">${sello}Premier · J16</div><div style="display:flex;align-items:end;justify-content:space-between;gap:8px"><div class="cuenta">${cnt()}</div><div class="falta">Te faltan <b>4</b></div></div></div>` },
+    B: { n: "Tu jornada", idea: "Tus puntos, tu lugar en el país y el duelo con Pronos. Fondo de tinta. Se pone al día cada vez que abres la app o llega un aviso.", mas: ["El orgullo a la vista: tus puntos en la pantalla de inicio", "El duelo con Pronos invita a abrir"], menos: ["Puede estar horas atrasado si no abres la app"],
+      chico: () => wJornada("tinta"), mediano: () => `<div class="w mediano tinta"><div class="col2"><div><div class="liga">${sello}Tu jornada</div><div class="grande">11</div><div class="falta">#38 en México</div></div><div><div class="liga">Contra Pronos</div>${duelo}<div class="falta">3 jornadas seguidas arriba</div></div></div></div>`,
+      circ: `<div class="acc-c"><b>11</b><small>pts</small></div>`, rect: () => `<div class="acc-r"><b>11 pts</b> · #38 en México<br>+2 a Pronos</div>`,
+      android: () => `<div class="w mediano tinta" style="aspect-ratio:auto"><div class="liga">${sello}Tu jornada</div><div style="display:flex;align-items:end;justify-content:space-between"><div class="grande" style="font-size:38px">11</div><div class="falta">#38 · +2 a Pronos</div></div></div>` },
+    C: { n: "Mixto", idea: "El chico cierra pronto; el mediano junta la cuenta atrás y tus puntos. Último en pie entra como otra opción del chico, y el widget se configura por liga.", mas: ["Lo urgente y lo tuyo en un mismo vistazo", "Cada quien escoge su chico"], menos: ["Tres diseños que mantener en lugar de uno"],
+      chico: () => wCierre("magenta").replace('class="pastilla"', 'class="pastilla" style="background:#fff;color:var(--magenta-tinta)"'), mediano: () => `<div class="w mediano"><div class="col2"><div><div class="liga">${sello}Premier</div><div><div class="pastilla">Cierra en</div><div class="cuenta" style="margin-top:6px;font-size:22px">${cnt()}</div></div><div class="falta">Te faltan <b>4</b></div></div><div><div class="liga">Tu jornada</div><div class="grande" style="font-size:38px">11</div>${duelo}</div></div></div>`,
+      circ: `<div class="acc-c"><b>11</b><small>pts</small></div>`, rect: () => `<div class="acc-r">Premier cierra en<br><b>${cnt()}</b></div>`,
+      android: () => `<div class="w mediano" style="aspect-ratio:auto"><div class="col2"><div><div class="liga">${sello}Premier</div><div class="cuenta" style="font-size:20px">${cnt()}</div></div><div><div class="liga">Tu jornada</div><div class="grande" style="font-size:30px">11</div></div></div></div>`, uep: true },
+  };
+
+  /* ── 4 · Android ──────────────────────────────────────────────── */
+  function varA(letra) {
+    const est = Q[S.a], p = puntos(PICK[0], PICK[1], est.gl, est.gv);
+    const cab = (t) => `<div class="cab"><span class="ic">23</span><span>Jaffett23 · ${t}</span><span class="flecha"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="#5B6478" stroke-width="2.4" stroke-linecap="round"/></svg></span></div>`;
+    const rel = est.corre ? `<span class="reloj-p" data-reloj="a" style="color:var(--magenta-tinta)">${textoReloj(est, baseA)}</span>` : `<span class="reloj-p quieto">${est.txt}</span>`;
+    const goles = [];
+    if (est.gl >= 1) goles.push({ m: 38, l: true });
+    if (est.gv >= 1) goles.push({ m: 67, l: false });
+    if (est.gl >= 2) goles.push({ m: 88, l: true });
+    let ceRr, abierta;
+    if (letra === "A") {
+      ceRr = `<div class="noti">${cab("Premier")}<div class="fila-marcador"><div class="eq">${prenda(ARS, 24)}ARS</div><div class="marcador" style="font-size:30px">${est.gl}<span class="guion">–</span>${est.gv}</div><div class="eq der">CHE${prenda(CHE, 24)}</div></div><div class="tuyo" style="font-size:12px">${rel}<span>Tú 2–1 · <b class="pts" style="font-size:15px">+${p}</b></span></div></div>`;
+      abierta = `<div class="noti">${cab("Premier")}<div class="fila-marcador"><div class="eq">${prenda(ARS, 28)}Arsenal</div><div class="marcador">${est.gl}<span class="guion">–</span>${est.gv}</div><div class="eq der">Chelsea${prenda(CHE, 28)}</div></div><div style="text-align:center;font-size:12px">${rel}</div><div class="sep"></div>${goles.map((g) => `<div style="display:flex;gap:8px;font-size:12.5px;justify-content:${g.l ? "flex-start" : "flex-end"}"><b class="cifra">${g.m}'</b>Gol de ${g.l ? "Arsenal" : "Chelsea"}</div>`).join("") || `<div style="font-size:12.5px;color:#8A92A6;text-align:center">Sin goles</div>`}<div class="sep"></div><div class="tuyo"><span class="chip">Tú <b>2–1</b></span><span style="display:flex;align-items:center;gap:8px">${casillas(est)}<b class="pts" style="font-size:22px">+${p}</b></span></div></div>`;
+    } else if (letra === "B") {
+      ceRr = `<div class="noti">${cab("tus puntos")}<div style="display:flex;align-items:center;gap:12px"><span class="anillo" style="width:48px;height:48px">${aro(p / 3, "#18A058", "#EEF1F6", 48, 5)}<span class="dentro pts" style="font-size:18px">+${p}</span></span><div style="flex:1"><div style="font-weight:700">ARS ${est.gl}–${est.gv} CHE</div><div style="font-size:12px;color:#5B6478">Tú 2–1 · ${rel}</div></div></div></div>`;
+      const ok = [PICK[0] === est.gl, PICK[1] === est.gv, Math.sign(PICK[0] - PICK[1]) === Math.sign(est.gl - est.gv)];
+      abierta = `<div class="noti">${cab("tus puntos")}<div style="display:flex;align-items:center;gap:12px"><span class="anillo">${aro(p / 3, "#18A058", "#EEF1F6", 64, 6)}<span class="dentro pts" style="font-size:22px">+${p}</span></span><div style="flex:1"><div style="font-weight:700;font-size:16px">ARS ${est.gl}–${est.gv} CHE</div><div style="font-size:12px;color:#5B6478">${rel}</div></div></div><div class="desglose"><div class="${ok[0] ? "ok" : ""}">Arsenal<b>2</b></div><div class="${ok[1] ? "ok" : ""}">Chelsea<b>1</b></div><div class="${ok[2] ? "ok" : ""}">Resultado<b>Gana ARS</b></div></div></div>`;
+    } else {
+      const minAhora = est.corre ? Math.min(90, est.min + 1) : (est.k === "descanso" ? 45 : 90);
+      const linea = `<div class="linea-t"><div class="pista"></div><div class="avance" style="width:${minAhora / 90 * 100}%"></div><div class="mt" style="left:50%"></div>${goles.map((g) => `<div class="ev" style="left:${g.m / 90 * 100}%;background:${g.l ? "#E0202B" : "#1846B0"}">${g.m}</div>`).join("")}<span class="et" style="left:0">0'</span><span class="et" style="left:calc(50% - 8px)">45'</span><span class="et" style="right:0">90'</span></div>`;
+      ceRr = `<div class="noti">${cab("Premier")}<div style="display:flex;align-items:center;gap:10px">${prenda(ARS, 22)}<b class="cifra" style="font-size:22px">${est.gl}–${est.gv}</b>${prenda(CHE, 22)}<span style="flex:1"></span>${rel}<b class="pts" style="font-size:16px;color:var(--verde)">+${p}</b></div>${linea}</div>`;
+      abierta = `<div class="noti">${cab("Premier")}<div class="fila-marcador"><div class="eq">${prenda(ARS, 28)}ARS</div><div class="marcador">${est.gl}<span class="guion">–</span>${est.gv}</div><div class="eq der">CHE${prenda(CHE, 28)}</div></div>${linea}<div class="tuyo"><span class="chip">Tú <b>2–1</b></span>${rel}<b class="pts" style="font-size:22px;color:var(--verde)">+${p}</b></div></div>`;
+    }
+    const otras = `<div class="otras"><div class="noti">Mensajes · 2 nuevos</div></div>`;
+    return `<div class="sombra"><div class="barra-est"><span>9:47</span><span>5G ▮</span></div><div class="hora-a">9:47</div>${ceRr}${otras}</div><p class="rotulo" style="margin-top:6px">Desplegada</p><div class="sombra" style="padding-top:12px">${abierta}</div>`;
+  }
+  let baseA = base;
+  const INFO_A = {
+    A: { n: "Marcador", idea: "Como un marcador de televisión: los equipos, el reloj y tus puntos abajo. Desplegada, los goles con su minuto.", mas: ["La más familiar en Android", "Los goles con minuto se leen rápido"], menos: ["Tus puntos quedan en segundo plano"] },
+    B: { n: "Tus puntos", idea: "Lo tuyo primero: el anillo de 0 a 3 y, desplegada, las tres casillas que lo explican (local, visitante, resultado).", mas: ["Enseña la regla de la casa sin escribirla", "Muy de quiniela, poco de marcador"], menos: ["El marcador se lee más chico"] },
+    C: { n: "Línea de tiempo", idea: "Una barra de 0 a 90 que avanza, con los goles marcados en su minuto. Cerrada ya trae la barra.", mas: ["Se ve cuánto falta sin leer el reloj", "Se ve distinta a cualquier otra notificación"], menos: ["El tiempo añadido no cabe bien en la barra"] },
+  };
+
+  /* ── Pintar ───────────────────────────────────────────────────── */
+  const cab = (l, info, rec) => `<div class="var-cab"><span class="var-letra">${l}</span><h3 class="var-nombre">${info.n}</h3>${rec ? `<span class="recomendada">Recomendada</span>` : ""}</div><p class="var-idea">${info.idea}</p>`;
+  const notas = (info) => `<ul class="notas">${info.mas.map((m) => `<li>${m}</li>`).join("")}${info.menos.map((m) => `<li class="menos">${m}</li>`).join("")}</ul>`;
+  function conmutador(id, lista, clave, alCambiar) {
+    const el = document.getElementById(id);
+    el.innerHTML = lista.map((e, i) => `<button type="button" aria-pressed="${i === S[clave]}" data-i="${i}">${e.et}</button>`).join("");
+    el.addEventListener("click", (ev) => {
+      const b = ev.target.closest("button"); if (!b) return;
+      S[clave] = Number(b.dataset.i);
+      el.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      alCambiar();
+    });
+  }
+  function pintarQ() {
+    const est = Q[S.q];
+    if (est.corre) base = Date.now() - est.min * 60000;
+    document.getElementById("ley-q").textContent = est.ley;
+    document.getElementById("g-q").innerHTML = ["A", "B", "C"].map((l) => {
+      const v = varQ(l);
+      return `<article class="var">${cab(l, INFO_Q[l], l === "C")}${v.tarjeta}<p class="rotulo">Isla desplegada · mínima · reloj</p><div class="debajo">${v.grande}<div class="pareja"><div class="minis"><span class="isla-mini"><span class="bola">${v.mini}</span><span>Isla mínima, con otra app</span></span></div>${v.reloj}</div></div>${notas(INFO_Q[l])}</article>`;
+    }).join("");
+  }
+  function pintarU() {
+    const est = U[S.u];
+    if (est.corre) baseU = Date.now() - est.min * 60000;
+    document.getElementById("ley-u").textContent = leyU[est.k];
+    document.getElementById("g-u").innerHTML = ["A", "B", "C"].map((l) => {
+      const v = varU(l);
+      return `<article class="var">${cab(l, INFO_U[l], l === "A")}${v.tarjeta}<p class="rotulo">Isla desplegada</p><div class="debajo">${v.extra}</div>${notas(INFO_U[l])}</article>`;
+    }).join("");
+  }
+  function pintarW() {
+    document.getElementById("g-w").innerHTML = ["A", "B", "C"].map((l) => {
+      const v = VW[l];
+      const inicio = `<div class="tel inicio" style="height:auto;min-height:0;padding-bottom:22px"><div class="isla"></div><div class="zona-widgets">${v.chico()}${l === "C" ? wUep() : `<div class="iconos" style="grid-template-columns:repeat(2,1fr);padding:0;align-content:space-between"><i></i><i></i><i class="app">23</i><i></i></div>`}${v.mediano()}</div><div class="iconos"><i></i><i></i><i></i><i></i></div></div>`;
+      const bloq = `<div class="accesorios">${v.circ}${v.rect()}</div>`;
+      const andro = `<div class="android"><small>Android · mediano</small>${v.android()}</div>`;
+      return `<article class="var">${cab(l, v, l === "C")}${inicio}<p class="rotulo">Pantalla de bloqueo · circular y rectangular</p><div class="debajo">${bloq}${andro}</div>${notas(v)}</article>`;
+    }).join("");
+  }
+  function pintarA() {
+    const est = Q[S.a];
+    if (est.corre) baseA = Date.now() - est.min * 60000;
+    document.getElementById("g-a").innerHTML = ["A", "B", "C"].map((l) => `<article class="var">${cab(l, INFO_A[l], l === "A")}${varA(l)}${notas(INFO_A[l])}</article>`).join("");
+  }
+  conmutador("c-q", Q, "q", pintarQ);
+  conmutador("c-u", U, "u", pintarU);
+  conmutador("c-a", Q, "a", pintarA);
+  pintarQ(); pintarU(); pintarW(); pintarA();
+
+  /* El reloj corre cada segundo; la «consulta» repone cada 30 segundos. */
+  const pulso = document.getElementById("pulso"), pulsoT = document.getElementById("pulso-t");
+  setInterval(() => {
+    document.querySelectorAll('[data-reloj="q"]').forEach((e) => { e.textContent = textoReloj(Q[S.q], base); });
+    document.querySelectorAll('[data-reloj="u"]').forEach((e) => { e.textContent = textoReloj(U[S.u], baseU); });
+    document.querySelectorAll('[data-reloj="a"]').forEach((e) => { e.textContent = textoReloj(Q[S.a], baseA); });
+    document.querySelectorAll("[data-cuenta]").forEach((e) => { e.textContent = cuenta(Number(e.dataset.cuenta)); });
+    const s = Math.floor((Date.now() - ultimo) / 1000);
+    if (s >= 30) { ultimo = Date.now(); pulso.classList.remove("repone"); void pulso.offsetWidth; pulso.classList.add("repone"); }
+    pulsoT.textContent = `Repuesto hace ${Math.floor((Date.now() - ultimo) / 1000)} s`;
+  }, 1000);
+}
+</script>
+</body>
+</html>

@@ -224,3 +224,29 @@ de Braulio con su fecha, y entonces se construye.
   CarPlay por la tarjeta chica) y notificaciones propias en Android; las Live Activities van
   directo a APNs con la `.p8` de la v1; la ingesta cada 5 minutos es el cuello de botella y se
   propone una pasada ligera cada minuto. Espera que Braulio decida D1–D10 antes del paso 2.
+- **Paso 1 validado por Braulio el 8 de diciembre de 2026 a las 10:42 de CDMX:**
+  - D1: el artefacto enseña las tres formas (un partido, tu jornada, uno y +2) y elige viéndolas.
+  - D2: Último en pie tiene su propia Live Activity y gana el turno sobre la quiniela cuando
+    te puede costar una vida.
+  - D3: arranca sola al pitazo en iOS 17.2+; en 16.4–17.1, al abrir la app.
+  - D4: séptimo interruptor «En vivo en tu pantalla», encendido de inicio. Cambia la regla
+    «seis interruptores» de `CLAUDE.md` (se cambia al construirlo).
+  - D5: las actualizaciones no cuentan para el tope de 3 avisos ni se callan de noche (no
+    suenan); el arranque sí respeta el interruptor.
+  - D6: **cada 30 segundos**, no cada minuto. «La tarjeta debe seguir corriendo el tiempo y
+    reponer cada 30 segundos con lo consultado en vivo.» Cómo se hace: el cron de Vercel corre
+    cada minuto y hace dos consultas ligeras separadas por 30 s; el minuto lo cuenta el
+    teléfono (`Text` con `timer`) y cada consulta lo corrige. A Apple solo se manda push cuando
+    lo consultado cambia lo que se ve (marcador, periodo, final, o el minuto se desfasó), para
+    no agotar el presupuesto de actualizaciones. Costo estimado: unas 120 peticiones por hora y
+    deporte con algo en juego; un sábado cargado quedaría cerca de 2,800 de 7,500 (sin
+    verificar hasta medirlo).
+  - D7: el artefacto presenta las opciones del widget.
+  - D8: Android lleva la notificación fija del partido.
+  - D9: en el reloj, solo la tarjeta chica; sin app de reloj.
+  - D10: una compilación interna de prueba, la misma para Coin y widgets, antes de la de tienda.
+- **Paso 2 · artefacto, 8 de diciembre de 2026:** `49-widgets.html`, tres variantes de la Live
+  Activity de la quiniela (A un partido, B tu jornada, C uno y +2), de la de Último en pie
+  (A semáforo, B corazones, C anillo), de los widgets (A cierra pronto, B tu jornada, C mixto)
+  y de la notificación fija de Android (A marcador, B tus puntos, C línea de tiempo). Espera
+  la elección de Braulio.
