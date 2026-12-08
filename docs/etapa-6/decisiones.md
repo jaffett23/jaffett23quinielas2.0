@@ -304,6 +304,14 @@ de Braulio con su fecha, y entonces se construye.
   API-Sports rechaza `live=<id>` (pide dos o más, o `all`). `parametroLive` lo resuelve (4bee3d1);
   desde las 18:02 UTC los marcadores se actualizan cada 30 s. El gasto del cupo se mide a las
   22:15 UTC y se decide si se queda encendido.
+  - **Medido el 8 de diciembre de 2026, 22:10 UTC** (`consumo_api`): futbol 848 (85 a las 17:25;
+    763 en 4 h 45 min, con 9 partidos de Champions entre las 17:45 y las 22:00); americano 203
+    (sin NFL en la ventana). Días previos, sin consulta de 30 s: 7 dic 523 / 365, 6 dic 984 / 1,249,
+    5 dic (sábado) 1,410 / 14. La consulta de cada minuto hace dos peticiones por deporte en
+    juego, sin importar cuántos partidos ni ligas: **unas 120 por hora** de juego, y ninguna sin
+    juego. Proyección de un sábado lleno (unas 14 h con futbol en juego, Europa y Liga MX):
+    ~1,700 más el gasto normal de ~1,400 ≈ **3,100 de 7,500 (41 %)**. Domingo de NFL (~10.5 h):
+    ~1,260 más ~1,250 ≈ **2,500 de 7,500 (33 %)**. Sin verificar con un sábado real.
 - **Llaves de APNs en Vercel, 8 de diciembre de 2026 (~18:47 UTC):** Braulio puso `APNS_LLAVE`,
   `APNS_LLAVE_ID` y `APNS_EQUIPO` en Production (en el listado no aparecen en Preview; no hace
   falta, la tarea solo corre en producción). Hay despliegue de producción posterior. La ruta
@@ -496,3 +504,31 @@ si juega.
 
 Pronos arma con 150, tiene los mismos 2 cambios gratis por jornada, nunca compra con Coin y no
 sube su presupuesto.
+
+- **Paso 5 · compilación interna 2.1.0 y prueba en el teléfono (8 de diciembre de 2026).**
+  - **Compilaciones:** `expo-iap ~6.7.2` con su plugin entra en la misma 2.1.0 (el flujo de compra
+    de Coin viaja por OTA). La versión sale del entorno (`app.config.js`: `VERSION_APP=2.1.0` en
+    `preview`). Android preview desde la nube; iOS la lanzó Braulio en su computadora porque el
+    perfil del target nuevo (`ExpoWidgetsTarget`) pide entrar con el Apple ID.
+  - **Hallazgos en el iPhone, todos corregidos por OTA:**
+    1. Widgets vacíos: un `null` en las props truena `updateTimeline` (UserDefaults no guarda
+       `NSNull`). `sinNulos` antes de escribir.
+    2. Live Activity negra y «Cierra pronto» en blanco: el React Compiler metía `_c(n)` en las
+       piezas anidadas con Mayúscula (`Prenda`, `Reloj`, `Cuenta`…) y en la extensión `_c` no
+       existe. Ahora son funciones en minúscula; `fuera-espejo.test.ts` lo vigila.
+    3. Fondo de la Live Activity con `activityBackgroundTint` (no `containerBackground`); el
+       degradado de «Cierra pronto» no pintaba: magenta liso.
+    4. Cuenta atrás de más de un día: «2 d 3 h», escrita por el diseño con la hora de cada
+       entrada (la app deja una por hora, tres días). El estilo relativo del sistema salía en
+       inglés porque la extensión no declara idiomas: **pendiente para la compilación de
+       tiendas** (localizaciones en el Info.plist de la extensión y su `CFBundleVersion`, que
+       hoy dice 1 y la app 3).
+    5. Una tarjeta vieja aún viva entregaba su token a la actividad nueva del servidor, y el
+       partido nuevo se pintaba en la tarjeta vieja (dos Roma–Sporting). Ahora solo entrega la
+       tarjeta que aparece por primera vez (`fuera:vistas`).
+  - **D6 cambia (8 de diciembre de 2026):** el minuto ya no lo cuenta el teléfono. El servidor lo
+    manda con cada minuto nuevo, en iOS como en Android, y se enseña quieto como lo da el
+    proveedor: «38'», «90+4'». El reloj del sistema solo sabía «mm:ss», no distinguía el añadido
+    («98:24» era 90+8) y en la Isla se cortaba («100:…»). Braulio había pedido el minuto en la
+    Isla (ajuste de las 11:08).
+
