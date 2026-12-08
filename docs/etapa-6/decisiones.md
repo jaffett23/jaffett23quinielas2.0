@@ -564,4 +564,6 @@ capitán doble, sin cambios a lo largo del torneo; jornadas de 17 en que se cump
   43 % de las jornadas una plantilla común: el que va adelante sube más rápido.
 - **Muro o goleada** y **Juego limpio** salen una de cada tres o cuatro jornadas.
 
-Abierto: si cada punto sube el presupuesto 1 a 1 o se juntan de 5 en 5 (tarjeta de decisión).
+**Cada punto sube el presupuesto 1, al momento, hasta 200** (decidido por Braulio el 8 de
+diciembre de 2026 a las 16:31 de CDMX). Sustituye el «de 5 en 5» de D4. Con estas reglas se
+cierra el paso 2; sigue el paso 3 (base, reglas puras con sus pruebas y la migración 055).
