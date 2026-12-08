@@ -262,3 +262,7 @@ de Braulio con su fecha, y entonces se construye.
     atrás y tu jornada; bloqueo circular con tus puntos y rectangular con el cierre; Android
     mediano con los dos).
   - Android: **C, Línea de tiempo, con el marcador más grande** (40 cerrada, 52 desplegada).
+- **Ajuste de Braulio, 8 de diciembre de 2026 a las 11:08 de CDMX:** en la Live Activity de la
+  quiniela, la Isla compacta enseña **el minuto del partido** (punto lima y «38'») en lugar del
+  total de la jornada, y la mínima también el minuto. La Isla desplegada es la de **A**. Todo lo
+  demás, aprobado.

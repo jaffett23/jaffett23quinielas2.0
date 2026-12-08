@@ -258,7 +258,7 @@ h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 4
   <!-- 0 ─────────────────────────────────────────────────────────── -->
   <section class="seccion elegido" id="elegido">
     <h2>Lo elegido</h2>
-    <p>La mezcla que eligió Braulio el 8 de diciembre de 2026. Quiniela: la tarjeta de A con la Isla de C. Último en pie: la tarjeta de C sin el anillo del tiempo, la Isla compacta de B y la desplegada de A. Widgets: Mixto. Android: Línea de tiempo con el marcador más grande.</p>
+    <p>La mezcla que eligió Braulio el 8 de diciembre de 2026. Quiniela: la tarjeta de A con la Isla compacta de C, que lleva el minuto del partido en lugar del total; la desplegada y el reloj, de A; la mínima, el minuto. Último en pie: la tarjeta de C sin el anillo del tiempo, la Isla compacta de B y la desplegada de A. Widgets: Mixto. Android: Línea de tiempo con el marcador más grande.</p>
     <div class="estados">
       <div class="conmutador" id="c-eq" role="group" aria-label="Momento del partido"></div>
       <div class="conmutador" id="c-eu" role="group" aria-label="Cómo va tu equipo en Último en pie"></div>
@@ -308,7 +308,7 @@ h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 4
   <section class="cierre-doc">
     <h2>Lo que se decidió, 8 de diciembre de 2026</h2>
     <ul>
-      <li><b>Quiniela:</b> la tarjeta de A (un partido) con la Isla de C (marcador y total de la jornada). El reloj, de A.</li>
+      <li><b>Quiniela:</b> la tarjeta de A (un partido) con la Isla compacta de C, que enseña el minuto del partido en lugar del total. La Isla desplegada y el reloj, de A. La mínima, el minuto.</li>
       <li><b>Último en pie:</b> la tarjeta de C sin el anillo del tiempo, la Isla compacta de B (tus vidas y el marcador) y la desplegada de A.</li>
       <li><b>Widgets:</b> C, Mixto. Último en pie entra como opción del chico.</li>
       <li><b>Android:</b> C, Línea de tiempo, con el marcador más grande.</li>
@@ -572,11 +572,18 @@ h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 4
     const q = { A: varQ("A"), C: varQ("C") }, u = { A: varU("A"), B: varU("B"), C: varU("C", true) };
     const w = VW.C;
     const pieza = (t, cuerpo) => `<article class="var"><div class="var-cab"><h3 class="var-nombre">${t}</h3></div>${cuerpo}</article>`;
-    const quin = pieza("Live Activity · quiniela", `${telBloq(q.C.isla, q.A.card)}<p class="rotulo">Isla desplegada · mínima · reloj</p><div class="debajo">${q.C.grande}<div class="pareja"><div class="minis"><span class="isla-mini"><span class="bola">${q.C.mini}</span><span>Isla mínima</span></span></div>${q.A.reloj}</div></div>`);
+    const eq = Q[S.q];
+    const islaQ = `<span class="izq">${prenda(ARS, 18)}<span class="cifra">${eq.gl}–${eq.gv}</span></span><span class="der"><span class="punto" style="background:var(--lima)"></span><span class="cifra" style="color:var(--lima)" data-minuto="largo">${minuto(eq, true)}</span></span>`;
+    const miniQ = `<span class="cifra" style="color:var(--lima);font-size:12px" data-minuto="corto">${minuto(eq, false)}</span>`;
+    const quin = pieza("Live Activity · quiniela", `${telBloq(islaQ, q.A.card)}<p class="rotulo">Isla desplegada · mínima · reloj</p><div class="debajo">${q.A.grande}<div class="pareja"><div class="minis"><span class="isla-mini"><span class="bola">${miniQ}</span><span>Isla mínima</span></span></div>${q.A.reloj}</div></div>`);
     const uep = pieza("Live Activity · Último en pie", `${telBloq(u.B.isla, u.C.card)}<p class="rotulo">Isla desplegada</p><div class="debajo">${u.A.extra}</div>`);
     const wid = pieza("Widgets · Mixto", `<div class="tel inicio" style="height:auto;min-height:0;padding-bottom:22px"><div class="isla"></div><div class="zona-widgets">${w.chico()}${wUep()}${w.mediano()}</div><div class="iconos"><i></i><i></i><i></i><i></i></div></div><p class="rotulo">Pantalla de bloqueo · Android</p><div class="debajo"><div class="accesorios">${w.circ}${w.rect()}</div><div class="android"><small>Android · mediano</small>${w.android()}</div></div>`);
     const andr = pieza("Android · notificación fija", varA("C", true));
     document.getElementById("g-e").innerHTML = quin + uep + wid + andr;
+  }
+  function minuto(est, largo) {
+    if (!est.corre) return est.k === "descanso" ? (largo ? "Desc." : "MT") : (largo ? "Final" : "F");
+    return `${Math.floor((Date.now() - base) / 60000)}'`;
   }
   function pintarTodo() {
     for (const [id, k] of [["c-q", "q"], ["c-a", "a"], ["c-eq", "q"], ["c-u", "u"], ["c-eu", "u"]]) {
@@ -597,6 +604,7 @@ h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 4
     document.querySelectorAll('[data-reloj="q"]').forEach((e) => { e.textContent = textoReloj(Q[S.q], base); });
     document.querySelectorAll('[data-reloj="u"]').forEach((e) => { e.textContent = textoReloj(U[S.u], baseU); });
     document.querySelectorAll('[data-reloj="a"]').forEach((e) => { e.textContent = textoReloj(Q[S.a], baseA); });
+    document.querySelectorAll("[data-minuto]").forEach((e) => { e.textContent = minuto(Q[S.q], e.dataset.minuto === "largo"); });
     document.querySelectorAll("[data-cuenta]").forEach((e) => { e.textContent = cuenta(Number(e.dataset.cuenta)); });
     const s = Math.floor((Date.now() - ultimo) / 1000);
     if (s >= 30) { ultimo = Date.now(); pulso.classList.remove("repone"); void pulso.offsetWidth; pulso.classList.add("repone"); }
