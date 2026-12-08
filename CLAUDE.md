@@ -97,6 +97,12 @@ grep -c -a wsqazxvtfuopzsoalkyt dist/_expo/static/js/android/*.hbc
 
 El iPhone de pruebas corre el canal `preview`; la prueba cerrada de Android, `production`.
 
+**La versión de una OTA sale del entorno** (`apps/movil/app.config.js`, desde el 8 de diciembre
+de 2026): `app.json` dice 2.0.0 (la de las tiendas) y el entorno `preview` de expo.dev lleva
+`VERSION_APP=2.1.0`. Así `--environment preview` llega a la compilación interna 2.1.0 y
+`--environment production` a la 2.0.0 de las tiendas. Cuando la 2.1.0 salga a las tiendas, se
+sube `app.json` y se borra la variable.
+
 ## Reglas del negocio · no cambiar sin preguntar
 
 **Quiniela**

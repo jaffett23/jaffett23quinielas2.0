@@ -312,3 +312,9 @@ ya evita. Si alguien reescribe el envío, que no las pierda:
   `installCommand: cd ../.. && npm ci`, que instala exactamente el `package-lock.json`. El
   `postinstall` (`scripts/parches.mjs`) se salta si no encuentra patch-package, salvo en EAS
   (`EAS_BUILD`), donde falla.
+
+- **Una OTA solo llega a la versión con que se publicó** (`runtimeVersion: appVersion`). Con la
+  2.1.0 interna en el iPhone y la 2.0.0 en las tiendas, la versión no puede vivir fija en
+  `app.json`: la decide `VERSION_APP` del entorno de EAS (`app.config.js`, 8 de diciembre de
+  2026). Publicar a `preview` sin `--environment preview` mandaría la OTA a la 2.0.0, y el
+  iPhone no la vería.
