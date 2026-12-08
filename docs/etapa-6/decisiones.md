@@ -674,3 +674,9 @@ Lecturas mías, sin confirmar:
 - **La plantilla ajena** solo enseña a los jugadores que ya cerraron, como el marcador de una
   quiniela.
 - Solo jornadas regulares: la liguilla no cuenta.
+
+**Paso 3 VALIDADO** por Braulio el 8 de diciembre de 2026 a las 17:10 de CDMX («Esta perfecto»),
+con las cinco lecturas de arriba aceptadas: cierre por jugador, pospuesto = sin minutos, cambios
+pagados (se pagan una vez por jornada, no se devuelven al deshacerlos y no se cobran otra vez al
+rehacerlos; con un reembolso de la tienda el cambio se queda y la Coin faltante es deuda),
+plantilla ajena solo con los que ya cerraron, y solo jornadas regulares.
