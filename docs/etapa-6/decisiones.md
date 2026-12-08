@@ -276,7 +276,9 @@ de Braulio con su fecha, y entonces se construye.
     quieta), las props de cada tarjeta, la huella de lo que se ve y cuándo se manda (si cambió lo
     visible o el reloj se desfasó más de un minuto), la prioridad de APNs (10 arranque, gol y
     final; 5 lo demás) y el aviso de arranque (solo cifras).
-  - **Migración 052** (`supabase/migrations/052_actividades.sql`), **sin aplicar**: interruptores
+  - **Migración 052** (`supabase/migrations/052_actividades.sql`), **aplicada por Braulio el 8 de
+    diciembre de 2026 (~17:23 UTC)** y verificada (tablas con RLS y vacías, los tres interruptores
+    apagados, `en_pantalla` existe, `yo_abierto` devuelve `pantalla`): interruptores
     `vivo_30s`, `actividades` y `actividad_android` (apagados); `preferencias_avisos.en_pantalla`
     (el séptimo, encendido de inicio; `cambiar_ajustes` con la llave `pantalla` y `yo_abierto`
     la lee); tablas `actividades_aparatos` y `actividades` sin acceso directo; funciones de la app
