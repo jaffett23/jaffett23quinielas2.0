@@ -17,7 +17,9 @@ import { t } from "@/textos";
 import { Luces } from "@/ui/Luces";
 import { Segmento } from "@/ui/Segmento";
 import { Vidrio } from "@/ui/Vidrio";
-import { useEnVivo, useGuardarVivo } from "@/vivo/datos";
+import { nombresFavoritos, esFavorito, subirFavoritos } from "@jaffett23/reglas";
+import { useEnVivo, useEquipos, useGuardarVivo } from "@/vivo/datos";
+import { MisEquipos } from "@/vivo/MisEquipos";
 import { Noticias } from "@/vivo/Noticias";
 import { Escenario, Fichas, FilaHoy, Siguiente } from "@/vivo/Partidos";
 import { useJalar } from "@/ui/recarga";
@@ -26,6 +28,9 @@ export default function EnVivo() {
   const router = useRouter();
   const margen = useSafeAreaInsets();
   const vivo = useEnVivo();
+  const equipos = useEquipos();
+  const favoritos = nombresFavoritos(equipos.data?.equipos ?? []);
+  const mio = (p: { local_nombre: string; visitante_nombre: string }) => esFavorito(favoritos, p.local_nombre, p.visitante_nombre);
   const guardar = useGuardarVivo();
   const [pestana, setPestana] = useState<"partidos" | "noticias">("partidos");
   const [elegido, setElegido] = useState<number | null>(null);
@@ -35,16 +40,18 @@ export default function EnVivo() {
   const enJuego = partidos.filter((p) => p.estatus === "en_curso");
   const porEmpezar = partidos.filter((p) => p.estatus === "programado" || p.estatus === "pospuesto");
   const terminados = partidos.filter((p) => p.estatus === "final").reverse();
-  // El partido del Escenario: el que se tocó, si sigue en juego; si no, el de mi equipo de Último en pie o el primero.
-  const actual = enJuego.find((p) => p.partido_id === elegido) ?? enJuego.find((p) => p.uep) ?? enJuego[0];
+  // El partido del Escenario: el que se tocó, si sigue en juego; si no, el de mi equipo de Último en pie,
+  // el de uno de mis equipos o el primero.
+  const actual = enJuego.find((p) => p.partido_id === elegido) ?? enJuego.find((p) => p.uep) ?? enJuego.find(mio) ?? enJuego[0];
   const enFicha = partidos.find((p) => p.partido_id === fichaId) ?? null;
+  // «Sigue» es siempre el más próximo; en la lista, los de tus equipos suben (D5, 8 dic 2026).
   const [siguiente, ...despues] = porEmpezar;
 
   const lista = (titulo: string, filas: typeof partidos) => filas.length ? (
     <View style={e.grupo}>
       <Text style={e.rotulo}>{titulo}</Text>
       <Vidrio style={e.lista}>
-        {filas.map((p, i) => <View key={p.partido_id} style={i > 0 && e.linea}><FilaHoy p={p} alAbrir={() => setFichaId(p.partido_id)} /></View>)}
+        {filas.map((p, i) => <View key={p.partido_id} style={i > 0 && e.linea}><FilaHoy p={p} mio={mio(p)} alAbrir={() => setFichaId(p.partido_id)} /></View>)}
       </Vidrio>
     </View>
   ) : null;
@@ -61,6 +68,7 @@ export default function EnVivo() {
         <View style={e.columna}>
           <Text style={e.titulo}>{t.nav.vivo}</Text>
           <Segmento<"partidos" | "noticias"> opciones={[["partidos", t.vivo.partidos], ["noticias", t.vivo.noticias]]} valor={pestana} alCambiar={setPestana} />
+          {pestana === "partidos" ? <MisEquipos /> : null}
           {pestana === "noticias" ? <Noticias />
             : vivo.isPending ? <ActivityIndicator color={color.magenta} style={{ marginTop: 30 }} />
             : vivo.isError ? <Text style={e.vacio}>{t.aviso.sinConexion}</Text>
@@ -70,12 +78,12 @@ export default function EnVivo() {
                   <>
                     <Fichas partidos={enJuego} elegido={actual.partido_id} alElegir={setElegido} />
                     <Escenario p={actual} grupo={vivo.data?.grupos.find((g) => g.liga_clave === actual.liga_clave)} alAbrir={() => setFichaId(actual.partido_id)} alGrupo={(id) => router.navigate(`/grupo/${id}`)} />
-                    {lista(t.vivo.porEmpezar, porEmpezar)}
+                    {lista(t.vivo.porEmpezar, subirFavoritos(porEmpezar, favoritos))}
                   </>
                 ) : (
                   <>
                     {siguiente ? <Siguiente p={siguiente} alAbrir={() => setFichaId(siguiente.partido_id)} /> : <Text style={e.vacio}>{t.vivo.nada}</Text>}
-                    {lista(t.vivo.porEmpezar, despues)}
+                    {lista(t.vivo.porEmpezar, subirFavoritos(despues, favoritos))}
                   </>
                 )}
                 {lista(t.vivo.terminados, terminados)}

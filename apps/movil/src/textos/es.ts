@@ -227,6 +227,8 @@ export const es = {
     nada: "No hay partidos de tus ligas en las próximas horas.", sinLigas: "Agrega una liga para ver sus partidos aquí.",
     todas: "Todas", sinNoticias: "Aún no hay noticias de tus ligas.", foto: "Foto:", abrir: "Abrir la nota en", haceMin: "min", haceH: "h", haceD: "d", ahora: "ahora", hace: "hace",
     final: "Final",
+    misEquipos: "Mis equipos", buscar: "Buscar", buscarEquipo: "Chivas, Barça, Steelers…", listo: "Listo",
+    yaTienes: "Ya tienes", deLiga: "de", nadaCon: "Nada con", favorito: "Favorito", deTusEquipos: "De tus equipos",
   },
   pronos: {
     tu: "Tú", temporada: "Temporada", jornadasJugadas: "jornadas", ganadas: "ganadas", empatadas: "empatadas", perdidas: "perdidas",

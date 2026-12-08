@@ -228,6 +228,8 @@ export const en: Textos = {
     nada: "No matches from your leagues in the next hours.", sinLigas: "Add a league to see its matches here.",
     todas: "All", sinNoticias: "No news from your leagues yet.", foto: "Photo:", abrir: "Open the story on", haceMin: "min", haceH: "h", haceD: "d", ahora: "now", hace: "",
     final: "Final",
+    misEquipos: "My teams", buscar: "Search", buscarEquipo: "Chivas, Barça, Steelers…", listo: "Done",
+    yaTienes: "You already have", deLiga: "from", nadaCon: "Nothing for", favorito: "Favorite", deTusEquipos: "One of your teams",
   },
   pronos: {
     tu: "You", temporada: "Season", jornadasJugadas: "rounds", ganadas: "won", empatadas: "tied", perdidas: "lost",

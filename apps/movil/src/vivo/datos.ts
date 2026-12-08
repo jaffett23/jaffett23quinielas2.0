@@ -68,3 +68,57 @@ export function hace(iso: string, ahora: number, r: { min: string; h: string; d:
   if (m < 60 * 24) return `${Math.floor(m / 60)} ${r.h}`;
   return `${Math.floor(m / 1440)} ${r.d}`;
 }
+
+/** Tus equipos (054): los de tus ligas, tus favoritos primero y luego los que más marca tu país. */
+export type EquipoElegible = {
+  id: number; liga_clave: string; liga: string; deporte: string;
+  nombre: string; nombre_largo: string; abreviatura: string;
+  color1: string | null; color2: string | null; patron: string | null; alias: string[];
+  favorito: boolean; gente: number;
+};
+export type Elegibles = { tope: number; equipos: EquipoElegible[] };
+const LLAVE_EQUIPOS = ["equipos-elegir"];
+
+export function useEquipos() {
+  return useQuery({
+    queryKey: LLAVE_EQUIPOS,
+    staleTime: 10 * 60_000,
+    queryFn: async (): Promise<Elegibles> => {
+      const { data, error } = await supabase.rpc("equipos_para_elegir");
+      if (error) throw error;
+      return (data as Elegibles | null) ?? { tope: 3, equipos: [] };
+    },
+  });
+}
+
+/**
+ * Marcar o quitar: la estrella cambia al instante y se deshace si Postgres dice que no.
+ * Un favorito nuevo se va al final de los tuyos (como lo ordena la base); uno que se quita
+ * se queda junto al corte, a la mano por si fue un error. No se vuelve a pedir la lista al
+ * terminar: el orden por popularidad cambiaría bajo el dedo.
+ */
+export function useMarcarEquipo(alFallar: (motivo: string) => void) {
+  const consultas = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { equipo: number; favorito: boolean }) => {
+      const { error } = await supabase.rpc("marcar_equipo_favorito", { p_equipo: v.equipo, p_favorito: v.favorito });
+      if (error) throw error;
+    },
+    onMutate: async (v) => {
+      await consultas.cancelQueries({ queryKey: LLAVE_EQUIPOS });
+      const antes = consultas.getQueryData<Elegibles>(LLAVE_EQUIPOS);
+      consultas.setQueryData<Elegibles>(LLAVE_EQUIPOS, (d) => {
+        const este = d?.equipos.find((x) => x.id === v.equipo);
+        if (!d || !este) return d;
+        const resto = d.equipos.filter((x) => x.id !== v.equipo);
+        const cambiado = { ...este, favorito: v.favorito };
+        return { ...d, equipos: [...resto.filter((x) => x.favorito), cambiado, ...resto.filter((x) => !x.favorito)] };
+      });
+      return { antes };
+    },
+    onError: (fallo, _v, contexto) => {
+      if (contexto?.antes) consultas.setQueryData(LLAVE_EQUIPOS, contexto.antes);
+      alFallar((fallo as { message?: string } | null)?.message ?? "");
+    },
+  });
+}

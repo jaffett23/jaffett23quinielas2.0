@@ -565,3 +565,45 @@ capitán doble, sin cambios a lo largo del torneo; jornadas de 17 en que se cump
 - **Muro o goleada** y **Juego limpio** salen una de cada tres o cuatro jornadas.
 
 Abierto: si cada punto sube el presupuesto 1 a 1 o se juntan de 5 en 5 (tarjeta de decisión).
+
+## 6. Tus equipos en En vivo
+
+- **8 de diciembre de 2026 · Braulio** pide, en En vivo, un carrusel con los equipos más
+  populares y un buscador al final para elegir favoritos, entendible con nombre e imagen y sin
+  logotipo oficial.
+- **Hallazgo antes del artefacto:** todos los equipos activos estaban en patrón `liso` y con
+  los colores del proveedor, no los de la camiseta (Chivas roja con mangas azules, Juventus
+  negra con mangas rosas). Nombres y colores salen de `packages/ingesta/src/identidades.json`
+  y la ingesta los reescribe en cada pasada; el patrón no lo toca.
+- **Paso 2 · artefacto `51-favoritos.html`** (https://claude.ai/artifact/Pd4wC51RP68DzCQY78D89Q),
+  presentado el 8 de diciembre de 2026: A Vestidor, B Ficha, C Banderín.
+- **Decidido por Braulio el 8 de diciembre de 2026 a las 16:25 de CDMX:**
+  - D1: **A (Vestidor)**, con los nombres que usa la gente (Chivas, Pumas, Rayados…) y los
+    colores curados.
+  - D2: el apodo, los apodos de búsqueda y los colores viven donde la ingesta no los pise.
+    Al construirlo se ajustó el cómo (ver abajo).
+  - D3: tope de 3 por liga (`config.favoritos_por_liga`), sin tope total.
+  - D4: «populares» = **conteo por país** de `equipos_favoritos`.
+  - D5: los partidos de tus equipos llevan la marca lima y suben en «Por empezar»; el
+    Escenario abre con tu equipo si juega. Sin pantalla nueva.
+  - D6: la primera vez, el mismo carrusel con estrellas vacías; sin bienvenida.
+- **Cómo se construye D2 (8 de diciembre de 2026).** En vez de columnas `prenda_c1/c2`, el
+  nombre corto y los colores se curan en `identidades.json`, que es lo que la ingesta ya
+  escribe: así la camiseta correcta sale en toda la app (partidos, Último en pie, widgets), no
+  solo en el carrusel. El patrón y los apodos de búsqueda (`equipos.alias`) van en la base,
+  que la ingesta no toca (migración 054). Las abreviaturas no cambian.
+- **Construido el 8 de diciembre de 2026** (variante A): `apps/movil/src/vivo/MisEquipos.tsx`
+  (carrusel con tus favoritos, un corte, los 12 más populares y «Buscar»; hoja arriba y de alto
+  fijo como el selector de país), `packages/reglas/src/favoritos.ts` (buscador con apodos, tope y
+  qué partidos suben; 6 pruebas) y la 054 (`equipos.alias`, `equipos_para_elegir`,
+  `marcar_equipo_favorito`; la tabla queda de solo lectura para la app). Un partido es «de tus
+  equipos» por nombre, así que marcar el Barcelona de LaLiga también marca sus partidos de la
+  Champions. «Sigue» es siempre el partido más próximo; los de tus equipos suben en la lista.
+  Sin semilla a mano (D4): mientras haya pocos favoritos, el empate se rompe por el conteo
+  mundial, luego por el orden de las ligas y el nombre.
+- **Probado el 8 de diciembre de 2026:** la 054 en una copia local de la base (001–054), 11 de 11:
+  orden por país, tope al cuarto de una liga, quitar y volver a marcar, inserción directa
+  rechazada por RLS, anónimo sin acceso, la Champions sin repetir clubes. La app en el
+  navegador a 390 px con la base simulada: primera vez, con favoritos, el tope (tiembla y
+  «Ya tienes 3 de Liga MX»), la búsqueda por apodo («pandilla» → Rayados) y el filtro por liga.
+  **Sin probar:** el teléfono, y la 054 en producción (el ensayo lo corre Braulio en el SQL Editor).

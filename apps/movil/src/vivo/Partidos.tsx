@@ -21,6 +21,7 @@ import { Blobatar } from "@/ui/Blobatar";
 import { Prenda } from "@/ui/Prenda";
 import { restante, useAhora } from "@/ui/reloj";
 import { Vidrio } from "@/ui/Vidrio";
+import Svg, { Path } from "react-native-svg";
 import type { GrupoVivo, PartidoVivo } from "./datos";
 
 const conMarcador = (p: PartidoVivo) => p.goles_local != null && p.goles_visitante != null;
@@ -215,14 +216,17 @@ export function Siguiente({ p, alAbrir }: { p: PartidoVivo; alAbrir: () => void 
   );
 }
 
-export function FilaHoy({ p, alAbrir }: { p: PartidoVivo; alAbrir: () => void }) {
+export function FilaHoy({ p, alAbrir, mio }: { p: PartidoVivo; alAbrir: () => void; mio?: boolean }) {
   const final = p.estatus === "final";
   return (
     <Pressable onPress={alAbrir} style={e.fila} accessibilityRole="button" testID={`hoy-${p.partido_id}`}>
       <View style={e.filaEquipos}>
         <View style={e.filaEquipo}><Prenda deporte={p.deporte} c1={p.local_color1} c2={p.local_color2} patron={p.local_patron} tamano={20} /><Text style={e.filaNombre} numberOfLines={1}>{p.local_nombre}</Text>{final ? <Text style={e.filaGoles}>{p.goles_local}</Text> : null}</View>
         <View style={e.filaEquipo}><Prenda deporte={p.deporte} c1={p.visitante_color1} c2={p.visitante_color2} patron={p.visitante_patron} tamano={20} /><Text style={e.filaNombre} numberOfLines={1}>{p.visitante_nombre}</Text>{final ? <Text style={e.filaGoles}>{p.goles_visitante}</Text> : null}</View>
-        <Text style={e.tenue}>{p.liga} · {final ? t.vivo.final : `${textoDia(p.inicia_en)} ${textoHora(p.inicia_en)}`}{p.uep ? " · ♥" : ""}</Text>
+        <View style={e.filaPie}>
+          {mio ? <View style={e.mio} accessibilityLabel={t.vivo.deTusEquipos}><Svg width={9} height={9} viewBox="0 0 24 24"><Path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill={color.limaTinta} /></Svg></View> : null}
+          <Text style={e.tenue}>{p.liga} · {final ? t.vivo.final : `${textoDia(p.inicia_en)} ${textoHora(p.inicia_en)}`}{p.uep ? " · ♥" : ""}</Text>
+        </View>
       </View>
       <View style={e.filaTu}>
         <Tu p={p} chico />
@@ -234,6 +238,8 @@ export function FilaHoy({ p, alAbrir }: { p: PartidoVivo; alAbrir: () => void })
 
 const e = StyleSheet.create({
   escenario: { padding: 14, borderRadius: 24 },
+  filaPie: { flexDirection: "row", alignItems: "center", gap: 5 },
+  mio: { width: 15, height: 15, borderRadius: 8, backgroundColor: color.lima, alignItems: "center", justifyContent: "center" },
   columna: { gap: 12 },
   entre: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
   liga: { fontFamily: fuente.textoNegro, fontSize: 11, letterSpacing: 0.8, textTransform: "uppercase", color: color.tinta2 },

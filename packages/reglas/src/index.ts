@@ -18,3 +18,4 @@ export * from "./retos-uep.ts";
 export * from "./coin.ts";
 export * from "./actividad.ts";
 export * from "./widgets.ts";
+export * from "./favoritos.ts";

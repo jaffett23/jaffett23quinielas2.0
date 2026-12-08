@@ -253,7 +253,7 @@ packages/reglas/           las reglas puras · puntos, tablas, Último en pie, P
 packages/ingesta/          API-Sports → base · detalle, noticias, Pronos, avisos, incidencias
 packages/datos/            el cliente de Supabase y los tipos de la base
 packages/legal/            términos, privacidad y reglas · español e inglés, versionados
-supabase/migrations/       001 a 053, se aplican en orden (la 053, pendiente)
+supabase/migrations/       001 a 054, se aplican en orden (la 053 y la 054, pendientes)
 supabase/functions/        revisar-imagen · el filtro de la imagen de grupo
 supabase/migracion-v1/     los seis pasos del relevo desde la v1 y su LEEME
 scripts/                   apple-secreto.mjs · tienda-apple.mjs
@@ -275,6 +275,7 @@ docs/proveedores/          qué se puede pedir a API-Sports y qué tiene ESPN
 | `previa.ts` | el titular de la previa a partir de los tres porcentajes del proveedor |
 | `horas.ts` | «hora por confirmar» · tres o más partidos a la misma hora exacta |
 | `orden-cierre.ts` | el orden de las ligas en Inicio |
+| `favoritos.ts` | tus equipos en En vivo · el buscador con apodos, el tope por liga y qué partidos suben |
 | `registro.ts` | las validaciones del registro |
 | `blobatar.ts` · `accesorios.ts` | el ADN del Blobatar y el dibujo de las 42 piezas |
 | `nfl-texto.ts` | las anotaciones de la NFL, del inglés al español por partes |
