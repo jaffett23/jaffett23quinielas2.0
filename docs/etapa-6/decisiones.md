@@ -461,3 +461,38 @@ En `50-fantasy.html` (sección «Lo elegido»):
 Pendiente del visto bueno de Braulio para cerrar las reglas del paso 2: los topes por posición
 (recomendado POR 17 · DEF 16 · MED 21 · DEL 23), el orden de desempate de arriba y los tres
 retos con Pronos que suben el presupuesto.
+
+### Las reglas que faltaban, 8 de diciembre de 2026 a las 12:53 de CDMX
+
+- **Precios:** **el mejor de cada posición vale 23**, como en la tabla de prueba del 7 de
+  diciembre (`fantasy-liga-mx-precios.xlsx`): precio = 5 + 18 × puntos ÷ puntos del mejor de su
+  posición, redondeado a medio punto. Se descarta la recomendación de topes distintos por
+  posición. El artefacto 50 ya usa esos precios.
+- **Sin desempate.** Con los mismos puntos se comparte el lugar, también el podio: 1, 1, 3. Se
+  descarta todo el desarrollo de D8 de arriba (incluido «menos cambios»). En la base, el lugar
+  es `rank()`, no `row_number()`.
+- **Los retos con Pronos que suben el presupuesto:** Braulio pidió proponerlos (abajo). Esperan
+  su visto bueno.
+
+### Propuesta: los retos con Pronos (+5 de presupuesto cada uno, hasta 200)
+
+Pagan presupuesto, no Chispas. «Por encima de Pronos» es tener más puntos que él en la jornada:
+empatar no cuenta. «Jugar» una jornada es tener la plantilla completa y válida al empezar su
+primer partido. Diez aumentos llevan de 150 a 200; lo que se gane de más no suma.
+
+| Reto | Se logra cuando | Cuántas veces por edición |
+|---|---|---|
+| **Primer duelo** | Le ganas a Pronos por primera vez en la edición | 1 |
+| **Racha de tres** | Tres jornadas seguidas por encima de Pronos. La cuenta vuelve a cero al cobrarla | Hasta 5 |
+| **Mes constante** | Juegas todas las jornadas del mes (calendario de CDMX) y le ganas en más de la mitad | Una por mes (4 en el Clausura) |
+| **Mejor capitán** | Cada 4 jornadas, seguidas o no, en que tu capitán hizo más puntos que el de Pronos | Hasta 4 |
+| **A la mitad** | Vas por encima de Pronos en la tabla de la edición al terminar la jornada 9 | 1 |
+
+Simulado con 17 jornadas (5,000 torneos por perfil, ganarle al capitán de Pronos la mitad de
+las veces): quien le gana a Pronos el **30 %** de las jornadas termina con unos **168**; el
+**50 %**, con **179** (4 de cada 100 llegan a 200); el **65 %**, con **190** (26 de cada 100), y
+el **80 %**, con **198** (73 de cada 100). Llegar a 200 exige constancia; nadie se queda en 150
+si juega.
+
+Pronos arma con 150, tiene los mismos 2 cambios gratis por jornada, nunca compra con Coin y no
+sube su presupuesto.

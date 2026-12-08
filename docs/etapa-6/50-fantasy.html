@@ -251,7 +251,7 @@ h1 b { color: var(--magenta); }
   <p class="etapa">Etapa 6 · artefacto 50 · 8 de diciembre de 2026</p>
   <h1>Fantasy de la <b>Liga MX</b>: tres variantes</h1>
   <p class="entrada">Tres piezas clave, tres variantes de cada una: armar la plantilla con presupuesto y cambios, la jornada en vivo y la tabla. Elige una por pieza o mezcla. Los botones de arriba de cada sección cambian el momento que enseñan los tres teléfonos.</p>
-  <div class="supuestos"><b>Lo que ya está decidido y no varía:</b> Clausura 2027 · 11 titulares y 3 en la banca · ningún jugador por encima de 23 · máximo 3 por equipo · presupuesto de 150 que sube de 5 en 5 hasta 200 con los retos con Pronos · 2 cambios por jornada y hasta 2 más con Coin · capitán con doble puntaje y vicecapitán · cada jugador se cierra al empezar su partido · si un titular no juega, entra el primero de la banca que deje una formación válida.<br><b>Cifras de ejemplo:</b> jugadores y precios de la tabla de prueba con el Apertura 2026 (topes recomendados: POR 17, DEF 16, MED 21, DEL 23). Jornada 5 inventada. Prendas con colores de muestra, sin escudos ni logotipos.</div>
+  <div class="supuestos"><b>Lo que ya está decidido y no varía:</b> Clausura 2027 · 11 titulares y 3 en la banca · ningún jugador por encima de 23 · máximo 3 por equipo · presupuesto de 150 que sube de 5 en 5 hasta 200 con los retos con Pronos · 2 cambios por jornada y hasta 2 más con Coin · capitán con doble puntaje y vicecapitán · cada jugador se cierra al empezar su partido · si un titular no juega, entra el primero de la banca que deje una formación válida.<br><b>Cifras de ejemplo:</b> jugadores y precios de la tabla de prueba con el Apertura 2026: el mejor de cada posición vale 23 (decidido por Braulio el 8 de diciembre de 2026). Jornada 5 inventada. Prendas con colores de muestra, sin escudos ni logotipos.</div>
   <ul class="indice">
     <li><a href="#armar">1 · Armar la plantilla</a></li>
     <li><a href="#vivo">2 · La jornada en vivo</a></li>
@@ -313,7 +313,7 @@ h1 b { color: var(--magenta); }
 
   <section class="seccion" id="tabla">
     <h2>3 · La tabla</h2>
-    <p>Una plantilla, muchas tablas: país, amigos y cada grupo de Fantasy. Desempate de la edición: puntos, menos cambios (contando los de Coin), mejor jornada y quien completó antes.</p>
+    <p>Una plantilla, muchas tablas: país, amigos y cada grupo de Fantasy. Sin desempate: con los mismos puntos se comparte el lugar, también en el podio.</p>
     <div class="estados">
       <div class="conmutador" role="group" aria-label="Tabla" data-grupo="tabla">
         <button data-v="edicion" aria-pressed="true">Edición</button>
@@ -339,7 +339,7 @@ h1 b { color: var(--magenta); }
 
   <section class="elegido" id="elegido">
     <h2>Lo elegido</h2>
-    <p>Elegido por Braulio el 8 de diciembre de 2026 a las 12:43 de CDMX. <b>Armar: A</b>, la cancha. <b>En vivo: A</b>, la cancha viva, con los puntos ganados en una píldora lima, y el jugador cuyo partido ya terminó, bloqueado y oscurecido. <b>Tabla: C</b>, tu lugar, con los tres primeros con Blobatar, usuario y puntos. Los botones de las secciones 1, 2 y 3 también mueven estos teléfonos.</p>
+    <p>Elegido por Braulio el 8 de diciembre de 2026 a las 12:43 de CDMX; sin desempate desde las 12:53 (empate, mismo lugar). <b>Armar: A</b>, la cancha. <b>En vivo: A</b>, la cancha viva, con los puntos ganados en una píldora lima, y el jugador cuyo partido ya terminó, bloqueado y oscurecido. <b>Tabla: C</b>, tu lugar, con los tres primeros con Blobatar, usuario y puntos. Los botones de las secciones 1, 2 y 3 también mueven estos teléfonos.</p>
     <div class="tres">
       <article class="var"><h3>Armar · A</h3><div data-tel="elegido-armar"></div></article>
       <article class="var"><h3>En vivo · A, ajustada</h3><div data-tel="elegido-vivo"></div></article>
@@ -395,22 +395,22 @@ h1 b { color: var(--magenta); }
     leon: { n: "León", c1: "#1E8C3A", c2: "#FFFFFF", p: "aros" },
     santos: { n: "Santos", c1: "#1E8C3A", c2: "#FFFFFF", p: "rayas" },
   };
-  /* La plantilla de ejemplo: 181 de 185. pp = puntos por partido en el Apertura. vivo = jornada 5. */
+  /* La plantilla de ejemplo: 181 de 185, con los precios de la tabla del 7 de diciembre (el mejor de cada posición vale 23). pp = puntos por partido en el Apertura. vivo = jornada 5. */
   const PL = [
-    { k: "rangel", n: "Rangel", eq: "chivas", pos: "POR", $: 17, pp: 4.7, riv: "vs ATL", v: { pts: 7, d: "90′ · cero · 4 atajadas", e: "fin" } },
-    { k: "campos", n: "O. Campos", eq: "cruz", pos: "DEF", $: 13.5, pp: 2.5, riv: "@ PUE", v: { pts: 6, d: "90′ · cero", e: "fin" } },
-    { k: "joaquim", n: "Joaquim", eq: "tigres", pos: "DEF", $: 14, pp: 3.1, riv: "vs NEC", v: { pts: 1, d: "58′ · 0 recibidos", e: "vivo", f: { pts: 6, d: "90′ · cero", e: "fin" } } },
-    { k: "sepulveda", n: "Sepúlveda", eq: "juarez", pos: "DEF", $: 11, pp: 2.0, riv: "vs SAN", v: { pts: 0, d: "Dom 19:05", e: "prox", f: { pts: 0, d: "No jugó", e: "fin" } } },
-    { k: "gonzalez", n: "O. González", eq: "necaxa", pos: "MED", $: 11.5, pp: 3.1, riv: "@ TIG", v: { pts: 2, d: "90′", e: "fin" } },
-    { k: "helinho", n: "Helinho", eq: "toluca", pos: "MED", $: 17, pp: 4.5, riv: "vs AME", v: { pts: 6, d: "58′ · gol", e: "vivo", f: { pts: 10, d: "90′ · gol · asistencia", e: "fin" } }, vc: true },
-    { k: "rossi", n: "Rossi", eq: "mty", pos: "MED", $: 17, pp: 4.2, riv: "@ LEO", v: { pts: 5, d: "90′ · asistencia", e: "fin" } },
-    { k: "ledezma", n: "Ledezma", eq: "chivas", pos: "MED", $: 11.5, pp: 2.3, riv: "vs ATL", v: { pts: 1, d: "90′ · amarilla", e: "fin" } },
+    { k: "rangel", n: "Andrada", eq: "mty", pos: "POR", $: 13.5, pp: 2.0, riv: "@ LEO", v: { pts: 7, d: "90′ · cero · 4 atajadas", e: "fin" } },
+    { k: "campos", n: "Valenzuela", eq: "atlas", pos: "DEF", $: 13, pp: 1.5, riv: "@ CHI", v: { pts: 6, d: "90′ · cero", e: "fin" } },
+    { k: "joaquim", n: "Azuaje", eq: "pumas", pos: "DEF", $: 8.5, pp: 2.8, riv: "vs PAC", v: { pts: 1, d: "58′ · 1 recibido", e: "vivo", f: { pts: 2, d: "90′ · 1 recibido", e: "fin" } } },
+    { k: "sepulveda", n: "Sepúlveda", eq: "juarez", pos: "DEF", $: 15, pp: 2.0, riv: "vs SAN", v: { pts: 0, d: "Dom 19:05", e: "prox", f: { pts: 0, d: "No jugó", e: "fin" } } },
+    { k: "gonzalez", n: "O. González", eq: "necaxa", pos: "MED", $: 12.5, pp: 3.1, riv: "@ TIG", v: { pts: 2, d: "90′", e: "fin" } },
+    { k: "helinho", n: "Helinho", eq: "toluca", pos: "MED", $: 18.5, pp: 4.5, riv: "vs AME", v: { pts: 6, d: "58′ · gol", e: "vivo", f: { pts: 10, d: "90′ · gol · asistencia", e: "fin" } }, vc: true },
+    { k: "rossi", n: "Rossi", eq: "mty", pos: "MED", $: 18.5, pp: 4.2, riv: "@ LEO", v: { pts: 5, d: "90′ · asistencia", e: "fin" } },
+    { k: "ledezma", n: "Ledezma", eq: "chivas", pos: "MED", $: 12.5, pp: 2.3, riv: "vs ATL", v: { pts: 1, d: "90′ · amarilla", e: "fin" } },
     { k: "rondon", n: "Rondón", eq: "pachuca", pos: "DEL", $: 23, pp: 6.5, riv: "@ PUM", v: { pts: 10, d: "58′ · gol · ×2", e: "vivo", f: { pts: 20, d: "90′ · 2 goles · ×2", e: "fin" } }, c: true },
     { k: "estupinan", n: "Estupiñán", eq: "juarez", pos: "DEL", $: 15.5, pp: 3.8, riv: "vs SAN", v: { pts: 0, d: "Dom 19:05", e: "prox", f: { pts: 2, d: "71′", e: "fin" } } },
     { k: "morales", n: "R. Morales", eq: "pumas", pos: "DEL", $: 15, pp: 3.9, riv: "vs PAC", v: { pts: 2, d: "90′", e: "fin" } },
   ];
   const BANCA = [
-    { k: "chavez", n: "Á. Chávez", eq: "chivas", pos: "DEF", $: 5, pp: 1.0, riv: "vs ATL", v: { pts: 2, d: "90′", e: "fin" } },
+    { k: "chavez", n: "Á. Chávez", eq: "chivas", pos: "DEF", $: 5.5, pp: 1.0, riv: "vs ATL", v: { pts: 2, d: "90′", e: "fin" } },
     { k: "ruffin", n: "Ruffin", eq: "mty", pos: "MED", $: 5, pp: 0.5, riv: "@ LEO", v: { pts: 0, d: "No jugó", e: "fin" } },
     { k: "carrillo", n: "Carrillo", eq: "toluca", pos: "DEL", $: 5, pp: 1.0, riv: "vs AME", v: { pts: 0, d: "En la banca", e: "vivo" } },
   ];
@@ -419,11 +419,11 @@ h1 b { color: var(--magenta); }
   const fmt = (n) => Number.isInteger(n) ? String(n) : n.toFixed(1);
   /* El mercado para el hueco de defensa (cambio en curso: sale Sepúlveda, 11). */
   const MERCADO = [
-    { n: "D. Aguirre", eq: "chivas", $: 16, pp: 3.8, riv: "vs ATL", tope: true },
-    { n: "F. Pardo", eq: "santos", $: 15.5, pp: 3.3, riv: "@ JUA" },
-    { n: "F. Almada", eq: "atlas", $: 15.5, pp: 3.0, riv: "@ CHI" },
-    { n: "J. Gómez", eq: "leon", $: 15, pp: 3.4, riv: "vs MTY" },
-    { n: "Á. Azuaje", eq: "pumas", $: 8.5, pp: 2.8, riv: "vs PAC" },
+    { n: "D. Aguirre", eq: "chivas", $: 23, pp: 3.8, riv: "vs ATL", tope: true },
+    { n: "F. Pardo", eq: "santos", $: 22.5, pp: 3.3, riv: "@ JUA" },
+    { n: "C. Borja", eq: "america", $: 13, pp: 1.6, riv: "@ TOL" },
+    { n: "A. Cruz", eq: "leon", $: 13, pp: 1.5, riv: "vs MTY" },
+    { n: "J. Berlanga", eq: "pachuca", $: 13, pp: 1.4, riv: "@ PUM" },
   ];
 
   const tel = (cuerpo, extra = "") => `<div class="tel"><div class="reloj"><span>9:41</span><i></i></div><div class="cuerpo">${cuerpo}</div>${extra}<div class="barra vidrio"><span><b></b>En vivo</span><span><b></b>Grupos</span><span><b class="sello">23</b></span><span><b></b>Pronos</span><span><b></b>Yo</span></div></div>`;
@@ -442,7 +442,7 @@ h1 b { color: var(--magenta); }
     return `<div class="escalones" aria-label="${on} de ${n} aumentos">${h}</div>`;
   }
   function riel(est) {
-    const g = est === "libre" ? gastado() : est === "uno" ? gastado() - 11 : gastado() - 11 + 15;
+    const g = est === "libre" ? gastado() : est === "uno" ? gastado() - 15 : gastado() - 15 + 13;
     const w = (v) => (v / TOPE * 100).toFixed(1) + "%";
     return { g, html: `<div class="riel"><span class="gasto" style="width:${w(g)}"></span><span class="tope" style="width:${w(TOPE - PRESU)}"></span><span class="marca" style="left:${w(BASE)}"></span></div>` };
   }
@@ -478,10 +478,10 @@ h1 b { color: var(--magenta); }
   }
   function hojaCambio(est) {
     if (est === "libre") return "";
-    if (est === "uno") return `<div class="pie-fijo"><div class="hoja"><div style="display:flex;align-items:center;gap:10px">${prenda("juarez", 30)}<div style="flex:1"><p style="margin:0;font-weight:700">Sale Sepúlveda</p><p style="margin:0;font-size:12px;color:var(--tinta-2)">Defensa · hasta 15</p></div><span class="punto hueco" style="width:30px;height:30px"></span></div><button class="boton claro ancho">Elegir defensa</button></div></div>`;
+    if (est === "uno") return `<div class="pie-fijo"><div class="hoja"><div style="display:flex;align-items:center;gap:10px">${prenda("juarez", 30)}<div style="flex:1"><p style="margin:0;font-weight:700">Sale Sepúlveda</p><p style="margin:0;font-size:12px;color:var(--tinta-2)">Defensa · hasta 16</p></div><span class="punto hueco" style="width:30px;height:30px"></span></div><button class="boton claro ancho">Elegir defensa</button></div></div>`;
     const coinPaso = est === "coin";
     return `<div class="pie-fijo"><div class="hoja">
-      <div style="display:flex;align-items:center;gap:10px">${prenda("juarez", 30)}<div style="flex:1"><p style="margin:0;font-weight:700">Sepúlveda <span style="color:var(--tinta-3)">→</span> J. Gómez</p><p style="margin:0;font-size:12px;color:var(--tinta-2)">11 → 15 · quedan ${fmt(PRESU - riel(est).g)}</p></div>${prenda("leon", 30)}</div>
+      <div style="display:flex;align-items:center;gap:10px">${prenda("juarez", 30)}<div style="flex:1"><p style="margin:0;font-weight:700">Sepúlveda <span style="color:var(--tinta-3)">→</span> C. Borja</p><p style="margin:0;font-size:12px;color:var(--tinta-2)">15 → 13 · quedan ${fmt(PRESU - riel(est).g)}</p></div>${prenda("america", 30)}</div>
       ${coinPaso ? `<button class="boton oro ancho">${coin(18)} Cambiar · 3</button>` : `<button class="boton ancho">Cambiar</button>`}
     </div></div>`;
   }
@@ -512,13 +512,13 @@ h1 b { color: var(--magenta); }
     const punto = (j) => (est !== "libre" && j.k === "sepulveda") ? `<span class="punto hueco"></span>` : `<span class="punto">${prenda(j.eq, 24)}</span>`;
     const lin = (pos) => `<div class="mini-linea">${PL.filter((j) => j.pos === pos).map(punto).join("")}</div>`;
     const mercado = MERCADO.map((m) => {
-      const cabe = est === "libre" ? m.$ <= PRESU - r.g : m.$ <= 15;
+      const cabe = est === "libre" ? m.$ <= PRESU - r.g : m.$ <= 16;
       return `<div class="fila">${prenda(m.eq, 30)}<div><p class="t">${m.n}</p><p class="d">${EQ[m.eq].n} · ${m.riv} · ${fmt(m.pp)} por partido</p></div><div class="der" style="grid-auto-flow:column;align-items:center;gap:10px"><span class="cifra">${fmt(m.$)}</span><span class="mas ${cabe ? "" : "no"}">+</span></div></div>`;
     }).join("");
     return tel(`<div class="cab"><div><h3>Mi plantilla</h3><span class="sub">Jornada 5</span></div><span class="x">×</span></div>
       <div class="mini vidrio"><div style="display:flex;gap:12px;align-items:center">${anillo}<div style="display:grid;gap:6px;flex:1">${fichas(est)}${escalones()}</div></div>
       <div class="mini-lineas">${lin("DEL")}${lin("MED")}${lin("DEF")}${lin("POR")}</div></div>
-      <div class="filtros"><span>POR</span><span class="on">DEF</span><span>MED</span><span>DEL</span><span>≤ ${est === "libre" ? fmt(PRESU - r.g) : 15}</span></div>
+      <div class="filtros"><span>POR</span><span class="on">DEF</span><span>MED</span><span>DEL</span><span>≤ ${est === "libre" ? fmt(PRESU - r.g) : 16}</span></div>
       <div class="lista vidrio">${mercado}</div>`, est === "coin" ? hojaCambio(est) : "");
   }
 
@@ -562,12 +562,11 @@ h1 b { color: var(--magenta); }
         { m: "84′", eq: "pachuca", q: "<b>Rondón</b> · gol, capitán", p: "+8", b: 1 },
         { m: "77′", eq: "toluca", q: "<b>Helinho</b> · asistencia", p: "+3", b: 1 },
         { m: "71′", eq: "juarez", q: "<b>Estupiñán</b> · 71 minutos", p: "+2", b: 1 },
-        { m: "FT", eq: "tigres", q: "<b>Joaquim</b> · portería en cero", p: "+4", b: 1 },
-      ] : []),
+              ] : []),
       { m: "52′", eq: "toluca", q: "<b>Helinho</b> · gol", p: "+5", b: 1 },
       { m: "31′", eq: "pachuca", q: "<b>Rondón</b> · gol, capitán", p: "+8", b: 1 },
-      { m: "FT", eq: "chivas", q: "<b>Rangel</b> · portería en cero y 4 atajadas", p: "+5", b: 1 },
-      { m: "FT", eq: "cruz", q: "<b>O. Campos</b> · portería en cero", p: "+4", b: 1 },
+      { m: "FT", eq: "mty", q: "<b>Andrada</b> · portería en cero y 4 atajadas", p: "+5", b: 1 },
+      { m: "FT", eq: "atlas", q: "<b>Valenzuela</b> · portería en cero", p: "+4", b: 1 },
       { m: "66′", eq: "mty", q: "<b>Rossi</b> · asistencia", p: "+3", b: 1 },
       { m: "40′", eq: "chivas", q: "<b>Ledezma</b> · amarilla", p: "−1", b: 0 },
     ];
@@ -585,16 +584,18 @@ h1 b { color: var(--magenta); }
   ];
   const CERCA = [
     { n: "Pronos", e: 193, j: 44, m: -6, pronos: true }, { n: "dany23", e: 192, j: 52, m: 2, c: "#F29C6B" }, { n: "chuy_mx", e: 191, j: 49, m: -1, c: "#A0C4FF" },
-    { n: "brau23", e: 190, j: 63, m: 4, yo: true, c: "#9B8CFF" }, { n: "la_wera", e: 190, j: 40, m: 0, c: "#7AD67A" }, { n: "memo.ts", e: 189, j: 37, m: -3, c: "#FFB547" }, { n: "kari_v", e: 188, j: 58, m: 1, c: "#FF8FB1" },
+    { n: "brau23", e: 190, j: 59, m: 4, yo: true, c: "#9B8CFF" }, { n: "la_wera", e: 190, j: 40, m: 0, c: "#7AD67A" }, { n: "memo.ts", e: 189, j: 37, m: -3, c: "#FFB547" }, { n: "kari_v", e: 188, j: 58, m: 1, c: "#FF8FB1" },
   ];
   const CERCA_J = [
-    { n: "zuri.mx", e: 176, j: 64, m: 0, c: "#7AD67A" }, { n: "kari_v", e: 188, j: 64, m: 0, c: "#FF8FB1" }, { n: "beto_l", e: 170, j: 63, m: 0, c: "#FFD66B" },
-    { n: "brau23", e: 190, j: 63, m: 0, yo: true, c: "#9B8CFF" }, { n: "ana.gol", e: 158, j: 62, m: 0, c: "#5CB0FF" }, { n: "el_toro", e: 181, j: 62, m: 0, c: "#B49BFF" }, { n: "pao23", e: 166, j: 61, m: 0, c: "#6FD3C8" },
+    { n: "zuri.mx", e: 176, j: 61, m: 0, c: "#7AD67A" }, { n: "kari_v", e: 188, j: 60, m: 0, c: "#FF8FB1" }, { n: "beto_l", e: 170, j: 59, m: 0, c: "#FFD66B" },
+    { n: "brau23", e: 190, j: 59, m: 0, yo: true, c: "#9B8CFF" }, { n: "ana.gol", e: 158, j: 58, m: 0, c: "#5CB0FF" }, { n: "el_toro", e: 181, j: 58, m: 0, c: "#B49BFF" }, { n: "pao23", e: 166, j: 57, m: 0, c: "#6FD3C8" },
   ];
   const vecinos = () => S.tabla === "edicion" ? CERCA : CERCA_J;
   const k = () => S.tabla === "edicion" ? "e" : "j";
-  const MIO = () => S.tabla === "edicion" ? 214 : 186;
-  const PRIMERO_CERCA = () => MIO() - 3;
+  const MIO = () => S.tabla === "edicion" ? 214 : 185;
+  const PRIMERO_CERCA = () => S.tabla === "edicion" ? 211 : 183;
+  /* Sin desempate: con los mismos puntos, el mismo lugar (1, 1, 3). */
+  const lugares = (lista, desde) => lista.map((g, i) => desde + lista.findIndex((x) => puntos(x) === puntos(g)));
   const avatar = (g, t = 30) => g.pronos ? pronosIcono(t) : blob(t, g.c);
   function segmento() { return `<div class="conmutador" style="background:var(--velo)"><button aria-pressed="true" style="background:#fff;color:var(--tinta);box-shadow:0 2px 8px rgba(30,10,50,.12)">País</button><button>Amigos</button><button>Grupos</button></div>`; }
   const puntos = (g) => S.tabla === "edicion" ? g.e : g.j;
@@ -606,17 +607,17 @@ h1 b { color: var(--magenta); }
     const yo = vecinos().find((g) => g.yo);
     return tel(`<div class="cab"><div><h3>Tabla</h3><span class="sub">Fantasy · Clausura 2027</span></div><span class="x">×</span></div>
       ${segmento()}<div class="vidrio" style="border-radius:26px;padding-bottom:8px"><div class="podio">${pod}</div></div>
-      <div class="lista vidrio">${L.slice(3).map((g, i) => filaSimple(g, i + 4)).join("")}${hueco}</div><div style="height:60px"></div>`,
+      <div class="lista vidrio">${(() => { const lg = lugares(L, 1); return L.slice(3).map((g, i) => filaSimple(g, lg[i + 3])).join(""); })()}${hueco}</div><div style="height:60px"></div>`,
       `<div class="pie-fijo"><div class="lista vidrio" style="background:rgba(255,255,255,.95)">${filaSimple(yo, MIO())}</div></div>`);
   }
   function tablaB() {
     const fila = (g, pos, arriba) => {
-      const gap = arriba ? `a ${puntos(arriba) - puntos(g)}` : "";
+      const gap = arriba && puntos(arriba) > puntos(g) ? `a ${puntos(arriba) - puntos(g)}` : "";
       const mov = S.tabla !== "edicion" ? "" : g.m > 0 ? `<span class="mov sube">▲${g.m}</span>` : g.m < 0 ? `<span class="mov baja">▼${-g.m}</span>` : `<span class="mov" style="color:var(--tinta-3)">=</span>`;
       return `<div class="fila ${g.yo ? "yo" : ""} ${g.pronos ? "pronos" : ""}" style="grid-template-columns:30px 30px 1fr auto"><div style="display:grid;justify-items:center"><span class="pos">${pos}</span>${mov}</div>${avatar(g)}<div><p class="t">${g.n}${g.yo ? " · tú" : ""}</p><p class="d">${S.tabla === "edicion" ? `${g.j} en la jornada 5` : `${g.e} en la edición`}</p></div><div class="der"><span class="cifra">${puntos(g)}</span><small>${gap}</small></div></div>`;
     };
     const arriba = ARRIBA.slice(0, 3).map((g, i) => fila(g, i + 1, ARRIBA[i - 1])).join("");
-    const V = vecinos(); const cerca = V.map((g, i) => fila(g, PRIMERO_CERCA() + i, V[i - 1])).join("");
+    const V = vecinos(), lg = lugares(V, PRIMERO_CERCA()); const cerca = V.map((g, i) => fila(g, lg[i], V[i - 1])).join("");
     return tel(`<div class="cab"><div><h3>Tabla</h3><span class="sub">Fantasy · Clausura 2027</span></div><span class="x">×</span></div>${segmento()}<div class="lista vidrio">${arriba}${hueco}${cerca}</div>`);
   }
   function tablaC() {
@@ -626,7 +627,7 @@ h1 b { color: var(--magenta); }
     return tel(`<div class="cab"><div><h3>Tabla</h3><span class="sub">Fantasy · Clausura 2027</span></div><span class="x">×</span></div>${segmento()}
       <div class="total vidrio"><div style="display:flex;align-items:end;justify-content:space-between;gap:10px"><div><span class="num" style="font-size:52px">${MIO()}</span><span style="font-weight:700;color:var(--tinta-3)"> de ${total.toLocaleString("es-MX")}</span></div>${S.tabla === "edicion" ? `<span class="pildora lima">▲ 4</span>` : ""}</div>
         <div class="dist">${barras}</div><div style="display:flex;justify-content:space-between;gap:6px">${top}</div></div>
-      <div class="lista vidrio">${vecinos().map((g, i) => filaSimple(g, PRIMERO_CERCA() + i)).join("")}</div>`);
+      <div class="lista vidrio">${(() => { const V = vecinos(), lg = lugares(V, PRIMERO_CERCA()); return V.map((g, i) => filaSimple(g, lg[i])).join(""); })()}</div>`);
   }
 
 
@@ -660,12 +661,12 @@ h1 b { color: var(--magenta); }
       <div class="podio3">${podio}</div>
       <div class="total vidrio"><div style="display:flex;align-items:end;justify-content:space-between;gap:10px"><div><span class="num" style="font-size:52px">${MIO()}</span><span style="font-weight:700;color:var(--tinta-3)"> de ${total.toLocaleString("es-MX")}</span></div>${S.tabla === "edicion" ? `<span class="pildora lima">▲ 4</span>` : ""}</div>
         <div class="dist">${barras}</div></div>
-      <div class="lista vidrio">${vecinos().map((g, i) => filaSimple(g, PRIMERO_CERCA() + i)).join("")}</div>`);
+      <div class="lista vidrio">${(() => { const V = vecinos(), lg = lugares(V, PRIMERO_CERCA()); return V.map((g, i) => filaSimple(g, lg[i])).join(""); })()}</div>`);
   }
   const LEY = {
-    armar: { libre: "Antes de la jornada: 2 cambios gratis y 2 con Coin, ninguno usado.", uno: "Sale Sepúlveda (11): quedan 15 para su lugar. D. Aguirre (16) no cabe.", coin: "Los 2 gratis ya se usaron: el tercero, Sepúlveda por J. Gómez (15), cuesta Coin. Precio de ejemplo: 3." },
+    armar: { libre: "Antes de la jornada: 2 cambios gratis y 2 con Coin, ninguno usado.", uno: "Sale Sepúlveda (15): quedan 16 para su lugar. D. Aguirre (23) no cabe.", coin: "Los 2 gratis ya se usaron: el tercero, Sepúlveda por C. Borja (13), cuesta Coin. Precio de ejemplo: 3." },
     vivo: { juego: "Sábado, minuto 58 en tres partidos; Juárez juega el domingo.", final: "Sepúlveda no jugó: entró Á. Chávez desde la banca. Rondón, capitán, cerró con dos goles." },
-    tabla: { edicion: "La tabla del torneo hasta la jornada 5.", jornada: "Solo la jornada 5: desempate por puntos del capitán." },
+    tabla: { edicion: "La tabla del torneo hasta la jornada 5. brau23 y la_wera empatan en 190: los dos son 214.º y el siguiente es 216.º.", jornada: "Solo la jornada 5: beto_l y brau23 empatan en 59 y comparten el 185.º." },
   };
   const VISTAS = { "armar-A": armarA, "armar-B": armarB, "armar-C": armarC, "vivo-A": vivoA, "vivo-B": vivoB, "vivo-C": vivoC, "tabla-A": tablaA, "tabla-B": tablaB, "tabla-C": tablaC, "elegido-armar": armarA, "elegido-vivo": elegidoVivo, "elegido-tabla": elegidoTabla };
   function pintar() {
