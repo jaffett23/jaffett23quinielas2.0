@@ -13,9 +13,8 @@
  *     básicas) y una imagen exigiría la ruta del aparato, que el servidor no conoce.
  *   · Las cifras van en SF Rounded Heavy: Bricolage no llega a la extensión (sin verificar que
  *     se pueda; el plugin no copia fuentes).
- *   · El reloj corre en el teléfono (`Text` con `timerInterval`, sin horas: «65:12» y no «1:05:12»;
- *     `showsHours` lo agrega patches/@expo+ui). El servidor solo lo corrige si se desfasa más de un
- *     minuto (D6).
+ *   · El minuto llega del servidor con cada minuto nuevo y se enseña quieto («38'», «90+4'»):
+ *     el reloj del teléfono solo sabía «mm:ss» y en la Isla se cortaba (8 de diciembre de 2026).
  */
 import { Circle, HStack, Image, RoundedRectangle, Spacer, Text, VStack, ZStack } from "@expo/ui/swift-ui";
 import { activityBackgroundTint, background, cornerRadius, font, foregroundStyle, frame, lineLimit, monospacedDigit, opacity, padding } from "@expo/ui/swift-ui/modifiers";
@@ -47,18 +46,11 @@ const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) 
     </ZStack>
   );
 
-  // El minuto que corre solo. Sin horas: pasado el 60 se lee «65:12».
-  const reloj = (tam: number, color: string, ancho: number) =>
-    corre ? (
-      <Text
-        timerInterval={{ lower: new Date(p.reloj.desde ?? 0), upper: new Date((p.reloj.desde ?? 0) + 4 * 3600 * 1000) }}
-        countsDown={false}
-        {...{ showsHours: false }}
-        modifiers={[font({ size: tam, weight: "bold" }), monospacedDigit(), foregroundStyle(color), frame({ width: ancho, alignment: "trailing" })]}
-      />
-    ) : (
-      <Text modifiers={[font({ size: tam, weight: "bold" }), foregroundStyle(tenue), lineLimit(1)]}>{quieto}</Text>
-    );
+  // El minuto, quieto, como lo da el proveedor: «38'», «90+4'». Llega con cada minuto nuevo (el
+  // servidor lo manda); el reloj que corría solo decía «mm:ss» y en la Isla se cortaba («100:…»).
+  const reloj = (tam: number, color: string, ancho: number) => (
+    <Text modifiers={[font({ size: tam, weight: "bold" }), monospacedDigit(), foregroundStyle(corre ? color : tenue), lineLimit(1), frame({ minWidth: ancho, alignment: "trailing" })]}>{quieto}</Text>
+  );
 
   const sello = () => (
     <ZStack modifiers={[frame({ width: 18, height: 18 })]}>

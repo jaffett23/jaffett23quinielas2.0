@@ -36,7 +36,7 @@ test("puntos vivos: los marcadores solo suben", () => {
 
 test("el reloj del futbol cuenta desde el minuto consultado; el añadido se suma", () => {
   assert.deepEqual(relojDe({ deporte: "futbol", estatus: "en_curso", minuto: "38'" }, AHORA), { texto: "38'", desde: AHORA - 38 * 60_000 - 30_000 });
-  assert.equal(relojDe({ deporte: "futbol", estatus: "en_curso", minuto: "45+2'" }, AHORA).desde, AHORA - 47 * 60_000 - 30_000);
+  assert.deepEqual(relojDe({ deporte: "futbol", estatus: "en_curso", minuto: "45+2'" }, AHORA), { texto: "45+2'", desde: AHORA - 47 * 60_000 - 30_000 });
   assert.deepEqual(relojDe({ deporte: "futbol", estatus: "en_curso", minuto: "MT" }, AHORA), { texto: "MT", desde: null });
   assert.deepEqual(relojDe({ deporte: "futbol", estatus: "final", minuto: null }, AHORA), { texto: "Final", desde: null });
 });

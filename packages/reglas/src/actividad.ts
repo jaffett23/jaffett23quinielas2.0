@@ -93,7 +93,8 @@ export function relojDe(p: Pick<PartidoActividad, "deporte" | "estatus" | "minut
   const m = p.minuto?.match(/^(\d+)(?:\+(\d+))?'$/);
   if (!m) return { texto: p.minuto ?? "", desde: null };
   const minutos = Number(m[1]) + Number(m[2] ?? 0);
-  return { texto: `${minutos}'`, desde: consultadoEn - minutos * 60_000 - 30_000 };
+  // El texto respeta el añadido como lo da el proveedor: «90+4'», no «94'» (8 dic 2026).
+  return { texto: m[2] ? `${m[1]}+${m[2]}'` : `${m[1]}'`, desde: consultadoEn - minutos * 60_000 - 30_000 };
 }
 
 // ── Lo que se enseña ────────────────────────────────────────────────────────

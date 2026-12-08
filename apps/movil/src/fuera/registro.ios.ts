@@ -53,25 +53,46 @@ const versionIos = (): number => {
 /** Arranque desde el servidor: iOS 17.2 o más. */
 const arrancaElServidor = () => versionIos() >= 17.2;
 
-async function entregarToken(inst: string, tipo: Tipo, id: string, token: string) {
+/**
+ * Las tarjetas que ya vimos (id de ActivityKit). La app no puede leer de qué partido es una tarjeta
+ * que arrancó el servidor; `actividad_token_actual` anota el token en la más nueva de ese tipo. Si
+ * se lo diera también una tarjeta vieja que sigue viva (el final aún no llega), el servidor
+ * mandaría lo del partido nuevo a la tarjeta vieja: se vio el 8 de diciembre de 2026, dos
+ * Roma–Sporting, una congelada en «100:…». Solo la tarjeta que aparece por primera vez entrega.
+ */
+const LLAVE_VISTAS = "fuera:vistas";
+const leerVistas = async (): Promise<string[]> => JSON.parse((await AsyncStorage.getItem(LLAVE_VISTAS)) ?? "[]") as string[];
+
+async function entregarToken(inst: string, tipo: Tipo, id: string, token: string, nueva: boolean) {
   const locales = await leerLocales();
   const local = locales[id];
   if (local) await tokenDeActividad(inst, local.partido_id, local.tipo, token);
-  else await tokenDeLaActual(inst, tipo, token);
+  else if (nueva) await tokenDeLaActual(inst, tipo, token);
 }
+
+/** A cada tarjeta se le escucha una sola vez por arranque de la app. */
+const enganchadas = new Set<string>();
 
 async function engancharTarjetas(inst: string, suscripciones: { remove(): void }[]) {
   if (!fabricas) return;
   const vivas = new Set<string>();
+  const vistas = new Set(await leerVistas());
   for (const tipo of ["quiniela", "uep"] as Tipo[]) {
-    for (const a of fabricas[tipo].getInstances()) {
+    const instancias = fabricas[tipo].getInstances();
+    // Con más de una desconocida a la vez no se sabe cuál es la del servidor: ninguna entrega.
+    const nuevas = instancias.filter((a) => !vistas.has(a.getId()));
+    for (const a of instancias) {
       const id = a.getId();
       vivas.add(id);
-      suscripciones.push(a.addPushTokenListener((e) => { void entregarToken(inst, tipo, id, e.pushToken).catch(() => {}); }));
+      const nueva = nuevas.length === 1 && nuevas[0] === a;
+      if (enganchadas.has(id)) continue;
+      enganchadas.add(id);
+      suscripciones.push(a.addPushTokenListener((e) => { void entregarToken(inst, tipo, id, e.pushToken, nueva).catch(() => {}); }));
       const token = await a.getPushToken().catch(() => null);
-      if (token) await entregarToken(inst, tipo, id, token).catch(() => {});
+      if (token) await entregarToken(inst, tipo, id, token, nueva).catch(() => {});
     }
   }
+  await AsyncStorage.setItem(LLAVE_VISTAS, JSON.stringify([...vivas]));
   // Lo local de tarjetas que ya no existen se olvida.
   const locales = await leerLocales();
   const quedan = Object.fromEntries(Object.entries(locales).filter(([id]) => vivas.has(id)));
@@ -121,7 +142,7 @@ export function arrancarFuera(): () => void {
     await paso();
   })().catch(anotar("arrancar"));
   const alVolver = AppState.addEventListener("change", (s) => { if (s === "active") void paso().catch(anotar("paso")); });
-  return () => { vivo = false; alVolver.remove(); suscripciones.splice(0).forEach((s) => s.remove()); };
+  return () => { vivo = false; alVolver.remove(); suscripciones.splice(0).forEach((s) => s.remove()); enganchadas.clear(); };
 }
 
 /** Lo que dibujan los widgets: lo calcula widgetsDe (reglas) y aquí solo se entrega. */

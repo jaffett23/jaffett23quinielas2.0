@@ -40,8 +40,10 @@ const enviadoDe = (a: Actual): Enviado => a?.huella ? { huella: a.huella, desde:
 /** Lo que hay que mandar a un aparato en esta pasada. Puro: lo prueba actividades.test.ts. */
 export function planear(c: Candidato, ahora: number): Envio[] {
   const envios: Envio[] = [];
-  // Android pinta el minuto quieto: allí cada minuto nuevo es un cambio que se manda.
-  const conMinuto = c.plataforma === "android";
+  // El minuto se enseña quieto en las dos («38'», «90+4'»): cada minuto nuevo es un cambio que se
+  // manda. En iOS primero lo contaba el teléfono (`Text` con timer), pero solo sabe «mm:ss», no
+  // distingue el añadido y en la Isla se cortaba («100:…»). Decidido el 8 de diciembre de 2026.
+  const conMinuto = true;
   const nota = (props: Props, terminar: string | null): Anotacion => ({
     instalacion: c.instalacion, partido_id: props.partido_id, tipo: props.tipo, huella: huella(props, conMinuto), reloj_desde: props.reloj.desde, terminar,
   });

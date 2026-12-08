@@ -73,16 +73,15 @@ test("410 y BadDeviceToken matan el token; un 500 no", () => {
   assert.equal(tokenMuerto({ status: 500 }), false);
 });
 
-test("Android manda cada minuto nuevo; iOS no", () => {
-  const ios = cand();
-  const e = planear(ios, AHORA)[0]!;
-  const actual = { partido_id: e.props.partido_id, tipo: e.props.tipo, token: "t", huella: e.anotar.huella!, reloj_desde: new Date(e.props.reloj.desde!).toISOString(), iniciada_en: new Date(AHORA).toISOString(), envios: 1 };
-  const minutoDespues = (c: ReturnType<typeof cand>) => ({ ...c, actual, partidos: c.partidos.map((x) => ({ ...x, minuto: "39'" })) });
-  assert.equal(planear(minutoDespues(ios), AHORA + 60_000).length, 0);
-  const android = { ...cand(), plataforma: "android" as const };
-  const ea = planear(android, AHORA)[0]!;
-  const actualA = { ...actual, huella: ea.anotar.huella! };
-  assert.equal(planear({ ...minutoDespues(android), actual: actualA }, AHORA + 60_000).length, 1);
+test("cada minuto nuevo se manda, en iOS y en Android; el mismo minuto, no", () => {
+  for (const plataforma of ["ios", "android"] as const) {
+    const c = { ...cand(), plataforma };
+    const e = planear(c, AHORA)[0]!;
+    const actual = { partido_id: e.props.partido_id, tipo: e.props.tipo, token: "t", huella: e.anotar.huella!, reloj_desde: new Date(e.props.reloj.desde!).toISOString(), iniciada_en: new Date(AHORA).toISOString(), envios: 1 };
+    const conMinuto = (m: string) => ({ ...c, actual, partidos: c.partidos.map((x) => ({ ...x, minuto: m })) });
+    assert.equal(planear(conMinuto("39'"), AHORA + 60_000).length, 1, plataforma);
+    assert.equal(planear({ ...c, actual }, AHORA + 20_000).length, 0, plataforma);
+  }
 });
 
 test("estadoApns: falta sin variables, lista con una .p8 que firma, invalida con basura", async () => {

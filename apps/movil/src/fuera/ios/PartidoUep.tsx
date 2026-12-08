@@ -28,7 +28,6 @@ const PartidoUep = (p: PropsTarjetaUep, env: LiveActivityEnvironment) => {
   const tonoTexto = p.estado === "empata" ? C.ambarTinta : tono;
   const estado = T[p.estado];
   const mio = p.lado === "local" ? p.local : p.visitante;
-  const corre = p.reloj.desde != null && !p.final;
   const oscuro = env.colorScheme === "dark";
   const tinta = oscuro ? "#FFFFFF" : C.tinta;
   const tenue = oscuro ? "#FFFFFFA6" : C.tinta2;
@@ -42,17 +41,10 @@ const PartidoUep = (p: PropsTarjetaUep, env: LiveActivityEnvironment) => {
     </ZStack>
   );
 
-  const reloj = (tam: number, color: string) =>
-    corre ? (
-      <Text
-        timerInterval={{ lower: new Date(p.reloj.desde ?? 0), upper: new Date((p.reloj.desde ?? 0) + 4 * 3600 * 1000) }}
-        countsDown={false}
-        {...{ showsHours: false }}
-        modifiers={[font({ size: tam, weight: "bold" }), monospacedDigit(), foregroundStyle(color), frame({ width: tam * 3.6, alignment: "trailing" })]}
-      />
-    ) : (
-      <Text modifiers={[font({ size: tam, weight: "bold" }), foregroundStyle(color), lineLimit(1)]}>{p.final ? T.final : p.reloj.texto}</Text>
-    );
+  // El minuto, quieto, como lo da el proveedor («38'», «90+4'»): llega con cada minuto nuevo.
+  const reloj = (tam: number, color: string) => (
+    <Text modifiers={[font({ size: tam, weight: "bold" }), monospacedDigit(), foregroundStyle(color), lineLimit(1)]}>{p.final ? T.final : p.reloj.texto}</Text>
+  );
 
   // El que está en juego (va empatando o perdiendo) se ve a medias: es el que puedes perder.
   const vidas = (t: number) => (
