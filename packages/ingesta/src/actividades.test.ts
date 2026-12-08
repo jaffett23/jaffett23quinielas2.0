@@ -1,0 +1,73 @@
+import assert from "node:assert/strict";
+import { createPublicKey, generateKeyPairSync, verify } from "node:crypto";
+import { test } from "node:test";
+import type { PartidoActividad } from "@jaffett23/reglas";
+import { cuerpoApns, jwtApns, planear, tokenMuerto, type Candidato } from "./actividades.ts";
+
+const AHORA = Date.parse("2026-12-12T15:40:00Z");
+const eq = (abrev: string) => ({ abrev, c1: "#E0202B", c2: "#FFFFFF", patron: null });
+const partido = (o: Partial<PartidoActividad> = {}): PartidoActividad => ({
+  partido_id: 7, liga: "premier", deporte: "futbol", inicia_en: "2026-12-12T15:00:00Z", estatus: "en_curso",
+  goles_local: 0, goles_visitante: 0, penales: null, minuto: "38'", local: eq("ARS"), visitante: eq("CHE"),
+  mi_local: 2, mi_visitante: 1, favorito: false, uep: null, vidas: null, ...o,
+});
+const cand = (o: Partial<Candidato> = {}): Candidato => ({
+  instalacion: "i-1", plataforma: "ios", token: "arranque", entorno: "produccion", idioma: "es", encendido: true,
+  actual: null, cerradas: [], partidos: [partido()], ...o,
+});
+
+test("sin nada en pantalla arranca el partido en juego", () => {
+  const e = planear(cand(), AHORA)[0]!;
+  assert.equal(e.evento, "start");
+  assert.equal(e.prioridad, 10);
+});
+test("lo ya enviado no se repite; un gol sí", () => {
+  const arranque = planear(cand(), AHORA)[0]!;
+  const actual = { partido_id: 7, tipo: "quiniela" as const, token: "act", huella: arranque.anotar.huella!, reloj_desde: new Date(arranque.anotar.reloj_desde!).toISOString(), iniciada_en: "", envios: 1 };
+  assert.equal(planear(cand({ actual }), AHORA + 30_000).length, 0);
+  const gol = planear(cand({ actual, partidos: [partido({ goles_local: 1 })] }), AHORA + 30_000)[0]!;
+  assert.equal(gol.evento, "update");
+  assert.equal(gol.prioridad, 10);
+});
+test("al terminar se manda el final, que se queda 15 minutos", () => {
+  const actual = { partido_id: 7, tipo: "quiniela" as const, token: "act", huella: "{}", reloj_desde: null, iniciada_en: "", envios: 3 };
+  const fin = planear(cand({ actual, partidos: [partido({ estatus: "final", goles_local: 2, goles_visitante: 1, minuto: null })] }), AHORA)[0]!;
+  assert.equal(fin.terminar, "final");
+  const aps = (cuerpoApns({ ...fin, idioma: "es" }, AHORA) as { aps: Record<string, unknown> }).aps;
+  assert.equal(aps.event, "update");
+  assert.equal(aps["dismissal-date"], Math.floor(AHORA / 1000) + 900);
+});
+test("Último en pie le quita el turno a la quiniela: termina una y arranca la otra", () => {
+  const actual = { partido_id: 7, tipo: "quiniela" as const, token: "act", huella: "{}", reloj_desde: null, iniciada_en: "", envios: 3 };
+  const plan = planear(cand({ actual, partidos: [partido(), partido({ partido_id: 8, uep: "local", vidas: 4, mi_local: null, mi_visitante: null })] }), AHORA);
+  assert.deepEqual(plan.map((e) => [e.evento, e.props.partido_id, e.terminar]), [["end", 7, "turno"], ["start", 8, null]]);
+});
+test("lo que la persona quitó no vuelve; apagado en Yo, se termina", () => {
+  assert.equal(planear(cand({ cerradas: [{ partido_id: 7, tipo: "quiniela" }] }), AHORA).length, 0);
+  const actual = { partido_id: 7, tipo: "quiniela" as const, token: "act", huella: "{}", reloj_desde: null, iniciada_en: "", envios: 3 };
+  const fin = planear(cand({ encendido: false, actual }), AHORA)[0]!;
+  assert.deepEqual([fin.evento, fin.terminar], ["end", "apagado"]);
+});
+test("el arranque lleva aviso, atributos y content-state con props en texto", () => {
+  const e = planear(cand(), AHORA)[0]!;
+  const aps = (cuerpoApns({ ...e, idioma: "es" }, AHORA) as { aps: Record<string, unknown> }).aps;
+  assert.equal(aps["attributes-type"], "LiveActivityAttributes");
+  assert.deepEqual(aps.alert, { title: "ARS 0–0 CHE", body: "Tú 2–1" });
+  const cs = aps["content-state"] as { name: string; props: string };
+  assert.equal(cs.name, "PartidoQuiniela");
+  assert.equal(typeof cs.props, "string");
+  assert.equal(JSON.parse(cs.props).puntos, 0);
+});
+test("el JWT de APNs es ES256 y se verifica con la llave pública", () => {
+  const { privateKey } = generateKeyPairSync("ec", { namedCurve: "prime256v1" });
+  const jwt = jwtApns({ pem: privateKey.export({ type: "pkcs8", format: "pem" }).toString(), id: "ABC123", equipo: "7Q4P7USD7V" }, AHORA);
+  const [c, b, f] = jwt.split(".") as [string, string, string];
+  assert.deepEqual(JSON.parse(Buffer.from(c, "base64url").toString()), { alg: "ES256", kid: "ABC123" });
+  assert.equal(JSON.parse(Buffer.from(b, "base64url").toString()).iss, "7Q4P7USD7V");
+  assert.ok(verify("sha256", Buffer.from(`${c}.${b}`), { key: createPublicKey(privateKey), dsaEncoding: "ieee-p1363" }, Buffer.from(f, "base64url")));
+});
+test("410 y BadDeviceToken matan el token; un 500 no", () => {
+  assert.equal(tokenMuerto({ status: 410 }), true);
+  assert.equal(tokenMuerto({ status: 400, razon: "BadDeviceToken" }), true);
+  assert.equal(tokenMuerto({ status: 500 }), false);
+});

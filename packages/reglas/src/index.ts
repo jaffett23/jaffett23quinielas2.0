@@ -16,3 +16,4 @@ export * from "./pronos-uep.ts";
 export * from "./bajas-nfl.ts";
 export * from "./retos-uep.ts";
 export * from "./coin.ts";
+export * from "./actividad.ts";

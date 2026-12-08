@@ -1,0 +1,219 @@
+/**
+ * El partido fuera de la app (decidido por Braulio el 7 y 8 de diciembre de 2026,
+ * docs/etapa-6/decisiones.md §4). Después de cada consulta en vivo:
+ *   · iOS: Live Activities directo a APNs (no por Expo: su servicio no las manda). HTTP/2 con
+ *     un JWT ES256 firmado con la llave .p8 de la v1 (APNS_LLAVE, APNS_LLAVE_ID, APNS_EQUIPO).
+ *     La llave NO se revoca: la v1 la sigue usando.
+ *   · Android: push de solo datos por Expo; la app despierta y redibuja su notificación fija.
+ * Qué partido, qué se enseña y cuándo se manda lo decide packages/reglas/src/actividad.ts.
+ *
+ * Trampas, ya documentadas por Expo (expo-widgets 58):
+ *   · `content-state` es `{ name, props }` con `props` en TEXTO JSON. Con los campos sueltos
+ *     Apple contesta 200 y no actualiza nada.
+ *   · Arrancar desde el servidor exige `alert`, o no arranca.
+ *   · El tema es `<bundle>.push-type.liveactivity` y la cabecera `apns-push-type: liveactivity`.
+ *   · Un token de una compilación interna solo sirve con el servidor de desarrollo de Apple.
+ */
+import { createPrivateKey, sign } from "node:crypto";
+import { connect, type ClientHttp2Session } from "node:http2";
+import { avisoArranque, debeMandar, elegirTurno, huella, prioridad, propsDe, type Enviado, type PartidoActividad, type Props, type Tipo, type Turno } from "@jaffett23/reglas";
+import { rpc, type Base } from "./base.ts";
+
+export const BUNDLE = "com.jaffett23.app";
+/** Los nombres con que la app registra cada actividad (`createLiveActivity`). */
+export const NOMBRE_ACTIVIDAD: Record<Tipo, string> = { quiniela: "PartidoQuiniela", uep: "PartidoUep" };
+const MIN = 60;
+
+type Actual = { partido_id: number; tipo: Tipo; token: string | null; huella: string | null; reloj_desde: string | null; iniciada_en: string; envios: number } | null;
+export type Candidato = {
+  instalacion: string; plataforma: "ios" | "android"; token: string | null; entorno: "produccion" | "desarrollo";
+  idioma: "es" | "en"; encendido: boolean; actual: Actual; cerradas: Turno[]; partidos: PartidoActividad[];
+};
+type Evento = "start" | "update" | "end";
+type Anotacion = { instalacion: string; partido_id: number; tipo: Tipo; huella?: string | null; reloj_desde?: number | null; terminar?: string | null; token_muerto?: boolean; arranque_muerto?: boolean };
+export type Envio = { candidato: Candidato; evento: Evento; props: Props; prioridad: 5 | 10; terminar: string | null; anotar: Anotacion };
+
+const enviadoDe = (a: Actual): Enviado => a?.huella ? { huella: a.huella, desde: a.reloj_desde ? Date.parse(a.reloj_desde) : null } : null;
+
+/** Lo que hay que mandar a un aparato en esta pasada. Puro: lo prueba actividades.test.ts. */
+export function planear(c: Candidato, ahora: number): Envio[] {
+  const envios: Envio[] = [];
+  const nota = (props: Props, terminar: string | null): Anotacion => ({
+    instalacion: c.instalacion, partido_id: props.partido_id, tipo: props.tipo, huella: huella(props), reloj_desde: props.reloj.desde, terminar,
+  });
+  const actual = c.actual;
+  const partidoActual = actual ? c.partidos.find((p) => p.partido_id === actual.partido_id) : undefined;
+
+  // Apagado en Yo: se termina lo que haya.
+  if (!c.encendido) {
+    if (actual) envios.push({ candidato: c, evento: "end", props: propsVacias(actual), prioridad: 5, terminar: "apagado", anotar: { instalacion: c.instalacion, partido_id: actual.partido_id, tipo: actual.tipo, terminar: "apagado" } });
+    return envios;
+  }
+
+  const cerradas = new Set(c.cerradas.map((t) => `${t.tipo}:${t.partido_id}`));
+  const disponibles = c.partidos.filter((p) => !cerradas.has(`quiniela:${p.partido_id}`) || (p.uep != null && !cerradas.has(`uep:${p.partido_id}`)));
+  const turno = elegirTurno(disponibles.map((p) => cerradas.has(`uep:${p.partido_id}`) ? { ...p, uep: null } : cerradas.has(`quiniela:${p.partido_id}`) ? { ...p, mi_local: null, mi_visitante: null } : p),
+    actual ? { partido_id: actual.partido_id, tipo: actual.tipo } : null);
+
+  if (actual) {
+    const sigue = turno && turno.partido_id === actual.partido_id && turno.tipo === actual.tipo;
+    if (!sigue) {
+      // Terminó su partido: se manda el final, que se queda unos minutos. Si no, perdió el turno.
+      if (partidoActual && partidoActual.estatus === "final") {
+        const props = propsDe(partidoActual, actual.tipo, ahora);
+        envios.push({ candidato: c, evento: "update", props, prioridad: 10, terminar: "final", anotar: nota(props, "final") });
+      } else {
+        const props = partidoActual ? propsDe(partidoActual, actual.tipo, ahora) : propsVacias(actual);
+        envios.push({ candidato: c, evento: "end", props, prioridad: 5, terminar: partidoActual ? "turno" : "final",
+          anotar: { instalacion: c.instalacion, partido_id: actual.partido_id, tipo: actual.tipo, terminar: partidoActual ? "turno" : "final" } });
+      }
+    } else if (partidoActual) {
+      const props = propsDe(partidoActual, actual.tipo, ahora);
+      const previo = enviadoDe(actual);
+      if (debeMandar(previo, props)) envios.push({ candidato: c, evento: "update", props, prioridad: prioridad(previo, props), terminar: null, anotar: nota(props, null) });
+      return envios;
+    }
+  }
+  if (turno && !(actual && turno.partido_id === actual.partido_id && turno.tipo === actual.tipo)) {
+    const p = c.partidos.find((x) => x.partido_id === turno.partido_id);
+    if (p && p.estatus === "en_curso") {
+      const props = propsDe(p, turno.tipo, ahora);
+      envios.push({ candidato: c, evento: "start", props, prioridad: 10, terminar: null, anotar: nota(props, null) });
+    }
+  }
+  return envios;
+}
+
+function propsVacias(a: NonNullable<Actual>): Props {
+  const eq = { abrev: "", c1: null, c2: null, patron: null };
+  return { tipo: "quiniela", partido_id: a.partido_id, liga: "", local: eq, visitante: eq, gl: 0, gv: 0, reloj: { texto: "", desde: null }, tu: [0, 0], puntos: 0, casillas: [false, false, false], final: true };
+}
+
+/** El cuerpo para APNs, tal como lo lee expo-widgets. */
+export function cuerpoApns(e: Pick<Envio, "evento" | "props" | "terminar"> & { idioma: "es" | "en" }, ahora: number): object {
+  const t = Math.floor(ahora / 1000);
+  const aps: Record<string, unknown> = {
+    timestamp: t,
+    event: e.evento,
+    "content-state": { name: NOMBRE_ACTIVIDAD[e.props.tipo], props: JSON.stringify(e.props) },
+    // Sin noticias en 10 minutos, iOS la marca como vieja: nunca enseña un marcador congelado como vivo.
+    "stale-date": t + 10 * MIN,
+  };
+  if (e.evento === "start") {
+    const aviso = avisoArranque(e.props, e.idioma);
+    aps["attributes-type"] = "LiveActivityAttributes";
+    aps.attributes = { url: `jaffett23://liga/${e.props.liga}?partido=${e.props.partido_id}&actividad=${e.props.tipo}` };
+    aps.alert = { title: aviso.titulo, body: aviso.cuerpo };
+  }
+  if (e.terminar === "final") aps["dismissal-date"] = t + 15 * MIN;
+  if (e.evento === "end") aps["dismissal-date"] = e.terminar === "final" ? t + 15 * MIN : t;
+  return { aps };
+}
+
+// ── APNs ────────────────────────────────────────────────────────────────────
+
+type Llave = { pem: string; id: string; equipo: string };
+function llaveDelEntorno(): Llave | null {
+  const pem = process.env.APNS_LLAVE?.replace(/\\n/g, "\n"), id = process.env.APNS_LLAVE_ID, equipo = process.env.APNS_EQUIPO;
+  return pem && id && equipo ? { pem, id, equipo } : null;
+}
+const b64 = (x: Buffer | string) => Buffer.from(x).toString("base64url");
+export function jwtApns(l: Llave, ahora: number): string {
+  const cabeza = b64(JSON.stringify({ alg: "ES256", kid: l.id })), cuerpo = b64(JSON.stringify({ iss: l.equipo, iat: Math.floor(ahora / 1000) }));
+  const firma = sign("sha256", Buffer.from(`${cabeza}.${cuerpo}`), { key: createPrivateKey(l.pem), dsaEncoding: "ieee-p1363" });
+  return `${cabeza}.${cuerpo}.${b64(firma)}`;
+}
+
+type Respuesta = { status: number; razon?: string };
+function mandarApns(sesion: ClientHttp2Session, jwt: string, token: string, cuerpo: object, prio: 5 | 10): Promise<Respuesta> {
+  return new Promise((ok) => {
+    const req = sesion.request({
+      ":method": "POST", ":path": `/3/device/${token}`, authorization: `bearer ${jwt}`,
+      "apns-topic": `${BUNDLE}.push-type.liveactivity`, "apns-push-type": "liveactivity", "apns-priority": String(prio),
+      "content-type": "application/json",
+    });
+    let status = 0, texto = "";
+    req.setTimeout(10_000, () => { req.close(); ok({ status: 0, razon: "timeout" }); });
+    req.on("response", (h) => { status = Number(h[":status"]); });
+    req.on("data", (d) => { texto += d; });
+    req.on("end", () => { let razon: string | undefined; try { razon = texto ? (JSON.parse(texto) as { reason?: string }).reason : undefined; } catch { razon = texto; } ok({ status, razon }); });
+    req.on("error", (e) => ok({ status: 0, razon: e.message }));
+    req.end(JSON.stringify(cuerpo));
+  });
+}
+/** 410, o un token que Apple no reconoce: ese token no vuelve a servir. */
+export const tokenMuerto = (r: Respuesta) => r.status === 410 || (r.status === 400 && (r.razon === "BadDeviceToken" || r.razon === "DeviceTokenNotForTopic"));
+
+// ── La pasada ───────────────────────────────────────────────────────────────
+
+export type ResultadoActividades = { aparatos: number; envios: number; ok: number; muertos: number; errores: string[] };
+
+export async function correrActividades(base: Base, ahora = Date.now()): Promise<ResultadoActividades> {
+  const r: ResultadoActividades = { aparatos: 0, envios: 0, ok: 0, muertos: 0, errores: [] };
+  const candidatos = (await rpc<Candidato[]>(base, "actividades_candidatas")) ?? [];
+  r.aparatos = candidatos.length;
+  if (!candidatos.length) return r;
+  const plan = candidatos.flatMap((c) => planear(c, ahora));
+  if (!plan.length) return r;
+
+  const anotaciones: Anotacion[] = [];
+  const ios = plan.filter((e) => e.candidato.plataforma === "ios");
+  if (ios.length) {
+    const llave = llaveDelEntorno();
+    if (!llave) r.errores.push("Faltan APNS_LLAVE, APNS_LLAVE_ID o APNS_EQUIPO en Vercel");
+    else {
+      const jwt = jwtApns(llave, ahora);
+      const sesiones = new Map<string, ClientHttp2Session>();
+      const sesion = (entorno: string) => {
+        const host = entorno === "desarrollo" ? "https://api.sandbox.push.apple.com" : "https://api.push.apple.com";
+        let s = sesiones.get(host);
+        if (!s || s.closed || s.destroyed) { s = connect(host); s.on("error", () => {}); sesiones.set(host, s); }
+        return s;
+      };
+      try {
+        for (const e of ios) {
+          // Arrancar usa el token del aparato; actualizar y terminar, el de la actividad.
+          const token = e.evento === "start" ? e.candidato.token : e.candidato.actual?.token;
+          if (!token) {
+            // Sin el token de la actividad todavía (el teléfono lo manda al arrancar): se anota el
+            // final o el turno, para no insistir; una actualización espera a la siguiente pasada.
+            if (e.terminar) anotaciones.push(e.anotar);
+            continue;
+          }
+          r.envios++;
+          const res = await mandarApns(sesion(e.candidato.entorno), jwt, token, cuerpoApns({ ...e, idioma: e.candidato.idioma }, ahora), e.prioridad);
+          if (res.status === 200) { r.ok++; anotaciones.push(e.anotar); continue; }
+          if (tokenMuerto(res)) {
+            r.muertos++;
+            anotaciones.push(e.evento === "start"
+              ? { instalacion: e.candidato.instalacion, partido_id: e.props.partido_id, tipo: e.props.tipo, arranque_muerto: true }
+              : { ...e.anotar, token_muerto: true, terminar: "token" });
+          } else r.errores.push(`apns ${res.status} ${res.razon ?? ""}`.trim());
+        }
+      } finally { for (const s of sesiones.values()) s.close(); }
+    }
+  }
+
+  const android = plan.filter((e) => e.candidato.plataforma === "android" && e.candidato.token);
+  if (android.length) {
+    const cabeceras: Record<string, string> = { "Content-Type": "application/json", Accept: "application/json" };
+    if (process.env.EXPO_ACCESS_TOKEN) cabeceras.Authorization = `Bearer ${process.env.EXPO_ACCESS_TOKEN}`;
+    // Solo datos (sin título ni cuerpo): la app despierta y redibuja su notificación fija.
+    const mensajes = android.map((e) => ({ to: e.candidato.token, priority: "high", _contentAvailable: true,
+      data: { tipo: "actividad", evento: e.evento, terminar: e.terminar, props: e.props } }));
+    try {
+      const res = await fetch("https://exp.host/--/api/v2/push/send", { method: "POST", headers: cabeceras, body: JSON.stringify(mensajes), signal: AbortSignal.timeout(15_000) });
+      const cuerpo = (await res.json().catch(() => null)) as { data?: { status: string; details?: { error?: string } }[] } | null;
+      r.envios += android.length;
+      android.forEach((e, i) => {
+        const t = cuerpo?.data?.[i];
+        if (t?.status === "ok") { r.ok++; anotaciones.push(e.anotar); }
+        else if (t?.details?.error === "DeviceNotRegistered") { r.muertos++; anotaciones.push({ instalacion: e.candidato.instalacion, partido_id: e.props.partido_id, tipo: e.props.tipo, arranque_muerto: true }); }
+        else r.errores.push(`expo ${res.status} ${t?.details?.error ?? ""}`.trim());
+      });
+    } catch (e) { r.errores.push(e instanceof Error ? e.message : String(e)); }
+  }
+
+  if (anotaciones.length) await rpc(base, "actividades_anotar", { p: anotaciones });
+  return r;
+}
