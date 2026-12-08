@@ -7,7 +7,7 @@
  * textos en espejo (fuera-espejo.test.ts), prenda de SF Symbols, cifras en SF Rounded.
  */
 import { Circle, HStack, Image, RoundedRectangle, Spacer, Text, VStack, ZStack } from "@expo/ui/swift-ui";
-import { containerBackground, font, foregroundStyle, frame, lineLimit, monospacedDigit, opacity, padding, strokeBorder } from "@expo/ui/swift-ui/modifiers";
+import { activityBackgroundTint, font, foregroundStyle, frame, lineLimit, monospacedDigit, opacity, padding, strokeBorder } from "@expo/ui/swift-ui/modifiers";
 import { createLiveActivity, type LiveActivityEnvironment } from "expo-widgets";
 import type { PropsUep } from "@jaffett23/reglas";
 
@@ -76,7 +76,7 @@ const PartidoUep = (p: PropsTarjetaUep, env: LiveActivityEnvironment) => {
   return {
     // Pantalla de bloqueo: C sin anillo, con el borde del estado.
     banner: (
-      <VStack spacing={10} modifiers={[padding({ all: 14 }), containerBackground(oscuro ? "#0C0B12D1" : "#FFFFFFE0", "widget"),
+      <VStack spacing={10} modifiers={[padding({ all: 14 }), activityBackgroundTint(oscuro ? "#0C0B12D1" : "#FFFFFFE0"),
         strokeBorder({ content: tono, style: { lineWidth: 2 }, shape: "containerRelativeShape" })]}>
         <HStack spacing={6}>
           <Sello />

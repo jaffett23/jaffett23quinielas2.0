@@ -18,7 +18,7 @@
  *     minuto (D6).
  */
 import { Circle, HStack, Image, RoundedRectangle, Spacer, Text, VStack, ZStack } from "@expo/ui/swift-ui";
-import { background, containerBackground, cornerRadius, font, foregroundStyle, frame, lineLimit, monospacedDigit, opacity, padding } from "@expo/ui/swift-ui/modifiers";
+import { activityBackgroundTint, background, cornerRadius, font, foregroundStyle, frame, lineLimit, monospacedDigit, opacity, padding } from "@expo/ui/swift-ui/modifiers";
 import { createLiveActivity, type LiveActivityEnvironment } from "expo-widgets";
 import type { PropsQuiniela } from "@jaffett23/reglas";
 
@@ -97,7 +97,7 @@ const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) 
   return {
     // Pantalla de bloqueo: la tarjeta de A.
     banner: (
-      <VStack spacing={10} modifiers={[padding({ all: 14 }), containerBackground(oscuro ? "#0C0B12D1" : "#FFFFFFDB", "widget")]}>
+      <VStack spacing={10} modifiers={[padding({ all: 14 }), activityBackgroundTint(oscuro ? "#0C0B12D1" : "#FFFFFFDB")]}>
         <HStack spacing={6}>
           <Sello />
           <Text modifiers={[font({ size: 12, weight: "semibold" }), foregroundStyle(tenue)]}>{liga}</Text>
