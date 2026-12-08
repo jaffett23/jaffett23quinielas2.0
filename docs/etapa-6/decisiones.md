@@ -646,10 +646,9 @@ Vive en `config.fantasy` (`cambio_coin`), así que cambiarlo es un `update`.
 ### Paso 3 · la base (8 de diciembre de 2026)
 
 `packages/reglas/src/fantasy.ts` (29 pruebas) y `supabase/migrations/055_fantasy.sql`, gemelas:
-si cambia una, cambia la otra. **La 055 está sin aplicar**: la aplica Braulio en el SQL Editor y
-después corre `/mnt/project-files/ensayos/055-fantasy-ensayo.sql` (54 pruebas en una transacción
-que se deshace; 54 de 54 en una copia local de Postgres 16 con la 001–053, y la 055 aplicada dos
-veces sin error).
+si cambia una, cambia la otra. **La 055 está aplicada** (Braulio, 8 de diciembre de 2026, ~22:48
+UTC) y su ensayo (`/mnt/project-files/ensayos/055-fantasy-ensayo.sql`, un solo bloque que se
+deshace con un raise) dio **55 de 55 en producción** a las 23:06 UTC.
 
 Qué trae: `fantasy_jugadores` (con su id de API-Sports en `ids_proveedor`, entidad `jugador`),
 `fantasy_precios` (fijos por edición; el panel corrige y el cálculo no pisa la corrección),
