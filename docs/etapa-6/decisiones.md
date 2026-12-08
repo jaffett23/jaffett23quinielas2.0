@@ -680,6 +680,10 @@ con las cinco lecturas de arriba aceptadas: cierre por jugador, pospuesto = sin 
 pagados (se pagan una vez por jornada, no se devuelven al deshacerlos y no se cobran otra vez al
 rehacerlos; con un reembolso de la tienda el cambio se queda y la Coin faltante es deuda),
 plantilla ajena solo con los que ya cerraron, y solo jornadas regulares.
+- **Publicado el 8 de diciembre de 2026.** La 054 la aplicó Braulio (~22:43 UTC) y quedó
+  verificada. OTA `preview` `beaddbfa` (2.1.0), que Braulio probó en el iPhone. OTA `production`
+  (2.0.0), commit `114d723`: primero solo Android, `3c267ac8`, que Braulio probó en su
+  teléfono; luego iOS, `be44affb`. La web la tiene desde que Vercel desplegó main.
 
 ### Paso 4 · ingesta y pantallas (8 de diciembre de 2026, sin validar)
 
