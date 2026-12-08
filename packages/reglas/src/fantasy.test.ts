@@ -1,0 +1,223 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  FANTASY, puntosJugador, precioJugador, validarPlantilla, contarCambios, cambiosConCoin,
+  onceFinal, capitanQueDobla, puntosJornada, retosJornada, presupuestoTras, lugaresFantasy,
+  type CifrasPartido, type JugadorPlantilla, type Plantilla, type Jugado, type Posicion,
+} from "./fantasy.ts";
+
+const cifras = (c: Partial<CifrasPartido> = {}): CifrasPartido => ({
+  minutos: 90, goles: 0, asistencias: 0, atajadas: 0, penalesAtajados: 0, penalesFallados: 0,
+  amarillas: 0, rojas: 0, autogoles: 0, recibidosEnCancha: 1, ...c,
+});
+
+/* ── Puntos ─────────────────────────────────────────────────────────────── */
+
+test("sin minutos no suma nada, aunque traiga cifras", () => {
+  assert.equal(puntosJugador("DEL", cifras({ minutos: 0, goles: 2 })), 0);
+});
+
+test("minutos: 1 por jugar menos de 60, 2 desde 60", () => {
+  assert.equal(puntosJugador("MED", cifras({ minutos: 59 })), 1);
+  assert.equal(puntosJugador("MED", cifras({ minutos: 60 })), 2);
+});
+
+test("el gol vale según la posición y la asistencia 3", () => {
+  const gol = (p: Posicion) => puntosJugador(p, cifras({ goles: 1 })) - puntosJugador(p, cifras());
+  assert.deepEqual([gol("POR"), gol("DEF"), gol("MED"), gol("DEL")], [6, 6, 5, 4]);
+  assert.equal(puntosJugador("DEL", cifras({ asistencias: 2 })), 2 + 6);
+});
+
+test("portería en cero: solo con 60 minutos o más y sin goles en cancha", () => {
+  assert.equal(puntosJugador("POR", cifras({ recibidosEnCancha: 0 })), 2 + 4);
+  assert.equal(puntosJugador("DEF", cifras({ recibidosEnCancha: 0 })), 2 + 4);
+  assert.equal(puntosJugador("MED", cifras({ recibidosEnCancha: 0 })), 2 + 1);
+  assert.equal(puntosJugador("DEL", cifras({ recibidosEnCancha: 0 })), 2);
+  assert.equal(puntosJugador("DEF", cifras({ minutos: 45, recibidosEnCancha: 0 })), 1);
+});
+
+test("portero: 1 por cada 3 atajadas y 5 por penal atajado", () => {
+  assert.equal(puntosJugador("POR", cifras({ atajadas: 8, penalesAtajados: 1 })), 2 + 2 + 5);
+  assert.equal(puntosJugador("DEF", cifras({ atajadas: 8 })), 2, "solo el portero cobra atajadas");
+});
+
+test("portero y defensa pierden 1 por cada 2 recibidos en la cancha", () => {
+  assert.equal(puntosJugador("POR", cifras({ recibidosEnCancha: 3 })), 2 - 1);
+  assert.equal(puntosJugador("DEF", cifras({ recibidosEnCancha: 4 })), 2 - 2);
+  assert.equal(puntosJugador("MED", cifras({ recibidosEnCancha: 4 })), 2);
+});
+
+test("castigos: penal fallado −2, amarilla −1, roja −3, autogol −2", () => {
+  assert.equal(puntosJugador("DEL", cifras({ penalesFallados: 1, amarillas: 1, rojas: 1, autogoles: 1 })), 2 - 8);
+});
+
+/* ── Precios ────────────────────────────────────────────────────────────── */
+
+test("el mejor de su posición vale 23 y quien no suma, el piso", () => {
+  assert.equal(precioJugador(120, 120), FANTASY.precioTope);
+  assert.equal(precioJugador(0, 120), FANTASY.precioPiso);
+  assert.equal(precioJugador(-3, 120), FANTASY.precioPiso);
+  assert.equal(precioJugador(10, 0), FANTASY.precioPiso);
+});
+
+test("el precio se redondea a medio punto, las mitades hacia arriba", () => {
+  // 5 + 18 × 50 ÷ 120 = 12.5 exacto
+  assert.equal(precioJugador(50, 120), 12.5);
+  // 5 + 18 × 1 ÷ 8 = 7.25 → 7.5
+  assert.equal(precioJugador(1, 8), 7.5);
+  // 5 + 18 × 1 ÷ 9 = 7 exacto; 5 + 18 × 1 ÷ 10 = 6.8 → 7
+  assert.equal(precioJugador(1, 9), 7);
+  assert.equal(precioJugador(1, 10), 7);
+});
+
+/* ── Plantilla ──────────────────────────────────────────────────────────── */
+
+// 4-4-2 con dos porteros: ids 1 POR, 2-5 DEF, 6-9 MED, 10-11 DEL; banca 12 POR, 13 DEF, 14 MED.
+const posDe = (id: number): Posicion =>
+  id === 1 || id === 12 ? "POR" : id <= 5 || id === 13 ? "DEF" : id <= 9 || id === 14 ? "MED" : "DEL";
+const jugadores = new Map<number, JugadorPlantilla>(
+  Array.from({ length: 16 }, (_, i) => i + 1).map((id) => [id, { id, posicion: posDe(id), equipo: Math.ceil(id / 3), precio: 10 }]),
+);
+const plantilla = (c: Partial<Plantilla> = {}): Plantilla => ({
+  titulares: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], banca: [12, 13, 14], capitan: 10, vice: 6, ...c,
+});
+
+test("una plantilla correcta no tiene errores", () => {
+  assert.deepEqual(validarPlantilla(plantilla(), jugadores, 150), []);
+});
+
+test("presupuesto: 14 × 10 = 140 no cabe en 139", () => {
+  assert.deepEqual(validarPlantilla(plantilla(), jugadores, 139), ["presupuesto"]);
+});
+
+test("formación: tres porteros titulares o dos en cancha no valen", () => {
+  const dosPorteros = plantilla({ titulares: [1, 12, 3, 4, 5, 6, 7, 8, 9, 10, 11], banca: [2, 13, 14] });
+  assert.ok(validarPlantilla(dosPorteros, jugadores, 200).includes("formacion"));
+  // 4 delanteros: 15 y 16 también son DEL
+  const cuatroDel = plantilla({ titulares: [1, 2, 3, 4, 5, 6, 7, 15, 16, 10, 11], banca: [12, 13, 14] });
+  assert.ok(validarPlantilla(cuatroDel, jugadores, 200).includes("formacion"));
+});
+
+test("más de 3 del mismo equipo", () => {
+  const mapa = new Map(jugadores);
+  mapa.set(4, { ...mapa.get(4)!, equipo: 1 }); // 1, 2, 3 y 4 del equipo 1
+  assert.deepEqual(validarPlantilla(plantilla(), mapa, 200), ["por_equipo"]);
+});
+
+test("tamaño, repetidos, desconocidos, capitán y vice", () => {
+  assert.ok(validarPlantilla(plantilla({ banca: [12, 13] }), jugadores, 200).includes("tamano"));
+  assert.ok(validarPlantilla(plantilla({ banca: [12, 13, 13] }), jugadores, 200).includes("repetido"));
+  assert.ok(validarPlantilla(plantilla({ banca: [12, 13, 99] }), jugadores, 200).includes("desconocido"));
+  assert.deepEqual(validarPlantilla(plantilla({ capitan: 12 }), jugadores, 200), ["capitan"]);
+  assert.deepEqual(validarPlantilla(plantilla({ vice: 10 }), jugadores, 200), ["vice"]);
+});
+
+test("no más de dos porteros en la plantilla", () => {
+  const mapa = new Map(jugadores);
+  mapa.set(13, { ...mapa.get(13)!, posicion: "POR" });
+  assert.deepEqual(validarPlantilla(plantilla(), mapa, 200), ["porteros"]);
+});
+
+/* ── Cambios ────────────────────────────────────────────────────────────── */
+
+test("un cambio es alguien que entra; reacomodar y cambiar capitán no cuenta", () => {
+  const antes = plantilla();
+  assert.equal(contarCambios(antes, plantilla({ titulares: [1, 2, 3, 4, 13, 6, 7, 8, 9, 10, 11], banca: [12, 5, 14], capitan: 11 })), 0);
+  assert.equal(contarCambios(antes, plantilla({ banca: [12, 15, 16] })), 2);
+});
+
+test("2 gratis, hasta 2 con Coin, y más ya no", () => {
+  assert.equal(cambiosConCoin(0, false), 0);
+  assert.equal(cambiosConCoin(2, false), 0);
+  assert.equal(cambiosConCoin(3, false), 1);
+  assert.equal(cambiosConCoin(4, false), 2);
+  assert.equal(cambiosConCoin(5, false), null);
+  assert.equal(cambiosConCoin(14, true), 0, "antes de su primera jornada arma sin límite");
+});
+
+/* ── La jornada ─────────────────────────────────────────────────────────── */
+
+const jornada = (cambios: Record<number, Partial<Jugado>> = {}) => new Map<number, Jugado>(
+  [...jugadores.keys()].map((id) => [id, {
+    posicion: posDe(id), titularEnSuPartido: true, puntos: 2, minutos: 90, goles: 0, tarjetas: 0,
+    porteriaEnCero: false, termino: true, ...cambios[id],
+  }]),
+);
+
+test("un titular sin minutos con su partido terminado cede al primero de la banca que deje formación válida", () => {
+  // Sale un medio (7); el primero de la banca es portero (12) y no cabe: entra el defensa 13 (5-3-2 vale).
+  const r = onceFinal(plantilla(), jornada({ 7: { minutos: 0, puntos: 0 } }));
+  assert.deepEqual(r.entraron, [{ sale: 7, entra: 13 }]);
+  assert.ok(r.once.includes(13) && !r.once.includes(7));
+});
+
+test("el portero solo lo sustituye el portero de la banca", () => {
+  const r = onceFinal(plantilla(), jornada({ 1: { minutos: 0, puntos: 0 } }));
+  assert.deepEqual(r.entraron, [{ sale: 1, entra: 12 }]);
+});
+
+test("si su partido no ha terminado, todavía no entra nadie; y la banca sin minutos tampoco entra", () => {
+  assert.deepEqual(onceFinal(plantilla(), jornada({ 7: { minutos: 0, termino: false } })).entraron, []);
+  const r = onceFinal(plantilla(), jornada({ 7: { minutos: 0 }, 13: { minutos: 0 } }));
+  assert.deepEqual(r.entraron, [{ sale: 7, entra: 14 }]);
+});
+
+test("el capitán dobla; si no juega, el vice; si ninguno, nadie", () => {
+  const p = plantilla();
+  assert.equal(puntosJornada(p, jornada({ 10: { puntos: 9 } })), 10 * 2 + 9 * 2);
+  assert.equal(capitanQueDobla(p, jornada({ 10: { minutos: 0, puntos: 0 } })), 6);
+  assert.equal(capitanQueDobla(p, jornada({ 10: { minutos: 0 }, 6: { minutos: 0 } })), null);
+});
+
+test("puntos de la jornada: los once que cuentan, con quien entró de la banca", () => {
+  // 7 no juega, entra 13 con 6 puntos. 10 titulares × 2 + 6 + capitán (10) 2 de nuevo.
+  assert.equal(puntosJornada(plantilla(), jornada({ 7: { minutos: 0, puntos: 0 }, 13: { puntos: 6 } })), 20 + 6 + 2);
+});
+
+/* ── Retos ──────────────────────────────────────────────────────────────── */
+
+test("los cuatro retos en una jornada perfecta dan 5", () => {
+  const r = retosJornada(plantilla(), jornada({ 1: { porteriaEnCero: true }, 10: { puntos: 5 } }));
+  // 11 × 2 + 3 + 5 (capitán) = 30 > 25
+  assert.deepEqual(r, { onceTitulares: 1, masDe25: 2, muroOGoleada: 1, juegoLimpio: 1, total: 5 });
+});
+
+test("once titulares: basta con que uno empiece en la banca de su equipo", () => {
+  assert.equal(retosJornada(plantilla(), jornada({ 8: { titularEnSuPartido: false } })).onceTitulares, 0);
+});
+
+test("más de 25 es estricto: 25 no alcanza", () => {
+  // 11 × 2 + 2 (capitán) = 24; con 1 más en el 9, 25.
+  assert.equal(retosJornada(plantilla(), jornada({ 9: { puntos: 3 } })).masDe25, 0);
+  assert.equal(retosJornada(plantilla(), jornada({ 9: { puntos: 4 } })).masDe25, 2);
+});
+
+test("muro o goleada: cero del portero que cuenta, o más de tres goles entre los once; vale 1 aunque se cumplan los dos", () => {
+  assert.equal(retosJornada(plantilla(), jornada({ 10: { goles: 2 }, 11: { goles: 1 } })).muroOGoleada, 0);
+  assert.equal(retosJornada(plantilla(), jornada({ 10: { goles: 2 }, 11: { goles: 2 } })).muroOGoleada, 1);
+  assert.equal(retosJornada(plantilla(), jornada({ 1: { porteriaEnCero: true }, 10: { goles: 4 } })).muroOGoleada, 1);
+  // El portero de la banca no cuenta si el titular jugó.
+  assert.equal(retosJornada(plantilla(), jornada({ 12: { porteriaEnCero: true } })).muroOGoleada, 0);
+  // Pero sí si entró por él.
+  assert.equal(retosJornada(plantilla(), jornada({ 1: { minutos: 0 }, 12: { porteriaEnCero: true } })).muroOGoleada, 1);
+});
+
+test("juego limpio: una tarjeta en los once lo pierde; en la banca que no entró, no", () => {
+  assert.equal(retosJornada(plantilla(), jornada({ 5: { tarjetas: 1 } })).juegoLimpio, 0);
+  assert.equal(retosJornada(plantilla(), jornada({ 14: { tarjetas: 1 } })).juegoLimpio, 1);
+});
+
+/* ── Presupuesto y tabla ────────────────────────────────────────────────── */
+
+test("cada punto de reto sube 1 el presupuesto, sin pasar de 200", () => {
+  assert.equal(presupuestoTras(150, 5), 155);
+  assert.equal(presupuestoTras(198, 5), 200);
+  assert.equal(presupuestoTras(200, 1), 200);
+  assert.equal(presupuestoTras(170, -3), 170);
+});
+
+test("sin desempate: los mismos puntos comparten lugar y el siguiente se salta", () => {
+  const t = lugaresFantasy([{ u: "c", puntos: 40 }, { u: "a", puntos: 52 }, { u: "b", puntos: 52 }, { u: "d", puntos: 12 }]);
+  assert.deepEqual(t.map((f) => f.lugar), [1, 1, 3, 4]);
+  assert.equal(t[2]?.u, "c");
+});

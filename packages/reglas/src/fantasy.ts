@@ -1,0 +1,247 @@
+/**
+ * JAFFETT23 · Fantasy de futbol (Liga MX, Clausura 2027)
+ * ---------------------------------------------------------------------------
+ * Reglas decididas por Braulio el 8 de diciembre de 2026 (docs/etapa-6/decisiones.md §5):
+ *   · Plantilla de la edición: 11 titulares y 3 en la banca. Un portero, de 3 a 5
+ *     defensas, de 2 a 5 medios y de 1 a 3 delanteros. Máximo 3 del mismo equipo.
+ *   · Precios fijos toda la edición: el mejor de cada posición vale 23 y nadie baja de 5.
+ *   · Presupuesto de 150 que sube 1 por cada punto de reto, hasta 200.
+ *   · 2 cambios por jornada (no se acumulan) y hasta 2 más con Coin.
+ *   · Capitán con doble puntaje; si no juega, el vicecapitán.
+ *   · Si un titular termina la jornada sin minutos, entra el primero de la banca que
+ *     haya jugado y deje una formación válida.
+ *   · Sin desempate: con los mismos puntos se comparte el lugar (1, 1, 3).
+ *   · Cuatro retos por jornada suben el presupuesto (1 + 2 + 1 + 1).
+ * La base aplica lo mismo en la migración 055; si cambia una, cambia la otra.
+ */
+
+export type Posicion = "POR" | "DEF" | "MED" | "DEL";
+export const POSICIONES: readonly Posicion[] = ["POR", "DEF", "MED", "DEL"];
+
+export const FANTASY = {
+  titulares: 11,
+  banca: 3,
+  porEquipo: 3,
+  formacion: { POR: [1, 1], DEF: [3, 5], MED: [2, 5], DEL: [1, 3] } as Record<Posicion, [number, number]>,
+  /** En la plantilla de 14, como mucho dos porteros. */
+  porterosEnPlantilla: 2,
+  precioTope: 23,
+  precioPiso: 5,
+  presupuestoInicial: 150,
+  presupuestoTope: 200,
+  cambiosGratis: 2,
+  cambiosCoin: 2,
+} as const;
+
+/* ── Puntos de un jugador en un partido ─────────────────────────────────── */
+
+export type CifrasPartido = {
+  minutos: number;
+  goles: number;
+  asistencias: number;
+  atajadas: number;
+  penalesAtajados: number;
+  penalesFallados: number;
+  amarillas: number;
+  rojas: number;
+  autogoles: number;
+  /** Goles que recibió su equipo mientras estuvo en la cancha (de los eventos). */
+  recibidosEnCancha: number;
+};
+
+const GOL: Record<Posicion, number> = { POR: 6, DEF: 6, MED: 5, DEL: 4 };
+const CERO: Record<Posicion, number> = { POR: 4, DEF: 4, MED: 1, DEL: 0 };
+
+/** Portería en cero: 60 minutos o más en la cancha sin recibir gol. */
+export const porteriaEnCero = (c: CifrasPartido) => c.minutos >= 60 && c.recibidosEnCancha === 0;
+
+/** La tabla de 47 §5.2, la que Braulio dejó como punto de partida (D7). Sin minutos, 0. */
+export function puntosJugador(pos: Posicion, c: CifrasPartido): number {
+  if (c.minutos <= 0) return 0;
+  let p = c.minutos >= 60 ? 2 : 1;
+  p += GOL[pos] * c.goles + 3 * c.asistencias;
+  if (porteriaEnCero(c)) p += CERO[pos];
+  if (pos === "POR") p += Math.floor(c.atajadas / 3) + 5 * c.penalesAtajados;
+  if (pos === "POR" || pos === "DEF") p -= Math.floor(c.recibidosEnCancha / 2);
+  p -= 2 * c.penalesFallados + c.amarillas + 3 * c.rojas + 2 * c.autogoles;
+  return p;
+}
+
+/* ── Precios ─────────────────────────────────────────────────────────────── */
+
+/**
+ * Precio fijo de la edición: piso + (tope − piso) × puntos ÷ puntos del mejor de su
+ * posición, redondeado a medio punto (las mitades, hacia arriba). Quien no tiene datos o
+ * suma cero o menos, el piso.
+ */
+export function precioJugador(puntos: number, mejorDeSuPosicion: number): number {
+  const { precioTope: tope, precioPiso: piso } = FANTASY;
+  if (mejorDeSuPosicion <= 0 || puntos <= 0) return piso;
+  const crudo = piso + ((tope - piso) * puntos) / mejorDeSuPosicion;
+  return Math.min(tope, Math.max(piso, Math.floor(crudo * 2 + 0.5) / 2));
+}
+
+/* ── La plantilla ────────────────────────────────────────────────────────── */
+
+export type JugadorPlantilla = { id: number; posicion: Posicion; equipo: number; precio: number };
+export type Plantilla = {
+  /** Los 11 titulares. */
+  titulares: number[];
+  /** Los 3 de la banca, en el orden en que entran. */
+  banca: number[];
+  capitan: number;
+  vice: number;
+};
+export type ErrorPlantilla =
+  | "tamano" | "repetido" | "desconocido" | "formacion" | "porteros" | "por_equipo"
+  | "presupuesto" | "capitan" | "vice";
+
+export function cuentaPorPosicion(ids: number[], jugadores: Map<number, JugadorPlantilla>): Record<Posicion, number> {
+  const c: Record<Posicion, number> = { POR: 0, DEF: 0, MED: 0, DEL: 0 };
+  for (const id of ids) { const j = jugadores.get(id); if (j) c[j.posicion]++; }
+  return c;
+}
+
+export function formacionValida(c: Record<Posicion, number>): boolean {
+  return POSICIONES.every((p) => c[p] >= FANTASY.formacion[p][0] && c[p] <= FANTASY.formacion[p][1])
+    && POSICIONES.reduce((s, p) => s + c[p], 0) === FANTASY.titulares;
+}
+
+/** Todo lo que está mal en una plantilla; vacío si se puede guardar. */
+export function validarPlantilla(p: Plantilla, jugadores: Map<number, JugadorPlantilla>, presupuesto: number): ErrorPlantilla[] {
+  const errores = new Set<ErrorPlantilla>();
+  const todos = [...p.titulares, ...p.banca];
+  if (p.titulares.length !== FANTASY.titulares || p.banca.length !== FANTASY.banca) errores.add("tamano");
+  if (new Set(todos).size !== todos.length) errores.add("repetido");
+  if (todos.some((id) => !jugadores.has(id))) errores.add("desconocido");
+  if (!formacionValida(cuentaPorPosicion(p.titulares, jugadores))) errores.add("formacion");
+  if (cuentaPorPosicion(todos, jugadores).POR > FANTASY.porterosEnPlantilla) errores.add("porteros");
+  const porEquipo = new Map<number, number>();
+  for (const id of todos) { const j = jugadores.get(id); if (j) porEquipo.set(j.equipo, (porEquipo.get(j.equipo) ?? 0) + 1); }
+  if ([...porEquipo.values()].some((n) => n > FANTASY.porEquipo)) errores.add("por_equipo");
+  const costo = todos.reduce((s, id) => s + (jugadores.get(id)?.precio ?? 0), 0);
+  if (costo > presupuesto) errores.add("presupuesto");
+  if (!p.titulares.includes(p.capitan)) errores.add("capitan");
+  if (!p.titulares.includes(p.vice) || p.vice === p.capitan) errores.add("vice");
+  return [...errores];
+}
+
+/* ── Cambios ─────────────────────────────────────────────────────────────── */
+
+/**
+ * Cuántos jugadores entran de una plantilla a otra (los que salen son los mismos). Mover a
+ * alguien entre titulares y banca, o cambiar capitán, no es un cambio.
+ */
+export function contarCambios(antes: Plantilla, despues: Plantilla): number {
+  const previos = new Set([...antes.titulares, ...antes.banca]);
+  return [...despues.titulares, ...despues.banca].filter((id) => !previos.has(id)).length;
+}
+
+/**
+ * Cuántos de los cambios de una jornada se pagan con Coin, o null si no se permiten.
+ * Antes de su primera jornada, quien arma su plantilla cambia sin límite.
+ */
+export function cambiosConCoin(cambiosDeLaJornada: number, primeraJornada: boolean): number | null {
+  if (primeraJornada) return 0;
+  const extra = Math.max(0, cambiosDeLaJornada - FANTASY.cambiosGratis);
+  return extra > FANTASY.cambiosCoin ? null : extra;
+}
+
+/* ── La jornada ──────────────────────────────────────────────────────────── */
+
+export type Jugado = {
+  posicion: Posicion;
+  /** Fue titular en su partido (alineación del proveedor). */
+  titularEnSuPartido: boolean;
+  puntos: number;
+  minutos: number;
+  goles: number;
+  tarjetas: number;
+  porteriaEnCero: boolean;
+  /** Su partido ya terminó (o se canceló). Hasta entonces no entra nadie por él. */
+  termino: boolean;
+};
+
+/**
+ * Los once que cuentan al final: cada titular sin minutos con su partido terminado se
+ * sustituye por el primero de la banca que jugó y deja una formación válida.
+ */
+export function onceFinal(p: Plantilla, jugado: Map<number, Jugado>): { once: number[]; entraron: { sale: number; entra: number }[] } {
+  const once = [...p.titulares];
+  const banca = [...p.banca];
+  const entraron: { sale: number; entra: number }[] = [];
+  const pos = (id: number) => jugado.get(id)?.posicion;
+  const cuenta = (ids: number[]) => {
+    const c: Record<Posicion, number> = { POR: 0, DEF: 0, MED: 0, DEL: 0 };
+    for (const id of ids) { const x = pos(id); if (x) c[x]++; }
+    return c;
+  };
+  once.forEach((sale, i) => {
+    const t = jugado.get(sale);
+    if (!t || !t.termino || t.minutos > 0) return;
+    const entra = banca.find((b) => {
+      const j = jugado.get(b);
+      if (!j || j.minutos <= 0) return false;
+      const prueba = [...once]; prueba[i] = b;
+      return formacionValida(cuenta(prueba));
+    });
+    if (entra === undefined) return;
+    entraron.push({ sale, entra });
+    once[i] = entra;
+    banca.splice(banca.indexOf(entra), 1);
+  });
+  return { once, entraron };
+}
+
+/** El capitán que dobla: el capitán si jugó; si no, el vice si jugó; si no, nadie. */
+export function capitanQueDobla(p: Plantilla, jugado: Map<number, Jugado>): number | null {
+  if ((jugado.get(p.capitan)?.minutos ?? 0) > 0) return p.capitan;
+  if ((jugado.get(p.vice)?.minutos ?? 0) > 0) return p.vice;
+  return null;
+}
+
+export function puntosJornada(p: Plantilla, jugado: Map<number, Jugado>): number {
+  const { once } = onceFinal(p, jugado);
+  const capi = capitanQueDobla(p, jugado);
+  let total = once.reduce((s, id) => s + (jugado.get(id)?.puntos ?? 0), 0);
+  if (capi != null && once.includes(capi)) total += jugado.get(capi)?.puntos ?? 0;
+  return total;
+}
+
+/* ── Los retos que suben el presupuesto ─────────────────────────────────── */
+
+export type RetosJornada = { onceTitulares: 0 | 1; masDe25: 0 | 2; muroOGoleada: 0 | 1; juegoLimpio: 0 | 1; total: number };
+
+/**
+ * Los cuatro retos de Braulio (8 dic 2026, 16:21 CDMX), medidos al cerrar la jornada:
+ *   1. Once titulares: los 11 titulares de tu plantilla fueron titulares en sus partidos.
+ *   2. Más de 25: más de 25 puntos en la jornada (capitán incluido).
+ *   3. Muro o goleada: tu portero (el que cuenta) dejó su portería en cero, o tus once
+ *      marcaron más de tres goles entre todos. Una sola vez.
+ *   4. Juego limpio: ninguno de tus once vio tarjeta.
+ * La banca no cuenta, salvo quien entró por un titular sin minutos.
+ */
+export function retosJornada(p: Plantilla, jugado: Map<number, Jugado>): RetosJornada {
+  const { once } = onceFinal(p, jugado);
+  const de = (ids: number[]) => ids.map((id) => jugado.get(id)).filter((x): x is Jugado => !!x);
+  const titulares = de(p.titulares), cuentan = de(once);
+  const onceTitulares = titulares.length === FANTASY.titulares && titulares.every((j) => j.titularEnSuPartido) ? 1 : 0;
+  const masDe25 = puntosJornada(p, jugado) > 25 ? 2 : 0;
+  const portero = cuentan.find((j) => j.posicion === "POR");
+  const goles = cuentan.reduce((s, j) => s + j.goles, 0);
+  const muroOGoleada = (portero?.porteriaEnCero ?? false) || goles > 3 ? 1 : 0;
+  const juegoLimpio = cuentan.length === FANTASY.titulares && cuentan.every((j) => j.tarjetas === 0) ? 1 : 0;
+  return { onceTitulares, masDe25, muroOGoleada, juegoLimpio, total: onceTitulares + masDe25 + muroOGoleada + juegoLimpio };
+}
+
+/** Cada punto de reto sube 1 el presupuesto, al momento, hasta 200 (16:31 CDMX). */
+export const presupuestoTras = (actual: number, puntosDeReto: number) =>
+  Math.min(FANTASY.presupuestoTope, actual + Math.max(0, puntosDeReto));
+
+/* ── La tabla ────────────────────────────────────────────────────────────── */
+
+/** Sin desempate: los mismos puntos comparten el lugar y el siguiente se salta (1, 1, 3). */
+export function lugaresFantasy<T extends { puntos: number }>(filas: T[]): (T & { lugar: number })[] {
+  const orden = [...filas].sort((a, b) => b.puntos - a.puntos);
+  return orden.map((f, i) => ({ ...f, lugar: orden.findIndex((x) => x.puntos === f.puntos) + 1 }));
+}
