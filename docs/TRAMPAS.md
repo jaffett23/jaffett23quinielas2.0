@@ -305,3 +305,7 @@ ya evita. Si alguien reescribe el envío, que no las pierda:
   match…» y no trae nada). Pide dos o más (`39-140`) o `all`. Pasó el 8 de diciembre de 2026 con la
   Champions sola en juego: la consulta de 30 s no actualizó nada durante 30 minutos hasta que
   `parametroLive` lo resolvió. Lo vimos porque el marcador solo cambiaba a los :x0 y :x5.
+
+- **Vercel instala sin las dependencias de desarrollo** (8 de diciembre de 2026): el `postinstall`
+  con `patch-package` en `devDependencies` tumbó el despliegue con «patch-package: command not
+  found». Lo que corre en `postinstall` va en `dependencies`.
