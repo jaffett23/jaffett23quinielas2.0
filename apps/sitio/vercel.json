@@ -1,8 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "cd ../.. && npm ci --no-audit --no-fund",
   "crons": [
-    { "path": "/api/cron/ingesta", "schedule": "*/5 * * * *" },
-    { "path": "/api/cron/ingesta?modo=completo", "schedule": "17 */6 * * *" },
-    { "path": "/api/cron/vivo", "schedule": "* * * * *" }
+    {
+      "path": "/api/cron/ingesta",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/cron/ingesta?modo=completo",
+      "schedule": "17 */6 * * *"
+    },
+    {
+      "path": "/api/cron/vivo",
+      "schedule": "* * * * *"
+    }
   ]
 }

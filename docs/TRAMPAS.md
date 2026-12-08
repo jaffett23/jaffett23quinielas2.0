@@ -306,7 +306,9 @@ ya evita. Si alguien reescribe el envío, que no las pierda:
   Champions sola en juego: la consulta de 30 s no actualizó nada durante 30 minutos hasta que
   `parametroLive` lo resolvió. Lo vimos porque el marcador solo cambiaba a los :x0 y :x5.
 
-- **Vercel instala sin las dependencias de desarrollo** (8 de diciembre de 2026): el `postinstall`
-  con `patch-package` en `devDependencies` tumbó el despliegue con «patch-package: command not
-  found», también con el paquete en `dependencies`. El `postinstall` es `scripts/parches.mjs`:
-  se salta si no encuentra patch-package, salvo en EAS (`EAS_BUILD`), donde falla.
+- **Vercel no instalaba dependencias nuevas de otros workspaces** (8 de diciembre de 2026): con
+  la caché restaurada, su `npm install` contestaba «up to date in 1s» y faltaban `expo-widgets` y
+  `patch-package`; la exportación web de la app tronó. `apps/sitio/vercel.json` fija
+  `installCommand: cd ../.. && npm ci`, que instala exactamente el `package-lock.json`. El
+  `postinstall` (`scripts/parches.mjs`) se salta si no encuentra patch-package, salvo en EAS
+  (`EAS_BUILD`), donde falla.
