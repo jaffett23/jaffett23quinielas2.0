@@ -170,4 +170,6 @@ const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) 
   };
 };
 
+/** El diseño tal cual (texto, tras la directiva 'widget'), para la tarjeta de prueba del diagnóstico. */
+export const disenoQuiniela = PartidoQuiniela;
 export default createLiveActivity<PropsTarjetaQuiniela>(NOMBRE, PartidoQuiniela);
