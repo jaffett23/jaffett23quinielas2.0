@@ -15,8 +15,8 @@ día (13 peticiones de futbol, 4 de NFL). Lo que no se pudo comprobar lleva «si
 1. **En futbol, los datos de Fantasy ya llegan gratis.** El detalle que la ingesta pide hoy
    (`/fixtures?ids=`, 20 partidos por petición) trae las cifras de cada jugador. Solo no se
    guardan. Costo extra por jornada: prácticamente cero.
-2. **En la NFL cuestan una petición por juego** cada vez que se piden. Hoy se piden una sola vez,
-   al terminar. Para una jornada en vivo serían unas 550 peticiones más un domingo, de un cupo de
+2. **En la NFL cuestan una petición por juego** cada vez que se piden, y llegan en vivo
+   (comprobado en el Monday Night del 7 de diciembre). Hoy se piden una sola vez, al terminar. Para una jornada en vivo serían unas 550 peticiones más un domingo, de un cupo de
    7,500 que hoy anda en unas 1,100. Cabe.
 3. **Los datos tienen huecos que obligan a calcular cosas nosotros:** en futbol, los goles
    recibidos del portero vienen vacíos y no hay minuto de entrada ni de salida; en la NFL, los
@@ -121,8 +121,13 @@ sacan de las anotaciones (`/games/events`, ya se piden: «43 Yd Field Goal»). L
 equipo (capturas, intercepciones, puntos permitidos) sale de las estadísticas por equipo y del
 marcador, que también ya se piden.
 
-**En vivo: sin verificar.** Se mide esta misma noche con el Monday Night (Cowboys en Seahawks,
-19:15 CDMX): dos peticiones durante el juego, y el resultado se agrega aquí.
+**En vivo: comprobado el 8 de diciembre de 2026, 02:40 UTC.** En el Monday Night (Cowboys en
+Seahawks, segundo cuarto, 2:00 por jugar, 27–10), `/games/statistics/players?id=21705` ya traía a
+los dos equipos con sus nueve grupos, y cuadraba con las seis anotaciones de `/games/events`: los
+dos TD de carrera de Charbonnet, los dos de Barner, el TD de recepción de Lamb (67 yardas, pase de
+Prescott), el gol de campo de 29 de Aubrey y el extra punto fallado de Myers (3/4). Las cifras por
+jugador se actualizan durante el juego, así que la jornada en vivo de la NFL se puede seguir con
+la misma petición cada 5 minutos. Los goles de campo por distancia seguían en cero en vivo.
 
 ---
 
