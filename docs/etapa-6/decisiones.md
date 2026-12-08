@@ -596,3 +596,7 @@ queda igual: 3 · 6 · 3 · 3, máximo 15 por jornada; `presupuestoPorPunto` en
 `packages/reglas/src/fantasy.ts`).
 Los retos cumplidos por jornada: seis titulares 11.4 de 17, más de 25 6.4, muro o goleada 3.6,
 juego limpio 5.6.
+
+**Precio del cambio extra: 5 Coin cada uno** (decidido por Braulio el 8 de diciembre de 2026 a
+las 16:38 de CDMX). Dos cambios extra en una semana cuestan 10 Coin, lo mismo que un corazón.
+Vive en `config.fantasy` (`cambio_coin`), así que cambiarlo es un `update`.
