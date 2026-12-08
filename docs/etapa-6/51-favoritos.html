@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tus equipos en En vivo</title>
+<meta name="claude:search" content="Propuesta de diseño con tres variantes para elegir equipos favoritos en la pestaña En vivo de una app de quinielas: un carrusel de los equipos más populares que termina en un buscador. Cada equipo se reconoce sin escudo, con su nombre y una imagen propia: jersey o casco, ficha tipográfica o banderín. Teléfonos interactivos donde se marcan favoritos y se busca por apodo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 51. Tus equipos en En vivo, tres variantes (8 de diciembre de 2026).
+   VOICE producto: maquetas que parecen enviadas, notas cortas al lado.
+   IDEA lo que se cuelga un aficionado: el jersey en el vestidor, el dorsal, el banderín.
+   PICTURE tres teléfonos vivos; se marcan favoritos y se busca por apodo.
+   COLOUR los de apps/movil/src/tema.ts; solo tema claro (docs/DISENO.md §1). Lima = lo tuyo.
+   TYPE Bricolage 800 en títulos y cifras, DM Sans en texto (el sistema de la app).
+   LAYOUT tres columnas desde 1240 px; una debajo de otra en el teléfono. */
+:root{color-scheme:light;--magenta:#EF3093;--magenta-t:#C81F78;--tinta:#0C0B12;--tinta2:#5F5C6B;--tinta3:#8E8B99;--fondo:#FFFFFF;--azul:#1F86EA;--hielo:#5CB0FF;--lima:#D8FF5E;--lima-t:#24330A;--rojo:#E5484D;--verde:#18A058;--linea:rgba(20,10,40,.10);--velo:rgba(20,10,40,.07);--titulo:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--texto:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--vidrio:linear-gradient(140deg,rgba(255,255,255,.88),rgba(255,255,255,.6));--vsombra:0 10px 30px -14px rgba(40,20,70,.22),0 1px 0 rgba(255,255,255,.9) inset,0 0 0 .5px rgba(20,10,40,.08)}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--fondo)}
+body{margin:0;color:var(--tinta);font:15px/1.5 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+code{font-size:.88em;background:var(--velo);padding:1px 5px;border-radius:6px}
+.envoltura{max-width:1280px;margin:0 auto;padding:32px max(16px,3vw) 64px}
+.cabeza{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:end;margin-bottom:26px}
+.cabeza h1{font:800 clamp(32px,4.4vw,48px)/1.04 var(--titulo);letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance}
+.cabeza p{margin:0;max-width:64ch;color:var(--tinta2);font-size:16px}
+.estado{display:flex;gap:4px;background:var(--velo);border-radius:999px;padding:4px}
+.estado button{padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;color:var(--tinta2);min-height:40px}
+.estado button[aria-pressed=true]{background:#fff;color:var(--tinta);box-shadow:0 2px 8px -3px rgba(40,20,70,.25)}
+.variantes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.var h2{font:800 22px/1.1 var(--titulo);letter-spacing:-.02em;margin:0 0 4px;display:flex;gap:10px;align-items:baseline}
+.var h2 span{font:700 13px var(--texto);color:#fff;background:var(--tinta);border-radius:8px;padding:2px 8px;letter-spacing:0}
+.var .lema{margin:0 0 14px;color:var(--tinta2);font-size:14.5px}
+.notas{margin:16px 2px 0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px;color:var(--tinta2)}
+.notas li{padding-left:22px;position:relative}
+.notas li::before{position:absolute;left:0;top:0;font-weight:700}
+.notas .si::before{content:"+";color:var(--verde)}.notas .no::before{content:"−";color:var(--rojo)}.notas .ojo::before{content:"·";color:var(--tinta)}
+.notas b{color:var(--tinta)}
+/* El teléfono */
+.tel{position:relative;width:min(390px,100%);margin:0 auto;height:720px;border-radius:48px;background:#fff;box-shadow:0 0 0 10px #16141c,0 0 0 11px #2b2833,0 30px 60px -20px rgba(30,10,60,.35);overflow:hidden;isolation:isolate}
+.luces{position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 34% at 85% 4%,rgba(239,48,147,.20),transparent 70%),radial-gradient(55% 30% at 0% 30%,rgba(92,176,255,.22),transparent 70%),#fff}
+.barra{display:flex;justify-content:space-between;padding:16px 30px 0;font:600 15px var(--texto);height:50px}
+.barra i{width:110px;height:32px;border-radius:20px;background:#000;margin-top:-4px}
+.pant{height:calc(100% - 50px);overflow-y:auto;padding:8px 0 40px;scrollbar-width:none}
+.pant::-webkit-scrollbar{display:none}
+.pt{font:800 28px var(--titulo);letter-spacing:-.6px;margin:2px 18px 10px}
+.seg{display:flex;margin:0 14px 16px;background:var(--velo);border-radius:14px;padding:3px}
+.seg span{flex:1;text-align:center;padding:7px 0;font:600 13.5px var(--texto);color:var(--tinta2);border-radius:11px}
+.seg span:first-child{background:#fff;color:var(--azul);box-shadow:0 1px 6px -2px rgba(40,20,70,.2)}
+.rot{display:flex;align-items:center;gap:6px;font:700 12.5px var(--texto);padding:0 20px;margin:0 0 8px}
+.rot svg{flex:none}
+.rot em{margin-left:auto;font-style:normal;color:var(--tinta3);font-weight:600;font-variant-numeric:tabular-nums}
+.carr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 18px 12px;scroll-padding:0 18px;scrollbar-width:none;overscroll-behavior-x:contain}
+.carr::-webkit-scrollbar{display:none}
+.carr>*{scroll-snap-align:start;flex:none}
+.corte{width:1px;align-self:stretch;margin:10px 2px 26px;background:var(--linea)}
+/* Lo de abajo: contexto de En vivo */
+.esc{margin:8px 14px 0;border-radius:24px;background:var(--vidrio);box-shadow:var(--vsombra);padding:14px 16px}
+.esc .liga{font:700 11.5px var(--texto);color:var(--tinta2);display:flex;justify-content:space-between}
+.esc .liga b{color:var(--magenta-t)}
+.esc .marc{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:8px}
+.esc .eq{display:grid;justify-items:center;gap:4px;font:600 13px var(--texto)}
+.esc .num{font:800 40px/1 var(--titulo);letter-spacing:-1px;color:var(--tinta)}
+.lista{margin:12px 14px 0;border-radius:20px;background:var(--vidrio);box-shadow:var(--vsombra)}
+.fila{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:11px 14px;font-size:13.5px}
+.fila+.fila{border-top:1px solid var(--linea)}
+.fila .vs{display:flex;align-items:center;gap:6px;font-weight:600}
+.fila .vs svg{flex:none}
+.fila time{font:700 12.5px var(--texto);color:var(--tinta2);font-variant-numeric:tabular-nums}
+.marca{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:transparent;transition:background .2s}
+.marca.on{background:var(--lima)}
+.rotl{font:700 12.5px var(--texto);margin:18px 20px 0}
+/* Estrella común */
+.est{position:absolute;top:-2px;right:-2px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 1px var(--linea),0 3px 8px -3px rgba(40,20,70,.3);transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .2s}
+.on .est{background:var(--lima);transform:scale(1.08)}
+.est svg path{fill:none;stroke:var(--tinta3);stroke-width:1.6;stroke-linejoin:round}
+.on .est svg path{fill:var(--lima-t);stroke:var(--lima-t)}
+/* A · Vestidor */
+.tA{position:relative;width:76px;display:grid;justify-items:center;gap:3px;text-align:center}
+.tA .burb{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,var(--c) 0,transparent 72%),var(--vidrio);box-shadow:var(--vsombra);transition:box-shadow .25s,transform .25s}
+.tA.on .burb{box-shadow:0 0 0 3px var(--lima),0 0 0 4px var(--lima-t),0 10px 24px -12px rgba(40,20,70,.4)}
+.tA b{font:700 12.5px/1.15 var(--texto);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:76px}
+.tA i{font:600 10.5px var(--texto);font-style:normal;color:var(--tinta3)}
+.tA:active .burb{transform:scale(.95)}
+.buscaA .burb{background:var(--velo);box-shadow:none;border:1.5px dashed rgba(20,10,40,.25)}
+/* B · Ficha */
+.tB{position:relative;width:86px;border-radius:18px;background:#fff;box-shadow:var(--vsombra);overflow:visible;text-align:left;transition:transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .25s}
+.tB .tela{display:block;height:68px;border-radius:18px 18px 0 0;overflow:hidden;position:relative}
+.tB .tela svg{display:block}
+.tB .ab{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:800 25px/1 var(--titulo);letter-spacing:-.5px}
+.tB .pie{display:block;padding:7px 9px 9px}
+.tB b{display:block;font:700 12.5px/1.15 var(--texto);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tB i{display:block;font:600 10.5px var(--texto);font-style:normal;color:var(--tinta3)}
+.tB.on{transform:translateY(-3px);box-shadow:0 0 0 2.5px var(--lima-t),0 14px 26px -14px rgba(40,20,70,.45)}
+.tB .est{top:-7px;right:-7px}
+.buscaB .tela{background:var(--velo);display:grid;place-items:center}
+/* C · Banderín */
+.carrC{position:relative;padding-top:2px;gap:4px}
+.carrC::before{content:"";position:absolute;left:0;top:19px;height:2px;width:var(--ancho,100%);background:repeating-linear-gradient(90deg,#3a3445 0 6px,#5b546a 6px 9px);opacity:.55;border-radius:2px}
+.tC{position:relative;width:80px;display:grid;justify-items:center;text-align:center;padding-top:8px}
+.tC .pinza{position:absolute;top:4px;width:8px;height:14px;border-radius:2px;background:#C9B48A;box-shadow:0 0 0 .5px rgba(0,0,0,.25);z-index:2}
+.tC svg.band{transform-origin:50% 0;filter:drop-shadow(0 6px 6px rgba(40,20,70,.18))}
+.tC.on svg.band{animation:mecer .9s cubic-bezier(.3,1.4,.5,1)}
+.tC i{font:600 10.5px var(--texto);font-style:normal;color:var(--tinta3);margin-top:2px}
+.tC .est{top:70px;right:22px}
+@keyframes mecer{0%{transform:rotate(0)}25%{transform:rotate(7deg)}55%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+@keyframes sacude{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.sacude{animation:sacude .4s}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+/* La hoja del buscador */
+.velo{position:absolute;inset:0;background:rgba(12,11,18,.32);opacity:0;pointer-events:none;transition:opacity .25s;z-index:5}
+.hoja{position:absolute;left:0;right:0;bottom:0;height:88%;background:#fff;border-radius:30px 30px 0 0;box-shadow:0 -10px 40px -10px rgba(30,10,60,.3);transform:translateY(102%);transition:transform .42s cubic-bezier(.2,1.1,.3,1);z-index:6;display:flex;flex-direction:column}
+.abierta .velo{opacity:1;pointer-events:auto}
+.abierta .hoja{transform:none}
+.asa{width:40px;height:5px;border-radius:3px;background:rgba(20,10,40,.18);margin:8px auto 10px}
+.hcab{display:flex;align-items:center;gap:10px;padding:0 16px}
+.campo{flex:1;display:flex;align-items:center;gap:8px;background:var(--velo);border-radius:14px;padding:0 12px;height:44px}
+.campo input{flex:1;border:0;background:none;font:500 16px var(--texto);color:var(--tinta);outline:none;height:100%}
+.campo input::placeholder{color:var(--tinta3)}
+.listo{font:700 15px var(--texto);color:var(--magenta-t);padding:10px 4px;min-height:44px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:12px 16px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;padding:7px 12px;border-radius:999px;font:600 13px var(--texto);background:var(--velo);color:var(--tinta2);min-height:34px}
+.chips button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.res{flex:1;overflow-y:auto;padding:0 10px 24px}
+.rf{display:grid;grid-template-columns:44px 1fr 44px;gap:10px;align-items:center;padding:6px 6px;border-radius:14px;width:100%;text-align:left;min-height:56px}
+.rf:active{background:var(--velo)}
+.rf .mini{display:grid;place-items:center}
+.rf b{display:block;font:700 14.5px/1.2 var(--texto)}
+.rf small{display:block;font-size:12px;color:var(--tinta3)}
+.rf small mark{background:none;color:var(--magenta-t);font-weight:600}
+.rf .est{position:static;margin:auto}
+.vacio{padding:28px 12px;text-align:center;color:var(--tinta3);font-size:14px}
+.aviso{position:absolute;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;background:var(--tinta);color:#fff;font:600 13.5px var(--texto);padding:10px 16px;border-radius:999px;white-space:nowrap;transition:.3s;z-index:9;pointer-events:none}
+.aviso.ver{opacity:1;transform:translate(-50%,0)}
+/* Secciones de abajo */
+section.banda{margin-top:56px}
+section.banda h2{font:800 clamp(24px,3vw,32px)/1.08 var(--titulo);letter-spacing:-.025em;margin:0 0 8px;text-wrap:balance}
+section.banda>p{margin:0 0 18px;color:var(--tinta2);max-width:72ch;font-size:16px}
+.antes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.par{border-radius:20px;background:var(--vidrio);box-shadow:var(--vsombra);padding:14px 12px 12px;text-align:center}
+.par .dos{display:flex;justify-content:center;align-items:center;gap:10px}
+.par .dos div{display:grid;justify-items:center;gap:2px;font-size:11.5px;color:var(--tinta3);font-weight:600}
+.par .flecha{color:var(--tinta3);font-size:18px}
+.par b{display:block;margin-top:8px;font-size:14px}
+.par small{display:block;color:var(--tinta3);font-size:12px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tres article{border-radius:22px;background:var(--vidrio);box-shadow:var(--vsombra);padding:18px}
+.tres h3{margin:0 0 6px;font:800 18px/1.15 var(--titulo);letter-spacing:-.01em}
+.tres p{margin:0;font-size:14.5px;color:var(--tinta2)}
+.tabla{overflow-x:auto;border-radius:20px;box-shadow:var(--vsombra)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--tinta2);font-weight:700;background:rgba(20,10,40,.03)}
+td:first-child{font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.rec{background:var(--lima);color:var(--lima-t);border-radius:24px;padding:20px 22px;margin-top:18px}
+.rec h3{margin:0 0 6px;font:800 20px var(--titulo)}
+.rec p{margin:0;font-size:15.5px}
+footer{margin-top:40px;color:var(--tinta3);font-size:13px}
+@media (max-width:1240px){.variantes{grid-template-columns:minmax(0,1fr);max-width:560px;margin:0 auto}.var{margin-bottom:22px}}
+@media (max-width:760px){.cabeza{grid-template-columns:minmax(0,1fr)}.tres{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:440px){.tel{height:720px;border-radius:0;box-shadow:none;width:calc(100% + 2*max(16px,3vw));margin:0 calc(-1*max(16px,3vw))}}
+@media (max-width:600px){.antes{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13.5px}th,td{padding:9px 10px}}
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <header class="cabeza">
+    <div>
+      <h1>Tus equipos en En vivo, sin un solo escudo</h1>
+      <p>Tres formas de que un equipo se reconozca con su nombre y una imagen nuestra. En las tres, el carrusel abre con tus favoritos, sigue con los más populares y termina en el buscador. Toca un equipo para marcarlo y abre «Buscar»: entiende apodos como Chivas, Rayados, Barça o Juve.</p>
+    </div>
+    <div class="estado" role="group" aria-label="Momento">
+      <button type="button" data-estado="primera" aria-pressed="false">Primera vez</button>
+      <button type="button" data-estado="con" aria-pressed="true">Con favoritos</button>
+    </div>
+  </header>
+
+  <div class="variantes">
+    <div class="var">
+      <h2><span>A</span>Vestidor</h2>
+      <p class="lema">La prenda de siempre (jersey o casco) colgada en una burbuja de vidrio con el color del equipo.</p>
+      <div class="tel" id="tel-A"></div>
+      <ul class="notas">
+        <li class="si"><b>Cero piezas nuevas:</b> usa <code>Prenda.tsx</code> tal cual, a 46 px. Es lo que ya se ve en partidos, Último en pie y widgets.</li>
+        <li class="si">Es la más parecida a tu captura: círculo, estrella, nombre debajo.</li>
+        <li class="no">Dos jerseys rojos lisos (Toluca y Man Utd) se distinguen solo por el nombre. Exige curar patrón y colores.</li>
+      </ul>
+    </div>
+    <div class="var">
+      <h2><span>B</span>Ficha</h2>
+      <p class="lema">La abreviatura grande en Bricolage, sobre el color del equipo y con su tela arriba. Se lee como un dorsal.</p>
+      <div class="tel" id="tel-B"></div>
+      <ul class="notas">
+        <li class="si"><b>La más legible:</b> «AME», «PIT» y «BAR» se leen de lejos aunque dos equipos compartan color.</li>
+        <li class="si">Funciona igual en futbol y NFL, sin dibujo distinto por deporte.</li>
+        <li class="no">Más tipográfica que emotiva. Hay que revisar abreviaturas que hoy confunden (Bayern es «MUN», Querétaro «QRO»).</li>
+      </ul>
+    </div>
+    <div class="var">
+      <h2><span>C</span>Banderín</h2>
+      <p class="lema">Un tendedero de banderines de afición: colores, tela y el nombre escrito en el banderín.</p>
+      <div class="tel" id="tel-C"></div>
+      <ul class="notas">
+        <li class="si"><b>La más nuestra:</b> nadie más lo hace, y el banderín es de cancha en México y de estadio en la NFL.</li>
+        <li class="si">El nombre va dentro de la imagen: se entiende sin leer la línea de abajo.</li>
+        <li class="no">Más alta (110 px) y más cara de dibujar en <code>react-native-svg</code>. Un nombre largo baja de tamaño para caber.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="banda">
+    <h2>Hoy la prenda no basta: hay que curar los datos primero</h2>
+    <p>Revisé la tabla <code>equipos</code> en producción: <b>todos los equipos activos están en patrón «liso»</b>, y los colores son los del proveedor, no los de la camiseta. Además, la ingesta reescribe <code>nombre_corto</code> y los colores en cada pasada, así que corregirlos ahí no dura. Así se ven hoy y así se verían curados:</p>
+    <div class="antes" id="antes"></div>
+  </section>
+
+  <section class="banda">
+    <h2>Lo que comparten las tres</h2>
+    <div class="tres">
+      <article><h3>Populares que sí son de aquí</h3><p>El orden sale de cuántas personas de tu país lo marcaron (<code>equipos_favoritos</code>), solo de las ligas que juegas. Mientras haya pocos datos, arranca con una semilla editable desde el panel. Lo que ya marcaste va primero.</p></article>
+      <article><h3>Un buscador que entiende apodos</h3><p>Busca por nombre, abreviatura y apodos, sin acentos: «chivas», «rayados», «pumas», «la máquina», «barça», «juve», «niners». Filtro por liga. Sin escribir nada, muestra los populares.</p></article>
+      <article><h3>Tres por liga</h3><p>Ya existe <code>config.favoritos_por_liga = 3</code>. Al pasarte, la pieza tiembla y aparece «Ya tienes 3 de Liga MX». Tus favoritos además ya los leen las Live Activities (052 y 053): eligen qué partido va a la pantalla de bloqueo.</p></article>
+    </div>
+  </section>
+
+  <section class="banda">
+    <h2>Lo que necesito que decidas</h2>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>#</th><th>Decisión</th><th>Mi recomendación</th></tr></thead>
+        <tbody>
+          <tr><td>D1</td><td>Cuál variante, o qué mezcla.</td><td><b>A</b>, con los nombres que usa la gente (Chivas, Pumas, Rayados) y los colores curados. Si quieres algo que nadie más tenga, C.</td></tr>
+          <tr><td>D2</td><td>Dónde viven el apodo, los apodos de búsqueda y los colores de la camiseta.</td><td>Columnas nuevas que la ingesta no toque: <code>apodo</code>, <code>alias text[]</code>, <code>prenda_c1</code>, <code>prenda_c2</code> (más el <code>patron</code> que ya existe). Migración 054, editable en el panel.</td></tr>
+          <tr><td>D3</td><td>Tope de favoritos.</td><td>Dejar 3 por liga (ya está en <code>config</code>), sin tope total.</td></tr>
+          <tr><td>D4</td><td>De dónde sale «populares».</td><td>Conteo por país, refrescado cada noche; semilla a mano para el arranque (la de las maquetas).</td></tr>
+          <tr><td>D5</td><td>Qué cambia en En vivo al tener favoritos.</td><td>Sus partidos llevan la marca lima y suben en «Por empezar»; el Escenario abre con tu equipo si juega. Sin pantalla nueva.</td></tr>
+          <tr><td>D6</td><td>Primera vez.</td><td>El carrusel aparece igual, con estrellas vacías. Sin hoja de bienvenida ni texto que lo explique.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="rec">
+      <h3>Por qué A</h3>
+      <p>Es la que menos código pide (la prenda ya existe y se compila igual: todo esto viaja por OTA), sigue el lenguaje que ya ve la gente en cada partido y resuelve la confusión entre dos camisetas parecidas con el apodo, que es como la gente llama a su equipo. Pero solo funciona si antes se curan los colores y el patrón de los equipos populares: es el trabajo de verdad de esta pieza.</p>
+    </div>
+  </section>
+
+  <footer>Etapa 6 · artefacto 51 · 8 de diciembre de 2026. Partidos, horarios y conteos de las maquetas son de ejemplo. Los colores «curados» son una propuesta sin verificar contra los uniformes de esta temporada.</footer>
+</div>
+
+<script>
+{
+const LIGAS = {"liga-mx":"Liga MX", nfl:"NFL", laliga:"LaLiga", premier:"Premier", "serie-a":"Serie A", champions:"Champions"};
+// Propuesta de datos curados. hoy = lo que está en producción (8 dic 2026), para comparar.
+const EQ = [
+  {id:119,l:"liga-mx",ab:"AME",n:"América",al:["aguilas","las aguilas","ame","america"],c1:"#FFE600",c2:"#0A2D6E",p:"liso",hoy:["#ffff91","#001c58"]},
+  {id:111,l:"liga-mx",ab:"GDL",n:"Chivas",al:["guadalajara","rebano","rebaño sagrado","chivas"],c1:"#FFFFFF",c2:"#D3132A",p:"rayas",hoy:["#ef0107","#104e8a"]},
+  {id:125,l:"liga-mx",ab:"CAZ",n:"Cruz Azul",al:["la maquina","cementeros","celeste"],c1:"#0047AB",c2:"#FFFFFF",p:"liso",hoy:["#0000ff","#ffffff"]},
+  {id:118,l:"liga-mx",ab:"PUM",n:"Pumas",al:["unam","universidad","pumas unam"],c1:"#FFFFFF",c2:"#0B1E4B",p:"liso",hoy:["#ffffff","#060040"]},
+  {id:112,l:"liga-mx",ab:"TIG",n:"Tigres",al:["uanl","felinos","tigres uanl"],c1:"#FDB913",c2:"#0B2C6E",p:"liso",hoy:["#ffd011","#0000ff"]},
+  {id:115,l:"liga-mx",ab:"MTY",n:"Rayados",al:["monterrey","la pandilla"],c1:"#FFFFFF",c2:"#0B2240",p:"rayas",hoy:["#001c58","#ffffff"]},
+  {id:114,l:"liga-mx",ab:"TOL",n:"Toluca",al:["diablos rojos","los diablos"],c1:"#D00E2C",c2:"#FFFFFF",p:"liso",hoy:["#ef0107","#ffffff"]},
+  {id:116,l:"liga-mx",ab:"ATS",n:"Atlas",al:["zorros","rojinegros"],c1:"#D00E2C",c2:"#111111",p:"mitades",hoy:["#ef0107","#e1e1e1"]},
+  {id:124,l:"liga-mx",ab:"PAC",n:"Pachuca",al:["tuzos"],c1:"#FFFFFF",c2:"#0B2C6E",p:"rayas",hoy:["#001c58","#02b0d0"]},
+  {id:121,l:"liga-mx",ab:"LEO",n:"León",al:["la fiera","esmeraldas"],c1:"#00704A",c2:"#FFFFFF",p:"liso",hoy:["#008000","#fff61b"]},
+  {id:100,l:"nfl",ab:"PIT",n:"Steelers",al:["pittsburgh","acereros"],c1:"#101820",c2:"#FFB612",p:"liso",hoy:["#000000","#ffb612"]},
+  {id:107,l:"nfl",ab:"DAL",n:"Cowboys",al:["dallas","vaqueros"],c1:"#869397",c2:"#041E42",p:"liso",hoy:["#002a5c","#b0b7bc"]},
+  {id:92,l:"nfl",ab:"SF",n:"49ers",al:["san francisco","niners","gambusinos"],c1:"#B3995D",c2:"#AA0000",p:"liso",hoy:["#aa0000","#b3995d"]},
+  {id:95,l:"nfl",ab:"KC",n:"Chiefs",al:["kansas city","jefes"],c1:"#E31837",c2:"#FFFFFF",p:"liso",hoy:["#e31837","#ffb612"]},
+  {id:90,l:"nfl",ab:"PHI",n:"Eagles",al:["philadelphia","aguilas filadelfia"],c1:"#004C54",c2:"#A5ACAF",p:"liso",hoy:["#06424d","#000000"]},
+  {id:93,l:"nfl",ab:"GB",n:"Packers",al:["green bay","empacadores"],c1:"#FFB612",c2:"#203731",p:"liso",hoy:["#204e32","#ffb612"]},
+  {id:79,l:"nfl",ab:"LV",n:"Raiders",al:["las vegas","malosos","oakland"],c1:"#A5ACAF",c2:"#000000",p:"liso",hoy:["#000000","#a5acaf"]},
+  {id:81,l:"nfl",ab:"NE",n:"Patriots",al:["new england","patriotas"],c1:"#B0B7BC",c2:"#002244",p:"liso",hoy:["#002a5c","#c60c30"]},
+  {id:139,l:"laliga",ab:"RMA",n:"Real Madrid",al:["madrid","merengues","blancos"],c1:"#FFFFFF",c2:"#F1F1F5",p:"liso",hoy:["#ffffff","#1b4d3e"]},
+  {id:129,l:"laliga",ab:"BAR",n:"Barcelona",al:["barca","barça","blaugrana","azulgrana"],c1:"#A50044",c2:"#004D98",p:"rayas",hoy:["#990000","#fce38a"]},
+  {id:130,l:"laliga",ab:"ATM",n:"Atlético",al:["atletico de madrid","atleti","colchoneros"],c1:"#FFFFFF",c2:"#CB3524",p:"rayas",hoy:["#ca3624","#000000"]},
+  {id:149,l:"premier",ab:"MUN",n:"Man United",al:["manchester united","united","red devils","diablos rojos"],c1:"#DA291C",c2:"#B8121B",p:"liso",hoy:["#da020e","#4169e1"]},
+  {id:153,l:"premier",ab:"LIV",n:"Liverpool",al:["reds"],c1:"#C8102E",c2:"#A50D25",p:"liso",hoy:["#d11317","#ffffff"]},
+  {id:154,l:"premier",ab:"ARS",n:"Arsenal",al:["gunners","gunners arsenal"],c1:"#EF0107",c2:"#FFFFFF",p:"liso",hoy:["#e20520","#003399"]},
+  {id:158,l:"premier",ab:"MCI",n:"Man City",al:["manchester city","city","citizens"],c1:"#6CABDD",c2:"#5A9BD0",p:"liso",hoy:["#99c5ea","#000000"]},
+  {id:157,l:"premier",ab:"CHE",n:"Chelsea",al:["blues"],c1:"#034694",c2:"#03397A",p:"liso",hoy:["#144992","#ffffff"]},
+  {id:150,l:"premier",ab:"NEW",n:"Newcastle",al:["urracas","magpies"],c1:"#FFFFFF",c2:"#111111",p:"rayas",hoy:["#000000","#0b1b3d"]},
+  {id:176,l:"serie-a",ab:"JUV",n:"Juventus",al:["juve","vecchia signora","bianconeri"],c1:"#FFFFFF",c2:"#111111",p:"rayas",hoy:["#000000","#e8a2b0"]},
+  {id:171,l:"serie-a",ab:"MIL",n:"Milan",al:["ac milan","rossoneri"],c1:"#111111",c2:"#E4002B",p:"rayas",hoy:["#e4002b","#ffffff"]},
+  {id:182,l:"serie-a",ab:"INT",n:"Inter",al:["inter de milan","nerazzurri"],c1:"#111111",c2:"#0068A8",p:"rayas",hoy:["#00239c","#ffffff"]},
+  {id:173,l:"serie-a",ab:"NAP",n:"Napoli",al:["napoles","partenopei"],c1:"#12A0D7",c2:"#FFFFFF",p:"liso",hoy:["#0677d2","#ffffff"]}
+];
+const POR_ID = Object.fromEntries(EQ.map(e => [e.id, e]));
+// Semilla de «populares» para alguien en México que juega Liga MX, NFL, LaLiga y Premier (ejemplo).
+const POPULARES = [119,111,100,139,125,107,129,118,92,149,112,95,115,153,154,90];
+const INICIAL = [119,100,129];
+const TOPE = 3;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norma = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+const lum = h => { const n = parseInt(h.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+const contraste = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const tintaSobre = (fondo, pref) => { if (pref && contraste(fondo, pref) >= 3.2) return pref; return contraste(fondo, "#FFFFFF") > contraste(fondo, "#0C0B12") ? "#FFFFFF" : "#0C0B12"; };
+let serie = 0;
+
+const ESTRELLA = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
+const LUPA = (t = 22, c = "#5F5C6B") => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="${c}" stroke-width="2.2"/><path d="M15.5 15.5L20 20" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+
+// La prenda: mismos trazos que apps/movil/src/ui/Prenda.tsx.
+const JERSEY = "M11 4L3.5 8l2.7 6.3 3.3-1.3V28h13V13l3.3 1.3L28.5 8 21 4c-.9 2.1-2.7 3.1-5 3.1S11.9 6.1 11 4z";
+const MANGAS = "M3.5 8l2.7 6.3 3.3-1.3V8.2L11 4zM28.5 8l-2.7 6.3-3.3-1.3V8.2L21 4z";
+const CASCO = {
+  s: "M4.2 19.6L3.4 15.2C3.1 12.2 4.6 9 7.8 7.1 10 5.8 12.6 5.4 15.2 5.6c4 .3 6.9 2.4 8.4 5.8.3.6-.1 1.3-.8 1.4l-3.4.5c-.7.1-1.2.7-1.2 1.4L18 17.5c0 .7.5 1.3 1.2 1.5l3.2.8c.7.2 1.1.8.9 1.5l-.9 3.1c-.4 1.2-1.5 1.9-2.8 1.9h-5c-1.4 0-2.6-.7-3.3-1.9L9.8 21.9c-.4-.7-1.1-1.1-1.9-1.1l-2.5-.1c-.7 0-1.1-.5-1.2-1.1z",
+  r: "M4.2 19.6L3.4 15.2C3.1 12.2 4.6 9 7.8 7.1 10 5.8 12.6 5.4 15.2 5.6c4 .3 6.9 2.4 8.4 5.8.3.6-.1 1.3-.8 1.4l-1.8.3c-1.2-3.2-3.4-4.8-6.1-5-3.7-.2-7.1 1.5-8.5 4.9-.6 1.5-.6 3-.3 4.7l.6 3h-1.3c-.7 0-1.1-.5-1.2-1.1z",
+  m: "M18.8 15.3h8c.9 0 1.4.7 1.2 1.6l-1.2 6.4c-.2.7-.8 1.2-1.6 1.2h-4.6M21.4 19.9h6"
+};
+function patron32(p, c2) {
+  switch (p) {
+    case "rayas": return `<path d="M9.5 0v32M16 0v32M22.5 0v32" stroke="${c2}" stroke-width="3.4"/>`;
+    case "aros": return `<path d="M0 12h32M0 18.5h32M0 25h32" stroke="${c2}" stroke-width="3.2"/>`;
+    case "banda": return `<path d="M3 30L29 4" stroke="${c2}" stroke-width="6.5"/>`;
+    case "mitades": return `<rect x="16" width="16" height="32" fill="${c2}"/>`;
+    case "chevron": return `<path d="M3 7.5l13 12 13-12" stroke="${c2}" stroke-width="5" fill="none"/>`;
+    default: return `<path d="${MANGAS}" fill="${c2}"/>`;
+  }
+}
+function prenda(e, t, c1 = e.c1, c2 = e.c2, p = e.p) {
+  if (e.l === "nfl") return `<svg width="${t}" height="${t}" viewBox="0 0 32 32" aria-hidden="true"><path d="${CASCO.s}" fill="${c1}"/><path d="${CASCO.r}" fill="${c2}"/><circle cx="14.2" cy="20.2" r="1.35" fill="${c2}"/><path d="${CASCO.s}" fill="none" stroke="#000" stroke-opacity=".2"/><path d="${CASCO.m}" fill="none" stroke="#6B6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const id = "j" + serie++;
+  return `<svg width="${t}" height="${t}" viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="${id}"><path d="${JERSEY}"/></clipPath></defs><g clip-path="url(#${id})"><rect width="32" height="32" fill="${c1}"/>${patron32(p, c2)}</g><path d="${JERSEY}" fill="none" stroke="rgba(10,0,20,.22)" stroke-width="1"/></svg>`;
+}
+// La tela de la ficha (B) y del banderín (C): el patrón estirado a un rectángulo.
+function tela(e, w, h) {
+  const { c1, c2 } = e; let x = "";
+  if (e.l === "nfl") x = `<rect x="${w / 2 - 6}" width="12" height="${h}" fill="${c2}"/><rect x="${w / 2 - 9}" width="2" height="${h}" fill="${c2}" opacity=".6"/><rect x="${w / 2 + 7}" width="2" height="${h}" fill="${c2}" opacity=".6"/>`;
+  else if (e.p === "rayas") for (let i = 0; i * 14 < w; i++) x += `<rect x="${i * 14 + 7}" width="7" height="${h}" fill="${c2}"/>`;
+  else if (e.p === "aros") for (let i = 0; i * 14 < h; i++) x += `<rect y="${i * 14 + 7}" width="${w}" height="7" fill="${c2}"/>`;
+  else if (e.p === "mitades") x = `<rect x="${w / 2}" width="${w / 2}" height="${h}" fill="${c2}"/>`;
+  else if (e.p === "banda") x = `<path d="M${-10} ${h}L${w} ${-10}" stroke="${c2}" stroke-width="12"/>`;
+  else x = `<rect width="${w}" height="${Math.round(h * .22)}" fill="${c2}"/>`;
+  return `<rect width="${w}" height="${h}" fill="${c1}"/>${x}`;
+}
+// El color de fondo de la burbuja (A): el primario, salvo blanco, que toma el secundario.
+const tinte = e => (lum(e.c1) > .8 ? e.c2 : e.c1) + "38";
+
+const V = {
+  A: {
+    pieza(e, on) { return `<button type="button" class="tA${on ? " on" : ""}" data-id="${e.id}" aria-pressed="${on}" aria-label="${esc(e.n)}, ${LIGAS[e.l]}"><span class="burb" style="--c:${tinte(e)}">${prenda(e, 44)}</span><span class="est">${ESTRELLA}</span><b>${esc(e.n)}</b><i>${LIGAS[e.l]}</i></button>`; },
+    buscar() { return `<button type="button" class="tA buscaA" data-buscar><span class="burb">${LUPA(26)}</span><b>Buscar</b><i>&nbsp;</i></button>`; },
+    mini(e) { return `<span class="tA" style="width:44px"><span class="burb" style="--c:${tinte(e)};width:42px;height:42px">${prenda(e, 28)}</span></span>`; }
+  },
+  B: {
+    pieza(e, on) { const tc = tintaSobre(e.c1, e.c2); return `<button type="button" class="tB${on ? " on" : ""}" data-id="${e.id}" aria-pressed="${on}" aria-label="${esc(e.n)}, ${LIGAS[e.l]}"><span class="tela"><svg width="86" height="68" viewBox="0 0 86 68" aria-hidden="true">${tela(e, 86, 68)}<rect y="24" width="86" height="44" fill="${e.c1}"/></svg><span class="ab" style="color:${tc}">${esc(e.ab)}</span></span><span class="est">${ESTRELLA}</span><span class="pie"><b>${esc(e.n)}</b><i>${LIGAS[e.l]}</i></span></button>`; },
+    buscar() { return `<button type="button" class="tB buscaB" data-buscar><span class="tela">${LUPA(26)}</span><span class="pie"><b>Buscar</b><i>Todas</i></span></button>`; },
+    mini(e) { const tc = tintaSobre(e.c1, e.c2); return `<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="m${serie}"><rect width="40" height="40" rx="11"/></clipPath></defs><g clip-path="url(#m${serie++})">${tela(e, 40, 40)}<rect y="13" width="40" height="27" fill="${e.c1}"/></g><rect x=".5" y=".5" width="39" height="39" rx="10.5" fill="none" stroke="rgba(20,10,40,.12)"/><text x="20" y="33" text-anchor="middle" font-family="Bricolage Grotesque, Arial Black, sans-serif" font-weight="800" font-size="${e.ab.length > 3 ? 11 : 13}" fill="${tc}">${esc(e.ab)}</text></svg>`; }
+  },
+  C: {
+    banderin(e, w, h, letra = true) {
+      const id = "b" + serie++, tc = tintaSobre(e.c1, e.c2), nom = e.n.toUpperCase();
+      const fs = Math.min(12.5, (w - 14) / (nom.length * .62));
+      const forma = `M0 0H${w}V${h * .3}L${w / 2} ${h}L0 ${h * .3}Z`;
+      return `<svg class="band" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><clipPath id="${id}"><path d="${forma}"/></clipPath></defs><g clip-path="url(#${id})">${tela(e, w, h)}<rect width="${w}" height="${h * .12}" fill="${e.c2}"/>${letra ? `<rect y="${h * .2}" width="${w}" height="${fs + 9}" fill="${e.c1}" opacity=".92"/>` : ""}</g><path d="${forma}" fill="none" stroke="rgba(10,0,20,.18)"/>${letra ? `<text x="${w / 2}" y="${h * .2 + fs + 2.5}" text-anchor="middle" font-family="Bricolage Grotesque, Arial Black, sans-serif" font-weight="800" font-size="${fs.toFixed(1)}" letter-spacing=".2" fill="${tc}">${esc(nom)}</text>` : ""}</svg>`;
+    },
+    pieza(e, on) { return `<button type="button" class="tC${on ? " on" : ""}" data-id="${e.id}" aria-pressed="${on}" aria-label="${esc(e.n)}, ${LIGAS[e.l]}"><span class="pinza"></span>${this.banderin(e, 78, 96)}<span class="est">${ESTRELLA}</span><i>${LIGAS[e.l]}</i></button>`; },
+    buscar() { return `<button type="button" class="tC" data-buscar><span class="pinza"></span><svg class="band" width="78" height="96" viewBox="0 0 78 96" aria-hidden="true"><path d="M1 1H77V29L39 95L1 29Z" fill="rgba(20,10,40,.05)" stroke="rgba(20,10,40,.25)" stroke-dasharray="4 3"/><g transform="translate(26 24)"><circle cx="11" cy="11" r="7.5" fill="none" stroke="#5F5C6B" stroke-width="2.4"/><path d="M16.5 16.5L22 22" stroke="#5F5C6B" stroke-width="2.4" stroke-linecap="round"/></g></svg><i>Buscar</i></button>`; },
+    mini(e) { return this.banderin(e, 30, 40, false); }
+  }
+};
+
+// Contexto de En vivo: partidos de ejemplo.
+const PARTIDOS = { escenario: { liga: "Liga MX · Final, vuelta", min: "67'", l: 125, v: 119, gl: 1, gv: 2 }, filas: [{ l: 100, v: 90, h: "19:15" }, { l: 139, v: 130, h: "Sáb 14:00" }, { l: 153, v: 154, h: "Dom 10:30" }] };
+
+function telefono(clave) {
+  const raiz = document.getElementById("tel-" + clave), v = V[clave];
+  let favs = [...INICIAL], liga = "todas", q = "";
+  raiz.innerHTML = `<div class="luces"></div><div class="barra"><span>9:41</span><i></i><span>5G</span></div>
+    <div class="pant"><div class="pt">En vivo</div><div class="seg"><span>Partidos</span><span>Noticias</span></div>
+    <div class="rot">${ESTRELLA.replace('width="14" height="14"', 'width="13" height="13"').replace("<path", '<path fill="#0C0B12"')}<span>Mis equipos</span><em data-cuenta></em></div>
+    <div class="carr${clave === "C" ? " carrC" : ""}" data-carr tabindex="0" aria-label="Equipos"></div>
+    <div data-ctx></div></div>
+    <div class="velo" data-cerrar></div>
+    <div class="hoja" role="dialog" aria-label="Buscar equipo"><div class="asa"></div>
+      <div class="hcab"><label class="campo">${LUPA(18, "#8E8B99")}<input id="q-${clave}" type="search" autocomplete="off" placeholder="Chivas, Barça, Steelers…" aria-label="Buscar equipo"></label><button type="button" class="listo" data-cerrar>Listo</button></div>
+      <div class="chips" role="group" aria-label="Liga"></div><div class="res" data-res></div></div>
+    <div class="aviso" role="status" aria-live="polite"></div>`;
+  const $ = s => raiz.querySelector(s);
+  const carr = $("[data-carr]"), res = $("[data-res]"), aviso = $(".aviso"), input = $("input");
+
+  function pintarCarrusel() {
+    const resto = POPULARES.filter(id => !favs.includes(id));
+    const mios = favs.map(id => v.pieza(POR_ID[id], true)).join("");
+    carr.innerHTML = mios + (favs.length ? '<span class="corte" aria-hidden="true"></span>' : "") + resto.slice(0, 12).map(id => v.pieza(POR_ID[id], false)).join("") + v.buscar();
+    $("[data-cuenta]").textContent = favs.length ? favs.length : "";
+    if (clave === "C") carr.style.setProperty("--ancho", carr.scrollWidth + "px");
+  }
+  function pintarContexto() {
+    const f = id => favs.includes(id), E = PARTIDOS.escenario, l = POR_ID[E.l], vv = POR_ID[E.v];
+    // Los partidos de tus equipos suben en «Por empezar».
+    const filas = [...PARTIDOS.filas].sort((a, b) => (f(b.l) || f(b.v)) - (f(a.l) || f(a.v)));
+    $("[data-ctx]").innerHTML = `<div class="esc"><div class="liga"><span>${E.liga}</span><b>${E.min}</b></div><div class="marc"><div class="eq">${prenda(l, 40)}${esc(l.n)}</div><div class="num">${E.gl} – ${E.gv}</div><div class="eq">${prenda(vv, 40)}${esc(vv.n)}</div></div></div>
+      <div class="rotl">Por empezar</div><div class="lista">${filas.map(p => { const a = POR_ID[p.l], b = POR_ID[p.v], m = f(p.l) || f(p.v); return `<div class="fila"><span class="marca${m ? " on" : ""}">${m ? ESTRELLA.replace("<path", '<path fill="#24330A" stroke="#24330A"') : ""}</span><span class="vs">${prenda(a, 20)}${esc(a.n)} <span style="color:#8E8B99;font-weight:500">vs</span> ${prenda(b, 20)}${esc(b.n)}</span><time>${p.h}</time></div>`; }).join("")}</div>`;
+  }
+  function pintarChips() {
+    const ls = ["todas", ...new Set(EQ.map(e => e.l))];
+    $(".chips").innerHTML = ls.map(k => `<button type="button" data-liga="${k}" aria-pressed="${k === liga}">${k === "todas" ? "Todas" : LIGAS[k]}</button>`).join("");
+  }
+  function pintarResultados() {
+    const nq = norma(q);
+    let lista = EQ.filter(e => liga === "todas" || e.l === liga);
+    let pista = {};
+    if (nq) lista = lista.filter(e => { const campos = [e.n, e.ab, LIGAS[e.l], ...e.al]; const hit = campos.find(c => norma(c).includes(nq)); if (hit && norma(hit) !== norma(e.n) && hit !== LIGAS[e.l]) pista[e.id] = hit; return !!hit; });
+    else lista.sort((a, b) => (POPULARES.indexOf(a.id) + 1 || 99) - (POPULARES.indexOf(b.id) + 1 || 99));
+    res.innerHTML = lista.length ? lista.map(e => { const on = favs.includes(e.id); return `<button type="button" class="rf${on ? " on" : ""}" data-id="${e.id}" aria-pressed="${on}"><span class="mini">${v.mini(e)}</span><span><b>${esc(e.n)}</b><small>${LIGAS[e.l]}${pista[e.id] ? ` · <mark>${esc(pista[e.id])}</mark>` : ""}</small></span><span class="est">${ESTRELLA}</span></button>`; }).join("") : `<div class="vacio">Nada con «${esc(q)}»</div>`;
+  }
+  let reloj;
+  function avisar(t) { aviso.textContent = t; aviso.classList.add("ver"); clearTimeout(reloj); reloj = setTimeout(() => aviso.classList.remove("ver"), 2000); }
+  function alternar(id, nodo) {
+    const e = POR_ID[id];
+    if (favs.includes(id)) favs = favs.filter(x => x !== id);
+    else if (favs.filter(x => POR_ID[x].l === e.l).length >= TOPE) { avisar(`Ya tienes ${TOPE} de ${LIGAS[e.l]}`); nodo.classList.remove("sacude"); void nodo.offsetWidth; nodo.classList.add("sacude"); return; }
+    else favs = [...favs, id];
+    pintarCarrusel(); pintarContexto(); if (raiz.classList.contains("abierta")) pintarResultados();
+  }
+  raiz.addEventListener("click", ev => {
+    const t = ev.target.closest("button,[data-cerrar]"); if (!t) return;
+    if (t.hasAttribute("data-buscar")) { raiz.classList.add("abierta"); q = ""; input.value = ""; pintarChips(); pintarResultados(); setTimeout(() => input.focus({ preventScroll: true }), 380); }
+    else if (t.hasAttribute("data-cerrar")) raiz.classList.remove("abierta");
+    else if (t.dataset.liga) { liga = t.dataset.liga; pintarChips(); pintarResultados(); }
+    else if (t.dataset.id) alternar(+t.dataset.id, t);
+  });
+  input.addEventListener("input", () => { q = input.value; pintarResultados(); });
+  raiz.addEventListener("keydown", ev => { if (ev.key === "Escape") raiz.classList.remove("abierta"); });
+  carr.addEventListener("keydown", ev => { if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") { ev.preventDefault(); carr.scrollBy({ left: ev.key === "ArrowRight" ? 180 : -180, behavior: "smooth" }); } });
+  pintarCarrusel(); pintarContexto();
+  return { poner(lista) { favs = [...lista]; raiz.classList.remove("abierta"); carr.scrollLeft = 0; pintarCarrusel(); pintarContexto(); } };
+}
+
+const tels = ["A", "B", "C"].map(telefono);
+document.querySelectorAll("[data-estado]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-estado]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  tels.forEach(t => t.poner(b.dataset.estado === "con" ? INICIAL : []));
+}));
+
+// Hoy contra curado.
+const MUESTRA = [111, 115, 129, 176, 150, 139, 154, 107];
+document.getElementById("antes").innerHTML = MUESTRA.map(id => { const e = POR_ID[id]; return `<div class="par"><div class="dos"><div>${prenda(e, 46, e.hoy[0], e.hoy[1], "liso")}hoy</div><span class="flecha" aria-hidden="true">→</span><div>${prenda(e, 46)}curado</div></div><b>${esc(e.n)}</b><small>${esc(e.p === "liso" ? "liso" : e.p)} · ${e.c1.toUpperCase()} / ${e.c2.toUpperCase()}</small></div>`; }).join("");
+}
+</script>
+</body>
+</html>
