@@ -19,12 +19,15 @@ const UltimoEnPie = (p: PropsWidgets, env: WidgetEnvironment) => {
   const tenue = oscuro ? "#FFFFFFA6" : C.tinta2;
   const vidas = u ? u.vidas : 0;
   const total = Math.max(5, vidas);
-  // A más de un día, «5 d, 22 h» (estilo relativo del sistema, en el idioma del teléfono); dentro
-  // del último día, el reloj que corre: «7:41:12». Sin esto se leía «142:21:47».
-  const plazo = (cierre: number) =>
-    cierre - ((env as { timestamp?: number }).timestamp ?? p.escrito) > 86_400_000
-      ? { date: new Date(cierre), dateStyle: "relative" as const }
-      : { timerInterval: { lower: new Date(Math.min(p.escrito, cierre)), upper: new Date(cierre) }, countsDown: true };
+  // A más de un día, «5 d 22 h», calculado a la hora de cada entrada de la línea de tiempo (la app
+  // escribe una por hora). Dentro del último día, el reloj que corre: «7:41:12». El estilo
+  // relativo del sistema salía en inglés (la extensión no declara idiomas hasta la 2.1.1) y se cortaba.
+  const plazo = (cierre: number) => {
+    const resta = cierre - ((env as { date?: Date }).date?.getTime() ?? p.escrito);
+    if (resta <= 86_400_000) return { timerInterval: { lower: new Date(Math.min(p.escrito, cierre)), upper: new Date(cierre) }, countsDown: true };
+    const horas = Math.floor(resta / 3_600_000);
+    return { children: `${Math.floor(horas / 24)} d ${horas % 24} h` };
+  };
 
   return (
     <VStack alignment="leading" spacing={0} modifiers={[padding({ all: 2 }), frame({ maxWidth: Infinity, maxHeight: Infinity, alignment: "leading" }),

@@ -17,12 +17,15 @@ const TuJornada = (p: PropsWidgets, env: WidgetEnvironment<ConfigLiga>) => {
   /* espejo:colores */ const C = { magenta: "#EF3093", magentaTinta: "#C81F78", tinta: "#0C0B12", tinta2: "#5F5C6B", tinta3: "#8E8B99", lima: "#D8FF5E", limaTinta: "#24330A" }; /* fin */
   const elegida = env.configuration?.liga;
   const l = (elegida && elegida !== "auto" ? p.ligas.find((x) => x.clave === elegida) : undefined) ?? p.ligas[0];
-  // A más de un día, «5 d, 22 h» (estilo relativo del sistema, en el idioma del teléfono); dentro
-  // del último día, el reloj que corre: «7:41:12». Sin esto se leía «142:21:47».
-  const plazo = (cierre: number) =>
-    cierre - ((env as { timestamp?: number }).timestamp ?? p.escrito) > 86_400_000
-      ? { date: new Date(cierre), dateStyle: "relative" as const }
-      : { timerInterval: { lower: new Date(Math.min(p.escrito, cierre)), upper: new Date(cierre) }, countsDown: true };
+  // A más de un día, «5 d 22 h», calculado a la hora de cada entrada de la línea de tiempo (la app
+  // escribe una por hora). Dentro del último día, el reloj que corre: «7:41:12». El estilo
+  // relativo del sistema salía en inglés (la extensión no declara idiomas hasta la 2.1.1) y se cortaba.
+  const plazo = (cierre: number) => {
+    const resta = cierre - ((env as { date?: Date }).date?.getTime() ?? p.escrito);
+    if (resta <= 86_400_000) return { timerInterval: { lower: new Date(Math.min(p.escrito, cierre)), upper: new Date(cierre) }, countsDown: true };
+    const horas = Math.floor(resta / 3_600_000);
+    return { children: `${Math.floor(horas / 24)} d ${horas % 24} h` };
+  };
   const cifra = (tam: number) => font({ size: tam, weight: "heavy", design: "rounded" });
   const mios = l ? l.mios : 0;
   const pronos = l ? l.pronos : 0;

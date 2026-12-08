@@ -137,9 +137,13 @@ export function escribirWidgets(crudas: PropsWidgets): void {
   const w = widgets;
   const props = sinNulos(crudas);
   const intenta = (donde: string, f: () => void) => { try { f(); } catch (e) { anotar(donde)(e); } };
-  intenta("widget cierra", () => w.cierra.updateSnapshot(props));
-  intenta("widget uep", () => w.uep.updateSnapshot(props));
-  intenta("widget jornada", () => w.jornada.updateSnapshot(props));
+  // Una entrada por hora durante tres días: a más de un día del cierre, la cuenta («2 d 3 h») la
+  // escribe el diseño con la hora de cada entrada; dentro del último día corre el reloj del sistema.
+  const ahora = Date.now();
+  const linea = Array.from({ length: 73 }, (_, i) => ({ date: new Date(ahora + i * 3_600_000), props }));
+  intenta("widget cierra", () => w.cierra.updateTimeline(linea));
+  intenta("widget uep", () => w.uep.updateTimeline(linea));
+  intenta("widget jornada", () => w.jornada.updateTimeline(linea));
   const opciones = opcionesDeLiga(props);
   intenta("opciones", () => { w.cierra.setConfigurationParameterEnum("liga", opciones); w.jornada.setConfigurationParameterEnum("liga", opciones); });
 }
