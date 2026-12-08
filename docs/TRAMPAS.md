@@ -308,4 +308,5 @@ ya evita. Si alguien reescribe el envío, que no las pierda:
 
 - **Vercel instala sin las dependencias de desarrollo** (8 de diciembre de 2026): el `postinstall`
   con `patch-package` en `devDependencies` tumbó el despliegue con «patch-package: command not
-  found». Lo que corre en `postinstall` va en `dependencies`.
+  found», también con el paquete en `dependencies`. El `postinstall` es `scripts/parches.mjs`:
+  se salta si no encuentra patch-package, salvo en EAS (`EAS_BUILD`), donde falla.

@@ -6,7 +6,7 @@
     "packages/*"
   ],
   "scripts": {
-    "postinstall": "patch-package",
+    "postinstall": "node scripts/parches.mjs",
     "movil": "npm run start -w @jaffett23/movil",
     "web": "npm run web -w @jaffett23/movil",
     "sitio": "npm run dev -w @jaffett23/sitio",
