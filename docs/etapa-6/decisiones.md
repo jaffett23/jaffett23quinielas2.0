@@ -590,8 +590,9 @@ presupuesto a media jornada».
 | 2 | ~3.9 | J13 | J11 | 12 % |
 | **3** | **~5.9** | **J9** | **J8** | **1 %** |
 
-Con 1 por punto la meta no se cumple: el máximo es 5 por jornada y hacen falta 50. **Recomiendo
-3 por punto** (el peso de cada reto queda igual: 3 · 6 · 3 · 3, máximo 15 por jornada); está
-puesto así en `packages/reglas/src/fantasy.ts` (`presupuestoPorPunto`) mientras Braulio decide.
+Con 1 por punto la meta no se cumple: el máximo es 5 por jornada y hacen falta 50. **Decidido por
+Braulio el 8 de diciembre de 2026 a las 16:38 de CDMX: cada punto sube 3** (el peso de cada reto
+queda igual: 3 · 6 · 3 · 3, máximo 15 por jornada; `presupuestoPorPunto` en
+`packages/reglas/src/fantasy.ts`).
 Los retos cumplidos por jornada: seis titulares 11.4 de 17, más de 25 6.4, muro o goleada 3.6,
 juego limpio 5.6.

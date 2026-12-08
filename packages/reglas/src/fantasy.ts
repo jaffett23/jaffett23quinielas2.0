@@ -29,7 +29,7 @@ export const FANTASY = {
   precioPiso: 5,
   presupuestoInicial: 150,
   presupuestoTope: 200,
-  /** Presupuesto que sube cada punto de reto (8 dic 2026, 16:36 CDMX: llegar a 200 a media temporada). */
+  /** Presupuesto que sube cada punto de reto (decidido el 8 dic 2026, 16:38 CDMX: llegar a 200 a media temporada). */
   presupuestoPorPunto: 3,
   /** Reto 1: cuántos de tus once deben ser titulares en sus partidos. */
   titularesReto: 6,
