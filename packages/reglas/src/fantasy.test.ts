@@ -179,11 +179,13 @@ test("puntos de la jornada: los once que cuentan, con quien entró de la banca",
 test("los cuatro retos en una jornada perfecta dan 5", () => {
   const r = retosJornada(plantilla(), jornada({ 1: { porteriaEnCero: true }, 10: { puntos: 5 } }));
   // 11 × 2 + 3 + 5 (capitán) = 30 > 25
-  assert.deepEqual(r, { onceTitulares: 1, masDe25: 2, muroOGoleada: 1, juegoLimpio: 1, total: 5 });
+  assert.deepEqual(r, { seisTitulares: 1, masDe25: 2, muroOGoleada: 1, juegoLimpio: 1, total: 5 });
 });
 
-test("once titulares: basta con que uno empiece en la banca de su equipo", () => {
-  assert.equal(retosJornada(plantilla(), jornada({ 8: { titularEnSuPartido: false } })).onceTitulares, 0);
+test("seis titulares: con 6 de los once alcanza, con 5 no", () => {
+  const banca = (ids: number[]) => Object.fromEntries(ids.map((id) => [id, { titularEnSuPartido: false }]));
+  assert.equal(retosJornada(plantilla(), jornada(banca([2, 3, 4, 5, 6]))).seisTitulares, 1);
+  assert.equal(retosJornada(plantilla(), jornada(banca([2, 3, 4, 5, 6, 7]))).seisTitulares, 0);
 });
 
 test("más de 25 es estricto: 25 no alcanza", () => {
@@ -192,9 +194,9 @@ test("más de 25 es estricto: 25 no alcanza", () => {
   assert.equal(retosJornada(plantilla(), jornada({ 9: { puntos: 4 } })).masDe25, 2);
 });
 
-test("muro o goleada: cero del portero que cuenta, o más de tres goles entre los once; vale 1 aunque se cumplan los dos", () => {
-  assert.equal(retosJornada(plantilla(), jornada({ 10: { goles: 2 }, 11: { goles: 1 } })).muroOGoleada, 0);
-  assert.equal(retosJornada(plantilla(), jornada({ 10: { goles: 2 }, 11: { goles: 2 } })).muroOGoleada, 1);
+test("muro o goleada: cero del portero que cuenta, o 3 goles o más entre los once; vale 1 aunque se cumplan los dos", () => {
+  assert.equal(retosJornada(plantilla(), jornada({ 10: { goles: 1 }, 11: { goles: 1 } })).muroOGoleada, 0);
+  assert.equal(retosJornada(plantilla(), jornada({ 10: { goles: 2 }, 11: { goles: 1 } })).muroOGoleada, 1);
   assert.equal(retosJornada(plantilla(), jornada({ 1: { porteriaEnCero: true }, 10: { goles: 4 } })).muroOGoleada, 1);
   // El portero de la banca no cuenta si el titular jugó.
   assert.equal(retosJornada(plantilla(), jornada({ 12: { porteriaEnCero: true } })).muroOGoleada, 0);
@@ -209,9 +211,9 @@ test("juego limpio: una tarjeta en los once lo pierde; en la banca que no entró
 
 /* ── Presupuesto y tabla ────────────────────────────────────────────────── */
 
-test("cada punto de reto sube 1 el presupuesto, sin pasar de 200", () => {
-  assert.equal(presupuestoTras(150, 5), 155);
-  assert.equal(presupuestoTras(198, 5), 200);
+test("cada punto de reto sube 3 el presupuesto, sin pasar de 200", () => {
+  assert.equal(presupuestoTras(150, 5), 165);
+  assert.equal(presupuestoTras(195, 2), 200);
   assert.equal(presupuestoTras(200, 1), 200);
   assert.equal(presupuestoTras(170, -3), 170);
 });

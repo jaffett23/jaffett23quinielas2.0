@@ -5,7 +5,7 @@
  *   · Plantilla de la edición: 11 titulares y 3 en la banca. Un portero, de 3 a 5
  *     defensas, de 2 a 5 medios y de 1 a 3 delanteros. Máximo 3 del mismo equipo.
  *   · Precios fijos toda la edición: el mejor de cada posición vale 23 y nadie baja de 5.
- *   · Presupuesto de 150 que sube 1 por cada punto de reto, hasta 200.
+ *   · Presupuesto de 150 que sube 3 por cada punto de reto, hasta 200.
  *   · 2 cambios por jornada (no se acumulan) y hasta 2 más con Coin.
  *   · Capitán con doble puntaje; si no juega, el vicecapitán.
  *   · Si un titular termina la jornada sin minutos, entra el primero de la banca que
@@ -29,6 +29,12 @@ export const FANTASY = {
   precioPiso: 5,
   presupuestoInicial: 150,
   presupuestoTope: 200,
+  /** Presupuesto que sube cada punto de reto (8 dic 2026, 16:36 CDMX: llegar a 200 a media temporada). */
+  presupuestoPorPunto: 3,
+  /** Reto 1: cuántos de tus once deben ser titulares en sus partidos. */
+  titularesReto: 6,
+  /** Reto 3: goles de tus once que hacen la goleada. */
+  golesGoleada: 3,
   cambiosGratis: 2,
   cambiosCoin: 2,
 } as const;
@@ -210,14 +216,15 @@ export function puntosJornada(p: Plantilla, jugado: Map<number, Jugado>): number
 
 /* ── Los retos que suben el presupuesto ─────────────────────────────────── */
 
-export type RetosJornada = { onceTitulares: 0 | 1; masDe25: 0 | 2; muroOGoleada: 0 | 1; juegoLimpio: 0 | 1; total: number };
+export type RetosJornada = { seisTitulares: 0 | 1; masDe25: 0 | 2; muroOGoleada: 0 | 1; juegoLimpio: 0 | 1; total: number };
 
 /**
- * Los cuatro retos de Braulio (8 dic 2026, 16:21 CDMX), medidos al cerrar la jornada:
- *   1. Once titulares: los 11 titulares de tu plantilla fueron titulares en sus partidos.
+ * Los cuatro retos de Braulio (8 dic 2026, 16:21 CDMX; ajustados a las 16:36), medidos al cerrar
+ * la jornada:
+ *   1. Seis titulares: al menos 6 de los 11 titulares de tu plantilla fueron titulares en sus partidos.
  *   2. Más de 25: más de 25 puntos en la jornada (capitán incluido).
  *   3. Muro o goleada: tu portero (el que cuenta) dejó su portería en cero, o tus once
- *      marcaron más de tres goles entre todos. Una sola vez.
+ *      marcaron 3 goles o más entre todos. Una sola vez.
  *   4. Juego limpio: ninguno de tus once vio tarjeta.
  * La banca no cuenta, salvo quien entró por un titular sin minutos.
  */
@@ -225,18 +232,18 @@ export function retosJornada(p: Plantilla, jugado: Map<number, Jugado>): RetosJo
   const { once } = onceFinal(p, jugado);
   const de = (ids: number[]) => ids.map((id) => jugado.get(id)).filter((x): x is Jugado => !!x);
   const titulares = de(p.titulares), cuentan = de(once);
-  const onceTitulares = titulares.length === FANTASY.titulares && titulares.every((j) => j.titularEnSuPartido) ? 1 : 0;
+  const seisTitulares = titulares.filter((j) => j.titularEnSuPartido).length >= FANTASY.titularesReto ? 1 : 0;
   const masDe25 = puntosJornada(p, jugado) > 25 ? 2 : 0;
   const portero = cuentan.find((j) => j.posicion === "POR");
   const goles = cuentan.reduce((s, j) => s + j.goles, 0);
-  const muroOGoleada = (portero?.porteriaEnCero ?? false) || goles > 3 ? 1 : 0;
+  const muroOGoleada = (portero?.porteriaEnCero ?? false) || goles >= FANTASY.golesGoleada ? 1 : 0;
   const juegoLimpio = cuentan.length === FANTASY.titulares && cuentan.every((j) => j.tarjetas === 0) ? 1 : 0;
-  return { onceTitulares, masDe25, muroOGoleada, juegoLimpio, total: onceTitulares + masDe25 + muroOGoleada + juegoLimpio };
+  return { seisTitulares, masDe25, muroOGoleada, juegoLimpio, total: seisTitulares + masDe25 + muroOGoleada + juegoLimpio };
 }
 
-/** Cada punto de reto sube 1 el presupuesto, al momento, hasta 200 (16:31 CDMX). */
+/** Cada punto de reto sube el presupuesto, al momento, hasta 200 (16:31 CDMX; 3 por punto desde las 16:36). */
 export const presupuestoTras = (actual: number, puntosDeReto: number) =>
-  Math.min(FANTASY.presupuestoTope, actual + Math.max(0, puntosDeReto));
+  Math.min(FANTASY.presupuestoTope, actual + FANTASY.presupuestoPorPunto * Math.max(0, puntosDeReto));
 
 /* ── La tabla ────────────────────────────────────────────────────────────── */
 
