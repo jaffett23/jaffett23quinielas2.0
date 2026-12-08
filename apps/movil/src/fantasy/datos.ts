@@ -1,0 +1,111 @@
+/**
+ * Lo que lee y escribe Fantasy (migración 055). Postgres decide todo: precios, presupuesto,
+ * cierres por jugador, cambios y su cobro en Coin. La app enseña y pregunta.
+ */
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { Posicion } from "@jaffett23/reglas";
+import { supabase } from "@/datos";
+
+export type EquipoFantasy = { id: number; abrev: string; c1: string | null; c2: string | null; patron: string | null };
+export type JugadorMercado = {
+  id: number; nombre: string; posicion: Posicion; dorsal: number | null; precio: number;
+  equipo: EquipoFantasy; puntos: number; cerrado: boolean;
+};
+export type RetosFantasy = { seis_titulares: number; mas_de_25: number; muro_o_goleada: number; juego_limpio: number; total: number };
+export type MiFantasy = {
+  activo: boolean;
+  jornada: { id: number; numero: number; nombre: string; abierta: boolean } | null;
+  presupuesto: number; presupuesto_tope: number; cambio_coin: number;
+  cambios: { primera: boolean; hechos: number; pagados: number; gratis: number; coin: number; antes: number[] | null };
+  plantilla: { titulares: number[]; banca: number[]; capitan: number; vice: number; cerrados: number[] } | null;
+  vivo: { puntos: number; once: number[]; entraron: { sale: number; entra: number }[]; capitan_dobla: number | null; retos: RetosFantasy; cerrada: boolean } | null;
+  total: number;
+};
+export type FilaTablaFantasy = { usuario_id: string; usuario: string; puntos: number; lugar: number; blobatar?: { semilla: number | null; equipados: { puestos?: string[] } | null } };
+export type TablaFantasy = { total: number; podio: FilaTablaFantasy[]; yo: { puntos: number; lugar: number } | null; cerca: FilaTablaFantasy[] };
+export type PartidoJornada = { id: number; inicia_en: string; estatus: string; minuto: string | null; local_id: number; visitante_id: number };
+export type CifraVivo = { jugador_id: number; partido_id: number; puntos: number; minutos: number };
+export type Ambito = "pais" | "amigos";
+
+const llamar = async <R,>(fn: string, args?: Record<string, unknown>): Promise<R> => {
+  const { data, error } = await supabase.rpc(fn, args);
+  if (error) throw error;
+  return data as R;
+};
+
+/** La edición vigente de la liga (Liga MX: un torneo por temporada). */
+export function useTemporada(liga: string) {
+  return useQuery({
+    queryKey: ["fantasy", liga, "temporada"], staleTime: 30 * 60_000,
+    queryFn: async () => {
+      const { data, error } = await supabase.from("temporadas").select("id, nombre, ligas!inner(clave, nombre)").eq("ligas.clave", liga).eq("vigente", true).maybeSingle();
+      if (error) throw error;
+      if (!data) return null;
+      const l = data.ligas as unknown as { nombre: string };
+      return { id: data.id as number, nombre: data.nombre as string, liga: l.nombre };
+    },
+  });
+}
+
+export function useMiFantasy(temporada: number | undefined) {
+  return useQuery({
+    queryKey: ["fantasy", temporada, "mia"], enabled: !!temporada,
+    // Con la jornada en juego, cada 30 s (la ingesta recalcula cada 5 min; los cierres son al minuto).
+    refetchInterval: (q) => { const d = q.state.data as MiFantasy | undefined; return d?.vivo && !d.vivo.cerrada ? 30_000 : 60_000; },
+    queryFn: () => llamar<MiFantasy>("fantasy_mia", { p_temporada: temporada }),
+  });
+}
+
+/** El mercado cambia poco (precios fijos toda la edición): solo los cierres. */
+export function useMercado(temporada: number | undefined) {
+  return useQuery({
+    queryKey: ["fantasy", temporada, "mercado"], enabled: !!temporada, staleTime: 60_000,
+    queryFn: () => llamar<JugadorMercado[]>("fantasy_mercado", { p_temporada: temporada }),
+  });
+}
+
+export function useTablaFantasy(temporada: number | undefined, ambito: Ambito, jornada: number | null, activa: boolean) {
+  return useQuery({
+    queryKey: ["fantasy", temporada, "tabla", ambito, jornada], enabled: !!temporada && activa, refetchInterval: 60_000,
+    queryFn: () => llamar<TablaFantasy>("fantasy_tabla", { p_temporada: temporada, p_ambito: ambito, p_jornada: jornada }),
+  });
+}
+
+/** Los partidos de la jornada y las cifras de tus catorce en ellos (lectura pública, 055). */
+export function useJornadaVivo(jornada: number | undefined, mios: number[]) {
+  const clave = mios.slice().sort((a, b) => a - b).join(",");
+  return useQuery({
+    queryKey: ["fantasy", "jornada", jornada, clave], enabled: !!jornada,
+    refetchInterval: (q) => ((q.state.data as { partidos: PartidoJornada[] } | undefined)?.partidos.some((p) => p.estatus === "en_curso") ? 30_000 : 120_000),
+    queryFn: async () => {
+      const { data: partidos, error } = await supabase.from("partidos").select("id, inicia_en, estatus, minuto, local_id, visitante_id").eq("jornada_id", jornada!);
+      if (error) throw error;
+      const ids = (partidos ?? []).filter((p) => p.estatus === "en_curso" || p.estatus === "final").map((p) => p.id as number);
+      let cifras: CifraVivo[] = [];
+      if (ids.length && mios.length) {
+        const r = await supabase.from("fantasy_cifras").select("jugador_id, partido_id, puntos, minutos").in("partido_id", ids).in("jugador_id", mios);
+        if (r.error) throw r.error;
+        cifras = (r.data ?? []) as CifraVivo[];
+      }
+      return { partidos: (partidos ?? []) as PartidoJornada[], cifras };
+    },
+  });
+}
+
+export type Guardado = { titulares: number[]; banca: number[]; capitan: number; vice: number; precioCambio: number | null };
+
+export function useGuardarPlantilla(temporada: number | undefined) {
+  const consultas = useQueryClient();
+  return useMutation({
+    mutationFn: (g: Guardado) => llamar<MiFantasy>("fantasy_guardar", {
+      p_temporada: temporada, p_titulares: g.titulares, p_banca: g.banca, p_capitan: g.capitan, p_vice: g.vice, p_precio_cambio: g.precioCambio,
+    }),
+    onSuccess: (mia) => { consultas.setQueryData(["fantasy", temporada, "mia"], mia); },
+    onSettled: () => {
+      for (const k of [["fantasy", temporada], ["coin"]]) void consultas.invalidateQueries({ queryKey: k });
+    },
+  });
+}
+
+/** El código que levantó Postgres (presupuesto, jugador_cerrado…), para traducirlo. */
+export const codigoFantasy = (err: unknown) => String((err as { message?: string })?.message ?? "");

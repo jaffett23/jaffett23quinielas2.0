@@ -339,6 +339,26 @@ export const es = {
       corazon_tope: "Ya tienes los dos de esta temporada.", ya_lo_tienes: "Ya la tienes.",
     } as Record<string, string>,
   },
+  fantasy: {
+    miPlantilla: "Mi plantilla", cierraConCada: "cierra con cada partido", de: "de", plantilla: "Plantilla", tabla: "Tabla",
+    pais: "País", amigos: "Amigos", edicion: "Edición", banca: "Banca", tu: "tú", pts: "pts",
+    jugando: "jugando", porJugar: "por jugar", sale: "Sale", hasta: "hasta", buscar: "Buscar",
+    cambiar: "Cambiar", guardar: "Guardar", deshacer: "Deshacer", capitan: "Capitán", vice: "Vice",
+    letraCapitan: "C", letraVice: "V", cerrado: "Su partido ya empezó", lleno: "Ya tienes 3 de su equipo", noAlcanza: "No te alcanza",
+    cambios: "Cambios", gratis: "gratis", conCoin: "con Coin",
+    pos: { POR: "Portero", DEF: "Defensa", MED: "Medio", DEL: "Delantero" } as Record<string, string>,
+    elegir: { POR: "Elegir portero", DEF: "Elegir defensa", MED: "Elegir medio", DEL: "Elegir delantero" } as Record<string, string>,
+    sinJornada: "Sin jornada por jugar.", sinMercado: "Los precios llegan antes de la jornada 1.", sinTabla: "La tabla arranca con la primera jornada.",
+    err: {
+      tamano: "Faltan lugares por llenar.", repetido: "Hay un jugador repetido.", desconocido: "Un jugador ya no está en el mercado.",
+      formacion: "Esa formación no vale.", porteros: "Dos porteros como mucho.", por_equipo: "Tres del mismo equipo como mucho.",
+      capitan: "Elige capitán.", vice: "Elige vicecapitán.", presupuesto: "Te pasas del presupuesto.",
+      jugador_cerrado: "Ese jugador ya cerró.", gafete_cerrado: "El gafete ya no se mueve: su partido empezó.",
+      sin_cambios: "Ya usaste los cuatro cambios de la jornada.", coin_apagado: "Solo dos cambios por jornada.",
+      precio_cambio: "El precio cambió. Revísalo y vuelve a tocar.", coin_con_deuda: "Tienes Coin pendiente por un reembolso.",
+      saldo_insuficiente: "No te alcanza el Coin.", sin_jornada: "La jornada ya terminó.", fantasy_apagado: "Fantasy está cerrado.",
+    } as Record<string, string>,
+  },
   fuera: {
     widget: {
       cierraEn: "Cierra en", cierra: "Cierra", faltan: "Te faltan {n} de {m}", tuJornada: "Tu jornada", pts: "pts",

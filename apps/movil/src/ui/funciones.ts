@@ -6,7 +6,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/datos";
 
-export type Funcion = "ultimo_en_pie" | "coin";
+export type Funcion = "ultimo_en_pie" | "coin" | "fantasy";
 
 export function useFuncion(clave: Funcion) {
   const q = useQuery({

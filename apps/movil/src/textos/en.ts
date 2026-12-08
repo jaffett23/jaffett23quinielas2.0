@@ -340,6 +340,26 @@ export const en: Textos = {
       corazon_tope: "You already have both for this season.", ya_lo_tienes: "You already have it.",
     } as Record<string, string>,
   },
+  fantasy: {
+    miPlantilla: "My squad", cierraConCada: "locks with each match", de: "of", plantilla: "Squad", tabla: "Table",
+    pais: "Country", amigos: "Friends", edicion: "Season", banca: "Bench", tu: "you", pts: "pts",
+    jugando: "playing", porJugar: "to play", sale: "Out", hasta: "up to", buscar: "Search",
+    cambiar: "Change", guardar: "Save", deshacer: "Undo", capitan: "Captain", vice: "Vice",
+    letraCapitan: "C", letraVice: "V", cerrado: "Their match has started", lleno: "You already have 3 from their team", noAlcanza: "Over budget",
+    cambios: "Changes", gratis: "free", conCoin: "with Coin",
+    pos: { POR: "Goalkeeper", DEF: "Defender", MED: "Midfielder", DEL: "Forward" } as Record<string, string>,
+    elegir: { POR: "Pick a goalkeeper", DEF: "Pick a defender", MED: "Pick a midfielder", DEL: "Pick a forward" } as Record<string, string>,
+    sinJornada: "No matchday to play.", sinMercado: "Prices arrive before matchday 1.", sinTabla: "The table starts with the first matchday.",
+    err: {
+      tamano: "Some spots are still empty.", repetido: "A player is repeated.", desconocido: "A player is no longer in the market.",
+      formacion: "That formation isn't allowed.", porteros: "Two goalkeepers at most.", por_equipo: "Three from the same team at most.",
+      capitan: "Pick a captain.", vice: "Pick a vice-captain.", presupuesto: "Over your budget.",
+      jugador_cerrado: "That player is already locked.", gafete_cerrado: "The armband can't move: their match started.",
+      sin_cambios: "You've used this matchday's four changes.", coin_apagado: "Two changes per matchday.",
+      precio_cambio: "The price changed. Check it and tap again.", coin_con_deuda: "You have Coin pending from a refund.",
+      saldo_insuficiente: "Not enough Coin.", sin_jornada: "The matchday is over.", fantasy_apagado: "Fantasy is closed.",
+    } as Record<string, string>,
+  },
   fuera: {
     widget: {
       cierraEn: "Closes in", cierra: "Closes", faltan: "{n} of {m} left", tuJornada: "Your round", pts: "pts",

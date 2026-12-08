@@ -72,6 +72,7 @@ export function FilaUltimoEnPie({ liga, alTocar }: { liga: LigaHome; alTocar: ()
 
 const e = StyleSheet.create({
   fila: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 10, paddingLeft: 10, paddingRight: 14, borderRadius: 20 },
+  filaFantasy: { paddingVertical: 14, paddingLeft: 14 },
   apagada: { opacity: 0.55 },
   medio: { flex: 1, minWidth: 0 },
   nombre: { fontFamily: fuente.titulo, fontSize: 16, color: color.tinta, letterSpacing: -0.2 },
@@ -87,3 +88,21 @@ const e = StyleSheet.create({
   elegido: { flexDirection: "row", alignItems: "center", gap: 6, paddingVertical: 4, paddingLeft: 5, paddingRight: 10, borderRadius: radio.pildora, backgroundColor: "rgba(255,255,255,0.85)", borderWidth: 1, borderColor: color.linea },
   elegidoTexto: { fontFamily: fuente.textoNegro, fontSize: 12.5, color: color.tinta },
 });
+
+/** Fantasy en Home: la liga, la edición y la jornada, con tus puntos de la edición. */
+export function FilaFantasy({ liga, edicion, jornada, puntos, alTocar }: { liga: string; edicion: string | null; jornada: string | null; puntos: number; alTocar: () => void }) {
+  return (
+    <Pressable onPress={alTocar} accessibilityRole="button" testID="fantasy-liga-mx">
+      <Vidrio style={[e.fila, e.filaFantasy]}>
+        <View style={e.medio}>
+          <Text style={e.nombre} numberOfLines={1}>{liga}</Text>
+          <Text style={e.detalle} numberOfLines={1}>{[edicion, jornada ?? t.home.sinJornada].filter(Boolean).join(" · ")}</Text>
+        </View>
+        <View style={e.derecha}>
+          <Text style={e.puntos}>{puntos}</Text>
+          <Text style={e.puesto}>{t.home.pts}</Text>
+        </View>
+      </Vidrio>
+    </Pressable>
+  );
+}

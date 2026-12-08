@@ -680,3 +680,40 @@ con las cinco lecturas de arriba aceptadas: cierre por jugador, pospuesto = sin 
 pagados (se pagan una vez por jornada, no se devuelven al deshacerlos y no se cobran otra vez al
 rehacerlos; con un reembolso de la tienda el cambio se queda y la Coin faltante es deuda),
 plantilla ajena solo con los que ya cerraron, y solo jornadas regulares.
+
+### Paso 4 · ingesta y pantallas (8 de diciembre de 2026, sin validar)
+
+**Ingesta** (`packages/ingesta/src/fantasy.ts`, main c399b7b): cada partido de la Liga MX guarda las cifras de
+cada jugador (`fantasy_guardar_cifras`) y recalcula la jornada (`fantasy_calcular_vivo`). Los goles recibidos en la
+cancha salen de los eventos (el proveedor no los da): 323 de 323 porteros de partido completo del Apertura cuadran
+con el marcador final. `--fantasy-historia 6` cargó el Apertura: 559 jugadores, 6,866 cifras; 35 jugadores
+cambiaron a la posición que más jugaron. `--fantasy-precios 6 <clausura> --aplicar` pone los precios cuando exista
+la temporada del Clausura (prueba en seco: 4 jugadores en 23, uno por posición; 109 en 5).
+
+**Pantallas** (`apps/movil/src/fantasy/`, `app/(app)/fantasy/[clave].tsx`), como se eligieron en el artefacto 50:
+
+- Una sola pantalla con Plantilla y Tabla. La cancha es la misma para armar y en vivo: antes de que cierre, cada
+  jugador enseña su precio; cerrado, candado y sus puntos en lima (el capitán, ya doble); terminado, además oscuro;
+  el que aún no juega, su hora (o su día). Cada jugador cierra con su partido: los demás se siguen moviendo.
+- Tocar un jugador lo elige y abre un panel abajo: C, V y Cambiar. Con uno elegido, los de la otra fila con los que
+  puede intercambiarse (titular ↔ banca, si la formación aguanta) se marcan en lima; tocar uno los cambia.
+- El mercado es una hoja con buscador, de la posición que se cambia, lo elegible primero. **«Hasta» guarda 5 por
+  cada lugar vacío que quede**: al armar desde cero no te puedes quedar sin cómo completar (la prueba lo encontró:
+  sin esa reserva, a la novena elección ya no alcanzaba para nadie).
+- La primera plantilla arranca en 4-4-2 con portero, defensa y medio en la banca; con los once llenos, capitán y
+  vice van a los dos más caros (se ven y se cambian con un toque).
+- Guardar es magenta; si el cambio se paga, dorado con el total en Coin («Guardar · 5») y la app manda el precio que
+  enseñó (`p_precio_cambio`): si la base cobra otra cosa, no cobra.
+- Tabla C: País y Amigos, de la edición o de la jornada; podio con Blobatar (los empates comparten lugar), tu lugar
+  en grande con tus puntos, y los que tienes cerca. Grupos espera a que existan grupos de Fantasy. El histograma y
+  la flecha de lugares del artefacto necesitan datos que `fantasy_tabla` aún no da: quedan para una migración nueva.
+- Inicio: la pestaña Fantasy se enciende con `funciones_activas.fantasy` y lleva a la Liga MX.
+
+**Probado en el navegador a 390 px** (jugadores y precios reales del Apertura, respuestas de la base simuladas):
+armar los 14 desde cero y guardar; intercambio titular ↔ banca; tres cambios con el tercero pagado («Guardar · 5»,
+la llamada lleva `p_precio_cambio: 5`); cancha en vivo con terminados, en juego y por jugar; tocar un cerrado;
+tabla País y Amigos; Inicio. **No probado:** contra la base real (Fantasy apagado y sin precios del Clausura) ni en
+el teléfono.
+
+**Live Activity de Fantasy:** es una pieza visual nueva (la tarjeta y la Isla), así que va primero como artefacto de
+tres variantes antes de tocar `elegirTurno` y la ruta `/api/cron/vivo`.

@@ -1,0 +1,343 @@
+/**
+ * JAFFETT23 · Fantasy por dentro (artefacto 50, elegido el 8 dic 2026)
+ * ---------------------------------------------------------------------------
+ * Plantilla: la cancha (Armar A). Antes de la jornada enseña precios y el presupuesto; con la
+ * jornada en juego se vuelve la cancha viva (En vivo A): puntos en píldora lima, candado en el
+ * que ya cerró y oscuro el que ya terminó. Los que no han jugado se siguen moviendo: cada
+ * jugador cierra con su partido.
+ * Tabla: tu lugar con los tres primeros (Tabla C), de la edición o de la jornada.
+ * Todo lo valida Postgres (fantasy_guardar); aquí solo se adelanta para no hacer esperar.
+ */
+import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
+import { useMemo, useState } from "react";
+import { ActivityIndicator, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import * as Haptics from "expo-haptics";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import Svg, { Path } from "react-native-svg";
+import { FANTASY, validarPlantilla, type JugadorPlantilla } from "@jaffett23/reglas";
+import { aPlantilla, costo, desdeGuardada, gafetesPorOmision, ids, intercambiar, mismo, poner, porEquipo, vacio, type Borrador, type Lugar } from "@/fantasy/borrador";
+import { Cancha, type Vista } from "@/fantasy/Cancha";
+import { codigoFantasy, useGuardarPlantilla, useJornadaVivo, useMercado, useMiFantasy, useTablaFantasy, useTemporada, type Ambito, type JugadorMercado } from "@/fantasy/datos";
+import { Mercado } from "@/fantasy/Mercado";
+import { Presupuesto } from "@/fantasy/Presupuesto";
+import { Tabla } from "@/fantasy/Tabla";
+import { textoDiaCorto, textoHora, llaveDia } from "@/liga/fechas";
+import { color, fuente, radio } from "@/tema";
+import { t } from "@/textos";
+import { Boton } from "@/ui/Boton";
+import { Coin } from "@/ui/Coin";
+import { useFuncion } from "@/ui/funciones";
+import { Luces } from "@/ui/Luces";
+import { Prenda } from "@/ui/Prenda";
+import { useAhora } from "@/ui/reloj";
+import { Segmento } from "@/ui/Segmento";
+import { Vidrio } from "@/ui/Vidrio";
+import { useJalar } from "@/ui/recarga";
+
+type Pestana = "plantilla" | "tabla";
+const SIN: Vista = { estado: "libre", puntos: null, hora: null };
+const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
+
+export default function Fantasy() {
+  const { clave } = useLocalSearchParams<{ clave: string }>();
+  // Cerrado para todos (funciones_activas, 055): un enlace viejo no abre la pantalla.
+  const { activa, cargando } = useFuncion("fantasy");
+  if (cargando) return null;
+  if (!activa) return <Redirect href="/" />;
+  return <Pantalla key={clave} clave={clave} />;
+}
+
+function Pantalla({ clave }: { clave: string }) {
+  const router = useRouter();
+  const margen = useSafeAreaInsets();
+  const ahora = useAhora();
+  const [pestana, setPestana] = useState<Pestana>("plantilla");
+  const [ambito, setAmbito] = useState<Ambito>("pais");
+  const [deJornada, setDeJornada] = useState(false);
+  const [borrador, setBorrador] = useState<Borrador | null>(null);
+  const [elegido, setElegido] = useState<Lugar | null>(null);
+  const [mercadoAbierto, setMercadoAbierto] = useState(false);
+  const [aviso, setAviso] = useState<string | null>(null);
+  const coinActiva = useFuncion("coin").activa;
+
+  const temporada = useTemporada(clave);
+  const tid = temporada.data?.id;
+  const mia = useMiFantasy(tid);
+  const mercado = useMercado(tid);
+  const guardar = useGuardarPlantilla(tid);
+  const d = mia.data;
+  const tabla = useTablaFantasy(tid, ambito, deJornada ? d?.jornada?.id ?? null : null, pestana === "tabla");
+
+  const jugadores = useMemo(() => new Map((mercado.data ?? []).map((j) => [j.id, j])), [mercado.data]);
+  const reglas = useMemo(() => new Map<number, JugadorPlantilla>((mercado.data ?? []).map((j) => [j.id, { id: j.id, posicion: j.posicion, equipo: j.equipo.id, precio: j.precio }])), [mercado.data]);
+  const guardada = useMemo(() => (d?.plantilla && reglas.size ? desdeGuardada(d.plantilla, reglas) : null), [d?.plantilla, reglas]);
+  const b = borrador ?? guardada ?? vacio();
+  const sucio = borrador != null && (!guardada || !mismo(borrador, guardada));
+  const mios = ids(b);
+  const jornada = useJornadaVivo(d?.jornada?.id, mios);
+
+  // Cerrado: lo dice la base (plantilla guardada y mercado); el reloj adelanta el candado al minuto.
+  const cerrados = useMemo(() => {
+    const s = new Set<number>(d?.plantilla?.cerrados ?? []);
+    for (const j of mercado.data ?? []) if (j.cerrado) s.add(j.id);
+    return s;
+  }, [d?.plantilla?.cerrados, mercado.data]);
+  const partidoDe = (id: number) => {
+    const eq = jugadores.get(id)?.equipo.id;
+    return eq == null ? undefined : jornada.data?.partidos.find((p) => p.local_id === eq || p.visitante_id === eq);
+  };
+  const empezo = (id: number) => {
+    const p = partidoDe(id);
+    return cerrados.has(id) || (!!p && (p.estatus === "en_curso" || p.estatus === "final" || (p.estatus === "programado" && new Date(p.inicia_en).getTime() <= ahora)));
+  };
+  const enVivo = !!jornada.data?.partidos.some((p) => p.estatus === "en_curso" || p.estatus === "final");
+  const hoy = llaveDia(new Date(ahora).toISOString());
+
+  const vista = (id: number | null): Vista => {
+    if (id == null) return SIN;
+    const p = partidoDe(id);
+    const hora = p && p.estatus === "programado" ? (llaveDia(p.inicia_en) === hoy ? textoHora(p.inicia_en) : textoDiaCorto(p.inicia_en)) : null;
+    if (!empezo(id)) return { estado: "libre", puntos: null, hora };
+    const c = jornada.data?.cifras.filter((x) => x.jugador_id === id) ?? [];
+    const base = c.reduce((s, x) => s + x.puntos, 0);
+    const doble = d?.vivo?.capitan_dobla === id ? 2 : 1;
+    return { estado: p?.estatus === "final" || !p ? "termino" : "jugando", puntos: base * doble, hora: null };
+  };
+
+  const abierta = !!d?.jornada?.abierta;
+  const antes = d?.cambios.antes ? new Set(d.cambios.antes) : null;
+  const hechos = antes ? mios.filter((x) => !antes.has(x)).length : 0;
+  const extra = Math.max(0, hechos - FANTASY.cambiosGratis);
+  const pagar = Math.max(0, extra - (d?.cambios.pagados ?? 0));
+  const gastado = costo(b, reglas);
+  const presupuesto = d?.presupuesto ?? FANTASY.presupuestoInicial;
+  const delEquipo = useMemo(() => porEquipo(b, reglas), [b, reglas]);
+
+  const editar = (n: Borrador) => { setAviso(null); setBorrador(gafetesPorOmision(n, reglas)); };
+  const toque = () => { if (Platform.OS !== "web") void Haptics.selectionAsync(); };
+
+  // Los lugares a los que puede ir el elegido: de la banca a la cancha o al revés, si la formación aguanta.
+  const destinos = useMemo(() => {
+    const s = new Set<string>();
+    const h = elegido ? b[elegido.lado][elegido.i] : undefined;
+    if (!elegido || !h?.id) return s;
+    const otro = elegido.lado === "titulares" ? "banca" : "titulares";
+    b[otro].forEach((x, i) => {
+      if (!x.id || empezo(x.id)) return;
+      const ti = elegido.lado === "titulares" ? elegido.i : i, si = elegido.lado === "titulares" ? i : elegido.i;
+      if (intercambiar(b, ti, si, reglas)) s.add(`${otro}:${i}`);
+    });
+    return s;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [elegido, b, reglas, cerrados, jornada.data]);
+
+  const alPulsar = (l: Lugar) => {
+    if (!abierta) return;
+    const h = b[l.lado][l.i]!;
+    if (h.id != null && empezo(h.id)) { setElegido(null); setAviso(t.fantasy.cerrado); return; }
+    setAviso(null);
+    toque();
+    if (elegido && elegido.lado === l.lado && elegido.i === l.i) { setElegido(null); return; }
+    if (elegido && elegido.lado !== l.lado && destinos.has(`${l.lado}:${l.i}`)) {
+      const ti = l.lado === "titulares" ? l.i : elegido.i, si = l.lado === "banca" ? l.i : elegido.i;
+      const n = intercambiar(b, ti, si, reglas);
+      if (n) { editar(n); setElegido(null); return; }
+    }
+    setElegido(l);
+    if (h.id == null) setMercadoAbierto(true);
+  };
+
+  const sel = elegido ? b[elegido.lado][elegido.i] : undefined;
+  const sale = sel?.id != null ? jugadores.get(sel.id) : undefined;
+  // Se guarda lo mínimo para llenar los lugares vacíos que quedan (5 cada uno): así nunca te quedas sin cómo completar.
+  const vacios = b.titulares.concat(b.banca).filter((h) => h.id == null).length - (sel && sel.id == null ? 1 : 0);
+  const hasta = presupuesto - gastado + (sale?.precio ?? 0) - vacios * FANTASY.precioPiso;
+  const gafeteFijo = (b.capitan != null && empezo(b.capitan)) || (b.vice != null && empezo(b.vice));
+
+  const alElegirDelMercado = (j: JugadorMercado) => {
+    if (!elegido) return;
+    const n = poner(b, elegido, j.id, j.posicion);
+    if (antes) {
+      const nuevos = ids(n).filter((x) => !antes.has(x)).length;
+      const ex = Math.max(0, nuevos - FANTASY.cambiosGratis);
+      if (ex > FANTASY.cambiosCoin) { setMercadoAbierto(false); setAviso(t.fantasy.err.sin_cambios!); return; }
+      if (ex > (d?.cambios.pagados ?? 0) && !coinActiva) { setMercadoAbierto(false); setAviso(t.fantasy.err.coin_apagado!); return; }
+    }
+    editar(n);
+    setMercadoAbierto(false);
+    setElegido(null);
+  };
+
+  const ponerGafete = (cual: "capitan" | "vice") => {
+    if (!sel?.id) return;
+    const id = sel.id;
+    const n = { ...b };
+    if (cual === "capitan") { if (n.vice === id) n.vice = n.capitan; n.capitan = id; } else { if (n.capitan === id) n.capitan = n.vice; n.vice = id; }
+    editar(n);
+  };
+
+  const alGuardar = () => {
+    const p = aPlantilla(b);
+    const errores = p ? validarPlantilla(p, reglas, presupuesto) : [b.titulares.concat(b.banca).some((h) => h.id == null) ? "tamano" : "capitan"];
+    if (errores.length) { setAviso(t.fantasy.err[errores[0]!] ?? t.aviso.algoFallo); return; }
+    guardar.mutate({ ...p!, precioCambio: pagar > 0 ? d!.cambio_coin : null }, {
+      onSuccess: () => { setBorrador(null); setElegido(null); setAviso(null); },
+      onError: (err) => {
+        const c = Object.keys(t.fantasy.err).find((k) => codigoFantasy(err).includes(k));
+        setAviso(c ? t.fantasy.err[c]! : t.aviso.algoFallo);
+      },
+    });
+  };
+
+  const jalar = useJalar(async () => { await Promise.all([mia.refetch(), mercado.refetch(), jornada.refetch(), pestana === "tabla" ? tabla.refetch() : null]); });
+
+  const cargandoTodo = temporada.isPending || (!!tid && (mia.isPending || mercado.isPending));
+  if (cargandoTodo) return <View style={e.pantalla}><Luces /><ActivityIndicator color={color.magenta} style={{ marginTop: margen.top + 80 }} /></View>;
+
+  const once = d?.vivo?.once ?? b.titulares.map((h) => h.id).filter((x): x is number => x != null);
+  const jugando = once.filter((x) => partidoDe(x)?.estatus === "en_curso").length;
+  const porJugar = once.filter((x) => !empezo(x)).length;
+  const panel = pestana === "plantilla" && abierta && (!!sel?.id || sucio);
+
+  const equis = (
+    <Pressable onPress={() => router.navigate("/")} hitSlop={12} style={e.equis} accessibilityRole="button" accessibilityLabel={t.liga.volver} testID="fantasy-cerrar">
+      <Svg width={10} height={10} viewBox="0 0 10 10"><Path d="M1 1l8 8M9 1L1 9" stroke={color.tinta2} strokeWidth={2} strokeLinecap="round" /></Svg>
+    </Pressable>
+  );
+
+  return (
+    <View style={e.pantalla}>
+      <Luces />
+      <ScrollView
+        contentContainerStyle={[e.contenido, { paddingTop: margen.top + 12, paddingBottom: margen.bottom + (panel ? 250 : 110) }]}
+        refreshControl={<RefreshControl {...jalar} tintColor={color.magenta} />}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={e.columna}>
+          <Vidrio style={e.cabeza}>
+            {pestana === "tabla" ? (
+              <>
+                <Text style={e.titulo}>{t.fantasy.tabla}</Text>
+                <Text style={e.sub}>{t.home.fantasy}{temporada.data ? ` · ${temporada.data.nombre}` : ""}</Text>
+              </>
+            ) : enVivo && d?.jornada ? (
+              <View style={e.vivoFila}>
+                <View style={e.vivoTexto}>
+                  <Text style={e.titulo} numberOfLines={1}>{d.jornada.nombre}</Text>
+                  <Text style={e.sub}>{jugando} {t.fantasy.jugando} · {porJugar} {t.fantasy.porJugar}</Text>
+                </View>
+                <Text style={e.total} accessibilityLabel={`${d.vivo?.puntos ?? 0} ${t.fantasy.pts}`} testID="fantasy-total">{d.vivo?.puntos ?? 0}</Text>
+              </View>
+            ) : (
+              <>
+                <Text style={e.titulo}>{t.fantasy.miPlantilla}</Text>
+                {d?.jornada ? <Text style={e.sub}>{d.jornada.nombre} · {t.fantasy.cierraConCada}</Text> : null}
+              </>
+            )}
+            {equis}
+          </Vidrio>
+
+          <Segmento<Pestana> opciones={[["plantilla", t.fantasy.plantilla], ["tabla", t.fantasy.tabla]]} valor={pestana} alCambiar={(v) => { setPestana(v); setElegido(null); }} />
+
+          {pestana === "tabla" ? (
+            <Tabla tabla={tabla.data} cargando={tabla.isPending} ambito={ambito} alAmbito={setAmbito}
+              jornada={d?.jornada ? { id: d.jornada.id, nombre: d.jornada.nombre } : null} deJornada={deJornada} alDeJornada={setDeJornada} />
+          ) : !mercado.data?.length ? (
+            <Text style={e.vacio}>{t.fantasy.sinMercado}</Text>
+          ) : !d?.jornada ? (
+            <Text style={e.vacio}>{t.fantasy.sinJornada}</Text>
+          ) : (
+            <>
+              {!enVivo || sucio || !d.plantilla ? (
+                <Presupuesto gastado={gastado} presupuesto={presupuesto} tope={d.presupuesto_tope}
+                  cambios={antes ? { hechos, pagados: d.cambios.pagados } : null} />
+              ) : null}
+              {aviso ? <Text style={e.aviso} accessibilityLiveRegion="polite" testID="fantasy-aviso">{aviso}</Text> : null}
+              <Cancha b={b} jugadores={jugadores} vista={vista} vivo={enVivo} elegido={elegido} destinos={destinos} alPulsar={alPulsar} />
+            </>
+          )}
+        </View>
+      </ScrollView>
+
+      {panel ? (
+        <View style={[e.panelCaja, { bottom: margen.bottom + 92 }]} pointerEvents="box-none">
+          <Vidrio style={e.panel}>
+            {sale ? (
+              <View style={e.elegidoFila}>
+                <Prenda deporte="futbol" c1={sale.equipo.c1} c2={sale.equipo.c2} patron={sale.equipo.patron} tamano={30} />
+                <View style={e.elegidoTexto}>
+                  <Text style={e.elegidoNombre} numberOfLines={1}>{sale.nombre}</Text>
+                  <Text style={e.sub}>{t.fantasy.pos[sale.posicion]} · {sale.equipo.abrev} · {fmt(sale.precio)}</Text>
+                </View>
+                {elegido?.lado === "titulares" && !gafeteFijo ? (
+                  <>
+                    <Gafete letra={t.fantasy.letraCapitan} etiqueta={t.fantasy.capitan} activo={b.capitan === sale.id} alPulsar={() => ponerGafete("capitan")} testID="fantasy-capitan" />
+                    <Gafete letra={t.fantasy.letraVice} etiqueta={t.fantasy.vice} activo={b.vice === sale.id} vice alPulsar={() => ponerGafete("vice")} testID="fantasy-vice" />
+                  </>
+                ) : null}
+              </View>
+            ) : null}
+            <View style={e.acciones}>
+              {sale ? (
+                <View style={e.accion}><Boton texto={t.fantasy.cambiar} papel="claro" alPulsar={() => setMercadoAbierto(true)} testID="fantasy-cambiar" /></View>
+              ) : sucio ? (
+                <View style={e.accion}><Boton texto={t.fantasy.deshacer} papel="claro" alPulsar={() => { setBorrador(null); setAviso(null); }} testID="fantasy-deshacer" /></View>
+              ) : null}
+              {sucio ? (
+                <View style={e.accion}>
+                  {pagar > 0 ? (
+                    <Boton texto={`${t.fantasy.guardar} · ${pagar * d!.cambio_coin}`} papel="oro" icono={<Coin tamano={17} />} etiqueta={`${t.fantasy.guardar}, ${pagar * d!.cambio_coin} ${t.coin.nombre}`}
+                      ocupado={guardar.isPending} alPulsar={alGuardar} testID="fantasy-guardar" />
+                  ) : (
+                    <Boton texto={t.fantasy.guardar} ocupado={guardar.isPending} alPulsar={alGuardar} testID="fantasy-guardar" />
+                  )}
+                </View>
+              ) : null}
+            </View>
+          </Vidrio>
+        </View>
+      ) : null}
+
+      {elegido ? (
+        <Mercado visible={mercadoAbierto} alCerrar={() => setMercadoAbierto(false)} pos={b[elegido.lado][elegido.i]!.pos} sale={sale} hasta={hasta}
+          mercado={mercado.data ?? []} enPlantilla={new Set(mios)} porEquipo={delEquipo} alElegir={alElegirDelMercado} />
+      ) : null}
+    </View>
+  );
+}
+
+function Gafete({ letra, etiqueta, activo, vice, alPulsar, testID }: { letra: string; etiqueta: string; activo: boolean; vice?: boolean; alPulsar: () => void; testID: string }) {
+  return (
+    <Pressable onPress={alPulsar} hitSlop={6} style={[e.gafete, activo && (vice ? e.gafeteViceActivo : e.gafeteActivo)]} accessibilityRole="button" accessibilityLabel={etiqueta} accessibilityState={{ selected: activo }} testID={testID}>
+      <Text style={[e.gafeteTexto, activo && !vice && e.gafeteTextoActivo, activo && vice && e.gafeteTextoVice]}>{letra}</Text>
+    </Pressable>
+  );
+}
+
+const e = StyleSheet.create({
+  pantalla: { flex: 1, backgroundColor: color.fondo },
+  contenido: { paddingHorizontal: 14, alignItems: "center" },
+  columna: { width: "100%", maxWidth: 520, gap: 10 },
+  cabeza: { padding: 14, paddingRight: 44, borderRadius: radio.tarjeta, gap: 4 },
+  titulo: { fontFamily: fuente.titulo, fontSize: 22, color: color.tinta, letterSpacing: -0.4 },
+  sub: { fontFamily: fuente.texto, fontSize: 12, color: color.tinta2, fontVariant: ["tabular-nums"] },
+  vivoFila: { flexDirection: "row", alignItems: "center", gap: 10 },
+  vivoTexto: { flex: 1, minWidth: 0, gap: 4 },
+  total: { fontFamily: fuente.titulo, fontSize: 40, color: color.tinta, letterSpacing: -1.2, fontVariant: ["tabular-nums"] },
+  equis: { position: "absolute", top: 9, right: 9, width: 26, height: 26, borderRadius: 13, backgroundColor: color.velo, alignItems: "center", justifyContent: "center" },
+  aviso: { fontFamily: fuente.textoFuerte, fontSize: 12.5, color: color.rojoTinta, textAlign: "center" },
+  vacio: { fontFamily: fuente.texto, fontSize: 13, color: color.tinta2, textAlign: "center", marginTop: 24 },
+  panelCaja: { position: "absolute", left: 0, right: 0, alignItems: "center", paddingHorizontal: 14 },
+  panel: { width: "100%", maxWidth: 520, padding: 12, borderRadius: radio.tarjeta, gap: 10, shadowColor: "#1E0A32", shadowOpacity: 0.16, shadowRadius: 22, shadowOffset: { width: 0, height: 8 }, elevation: 10 },
+  elegidoFila: { flexDirection: "row", alignItems: "center", gap: 10 },
+  elegidoTexto: { flex: 1, minWidth: 0, gap: 1 },
+  elegidoNombre: { fontFamily: fuente.textoNegro, fontSize: 15, color: color.tinta },
+  acciones: { flexDirection: "row", gap: 8 },
+  accion: { flex: 1 },
+  gafete: { width: 34, height: 34, borderRadius: 17, borderWidth: 1.5, borderColor: color.linea, alignItems: "center", justifyContent: "center", backgroundColor: "#fff" },
+  gafeteActivo: { backgroundColor: color.magenta, borderColor: color.magenta },
+  gafeteViceActivo: { borderColor: color.magenta },
+  gafeteTexto: { fontFamily: fuente.textoNegro, fontSize: 13, color: color.tinta2 },
+  gafeteTextoActivo: { color: "#fff" },
+  gafeteTextoVice: { color: color.magenta },
+});
