@@ -40,7 +40,7 @@ const CierraPronto = (p: PropsWidgets, env: WidgetEnvironment<ConfigLiga>) => {
 
   return (
     <VStack alignment="leading" spacing={0} modifiers={[padding({ all: 2 }), frame({ maxWidth: Infinity, maxHeight: Infinity, alignment: "leading" }),
-      containerBackground({ type: "linearGradient", colors: ["#F45AA8", C.magenta], startPoint: { x: 0, y: 0 }, endPoint: { x: 1, y: 1 } }, "widget")]}>
+      containerBackground(C.magenta, "widget")]}>
       <HStack spacing={6}>
         <ZStack modifiers={[frame({ width: 18, height: 18 })]}>
           <RoundedRectangle cornerRadius={6} modifiers={[foregroundStyle("#FFFFFF")]} />
