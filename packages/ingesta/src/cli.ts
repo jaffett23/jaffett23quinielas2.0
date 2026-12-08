@@ -4,6 +4,7 @@
  * Sin ligas, todas. --salida escribe una carga JSON por liga para revisarla.
  * --aplicar la manda a la base y califica (SUPABASE_URL y SUPABASE_SECRET_KEY).
  * --vivo hace lo mismo que la tarea programada: solo lo que está en juego.
+ * --fantasy-historia <temporada> · --fantasy-precios <origen> <destino> [--aplicar]: fantasy-carga.ts.
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -11,13 +12,19 @@ import { baseDelEntorno } from "./base.ts";
 import { cargaDe } from "./cargar.ts";
 import { correr } from "./corrida.ts";
 import { LIGAS } from "./ligas.ts";
+import { historiaFantasy, preciosFantasy } from "./fantasy-carga.ts";
 
 const args = process.argv.slice(2);
 const opcion = (n: string) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
 const salida = opcion("--salida");
 const pedidas = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--salida");
 
-if (args.includes("--aplicar") || args.includes("--vivo")) {
+if (opcion("--fantasy-historia")) {
+  console.log(await historiaFantasy(baseDelEntorno(), Number(opcion("--fantasy-historia"))));
+} else if (opcion("--fantasy-precios")) {
+  const i = args.indexOf("--fantasy-precios");
+  console.log(await preciosFantasy(baseDelEntorno(), Number(args[i + 1]), Number(args[i + 2]), args.includes("--aplicar")));
+} else if (args.includes("--aplicar") || args.includes("--vivo")) {
   const r = await correr(baseDelEntorno(), args.includes("--vivo") ? "vivo" : pedidas.length ? "manual" : "completo", pedidas);
   for (const l of r.ligas) console.log(`${l.liga.padEnd(10)} ${l.error ? `ERROR ${l.error}` : `${l.partidos} partidos · ${l.cambios} cambios`} · ${l.ms} ms`);
   if (!r.ligas.length) console.log("Nada en juego ahora mismo.");

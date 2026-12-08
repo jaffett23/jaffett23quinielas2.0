@@ -30,3 +30,21 @@ export async function leer<T = unknown>(base: Base, ruta: string): Promise<T> {
   if (!r.ok) throw new Error(`${ruta.split("?")[0]}: ${r.status} ${await r.text()}`);
   return (await r.json()) as T;
 }
+
+/** Como `leer`, de mil en mil: la API devuelve como mucho mil filas por petición. */
+export async function leerTodo<T = unknown>(base: Base, ruta: string, orden: string): Promise<T[]> {
+  const todas: T[] = [];
+  for (let desde = 0; ; desde += 1000) {
+    const pagina = await leer<T[]>(base, `${ruta}${ruta.includes("?") ? "&" : "?"}order=${orden}&limit=1000&offset=${desde}`);
+    todas.push(...pagina);
+    if (pagina.length < 1000) return todas;
+  }
+}
+
+/** Cambiar filas por REST (PATCH), con la llave secreta. Solo para cargas a mano. */
+export async function cambiar(base: Base, ruta: string, cuerpo: object): Promise<void> {
+  const r = await fetch(`${base.url}/rest/v1/${ruta}`, {
+    method: "PATCH", headers: { apikey: base.llave, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(cuerpo),
+  });
+  if (!r.ok) throw new Error(`${ruta.split("?")[0]}: ${r.status} ${await r.text()}`);
+}

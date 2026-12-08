@@ -1,0 +1,95 @@
+/**
+ * Fantasy · las dos cargas que se corren a mano (paso 4, 8 de diciembre de 2026):
+ *
+ *   npm run ingesta -- --fantasy-historia <temporada>
+ *     Las cifras de cada jugador de los partidos ya jugados de una temporada (una petición por
+ *     cada 20 partidos). Da de alta a los jugadores y deja con qué calcular los precios. Al final,
+ *     cada jugador queda en la posición que más jugó (el alta toma la de su primer partido) y sus
+ *     puntos se recalculan con ella.
+ *
+ *   npm run ingesta -- --fantasy-precios <temporada_origen> <temporada_destino> [--aplicar]
+ *     Los precios de la edición nueva con los puntos de la anterior (jornadas regulares): el
+ *     mejor de cada posición vale 23 y nadie baja de 5 (precioJugador, reglas/fantasy.ts). Sin
+ *     --aplicar solo enseña la cuenta. No pisa una corrección del panel.
+ */
+import { FANTASY, precioJugador, type Posicion } from "@jaffett23/reglas";
+import { pedir } from "./apisports.ts";
+import { cambiar, leer, leerTodo, rpc, type Base } from "./base.ts";
+import { cifrasFantasy, type CifraJugador } from "./fantasy.ts";
+import { guardarFantasy } from "./detalles.ts";
+import type { FixtureDetalle } from "./detalle.ts";
+
+const trozos = <T>(lista: T[], n: number): T[][] => Array.from({ length: Math.ceil(lista.length / n) }, (_, i) => lista.slice(i * n, i * n + n));
+
+export async function historiaFantasy(base: Base, temporada: number): Promise<{ partidos: number; cifras: number; pedidos: number; posiciones: number }> {
+  const partidos = await leerTodo<{ id: number }>(base, `partidos?select=id,jornadas!inner(temporada_id)&jornadas.temporada_id=eq.${temporada}&estatus=eq.final`, "id");
+  if (!partidos.length) return { partidos: 0, cifras: 0, pedidos: 0, posiciones: 0 };
+  const externos = await leer<{ id_interno: number; id_externo: string }[]>(base,
+    `ids_proveedor?select=id_interno,id_externo&entidad=eq.partido&proveedor=eq.api-sports&id_interno=in.(${partidos.map((p) => p.id).join(",")})`);
+  let cifras = 0, pedidos = 0;
+  const vistas = new Map<string, Map<Posicion, number>>();
+  for (const grupo of trozos(externos, 20)) {
+    pedidos++;
+    const lista = await pedir<FixtureDetalle>("futbol", "/fixtures", { ids: grupo.map((e) => e.id_externo.split(":")[1]).join("-") });
+    const filas: (CifraJugador & { partido_id: number })[] = [];
+    for (const f of lista) {
+      const e = grupo.find((x) => Number(x.id_externo.split(":")[1]) === f.fixture.id);
+      if (!e) continue;
+      for (const c of cifrasFantasy(f)) {
+        filas.push({ ...c, partido_id: e.id_interno });
+        const v = vistas.get(c.externo) ?? new Map<Posicion, number>();
+        v.set(c.posicion, (v.get(c.posicion) ?? 0) + (c.minutos > 0 ? 1 : 0.01));
+        vistas.set(c.externo, v);
+      }
+    }
+    if (filas.length) await guardarFantasy(base, filas);
+    cifras += filas.length;
+  }
+  const posiciones = await corregirPosiciones(base, vistas);
+  return { partidos: externos.length, cifras, pedidos, posiciones };
+}
+
+/** Puro: la posición que más jugó (con minutos); un empate se queda con la que ya tenía. */
+export function posicionMasJugada(vistas: Map<Posicion, number>, actual: Posicion): Posicion {
+  let mejor = actual;
+  for (const [p, n] of vistas) if (n > (vistas.get(mejor) ?? 0)) mejor = p;
+  return mejor;
+}
+
+async function corregirPosiciones(base: Base, vistas: Map<string, Map<Posicion, number>>): Promise<number> {
+  const ids = await leerTodo<{ id_interno: number; id_externo: string }>(base, "ids_proveedor?select=id_interno,id_externo&entidad=eq.jugador&proveedor=eq.api-sports", "id_interno");
+  const jugadores = new Map((await leerTodo<{ id: number; posicion: Posicion }>(base, "fantasy_jugadores?select=id,posicion", "id")).map((j) => [j.id, j.posicion]));
+  let n = 0;
+  for (const { id_interno, id_externo } of ids) {
+    const actual = jugadores.get(id_interno), v = vistas.get(id_externo);
+    if (!actual || !v) continue;
+    const nueva = posicionMasJugada(v, actual);
+    if (nueva === actual) continue;
+    await cambiar(base, `fantasy_jugadores?id=eq.${id_interno}`, { posicion: nueva, actualizado_en: new Date().toISOString() });
+    // El disparador recalcula los puntos de cada partido con la posición nueva.
+    await cambiar(base, `fantasy_cifras?jugador_id=eq.${id_interno}`, { actualizado_en: new Date().toISOString() });
+    n++;
+  }
+  return n;
+}
+
+export type PuntosJugador = { jugador_id: number; posicion: Posicion; puntos: number };
+
+/** Puro: el precio de cada jugador con los puntos de la edición anterior. */
+export function preciosDe(filas: PuntosJugador[]): { jugador_id: number; precio: number }[] {
+  const mejor = new Map<Posicion, number>();
+  for (const f of filas) mejor.set(f.posicion, Math.max(mejor.get(f.posicion) ?? 0, f.puntos));
+  return filas.map((f) => ({ jugador_id: f.jugador_id, precio: precioJugador(f.puntos, mejor.get(f.posicion) ?? 0) }));
+}
+
+export async function preciosFantasy(base: Base, origen: number, destino: number, aplicar: boolean) {
+  const jugadores = await leerTodo<{ id: number; posicion: Posicion; activo: boolean }>(base, "fantasy_jugadores?select=id,posicion,activo&activo=is.true", "id");
+  const cifras = await leerTodo<{ jugador_id: number; puntos: number }>(base,
+    `fantasy_cifras?select=jugador_id,puntos,partidos!inner(jornadas!inner(temporada_id,tipo))&partidos.jornadas.temporada_id=eq.${origen}&partidos.jornadas.tipo=eq.regular`, "partido_id,jugador_id");
+  const suma = new Map<number, number>();
+  for (const c of cifras) suma.set(c.jugador_id, (suma.get(c.jugador_id) ?? 0) + c.puntos);
+  const precios = preciosDe(jugadores.map((j) => ({ jugador_id: j.id, posicion: j.posicion, puntos: suma.get(j.id) ?? 0 })));
+  const cargados = aplicar ? await rpc<number>(base, "fantasy_cargar_precios", { p_temporada: destino, p: precios }) : 0;
+  const tope = precios.filter((p) => p.precio === FANTASY.precioTope).length, piso = precios.filter((p) => p.precio === FANTASY.precioPiso).length;
+  return { jugadores: precios.length, con_puntos: suma.size, en_tope: tope, en_piso: piso, cargados };
+}

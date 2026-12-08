@@ -84,3 +84,18 @@ test("el nombre corto", () => {
   assert.equal(nombreCorto("Helinho"), "Helinho");
   assert.equal(nombreCorto("R. Morales"), "R. Morales");
 });
+
+test("precios: el mejor de cada posición vale 23, quien no suma vale 5", async () => {
+  const { preciosDe } = await import("./fantasy-carga.ts");
+  const p = new Map(preciosDe([
+    { jugador_id: 1, posicion: "DEL", puntos: 120 }, { jugador_id: 2, posicion: "DEL", puntos: 60 },
+    { jugador_id: 3, posicion: "POR", puntos: 80 }, { jugador_id: 4, posicion: "DEF", puntos: 0 },
+  ]).map((x) => [x.jugador_id, x.precio]));
+  assert.deepEqual([p.get(1), p.get(2), p.get(3), p.get(4)], [23, 14, 23, 5]);
+});
+
+test("la posición que más jugó; en empate, la que ya tenía", async () => {
+  const { posicionMasJugada } = await import("./fantasy-carga.ts");
+  assert.equal(posicionMasJugada(new Map([["MED", 3], ["DEF", 12]]), "MED"), "DEF");
+  assert.equal(posicionMasJugada(new Map([["MED", 5], ["DEF", 5]]), "MED"), "MED");
+});
