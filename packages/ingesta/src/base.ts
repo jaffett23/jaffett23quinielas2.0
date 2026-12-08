@@ -23,3 +23,10 @@ export async function rpc<T = unknown>(base: Base, fn: string, cuerpo: unknown =
   const texto = await r.text();
   return (texto ? JSON.parse(texto) : null) as T;
 }
+
+/** Leer una tabla por REST (PostgREST), con la llave secreta. Solo para lo que no tiene función. */
+export async function leer<T = unknown>(base: Base, ruta: string): Promise<T> {
+  const r = await fetch(`${base.url}/rest/v1/${ruta}`, { headers: { apikey: base.llave }, cache: "no-store" });
+  if (!r.ok) throw new Error(`${ruta.split("?")[0]}: ${r.status} ${await r.text()}`);
+  return (await r.json()) as T;
+}

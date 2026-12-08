@@ -8,10 +8,13 @@
  * Las bajas de la NFL van por equipo: una petición por lado, tres veces antes del
  * partido (48 h, 24 h y 75 min), y la plantilla con las posiciones una vez por
  * semana y equipo (docs/proveedores/nfl-bajas.md).
+ * Fantasy (055): las cifras de cada jugador de la Liga MX salen de ese mismo detalle, sin
+ * peticiones de más, y después se recalcula la jornada en vivo.
  * Un partido que falla no detiene a los demás.
  */
 import { pedir } from "./apisports.ts";
-import { rpc, type Base } from "./base.ts";
+import { leer, rpc, type Base } from "./base.ts";
+import { cifrasFantasy, type CifraJugador } from "./fantasy.ts";
 import { bajasDelPartido, semanaNfl, type BajaNfl, type BajaNflApi } from "@jaffett23/reglas";
 import { LIGAS } from "./ligas.ts";
 import { bajas, detalleAmericano, detalleFutbol, lideresJuego, prediccion, previos, type FixtureDetalle, type PrediccionApi } from "./detalle.ts";
@@ -39,7 +42,7 @@ export function unir(lista: Guardado[]): Guardado[] {
 
 export async function correrDetalles(base: Base): Promise<ResultadoDetalles> {
   const pendientes = await rpc<Pendiente[]>(base, "detalle_pendiente");
-  const guardar: Guardado[] = [], errores: string[] = [];
+  const guardar: Guardado[] = [], errores: string[] = [], cifras: (CifraJugador & { partido_id: number })[] = [];
   let pedidos = 0;
   const intento = async (que: string, f: () => Promise<void>) => { try { await f(); } catch (e) { errores.push(`${que}: ${e instanceof Error ? e.message : String(e)}`); } };
 
@@ -50,7 +53,9 @@ export async function correrDetalles(base: Base): Promise<ResultadoDetalles> {
       const lista = await pedir<FixtureDetalle>("futbol", "/fixtures", { ids: grupo.map((p) => idDe(p.externo)).join("-") });
       for (const f of lista) {
         const p = grupo.find((x) => idDe(x.externo) === f.fixture.id);
-        if (p) guardar.push({ partido_id: p.partido_id, datos: detalleFutbol(f), cerrado: p.termino });
+        if (!p) continue;
+        guardar.push({ partido_id: p.partido_id, datos: detalleFutbol(f), cerrado: p.termino });
+        if (p.liga === "liga-mx") for (const c of cifrasFantasy(f)) cifras.push({ ...c, partido_id: p.partido_id });
       }
     });
   }
@@ -97,6 +102,7 @@ export async function correrDetalles(base: Base): Promise<ResultadoDetalles> {
   const nfl = pendientes.filter((x) => x.deporte === "americano" && x.bajas_nfl);
   if (nfl.length) await intento("bajas nfl", async () => { pedidos += await bajasNfl(base, nfl, guardar, intento); });
   const guardados = guardar.length ? await rpc<number>(base, "guardar_detalle", { p: unir(guardar) }) : 0;
+  if (cifras.length) await intento("fantasy", async () => { await guardarFantasy(base, cifras); });
   return { pedidos, guardados, errores };
 }
 
@@ -146,4 +152,20 @@ async function bajasNfl(base: Base, lista: Pendiente[], guardar: Guardado[], int
     } });
   }
   return pedidos;
+}
+
+/**
+ * Las cifras de Fantasy a la base: el lado se vuelve el equipo de la base (la función lo pide
+ * por id) y, con todo guardado, se recalculan las jornadas en juego.
+ */
+export async function guardarFantasy(base: Base, cifras: (CifraJugador & { partido_id: number })[]): Promise<void> {
+  const ids = [...new Set(cifras.map((c) => c.partido_id))];
+  const partidos = await leer<{ id: number; local_id: number; visitante_id: number }[]>(base, `partidos?select=id,local_id,visitante_id&id=in.(${ids.join(",")})`);
+  const equipos = new Map(partidos.map((p) => [p.id, p]));
+  const p = cifras.flatMap(({ lado, ...c }) => {
+    const e = equipos.get(c.partido_id);
+    return e ? [{ ...c, equipo_id: lado === "local" ? e.local_id : e.visitante_id }] : [];
+  });
+  if (p.length) await rpc<number>(base, "fantasy_guardar_cifras", { p });
+  await rpc<number>(base, "fantasy_calcular_vivo");
 }

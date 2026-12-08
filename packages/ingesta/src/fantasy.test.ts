@@ -1,0 +1,86 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { cifrasFantasy, nombreCorto } from "./fantasy.ts";
+import type { FixtureDetalle } from "./detalle.ts";
+
+const LOCAL = 2283, VISITA = 2287;
+const est = (o: { min: number | null; pos: string; sub?: boolean; g?: number; a?: number; sv?: number; ps?: number; pm?: number; am?: number; ro?: number; n?: number }) => ({
+  games: { minutes: o.min, number: o.n ?? 7, position: o.pos, substitute: o.sub ?? false },
+  goals: { total: o.g ?? null, assists: o.a ?? null, saves: o.sv ?? null },
+  penalty: { saved: o.ps ?? null, missed: o.pm ?? null }, cards: { yellow: o.am ?? 0, red: o.ro ?? 0 },
+});
+const jug = (id: number, nombre: string, e: ReturnType<typeof est>) => ({ player: { id, name: nombre }, statistics: [e] });
+const ev = (m: number, equipo: number, tipo: string, detalle: string, jugador: number | null, otro: number | null = null, x: number | null = null) =>
+  ({ time: { elapsed: m, extra: x }, team: { id: equipo }, player: { id: jugador }, assist: { id: otro }, type: tipo, detail: detalle });
+
+const partido = (): FixtureDetalle => ({
+  fixture: { id: 1, date: "2026-11-28T02:00:00+00:00", status: { short: "FT" } },
+  teams: { home: { id: LOCAL, name: "Monterrey" }, away: { id: VISITA, name: "Pumas" } },
+  goals: { home: 2, away: 1 },
+  lineups: [
+    { team: { id: LOCAL }, formation: "4-4-2", coach: null, startXI: [1, 2, 3].map((id) => ({ player: { id, name: "x", number: id, pos: null, grid: null } })), substitutes: [] },
+    { team: { id: VISITA }, formation: "4-4-2", coach: null, startXI: [10, 11].map((id) => ({ player: { id, name: "x", number: id, pos: null, grid: null } })), substitutes: [] },
+  ],
+  events: [
+    ev(20, VISITA, "Goal", "Normal Goal", 11),                // recibe el local: 1, 2, 3 en la cancha
+    ev(55, LOCAL, "subst", "Substitution 1", 2, 4),           // sale el 2, entra el 4
+    ev(70, LOCAL, "Goal", "Own Goal", 10),                    // autogol del 10 (Pumas): lo recibe Pumas
+    ev(80, LOCAL, "Card", "Red Card", 3),                     // el 3 se va expulsado
+    ev(90, VISITA, "Goal", "Normal Goal", 11, null, 3),       // 90+3: recibe el local (1 y 4; el 3 ya no)
+    ev(120, LOCAL, "Goal", "Penalty", 1, null, null),
+  ].map((e, i) => (i === 5 ? { ...e, comments: "Penalty Shootout" } : e)) as never,
+  players: [
+    { team: { id: LOCAL }, players: [
+      jug(1, "Esteban Andrada", est({ min: 90, pos: "G", sv: 7, ps: 1 })),
+      jug(2, "Stefan Medina", est({ min: 55, pos: "D", am: 1 })),
+      jug(3, "Víctor Guzmán", est({ min: 80, pos: "M", ro: 1 })),
+      jug(4, "Iker Fimbres", est({ min: 35, pos: "M", sub: true, a: 1 })),
+      jug(5, "Banca Sin Jugar", est({ min: null, pos: "F", sub: true })),
+    ] },
+    { team: { id: VISITA }, players: [
+      jug(10, "Lisandro Magallán", est({ min: 90, pos: "D" })),
+      jug(11, "Guillermo Martínez", est({ min: 90, pos: "F", g: 2, pm: 1 })),
+    ] },
+  ] as never,
+}) as FixtureDetalle;
+
+test("recibidos en la cancha: solo los goles del rival mientras estuvo jugando", () => {
+  const c = new Map(cifrasFantasy(partido()).map((x) => [x.externo, x]));
+  assert.equal(c.get("futbol:1")!.recibidos_en_cancha, 2, "el portero los vio los dos");
+  assert.equal(c.get("futbol:2")!.recibidos_en_cancha, 1, "salió al 55: solo el del 20");
+  assert.equal(c.get("futbol:3")!.recibidos_en_cancha, 1, "expulsado al 80: no le cuenta el del 90+3");
+  assert.equal(c.get("futbol:4")!.recibidos_en_cancha, 1, "entró al 55: solo el del 90+3");
+  assert.equal(c.get("futbol:10")!.recibidos_en_cancha, 1, "el autogol lo recibe su propio equipo");
+});
+
+test("autogol, titular, posición, atajadas y penales", () => {
+  const c = new Map(cifrasFantasy(partido()).map((x) => [x.externo, x]));
+  assert.equal(c.get("futbol:10")!.autogoles, 1);
+  assert.equal(c.get("futbol:1")!.posicion, "POR");
+  assert.deepEqual([c.get("futbol:1")!.atajadas, c.get("futbol:1")!.penales_atajados], [7, 1]);
+  assert.equal(c.get("futbol:11")!.penales_fallados, 1);
+  assert.equal(c.get("futbol:4")!.titular, false);
+  assert.equal(c.get("futbol:2")!.titular, true);
+  assert.equal(c.get("futbol:3")!.rojas, 1);
+  assert.equal(c.get("futbol:2")!.lado, "local");
+  assert.equal(c.get("futbol:11")!.lado, "visitante");
+});
+
+test("la banca que no jugó entra con cero minutos y nada recibido; la tanda de penales no cuenta", () => {
+  const c = new Map(cifrasFantasy(partido()).map((x) => [x.externo, x]));
+  assert.deepEqual([c.get("futbol:5")!.minutos, c.get("futbol:5")!.recibidos_en_cancha], [0, 0]);
+  assert.equal(c.get("futbol:1")!.goles, 0, "el penal de la tanda no es gol");
+});
+
+test("sin posición del proveedor no se da de alta", () => {
+  const p = partido();
+  (p.players as unknown as { players: { statistics: { games: { position: string | null } }[] }[] }[])[0]!.players[0]!.statistics[0]!.games.position = null;
+  assert.equal(cifrasFantasy(p).some((x) => x.externo === "futbol:1"), false);
+});
+
+test("el nombre corto", () => {
+  assert.equal(nombreCorto("Ángel Sepúlveda"), "Á. Sepúlveda");
+  assert.equal(nombreCorto("Salomón Rondón"), "S. Rondón");
+  assert.equal(nombreCorto("Helinho"), "Helinho");
+  assert.equal(nombreCorto("R. Morales"), "R. Morales");
+});
