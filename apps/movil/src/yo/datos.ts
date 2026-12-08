@@ -4,8 +4,11 @@ import type { JornadaDuelo } from "@jaffett23/reglas";
 import { supabase } from "@/datos";
 import { olvidarPuestos } from "@/ui/puestos";
 
-export type Aviso = "cierre" | "resultado" | "retos" | "grupos" | "exacto" | "uep";
+export type Aviso = "cierre" | "resultado" | "retos" | "grupos" | "exacto" | "uep" | "pantalla";
+/** «pantalla» es el séptimo (052, D4): tu partido en la pantalla de bloqueo o en la notificación fija.
+ *  Solo se enseña en una compilación que lo trae (fuera/base.ts › fueraDisponible). */
 export const AVISOS: Aviso[] = ["cierre", "resultado", "retos", "grupos", "exacto", "uep"];
+export const AVISOS_CON_PANTALLA: Aviso[] = [...AVISOS, "pantalla"];
 export type MiLiga = { clave: string; nombre: string; juego: boolean; por_defecto: boolean; puntos: number | null; puesto: number | null; jugadores: number | null; exactos: number | null; grupos: number };
 export type Movimiento = { monto: number; motivo: string; fecha: string; reto: string | null; articulo: string | null };
 export type Yo = {
@@ -57,7 +60,7 @@ export const useCambiarAjustes = () => useCambio(
     const { error } = await supabase.rpc("cambiar_ajustes", { p_idioma: v.idioma ?? null, p_zona: v.zona ?? null, p_avisos: v.avisos ?? null });
     if (error) throw error;
   },
-  (y, v) => (y.ajustes ? { ...y, ajustes: { ...y.ajustes, idioma: v.idioma ?? y.ajustes.idioma, zona: v.zona ?? y.ajustes.zona, avisos: { cierre: true, resultado: true, retos: true, grupos: true, exacto: true, uep: true, ...y.ajustes.avisos, ...v.avisos } } } : y),
+  (y, v) => (y.ajustes ? { ...y, ajustes: { ...y.ajustes, idioma: v.idioma ?? y.ajustes.idioma, zona: v.zona ?? y.ajustes.zona, avisos: { cierre: true, resultado: true, retos: true, grupos: true, exacto: true, uep: true, pantalla: true, ...y.ajustes.avisos, ...v.avisos } } } : y),
 );
 
 export const zonaDelAparato = () => Intl.DateTimeFormat().resolvedOptions().timeZone;

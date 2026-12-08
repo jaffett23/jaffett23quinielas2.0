@@ -183,7 +183,7 @@ El iPhone de pruebas corre el canal `preview`; la prueba cerrada de Android, `pr
 **Avisos**
 
 - Tope de **3 al día**; la última llamada y elegir en Último en pie salen aunque se haya
-  llegado. Horario de **8:00 a 22:00** en la zona de cada quien. Seis interruptores, todos
+  llegado. Horario de **8:00 a 22:00** en la zona de cada quien. Siete interruptores, todos
   encendidos. En la notificación van solo cifras: la voz de Pronos se queda dentro de la app.
 - El permiso se pide al guardar la primera quiniela, con una hoja propia antes del diálogo del
   sistema.
@@ -229,6 +229,7 @@ apps/movil/                la app de Expo · iOS, Android y la web de /app
   src/home · liga · uep · grupos · vivo · pronos · yo · amigos · persona · avisos
                            una carpeta por sección · cada una con su datos.ts (las lecturas)
   src/sesion/              la sesión, las acciones de acceso y «Actualizamos los términos»
+  src/fuera/               widgets, Live Activities y la notificación fija de Android · 2.1.0
   src/marca/               el 23: el trazo, la pelota de la entrada y el arranque
   src/ui/                  las piezas compartidas · Vidrio, Boton, Blobatar, Prenda, BarraInferior…
   src/textos/              es.ts y en.ts · todos los textos de la app
@@ -246,7 +247,7 @@ packages/reglas/           las reglas puras · puntos, tablas, Último en pie, P
 packages/ingesta/          API-Sports → base · detalle, noticias, Pronos, avisos, incidencias
 packages/datos/            el cliente de Supabase y los tipos de la base
 packages/legal/            términos, privacidad y reglas · español e inglés, versionados
-supabase/migrations/       001 a 051, se aplican en orden
+supabase/migrations/       001 a 053, se aplican en orden (la 053, pendiente)
 supabase/functions/        revisar-imagen · el filtro de la imagen de grupo
 supabase/migracion-v1/     los seis pasos del relevo desde la v1 y su LEEME
 scripts/                   apple-secreto.mjs · tienda-apple.mjs

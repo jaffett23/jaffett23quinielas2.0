@@ -259,8 +259,8 @@ export const en: Textos = {
     misLigas: "My leagues", ligasNota: "Removing a league keeps your points and your groups.", ultimaLiga: "You need to play at least one league.",
     enGrupos1: "group", enGrupos: "groups",
     avisos: "Notifications", avisosNota: "At most 3 a day, from 8:00 to 22:00 in your time zone. Urgent ones (last call and Last One Standing picks) always go out. What doesn't ring stays in the bell on Home.",
-    aviso: { cierre: "Before the deadline", resultado: "Your round", retos: "Pronos's challenges", grupos: "Friends and groups", exacto: "Exact score", uep: "Last One Standing" },
-    avisoNota: { cierre: "When you still have picks to make.", resultado: "Your points when the round ends.", retos: "When you win or miss a challenge.", grupos: "Requests, invitations and when you're removed from a group.", exacto: "When you nail a score.", uep: "Picking before the deadline and how it went." },
+    aviso: { cierre: "Before the deadline", resultado: "Your round", retos: "Pronos's challenges", grupos: "Friends and groups", exacto: "Exact score", uep: "Last One Standing", pantalla: "Live on your screen" },
+    avisoNota: { cierre: "When you still have picks to make.", resultado: "Your points when the round ends.", retos: "When you win or miss a challenge.", grupos: "Requests, invitations and when you're removed from a group.", exacto: "When you nail a score.", uep: "Picking before the deadline and how it went.", pantalla: "Your live match, outside the app." },
     idioma: "Notification language", idiomaNota: "The app follows your phone's language. This changes notifications and Pronos's recap.", espanol: "Español", ingles: "English",
     tienda: "Shop", vestir: "Dress up", comprar: "Buy", confirmar: "Confirm", cancelar: "Cancel", ponerse: "Wear", quitarse: "Take off", puesto: "On", loTienes: "Owned",
     teFaltan: "You need", porLogro: "Earned", comprarPor: "Buy for",
@@ -337,6 +337,16 @@ export const en: Textos = {
       coin_con_deuda: "You owe Coin from a refund.", corazon_en_juego: "Your match already started.",
       corazon_tope: "You already have both for this season.", ya_lo_tienes: "You already have it.",
     } as Record<string, string>,
+  },
+  fuera: {
+    widget: {
+      cierraEn: "Closes in", cierra: "Closes", faltan: "{n} of {m} left", tuJornada: "Your round", pts: "pts",
+      tu: "You", pronos: "Pronos", listo: "All set", ultimoEnPie: "Last One Standing", sinElegir: "No pick", sinLigas: "No leagues",
+    },
+    partido: {
+      tu: "You", final: "Final", ultimoEnPie: "Last One Standing", canal: "Live match",
+      estado: { gana: "Winning", empata: "Drawing", pierde: "Losing", sigue: "Still standing", cae: "One life lost" },
+    },
   },
   nav: { vivo: "Live", grupos: "Groups", home: "Home", pronos: "Pronos", yo: "Me" },
   web: { llevala: "Take it with you", llevalaNota: "Alerts before the deadline, only in the app.", appStore: "App Store", googlePlay: "Google Play" },

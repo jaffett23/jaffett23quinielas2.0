@@ -6,6 +6,7 @@
 import type { Session } from "@supabase/supabase-js";
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/datos";
+import { olvidarAparato } from "@/fuera/base";
 
 export type Perfil = { id: string; usuario: string; pais_codigo: string; foto_url: string | null };
 export type Estado = "cargando" | "sin_sesion" | "sin_perfil" | "listo";
@@ -43,7 +44,8 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
       sesion: sesion ?? null,
       perfil: perfil ?? null,
       recargarPerfil: () => leerPerfil(idUsuario),
-      salir: async () => { await supabase.auth.signOut(); },
+      // Antes de salir, este teléfono deja de recibir tu partido en la pantalla (052).
+      salir: async () => { await olvidarAparato(); await supabase.auth.signOut(); },
     };
   }, [sesion, perfil, idUsuario, leerPerfil]);
 

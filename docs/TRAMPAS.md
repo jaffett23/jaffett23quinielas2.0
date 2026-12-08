@@ -296,8 +296,11 @@ ya evita. Si alguien reescribe el envío, que no las pierda:
   contesta 200 y la actividad no cambia. `name` es el de `createLiveActivity` en la app
   (`PartidoQuiniela`, `PartidoUep`).
 - **Arrancar desde el servidor exige `alert`**, o no arranca, también sin error.
-- **Un token de una compilación interna solo sirve con `api.sandbox.push.apple.com`**, y uno de
-  tienda solo con `api.push.apple.com`. La app manda su `entorno` con cada token.
+- **Un token de una app de desarrollo (Xcode o development client) solo sirve con
+  `api.sandbox.push.apple.com`.** Las compilaciones internas de EAS (perfil `preview`, ad hoc) y
+  las de tienda van firmadas para producción y usan `api.push.apple.com`. La app manda su
+  `entorno` con cada token (`desarrollo` solo con `__DEV__`). Corregido el 8 de diciembre de 2026:
+  la primera versión de esta nota decía que la interna iba al sandbox.
 - **`/fixtures?live=` del futbol no acepta un id solo** (`live=2` contesta «The Live field does not
   match…» y no trae nada). Pide dos o más (`39-140`) o `all`. Pasó el 8 de diciembre de 2026 con la
   Champions sola en juego: la consulta de 30 s no actualizó nada durante 30 minutos hasta que

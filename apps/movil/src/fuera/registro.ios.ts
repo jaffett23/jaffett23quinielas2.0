@@ -1,0 +1,133 @@
+/**
+ * iOS: registra el teléfono, entrega los tokens de las Live Activities y escribe los widgets.
+ *
+ *   · iOS 17.2+: el servidor arranca la tarjeta al pitazo con el token de arranque (D3). El token
+ *     de cada tarjeta llega aquí cuando la app corre (iOS la despierta un momento para eso) y se
+ *     anota en la que el servidor tiene abierta de ese tipo (`actividad_token_actual`, 053).
+ *   · iOS 16.4–17.1: no hay arranque remoto. Al abrir la app se pregunta qué partido toca
+ *     (`actividad_mia`, la misma regla que el servidor: `elegirTurno`) y se arranca aquí.
+ * Todo se pide con `require` después de `fueraDisponible` (ver base.ts: la 2.0.0 no trae los módulos).
+ */
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { AppState, Platform } from "react-native";
+import { elegirTurno, opcionesDeLiga, propsDe, type PropsWidgets, type Tipo, type Turno } from "@jaffett23/reglas";
+import { actividadMia, enlaceDe, fueraDisponible, instalacion, registrarAparato, tokenDeActividad, tokenDeLaActual } from "./base";
+
+type Fabricas = Record<Tipo, import("expo-widgets").LiveActivityFactory<object>>;
+type Widgets = { cierra: import("expo-widgets").Widget<PropsWidgets, { liga?: string }>; uep: import("expo-widgets").Widget<PropsWidgets>; jornada: import("expo-widgets").Widget<PropsWidgets, { liga?: string }> };
+
+let fabricas: Fabricas | null = null;
+let widgets: Widgets | null = null;
+
+/** Registrar los diseños es crear las fábricas: desde ahí, una tarjeta que arranque el servidor ya sabe dibujarse. */
+function cargar(): boolean {
+  if (!fueraDisponible) return false;
+  if (!fabricas) {
+    /* eslint-disable @typescript-eslint/no-require-imports */
+    fabricas = {
+      quiniela: (require("./ios/PartidoQuiniela") as typeof import("./ios/PartidoQuiniela")).default as Fabricas["quiniela"],
+      uep: (require("./ios/PartidoUep") as typeof import("./ios/PartidoUep")).default as Fabricas["uep"],
+    };
+    widgets = {
+      cierra: (require("./ios/CierraPronto") as typeof import("./ios/CierraPronto")).default,
+      uep: (require("./ios/UltimoEnPie") as typeof import("./ios/UltimoEnPie")).default,
+      jornada: (require("./ios/TuJornada") as typeof import("./ios/TuJornada")).default,
+    };
+  }
+  return true;
+}
+
+/** Las que arrancó la app (16.4–17.1): su id de ActivityKit y de qué partido son. */
+const LLAVE_LOCALES = "fuera:locales";
+type Locales = Record<string, Turno>;
+const leerLocales = async (): Promise<Locales> => JSON.parse((await AsyncStorage.getItem(LLAVE_LOCALES)) ?? "{}") as Locales;
+const guardarLocales = (l: Locales) => AsyncStorage.setItem(LLAVE_LOCALES, JSON.stringify(l));
+
+const versionIos = (): number => {
+  const [mayor = 0, menor = 0] = String(Platform.Version).split(".").map(Number);
+  return mayor + menor / 10;
+};
+/** Arranque desde el servidor: iOS 17.2 o más. */
+const arrancaElServidor = () => versionIos() >= 17.2;
+
+async function entregarToken(inst: string, tipo: Tipo, id: string, token: string) {
+  const locales = await leerLocales();
+  const local = locales[id];
+  if (local) await tokenDeActividad(inst, local.partido_id, local.tipo, token);
+  else await tokenDeLaActual(inst, tipo, token);
+}
+
+async function engancharTarjetas(inst: string, suscripciones: { remove(): void }[]) {
+  if (!fabricas) return;
+  const vivas = new Set<string>();
+  for (const tipo of ["quiniela", "uep"] as Tipo[]) {
+    for (const a of fabricas[tipo].getInstances()) {
+      const id = a.getId();
+      vivas.add(id);
+      suscripciones.push(a.addPushTokenListener((e) => { void entregarToken(inst, tipo, id, e.pushToken).catch(() => {}); }));
+      const token = await a.getPushToken().catch(() => null);
+      if (token) await entregarToken(inst, tipo, id, token).catch(() => {});
+    }
+  }
+  // Lo local de tarjetas que ya no existen se olvida.
+  const locales = await leerLocales();
+  const quedan = Object.fromEntries(Object.entries(locales).filter(([id]) => vivas.has(id)));
+  if (Object.keys(quedan).length !== Object.keys(locales).length) await guardarLocales(quedan);
+}
+
+/** iOS 16.4–17.1: la app arranca la tarjeta del partido que toca, si no hay ya una. */
+async function arrancarLocal(inst: string, suscripciones: { remove(): void }[]) {
+  if (!fabricas || arrancaElServidor()) return;
+  const mia = await actividadMia(inst);
+  if (!mia || !mia.encendido) return;
+  const locales = await leerLocales();
+  const actual = Object.values(locales)[0] ?? null;
+  const cerradas = new Set(mia.cerradas.map((c) => `${c.tipo}:${c.partido_id}`));
+  const candidatos = mia.partidos.map((p) => (cerradas.has(`uep:${p.partido_id}`) ? { ...p, uep: null } : cerradas.has(`quiniela:${p.partido_id}`) ? { ...p, mi_local: null, mi_visitante: null } : p));
+  const turno = elegirTurno(candidatos, actual);
+  if (!turno || (actual && actual.partido_id === turno.partido_id && actual.tipo === turno.tipo)) return;
+  const p = mia.partidos.find((x) => x.partido_id === turno.partido_id);
+  if (!p) return;
+  // Una a la vez: la anterior se cierra antes de abrir la nueva.
+  for (const tipo of ["quiniela", "uep"] as Tipo[]) for (const a of fabricas[tipo].getInstances()) await a.end("immediate").catch(() => {});
+  const props = { ...propsDe(p, turno.tipo, Date.now()), idioma: mia.idioma };
+  const nueva = fabricas[turno.tipo].start(props, enlaceDe(p.liga, p.partido_id, turno.tipo), new Date(Date.now() + 10 * 60_000));
+  const id = nueva.getId();
+  await guardarLocales({ [id]: turno });
+  suscripciones.push(nueva.addPushTokenListener((e) => { void tokenDeActividad(inst, turno.partido_id, turno.tipo, e.pushToken).catch(() => {}); }));
+  const token = await nueva.getPushToken().catch(() => null);
+  if (token) await tokenDeActividad(inst, turno.partido_id, turno.tipo, token);
+}
+
+/** Con sesión: registra el teléfono y se queda atento. Devuelve con qué soltarlo. */
+export function arrancarFuera(): () => void {
+  if (!cargar()) return () => {};
+  const suscripciones: { remove(): void }[] = [];
+  let vivo = true;
+  const paso = async () => {
+    const inst = await instalacion();
+    await registrarAparato(inst, null);
+    if (!vivo) return;
+    await engancharTarjetas(inst, suscripciones);
+    await arrancarLocal(inst, suscripciones);
+  };
+  void (async () => {
+    const { addPushToStartTokenListener } = require("expo-widgets") as typeof import("expo-widgets");
+    const inst = await instalacion();
+    suscripciones.push(addPushToStartTokenListener((e) => { void registrarAparato(inst, e.activityPushToStartToken).catch(() => {}); }));
+    await paso();
+  })().catch(() => {});
+  const alVolver = AppState.addEventListener("change", (s) => { if (s === "active") void paso().catch(() => {}); });
+  return () => { vivo = false; alVolver.remove(); suscripciones.splice(0).forEach((s) => s.remove()); };
+}
+
+/** Lo que dibujan los widgets: lo calcula widgetsDe (reglas) y aquí solo se entrega. */
+export function escribirWidgets(props: PropsWidgets): void {
+  if (!cargar() || !widgets) return;
+  widgets.cierra.updateSnapshot(props);
+  widgets.uep.updateSnapshot(props);
+  widgets.jornada.updateSnapshot(props);
+  const opciones = opcionesDeLiga(props);
+  widgets.cierra.setConfigurationParameterEnum("liga", opciones);
+  widgets.jornada.setConfigurationParameterEnum("liga", opciones);
+}

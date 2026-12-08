@@ -6,7 +6,10 @@
  * Se enciende con `funciones_activas.vivo_30s`; apagada contesta al instante sin gastar cupo.
  * Vercel firma cada llamada con `Authorization: Bearer $CRON_SECRET`.
  */
-import { baseDelEntorno, correrVivo30 } from "@jaffett23/ingesta";
+import { baseDelEntorno, correrVivo30, estadoApns } from "@jaffett23/ingesta";
+
+// Una línea por arranque en frío: si la llave de APNs está y firma. Nunca la llave.
+let apnsRevisada = false;
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -16,6 +19,7 @@ export async function GET(req: Request) {
   if (!secreto || req.headers.get("authorization") !== `Bearer ${secreto}`) {
     return Response.json({ error: "no_autorizado" }, { status: 401 });
   }
+  if (!apnsRevisada) { apnsRevisada = true; console.log(`[vivo] APNs: ${estadoApns()}`); }
   try {
     const r = await correrVivo30(baseDelEntorno());
     const fallas = r.pasadas.some((p) => "error" in p.ligero || "error" in p.actividades || (p.ligero as { errores?: string[] }).errores?.length);

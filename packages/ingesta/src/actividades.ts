@@ -12,7 +12,9 @@
  *     Apple contesta 200 y no actualiza nada.
  *   · Arrancar desde el servidor exige `alert`, o no arranca.
  *   · El tema es `<bundle>.push-type.liveactivity` y la cabecera `apns-push-type: liveactivity`.
- *   · Un token de una compilación interna solo sirve con el servidor de desarrollo de Apple.
+ *   · Un token de una app de desarrollo (Xcode o development client) solo sirve con el servidor
+ *     sandbox de Apple. Las internas de EAS (ad hoc, perfil `preview`) y las de tienda usan el de
+ *     producción.
  */
 import { createPrivateKey, sign } from "node:crypto";
 import { connect, type ClientHttp2Session } from "node:http2";
@@ -38,8 +40,10 @@ const enviadoDe = (a: Actual): Enviado => a?.huella ? { huella: a.huella, desde:
 /** Lo que hay que mandar a un aparato en esta pasada. Puro: lo prueba actividades.test.ts. */
 export function planear(c: Candidato, ahora: number): Envio[] {
   const envios: Envio[] = [];
+  // Android pinta el minuto quieto: allí cada minuto nuevo es un cambio que se manda.
+  const conMinuto = c.plataforma === "android";
   const nota = (props: Props, terminar: string | null): Anotacion => ({
-    instalacion: c.instalacion, partido_id: props.partido_id, tipo: props.tipo, huella: huella(props), reloj_desde: props.reloj.desde, terminar,
+    instalacion: c.instalacion, partido_id: props.partido_id, tipo: props.tipo, huella: huella(props, conMinuto), reloj_desde: props.reloj.desde, terminar,
   });
   const actual = c.actual;
   const partidoActual = actual ? c.partidos.find((p) => p.partido_id === actual.partido_id) : undefined;
@@ -70,7 +74,7 @@ export function planear(c: Candidato, ahora: number): Envio[] {
     } else if (partidoActual) {
       const props = propsDe(partidoActual, actual.tipo, ahora);
       const previo = enviadoDe(actual);
-      if (debeMandar(previo, props)) envios.push({ candidato: c, evento: "update", props, prioridad: prioridad(previo, props), terminar: null, anotar: nota(props, null) });
+      if (debeMandar(previo, props, conMinuto)) envios.push({ candidato: c, evento: "update", props, prioridad: prioridad(previo, props), terminar: null, anotar: nota(props, null) });
       return envios;
     }
   }
@@ -95,7 +99,8 @@ export function cuerpoApns(e: Pick<Envio, "evento" | "props" | "terminar"> & { i
   const aps: Record<string, unknown> = {
     timestamp: t,
     event: e.evento,
-    "content-state": { name: NOMBRE_ACTIVIDAD[e.props.tipo], props: JSON.stringify(e.props) },
+    // El idioma viaja con las props: la tarjeta trae sus textos en los dos idiomas (no puede importar).
+    "content-state": { name: NOMBRE_ACTIVIDAD[e.props.tipo], props: JSON.stringify({ ...e.props, idioma: e.idioma }) },
     // Sin noticias en 10 minutos, iOS la marca como vieja: nunca enseña un marcador congelado como vivo.
     "stale-date": t + 10 * MIN,
   };
@@ -122,6 +127,16 @@ export function jwtApns(l: Llave, ahora: number): string {
   const cabeza = b64(JSON.stringify({ alg: "ES256", kid: l.id })), cuerpo = b64(JSON.stringify({ iss: l.equipo, iat: Math.floor(ahora / 1000) }));
   const firma = sign("sha256", Buffer.from(`${cabeza}.${cuerpo}`), { key: createPrivateKey(l.pem), dsaEncoding: "ieee-p1363" });
   return `${cabeza}.${cuerpo}.${b64(firma)}`;
+}
+
+/**
+ * ¿Están las tres variables y la .p8 firma? Firma un JWT de prueba, sin red y sin enseñar nada
+ * de la llave: solo dice «lista», «falta» o «invalida». La ruta lo deja una vez en el registro.
+ */
+export function estadoApns(ahora = Date.now()): "lista" | "falta" | "invalida" {
+  const l = llaveDelEntorno();
+  if (!l) return "falta";
+  try { jwtApns(l, ahora); return "lista"; } catch { return "invalida"; }
 }
 
 type Respuesta = { status: number; razon?: string };
@@ -200,7 +215,7 @@ export async function correrActividades(base: Base, ahora = Date.now()): Promise
     if (process.env.EXPO_ACCESS_TOKEN) cabeceras.Authorization = `Bearer ${process.env.EXPO_ACCESS_TOKEN}`;
     // Solo datos (sin título ni cuerpo): la app despierta y redibuja su notificación fija.
     const mensajes = android.map((e) => ({ to: e.candidato.token, priority: "high", _contentAvailable: true,
-      data: { tipo: "actividad", evento: e.evento, terminar: e.terminar, props: e.props } }));
+      data: { tipo: "actividad", evento: e.evento, terminar: e.terminar, props: { ...e.props, idioma: e.candidato.idioma } } }));
     try {
       const res = await fetch("https://exp.host/--/api/v2/push/send", { method: "POST", headers: cabeceras, body: JSON.stringify(mensajes), signal: AbortSignal.timeout(15_000) });
       const cuerpo = (await res.json().catch(() => null)) as { data?: { status: string; details?: { error?: string } }[] } | null;

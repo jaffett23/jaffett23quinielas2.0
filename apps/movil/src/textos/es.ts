@@ -258,8 +258,8 @@ export const es = {
     misLigas: "Mis ligas", ligasNota: "Quitar una liga no borra tus puntos ni te saca de sus grupos.", ultimaLiga: "Necesitas jugar al menos una liga.",
     enGrupos1: "grupo", enGrupos: "grupos",
     avisos: "Avisos", avisosNota: "Como mucho 3 al día, de 8:00 a 22:00 en tu zona. Lo urgente (la última llamada y elegir en Último en pie) sale siempre. Lo que no suena queda en la campana de Home.",
-    aviso: { cierre: "Antes del cierre", resultado: "Tu jornada", retos: "Retos de Pronos", grupos: "Amigos y grupos", exacto: "Exacto en vivo", uep: "Último en pie" },
-    avisoNota: { cierre: "Cuando te falta llenar y está por cerrar.", resultado: "Tus puntos al terminar la jornada.", retos: "Cuando cobras o pierdes un reto.", grupos: "Solicitudes, invitaciones y cuando te sacan de un grupo.", exacto: "Cuando clavas un marcador.", uep: "Elegir antes del cierre y cómo te fue." },
+    aviso: { cierre: "Antes del cierre", resultado: "Tu jornada", retos: "Retos de Pronos", grupos: "Amigos y grupos", exacto: "Exacto en vivo", uep: "Último en pie", pantalla: "En vivo en tu pantalla" },
+    avisoNota: { cierre: "Cuando te falta llenar y está por cerrar.", resultado: "Tus puntos al terminar la jornada.", retos: "Cuando cobras o pierdes un reto.", grupos: "Solicitudes, invitaciones y cuando te sacan de un grupo.", exacto: "Cuando clavas un marcador.", uep: "Elegir antes del cierre y cómo te fue.", pantalla: "Tu partido en juego, fuera de la app." },
     idioma: "Idioma de los avisos", idiomaNota: "La app sigue el idioma de tu teléfono. Esto cambia el de los avisos y el resumen de Pronos.", espanol: "Español", ingles: "English",
     tienda: "Tienda", vestir: "Vestir", comprar: "Comprar", confirmar: "Confirmar", cancelar: "Cancelar", ponerse: "Ponerse", quitarse: "Quitarse", puesto: "Puesto", loTienes: "Lo tienes",
     teFaltan: "Te faltan", porLogro: "Por logro", comprarPor: "¿Comprar por",
@@ -336,6 +336,16 @@ export const es = {
       coin_con_deuda: "Tienes Coin pendiente por un reembolso.", corazon_en_juego: "Tu partido ya empezó.",
       corazon_tope: "Ya tienes los dos de esta temporada.", ya_lo_tienes: "Ya la tienes.",
     } as Record<string, string>,
+  },
+  fuera: {
+    widget: {
+      cierraEn: "Cierra en", cierra: "Cierra", faltan: "Te faltan {n} de {m}", tuJornada: "Tu jornada", pts: "pts",
+      tu: "Tú", pronos: "Pronos", listo: "Todo lleno", ultimoEnPie: "Último en pie", sinElegir: "Sin elegir", sinLigas: "Sin ligas",
+    },
+    partido: {
+      tu: "Tú", final: "Final", ultimoEnPie: "Último en pie", canal: "Partido en vivo",
+      estado: { gana: "Va ganando", empata: "Va empatando", pierde: "Va perdiendo", sigue: "Sigues en pie", cae: "Una vida menos" },
+    },
   },
   nav: { vivo: "En vivo", grupos: "Grupos", home: "Inicio", pronos: "Pronos", yo: "Yo" },
   web: { llevala: "Llévala contigo", llevalaNota: "Avisos antes del cierre, solo en la app.", appStore: "App Store", googlePlay: "Google Play" },

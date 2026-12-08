@@ -13,6 +13,8 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { Arranque } from "@/marca/Arranque";
 import { ProveedorSesion, useSesion } from "@/sesion/Sesion";
 import { useActualizaciones } from "@/ui/actualizaciones";
+// La tarea de Android que redibuja la notificación fija se define al cargar, también sin pantalla.
+import "@/fuera/tarea";
 
 export default function Raiz() {
   const [consultas] = useState(() => new QueryClient());

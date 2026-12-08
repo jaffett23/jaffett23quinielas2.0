@@ -6,15 +6,19 @@
     "packages/*"
   ],
   "scripts": {
+    "postinstall": "patch-package",
     "movil": "npm run start -w @jaffett23/movil",
     "web": "npm run web -w @jaffett23/movil",
     "sitio": "npm run dev -w @jaffett23/sitio",
-    "test": "npm run test -w @jaffett23/reglas && npm run test -w @jaffett23/ingesta && npm run test -w @jaffett23/legal",
+    "test": "npm run test -w @jaffett23/reglas && npm run test -w @jaffett23/ingesta && npm run test -w @jaffett23/legal && node --test apps/movil/src/fuera/*.test.ts",
     "tipos": "npm run tipos --workspaces --if-present",
     "apple-secreto": "node scripts/apple-secreto.mjs",
     "ingesta": "NODE_USE_ENV_PROXY=1 npm run ingesta -w @jaffett23/ingesta --"
   },
   "engines": {
     "node": ">=22.18"
+  },
+  "devDependencies": {
+    "patch-package": "^8.0.1"
   }
 }

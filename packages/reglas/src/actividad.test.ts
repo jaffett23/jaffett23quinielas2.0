@@ -90,3 +90,13 @@ test("el aviso de arranque lleva solo cifras", () => {
   assert.deepEqual(avisoArranque(propsDe(p({ partido_id: 1 }), "quiniela", AHORA), "es"), { titulo: "ARS 0–0 CHE", cuerpo: "Tú 2–1" });
   assert.deepEqual(avisoArranque(propsDe(p({ partido_id: 1, uep: "local", vidas: 4 }), "uep", AHORA), "en"), { titulo: "ARS 0–0 CHE", cuerpo: "Last one standing · ARS · 4 ♥" });
 });
+
+test("Android: el minuto cuenta como cambio; en iOS lo cuenta el teléfono", () => {
+  const a = propsDe(p({ partido_id: 1, minuto: "38'" }), "quiniela", AHORA);
+  const b = propsDe(p({ partido_id: 1, minuto: "39'" }), "quiniela", AHORA + 60_000);
+  const previoIos = { huella: huella(a), desde: a.reloj.desde };
+  const previoAndroid = { huella: huella(a, true), desde: a.reloj.desde };
+  assert.equal(debeMandar(previoIos, b), false);
+  assert.equal(debeMandar(previoAndroid, b, true), true);
+  assert.equal(debeMandar(previoAndroid, a, true), false);
+});

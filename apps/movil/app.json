@@ -62,6 +62,99 @@
           "resizeMode": "contain",
           "backgroundColor": "#FFFFFF"
         }
+      ],
+      [
+        "expo-widgets",
+        {
+          "groupIdentifier": "group.com.jaffett23.app",
+          "enablePushNotifications": true,
+          "frequentUpdates": true,
+          "enableAndroid": true,
+          "widgets": [
+            {
+              "name": "CierraPronto",
+              "displayName": "Cierra pronto",
+              "description": "La cuenta atrás de tu próximo cierre.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "accessoryRectangular"
+                ],
+                "configuration": {
+                  "title": "Liga",
+                  "parameters": {
+                    "liga": {
+                      "title": "Liga",
+                      "type": "enum",
+                      "dynamic": true,
+                      "values": [
+                        {
+                          "name": "La que cierra antes",
+                          "value": "auto"
+                        }
+                      ],
+                      "default": "auto"
+                    }
+                  }
+                }
+              },
+              "android": null
+            },
+            {
+              "name": "UltimoEnPie",
+              "displayName": "Último en pie",
+              "description": "Tu equipo, tus vidas y el cierre.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall"
+                ]
+              },
+              "android": null
+            },
+            {
+              "name": "TuJornada",
+              "displayName": "Tu jornada",
+              "description": "El cierre y tus puntos contra Pronos.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemMedium",
+                  "accessoryCircular"
+                ],
+                "configuration": {
+                  "title": "Liga",
+                  "parameters": {
+                    "liga": {
+                      "title": "Liga",
+                      "type": "enum",
+                      "dynamic": true,
+                      "values": [
+                        {
+                          "name": "La que cierra antes",
+                          "value": "auto"
+                        }
+                      ],
+                      "default": "auto"
+                    }
+                  }
+                }
+              },
+              "android": null
+            },
+            {
+              "name": "JornadaAndroid",
+              "displayName": "Jaffett23",
+              "description": "El cierre y tus puntos de la jornada.",
+              "ios": null,
+              "android": {
+                "minWidth": 250,
+                "minHeight": 110,
+                "targetCellWidth": 4,
+                "targetCellHeight": 2,
+                "resizeMode": "horizontal"
+              }
+            }
+          ]
+        }
       ]
     ],
     "experiments": {

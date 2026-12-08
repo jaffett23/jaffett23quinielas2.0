@@ -57,6 +57,7 @@ test("el arranque lleva aviso, atributos y content-state con props en texto", ()
   assert.equal(cs.name, "PartidoQuiniela");
   assert.equal(typeof cs.props, "string");
   assert.equal(JSON.parse(cs.props).puntos, 0);
+  assert.equal(JSON.parse(cs.props).idioma, "es");
 });
 test("el JWT de APNs es ES256 y se verifica con la llave pública", () => {
   const { privateKey } = generateKeyPairSync("ec", { namedCurve: "prime256v1" });
@@ -70,4 +71,32 @@ test("410 y BadDeviceToken matan el token; un 500 no", () => {
   assert.equal(tokenMuerto({ status: 410 }), true);
   assert.equal(tokenMuerto({ status: 400, razon: "BadDeviceToken" }), true);
   assert.equal(tokenMuerto({ status: 500 }), false);
+});
+
+test("Android manda cada minuto nuevo; iOS no", () => {
+  const ios = cand();
+  const e = planear(ios, AHORA)[0]!;
+  const actual = { partido_id: e.props.partido_id, tipo: e.props.tipo, token: "t", huella: e.anotar.huella!, reloj_desde: new Date(e.props.reloj.desde!).toISOString(), iniciada_en: new Date(AHORA).toISOString(), envios: 1 };
+  const minutoDespues = (c: ReturnType<typeof cand>) => ({ ...c, actual, partidos: c.partidos.map((x) => ({ ...x, minuto: "39'" })) });
+  assert.equal(planear(minutoDespues(ios), AHORA + 60_000).length, 0);
+  const android = { ...cand(), plataforma: "android" as const };
+  const ea = planear(android, AHORA)[0]!;
+  const actualA = { ...actual, huella: ea.anotar.huella! };
+  assert.equal(planear({ ...minutoDespues(android), actual: actualA }, AHORA + 60_000).length, 1);
+});
+
+test("estadoApns: falta sin variables, lista con una .p8 que firma, invalida con basura", async () => {
+  const { estadoApns } = await import("./actividades.ts");
+  const { generateKeyPairSync } = await import("node:crypto");
+  const antes = { ...process.env };
+  try {
+    delete process.env.APNS_LLAVE; delete process.env.APNS_LLAVE_ID; delete process.env.APNS_EQUIPO;
+    assert.equal(estadoApns(), "falta");
+    const { privateKey } = generateKeyPairSync("ec", { namedCurve: "prime256v1" });
+    process.env.APNS_LLAVE = privateKey.export({ type: "pkcs8", format: "pem" }).toString().replace(/\n/g, "\\n");
+    process.env.APNS_LLAVE_ID = "ABC123DEFG"; process.env.APNS_EQUIPO = "TEAM123456";
+    assert.equal(estadoApns(), "lista");
+    process.env.APNS_LLAVE = "no es una llave";
+    assert.equal(estadoApns(), "invalida");
+  } finally { process.env = antes; }
 });

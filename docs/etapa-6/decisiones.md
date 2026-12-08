@@ -299,6 +299,59 @@ de Braulio con su fecha, y entonces se construye.
     la `.p8` de la v1, la misma que no se revoca), `APNS_LLAVE_ID` (su Key ID) y `APNS_EQUIPO`
     (`7Q4P7USD7V`).
 
+- **`vivo_30s` encendido, 8 de diciembre de 2026 (~18:00 UTC)**, por decisión de Braulio
+  («Encender hoy y medir»). Al encenderlo apareció un error: con una sola liga en juego,
+  API-Sports rechaza `live=<id>` (pide dos o más, o `all`). `parametroLive` lo resuelve (4bee3d1);
+  desde las 18:02 UTC los marcadores se actualizan cada 30 s. El gasto del cupo se mide a las
+  22:15 UTC y se decide si se queda encendido.
+- **Llaves de APNs en Vercel, 8 de diciembre de 2026 (~18:47 UTC):** Braulio puso `APNS_LLAVE`,
+  `APNS_LLAVE_ID` y `APNS_EQUIPO` en Production (en el listado no aparecen en Preview; no hace
+  falta, la tarea solo corre en producción). Hay despliegue de producción posterior. La ruta
+  deja una línea por arranque en frío, `[vivo] APNs: lista | falta | invalida`, que firma un JWT
+  de prueba sin red y nunca enseña la llave (`estadoApns`).
+- **Paso 4 · la app, escrito el 8 de diciembre de 2026** (paso 3 validado por Braulio, «adelante
+  con el paso 3 de Widgets»). Viaja en la compilación 2.1.0 junto con Coin; en la 2.0.0, por OTA,
+  no hace nada: todo lo nativo se carga tarde y solo si existe el módulo `ExpoWidgets`.
+  - **Dependencias:** `expo-widgets ~58.0.31`, `@expo/ui ~58.1.0`, `expo-task-manager ~58.0.15`, y
+    un parche (`patches/@expo+ui+58.1.0.patch`, con `patch-package` en `postinstall`) que añade
+    `showsHours` al reloj de SwiftUI: sin él, pasado el minuto 59 se leería «1:05:12».
+  - **`app.json`:** el plugin de `expo-widgets` con el grupo `group.com.jaffett23.app`, push de
+    Live Activities, actualizaciones frecuentes y cuatro widgets: `CierraPronto` (chico y
+    rectangular del bloqueo), `UltimoEnPie` (chico), `TuJornada` (mediano y circular del
+    bloqueo) y `JornadaAndroid` (4×2). El `prebuild` genera la extensión, los entitlements y las
+    llaves del Info.plist (comprobado; las carpetas generadas no se suben).
+  - **Migración 053** (`053_actividades_app.sql`, **sin aplicar**): `actividad_token_actual`
+    (la app no puede leer de qué partido es una tarjeta que arrancó el servidor; el token se
+    pega a la actividad abierta de ese tipo), `actividad_mia` (lo que el teléfono necesita para
+    arrancar una tarjeta él mismo en iOS anterior a 17.2) y `duelos_jornada` (tus puntos y los de
+    Pronos en la jornada en curso, para los widgets). Ensayo 18 de 18 en una copia local:
+    `ensayos/053-actividades-app-ensayo.sql`.
+  - **Reglas puras:** `packages/reglas/src/widgets.ts` (lo que enseña cada widget y la vista de la
+    notificación fija de Android, 7 pruebas). La huella de `actividad.ts` cuenta el minuto en
+    Android, porque allá no hay reloj que corra solo.
+  - **La app** (`apps/movil/src/fuera/`): `ios/PartidoQuiniela`, `ios/PartidoUep`,
+    `ios/CierraPronto`, `ios/UltimoEnPie`, `ios/TuJornada`, `android/Jornada`,
+    `android/NotiPartido`; `registro.ios.ts` / `registro.android.ts` (token de arranque, tokens de
+    cada tarjeta, arranque local, foto de los widgets); `tarea.android.ts` (el push de datos
+    redibuja la notificación fija); `Fuera.tsx` se monta dentro de la sesión. Salir de la cuenta
+    olvida el aparato. El 7.º interruptor «En vivo en tu pantalla» sale en Yo solo donde hay
+    módulo nativo.
+  - **Las funciones `'widget'` se convierten en texto** y no pueden importar: colores, textos y
+    nombres de liga van copiados entre marcas `espejo:…`, y `fuera-espejo.test.ts` (dentro de
+    `npm test`) falla si se separan de `tema.ts`, de `textos/` o de las reglas.
+  - **Diferencias con el artefacto 49, a la vista de Braulio:** la prenda es la playera de SF
+    Symbols en los dos colores del equipo (un widget no puede leer los PNG de la app sin
+    copiarlos al grupo; se cambia por las prendas reales cuando estén en el grupo); el reloj de
+    la Isla corre en m:ss; la tarjeta no lleva «J16» en la cabecera; las cifras van en SF Rounded
+    (Nunito no llega a la extensión); el widget Android enseña la hora del cierre en vez de la
+    cuenta atrás y la línea de tiempo no marca los goles; `CierraPronto` y `TuJornada` piden
+    iOS 17 (la liga se elige al editar el widget); los widgets se actualizan cuando la app está
+    abierta (y cada 5 minutos mientras siga abierta).
+  - **Probado:** 188 de reglas, 68 de ingesta, 4 de legal y 3 de espejos; tipos limpios (salvo el
+    error viejo de `BarraLateral`); exportación de iOS y de la web (en la web no entra ningún
+    widget). **Sin probar:** todo lo que necesita la extensión compilada: se prueba en la
+    compilación interna 2.1.0.
+
 ## 5. Fantasy
 
 Paso 1 en `47-fantasy-paso-1.md` (7 de diciembre de 2026). Tabla de precios de prueba con el

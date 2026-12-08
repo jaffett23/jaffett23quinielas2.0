@@ -24,10 +24,11 @@ export type LigaCatalogo = { id: number; nombre: string; deporte: string; orden:
 export const MINUTOS_PRONTO = 30;
 const CADA_MINUTO = 60_000;
 
-export function useResumenHome() {
+/** `cadaMinuto: false` para quien solo escucha (los widgets, fuera/Fuera.tsx): no agrega su propia consulta cada minuto. */
+export function useResumenHome(cadaMinuto = true) {
   return useQuery({
     queryKey: ["home", "resumen"],
-    refetchInterval: CADA_MINUTO,
+    refetchInterval: cadaMinuto ? CADA_MINUTO : false,
     queryFn: async (): Promise<LigaHome[]> => {
       const { data, error } = await supabase.rpc("resumen_home");
       if (error) throw error;

@@ -153,10 +153,14 @@ export function propsDe(p: PartidoActividad, tipo: Tipo, consultadoEn: number): 
 
 // ── Cuándo se manda ─────────────────────────────────────────────────────────
 
-/** Todo lo que se ve, menos el arranque del reloj (que se mira aparte, con tolerancia). */
-export function huella(props: Props): string {
+/**
+ * Todo lo que se ve, menos el arranque del reloj (que se mira aparte, con tolerancia).
+ * `conMinuto`: Android no tiene un reloj que corra solo en la notificación (iOS sí, el `Text` con
+ * `timer`), así que allí el minuto es parte de lo que se ve y cada minuto nuevo se manda.
+ */
+export function huella(props: Props, conMinuto = false): string {
   const { reloj, ...resto } = props;
-  return JSON.stringify({ ...resto, reloj: reloj.texto && reloj.desde == null ? reloj.texto : reloj.desde == null ? "" : "corre" });
+  return JSON.stringify({ ...resto, reloj: conMinuto || (reloj.texto && reloj.desde == null) ? reloj.texto : reloj.desde == null ? "" : "corre" });
 }
 
 export type Enviado = { huella: string; desde: number | null } | null;
@@ -164,9 +168,9 @@ export type Enviado = { huella: string; desde: number | null } | null;
 /** El reloj del teléfono puede ir hasta un minuto desfasado antes de corregirlo. */
 export const DESFASE_MAX_MS = 60_000;
 
-export function debeMandar(previo: Enviado, props: Props): boolean {
+export function debeMandar(previo: Enviado, props: Props, conMinuto = false): boolean {
   if (!previo) return true;
-  if (previo.huella !== huella(props)) return true;
+  if (previo.huella !== huella(props, conMinuto)) return true;
   if (props.reloj.desde == null || previo.desde == null) return false;
   return Math.abs(props.reloj.desde - previo.desde) > DESFASE_MAX_MS;
 }

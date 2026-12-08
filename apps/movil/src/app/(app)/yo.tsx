@@ -30,7 +30,8 @@ import { Segmento } from "@/ui/Segmento";
 import { Vidrio } from "@/ui/Vidrio";
 import { AvisoBorrado, AvisoSuspension, Cuenta } from "@/yo/Cuenta";
 import { Tienda } from "@/yo/Tienda";
-import { AVISOS, type Yo as DatosYo, useCambiarAjustes, usePonerLiga, useYo, zonaDelAparato } from "@/yo/datos";
+import { AVISOS, AVISOS_CON_PANTALLA, type Yo as DatosYo, useCambiarAjustes, usePonerLiga, useYo, zonaDelAparato } from "@/yo/datos";
+import { fueraDisponible } from "@/fuera/base";
 import { useJalar } from "@/ui/recarga";
 import { useFuncion } from "@/ui/funciones";
 import { useMonedero } from "@/coin/datos";
@@ -132,7 +133,7 @@ function Ajustes({ y, alSalir }: { y: DatosYo; alSalir: () => void }) {
           <Text style={e.rotulo}>{t.yo.avisos}</Text>
           <EstadoPermiso />
           <Vidrio style={e.lista}>
-            {AVISOS.map((k, i) => (
+            {(fueraDisponible ? AVISOS_CON_PANTALLA : AVISOS).map((k, i) => (
               <View key={k} style={i > 0 && e.linea}>
                 <Interruptor titulo={t.yo.aviso[k]} nota={t.yo.avisoNota[k]} valor={a.avisos?.[k] !== false} testID={`yo-aviso-${k}`} alCambiar={(v) => ajustes.mutate({ avisos: { [k]: v } })} />
               </View>

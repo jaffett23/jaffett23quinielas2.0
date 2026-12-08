@@ -1,0 +1,23 @@
+diff --git a/node_modules/@expo/ui/ios/TextView.swift b/node_modules/@expo/ui/ios/TextView.swift
+index 7dfe0a9..8fc4605 100644
+--- a/node_modules/@expo/ui/ios/TextView.swift
++++ b/node_modules/@expo/ui/ios/TextView.swift
+@@ -25,6 +25,8 @@ public final class TextViewProps: UIBaseViewProps {
+   @Field public var timerInterval: ClosedRangeDate?
+   @Field public var countsDown: Bool?
+   @Field public var pauseTime: Date?
++  // Jaffett23 (patches/): con false, un reloj de más de una hora se lee «65:12», no «1:05:12».
++  @Field public var showsHours: Bool?
+ 
+   // Override default frame alignment for text views
+   override var defaultFrameAlignment: Alignment { .leading }
+@@ -53,7 +55,8 @@ public struct TextView: ExpoSwiftUI.View {
+       text = Text(
+         timerInterval: ClosedRange(uncheckedBounds: (lower: lower, upper: upper)),
+         pauseTime: props.pauseTime,
+-        countsDown: props.countsDown ?? true
++        countsDown: props.countsDown ?? true,
++        showsHours: props.showsHours ?? true
+       )
+     } else if let date = props.date {
+       text = Text(date, style: props.dateStyle?.toSwiftUI() ?? .date)
