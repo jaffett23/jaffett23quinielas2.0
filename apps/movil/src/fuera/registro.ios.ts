@@ -125,9 +125,17 @@ export function arrancarFuera(): () => void {
 }
 
 /** Lo que dibujan los widgets: lo calcula widgetsDe (reglas) y aquí solo se entrega. */
-export function escribirWidgets(props: PropsWidgets): void {
+/**
+ * iOS guarda la línea de tiempo en UserDefaults del App Group, que no acepta `null` (NSNull no es
+ * un valor de plist): con un solo null la escritura truena y el widget queda vacío (visto en la
+ * 2.1.0 interna, 8 dic 2026). Se quitan antes de entregar; los diseños usan `== null`.
+ */
+const sinNulos = <T,>(x: T): T => JSON.parse(JSON.stringify(x, (_k, v: unknown) => (v === null ? undefined : v))) as T;
+
+export function escribirWidgets(crudas: PropsWidgets): void {
   if (!cargar() || !widgets) return;
   const w = widgets;
+  const props = sinNulos(crudas);
   const intenta = (donde: string, f: () => void) => { try { f(); } catch (e) { anotar(donde)(e); } };
   intenta("widget cierra", () => w.cierra.updateSnapshot(props));
   intenta("widget uep", () => w.uep.updateSnapshot(props));
