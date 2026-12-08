@@ -642,3 +642,36 @@ Vive en `config.fantasy` (`cambio_coin`), así que cambiarlo es un `update`.
   navegador a 390 px con la base simulada: primera vez, con favoritos, el tope (tiembla y
   «Ya tienes 3 de Liga MX»), la búsqueda por apodo («pandilla» → Rayados) y el filtro por liga.
   **Sin probar:** el teléfono, y la 054 en producción (el ensayo lo corre Braulio en el SQL Editor).
+
+### Paso 3 · la base (8 de diciembre de 2026)
+
+`packages/reglas/src/fantasy.ts` (29 pruebas) y `supabase/migrations/055_fantasy.sql`, gemelas:
+si cambia una, cambia la otra. **La 055 está sin aplicar**: la aplica Braulio en el SQL Editor y
+después corre `/mnt/project-files/ensayos/055-fantasy-ensayo.sql` (54 pruebas en una transacción
+que se deshace; 54 de 54 en una copia local de Postgres 16 con la 001–053, y la 055 aplicada dos
+veces sin error).
+
+Qué trae: `fantasy_jugadores` (con su id de API-Sports en `ids_proveedor`, entidad `jugador`),
+`fantasy_precios` (fijos por edición; el panel corrige y el cálculo no pisa la corrección),
+`fantasy_cifras` (las escribe la ingesta; los puntos los pone un disparador con la tabla §5.2),
+`fantasy_plantillas` (una fila por jornada en que se guardó), `fantasy_presupuesto` (libro
+inmutable con llave por jornada) y `fantasy_jornadas` (en vivo hasta que se cierra). La app:
+`fantasy_guardar`, `fantasy_mia`, `fantasy_mercado`, `fantasy_tabla` (país, amigos o grupo de
+Fantasy; `rank()`), `fantasy_plantilla_de`. El servidor: `fantasy_guardar_cifras`,
+`fantasy_calcular_vivo`, `fantasy_calcular_jornada`, `fantasy_cargar_precios`,
+`actividades_fantasy` (la Live Activity; las funciones de quiniela y Último en pie no se tocan).
+El panel: `admin_fantasy_precio`, `admin_fantasy_posicion`. Interruptor `fantasy`, apagado.
+Reglas en `config.fantasy` (150, 200, 3 por punto, 2 + 2 cambios, 5 Coin).
+
+Lecturas mías, sin confirmar:
+- **Cierre por jugador:** un jugador cuyo partido ya empezó no entra, no sale, no cambia entre
+  titulares y banca, y no se le quita ni se le da el gafete. Quien llega tarde arma con los que
+  faltan por jugar.
+- **Un pospuesto o un aplazado fuera de la ventana** cuenta como «sin minutos» (entra la banca) y
+  la jornada se cierra sin esperarlo; lo que sume después no cambia una jornada cerrada.
+- **Cambios pagados:** se cobra solo lo que no se pagó antes en esa jornada; deshacer un cambio
+  pagado no devuelve la Coin, y rehacerlo no la cobra otra vez. Si la tienda reembolsa esa
+  Coin, el cambio no se deshace y lo que falte queda como deuda.
+- **La plantilla ajena** solo enseña a los jugadores que ya cerraron, como el marcador de una
+  quiniela.
+- Solo jornadas regulares: la liguilla no cuenta.
