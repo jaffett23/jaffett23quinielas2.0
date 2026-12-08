@@ -532,3 +532,36 @@ sube su presupuesto.
     («98:24» era 90+8) y en la Isla se cortaba («100:…»). Braulio había pedido el minuto en la
     Isla (ajuste de las 11:08).
 
+
+### Los retos que suben el presupuesto, de Braulio, 8 de diciembre de 2026 a las 16:21 de CDMX
+
+Sustituyen a la propuesta de los cinco retos con Pronos de arriba. Se miden cada jornada, con
+los once titulares de tu plantilla (la banca no cuenta):
+
+| # | Reto | Recompensa por jornada |
+|---|---|---|
+| 1 | **Once titulares:** tus once titulares fueron titulares en sus partidos | 1 |
+| 2 | **Más de 25:** hiciste más de 25 puntos en la jornada | 2 |
+| 3 | **Muro o goleada:** no recibiste goles (tu portero con la portería en cero) o tus jugadores marcaron más de tres goles entre todos; lo que llegue primero, una sola vez | 1 |
+| 4 | **Juego limpio:** ninguno de tus once vio tarjeta en la jornada | 1 |
+
+Como mucho 5 por jornada; de 150 a 200 hacen falta 50, así que el tope se alcanza, como pronto,
+en la jornada 10.
+
+**Medido con los 153 partidos del Apertura 2026** (precios con el mejor de cada posición en 23,
+capitán doble, sin cambios a lo largo del torneo; jornadas de 17 en que se cumple):
+
+| Plantilla | Once titulares | Más de 25 | Muro o goleada | Juego limpio | Por jornada | Al final |
+|---|---|---|---|---|---|---|
+| La mejor posible con 150 | 0 | 12 | 5 | 10 | ~2.3 | ~189 |
+| La mejor posible con 200 | 0 | 17 | 11 | 6 | ~3.0 | 200 |
+| Al azar, jugadores habituales, 170 o menos (3,000) | 0.0 | 7.3 | 3.4 | 5.5 | ~1.4 | ~174 |
+
+- **Once titulares** casi nunca sale por casualidad, pero sí se puede buscar: hay once jugadores
+  (uno por puesto de un 4-4-2) que fueron titulares las 17 jornadas. Premia elegir fijos en vez
+  de figuras que rotan, y usar los cambios cuando salen las alineaciones.
+- **Más de 25** lo cumple casi siempre quien ya tiene presupuesto alto (17 de 17 con 200) y el
+  43 % de las jornadas una plantilla común: el que va adelante sube más rápido.
+- **Muro o goleada** y **Juego limpio** salen una de cada tres o cuatro jornadas.
+
+Abierto: si cada punto sube el presupuesto 1 a 1 o se juntan de 5 en 5 (tarjeta de decisión).
