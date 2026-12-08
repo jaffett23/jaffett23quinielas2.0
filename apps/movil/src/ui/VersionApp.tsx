@@ -17,6 +17,7 @@ import { supabase } from "@/datos";
 import { color, fuente, radio } from "@/tema";
 import { localeApp, t } from "@/textos";
 import { Vidrio } from "./Vidrio";
+import { diagnosticoFuera } from "@/fuera/registro";
 
 type Estado = { tipo: "nada" } | { tipo: "buscando" } | { tipo: "al_dia" } | { tipo: "lista" } | { tipo: "error"; texto: string } | { tipo: "enviado" };
 
@@ -43,10 +44,11 @@ export function VersionApp() {
     setEstado({ tipo: "buscando" });
     try {
       const registro = activas ? await Updates.readLogEntriesAsync(24 * 3_600_000) : [];
+      const fuera = await diagnosticoFuera().catch((e: unknown) => ({ error: String(e) }));
       const { error } = await supabase.rpc("enviar_diagnostico", { p_datos: {
         plataforma: Platform.OS, canal: Updates.channel, runtime: Updates.runtimeVersion, actualizacion: id, integrada: Updates.isEmbeddedLaunch,
         emergencia: Updates.isEmergencyLaunch, motivo: Updates.emergencyLaunchReason, creada: Updates.createdAt?.toISOString() ?? null,
-        registro: registro.slice(-120).map((r) => ({ t: r.timestamp, nivel: r.level, codigo: r.code, msj: String(r.message).slice(0, 400), act: r.updateId ?? null })),
+        fuera, registro: registro.slice(-120).map((r) => ({ t: r.timestamp, nivel: r.level, codigo: r.code, msj: String(r.message).slice(0, 400), act: r.updateId ?? null })),
       } });
       if (error) throw error;
       setEstado({ tipo: "enviado" });

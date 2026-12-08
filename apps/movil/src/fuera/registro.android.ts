@@ -38,3 +38,8 @@ export function escribirWidgets(props: PropsWidgets): void {
   const horas = Object.fromEntries(props.ligas.flatMap((l) => (l.cierre != null ? [[l.clave, hora(l.cierre)]] : [])));
   widget.updateSnapshot({ ...props, hora: horas });
 }
+
+/** Para «Enviar diagnóstico». */
+export async function diagnosticoFuera(): Promise<object> {
+  return { disponible: fueraDisponible };
+}

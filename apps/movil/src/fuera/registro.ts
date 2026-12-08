@@ -6,3 +6,7 @@ export function arrancarFuera(): () => void {
 }
 
 export function escribirWidgets(_props: PropsWidgets): void {}
+
+export async function diagnosticoFuera(): Promise<object> {
+  return { disponible: false };
+}

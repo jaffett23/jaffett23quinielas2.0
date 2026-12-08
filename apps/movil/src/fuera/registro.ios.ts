@@ -17,12 +17,15 @@ type Fabricas = Record<Tipo, import("expo-widgets").LiveActivityFactory<object>>
 type Widgets = { cierra: import("expo-widgets").Widget<PropsWidgets, { liga?: string }>; uep: import("expo-widgets").Widget<PropsWidgets>; jornada: import("expo-widgets").Widget<PropsWidgets, { liga?: string }> };
 
 let fabricas: Fabricas | null = null;
+/** Lo que falló aquí (se traga para no tumbar la app): sale en «Enviar diagnóstico». */
+const errores: string[] = [];
+const anotar = (donde: string) => (e: unknown) => { errores.push(`${new Date().toISOString()} ${donde}: ${e instanceof Error ? e.message : String(e)}`.slice(0, 300)); if (errores.length > 30) errores.shift(); };
 let widgets: Widgets | null = null;
 
 /** Registrar los diseños es crear las fábricas: desde ahí, una tarjeta que arranque el servidor ya sabe dibujarse. */
 function cargar(): boolean {
   if (!fueraDisponible) return false;
-  if (!fabricas) {
+  if (!fabricas) try {
     /* eslint-disable @typescript-eslint/no-require-imports */
     fabricas = {
       quiniela: (require("./ios/PartidoQuiniela") as typeof import("./ios/PartidoQuiniela")).default as Fabricas["quiniela"],
@@ -33,7 +36,7 @@ function cargar(): boolean {
       uep: (require("./ios/UltimoEnPie") as typeof import("./ios/UltimoEnPie")).default,
       jornada: (require("./ios/TuJornada") as typeof import("./ios/TuJornada")).default,
     };
-  }
+  } catch (e) { anotar("cargar")(e); fabricas = null; widgets = null; return false; }
   return true;
 }
 
@@ -116,18 +119,34 @@ export function arrancarFuera(): () => void {
     const inst = await instalacion();
     suscripciones.push(addPushToStartTokenListener((e) => { void registrarAparato(inst, e.activityPushToStartToken).catch(() => {}); }));
     await paso();
-  })().catch(() => {});
-  const alVolver = AppState.addEventListener("change", (s) => { if (s === "active") void paso().catch(() => {}); });
+  })().catch(anotar("arrancar"));
+  const alVolver = AppState.addEventListener("change", (s) => { if (s === "active") void paso().catch(anotar("paso")); });
   return () => { vivo = false; alVolver.remove(); suscripciones.splice(0).forEach((s) => s.remove()); };
 }
 
 /** Lo que dibujan los widgets: lo calcula widgetsDe (reglas) y aquí solo se entrega. */
 export function escribirWidgets(props: PropsWidgets): void {
   if (!cargar() || !widgets) return;
-  widgets.cierra.updateSnapshot(props);
-  widgets.uep.updateSnapshot(props);
-  widgets.jornada.updateSnapshot(props);
+  const w = widgets;
+  const intenta = (donde: string, f: () => void) => { try { f(); } catch (e) { anotar(donde)(e); } };
+  intenta("widget cierra", () => w.cierra.updateSnapshot(props));
+  intenta("widget uep", () => w.uep.updateSnapshot(props));
+  intenta("widget jornada", () => w.jornada.updateSnapshot(props));
   const opciones = opcionesDeLiga(props);
-  widgets.cierra.setConfigurationParameterEnum("liga", opciones);
-  widgets.jornada.setConfigurationParameterEnum("liga", opciones);
+  intenta("opciones", () => { w.cierra.setConfigurationParameterEnum("liga", opciones); w.jornada.setConfigurationParameterEnum("liga", opciones); });
+}
+
+/** Para «Enviar diagnóstico»: si el módulo está, qué guardó el teléfono y qué falló. */
+export async function diagnosticoFuera(): Promise<object> {
+  const r: Record<string, unknown> = { disponible: fueraDisponible, cargado: cargar(), ios: String(Platform.Version) };
+  if (widgets) {
+    for (const [k, w] of Object.entries(widgets)) {
+      r[`timeline_${k}`] = await w.getTimeline().then((t) => t.length).catch((e: unknown) => `error: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+  if (fabricas) for (const tipo of ["quiniela", "uep"] as Tipo[]) {
+    try { r[`tarjetas_${tipo}`] = fabricas[tipo].getInstances().length; } catch (e) { r[`tarjetas_${tipo}`] = `error: ${e instanceof Error ? e.message : String(e)}`; }
+  }
+  r.errores = errores.slice();
+  return r;
 }
