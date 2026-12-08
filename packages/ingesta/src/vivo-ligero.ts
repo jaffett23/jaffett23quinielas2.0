@@ -46,6 +46,15 @@ export function filaAmericano(g: JuegoVivo): FilaLigera {
   };
 }
 
+/**
+ * El filtro `live` del futbol solo acepta «all» o dos ids o más (`39-140`): con una sola liga
+ * contesta error (medido el 8 de diciembre de 2026, Champions sola). Con una se pide todo y se
+ * filtra aquí; cuesta la misma petición.
+ */
+export function parametroLive(ids: number[]): string {
+  return ids.length >= 2 ? ids.join("-") : "all";
+}
+
 /** Lo que estaba en juego y ya no aparece en la lista en vivo: se pide por id. */
 export function desaparecidos(enCurso: string[], vistos: Set<string>, ligasConsultadas: Set<"futbol" | "americano">): { futbol: string[]; americano: string[] } {
   const faltan = enCurso.filter((id) => !vistos.has(id));
@@ -70,7 +79,7 @@ export async function correrLigero(base: Base): Promise<ResultadoLigero> {
   if (futbol.length) {
     try {
       const ids = new Set(futbol.map((l) => l.id));
-      const vivos = await pedir<FixtureVivo>("futbol", "/fixtures", { live: futbol.map((l) => l.id).join("-") });
+      const vivos = await pedir<FixtureVivo>("futbol", "/fixtures", { live: parametroLive(futbol.map((l) => l.id)) });
       r.peticiones++; consultadas.add("futbol");
       filas.push(...vivos.filter((f) => ids.has(f.league.id)).map(filaFutbol));
     } catch (e) { r.errores.push(e instanceof Error ? e.message : String(e)); }

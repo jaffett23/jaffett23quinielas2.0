@@ -298,3 +298,7 @@ ya evita. Si alguien reescribe el envío, que no las pierda:
 - **Arrancar desde el servidor exige `alert`**, o no arranca, también sin error.
 - **Un token de una compilación interna solo sirve con `api.sandbox.push.apple.com`**, y uno de
   tienda solo con `api.push.apple.com`. La app manda su `entorno` con cada token.
+- **`/fixtures?live=` del futbol no acepta un id solo** (`live=2` contesta «The Live field does not
+  match…» y no trae nada). Pide dos o más (`39-140`) o `all`. Pasó el 8 de diciembre de 2026 con la
+  Champions sola en juego: la consulta de 30 s no actualizó nada durante 30 minutos hasta que
+  `parametroLive` lo resolvió. Lo vimos porque el marcador solo cambiaba a los :x0 y :x5.

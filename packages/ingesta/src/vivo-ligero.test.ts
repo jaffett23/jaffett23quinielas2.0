@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { desaparecidos, filaAmericano, filaFutbol } from "./vivo-ligero.ts";
+import { desaparecidos, filaAmericano, filaFutbol, parametroLive } from "./vivo-ligero.ts";
 
 test("futbol: marcador, estatus y minuto de la consulta en vivo", () => {
   const f = { fixture: { id: 5, status: { short: "2H", elapsed: 67, extra: null } }, league: { id: 39 }, goals: { home: 1, away: 1 }, score: { penalty: { home: null, away: null } } };
@@ -16,4 +16,10 @@ test("NFL: el reloj tal como viene", () => {
 test("lo que estaba en juego y ya no sale se pide por id, solo del deporte consultado", () => {
   const r = desaparecidos(["futbol:1", "futbol:2", "americano:3"], new Set(["futbol:1"]), new Set(["futbol"]));
   assert.deepEqual(r, { futbol: ["2"], americano: [] });
+});
+
+test("live: una sola liga pide todo; dos o más van juntas", () => {
+  assert.equal(parametroLive([2]), "all");
+  assert.equal(parametroLive([39, 140, 2]), "39-140-2");
+  assert.equal(parametroLive([]), "all");
 });
