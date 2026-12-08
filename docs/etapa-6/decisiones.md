@@ -390,3 +390,21 @@ El artefacto `50-fantasy.html`, con tres variantes de armar la plantilla, la jor
 la tabla. La migración de Fantasy será la **053** o posterior: la 052 es la de las actividades
 (hilo de los widgets), que ya deja lugar a una Live Activity de Fantasy (`actividades.tipo =
 'fantasy'`, por jornada).
+
+### Paso 2 · lo elegido, 8 de diciembre de 2026 a las 12:43 de CDMX
+
+En `50-fantasy.html` (sección «Lo elegido»):
+
+- **Armar: A, la cancha.** Once prendas sobre la cancha de vidrio, la banca abajo, y arriba la
+  tarjeta del presupuesto (lo que queda de tu tope, el riel con la marca de 150 y los diez
+  escalones de 5) con los cambios: 2 fichas gratis y 2 de Coin punteadas en oro.
+- **En vivo: A, la cancha viva, con dos ajustes de Braulio:** los puntos ganados van en una
+  píldora **lima**, y el jugador cuyo partido ya terminó **se bloquea y se oscurece** (prenda
+  oscurecida, nombre en tinta y un candado). Quien está jugando lleva el punto lima; quien no ha
+  jugado, la hora de su partido.
+- **Tabla: C, tu lugar, con un ajuste:** arriba, **los tres primeros con Blobatar, usuario y
+  puntos**; luego tu puesto en grande con la curva, y los tres de arriba y de abajo.
+
+Pendiente del visto bueno de Braulio para cerrar las reglas del paso 2: los topes por posición
+(recomendado POR 17 · DEF 16 · MED 21 · DEL 23), el orden de desempate de arriba y los tres
+retos con Pronos que suben el presupuesto.

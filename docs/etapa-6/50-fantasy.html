@@ -228,6 +228,21 @@ h1 b { color: var(--magenta); }
 .elegido { margin-top: 64px; padding: 22px; border-radius: 26px; background: var(--velo); }
 .elegido h2 { margin: 0 0 6px; font-family: var(--titulo); font-weight: 800; font-size: 26px; letter-spacing: -.025em; }
 .elegido p { margin: 0; color: var(--tinta-2); max-width: 80ch; }
+
+/* Lo elegido (8 dic 2026) */
+.jug .val.ganado { font-family: var(--titulo); font-size: 12.5px; color: var(--lima-tinta); background: var(--lima); padding: 0 7px; border-radius: 99px; box-shadow: inset 0 0 0 1px rgba(36,51,10,.18); }
+.jug.cerrado > svg { filter: brightness(.55) saturate(.7); }
+.jug.cerrado .nom { background: rgba(12,11,18,.78); color: #fff; }
+.jug .candado { position: absolute; z-index: 2; top: 16px; left: 50%; transform: translateX(-50%); width: 18px; height: 18px; border-radius: 50%; background: rgba(12,11,18,.82); display: grid; place-items: center; box-shadow: 0 0 0 2px #fff; }
+.podio3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.podio3 .lug { display: grid; justify-items: center; gap: 2px; padding: 8px 4px 8px; border-radius: 18px; background: rgba(255,255,255,.7); box-shadow: inset 0 0 0 1px var(--linea); text-align: center; position: relative; }
+.podio3 .lug.uno { background: linear-gradient(180deg, rgba(239,48,147,.16), rgba(239,48,147,.04)); box-shadow: inset 0 0 0 1px rgba(239,48,147,.25); }
+.podio3 .lug .n { font-size: 11px; font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.podio3 .lug .p { font-family: var(--titulo); font-weight: 800; font-size: 15px; line-height: 1; }
+.podio3 .lug .l { position: absolute; top: 6px; left: 8px; font-family: var(--titulo); font-weight: 800; font-size: 12px; color: var(--tinta-3); }
+.podio3 .lug.uno .l { color: var(--magenta-tinta); }
+.elegido .tres { margin-top: 22px; }
+.elegido h3 { font-family: var(--titulo); font-weight: 700; font-size: 18px; margin: 0; }
 @media (prefers-reduced-motion: no-preference) { .tel .cuerpo > * { animation: entra .4s cubic-bezier(.2,1.2,.4,1) both; } @keyframes entra { from { opacity: 0; transform: translateY(6px); } } }
 </style>
 </head>
@@ -324,7 +339,12 @@ h1 b { color: var(--magenta); }
 
   <section class="elegido" id="elegido">
     <h2>Lo elegido</h2>
-    <p>Pendiente de la elección de Braulio.</p>
+    <p>Elegido por Braulio el 8 de diciembre de 2026 a las 12:43 de CDMX. <b>Armar: A</b>, la cancha. <b>En vivo: A</b>, la cancha viva, con los puntos ganados en una píldora lima, y el jugador cuyo partido ya terminó, bloqueado y oscurecido. <b>Tabla: C</b>, tu lugar, con los tres primeros con Blobatar, usuario y puntos. Los botones de las secciones 1, 2 y 3 también mueven estos teléfonos.</p>
+    <div class="tres">
+      <article class="var"><h3>Armar · A</h3><div data-tel="elegido-armar"></div></article>
+      <article class="var"><h3>En vivo · A, ajustada</h3><div data-tel="elegido-vivo"></div></article>
+      <article class="var"><h3>Tabla · C, ajustada</h3><div data-tel="elegido-tabla"></div></article>
+    </div>
   </section>
   <p class="pie">Jaffett23 · Etapa 6 · artefacto 50 · 8 de diciembre de 2026 · cifras de ejemplo · sin escudos ni logotipos: las prendas usan colores de muestra.</p>
 </main>
@@ -609,12 +629,45 @@ h1 b { color: var(--magenta); }
       <div class="lista vidrio">${vecinos().map((g, i) => filaSimple(g, PRIMERO_CERCA() + i)).join("")}</div>`);
   }
 
+
+  /* ── Lo elegido ────────────────────────────────────────────────────────── */
+  const candado = `<span class="candado"><svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="#fff"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span>`;
+  function jugVivo(j) {
+    const v = vActual(j);
+    const capi = j.c ? `<span class="cap">C</span>` : j.vc ? `<span class="cap v">V</span>` : "";
+    if (v.e === "prox") return `<div class="jug">${capi}${prenda(j.eq, 36)}<span class="nom">${j.n}</span><span class="val espera">${v.d.replace("Dom ", "")}</span></div>`;
+    const jugando = v.e === "vivo" && S.vivo === "juego";
+    const pts = v.pts > 0 ? `<span class="val ganado">${v.pts}</span>` : `<span class="val pts">0</span>`;
+    return `<div class="jug ${jugando ? "" : "cerrado"}" aria-label="${j.n}, ${v.pts} puntos${jugando ? ", jugando" : ", terminó"}">${jugando ? `<span class="vivo"></span>` : candado}${capi}${prenda(j.eq, 36)}<span class="nom">${j.n}</span>${pts}</div>`;
+  }
+  function elegidoVivo() {
+    const t = totalVivo(), r = RIVALES();
+    const lin = (pos) => `<div class="linea-c">${PL.filter((j) => j.pos === pos).map(jugVivo).join("")}</div>`;
+    const ban = `<div class="banca vidrio"><span class="rot">Banca</span>${BANCA.map((j) => {
+      const entra = S.vivo === "final" && j.k === "chavez";
+      return `<div class="jug ${entra ? "" : "cerrado"}">${entra ? "" : candado}${prenda(j.eq, 30)}<span class="nom">${j.n}</span>${entra ? `<span class="val ganado">+2</span>` : `<span class="val pts">–</span>`}</div>`;
+    }).join("")}</div>`;
+    return tel(`<div class="cab"><div><h3>Jornada 5</h3><span class="sub">${S.vivo === "final" ? "Terminó" : "3 jugando · 2 por jugar"}</span></div><span class="cifra" style="font-size:34px">${t}</span></div>
+      <div style="display:flex;gap:6px;padding:0 2px"><span class="pildora">${pronosIcono(14)} Pronos ${r.pronos}</span><span class="pildora">País ${r.pais}</span>${t > r.pronos ? `<span class="pildora lima">+${t - r.pronos}</span>` : ""}</div>
+      <div class="cancha vidrio"><span class="media"></span>${lin("DEL")}${lin("MED")}${lin("DEF")}${lin("POR")}</div>${ban}
+      ${S.vivo === "final" ? `<div class="entra">${prenda("chivas", 24)} Á. Chávez entró por Sepúlveda · +2</div>` : ""}`);
+  }
+  function elegidoTabla() {
+    const total = 1240;
+    const barras = [2, 4, 7, 12, 19, 27, 33, 36, 31, 24, 16, 9, 5, 3, 1].map((h, i) => `<i class="${i === (S.tabla === "edicion" ? 10 : 11) ? "tu" : ""}" style="height:${h * 1.4 + 4}px"></i>`).join("");
+    const podio = [ARRIBA[0], ARRIBA[1], ARRIBA[2]].map((g, i) => `<div class="lug ${i === 0 ? "uno" : ""}"><span class="l">${i + 1}</span>${avatar(g, i === 0 ? 48 : 40)}<span class="n">${g.n}</span><span class="p">${puntos(g)}</span></div>`).join("");
+    return tel(`<div class="cab"><div><h3>Tabla</h3><span class="sub">Fantasy · Clausura 2027</span></div><span class="x">×</span></div>${segmento()}
+      <div class="podio3">${podio}</div>
+      <div class="total vidrio"><div style="display:flex;align-items:end;justify-content:space-between;gap:10px"><div><span class="num" style="font-size:52px">${MIO()}</span><span style="font-weight:700;color:var(--tinta-3)"> de ${total.toLocaleString("es-MX")}</span></div>${S.tabla === "edicion" ? `<span class="pildora lima">▲ 4</span>` : ""}</div>
+        <div class="dist">${barras}</div></div>
+      <div class="lista vidrio">${vecinos().map((g, i) => filaSimple(g, PRIMERO_CERCA() + i)).join("")}</div>`);
+  }
   const LEY = {
     armar: { libre: "Antes de la jornada: 2 cambios gratis y 2 con Coin, ninguno usado.", uno: "Sale Sepúlveda (11): quedan 15 para su lugar. D. Aguirre (16) no cabe.", coin: "Los 2 gratis ya se usaron: el tercero, Sepúlveda por J. Gómez (15), cuesta Coin. Precio de ejemplo: 3." },
     vivo: { juego: "Sábado, minuto 58 en tres partidos; Juárez juega el domingo.", final: "Sepúlveda no jugó: entró Á. Chávez desde la banca. Rondón, capitán, cerró con dos goles." },
     tabla: { edicion: "La tabla del torneo hasta la jornada 5.", jornada: "Solo la jornada 5: desempate por puntos del capitán." },
   };
-  const VISTAS = { "armar-A": armarA, "armar-B": armarB, "armar-C": armarC, "vivo-A": vivoA, "vivo-B": vivoB, "vivo-C": vivoC, "tabla-A": tablaA, "tabla-B": tablaB, "tabla-C": tablaC };
+  const VISTAS = { "armar-A": armarA, "armar-B": armarB, "armar-C": armarC, "vivo-A": vivoA, "vivo-B": vivoB, "vivo-C": vivoC, "tabla-A": tablaA, "tabla-B": tablaB, "tabla-C": tablaC, "elegido-armar": armarA, "elegido-vivo": elegidoVivo, "elegido-tabla": elegidoTabla };
   function pintar() {
     for (const [k, f] of Object.entries(VISTAS)) document.querySelector(`[data-tel="${k}"]`).innerHTML = f();
     for (const g of Object.keys(LEY)) document.querySelector(`[data-leyenda="${g}"]`).textContent = LEY[g][S[g]];
