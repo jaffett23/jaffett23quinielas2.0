@@ -777,3 +777,21 @@ Lecturas mías, sin confirmar:
 - El evento que enseña la tarjeta es el último de **tu once** (no de la banca), con el doble si es el capitán que
   dobla; los puntos de la tarjeta son los de `fantasy_jornadas`, así que la tarjeta arranca con el primer cálculo de
   la ingesta (cada 5 minutos), no con el pitazo.
+
+**Live Activity validada por Braulio el 8 de diciembre de 2026 (~19:51 de CDMX).**
+
+### Fantasy de prueba con LaLiga (decidido por Braulio el 8 de diciembre de 2026, ~19:51 de CDMX)
+
+Para probar con partidos reales antes del Clausura, y aprovechando que en la app solo hay dos personas activas:
+
+- **La edición es LaLiga 2026-27 desde la J16** (11–14 de diciembre). Precios de la **misma** temporada, J1–J15
+  (151 partidos): la base nueva no tiene la anterior. 618 jugadores: 4 en 23 (Grimaldo, Valles, F. López, Raphinha),
+  153 en 5; 44 corregidos a la posición que más jugaron.
+- **Costo:** la historia, 8 peticiones (20 partidos por petición); los precios, 0; en vivo, 0 de más: el detalle de
+  todo partido de LaLiga en juego ya se pedía, y las cifras salen de esa respuesta.
+- **Qué cambió en el código:** la ingesta guarda cifras de toda liga cuya temporada vigente tenga precios (ya no solo
+  la Liga MX): prender o apagar una liga de Fantasy es cargarle o no sus precios. El cálculo de precios ahora toma
+  solo los jugadores de la liga de la temporada destino (antes tomaba todos: con dos ligas, habría puesto a la Liga MX
+  precios de LaLiga). Inicio enseña una fila por liga con Fantasy.
+- Probado a 390 px con los datos reales de LaLiga (Inicio, armar y el mercado). Coin sigue apagado: solo los 2
+  cambios gratis. Con el Clausura se decide si LaLiga sigue o se apaga; cada temporada guarda lo suyo aparte.
