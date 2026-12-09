@@ -817,3 +817,12 @@ Para probar con partidos reales antes del Clausura, y aprovechando que en la app
     tarjetas de prueba del diagnóstico se quitaron (OTA 01a25c00).
   - **Android se prueba solo en la prueba cerrada de la 2.1.0** (decidido por Braulio el 9 de
     diciembre de 2026): `actividad_android` sigue apagado hasta entonces.
+
+- **Paso 6 · compilación de tiendas 2.1.0 (9 de diciembre de 2026)**, validado por Braulio («Todo
+  válido, sigamos con compilación en tienda, junto a Coin, aunque siga apagado»). iOS 2.1.0 (4),
+  lanzada por Braulio en su computadora (perfil de tienda nuevo para `ExpoWidgetsTarget`),
+  revisada por dentro (app y extensión en 2.1.0 · 4, extensión con es/en) y subida con
+  `eas submit` (la fila de Expo tardó ~2 h detrás de otro proyecto); **enviada a revisión de
+  Apple el 9 de diciembre de 2026 a las 22:00 UTC**. Android 2.1.0 (21) compilada en la nube y
+  entregada a Braulio para la prueba cerrada. Número de compilación a mano desde aquí
+  (`appVersionSource: local`). Coin va dentro y apagado.
