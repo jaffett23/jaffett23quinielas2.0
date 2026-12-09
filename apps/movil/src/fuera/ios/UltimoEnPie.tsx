@@ -19,6 +19,10 @@ const UltimoEnPie = (p: PropsWidgets, env: WidgetEnvironment) => {
   const tenue = oscuro ? "#FFFFFFA6" : C.tinta2;
   const vidas = u ? u.vidas : 0;
   const total = Math.max(5, vidas);
+  // Pantalla de inicio «tintada» o «transparente» (iOS 18+): el sistema pinta todo de un solo
+  // color y un relleno se vuelve un bloque que tapa el texto que lleva encima (9 dic 2026). Ahí
+  // los rellenos van a media opacidad y las píldoras sin fondo.
+  const tinte = /accent|vibrant/i.test(String(env.widgetRenderingMode ?? ""));
   // A más de un día, «5 d 22 h», calculado a la hora de cada entrada de la línea de tiempo (la app
   // escribe una por hora). Dentro del último día, el reloj que corre: «7:41:12». El estilo
   // relativo del sistema salía en inglés (la extensión no declara idiomas hasta la 2.1.1) y se cortaba.
@@ -34,7 +38,7 @@ const UltimoEnPie = (p: PropsWidgets, env: WidgetEnvironment) => {
       containerBackground(oscuro ? C.tinta : "#FFFFFF", "widget")]}>
       <HStack spacing={6}>
         <ZStack modifiers={[frame({ width: 18, height: 18 })]}>
-          <RoundedRectangle cornerRadius={6} modifiers={[foregroundStyle(C.magenta)]} />
+          <RoundedRectangle cornerRadius={6} modifiers={[foregroundStyle(C.magenta), opacity(tinte ? 0.3 : 1)]} />
           <Text modifiers={[font({ size: 10, weight: "heavy", design: "rounded" }), foregroundStyle("#FFFFFF")]}>23</Text>
         </ZStack>
         <Text modifiers={[font({ size: 12, weight: "bold" }), foregroundStyle(tenue), lineLimit(1)]}>{p.t.ultimoEnPie}</Text>
@@ -44,7 +48,7 @@ const UltimoEnPie = (p: PropsWidgets, env: WidgetEnvironment) => {
         {u && u.abrev ? (
           <ZStack modifiers={[frame({ width: 34, height: 34 })]}>
             <Image systemName="tshirt.fill" size={34} color={u.c1 ?? C.tinta3} />
-            <Image systemName="tshirt" size={34} color={u.c2 ?? "#0C0B1240"} />
+            <Image systemName="tshirt" size={34} color={u.c2 ?? "#0C0B1240"} modifiers={[opacity(tinte ? 0 : 1)]} />
           </ZStack>
         ) : (
           <Image systemName="tshirt" size={34} color={C.tinta3} />

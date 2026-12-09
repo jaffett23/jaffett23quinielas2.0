@@ -331,3 +331,7 @@ ya evita. Si alguien reescribe el envío, que no las pierda:
   en el `.hbc` exportado (en UTF-16 si llevan acentos): buscar `function(p,env){`.
 - **En Live Activities el fondo es `activityBackgroundTint`**, no `containerBackground`. Y un
   `linearGradient` en `containerBackground` de widget no pintó: el de «Cierra pronto» es liso.
+- **Pantalla de inicio tintada o transparente (iOS 18+)**: el sistema pinta el widget de un solo
+  color (`widgetRenderingMode` «accented»). Un relleno opaco se vuelve un bloque blanco que tapa
+  el texto que lleva encima (el sello 23, la píldora «Cierra en», las barras). Visto el 9 de
+  diciembre de 2026: en ese modo los rellenos van a media opacidad y las píldoras sin fondo.

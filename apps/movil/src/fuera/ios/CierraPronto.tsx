@@ -6,7 +6,7 @@
  * «te faltan» es el de tu último vistazo a la app. Qué datos lleva: packages/reglas/src/widgets.ts.
  */
 import { HStack, RoundedRectangle, Spacer, Text, VStack, ZStack } from "@expo/ui/swift-ui";
-import { background, containerBackground, cornerRadius, font, foregroundStyle, frame, lineLimit, monospacedDigit, padding } from "@expo/ui/swift-ui/modifiers";
+import { background, containerBackground, cornerRadius, font, foregroundStyle, frame, lineLimit, monospacedDigit, opacity, padding } from "@expo/ui/swift-ui/modifiers";
 import { createWidget, type WidgetEnvironment } from "expo-widgets";
 import type { PropsWidgets } from "@jaffett23/reglas";
 
@@ -27,6 +27,10 @@ const CierraPronto = (p: PropsWidgets, env: WidgetEnvironment<ConfigLiga>) => {
     const horas = Math.floor(resta / 3_600_000);
     return { children: `${Math.floor(horas / 24)} d ${horas % 24} h` };
   };
+  // Pantalla de inicio «tintada» o «transparente» (iOS 18+): el sistema pinta todo de un solo
+  // color y un relleno se vuelve un bloque que tapa el texto que lleva encima (9 dic 2026). Ahí
+  // los rellenos van a media opacidad y las píldoras sin fondo.
+  const tinte = /accent|vibrant/i.test(String(env.widgetRenderingMode ?? ""));
   const cifra = (tam: number) => font({ size: tam, weight: "heavy", design: "rounded" });
   const faltan = l ? p.t.faltan.replace("{n}", String(l.faltan)).replace("{m}", String(l.partidos)) : "";
 
@@ -52,13 +56,13 @@ const CierraPronto = (p: PropsWidgets, env: WidgetEnvironment<ConfigLiga>) => {
       containerBackground(C.magenta, "widget")]}>
       <HStack spacing={6}>
         <ZStack modifiers={[frame({ width: 18, height: 18 })]}>
-          <RoundedRectangle cornerRadius={6} modifiers={[foregroundStyle("#FFFFFF")]} />
+          <RoundedRectangle cornerRadius={6} modifiers={[foregroundStyle("#FFFFFF"), opacity(tinte ? 0.3 : 1)]} />
           <Text modifiers={[font({ size: 10, weight: "heavy", design: "rounded" }), foregroundStyle(C.magenta)]}>23</Text>
         </ZStack>
         <Text modifiers={[font({ size: 12, weight: "bold" }), foregroundStyle("#FFFFFFD9"), lineLimit(1)]}>{l ? l.nombre : p.t.sinLigas}</Text>
       </HStack>
       <Spacer />
-      <Text modifiers={[font({ size: 11.5, weight: "bold" }), foregroundStyle(C.magentaTinta), padding({ horizontal: 9, vertical: 3 }), background("#FFFFFF"), cornerRadius(10)]}>{p.t.cierraEn}</Text>
+      <Text modifiers={tinte ? [font({ size: 11.5, weight: "bold" }), opacity(0.7), padding({ vertical: 3 })] : [font({ size: 11.5, weight: "bold" }), foregroundStyle(C.magentaTinta), padding({ horizontal: 9, vertical: 3 }), background("#FFFFFF"), cornerRadius(10)]}>{p.t.cierraEn}</Text>
       {cuenta(26, "#FFFFFF")}
       <Spacer />
       <Text modifiers={[font({ size: 12, weight: "semibold" }), foregroundStyle("#FFFFFFD9"), lineLimit(1)]}>{faltan}</Text>

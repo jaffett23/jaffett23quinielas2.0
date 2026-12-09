@@ -5,7 +5,7 @@
  * Los puntos son los de tu último vistazo a la app (solo partidos ya calificados).
  */
 import { Capsule, HStack, RoundedRectangle, Spacer, Text, VStack, ZStack, Rectangle } from "@expo/ui/swift-ui";
-import { background, containerBackground, cornerRadius, font, foregroundStyle, frame, lineLimit, monospacedDigit, padding } from "@expo/ui/swift-ui/modifiers";
+import { background, containerBackground, cornerRadius, font, foregroundStyle, frame, lineLimit, monospacedDigit, opacity, padding } from "@expo/ui/swift-ui/modifiers";
 import { createWidget, type WidgetEnvironment } from "expo-widgets";
 import type { PropsWidgets } from "@jaffett23/reglas";
 
@@ -26,6 +26,10 @@ const TuJornada = (p: PropsWidgets, env: WidgetEnvironment<ConfigLiga>) => {
     const horas = Math.floor(resta / 3_600_000);
     return { children: `${Math.floor(horas / 24)} d ${horas % 24} h` };
   };
+  // Pantalla de inicio «tintada» o «transparente» (iOS 18+): el sistema pinta todo de un solo
+  // color y un relleno se vuelve un bloque que tapa el texto que lleva encima (9 dic 2026). Ahí
+  // los rellenos van a media opacidad y las píldoras sin fondo.
+  const tinte = /accent|vibrant/i.test(String(env.widgetRenderingMode ?? ""));
   const cifra = (tam: number) => font({ size: tam, weight: "heavy", design: "rounded" });
   const mios = l ? l.mios : 0;
   const pronos = l ? l.pronos : 0;
@@ -53,13 +57,13 @@ const TuJornada = (p: PropsWidgets, env: WidgetEnvironment<ConfigLiga>) => {
       <VStack alignment="leading" spacing={6} modifiers={[frame({ maxWidth: Infinity, maxHeight: Infinity, alignment: "leading" })]}>
         <HStack spacing={6}>
           <ZStack modifiers={[frame({ width: 18, height: 18 })]}>
-            <RoundedRectangle cornerRadius={6} modifiers={[foregroundStyle(C.magenta)]} />
+            <RoundedRectangle cornerRadius={6} modifiers={[foregroundStyle(C.magenta), opacity(tinte ? 0.3 : 1)]} />
             <Text modifiers={[font({ size: 10, weight: "heavy", design: "rounded" }), foregroundStyle("#FFFFFF")]}>23</Text>
           </ZStack>
           <Text modifiers={[font({ size: 12, weight: "bold" }), foregroundStyle(tenue), lineLimit(1)]}>{l ? l.nombre : p.t.sinLigas}</Text>
         </HStack>
         <Spacer />
-        <Text modifiers={[font({ size: 11.5, weight: "bold" }), foregroundStyle(C.limaTinta), padding({ horizontal: 9, vertical: 3 }), background(C.lima), cornerRadius(10)]}>{p.t.cierraEn}</Text>
+        <Text modifiers={tinte ? [font({ size: 11.5, weight: "bold" }), opacity(0.7), padding({ vertical: 3 })] : [font({ size: 11.5, weight: "bold" }), foregroundStyle(C.limaTinta), padding({ horizontal: 9, vertical: 3 }), background(C.lima), cornerRadius(10)]}>{p.t.cierraEn}</Text>
         {l && l.cierre != null ? (
           <Text {...plazo(l.cierre)}
             modifiers={[cifra(22), monospacedDigit(), foregroundStyle(tinta), lineLimit(1)]} />
@@ -82,7 +86,7 @@ const TuJornada = (p: PropsWidgets, env: WidgetEnvironment<ConfigLiga>) => {
         </HStack>
         <HStack spacing={0} modifiers={[frame({ width: ANCHO, height: 8 }), cornerRadius(4)]}>
           <Capsule modifiers={[foregroundStyle(C.magenta), frame({ width: anchoMio, height: 8 })]} />
-          <Capsule modifiers={[foregroundStyle(C.tinta3), frame({ width: ANCHO - anchoMio, height: 8 })]} />
+          <Capsule modifiers={[foregroundStyle(C.tinta3), frame({ width: ANCHO - anchoMio, height: 8 }), opacity(tinte ? 0.3 : 1)]} />
         </HStack>
       </VStack>
     </HStack>
