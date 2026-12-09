@@ -8,13 +8,15 @@
  * Las bajas de la NFL van por equipo: una petición por lado, tres veces antes del
  * partido (48 h, 24 h y 75 min), y la plantilla con las posiciones una vez por
  * semana y equipo (docs/proveedores/nfl-bajas.md).
- * Fantasy (055): las cifras de cada jugador de la Liga MX salen de ese mismo detalle, sin
- * peticiones de más, y después se recalcula la jornada en vivo.
+ * Fantasy (055): las cifras de cada jugador salen de ese mismo detalle, sin peticiones de más,
+ * y después se recalcula la jornada en vivo. Cuentan las ligas cuya temporada vigente tiene
+ * precios de Fantasy (9 dic 2026: LaLiga de prueba antes del Clausura de la Liga MX): prender
+ * o apagar una liga es cargarle o no sus precios, sin tocar código.
  * Un partido que falla no detiene a los demás.
  */
 import { pedir } from "./apisports.ts";
 import { leer, rpc, type Base } from "./base.ts";
-import { cifrasFantasy, type CifraJugador } from "./fantasy.ts";
+import { cifrasFantasy, ligasFantasy, type CifraJugador } from "./fantasy.ts";
 import { bajasDelPartido, semanaNfl, type BajaNfl, type BajaNflApi } from "@jaffett23/reglas";
 import { LIGAS } from "./ligas.ts";
 import { bajas, detalleAmericano, detalleFutbol, lideresJuego, prediccion, previos, type FixtureDetalle, type PrediccionApi } from "./detalle.ts";
@@ -47,6 +49,10 @@ export async function correrDetalles(base: Base): Promise<ResultadoDetalles> {
   const intento = async (que: string, f: () => Promise<void>) => { try { await f(); } catch (e) { errores.push(`${que}: ${e instanceof Error ? e.message : String(e)}`); } };
 
   const futbol = pendientes.filter((p) => p.deporte === "futbol");
+  let conFantasy = new Set<string>();
+  if (futbol.some((p) => p.detalle)) await intento("ligas fantasy", async () => {
+    conFantasy = ligasFantasy(await leer(base, "temporadas?select=ligas!inner(clave),fantasy_precios(temporada_id)&vigente=eq.true&fantasy_precios.limit=1"));
+  });
   for (const grupo of trozos(futbol.filter((p) => p.detalle), 20)) {
     await intento("futbol", async () => {
       pedidos++;
@@ -55,7 +61,7 @@ export async function correrDetalles(base: Base): Promise<ResultadoDetalles> {
         const p = grupo.find((x) => idDe(x.externo) === f.fixture.id);
         if (!p) continue;
         guardar.push({ partido_id: p.partido_id, datos: detalleFutbol(f), cerrado: p.termino });
-        if (p.liga === "liga-mx") for (const c of cifrasFantasy(f)) cifras.push({ ...c, partido_id: p.partido_id });
+        if (conFantasy.has(p.liga)) for (const c of cifrasFantasy(f)) cifras.push({ ...c, partido_id: p.partido_id });
       }
     });
   }

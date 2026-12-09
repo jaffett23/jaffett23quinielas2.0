@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cifrasFantasy, nombreCorto } from "./fantasy.ts";
+import { cifrasFantasy, ligasFantasy, nombreCorto } from "./fantasy.ts";
 import type { FixtureDetalle } from "./detalle.ts";
 
 const LOCAL = 2283, VISITA = 2287;
@@ -98,4 +98,13 @@ test("la posición que más jugó; en empate, la que ya tenía", async () => {
   const { posicionMasJugada } = await import("./fantasy-carga.ts");
   assert.equal(posicionMasJugada(new Map([["MED", 3], ["DEF", 12]]), "MED"), "DEF");
   assert.equal(posicionMasJugada(new Map([["MED", 5], ["DEF", 5]]), "MED"), "MED");
+});
+
+test("ligasFantasy: solo las de temporada vigente con precios", () => {
+  const r = ligasFantasy([
+    { ligas: { clave: "laliga" }, fantasy_precios: [{ temporada_id: 7 }] },
+    { ligas: { clave: "liga-mx" }, fantasy_precios: [] },
+    { ligas: null, fantasy_precios: [{ temporada_id: 9 }] },
+  ]);
+  assert.deepEqual([...r], ["laliga"]);
 });

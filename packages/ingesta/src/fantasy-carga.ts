@@ -83,7 +83,11 @@ export function preciosDe(filas: PuntosJugador[]): { jugador_id: number; precio:
 }
 
 export async function preciosFantasy(base: Base, origen: number, destino: number, aplicar: boolean) {
-  const jugadores = await leerTodo<{ id: number; posicion: Posicion; activo: boolean }>(base, "fantasy_jugadores?select=id,posicion,activo&activo=is.true", "id");
+  // Solo los jugadores de la liga de la temporada destino: con LaLiga cargada (9 dic 2026), la
+  // tabla de jugadores ya no es de una sola liga.
+  const [t] = await leer<{ liga_id: number }[]>(base, `temporadas?select=liga_id&id=eq.${destino}`);
+  if (!t) throw new Error(`No existe la temporada ${destino}`);
+  const jugadores = await leerTodo<{ id: number; posicion: Posicion; activo: boolean }>(base, `fantasy_jugadores?select=id,posicion,activo&activo=is.true&liga_id=eq.${t.liga_id}`, "id");
   const cifras = await leerTodo<{ jugador_id: number; puntos: number }>(base,
     `fantasy_cifras?select=jugador_id,puntos,partidos!inner(jornadas!inner(temporada_id,tipo))&partidos.jornadas.temporada_id=eq.${origen}&partidos.jornadas.tipo=eq.regular`, "partido_id,jugador_id");
   const suma = new Map<number, number>();

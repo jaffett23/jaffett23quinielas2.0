@@ -16,7 +16,7 @@ import { AvisoSuspension } from "@/yo/Cuenta";
 import { useYo } from "@/yo/datos";
 import { useCierranPronto, useResumenHome } from "@/home/datos";
 import { FilaFantasy, FilaQuiniela, FilaUltimoEnPie } from "@/home/FilaLiga";
-import { useMiFantasy, useTemporada } from "@/fantasy/datos";
+import { useLigasFantasy, useMiFantasy, type LigaFantasy } from "@/fantasy/datos";
 import { ordenarPorCierre } from "@jaffett23/reglas";
 import { type Juego, SelectorJuego } from "@/home/SelectorJuego";
 import { TiraUrgente } from "@/home/TiraUrgente";
@@ -45,10 +45,10 @@ export default function Home() {
   const ahora = useAhora();
   const [juego, setJuego] = useState<Juego>("quiniela");
   const uepAbierto = useFuncion("ultimo_en_pie").activa;
-  // Fantasy (055): solo la Liga MX y solo con el interruptor encendido.
+  // Fantasy (055): las ligas con precios en su temporada vigente, con el interruptor encendido.
   const fantasyAbierto = useFuncion("fantasy").activa;
-  const fantasyTemporada = useTemporada("liga-mx");
-  const fantasy = useMiFantasy(fantasyAbierto && juego === "fantasy" ? fantasyTemporada.data?.id : undefined);
+  const ligasFantasy = useLigasFantasy(fantasyAbierto);
+  const conFantasy = ligasFantasy.data ?? [];
   const resumen = useResumenHome();
   const pronto = useCierranPronto();
 
@@ -102,11 +102,8 @@ export default function Home() {
               </Vidrio>
             )}
             {juego === "uep" && uepAbierto && conUep.map((l) => <FilaUltimoEnPie key={l.liga_id} liga={l} alTocar={() => router.navigate(`/uep/${l.clave}`)} />)}
-            {juego === "fantasy" && fantasyAbierto && (
-              <FilaFantasy liga={fantasyTemporada.data?.liga ?? t.coin.ligas["liga-mx"]!} edicion={fantasyTemporada.data?.nombre ?? null}
-                jornada={fantasy.data?.jornada?.nombre ?? null} puntos={fantasy.data?.total ?? 0} alTocar={() => router.navigate("/fantasy/liga-mx")} />
-            )}
-            {juego === "fantasy" && !fantasyAbierto && (
+            {juego === "fantasy" && fantasyAbierto && conFantasy.map((l) => <FantasyDeLiga key={l.clave} l={l} />)}
+            {juego === "fantasy" && (!fantasyAbierto || (ligasFantasy.isSuccess && conFantasy.length === 0)) && (
               <Vidrio style={e.fantasy}>
                 <Text style={e.fantasyTitulo}>{t.home.fantasy}</Text>
                 <Cierre texto={t.home.pronto} />
@@ -118,6 +115,14 @@ export default function Home() {
       </ScrollView>
     </View>
   );
+}
+
+/** Una fila de Fantasy por liga: su edición, la jornada y tus puntos. */
+function FantasyDeLiga({ l }: { l: LigaFantasy }) {
+  const mia = useMiFantasy(l.temporada);
+  const router = useRouter();
+  return <FilaFantasy clave={l.clave} liga={l.liga} edicion={l.nombre} jornada={mia.data?.jornada?.nombre ?? null} puntos={mia.data?.total ?? 0}
+    alTocar={() => router.navigate(`/fantasy/${l.clave}`)} />;
 }
 
 const e = StyleSheet.create({

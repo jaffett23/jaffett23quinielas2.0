@@ -47,6 +47,24 @@ export function useTemporada(liga: string) {
   });
 }
 
+/** Las ligas con Fantasy: temporada vigente con precios cargados (9 dic 2026: LaLiga de prueba). */
+export type LigaFantasy = { clave: string; liga: string; temporada: number; nombre: string };
+export function useLigasFantasy(activo: boolean) {
+  return useQuery({
+    queryKey: ["fantasy", "ligas"], staleTime: 30 * 60_000, enabled: activo,
+    queryFn: async (): Promise<LigaFantasy[]> => {
+      const { data, error } = await supabase.from("temporadas")
+        .select("id, nombre, ligas!inner(clave, nombre, orden), fantasy_precios(temporada_id)")
+        .eq("vigente", true).limit(1, { foreignTable: "fantasy_precios" });
+      if (error) throw error;
+      type Fila = { id: number; nombre: string; ligas: { clave: string; nombre: string; orden: number }; fantasy_precios: unknown[] };
+      return ((data ?? []) as unknown as Fila[]).filter((f) => f.fantasy_precios.length > 0)
+        .sort((a, b) => a.ligas.orden - b.ligas.orden)
+        .map((f) => ({ clave: f.ligas.clave, liga: f.ligas.nombre, temporada: f.id, nombre: f.nombre }));
+    },
+  });
+}
+
 export function useMiFantasy(temporada: number | undefined) {
   return useQuery({
     queryKey: ["fantasy", temporada, "mia"], enabled: !!temporada,

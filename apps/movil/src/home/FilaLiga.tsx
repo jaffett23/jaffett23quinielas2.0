@@ -90,9 +90,9 @@ const e = StyleSheet.create({
 });
 
 /** Fantasy en Home: la liga, la edición y la jornada, con tus puntos de la edición. */
-export function FilaFantasy({ liga, edicion, jornada, puntos, alTocar }: { liga: string; edicion: string | null; jornada: string | null; puntos: number; alTocar: () => void }) {
+export function FilaFantasy({ clave, liga, edicion, jornada, puntos, alTocar }: { clave: string; liga: string; edicion: string | null; jornada: string | null; puntos: number; alTocar: () => void }) {
   return (
-    <Pressable onPress={alTocar} accessibilityRole="button" testID="fantasy-liga-mx">
+    <Pressable onPress={alTocar} accessibilityRole="button" testID={`fantasy-${clave}`}>
       <Vidrio style={[e.fila, e.filaFantasy]}>
         <View style={e.medio}>
           <Text style={e.nombre} numberOfLines={1}>{liga}</Text>

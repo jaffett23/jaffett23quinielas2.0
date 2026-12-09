@@ -89,3 +89,8 @@ export function cifrasFantasy(fixture: FixtureDetalle): CifraJugador[] {
   }
   return salida;
 }
+
+/** Las ligas con Fantasy: las de temporada vigente que ya tienen precios (lectura de `temporadas`). */
+export function ligasFantasy(filas: { ligas: { clave: string } | null; fantasy_precios: unknown[] | null }[]): Set<string> {
+  return new Set(filas.filter((f) => f.ligas && (f.fantasy_precios?.length ?? 0) > 0).map((f) => f.ligas!.clave));
+}
