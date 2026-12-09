@@ -811,3 +811,9 @@ Para probar con partidos reales antes del Clausura, y aprovechando que en la app
 - **Decidido por Braulio a las 10:52 de CDMX:** la liga con draft también va en **2027** (drafts
   de los grupos en febrero; pide las plantillas de los 10 equipos antes del arranque). El deck
   cierra con el correo de trabajo de Braulio.
+  - **Probado en iOS y confirmado por Braulio el 9 de diciembre de 2026** («Listo todo bien»):
+    tarjeta de bloqueo, Isla con el minuto, reloj y los tres widgets, también en el modo tintado
+    de la pantalla de inicio (rellenos a media opacidad y píldoras sin fondo, OTA 01a25bf2). Las
+    tarjetas de prueba del diagnóstico se quitaron (OTA 01a25c00).
+  - **Android se prueba solo en la prueba cerrada de la 2.1.0** (decidido por Braulio el 9 de
+    diciembre de 2026): `actividad_android` sigue apagado hasta entonces.
