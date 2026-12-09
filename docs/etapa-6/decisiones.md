@@ -807,5 +807,7 @@ Para probar con partidos reales antes del Clausura, y aprovechando que en la app
   el producto estelar y tendrá **dos versiones**: (1) presupuesto, un solo equipo con puntos, como
   el de LaLiga; (2) la tradicional, en grupos con draft.
 - Deck de 14 diapositivas: https://claude.ai/artifact/TL8KyMv6SfMEMjoSn5S9nW. Propone Fantasy de
-  presupuesto desde el arranque del 27 de febrero si los datos se acuerdan en enero, y la liga con
-  draft para 2028 (propuesta mía, sin validar).
+  presupuesto desde el arranque del 27 de febrero si los datos se acuerdan en enero.
+- **Decidido por Braulio a las 10:52 de CDMX:** la liga con draft también va en **2027** (drafts
+  de los grupos en febrero; pide las plantillas de los 10 equipos antes del arranque). El deck
+  cierra con el correo de trabajo de Braulio.
