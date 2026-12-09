@@ -735,3 +735,7 @@ los puntos del Clausura. Probado a 390 px.
 reloj: **A** total y capitán (recomendada), **B** tu once en miniatura, **C** tu lugar en vivo. Además, una decisión
 aparte: el turno frente a la quiniela (recomendado: Fantasy lo toma mientras juega la Liga MX y tienes plantilla; la
 quiniela lo recupera con un partido de otra liga; Último en pie lo sigue ganando cuando cuesta una vida).
+
+**Elegido el 8 de diciembre de 2026 a las 18:15 de CDMX:** la tarjeta de la pantalla de bloqueo y la Isla desplegada
+de **A** (total y capitán, lo último que sumó); la **Isla compacta, la mínima y el reloj llevan el anillo de B**
+(se llena con los de tu once que ya terminaron, en lima, y los que juegan, en verde). El turno, pendiente.
