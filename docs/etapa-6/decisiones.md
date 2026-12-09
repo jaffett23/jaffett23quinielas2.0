@@ -747,7 +747,7 @@ devuelve a la quiniela, y Último en pie la sigue ganando cuando hay una vida en
 
 #### Cómo quedó hecho (9 de diciembre de 2026)
 
-- **Base, migración 056** (`supabase/migrations/056_fantasy_actividad.sql`, sin aplicar): `fantasy_cifras` guarda lo
+- **Base, migración 056** (`supabase/migrations/056_fantasy_actividad.sql`, aplicada por Braulio el 9 de diciembre de 2026 ~01:35 UTC; ensayo en producción 26/26 y verificada: funciones, columnas, permisos, Fantasy apagado): `fantasy_cifras` guarda lo
   último que cambió los puntos de cada jugador (`ultimo_delta`, `ultimo_motivo`, `ultimo_en`), calculado por el mismo
   disparador contra la fila anterior; si cambian varias cosas en una pasada, gana la que más pesa (roja, autogol,
   penales, gol, asistencia, amarilla, recibido, portería en cero, atajadas, minutos). `fantasy_actividad(usuario)`
