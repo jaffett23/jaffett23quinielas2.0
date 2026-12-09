@@ -5,14 +5,16 @@
  * el lector de pantalla.
  */
 import { useMemo, useState } from "react";
-import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import Svg, { Circle, Path } from "react-native-svg";
 import { FANTASY, type Posicion } from "@jaffett23/reglas";
 import { Hoja } from "@/grupos/Piezas";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { Prenda } from "@/ui/Prenda";
-import type { JugadorMercado } from "./datos";
+import type { EquipoFantasy, JugadorMercado } from "./datos";
+
+type Orden = "precio" | "puntos";
 
 type Props = {
   visible: boolean; alCerrar: () => void; pos: Posicion; sale: JugadorMercado | undefined; hasta: number;
@@ -24,10 +26,22 @@ const sinAcentos = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toL
 
 export function Mercado({ visible, alCerrar, pos, sale, hasta, mercado, enPlantilla, porEquipo, alElegir }: Props) {
   const [busca, setBusca] = useState("");
+  const [equipo, setEquipo] = useState<number | null>(null);
+  const [orden, setOrden] = useState<Orden>("precio");
+  // Los equipos que tienen jugadores de esta posición, por abreviatura.
+  const equipos = useMemo(() => {
+    const m = new Map<number, EquipoFantasy>();
+    for (const j of mercado) if (j.posicion === pos) m.set(j.equipo.id, j.equipo);
+    return [...m.values()].sort((a, b) => a.abrev.localeCompare(b.abrev));
+  }, [mercado, pos]);
+  // De mayor a menor, por precio o por puntos de la edición (pedido de Braulio, 8 dic 2026).
   const lista = useMemo(() => {
     const q = sinAcentos(busca.trim());
-    return mercado.filter((j) => j.posicion === pos && !enPlantilla.has(j.id) && (!q || sinAcentos(`${j.nombre} ${j.equipo.abrev}`).includes(q)));
-  }, [mercado, pos, enPlantilla, busca]);
+    const otro: Orden = orden === "precio" ? "puntos" : "precio";
+    return mercado
+      .filter((j) => j.posicion === pos && !enPlantilla.has(j.id) && (equipo == null || j.equipo.id === equipo) && (!q || sinAcentos(`${j.nombre} ${j.equipo.abrev}`).includes(q)))
+      .sort((a, b) => b[orden] - a[orden] || b[otro] - a[otro] || a.nombre.localeCompare(b.nombre));
+  }, [mercado, pos, enPlantilla, busca, equipo, orden]);
 
   function razon(j: JugadorMercado) {
     if (j.cerrado) return t.fantasy.cerrado;
@@ -37,13 +51,12 @@ export function Mercado({ visible, alCerrar, pos, sale, hasta, mercado, enPlanti
     if (j.precio > hasta + 1e-9) return t.fantasy.noAlcanza;
     return null;
   }
-  // Primero lo que se puede elegir (del más caro al más barato); lo apagado, al final.
-  const ordenada = useMemo(() => lista.map((j) => ({ j, no: razon(j) })).sort((a, b) => Number(!!a.no) - Number(!!b.no)),
+  const ordenada = useMemo(() => lista.map((j) => ({ j, no: razon(j) })),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [lista, hasta, porEquipo, sale]);
 
   return (
-    <Hoja visible={visible} alCerrar={() => { setBusca(""); alCerrar(); }} testID="fantasy-mercado">
+    <Hoja visible={visible} alCerrar={() => { setBusca(""); setEquipo(null); alCerrar(); }} testID="fantasy-mercado">
       <View style={e.cabeza}>
         <Text style={e.titulo} numberOfLines={1}>
           {sale ? `${t.fantasy.sale} ${sale.nombre}` : t.fantasy.elegir[pos]}
@@ -53,6 +66,25 @@ export function Mercado({ visible, alCerrar, pos, sale, hasta, mercado, enPlanti
       <View style={e.buscar}>
         <Svg width={15} height={15} viewBox="0 0 16 16"><Circle cx={7} cy={7} r={5} stroke={color.tinta3} strokeWidth={1.8} fill="none" /><Path d="M11 11l3.5 3.5" stroke={color.tinta3} strokeWidth={1.8} strokeLinecap="round" /></Svg>
         <TextInput value={busca} onChangeText={setBusca} placeholder={t.fantasy.buscar} placeholderTextColor={color.tinta3} style={e.campo} autoCorrect={false} autoCapitalize="none" testID="fantasy-buscar" />
+      </View>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={e.equipos} style={e.equiposCaja}>
+        <Pressable onPress={() => setEquipo(null)} style={[e.equipo, equipo == null && e.equipoActivo]} accessibilityRole="button" accessibilityState={{ selected: equipo == null }} testID="fantasy-equipo-todos">
+          <Text style={[e.equipoTexto, equipo == null && e.equipoTextoActivo]}>{t.fantasy.todos}</Text>
+        </Pressable>
+        {equipos.map((q) => (
+          <Pressable key={q.id} onPress={() => setEquipo(equipo === q.id ? null : q.id)} style={[e.equipo, equipo === q.id && e.equipoActivo]}
+            accessibilityRole="button" accessibilityLabel={q.abrev} accessibilityState={{ selected: equipo === q.id }} testID={`fantasy-equipo-${q.abrev}`}>
+            <Prenda deporte="futbol" c1={q.c1} c2={q.c2} patron={q.patron} tamano={18} />
+            <Text style={[e.equipoTexto, equipo === q.id && e.equipoTextoActivo]}>{q.abrev}</Text>
+          </Pressable>
+        ))}
+      </ScrollView>
+      <View style={e.orden} accessibilityRole="tablist">
+        {(["precio", "puntos"] as const).map((o) => (
+          <Pressable key={o} onPress={() => setOrden(o)} style={[e.ordenOpcion, orden === o && e.ordenActiva]} accessibilityRole="tab" accessibilityState={{ selected: orden === o }} testID={`fantasy-orden-${o}`}>
+            <Text style={[e.ordenTexto, orden === o && e.ordenTextoActivo]}>{o === "precio" ? t.fantasy.precio : t.fantasy.puntos} ↓</Text>
+          </Pressable>
+        ))}
       </View>
       <FlatList
         style={e.lista}
@@ -86,7 +118,18 @@ const e = StyleSheet.create({
   sub: { fontFamily: fuente.textoFuerte, fontSize: 12.5, color: color.tinta2, fontVariant: ["tabular-nums"] },
   buscar: { flexDirection: "row", alignItems: "center", gap: 8, height: 42, paddingHorizontal: 12, borderRadius: radio.campo, backgroundColor: color.velo },
   campo: { flex: 1, fontFamily: fuente.texto, fontSize: 15, color: color.tinta, paddingVertical: 0 },
-  lista: { maxHeight: 440 },
+  lista: { maxHeight: 400 },
+  equiposCaja: { flexGrow: 0, marginHorizontal: -18 },
+  equipos: { gap: 6, paddingHorizontal: 18 },
+  equipo: { flexDirection: "row", alignItems: "center", gap: 5, height: 32, paddingHorizontal: 10, borderRadius: radio.pildora, backgroundColor: color.velo },
+  equipoActivo: { backgroundColor: color.tinta },
+  equipoTexto: { fontFamily: fuente.textoNegro, fontSize: 12, color: color.tinta2 },
+  equipoTextoActivo: { color: "#fff" },
+  orden: { flexDirection: "row", gap: 6 },
+  ordenOpcion: { paddingHorizontal: 10, height: 26, borderRadius: radio.pildora, justifyContent: "center" },
+  ordenActiva: { backgroundColor: color.lima },
+  ordenTexto: { fontFamily: fuente.textoFuerte, fontSize: 12, color: color.tinta2 },
+  ordenTextoActivo: { fontFamily: fuente.textoNegro, color: color.limaTinta },
   fila: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 9, paddingHorizontal: 6, borderRadius: 14 },
   filaPulsada: { backgroundColor: color.velo },
   apagada: { opacity: 0.38 },

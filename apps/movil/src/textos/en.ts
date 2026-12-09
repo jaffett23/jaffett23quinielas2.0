@@ -341,7 +341,7 @@ export const en: Textos = {
     } as Record<string, string>,
   },
   fantasy: {
-    miPlantilla: "My squad", cierraConCada: "locks with each match", de: "of", plantilla: "Squad", tabla: "Table",
+    todos: "All", precio: "Price", puntos: "Points", miPlantilla: "My squad", cierraConCada: "locks with each match", de: "of", plantilla: "Squad", tabla: "Table",
     pais: "Country", amigos: "Friends", edicion: "Season", banca: "Bench", tu: "you", pts: "pts",
     jugando: "playing", porJugar: "to play", sale: "Out", hasta: "up to", buscar: "Search",
     cambiar: "Change", guardar: "Save", deshacer: "Undo", capitan: "Captain", vice: "Vice",

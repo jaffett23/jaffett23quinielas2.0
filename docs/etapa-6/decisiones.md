@@ -721,3 +721,9 @@ el teléfono.
 
 **Live Activity de Fantasy:** es una pieza visual nueva (la tarjeta y la Isla), así que va primero como artefacto de
 tres variantes antes de tocar `elegirTurno` y la ruta `/api/cron/vivo`.
+
+**Paso 4 validado por Braulio (8 de diciembre de 2026, 17:58 de CDMX)** con un pedido para el mercado: filtrar por
+equipo y acomodar de mayor a menor. Hecho: una fila de equipos (con su prenda y abreviatura, «Todos» al inicio) y el
+orden por precio o por puntos de la edición, siempre de mayor a menor; lo que no se puede elegir se queda en su
+lugar, apagado. Como el precio sale de los puntos del Apertura, hoy los dos órdenes casi coinciden; se separan con
+los puntos del Clausura. Probado a 390 px.
