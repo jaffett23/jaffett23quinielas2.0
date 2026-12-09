@@ -24,7 +24,8 @@ function avisoDe(x: unknown): Aviso | null {
 }
 
 export async function redibujar(a: Aviso): Promise<void> {
-  if (a.tipo !== "actividad" || !a.props) return;
+  // Fantasy aún no tiene diseño en Android (artefacto 52 es de iOS): el servidor no la manda, y si llegara se ignora.
+  if (a.tipo !== "actividad" || !a.props || a.props.tipo === "fantasy") return;
   const fabrica = (require("./android/NotiPartido") as typeof import("./android/NotiPartido")).default;
   const id = `partido-${a.props.partido_id}`;
   // Una a la vez: lo de otros partidos se quita.

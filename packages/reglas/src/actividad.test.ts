@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { avisoArranque, debeMandar, elegirTurno, huella, prioridad, propsDe, puntosVivos, relojDe, type PartidoActividad } from "./actividad.ts";
+import { avisoArranque, debeMandar, elegirTurno, huella, prioridad, propsDe, propsFantasy, puntosVivos, relojDe, type FantasyActividad, type PartidoActividad } from "./actividad.ts";
 
 const eq = (abrev: string) => ({ abrev, c1: "#000000", c2: "#FFFFFF", patron: null });
 const p = (o: Partial<PartidoActividad> & { partido_id: number }): PartidoActividad => ({
@@ -99,4 +99,34 @@ test("Android: el minuto cuenta como cambio; en iOS lo cuenta el teléfono", () 
   assert.equal(debeMandar(previoIos, b), false);
   assert.equal(debeMandar(previoAndroid, b, true), true);
   assert.equal(debeMandar(previoAndroid, a, true), false);
+});
+
+// ── Fantasy (artefacto 52, turno decidido el 8 dic 2026 a las 18:15 de CDMX) ──
+const fx = (o: Partial<FantasyActividad> = {}): FantasyActividad => ({
+  jornada_id: 900, liga: "liga-mx", numero: 9, puntos: 28, en_juego: true, jugando: 3, por_jugar: 3, hechos: 5,
+  capitan: { nombre: "Rondón", abrev: "PAC", c1: "#1D3F8F", c2: "#FFFFFF", patron: null, puntos: 0 },
+  evento: { nombre: "Cuevas", puntos: 6, motivo: "cero" }, cerrada: false, retos: null, sube: 0, ...o,
+});
+test("Fantasy toma el turno a la quiniela de un partido de la Liga MX", () => {
+  const mx = p({ partido_id: 1, liga: "liga-mx" });
+  assert.deepEqual(elegirTurno([mx], { partido_id: 1, tipo: "quiniela" }, fx()), { partido_id: 900, tipo: "fantasy" });
+});
+test("la quiniela de otra liga recupera el turno; Último en pie sigue ganando", () => {
+  assert.deepEqual(elegirTurno([p({ partido_id: 1, liga: "liga-mx" }), p({ partido_id: 2 })], { partido_id: 900, tipo: "fantasy" }, fx()), { partido_id: 2, tipo: "quiniela" });
+  assert.deepEqual(elegirTurno([p({ partido_id: 3, liga: "liga-mx", uep: "local" })], null, fx()), { partido_id: 3, tipo: "uep" });
+});
+test("sin partido de la jornada en juego, Fantasy no lleva turno", () => {
+  assert.equal(elegirTurno([], null, fx({ en_juego: false })), null);
+  assert.deepEqual(elegirTurno([p({ partido_id: 1, liga: "liga-mx" })], null, fx({ en_juego: false })), { partido_id: 1, tipo: "quiniela" });
+});
+test("la tarjeta de Fantasy: retos solo al cerrar; su prioridad sigue al total", () => {
+  const vivo = propsFantasy(fx());
+  assert.deepEqual([vivo.retos, vivo.sube, vivo.final], [[], 0, false]);
+  const cierre = propsFantasy(fx({ en_juego: false, cerrada: true, retos: { seis_titulares: 1, mas_de_25: 2, muro_o_goleada: 0, juego_limpio: 0, total: 3 }, sube: 9 }));
+  assert.deepEqual([cierre.retos, cierre.sube, cierre.final], [["seis_titulares", "mas_de_25"], 9, true]);
+  const previo = { huella: huella(vivo, true), desde: null };
+  assert.equal(debeMandar(previo, vivo, true), false);
+  assert.equal(prioridad(previo, { ...vivo, jugando: 2 }), 5);
+  assert.equal(prioridad(previo, { ...vivo, puntos: 40 }), 10);
+  assert.deepEqual(avisoArranque(vivo, "es"), { titulo: "Fantasy · J9", cuerpo: "28 pts · 3 jugando" });
 });

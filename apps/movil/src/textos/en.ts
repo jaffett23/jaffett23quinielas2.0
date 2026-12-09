@@ -369,6 +369,15 @@ export const en: Textos = {
       tu: "You", final: "Final", ultimoEnPie: "Last One Standing", canal: "Live match",
       estado: { gana: "Winning", empata: "Drawing", pierde: "Losing", sigue: "Still standing", cae: "One life lost" },
     },
+    fantasy: {
+      fantasy: "Fantasy", jugando: "playing", porJugar: "to play", entrePartidos: "Between matches", final: "Final", pts: "pts",
+      presupuesto: "Budget", primero: "Your XI is on the pitch", capitan: "captain",
+      motivo: {
+        gol: "goal", asistencia: "assist", penal_atajado: "penalty saved", penal_fallado: "penalty missed", roja: "red card",
+        amarilla: "yellow card", autogol: "own goal", recibido: "goal conceded", atajadas: "saves", porteria_cero: "clean sheet", minutos: "minutes",
+      },
+      reto: { seis_titulares: "Six starters", mas_de_25: "Over 25", muro_o_goleada: "Wall or rout", juego_limpio: "Fair play" },
+    },
   },
   nav: { vivo: "Live", grupos: "Groups", home: "Home", pronos: "Pronos", yo: "Me" },
   web: { llevala: "Take it with you", llevalaNota: "Alerts before the deadline, only in the app.", appStore: "App Store", googlePlay: "Google Play" },

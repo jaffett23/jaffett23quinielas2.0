@@ -8,6 +8,10 @@
  *      gana el turno a la quiniela (D2). En la quiniela: uno de tus equipos primero, luego el
  *      que más puntos tiene vivos para ti, luego el que empezó primero. Lo que ya se lleva se
  *      respeta mientras siga en juego, salvo que entre Último en pie.
+ *      Fantasy (decidido por Braulio el 8 de diciembre de 2026, 18:15 de CDMX, artefacto 52): tu
+ *      jornada de Fantasy toma el turno mientras juega su liga (la Liga MX) y tienes plantilla,
+ *      porque su total ya cuenta esos partidos. La quiniela lo recupera con un partido en juego
+ *      de OTRA liga que llenaste, y Último en pie lo sigue ganando.
  *   2. ¿Qué se enseña? Las props de la tarjeta: marcador, reloj, tu marcador, tus puntos si
  *      terminara ahora y sus tres casillas; en Último en pie, cómo va tu equipo y tus vidas.
  *   3. ¿Se manda? Solo si cambió lo que se ve, o si el reloj del teléfono se desfasó más de un
@@ -43,8 +47,27 @@ export type PartidoActividad = {
   vidas: number | null;
 };
 
-export type Tipo = "quiniela" | "uep";
+/** Lo que sigue un partido. */
+export type TipoPartido = "quiniela" | "uep";
+export type Tipo = TipoPartido | "fantasy";
+/** En Fantasy, `partido_id` es el id de la jornada: lo que sigue la tarjeta. */
 export type Turno = { partido_id: number; tipo: Tipo };
+
+/** Tu jornada de Fantasy para la tarjeta (actividades_candidatas, 056). Puntos ya con el capitán doble. */
+export type FantasyActividad = {
+  jornada_id: number; liga: string; numero: number; puntos: number;
+  /** Algún partido de la jornada está en juego. */
+  en_juego: boolean;
+  /** De tu once: jugando ahora, por jugar y los que ya terminaron. */
+  jugando: number; por_jugar: number; hechos: number;
+  capitan: (EquipoActividad & { nombre: string; puntos: number }) | null;
+  /** Lo último que sumó (o restó) uno de tu once. */
+  evento: { nombre: string; puntos: number; motivo: string } | null;
+  cerrada: boolean;
+  /** Al cerrar la jornada: los retos y cuánto subió tu presupuesto. */
+  retos: { seis_titulares: number; mas_de_25: number; muro_o_goleada: number; juego_limpio: number; total: number } | null;
+  sube: number;
+};
 
 const enJuego = (p: PartidoActividad) => p.estatus === "en_curso";
 const tienePrediccion = (p: PartidoActividad) => p.mi_local != null && p.mi_visitante != null;
@@ -59,17 +82,21 @@ export function puntosVivos(p: Pick<PartidoActividad, "goles_local" | "goles_vis
 const porInicio = (a: PartidoActividad, b: PartidoActividad) => Date.parse(a.inicia_en) - Date.parse(b.inicia_en) || a.partido_id - b.partido_id;
 
 /** El turno de un aparato. `actual` es lo que ya lleva, si lleva algo. */
-export function elegirTurno(partidos: PartidoActividad[], actual?: Turno | null): Turno | null {
+export function elegirTurno(partidos: PartidoActividad[], actual?: Turno | null, fantasy?: FantasyActividad | null): Turno | null {
   const vivos = partidos.filter(enJuego);
   const uep = vivos.filter((p) => p.uep != null).sort(porInicio)[0];
   if (uep) {
     if (actual?.tipo === "uep" && vivos.some((p) => p.partido_id === actual.partido_id && p.uep != null)) return actual;
     return { partido_id: uep.partido_id, tipo: "uep" };
   }
-  if (actual?.tipo === "quiniela" && vivos.some((p) => p.partido_id === actual.partido_id && tienePrediccion(p))) return actual;
-  const quiniela = vivos.filter(tienePrediccion).sort((a, b) =>
+  // Con Fantasy en juego, en la quiniela solo cuentan los partidos de otras ligas.
+  const conFantasy = !!fantasy?.en_juego;
+  const llenos = vivos.filter((p) => tienePrediccion(p) && (!conFantasy || p.liga !== fantasy!.liga));
+  if (actual?.tipo === "quiniela" && llenos.some((p) => p.partido_id === actual.partido_id)) return actual;
+  const quiniela = llenos.sort((a, b) =>
     Number(b.favorito) - Number(a.favorito) || puntosVivos(b) - puntosVivos(a) || porInicio(a, b))[0];
-  return quiniela ? { partido_id: quiniela.partido_id, tipo: "quiniela" } : null;
+  if (quiniela) return { partido_id: quiniela.partido_id, tipo: "quiniela" };
+  return conFantasy ? { partido_id: fantasy!.jornada_id, tipo: "fantasy" } : null;
 }
 
 // ── El reloj ────────────────────────────────────────────────────────────────
@@ -134,9 +161,43 @@ export type PropsUep = {
   final: boolean;
 };
 
-export type Props = PropsQuiniela | PropsUep;
+/** La tarjeta de Fantasy (artefacto 52: tarjeta A, Isla y reloj con el anillo de B). */
+export type PropsFantasy = {
+  tipo: "fantasy";
+  /** El id de la jornada. */
+  partido_id: number;
+  liga: string;
+  jornada: number;
+  puntos: number;
+  jugando: number;
+  por_jugar: number;
+  hechos: number;
+  capitan: FantasyActividad["capitan"];
+  evento: FantasyActividad["evento"];
+  /** Los retos logrados de la jornada, por nombre de regla, y cuánto subió el presupuesto. */
+  retos: (keyof Omit<NonNullable<FantasyActividad["retos"]>, "total">)[];
+  sube: number;
+  /** Sin reloj: Fantasy no tiene minuto. Se deja para que la huella sea la misma para todas. */
+  reloj: Reloj;
+  /** No queda nadie en juego (terminó el día o la jornada). */
+  final: boolean;
+};
 
-export function propsDe(p: PartidoActividad, tipo: Tipo, consultadoEn: number): Props {
+export type PropsPartido = PropsQuiniela | PropsUep;
+export type Props = PropsPartido | PropsFantasy;
+
+export function propsFantasy(f: FantasyActividad): PropsFantasy {
+  const retos = f.cerrada && f.retos
+    ? (["seis_titulares", "mas_de_25", "muro_o_goleada", "juego_limpio"] as const).filter((k) => (f.retos![k] ?? 0) > 0)
+    : [];
+  return {
+    tipo: "fantasy", partido_id: f.jornada_id, liga: f.liga, jornada: f.numero, puntos: f.puntos,
+    jugando: f.jugando, por_jugar: f.por_jugar, hechos: f.hechos, capitan: f.capitan, evento: f.evento,
+    retos, sube: f.cerrada ? f.sube : 0, reloj: { texto: "", desde: null }, final: !f.en_juego,
+  };
+}
+
+export function propsDe(p: PartidoActividad, tipo: TipoPartido, consultadoEn: number): PropsPartido {
   const gl = p.goles_local ?? 0, gv = p.goles_visitante ?? 0;
   const final = p.estatus === "final";
   const reloj = relojDe(p, consultadoEn);
@@ -183,7 +244,9 @@ export function debeMandar(previo: Enviado, props: Props, conMinuto = false): bo
 export function prioridad(previo: Enviado, props: Props): 5 | 10 {
   if (!previo || props.final) return 10;
   try {
-    const antes = JSON.parse(previo.huella) as { gl?: number; gv?: number };
+    const antes = JSON.parse(previo.huella) as { gl?: number; gv?: number; puntos?: number };
+    // En Fantasy, lo que no puede esperar es que cambie tu total.
+    if (props.tipo === "fantasy") return antes.puntos !== props.puntos ? 10 : 5;
     return antes.gl !== props.gl || antes.gv !== props.gv ? 10 : 5;
   } catch {
     return 10;
@@ -195,6 +258,9 @@ export function prioridad(previo: Enviado, props: Props): 5 | 10 {
  * los avisos de la casa; la voz se queda en la app.
  */
 export function avisoArranque(props: Props, idioma: "es" | "en"): { titulo: string; cuerpo: string } {
+  if (props.tipo === "fantasy") {
+    return { titulo: `Fantasy · J${props.jornada}`, cuerpo: idioma === "en" ? `${props.puntos} pts · ${props.jugando} playing` : `${props.puntos} pts · ${props.jugando} jugando` };
+  }
   const titulo = `${props.local.abrev} ${props.gl}–${props.gv} ${props.visitante.abrev}`;
   if (props.tipo === "uep") {
     const equipo = props.lado === "local" ? props.local.abrev : props.visitante.abrev;

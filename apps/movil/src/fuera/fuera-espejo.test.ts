@@ -29,7 +29,7 @@ test("los colores copiados son los de tema.ts", () => {
 });
 
 test("los textos copiados son los de textos/es y en", () => {
-  const de = (t: typeof es) => ({ ...t.fuera.partido, ...t.fuera.partido.estado }) as Record<string, unknown>;
+  const de = (t: typeof es) => ({ ...t.fuera.partido, ...t.fuera.partido.estado, ...t.fuera.fantasy, ...t.fuera.fantasy.motivo, ...t.fuera.fantasy.reto }) as Record<string, unknown>;
   let vistos = 0;
   for (const f of archivos) for (const b of bloque(readFileSync(f, "utf8"), "textos")) {
     for (const [idioma, t] of [["es", es], ["en", en]] as const) {

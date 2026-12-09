@@ -30,6 +30,7 @@ function cargar(): boolean {
     fabricas = {
       quiniela: (require("./ios/PartidoQuiniela") as typeof import("./ios/PartidoQuiniela")).default as Fabricas["quiniela"],
       uep: (require("./ios/PartidoUep") as typeof import("./ios/PartidoUep")).default as Fabricas["uep"],
+      fantasy: (require("./ios/FantasyJornada") as typeof import("./ios/FantasyJornada")).default as Fabricas["fantasy"],
     };
     widgets = {
       cierra: (require("./ios/CierraPronto") as typeof import("./ios/CierraPronto")).default,
@@ -70,6 +71,8 @@ async function entregarToken(inst: string, tipo: Tipo, id: string, token: string
   else if (nueva) await tokenDeLaActual(inst, tipo, token);
 }
 
+const TIPOS: Tipo[] = ["quiniela", "uep", "fantasy"];
+
 /** A cada tarjeta se le escucha una sola vez por arranque de la app. */
 const enganchadas = new Set<string>();
 
@@ -77,7 +80,7 @@ async function engancharTarjetas(inst: string, suscripciones: { remove(): void }
   if (!fabricas) return;
   const vivas = new Set<string>();
   const vistas = new Set(await leerVistas());
-  for (const tipo of ["quiniela", "uep"] as Tipo[]) {
+  for (const tipo of TIPOS) {
     const instancias = fabricas[tipo].getInstances();
     // Con más de una desconocida a la vez no se sabe cuál es la del servidor: ninguna entrega.
     const nuevas = instancias.filter((a) => !vistas.has(a.getId()));
@@ -108,12 +111,13 @@ async function arrancarLocal(inst: string, suscripciones: { remove(): void }[]) 
   const actual = Object.values(locales)[0] ?? null;
   const cerradas = new Set(mia.cerradas.map((c) => `${c.tipo}:${c.partido_id}`));
   const candidatos = mia.partidos.map((p) => (cerradas.has(`uep:${p.partido_id}`) ? { ...p, uep: null } : cerradas.has(`quiniela:${p.partido_id}`) ? { ...p, mi_local: null, mi_visitante: null } : p));
-  const turno = elegirTurno(candidatos, actual);
-  if (!turno || (actual && actual.partido_id === turno.partido_id && actual.tipo === turno.tipo)) return;
+  // Fantasy no arranca desde la app (iOS 16.4–17.1): actividad_mia no la trae. Lectura mía, sin confirmar.
+  const turno = elegirTurno(candidatos, actual?.tipo === "fantasy" ? null : actual);
+  if (!turno || turno.tipo === "fantasy" || (actual && actual.partido_id === turno.partido_id && actual.tipo === turno.tipo)) return;
   const p = mia.partidos.find((x) => x.partido_id === turno.partido_id);
   if (!p) return;
   // Una a la vez: la anterior se cierra antes de abrir la nueva.
-  for (const tipo of ["quiniela", "uep"] as Tipo[]) for (const a of fabricas[tipo].getInstances()) await a.end("immediate").catch(() => {});
+  for (const tipo of TIPOS) for (const a of fabricas[tipo].getInstances()) await a.end("immediate").catch(() => {});
   const props = { ...propsDe(p, turno.tipo, Date.now()), idioma: mia.idioma };
   const nueva = fabricas[turno.tipo].start(props, enlaceDe(p.liga, p.partido_id, turno.tipo), new Date(Date.now() + 10 * 60_000));
   const id = nueva.getId();
@@ -197,7 +201,7 @@ export async function diagnosticoFuera(): Promise<object> {
       r[`timeline_${k}`] = await w.getTimeline().then((t) => t.length).catch((e: unknown) => `error: ${e instanceof Error ? e.message : String(e)}`);
     }
   }
-  if (fabricas) for (const tipo of ["quiniela", "uep"] as Tipo[]) {
+  if (fabricas) for (const tipo of TIPOS) {
     try { r[`tarjetas_${tipo}`] = fabricas[tipo].getInstances().length; } catch (e) { r[`tarjetas_${tipo}`] = `error: ${e instanceof Error ? e.message : String(e)}`; }
   }
   r.pruebas = await probarTarjetas().catch((e: unknown) => `error: ${e instanceof Error ? e.message : String(e)}`);

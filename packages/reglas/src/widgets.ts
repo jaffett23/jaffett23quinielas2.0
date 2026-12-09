@@ -9,7 +9,7 @@
  *   · Mediano: la cuenta atrás y, al lado, tus puntos de la jornada contra los de Pronos.
  *   · Android: el mediano, con la hora del cierre en vez de la cuenta atrás (no tiene una nativa).
  */
-import type { Props as PropsActividad } from "./actividad.ts";
+import type { PropsPartido as PropsActividad } from "./actividad.ts";
 import { ordenarPorCierre, proximoCierre } from "./orden-cierre.ts";
 
 /** Lo que la app ya lee para Inicio (`resumen_home`), solo lo que el widget usa. */

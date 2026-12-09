@@ -55,4 +55,6 @@ export type Duelo = { clave: string; mios: number; pronos: number };
 export const duelosJornada = () => rpc<Duelo[] | null>("duelos_jornada", {}).then((d) => d ?? []);
 
 /** El enlace de la tarjeta: abre la liga en ese partido. El servidor arma el mismo (actividades.ts). */
-export const enlaceDe = (liga: string, partido: number, tipo: Tipo) => `jaffett23://liga/${liga}?partido=${partido}&actividad=${tipo}`;
+export const enlaceDe = (liga: string, partido: number, tipo: Tipo) => tipo === "fantasy"
+  ? `jaffett23://fantasy/${liga}`
+  : `jaffett23://liga/${liga}?partido=${partido}&actividad=${tipo}`;

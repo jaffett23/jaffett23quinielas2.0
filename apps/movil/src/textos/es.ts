@@ -368,6 +368,16 @@ export const es = {
       tu: "Tú", final: "Final", ultimoEnPie: "Último en pie", canal: "Partido en vivo",
       estado: { gana: "Va ganando", empata: "Va empatando", pierde: "Va perdiendo", sigue: "Sigues en pie", cae: "Una vida menos" },
     },
+    /** La Live Activity de Fantasy (artefacto 52). Copiados en ios/FantasyJornada.tsx. */
+    fantasy: {
+      fantasy: "Fantasy", jugando: "jugando", porJugar: "por jugar", entrePartidos: "Entre partidos", final: "Final", pts: "pts",
+      presupuesto: "Presupuesto", primero: "Tu once ya está en la cancha", capitan: "capitán",
+      motivo: {
+        gol: "gol", asistencia: "asistencia", penal_atajado: "penal atajado", penal_fallado: "penal fallado", roja: "roja",
+        amarilla: "amarilla", autogol: "autogol", recibido: "gol recibido", atajadas: "atajadas", porteria_cero: "portería en cero", minutos: "minutos",
+      },
+      reto: { seis_titulares: "Seis titulares", mas_de_25: "Más de 25", muro_o_goleada: "Muro o goleada", juego_limpio: "Juego limpio" },
+    },
   },
   nav: { vivo: "En vivo", grupos: "Grupos", home: "Inicio", pronos: "Pronos", yo: "Yo" },
   web: { llevala: "Llévala contigo", llevalaNota: "Avisos antes del cierre, solo en la app.", appStore: "App Store", googlePlay: "Google Play" },

@@ -728,7 +728,7 @@ orden por precio o por puntos de la edición, siempre de mayor a menor; lo que n
 lugar, apagado. Como el precio sale de los puntos del Apertura, hoy los dos órdenes casi coinciden; se separan con
 los puntos del Clausura. Probado a 390 px.
 
-### Live Activity de Fantasy · artefacto 52 (8 de diciembre de 2026, sin elegir)
+### Live Activity de Fantasy · artefacto 52 (8 de diciembre de 2026)
 
 `docs/etapa-6/52-fantasy-actividad.html` (https://claude.ai/artifact/YFbuDrXozxDRkavGxEFMx9), pedido por Braulio a las
 18:05 de CDMX al validar el ajuste del mercado. Tres variantes de tarjeta, Isla compacta, desplegada y mínima, y
@@ -738,4 +738,42 @@ quiniela lo recupera con un partido de otra liga; Último en pie lo sigue ganand
 
 **Elegido el 8 de diciembre de 2026 a las 18:15 de CDMX:** la tarjeta de la pantalla de bloqueo y la Isla desplegada
 de **A** (total y capitán, lo último que sumó); la **Isla compacta, la mínima y el reloj llevan el anillo de B**
-(se llena con los de tu once que ya terminaron, en lima, y los que juegan, en verde). El turno, pendiente.
+(se llena con los de tu once que ya terminaron, en lima, y los que juegan, en verde).
+
+**El turno, elegido el mismo 8 de diciembre de 2026 por la tarde («Fantasy en Liga MX», la recomendada):** Fantasy se
+queda la Isla mientras juega su liga y tienes plantilla; un partido en juego de **otra** liga que llenaste se la
+devuelve a la quiniela, y Último en pie la sigue ganando cuando hay una vida en juego. Vive en `elegirTurno`
+(`packages/reglas/src/actividad.ts`).
+
+#### Cómo quedó hecho (9 de diciembre de 2026)
+
+- **Base, migración 056** (`supabase/migrations/056_fantasy_actividad.sql`, sin aplicar): `fantasy_cifras` guarda lo
+  último que cambió los puntos de cada jugador (`ultimo_delta`, `ultimo_motivo`, `ultimo_en`), calculado por el mismo
+  disparador contra la fila anterior; si cambian varias cosas en una pasada, gana la que más pesa (roja, autogol,
+  penales, gol, asistencia, amarilla, recibido, portería en cero, atajadas, minutos). `fantasy_actividad(usuario)`
+  arma la jornada para la tarjeta (total ya con el capitán doble, de tu once cuántos juegan, faltan y terminaron, el
+  capitán con su prenda, el último evento y, al cerrar, los retos y lo que subió el presupuesto). Va dentro de
+  `actividades_candidatas()` en el campo `fantasy`. `actividades_anotar()` abre, reabre y cierra la fila de Fantasy
+  por jornada; `actividad_token_actual()` acepta `fantasy`; `actividades_fantasy()` de la 055 se retira (nadie la
+  leía). Ensayo: `/mnt/project-files/ensayos/056-fantasy-actividad-ensayo.sql`, 26/26 en la copia local.
+- **Servidor** (`packages/ingesta/src/actividades.ts`): una jornada de Liga MX dura varios días. Cuando nadie de tu
+  once está en la cancha pero aún faltan, la tarjeta se despide («entre partidos», motivo `turno`) y vuelve sola con
+  el siguiente partido. Cuando ya no falta nadie, **espera a que la jornada se cierre** (la ingesta la cierra cada 5
+  minutos) para que el final traiga los retos y el presupuesto; después se queda 15 minutos, como la de un partido.
+  Si la quitas tú, no vuelve esa jornada. Abre la pantalla de Fantasy de la liga.
+- **iOS** (`apps/movil/src/fuera/ios/FantasyJornada.tsx`): la tarjeta y la desplegada de A, la compacta, la mínima y
+  el reloj con el anillo de B. El anillo son **once puntos, uno por jugador** (lima terminados, verde jugando,
+  apagados los que faltan): `@expo/ui` no trae `trim` para dibujar un arco, y once puntos dicen «tu once» sin
+  inventar una pieza. Probado evaluando el diseño compilado en cuatro momentos (arranca, en juego, roja del capitán
+  en inglés, final con retos): sin nulos en las props y sin `_c`. **No probado en el teléfono**: hace falta la 056,
+  Fantasy encendido y un partido de Liga MX en juego.
+
+Lecturas mías, sin confirmar:
+
+- **Android no la lleva todavía**: el artefacto 52 solo diseñó iOS. El servidor no se la manda a Android y la
+  notificación fija la ignora. Si se quiere, va en su propio artefacto.
+- **iOS 16.4–17.1 no la arranca desde la app** (allí la app arranca la del partido): Fantasy llega solo por el
+  servidor (17.2 o más).
+- El evento que enseña la tarjeta es el último de **tu once** (no de la banca), con el doble si es el capitán que
+  dobla; los puntos de la tarjeta son los de `fantasy_jornadas`, así que la tarjeta arranca con el primer cálculo de
+  la ingesta (cada 5 minutos), no con el pitazo.

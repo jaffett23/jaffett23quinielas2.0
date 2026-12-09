@@ -18,24 +18,30 @@
  */
 import { createPrivateKey, sign } from "node:crypto";
 import { connect, type ClientHttp2Session } from "node:http2";
-import { avisoArranque, debeMandar, elegirTurno, huella, prioridad, propsDe, type Enviado, type PartidoActividad, type Props, type Tipo, type Turno } from "@jaffett23/reglas";
+import { avisoArranque, debeMandar, elegirTurno, huella, prioridad, propsDe, propsFantasy, type Enviado, type FantasyActividad, type PartidoActividad, type Props, type Tipo, type Turno } from "@jaffett23/reglas";
 import { rpc, type Base } from "./base.ts";
 
 export const BUNDLE = "com.jaffett23.app";
 /** Los nombres con que la app registra cada actividad (`createLiveActivity`). */
-export const NOMBRE_ACTIVIDAD: Record<Tipo, string> = { quiniela: "PartidoQuiniela", uep: "PartidoUep" };
+export const NOMBRE_ACTIVIDAD: Record<Tipo, string> = { quiniela: "PartidoQuiniela", uep: "PartidoUep", fantasy: "FantasyJornada" };
 const MIN = 60;
 
+/** En Fantasy, `partido_id` es el id de la jornada (actividades_candidatas lo da así, 056). */
 type Actual = { partido_id: number; tipo: Tipo; token: string | null; huella: string | null; reloj_desde: string | null; iniciada_en: string; envios: number } | null;
 export type Candidato = {
   instalacion: string; plataforma: "ios" | "android"; token: string | null; entorno: "produccion" | "desarrollo";
   idioma: "es" | "en"; encendido: boolean; actual: Actual; cerradas: Turno[]; partidos: PartidoActividad[];
+  /** Tu jornada de Fantasy con algo que contar (solo iOS; Android no tiene diseño todavía). */
+  fantasy?: FantasyActividad | null;
 };
 type Evento = "start" | "update" | "end";
-type Anotacion = { instalacion: string; partido_id: number; tipo: Tipo; huella?: string | null; reloj_desde?: number | null; terminar?: string | null; token_muerto?: boolean; arranque_muerto?: boolean };
+type Anotacion = { instalacion: string; partido_id: number; tipo: Tipo; huella?: string | null; reloj_desde?: number | null; terminar?: string | null; token_muerto?: boolean; arranque_muerto?: boolean; inicio?: boolean };
 export type Envio = { candidato: Candidato; evento: Evento; props: Props; prioridad: 5 | 10; terminar: string | null; anotar: Anotacion };
 
 const enviadoDe = (a: Actual): Enviado => a?.huella ? { huella: a.huella, desde: a.reloj_desde ? Date.parse(a.reloj_desde) : null } : null;
+
+/** Lo que se enseña de un turno y si ya no queda nada en juego (con qué motivo se cierra). */
+type Vista = { props: Props; vivo: boolean; motivo: "final" | "turno" };
 
 /** Lo que hay que mandar a un aparato en esta pasada. Puro: lo prueba actividades.test.ts. */
 export function planear(c: Candidato, ahora: number): Envio[] {
@@ -44,11 +50,11 @@ export function planear(c: Candidato, ahora: number): Envio[] {
   // manda. En iOS primero lo contaba el teléfono (`Text` con timer), pero solo sabe «mm:ss», no
   // distingue el añadido y en la Isla se cortaba («100:…»). Decidido el 8 de diciembre de 2026.
   const conMinuto = true;
-  const nota = (props: Props, terminar: string | null): Anotacion => ({
+  const nota = (props: Props, terminar: string | null, inicio = false): Anotacion => ({
     instalacion: c.instalacion, partido_id: props.partido_id, tipo: props.tipo, huella: huella(props, conMinuto), reloj_desde: props.reloj.desde, terminar,
+    ...(inicio ? { inicio } : {}),
   });
   const actual = c.actual;
-  const partidoActual = actual ? c.partidos.find((p) => p.partido_id === actual.partido_id) : undefined;
 
   // Apagado en Yo: se termina lo que haya.
   if (!c.encendido) {
@@ -58,34 +64,45 @@ export function planear(c: Candidato, ahora: number): Envio[] {
 
   const cerradas = new Set(c.cerradas.map((t) => `${t.tipo}:${t.partido_id}`));
   const disponibles = c.partidos.filter((p) => !cerradas.has(`quiniela:${p.partido_id}`) || (p.uep != null && !cerradas.has(`uep:${p.partido_id}`)));
+  const fantasy = c.fantasy && !cerradas.has(`fantasy:${c.fantasy.jornada_id}`) ? c.fantasy : null;
   const turno = elegirTurno(disponibles.map((p) => cerradas.has(`uep:${p.partido_id}`) ? { ...p, uep: null } : cerradas.has(`quiniela:${p.partido_id}`) ? { ...p, mi_local: null, mi_visitante: null } : p),
-    actual ? { partido_id: actual.partido_id, tipo: actual.tipo } : null);
+    actual ? { partido_id: actual.partido_id, tipo: actual.tipo } : null, fantasy);
+
+  const vistaDe = (t: Turno): Vista | null => {
+    if (t.tipo === "fantasy") {
+      const f = c.fantasy;
+      if (!f || f.jornada_id !== t.partido_id) return null;
+      // Sin nadie en juego: terminó el día (vuelve al siguiente partido) o la jornada. Si ya no
+      // queda nadie por jugar, se espera a que la jornada se cierre (la ingesta la cierra cada 5
+      // minutos) para que el final traiga los retos y lo que subió el presupuesto.
+      const ultimo = f.jugando === 0 && f.por_jugar === 0;
+      return { props: propsFantasy(f), vivo: f.en_juego || (ultimo && !f.cerrada), motivo: f.cerrada || ultimo ? "final" : "turno" };
+    }
+    const p = c.partidos.find((x) => x.partido_id === t.partido_id);
+    return p ? { props: propsDe(p, t.tipo, ahora), vivo: p.estatus === "en_curso", motivo: "final" } : null;
+  };
 
   if (actual) {
-    const sigue = turno && turno.partido_id === actual.partido_id && turno.tipo === actual.tipo;
+    const v = vistaDe(actual);
+    // Fantasy esperando el cierre de su jornada sigue siendo suya mientras nadie más pida el turno.
+    const sigue = (turno && turno.partido_id === actual.partido_id && turno.tipo === actual.tipo) || (!turno && actual.tipo === "fantasy" && !!v?.vivo);
     if (!sigue) {
-      // Terminó su partido: se manda el final, que se queda unos minutos. Si no, perdió el turno.
-      if (partidoActual && partidoActual.estatus === "final") {
-        const props = propsDe(partidoActual, actual.tipo, ahora);
-        envios.push({ candidato: c, evento: "update", props, prioridad: 10, terminar: "final", anotar: nota(props, "final") });
+      // Terminó lo que seguía: se manda el final, que se queda unos minutos. Si no, perdió el turno.
+      if (v && !v.vivo) {
+        envios.push({ candidato: c, evento: "update", props: v.props, prioridad: 10, terminar: "final", anotar: nota(v.props, v.motivo) });
       } else {
-        const props = partidoActual ? propsDe(partidoActual, actual.tipo, ahora) : propsVacias(actual);
-        envios.push({ candidato: c, evento: "end", props, prioridad: 5, terminar: partidoActual ? "turno" : "final",
-          anotar: { instalacion: c.instalacion, partido_id: actual.partido_id, tipo: actual.tipo, terminar: partidoActual ? "turno" : "final" } });
+        envios.push({ candidato: c, evento: "end", props: v?.props ?? propsVacias(actual), prioridad: 5, terminar: v ? "turno" : "final",
+          anotar: { instalacion: c.instalacion, partido_id: actual.partido_id, tipo: actual.tipo, terminar: v ? "turno" : "final" } });
       }
-    } else if (partidoActual) {
-      const props = propsDe(partidoActual, actual.tipo, ahora);
+    } else if (v) {
       const previo = enviadoDe(actual);
-      if (debeMandar(previo, props, conMinuto)) envios.push({ candidato: c, evento: "update", props, prioridad: prioridad(previo, props), terminar: null, anotar: nota(props, null) });
+      if (debeMandar(previo, v.props, conMinuto)) envios.push({ candidato: c, evento: "update", props: v.props, prioridad: prioridad(previo, v.props), terminar: null, anotar: nota(v.props, null) });
       return envios;
     }
   }
   if (turno && !(actual && turno.partido_id === actual.partido_id && turno.tipo === actual.tipo)) {
-    const p = c.partidos.find((x) => x.partido_id === turno.partido_id);
-    if (p && p.estatus === "en_curso") {
-      const props = propsDe(p, turno.tipo, ahora);
-      envios.push({ candidato: c, evento: "start", props, prioridad: 10, terminar: null, anotar: nota(props, null) });
-    }
+    const v = vistaDe(turno);
+    if (v && v.vivo) envios.push({ candidato: c, evento: "start", props: v.props, prioridad: 10, terminar: null, anotar: nota(v.props, null, true) });
   }
   return envios;
 }
@@ -94,6 +111,11 @@ function propsVacias(a: NonNullable<Actual>): Props {
   const eq = { abrev: "", c1: null, c2: null, patron: null };
   return { tipo: "quiniela", partido_id: a.partido_id, liga: "", local: eq, visitante: eq, gl: 0, gv: 0, reloj: { texto: "", desde: null }, tu: [0, 0], puntos: 0, casillas: [false, false, false], final: true };
 }
+
+/** A dónde abre la tarjeta. La app arma el mismo para las suyas (fuera/base.ts). */
+export const enlaceActividad = (p: Props) => p.tipo === "fantasy"
+  ? `jaffett23://fantasy/${p.liga}`
+  : `jaffett23://liga/${p.liga}?partido=${p.partido_id}&actividad=${p.tipo}`;
 
 /** El cuerpo para APNs, tal como lo lee expo-widgets. */
 export function cuerpoApns(e: Pick<Envio, "evento" | "props" | "terminar"> & { idioma: "es" | "en" }, ahora: number): object {
@@ -109,7 +131,7 @@ export function cuerpoApns(e: Pick<Envio, "evento" | "props" | "terminar"> & { i
   if (e.evento === "start") {
     const aviso = avisoArranque(e.props, e.idioma);
     aps["attributes-type"] = "LiveActivityAttributes";
-    aps.attributes = { url: `jaffett23://liga/${e.props.liga}?partido=${e.props.partido_id}&actividad=${e.props.tipo}` };
+    aps.attributes = { url: enlaceActividad(e.props) };
     aps.alert = { title: aviso.titulo, body: aviso.cuerpo };
   }
   if (e.terminar === "final") aps["dismissal-date"] = t + 15 * MIN;
@@ -211,7 +233,7 @@ export async function correrActividades(base: Base, ahora = Date.now()): Promise
     }
   }
 
-  const android = plan.filter((e) => e.candidato.plataforma === "android" && e.candidato.token);
+  const android = plan.filter((e) => e.candidato.plataforma === "android" && e.candidato.token && e.props.tipo !== "fantasy");
   if (android.length) {
     const cabeceras: Record<string, string> = { "Content-Type": "application/json", Accept: "application/json" };
     if (process.env.EXPO_ACCESS_TOKEN) cabeceras.Authorization = `Bearer ${process.env.EXPO_ACCESS_TOKEN}`;
