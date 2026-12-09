@@ -173,26 +173,6 @@ export function escribirWidgets(crudas: PropsWidgets): void {
   intenta("opciones", () => { w.cierra.setConfigurationParameterEnum("liga", opciones); w.jornada.setConfigurationParameterEnum("liga", opciones); });
 }
 
-/** Diagnóstico: arranca las dos tarjetas de prueba (ios/Prueba.tsx), quitando las de antes. */
-async function probarTarjetas(): Promise<Record<string, unknown>> {
-  const r: Record<string, unknown> = {};
-  /* eslint-disable-next-line @typescript-eslint/no-require-imports */
-  const { pruebaTexto, pruebaCopia } = require("./ios/Prueba") as typeof import("./ios/Prueba");
-  for (const f of [pruebaTexto, pruebaCopia] as import("expo-widgets").LiveActivityFactory<object>[]) {
-    for (const a of f.getInstances()) await a.end("immediate").catch(() => {});
-  }
-  const ahora = Date.now();
-  const props = {
-    tipo: "quiniela", partido_id: 0, liga: "champions",
-    local: { c1: "#DA020E", c2: "#4169E1", abrev: "PRU", patron: "liso" },
-    visitante: { c1: "#FFFFFF", c2: "#740C14", abrev: "EBA", patron: "liso" },
-    gl: 2, gv: 1, reloj: { texto: "38'", desde: ahora - 38 * 60_000 }, tu: [2, 1], puntos: 3, casillas: [true, true, true], final: false, idioma: "es",
-  };
-  try { r.prueba_texto = pruebaTexto.start({ texto: "Jaffett23 · prueba 1" }, undefined, new Date(ahora + 15 * 60_000)).getId(); } catch (e) { r.prueba_texto = `error: ${e instanceof Error ? e.message : String(e)}`; }
-  try { r.prueba_copia = pruebaCopia.start(props as unknown as import("./ios/PartidoQuiniela").PropsTarjetaQuiniela, undefined, new Date(ahora + 15 * 60_000)).getId(); } catch (e) { r.prueba_copia = `error: ${e instanceof Error ? e.message : String(e)}`; }
-  return r;
-}
-
 /** Para «Enviar diagnóstico»: si el módulo está, qué guardó el teléfono y qué falló. */
 export async function diagnosticoFuera(): Promise<object> {
   const r: Record<string, unknown> = { disponible: fueraDisponible, cargado: cargar(), ios: String(Platform.Version) };
@@ -204,7 +184,6 @@ export async function diagnosticoFuera(): Promise<object> {
   if (fabricas) for (const tipo of TIPOS) {
     try { r[`tarjetas_${tipo}`] = fabricas[tipo].getInstances().length; } catch (e) { r[`tarjetas_${tipo}`] = `error: ${e instanceof Error ? e.message : String(e)}`; }
   }
-  r.pruebas = await probarTarjetas().catch((e: unknown) => `error: ${e instanceof Error ? e.message : String(e)}`);
   r.errores = errores.slice();
   return r;
 }
