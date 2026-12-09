@@ -727,3 +727,11 @@ equipo y acomodar de mayor a menor. Hecho: una fila de equipos (con su prenda y 
 orden por precio o por puntos de la edición, siempre de mayor a menor; lo que no se puede elegir se queda en su
 lugar, apagado. Como el precio sale de los puntos del Apertura, hoy los dos órdenes casi coinciden; se separan con
 los puntos del Clausura. Probado a 390 px.
+
+### Live Activity de Fantasy · artefacto 52 (8 de diciembre de 2026, sin elegir)
+
+`docs/etapa-6/52-fantasy-actividad.html` (https://claude.ai/artifact/YFbuDrXozxDRkavGxEFMx9), pedido por Braulio a las
+18:05 de CDMX al validar el ajuste del mercado. Tres variantes de tarjeta, Isla compacta, desplegada y mínima, y
+reloj: **A** total y capitán (recomendada), **B** tu once en miniatura, **C** tu lugar en vivo. Además, una decisión
+aparte: el turno frente a la quiniela (recomendado: Fantasy lo toma mientras juega la Liga MX y tienes plantilla; la
+quiniela lo recupera con un partido de otra liga; Último en pie lo sigue ganando cuando cuesta una vida).
