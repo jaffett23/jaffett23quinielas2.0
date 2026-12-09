@@ -795,3 +795,17 @@ Para probar con partidos reales antes del Clausura, y aprovechando que en la app
   precios de LaLiga). Inicio enseña una fila por liga con Fantasy.
 - Probado a 390 px con los datos reales de LaLiga (Inicio, armar y el mercado). Coin sigue apagado: solo los 2
   cambios gratis. Con el Clausura se decide si LaLiga sigue o se apaga; cada temporada guarda lo suyo aparte.
+
+## LFA · pitch a la liga (9 de diciembre de 2026)
+
+- **Contacto:** Gonzalo Sevilla, comisionado y Managing Director de la LFA Finsus (Récord, marzo de
+  2026; Playbook, septiembre de 2026). Correo general `contacto@lfa.mx` (fuentes viejas; el dominio
+  recibe correo). La liga no publica correo comercial.
+- **Artefacto 54** (`54-lfa-pitch-variantes.html`): A Cristal, B Noche de estadio, C Informe.
+  **Elegido por Braulio a las 10:25 de CDMX: A · Cristal.**
+- **Decidido por Braulio a las 10:26 de CDMX:** sin cifras de usuarios en el deck. El Fantasy es
+  el producto estelar y tendrá **dos versiones**: (1) presupuesto, un solo equipo con puntos, como
+  el de LaLiga; (2) la tradicional, en grupos con draft.
+- Deck de 14 diapositivas: https://claude.ai/artifact/TL8KyMv6SfMEMjoSn5S9nW. Propone Fantasy de
+  presupuesto desde el arranque del 27 de febrero si los datos se acuerdan en enero, y la liga con
+  draft para 2028 (propuesta mía, sin validar).
