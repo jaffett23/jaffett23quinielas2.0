@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pitch LFA · variantes</title>
+<meta name="claude:search" content="Comparador de tres direcciones visuales para una presentación de alianza entre una app gratuita de quinielas y una liga de fútbol americano. Cada dirección muestra las mismas cuatro diapositivas de muestra: portada, oportunidad, Fantasy y datos en vivo. Se elige una dirección antes de construir el deck completo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un comparador de trabajo, sobrio; las diapositivas son las que hablan.
+   IDEA: la mesa de un estudio con tres juegos de pruebas impresas, lado a lado.
+   PICTURE: las 12 diapositivas de muestra, dibujadas a tamaño real y escalables.
+   COLOUR and TYPE: la marca Jaffett23 (magenta, hielo, lima, tinta) · Bricolage 800 + DM Sans.
+   LAYOUT: una banda por variante, cuatro diapositivas en rejilla de dos; una al ancho en teléfono. */
+:root{color-scheme:light;--tinta:#0C0B12;--t2:#5F5C6B;--t3:#8E8B99;--mag:#EF3093;--magT:#C81F78;--hielo:#5CB0FF;--azul:#1F86EA;--lima:#D8FF5E;--limaT:#24330A;--linea:rgba(12,11,18,.1);--velo:rgba(12,11,18,.07)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--tinta);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.bri{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{border-bottom:1px solid var(--linea)}
+header h1{font-size:clamp(32px,4.6vw,48px);margin:0 0 12px}
+header p{max-width:68ch;margin:0;color:var(--t2)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--velo);color:var(--tinta);text-decoration:none;font-weight:600}
+.nav a:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+.var{border-bottom:1px solid var(--linea)}
+.var h2{font-size:clamp(26px,3.2vw,36px);margin:0 0 6px}
+.var .lead{color:var(--t2);max-width:72ch;margin:0 0 8px}
+.pros{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 22px;padding:0;list-style:none;font-size:15px;color:var(--t2)}
+.pros b{color:var(--tinta)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--t3);margin-top:8px}
+.s{container-type:inline-size;aspect-ratio:16/9;border-radius:14px;overflow:hidden;position:relative;box-shadow:0 1px 0 var(--linea),0 18px 40px -24px rgba(12,11,18,.35)}
+.s *{line-height:1.08}
+.nota{font-size:13px;color:var(--t3);margin-top:28px}
+
+/* ===== A · Cristal ===== */
+.A{background:#fff;color:var(--tinta);font-family:"DM Sans"}
+.A .luz{position:absolute;border-radius:50%;filter:blur(6cqw);opacity:.55}
+.A .l1{width:46cqw;height:46cqw;background:var(--mag);right:-12cqw;top:-16cqw}
+.A .l2{width:40cqw;height:40cqw;background:var(--hielo);left:-14cqw;bottom:-20cqw}
+.A .in{position:absolute;inset:6cqw 6.5cqw;display:flex;flex-direction:column}
+.A .k{font-size:1.6cqw;font-weight:600;color:var(--magT)}
+.A .t{font-family:"Bricolage Grotesque";font-weight:800;letter-spacing:-.03em;font-size:5.6cqw;margin:1cqw 0}
+.A .sub{font-size:1.9cqw;color:var(--t2);max-width:48cqw;line-height:1.35}
+.A .vid{background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,255,255,.56));border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(14px);border-radius:2.4cqw;box-shadow:0 2cqw 5cqw -2cqw rgba(12,11,18,.18)}
+.A .x{font-family:"Bricolage Grotesque";font-weight:800;font-size:9cqw;letter-spacing:-.04em;display:flex;align-items:center;gap:2cqw;margin-top:auto}
+.A .x i{font-style:normal;color:var(--mag)}
+.A .pie{display:flex;gap:1cqw;margin-top:2cqw}
+.A .pi{font-size:1.5cqw;padding:.8cqw 1.6cqw;border-radius:99cqw;background:var(--velo);font-weight:600}
+.A .cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;margin-top:auto}
+.A .cifras .vid{padding:2.4cqw}
+.A .cifras b{display:block;font-family:"Bricolage Grotesque";font-size:6cqw;letter-spacing:-.04em}
+.A .cifras span{font-size:1.6cqw;color:var(--t2);line-height:1.3;display:block;margin-top:.8cqw}
+.A .tel{position:absolute;right:7cqw;top:5cqw;bottom:-6cqw;width:30cqw;border-radius:4cqw;padding:2.4cqw 2cqw}
+.A .row{display:flex;align-items:center;gap:1.2cqw;padding:1.1cqw 0;border-bottom:1px solid var(--linea);font-size:1.6cqw}
+.A .row:last-child{border:0}
+.A .pos{width:4.2cqw;height:4.2cqw;border-radius:1cqw;background:var(--tinta);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.3cqw}
+.A .row .p{margin-left:auto;font-family:"Bricolage Grotesque";font-weight:800;font-size:2cqw}
+.A .row.cap .pos{background:var(--mag)}
+.A .lim{background:var(--lima);color:var(--limaT);padding:.4cqw 1cqw;border-radius:99cqw;font-size:1.3cqw;font-weight:700}
+.A .flujo{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:1.5cqw;margin-top:auto}
+.A .flujo .vid{padding:2.4cqw;min-height:17cqw}
+.A .flujo h4{margin:0 0 1cqw;font-family:"Bricolage Grotesque";font-size:2.4cqw}
+.A .flujo p{margin:0;font-size:1.5cqw;color:var(--t2);line-height:1.35}
+.A .fl{width:4cqw;height:.4cqw;background:linear-gradient(90deg,var(--hielo),var(--mag));border-radius:9cqw}
+
+/* ===== B · Noche de estadio ===== */
+.B{background:#0C0B12;color:#fff}
+.B .yardas{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 .15cqw,transparent .15cqw 8cqw)}
+.B .in{position:absolute;inset:5.5cqw 6cqw;display:flex;flex-direction:column}
+.B .k{font-size:1.6cqw;font-weight:700;color:var(--lima)}
+.B .t{font-family:"Bricolage Grotesque";font-weight:800;letter-spacing:-.035em;font-size:6.4cqw;margin:1.2cqw 0}
+.B .sub{font-size:1.9cqw;color:rgba(255,255,255,.66);max-width:52cqw;line-height:1.35}
+.B .mega{font-family:"Bricolage Grotesque";font-weight:800;font-size:22cqw;letter-spacing:-.06em;line-height:.8;color:var(--lima);position:absolute;right:4cqw;bottom:2cqw}
+.B .mega small{display:block;font-size:1.7cqw;letter-spacing:0;color:#fff;font-family:"DM Sans";font-weight:600;text-align:right;margin-top:1.6cqw;line-height:1.2}
+.B .lista{margin-top:auto;display:grid;gap:1.6cqw;max-width:54cqw}
+.B .lista div{display:flex;gap:2cqw;align-items:baseline;border-top:1px solid rgba(255,255,255,.14);padding-top:1.4cqw}
+.B .lista b{font-family:"Bricolage Grotesque";font-size:3.6cqw;color:var(--lima);min-width:12cqw;letter-spacing:-.03em}
+.B .lista span{font-size:1.6cqw;color:rgba(255,255,255,.75);line-height:1.3}
+.B .campo{position:absolute;right:5cqw;top:6cqw;bottom:6cqw;width:38cqw;border-radius:2cqw;background:linear-gradient(180deg,#14301a,#0f2414);border:1px solid rgba(216,255,94,.25);overflow:hidden}
+.B .campo:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 .15cqw,transparent .15cqw 4.4cqw)}
+.B .jug{position:absolute;transform:translate(-50%,-50%);text-align:center;font-size:1.3cqw;font-weight:700}
+.B .jug i{display:block;width:4.4cqw;height:4.4cqw;border-radius:50%;background:#fff;color:#0C0B12;font-style:normal;display:grid;place-items:center;margin:0 auto .5cqw;font-size:1.3cqw}
+.B .jug.c i{background:var(--lima);box-shadow:0 0 0 .5cqw rgba(216,255,94,.3)}
+.B .tot{position:absolute;left:6cqw;bottom:5.5cqw;font-family:"Bricolage Grotesque";font-size:10cqw;color:var(--lima);letter-spacing:-.05em;line-height:.85}
+.B .tot small{display:block;font-family:"DM Sans";font-size:1.6cqw;color:rgba(255,255,255,.7);letter-spacing:0;font-weight:600}
+.B .reloj{display:flex;gap:2.4cqw;margin-top:auto;align-items:stretch}
+.B .reloj div{flex:1;border-left:.4cqw solid var(--lima);padding:.4cqw 0 .4cqw 1.8cqw}
+.B .reloj b{display:block;font-family:"Bricolage Grotesque";font-size:5cqw;letter-spacing:-.04em}
+.B .reloj span{font-size:1.5cqw;color:rgba(255,255,255,.66);line-height:1.3;display:block;margin-top:.6cqw}
+.B .x{font-family:"Bricolage Grotesque";font-weight:800;font-size:2.4cqw;margin-top:auto;color:rgba(255,255,255,.8)}
+.B .x i{font-style:normal;color:var(--mag)}
+
+/* ===== C · Informe ejecutivo ===== */
+.C{background:#fff;color:var(--tinta)}
+.C .in{position:absolute;inset:4.6cqw 5.4cqw 4cqw;display:grid;grid-template-rows:auto 1fr auto}
+.C .cab{display:flex;justify-content:space-between;font-size:1.3cqw;color:var(--t3);border-bottom:.15cqw solid var(--tinta);padding-bottom:1cqw}
+.C .t{font-family:"Bricolage Grotesque";font-weight:800;letter-spacing:-.03em;font-size:3.6cqw;margin:2.2cqw 0 0;max-width:70cqw}
+.C .cuerpo{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;align-content:start;margin-top:2.6cqw}
+.C p,.C li{font-size:1.55cqw;color:var(--t2);line-height:1.4;margin:0}
+.C ul{margin:0;padding-left:2cqw;display:grid;gap:.9cqw}
+.C table{width:100%;border-collapse:collapse;font-size:1.45cqw}
+.C th{text-align:left;font-weight:700;border-bottom:.12cqw solid var(--tinta);padding:.7cqw 0;color:var(--tinta)}
+.C td{border-bottom:1px solid var(--linea);padding:.75cqw 0;color:var(--t2)}
+.C td.n{text-align:right;color:var(--tinta);font-weight:700}
+.C .pie{display:flex;justify-content:space-between;font-size:1.2cqw;color:var(--t3);border-top:1px solid var(--linea);padding-top:1cqw}
+.C .gran{font-family:"Bricolage Grotesque";font-weight:800;font-size:8cqw;letter-spacing:-.05em;color:var(--magT);line-height:.9}
+.C .port{position:absolute;inset:0;display:grid;grid-template-columns:1.4fr 1fr}
+.C .port .izq{padding:6cqw 5.4cqw;display:flex;flex-direction:column}
+.C .port .der{background:var(--tinta);color:#fff;padding:6cqw 4cqw;display:flex;flex-direction:column;justify-content:flex-end;gap:1.6cqw}
+.C .port .der div{border-top:1px solid rgba(255,255,255,.2);padding-top:1.2cqw;font-size:1.6cqw;line-height:1.3}
+.C .port .der b{display:block;font-family:"Bricolage Grotesque";font-size:2.4cqw;margin-bottom:.4cqw}
+.C .port h3{font-family:"Bricolage Grotesque";font-weight:800;letter-spacing:-.035em;font-size:5.6cqw;margin:auto 0 1.6cqw}
+.C .port .x{font-size:1.6cqw;color:var(--t3);font-weight:600}
+.C .port .x i{font-style:normal;color:var(--magT)}
+.C .paso{display:grid;grid-template-columns:3.4cqw 1fr;gap:1.2cqw;align-items:start;padding:1cqw 0;border-bottom:1px solid var(--linea)}
+.C .paso b{font-family:"Bricolage Grotesque";font-size:2.4cqw;color:var(--magT)}
+.C .paso strong{display:block;color:var(--tinta);font-size:1.6cqw;margin-bottom:.3cqw}
+@media(prefers-reduced-motion:no-preference){.s{transition:transform .25s ease}.s:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>Pitch a la LFA · tres direcciones</h1>
+  <p>Las mismas cuatro diapositivas, contadas de tres maneras. Elige una (o mezcla piezas) y construyo el deck completo de 11 diapositivas en esa dirección. Sin logotipos de la liga ni de los equipos, y sin «oficial»: los nombres van en texto.</p>
+  <nav class="nav"><a href="#variante-a">A · Cristal</a><a href="#variante-b">B · Noche de estadio</a><a href="#variante-c">C · Informe ejecutivo</a></nav>
+ </div>
+</header>
+
+<section class="band var" id="variante-a"><div class="wrap">
+ <h2>A · Cristal</h2>
+ <p class="lead">La app misma presentándose: blanco puro, luz magenta y hielo, tarjetas de vidrio y pantallas del producto como protagonistas. Una idea por diapositiva.</p>
+ <ul class="pros"><li><b>Fuerte en:</b> que la liga vea el producto terminado y la marca Jaffett23.</li><li><b>Débil en:</b> argumentos densos; pide narrarlo en la llamada.</li></ul>
+ <div class="grid">
+  <figure><div class="s A"><div class="luz l1"></div><div class="luz l2"></div><div class="in">
+   <div class="k">Propuesta de alianza · temporada 2027</div>
+   <div class="t">El Fantasy de la LFA,<br>en la app que ya juega tu afición</div>
+   <div class="sub">Fantasy, quiniela y datos en vivo. Gratis, sin apuestas y sin premios.</div>
+   <div class="x">Jaffett23 <i>×</i> LFA</div>
+  </div></div><figcaption>1 · Portada</figcaption></figure>
+
+  <figure><div class="s A"><div class="luz l1"></div><div class="in">
+   <div class="k">La oportunidad</div>
+   <div class="t">Febrero se queda<br>sin americano</div>
+   <div class="sub">El Super Bowl termina y la afición se queda sin juego. La LFA arranca justo ahí.</div>
+   <div class="cifras">
+    <div class="vid"><b>10</b><span>equipos en 2027, tres nuevos</span></div>
+    <div class="vid"><b>27 feb</b><span>arranque anunciado de la temporada</span></div>
+    <div class="vid"><b>0</b><span>juegos de Fantasy activos para la liga</span></div>
+   </div>
+  </div></div><figcaption>2 · La oportunidad</figcaption></figure>
+
+  <figure><div class="s A"><div class="luz l2"></div><div class="in" style="right:42cqw">
+   <div class="k">Lo que proponemos</div>
+   <div class="t" style="font-size:4.6cqw">El Fantasy de la LFA, cada semana</div>
+   <div class="sub" style="max-width:none">Plantilla con presupuesto, capitán que dobla y cambios por jornada. Los puntos salen de lo que pasa en el emparrillado.</div>
+   <div class="pie"><span class="pi">QB · RB · WR · TE · K · DEF</span></div>
+  </div>
+  <div class="tel vid">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1cqw"><b class="bri" style="font-size:2.2cqw">Mi plantilla</b><span class="lim">Semana 3</span></div>
+   <div class="row cap"><span class="pos">QB</span>Caudillos<span class="p">24</span></div>
+   <div class="row"><span class="pos">RB</span>Osos<span class="p">17</span></div>
+   <div class="row"><span class="pos">WR</span>Reyes<span class="p">12</span></div>
+   <div class="row"><span class="pos">TE</span>Dinos<span class="p">6</span></div>
+   <div class="row"><span class="pos">K</span>Mexicas<span class="p">8</span></div>
+   <div class="row"><span class="pos">DEF</span>Raptors<span class="p">10</span></div>
+  </div></div><figcaption>3 · Fantasy (puntos de ejemplo)</figcaption></figure>
+
+  <figure><div class="s A"><div class="luz l1"></div><div class="in">
+   <div class="k">Los datos en vivo</div>
+   <div class="t" style="font-size:4.6cqw">De la cancha al teléfono en 30 segundos</div>
+   <div class="flujo">
+    <div class="vid"><h4>La liga</h4><p>Su equipo de estadística captura cada jugada.</p></div><div class="fl"></div>
+    <div class="vid"><h4>Un feed</h4><p>Marcador, jugadas y cifras por jugador en un formato acordado.</p></div><div class="fl"></div>
+    <div class="vid"><h4>Jaffett23</h4><p>Lo lee cada 30 s y lo lleva a la app, la Isla Dinámica y el Fantasy.</p></div>
+   </div>
+  </div></div><figcaption>4 · Datos en vivo</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band var" id="variante-b"><div class="wrap">
+ <h2>B · Noche de estadio</h2>
+ <p class="lead">Fondo tinta con las líneas de yarda como textura y lima para lo que importa. Las cifras grandes cargan el argumento, como una transmisión de partido.</p>
+ <ul class="pros"><li><b>Fuerte en:</b> emoción y lenguaje de fútbol americano; se ve muy bien proyectado.</li><li><b>Débil en:</b> se aleja de la app, que es solo clara; el PDF impreso gasta tinta.</li></ul>
+ <div class="grid">
+  <figure><div class="s B"><div class="yardas"></div><div class="in">
+   <div class="k">Propuesta de alianza · 2027</div>
+   <div class="t">Cada jugada<br>cuenta doble</div>
+   <div class="sub">El Fantasy de la LFA y los datos en vivo, en una app gratuita, sin apuestas y sin premios.</div>
+   <div class="x">Jaffett23 <i>×</i> LFA</div>
+  </div><div class="mega">27<small>de febrero<br>arranca la temporada</small></div></div><figcaption>1 · Portada</figcaption></figure>
+
+  <figure><div class="s B"><div class="yardas"></div><div class="in">
+   <div class="k">La oportunidad</div>
+   <div class="t" style="font-size:5cqw">Febrero se queda sin americano</div>
+   <div class="lista">
+    <div><b>10</b><span>equipos en 2027, tres de expansión</span></div>
+    <div><b>Feb–jun</b><span>la LFA juega cuando la NFL ya terminó</span></div>
+    <div><b>0</b><span>juegos de Fantasy activos para la liga</span></div>
+   </div>
+  </div></div><figcaption>2 · La oportunidad</figcaption></figure>
+
+  <figure><div class="s B"><div class="yardas"></div><div class="in" style="right:46cqw">
+   <div class="k">Lo que proponemos</div>
+   <div class="t" style="font-size:4.4cqw">Arma tu ofensiva cada semana</div>
+   <div class="sub" style="max-width:none">Presupuesto, capitán que dobla, cambios por jornada. Puntos por yarda, touchdown y defensa.</div>
+  </div>
+  <div class="campo">
+   <div class="jug c" style="left:50%;top:62%"><i>QB</i>Caudillos</div>
+   <div class="jug" style="left:50%;top:82%"><i>RB</i>Osos</div>
+   <div class="jug" style="left:18%;top:40%"><i>WR</i>Reyes</div>
+   <div class="jug" style="left:82%;top:40%"><i>TE</i>Dinos</div>
+   <div class="jug" style="left:22%;top:16%"><i>K</i>Mexicas</div>
+   <div class="jug" style="left:78%;top:16%"><i>DEF</i>Raptors</div>
+  </div>
+  <div class="tot">77<small>puntos esta semana (ejemplo)</small></div>
+  </div><figcaption>3 · Fantasy (puntos de ejemplo)</figcaption></figure>
+
+  <figure><div class="s B"><div class="yardas"></div><div class="in">
+   <div class="k">Los datos en vivo</div>
+   <div class="t" style="font-size:5cqw">De la cancha al teléfono</div>
+   <div class="reloj">
+    <div><b>30 s</b><span>de la jugada al marcador en la app y la Isla Dinámica</span></div>
+    <div><b>2 h</b><span>tras el final, las cifras por jugador cerradas para el Fantasy</span></div>
+    <div><b>1</b><span>formato acordado: archivo o feed, el que la liga ya produce</span></div>
+   </div>
+  </div></div><figcaption>4 · Datos en vivo</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band var" id="variante-c"><div class="wrap">
+ <h2>C · Informe ejecutivo</h2>
+ <p class="lead">Blanco y tinta, rejilla estricta, el titular dice la conclusión y debajo va la evidencia. Un solo número en magenta por diapositiva. Pensado para leerse sin nadie que lo narre.</p>
+ <ul class="pros"><li><b>Fuerte en:</b> que lo reenvíen dentro de la liga (dueños, área comercial, estadística) y se entienda solo.</li><li><b>Débil en:</b> menos emoción; el producto se ve menos.</li></ul>
+ <div class="grid">
+  <figure><div class="s C"><div class="port">
+   <div class="izq"><div class="x">Jaffett23 <i>×</i> LFA · propuesta de alianza</div>
+    <h3>Fantasy y datos en vivo para la temporada 2027</h3>
+    <p style="font-size:1.7cqw;color:var(--t2)">Diciembre de 2026 · confidencial</p></div>
+   <div class="der">
+    <div><b>1 · Fantasy</b>Jaffett23 como la app del Fantasy de la liga.</div>
+    <div><b>2 · Datos</b>Cómo llegan marcador y cifras por jugador en vivo.</div>
+    <div><b>3 · Siguiente paso</b>Una llamada de 30 minutos antes del arranque.</div>
+   </div></div></div><figcaption>1 · Portada</figcaption></figure>
+
+  <figure><div class="s C"><div class="in">
+   <div><div class="cab"><span>La oportunidad</span><span>2</span></div>
+   <div class="t">La LFA juega los meses en que la afición del americano no tiene juego</div></div>
+   <div class="cuerpo">
+    <div><div class="gran">0</div><p style="margin-top:1cqw">juegos de Fantasy activos para la LFA. La liga anunció uno en 2017 y no encontramos rastro posterior.</p></div>
+    <table><tr><th>Dato</th><th style="text-align:right">2027</th></tr>
+     <tr><td>Equipos</td><td class="n">10</td></tr>
+     <tr><td>Arranque anunciado</td><td class="n">27 feb</td></tr>
+     <tr><td>Final de la NFL</td><td class="n">febrero</td></tr>
+     <tr><td>Partidos por semana</td><td class="n">5</td></tr></table>
+   </div>
+   <div class="pie"><span>Fuentes: Wikipedia LFA 2027, Récord, Mediotiempo</span><span>Jaffett23</span></div>
+  </div></div><figcaption>2 · La oportunidad</figcaption></figure>
+
+  <figure><div class="s C"><div class="in">
+   <div><div class="cab"><span>Propuesta 1 · Fantasy</span><span>3</span></div>
+   <div class="t">Un Fantasy semanal hecho para el americano mexicano</div></div>
+   <div class="cuerpo">
+    <ul><li>Plantilla de 6 posiciones con presupuesto y capitán que dobla.</li><li>Cambios por jornada; cierre por partido, validado en el servidor.</li><li>Tablas por país, grupos de amigos y Pronos, el rival estadístico.</li><li>Gratis, sin apuestas y sin premios.</li></ul>
+    <table><tr><th>Jugada</th><th style="text-align:right">Puntos*</th></tr>
+     <tr><td>Touchdown</td><td class="n">6</td></tr><tr><td>25 yardas de pase</td><td class="n">1</td></tr>
+     <tr><td>10 yardas por tierra o aire</td><td class="n">1</td></tr><tr><td>Intercepción lanzada</td><td class="n">−2</td></tr>
+     <tr><td>Gol de campo</td><td class="n">3</td></tr></table>
+   </div>
+   <div class="pie"><span>* Puntuación de ejemplo, a definir con la liga</span><span>Jaffett23</span></div>
+  </div></div><figcaption>3 · Fantasy</figcaption></figure>
+
+  <figure><div class="s C"><div class="in">
+   <div><div class="cab"><span>Propuesta 2 · Datos</span><span>4</span></div>
+   <div class="t">Tres maneras de llevar los datos, de la más simple a la más completa</div></div>
+   <div class="cuerpo" style="grid-template-columns:1fr">
+    <div class="paso"><b>1</b><div><strong>Archivo después del partido</strong><p>Marcador y cifras por jugador. Basta para quiniela y Fantasy.</p></div></div>
+    <div class="paso"><b>2</b><div><strong>Lectura autorizada de su sitio de estadísticas</strong><p>Usamos lo que ya publican, con permiso escrito y un aviso si cambia el formato.</p></div></div>
+    <div class="paso"><b>3</b><div><strong>Feed en vivo jugada a jugada</strong><p>Marcador en 30 segundos, Isla Dinámica y Fantasy en vivo.</p></div></div>
+   </div>
+   <div class="pie"><span>La liga elige el formato que ya produce</span><span>Jaffett23</span></div>
+  </div></div><figcaption>4 · Datos en vivo</figcaption></figure>
+ </div>
+ <p class="nota">Puntos, posiciones y equipos de las plantillas son de ejemplo. Ninguna cifra de usuarios de Jaffett23 aparece todavía: se decide en el deck final.</p>
+</div></section>
+</body>
+</html>
