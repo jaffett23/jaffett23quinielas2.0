@@ -4,3 +4,6 @@
 
 expo-env.d.ts
 # @end expo-cli
+# Lo genera `expo prebuild` al probar plugins; EAS compila sin estas carpetas (flujo administrado).
+/ios/
+/android/

@@ -335,3 +335,13 @@ ya evita. Si alguien reescribe el envío, que no las pierda:
   color (`widgetRenderingMode` «accented»). Un relleno opaco se vuelve un bloque blanco que tapa
   el texto que lleva encima (el sello 23, la píldora «Cierra en», las barras). Visto el 9 de
   diciembre de 2026: en ese modo los rellenos van a media opacidad y las píldoras sin fondo.
+
+- **El número de compilación de la extensión de widgets** (9 de diciembre de 2026): expo-widgets
+  escribe `CFBundleVersion` de la extensión con `ios.buildNumber` de app.json, o «1» si no hay. Con
+  la versión remota de EAS (`appVersionSource: remote` + `autoIncrement`) la app iba en 3 y la
+  extensión en 1. *Desde entonces:* `appVersionSource: local`, y `ios.buildNumber` y
+  `android.versionCode` se suben a mano en app.json antes de cada compilación de tiendas.
+  El plugin `plugins/widgets-idioma.js` le pone a la extensión los idiomas de la app; va **antes**
+  de expo-widgets en la lista (los `dangerousMod` corren al revés del orden de la lista).
+  Para revisar: `node ../../node_modules/expo/bin/cli prebuild --platform ios --no-install` en
+  `apps/movil`, leer `ios/ExpoWidgetsTarget/Info.plist` y borrar `ios/`.

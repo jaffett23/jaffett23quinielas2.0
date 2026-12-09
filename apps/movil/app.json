@@ -3,7 +3,7 @@
     "name": "Jaffett23",
     "slug": "jaffett23quinielas",
     "owner": "jaffett23",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "orientation": "portrait",
     "icon": "./assets/icono.png",
     "scheme": "jaffett23",
@@ -19,7 +19,8 @@
         ],
         "CFBundleAllowMixedLocalizations": true,
         "ITSAppUsesNonExemptEncryption": false
-      }
+      },
+      "buildNumber": "4"
     },
     "android": {
       "package": "com.jaffett23.app",
@@ -28,7 +29,8 @@
         "foregroundImage": "./assets/icono-android.png",
         "backgroundColor": "#FFFFFF"
       },
-      "googleServicesFile": "./google-services.json"
+      "googleServicesFile": "./google-services.json",
+      "versionCode": 21
     },
     "web": {
       "lang": "es",
@@ -63,6 +65,7 @@
           "backgroundColor": "#FFFFFF"
         }
       ],
+      "./plugins/widgets-idioma",
       [
         "expo-widgets",
         {
