@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vidas por grupo de Último en pie</title>
+<meta name="claude:search" content="Propuesta de diseño para una app de quinielas: elegir con cuántas vidas arranca un grupo del juego de supervivencia Último en pie, al crearlo y mientras no empiece. Tres variantes del selector (contador, corazones tocables, atajos con nombre), cómo se edita, cómo se ve, reglas que cambian, implicaciones y decisiones pendientes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 58. Vidas por grupo de Último en pie, pedido por Braulio el 11 de diciembre de 2026.
+   La base visual es la de la 55 (valores de apps/movil/src/tema.ts); al final, las piezas nuevas. */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78; --magenta-velo: #FDEAF4;
+  --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --fondo: #FFFFFF; --azul: #1F86EA; --azul-tinta: #0F5FAE; --azul-velo: rgba(31,134,234,.10); --hielo: #5CB0FF;
+  --lima: #D8FF5E; --lima-tinta: #24330A;
+  --rojo: #E5484D; --rojo-tinta: #B42318; --rojo-velo: rgba(229,72,77,.10);
+  --verde: #18A058; --ambar: #F5A524; --ambar-tinta: #B87400; --ambar-velo: rgba(245,165,36,.16);
+  --linea: rgba(20,10,40,.10); --velo: rgba(20,10,40,.07);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vidrio: linear-gradient(140deg, rgba(255,255,255,.86), rgba(255,255,255,.56));
+  --vidrio-sombra: 0 10px 30px -14px rgba(40,20,70,.22), 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 .5px rgba(20,10,40,.07);
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--fondo); scroll-padding-top: 72px; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: var(--texto); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+code { font-size: .88em; background: var(--velo); padding: 1px 5px; border-radius: 6px; overflow-wrap: anywhere; }
+.pagina { max-width: 1240px; margin: 0 auto; padding-block: 40px 90px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--fondo); }
+
+/* ── Portada ─────────────────────────────────────────────────────────────── */
+.portada { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+@media (max-width: 900px) { .portada { grid-template-columns: minmax(0, 1fr); } }
+.etapa { font-size: 13px; color: var(--tinta-2); margin: 0 0 10px; font-weight: 600; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(32px, 5vw, 52px); line-height: 1.03; letter-spacing: -.03em; margin: 0 0 16px; text-wrap: balance; }
+.entrada { color: var(--tinta-2); max-width: 62ch; margin: 0 0 18px; }
+.cambios { display: grid; gap: 10px; margin: 0 0 22px; padding: 0; list-style: none; }
+.cambios a { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 14px; border-radius: 20px; background: var(--vidrio); box-shadow: var(--vidrio-sombra); text-decoration: none; color: var(--tinta); transition: transform .2s; }
+.cambios a:hover { transform: translateX(3px); }
+.cambios .num { width: 40px; height: 40px; border-radius: 14px; background: var(--magenta); color: #fff; font-family: var(--titulo); font-weight: 800; font-size: 20px; display: grid; place-items: center; }
+.cambios b { display: block; font-size: 15.5px; }
+.cambios span { font-size: 13.5px; color: var(--tinta-2); }
+.cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cifra { border-radius: 18px; padding: 12px 14px; background: var(--velo); }
+.cifra b { display: block; font-family: var(--titulo); font-weight: 800; font-size: 26px; letter-spacing: -.03em; line-height: 1.1; }
+.cifra span { font-size: 13px; color: var(--tinta-2); }
+.cifra.lima { background: var(--lima); color: var(--lima-tinta); } .cifra.lima span { color: var(--lima-tinta); }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 34px 0 0; padding: 0; list-style: none; }
+.indice a { display: inline-block; padding: 8px 14px; border-radius: 99px; background: var(--velo); color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 14px; }
+.indice a:hover { background: var(--magenta-velo); color: var(--magenta-tinta); }
+@media (min-width: 900px) { .indice { position: sticky; top: 0; z-index: 8; padding: 10px 0; background: color-mix(in srgb, var(--fondo) 90%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); } }
+
+/* ── Secciones ───────────────────────────────────────────────────────────── */
+.seccion { margin-top: 70px; padding-top: 30px; border-top: 1px solid var(--linea); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(26px, 3.6vw, 38px); letter-spacing: -.025em; line-height: 1.05; margin: 0 0 10px; text-wrap: balance; }
+.seccion h3 { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; margin: 40px 0 10px; }
+.seccion > p, .bajada { color: var(--tinta-2); max-width: 74ch; margin: 0 0 22px; }
+.cinta-sec { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13.5px; color: var(--magenta-tinta); background: var(--magenta-velo); padding: 5px 12px; border-radius: 99px; margin-bottom: 12px; }
+
+.conmutador { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--velo); max-width: 100%; overflow-x: auto; scrollbar-width: none; margin: 0 0 22px; }
+.conmutador::-webkit-scrollbar { display: none; }
+.conmutador button { border: 0; background: none; padding: 8px 16px; min-height: 40px; border-radius: 99px; font-size: 14px; font-weight: 600; color: var(--tinta-2); white-space: nowrap; transition: background .2s, color .2s; }
+.conmutador button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 1100px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+.var { display: flex; flex-direction: column; gap: 14px; }
+.var-cab { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 22px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 21px; letter-spacing: -.015em; margin: 0; }
+.recom { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); }
+.var-idea { margin: 0; color: var(--tinta-2); font-size: 14.5px; min-height: 9.6em; }
+@media (max-width: 1100px) { .var-idea { min-height: 0; } }
+.notas { margin: 0 auto; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 14px; color: var(--tinta-2); max-width: 350px; width: 100%; }
+.notas li { position: relative; padding-left: 22px; }
+.notas li::before { content: "+"; position: absolute; left: 2px; top: 0; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo); }
+
+/* ── El teléfono ─────────────────────────────────────────────────────────── */
+.tel { position: relative; width: 100%; max-width: 350px; height: 720px; margin: 0 auto; border-radius: 46px; background: #fff; border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30,10,40,.28); overflow: hidden; isolation: isolate; display: flex; flex-direction: column; font-size: 13px; line-height: 1.3; }
+.tel::before, .tel::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(50px); pointer-events: none; }
+.tel::before { width: 240px; height: 240px; left: -90px; top: -20px; background: rgba(239,48,147,.22); }
+.tel::after { width: 270px; height: 270px; right: -110px; top: 40px; background: rgba(92,176,255,.30); }
+.reloj { flex: none; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 6px 28px 0; font-weight: 700; font-size: 13px; }
+.reloj i { width: 22px; height: 11px; border-radius: 3px; border: 1.5px solid var(--tinta); position: relative; }
+.reloj i::after { content: ""; position: absolute; inset: 1.5px 5px 1.5px 1.5px; background: var(--tinta); border-radius: 1px; }
+.cuerpo { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 12px 100px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none; overscroll-behavior: contain; }
+.cuerpo::-webkit-scrollbar { display: none; }
+.cuerpo > * { flex: none; }
+.vidrio { background: var(--vidrio); box-shadow: var(--vidrio-sombra); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.barra { position: absolute; left: 10px; right: 10px; bottom: 12px; height: 62px; border-radius: 30px; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; z-index: 3; }
+.barra span { display: grid; justify-items: center; gap: 3px; font-size: 9.5px; font-weight: 600; color: var(--tinta-2); }
+.barra span b { width: 20px; height: 18px; border-radius: 6px; background: var(--velo); }
+.barra span.on { color: var(--azul); } .barra span.on b { background: color-mix(in srgb, var(--azul) 22%, white); }
+.barra .sello { width: 48px; height: 48px; border-radius: 50%; background: var(--magenta); color: #fff; font-family: var(--titulo); font-weight: 800; font-size: 21px; display: grid; place-items: center; margin: -24px auto 0; box-shadow: 0 8px 20px -6px rgba(239,48,147,.7); letter-spacing: -.04em; }
+
+/* La hoja de crear, abierta sobre Grupos */
+.fondo-grupos { padding: 0 16px; display: grid; gap: 8px; filter: saturate(.8); opacity: .55; }
+.fondo-grupos .t { font-family: var(--titulo); font-weight: 800; font-size: 26px; letter-spacing: -.03em; }
+.fondo-grupos .r { height: 64px; border-radius: 20px; background: var(--velo); }
+.hoja { position: absolute; left: 6px; right: 6px; bottom: 0; top: 74px; z-index: 6; border-radius: 30px 30px 0 0; background: #fff; box-shadow: 0 -12px 40px -8px rgba(20,10,40,.28); padding: 8px 16px 20px; display: flex; flex-direction: column; gap: 9px; overflow-y: auto; scrollbar-width: none; }
+.hoja::-webkit-scrollbar { display: none; }
+.hoja > * { flex: none; }
+.velo-tel { position: absolute; inset: 0; z-index: 5; background: rgba(12,11,18,.22); }
+.asa { width: 36px; height: 4px; border-radius: 2px; background: var(--linea); margin: 0 auto 4px; }
+.puntos-paso { display: flex; gap: 6px; justify-content: center; }
+.puntos-paso i { width: 24px; height: 4px; border-radius: 2px; background: var(--linea); }
+.puntos-paso i.on { background: var(--magenta); }
+.h-titulo { font-family: var(--titulo); font-weight: 800; font-size: 21px; letter-spacing: -.02em; margin: 4px 0 0; line-height: 1.1; }
+.etq { font-size: 11px; font-weight: 700; color: var(--tinta-2); margin-top: 4px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { border: 0; padding: 0 12px; height: 32px; display: inline-grid; place-items: center; border-radius: 99px; background: var(--velo); font-weight: 700; font-size: 11.5px; white-space: nowrap; color: var(--tinta); }
+.chip.on { background: var(--tinta); color: #fff; }
+.chip.apagado { opacity: .4; }
+.nota { font-size: 11px; color: var(--tinta-2); margin: 0; }
+.meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11px; color: var(--tinta-2); }
+.pild { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 99px; font-size: 10px; font-weight: 800; background: var(--velo); color: var(--tinta-2); }
+.pild.lista { background: rgba(24,160,88,.14); color: var(--verde); }
+.pild.pend { background: var(--ambar-velo); color: var(--ambar-tinta); }
+.pild.curso { background: var(--azul-velo); color: var(--azul-tinta); }
+.pild.dificil { background: #1B1530; color: #fff; }
+.pild.rojo { background: var(--rojo-velo); color: var(--rojo-tinta); }
+.boton { border: 0; height: 46px; border-radius: 14px; background: var(--magenta); color: #fff; font-weight: 700; font-size: 14px; display: grid; place-items: center; width: 100%; box-shadow: 0 8px 18px -8px rgba(239,48,147,.7); }
+.boton.claro { background: var(--velo); color: var(--tinta); box-shadow: none; }
+.boton.rojo { background: var(--rojo); box-shadow: 0 8px 18px -8px rgba(229,72,77,.7); }
+.dosb { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+.contexto { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* Selector de temporada · A, B, C */
+.tl { position: relative; padding-top: 18px; }
+.tl .meses { display: grid; grid-template-columns: repeat(13, 1fr); font-size: 8.5px; font-weight: 700; color: var(--tinta-3); text-align: center; }
+.tl .pista { position: relative; height: 92px; border-radius: 14px; background: var(--velo); margin-top: 4px; }
+.tl .bloque { position: absolute; height: 36px; border-radius: 10px; border: 0; padding: 0 6px; background: #fff; box-shadow: 0 2px 8px rgba(30,10,50,.1); font-size: 9.5px; font-weight: 800; text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tl .bloque.on { background: var(--magenta); color: #fff; }
+.tl .bloque.f1 { top: 8px; } .tl .bloque.f2 { top: 48px; }
+.tl .hoy { position: absolute; top: -2px; bottom: -4px; z-index: 1; width: 2px; background: var(--tinta); border-radius: 1px; }
+.tl .hoy::before { content: "hoy"; position: absolute; top: -14px; left: -7px; background: #fff; padding: 0 2px; border-radius: 4px; font-size: 9px; font-weight: 800; }
+.tarjetas-t { display: grid; gap: 8px; }
+.tarjeta-t { border: 1.5px solid transparent; text-align: left; border-radius: 18px; padding: 10px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; background: var(--velo); }
+.tarjeta-t.on { border-color: var(--magenta); background: var(--magenta-velo); }
+.tarjeta-t .n { font-family: var(--titulo); font-weight: 800; font-size: 16px; letter-spacing: -.02em; }
+.tarjeta-t .c { font-family: var(--titulo); font-weight: 800; font-size: 18px; text-align: right; line-height: 1; }
+.tarjeta-t .c small { display: block; font-family: var(--texto); font-size: 9.5px; font-weight: 700; color: var(--tinta-2); }
+.tarjeta-t .meta { grid-column: 1 / -1; }
+
+/* El grupo en espera */
+.cab-grupo { display: grid; gap: 4px; padding: 0 4px; }
+.cab-grupo .n { font-family: var(--titulo); font-weight: 800; font-size: 24px; letter-spacing: -.03em; line-height: 1.05; }
+.espera { border-radius: 24px; padding: 16px; display: grid; gap: 8px; justify-items: center; text-align: center; }
+.espera .grande { font-family: var(--titulo); font-weight: 800; font-size: 46px; letter-spacing: -.04em; line-height: 1; }
+.espera .grande small { font-size: 16px; letter-spacing: 0; }
+.espera .sub { font-size: 11.5px; color: var(--tinta-2); }
+.fila { display: flex; align-items: center; gap: 10px; padding: 9px 10px; }
+.fila + .fila { border-top: 1px solid var(--linea); }
+.fila .tx { flex: 1; min-width: 0; }
+.fila .tx b { display: block; font-size: 12.5px; }
+.fila .tx span { font-size: 10.5px; color: var(--tinta-2); }
+.lista { border-radius: 20px; padding: 2px 4px; }
+.blob { flex: none; width: 30px; height: 30px; border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%; }
+
+/* Paso «¿Cómo se juega?» · A, B, C */
+.segmento { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 99px; background: var(--velo); }
+.segmento button { border: 0; background: none; min-height: 34px; border-radius: 99px; font-weight: 700; font-size: 12px; color: var(--tinta-2); }
+.segmento button.on { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+.opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.opcion { border: 1.5px solid transparent; border-radius: 18px; padding: 10px 8px 9px; background: var(--velo); display: grid; justify-items: center; gap: 6px; text-align: center; }
+.opcion.on { border-color: var(--magenta); background: var(--magenta-velo); }
+.opcion.apagada { opacity: .38; }
+.opcion b { font-family: var(--titulo); font-weight: 800; font-size: 14px; letter-spacing: -.01em; }
+.opcion span { font-size: 10px; color: var(--tinta-2); line-height: 1.25; }
+.opcion svg { display: block; }
+.ajuste { border-radius: 18px; padding: 4px 12px; }
+.ajuste .r { display: flex; align-items: center; gap: 10px; padding: 10px 0; }
+.ajuste .r + .r { border-top: 1px solid var(--linea); }
+.ajuste .r .tx { flex: 1; }
+.ajuste .r .tx b { display: block; font-size: 13px; }
+.ajuste .r .tx span { font-size: 10.5px; color: var(--tinta-2); }
+.ajuste .r.apagada { opacity: .4; }
+.inter { flex: none; width: 46px; height: 28px; border-radius: 99px; border: 0; background: var(--linea); position: relative; transition: background .2s; padding: 0; }
+.inter::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); transition: transform .25s cubic-bezier(.2,.9,.25,1.2); }
+.inter.on { background: var(--magenta); } .inter.on::after { transform: translateX(18px); }
+.inter.dif.on { background: #1B1530; }
+
+/* Último en pie: cabeza, tableros y partidos */
+.cabeza { border-radius: 24px; padding: 12px 14px; display: grid; gap: 5px; }
+.cabeza .f { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.cabeza .liga { font-family: var(--titulo); font-weight: 800; font-size: 20px; letter-spacing: -.02em; line-height: 1.1; }
+.cabeza .sub { font-size: 11px; color: var(--tinta-2); }
+.corazones { display: flex; gap: 3px; flex: none; }
+.tablero { border-radius: 20px; padding: 10px 12px; display: grid; gap: 6px; }
+.tablero .f { display: flex; align-items: center; gap: 8px; }
+.tablero .n { font-weight: 800; font-size: 13px; flex: 1; min-width: 0; }
+.tablero .vale { font-size: 10.5px; color: var(--tinta-2); }
+.eleccion { display: flex; align-items: center; gap: 8px; border-radius: 14px; background: rgba(255,255,255,.75); padding: 7px 9px; }
+.eleccion b { font-family: var(--titulo); font-weight: 800; font-size: 13px; flex: 1; }
+.eleccion.falta { background: var(--magenta-velo); color: var(--magenta-tinta); }
+.mini-b { border: 0; height: 28px; padding: 0 10px; border-radius: 99px; font-size: 10.5px; font-weight: 800; background: var(--tinta); color: #fff; }
+.mini-b.claro { background: #fff; color: var(--tinta); box-shadow: 0 1px 4px rgba(30,10,50,.12); }
+.partido { border-radius: 22px; padding: 8px; display: grid; gap: 6px; }
+.partido .cab { display: flex; justify-content: space-between; padding: 2px 6px 0; font-size: 10.5px; color: var(--tinta-2); }
+.partido .cab b { color: var(--tinta); }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.mitad { position: relative; border: 1.5px solid transparent; display: grid; justify-items: center; gap: 3px; padding: 10px 6px 9px; border-radius: 16px; background: rgba(255,255,255,.75); }
+.mitad .n { font-family: var(--titulo); font-weight: 800; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.mitad .d { font-size: 10px; color: var(--tinta-2); }
+.mitad.mia { border-color: var(--magenta); background: var(--magenta-velo); }
+.mitad.mia .d { color: var(--magenta-tinta); font-weight: 800; }
+.mitad.apagada { opacity: .42; }
+.mitad.mia.repetida { border-color: var(--rojo); background: var(--rojo-velo); }
+.mitad.mia.repetida .d { color: var(--rojo-tinta); }
+.mitad.tentacion { border: 1.5px dashed color-mix(in srgb, var(--rojo) 55%, transparent); opacity: .62; }
+.mitad.vetada { background: repeating-linear-gradient(135deg, rgba(20,10,40,.05) 0 6px, rgba(20,10,40,.1) 6px 12px); }
+.mitad.vetada > svg, .mitad.vetada .n { opacity: .45; }
+.marca { position: absolute; top: 5px; right: 5px; height: 18px; padding: 0 6px; border-radius: 99px; font-size: 9.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 3px; background: var(--rojo-velo); color: var(--rojo-tinta); }
+.marca.oscura { background: #1B1530; color: #fff; }
+.forma { display: flex; gap: 3px; }
+.forma i { width: 5px; height: 5px; border-radius: 50%; }
+.castigo { border-radius: 18px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; background: #1B1530; color: #fff; }
+.castigo .tx { flex: 1; font-size: 11px; color: rgba(255,255,255,.75); }
+.castigo .tx b { display: block; color: #fff; font-size: 12.5px; }
+.castigo.claro { background: var(--rojo-velo); color: var(--rojo-tinta); }
+.castigo.claro .tx { color: var(--tinta-2); } .castigo.claro .tx b { color: var(--rojo-tinta); }
+.hojita { position: absolute; left: 8px; right: 8px; bottom: 0; z-index: 7; border-radius: 30px 30px 0 0; background: #fff; box-shadow: 0 -12px 40px -8px rgba(20,10,40,.28); padding: 8px 18px 26px; transform: translateY(105%); transition: transform .42s cubic-bezier(.2,.9,.25,1); display: grid; gap: 10px; }
+.hojita.abierta { transform: none; }
+.hojita h4 { margin: 0; font-family: var(--titulo); font-weight: 800; font-size: 20px; letter-spacing: -.02em; display: flex; align-items: center; gap: 8px; }
+.costo { display: grid; gap: 6px; }
+.costo div { display: flex; align-items: center; gap: 10px; border-radius: 14px; background: var(--velo); padding: 9px 10px; font-size: 12px; font-weight: 600; }
+.costo div i { flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; font-style: normal; font-family: var(--titulo); font-weight: 800; font-size: 13px; background: #fff; }
+.velo-h { position: absolute; inset: 0; z-index: 6; background: rgba(12,11,18,.2); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.velo-h.abierto { opacity: 1; pointer-events: auto; }
+
+/* Pares: teléfono + texto */
+.par { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 56px; }
+@media (max-width: 900px) { .par { grid-template-columns: minmax(0, 1fr); } }
+.par h3 { margin-top: 0; }
+.bloque-t { display: grid; gap: 18px; }
+.caja { border-radius: 22px; padding: 18px 20px; background: var(--velo); }
+.caja h4 { margin: 0 0 8px; font-family: var(--titulo); font-weight: 800; font-size: 18px; letter-spacing: -.015em; }
+.caja ul, .caja ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; }
+.caja.aviso { background: var(--ambar-velo); }
+.caja.aviso h4 { color: var(--ambar-tinta); }
+.caja.oscura { background: #1B1530; color: #fff; }
+.caja.oscura h4 { color: var(--lima); }
+.caja.oscura code { background: rgba(255,255,255,.12); }
+
+/* Línea de jornadas (modo Difícil) */
+.jornadas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+@media (max-width: 760px) { .jornadas { grid-template-columns: minmax(0, 1fr); } }
+.jor { border-radius: 20px; padding: 14px; background: var(--velo); display: grid; gap: 6px; align-content: start; }
+.jor .j { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.03em; }
+.jor .q { font-size: 14px; }
+.jor .v { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
+.jor.mal { background: var(--rojo-velo); } .jor.mal .j { color: var(--rojo-tinta); }
+.jor.veto { background: #1B1530; color: #fff; } .jor.veto .j { color: var(--lima); }
+.jor.ok .j { color: var(--verde); }
+
+/* Tablas */
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; font-size: 13px; color: var(--tinta-2); font-weight: 700; padding: 8px 10px; border-bottom: 1px solid var(--linea); }
+td { padding: 12px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+td.antes { color: var(--tinta-2); }
+td.despues b { color: var(--magenta-tinta); }
+.capas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 14px; }
+.capa { border-radius: 22px; padding: 18px 20px; background: var(--vidrio); box-shadow: var(--vidrio-sombra); }
+.capa h4 { margin: 0 0 10px; font-family: var(--titulo); font-weight: 800; font-size: 18px; letter-spacing: -.015em; }
+.capa dl { margin: 0; display: grid; gap: 8px; font-size: 14.5px; }
+.capa dt { font-weight: 800; font-size: 12.5px; color: var(--magenta-tinta); }
+.capa dd { margin: 0; color: var(--tinta-2); }
+.pasos-c { display: grid; gap: 10px; counter-reset: p; padding: 0; margin: 0; list-style: none; }
+.pasos-c li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px 16px; border-radius: 20px; background: var(--velo); }
+.pasos-c li::before { counter-increment: p; content: counter(p); width: 44px; height: 44px; border-radius: 14px; background: #fff; display: grid; place-items: center; font-family: var(--titulo); font-weight: 800; font-size: 20px; }
+.pasos-c b { display: block; }
+.pasos-c span { color: var(--tinta-2); font-size: 14.5px; }
+.decisiones { display: grid; gap: 12px; }
+.dec { border-radius: 22px; padding: 16px 18px; border: 1px solid var(--linea); display: grid; gap: 8px; }
+.dec .q { font-weight: 800; font-size: 16px; display: flex; gap: 10px; align-items: baseline; }
+.dec .q em { font-style: normal; font-family: var(--titulo); color: var(--magenta); flex: none; }
+.dec .ops { display: flex; flex-wrap: wrap; gap: 8px; }
+.dec .ops span { font-size: 13.5px; padding: 5px 12px; border-radius: 99px; background: var(--velo); }
+.dec .ops span.rec { background: var(--lima); color: var(--lima-tinta); font-weight: 700; }
+.dec p { margin: 0; color: var(--tinta-2); font-size: 14.5px; }
+.pie { margin-top: 60px; color: var(--tinta-3); font-size: 13px; }
+
+@media (max-width: 600px) {
+  table { font-size: 13px; }
+  .stack thead { display: none; } .stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--linea); }
+  .stack td { display: flow-root; border: 0; padding: 3px 0; padding-inline-start: 6.5em; }
+  .stack td::before { content: attr(data-l); float: inline-start; width: 6em; margin-inline-start: -6.5em; font-weight: 700; font-size: 12px; color: var(--tinta-3); }
+  .cifras { grid-template-columns: minmax(0, 1fr); }
+}
+/* 58 · piezas nuevas: el contador, los corazones tocables y los atajos */
+.pagina-57 {}
+.vid-cab { display: flex; align-items: baseline; justify-content: space-between; margin-top: 4px; }
+.vid-cab .etq { margin: 0; }
+.vid-cab b { font-family: var(--titulo); font-weight: 800; font-size: 13px; color: var(--tinta); }
+.contador { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; padding: 8px; border-radius: 20px; background: var(--velo); }
+.contador button { width: 44px; height: 44px; border: 0; border-radius: 14px; background: #fff; box-shadow: 0 2px 8px rgba(30,10,50,.10); font-family: var(--titulo); font-weight: 800; font-size: 22px; color: var(--tinta); display: grid; place-items: center; }
+.contador button:disabled { opacity: .35; box-shadow: none; }
+.contador .valor { display: grid; justify-items: center; gap: 4px; }
+.contador .valor b { font-family: var(--titulo); font-weight: 800; font-size: 30px; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.contador .valor .corazones { gap: 2px; }
+.tope { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--tinta-2); margin: 0; }
+.cora-tap { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 8px; border-radius: 20px; background: var(--velo); }
+.cora-tap button { border: 0; background: none; height: 44px; display: grid; place-items: center; border-radius: 12px; position: relative; padding: 0; }
+.cora-tap button:disabled { cursor: not-allowed; }
+.cora-tap button:disabled svg { opacity: .3; }
+.cora-tap button .cand { position: absolute; right: 6px; bottom: 6px; color: var(--tinta-3); }
+.cora-tap button.ult { background: #fff; box-shadow: 0 2px 8px rgba(30,10,50,.10); }
+.atajos { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.atajo { border: 1.5px solid transparent; border-radius: 16px; padding: 9px 10px; background: var(--velo); display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 9px; text-align: left; color: var(--tinta); }
+.atajo .n { grid-row: span 2; font-family: var(--titulo); font-weight: 800; font-size: 26px; line-height: 1; letter-spacing: -.03em; min-width: 22px; text-align: center; }
+.atajo b { font-size: 12px; }
+.atajo small { font-size: 10px; color: var(--tinta-2); }
+.atajo.on { border-color: var(--magenta); background: var(--magenta-velo); }
+.atajo:disabled { opacity: .38; }
+.atajo.ancho { grid-column: span 2; }
+.corazones.chicos { gap: 1px; }
+.renglon { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; background: var(--velo); }
+.renglon .tx { flex: 1; min-width: 0; }
+.renglon .tx b { display: block; font-size: 12.5px; }
+.renglon .tx span { font-size: 10.5px; color: var(--tinta-2); }
+.interruptor { width: 40px; height: 24px; border-radius: 99px; background: var(--verde); position: relative; flex: none; }
+.interruptor::after { content: ""; position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+.interruptor.off { background: rgba(20,10,40,.18); }
+.interruptor.off::after { right: auto; left: 3px; }
+.campo { height: 40px; border-radius: 12px; background: var(--velo); display: flex; align-items: center; padding: 0 12px; font-weight: 600; font-size: 13px; }
+.fijo { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border-radius: 20px; background: var(--velo); }
+.fijo .tx b { display: block; font-family: var(--titulo); font-weight: 800; font-size: 20px; }
+.fijo .tx span { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; color: var(--tinta-2); }
+.movs { display: grid; gap: 6px; }
+.mov { display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--tinta-2); }
+.mov b { color: var(--tinta); }
+.tabl { border-radius: 20px; padding: 10px 12px; display: grid; gap: 7px; }
+.tabl .cab { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.tabl .cab b { font-family: var(--titulo); font-weight: 800; font-size: 14.5px; }
+.tabl .pie-t { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--tinta-2); }
+.lugar { display: grid; grid-template-columns: 18px 22px 1fr auto; align-items: center; gap: 8px; font-size: 12px; padding: 4px 0; }
+.lugar + .lugar { border-top: 1px solid var(--linea); padding-top: 7px; }
+.lugar .pos { font-weight: 800; color: var(--tinta-3); text-align: center; }
+.lugar.fuera { opacity: .45; }
+.lugar.yo b { color: var(--magenta-tinta); }
+.mitades { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; }
+.pildoras { display: flex; flex-wrap: wrap; gap: 4px; }
+.pild.vidas { background: var(--rojo-velo); color: var(--rojo-tinta); gap: 3px; }
+</style>
+</head>
+<body>
+<div class="pagina">
+
+<header class="portada">
+  <div>
+    <p class="etapa">Etapa 6 · 58 · pedido el 11 de diciembre de 2026</p>
+    <h1>Cuántas vidas tiene un grupo de Último en pie</h1>
+    <p class="entrada">Quien crea el grupo decide con cuántas vidas arranca todo el mundo, y puede cambiarlo mientras el grupo no empiece. Aquí van tres variantes del selector, cómo se ve al crear y al editar, cómo se ve en la tabla y en los tableros, y lo que implica. Nada de esto se ha construido.</p>
+    <ul class="cambios">
+      <li><a href="#selector"><span class="num">1</span><div><b>El selector</b><span>En «¿Cómo se juega?», debajo de la dificultad. Tres variantes.</span></div></a></li>
+      <li><a href="#editar"><span class="num">2</span><div><b>Editar antes de empezar</b><span>En «Administrar», hasta el primer partido del arranque. Después, fijo.</span></div></a></li>
+      <li><a href="#verse"><span class="num">3</span><div><b>Cómo se ve</b><span>De 1 a 10 corazones en la tabla, el tablero y la lista de grupos.</span></div></a></li>
+    </ul>
+    <div class="cifras">
+      <div class="cifra lima"><b>0</b><span>compilaciones: viaja por OTA</span></div>
+      <div class="cifra"><b>1</b><span>migración nueva, la 060</span></div>
+      <div class="cifra"><b>1–10</b><span>vidas en un grupo propio · 1–5 en uno general</span></div>
+    </div>
+  </div>
+  <div id="portada-tel"></div>
+</header>
+
+<ul class="indice">
+  <li><a href="#selector">1 · El selector</a></li>
+  <li><a href="#editar">2 · Editar</a></li>
+  <li><a href="#verse">3 · Cómo se ve</a></li>
+  <li><a href="#reglas">Reglas que cambian</a></li>
+  <li><a href="#implica">Qué implica</a></li>
+  <li><a href="#decidir">Por decidir</a></li>
+</ul>
+
+<section class="seccion" id="selector">
+  <span class="cinta-sec">Pieza 1</span>
+  <h2>Al crear: las vidas van en «¿Cómo se juega?», con la elección y la dificultad</h2>
+  <p>Es otra regla fija del grupo, como la elección y la dificultad, así que vive en el mismo paso y no suma pasos a la hoja. Arranca en <b>5</b>, lo de hoy: quien no toca nada crea el mismo grupo que ahora. Cambia entre <b>General</b> y <b>Del grupo</b> en cada teléfono para ver el tope: con la elección general no se puede pasar de 5 (abajo, por qué).</p>
+  <div class="tres" id="s1"></div>
+</section>
+
+<section class="seccion" id="editar">
+  <span class="cinta-sec">Pieza 2</span>
+  <h2>Editar: mientras el grupo no empiece, en «Administrar»</h2>
+  <p>El mismo control que se elija arriba, dentro de la hoja de administrar que ya existe (nombre, quién entra, Pronos). Toca «Empezó» para ver cómo queda cuando ya arrancó.</p>
+  <div class="par">
+    <div id="editar-tel"></div>
+    <div class="bloque-t">
+      <h3>Cómo funciona</h3>
+      <div class="caja">
+        <ul>
+          <li><b>Hasta cuándo:</b> hasta que empieza el primer partido de la jornada de arranque del grupo, contra el reloj de Postgres, como todo cierre. Un grupo en espera (Clausura 2027) se puede cambiar todo el tiempo que espere.</li>
+          <li><b>Quién:</b> solo quien administra, como hoy el nombre o Pronos.</li>
+          <li><b>A la vista:</b> el cambio queda en «Movimientos» del grupo («Braulio cambió las vidas a 3»), igual que sacar a alguien. Nadie se entera tarde de que el grupo ya no es de 5.</li>
+          <li><b>Después del arranque:</b> el renglón se queda con su candado y dice desde cuándo es fijo. La base lo rechaza aunque alguien lo intente desde una app vieja.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="verse">
+  <span class="cinta-sec">Pieza 3</span>
+  <h2>Cómo se ve: los corazones dicen el total, no solo los que quedan</h2>
+  <p>Hoy siempre se pintan 5 corazones. Con vidas variables se pintan los del grupo: un grupo de 3 enseña 3, uno de 8 enseña 8. Lo mismo en la tabla del grupo, el tablero de Último en pie y la lista de Grupos. Con 7 o más se encogen para caber en una fila a 390 px.</p>
+  <div class="par">
+    <div id="verse-tel"></div>
+    <div class="bloque-t">
+      <h3>Lo que cambia a la vista</h3>
+      <div class="caja">
+        <ul>
+          <li><b>Pastilla nueva:</b> «3 vidas» junto a «Del grupo» y «Difícil», solo cuando no son 5. En el catálogo de públicos también, para que nadie entre a un grupo de muerte súbita sin saberlo.</li>
+          <li><b>Tu país</b> sigue con sus 5 (y los corazones azules de Coin, cuando se enciendan). Nada de esto toca la tabla del país.</li>
+          <li><b>El grupo en espera</b> enseña sus vidas reales debajo de la cuenta regresiva.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="reglas">
+  <h2>Las reglas del negocio que cambian</h2>
+  <p>Están en CLAUDE.md como «no cambiar sin preguntar». Al validarlo se reescriben con la fecha.</p>
+  <table class="stack">
+    <thead><tr><th>Regla</th><th>Hoy</th><th>Con el cambio</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Regla">Vidas por edición</td><td class="antes" data-l="Hoy">5, en el país y en todos los grupos.</td><td class="despues" data-l="Después">5 en el país. En un grupo, las que elija quien lo crea: <b>1 a 10 con elección propia</b>, <b>1 a 5 con la general</b>.</td></tr>
+      <tr><td data-l="Regla">Lo fijo de un grupo</td><td class="antes" data-l="Hoy">Liga, juego, temporada, elección y dificultad.</td><td class="despues" data-l="Después">Lo mismo, y las vidas <b>desde que el grupo empieza</b>; antes se pueden cambiar.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="seccion" id="implica">
+  <h2>Qué implica, capa por capa</h2>
+  <p>Leído en el código de hoy: <code>uep_vidas_grupo</code> y <code>uep_vidas_en_grupo</code> (057), <code>uep_vidas_desde</code>, <code>elegir_ultimo_en_pie</code>, los corazones de la 051 y <code>ui/Corazones.tsx</code>.</p>
+  <div class="capas">
+    <div class="capa"><h4>General: por qué el tope es 5</h4><dl>
+      <dt>La cuenta</dt><dd>En un grupo general las vidas salen de tus elecciones del país desde el arranque del grupo. Con N vidas: N menos lo que perdiste desde ahí. Con 3, quedas fuera del grupo al tercer fallo y sigues vivo en el país.</dd>
+      <dt>El choque</dt><dd>Con más de 5, al quedarte sin vidas en el país la base ya no te deja elegir (<code>eliminado</code>), y el grupo te seguiría marcando vivo sin poder jugar. Por eso, con la general, de 1 a 5.</dd>
+      <dt>Ojo, ya pasa hoy</dt><dd>Un grupo general que arranca a media edición cuenta 5 desde su arranque aunque en el país ya hayas perdido alguna. Puede marcarte vivo cuando el país ya te sacó. Lo reviso al construir la 060 (sin verificar en la app).</dd>
+    </dl></div>
+    <div class="capa"><h4>Propia y Difícil</h4><dl>
+      <dt>Propia</dt><dd>Sus vidas son suyas: de 1 a 10 sin choque con nada.</dd>
+      <dt>Difícil</dt><dd>Un repetido sigue costando una vida y el veto. Con 1 vida, repetir es quedar fuera: la combinación más dura del juego, y válida.</dd>
+      <dt>Ciclos</dt><dd>Con 10 vidas en la Liga MX (17 jornadas) es fácil llegar al final con vidas de sobra: el desempate (vidas, luego diferencia de goles) decide más seguido. No cambia la regla.</dd>
+    </dl></div>
+    <div class="capa"><h4>Coin y los corazones (051)</h4><dl>
+      <dt>Sin cambio</dt><dd>Los corazones comprados solo cuentan en la tabla del país (decidido el 7 de diciembre). Un grupo de 3 se queda en 3 aunque compres. No hay que tocar el libro ni la tienda.</dd>
+      <dt>Ojo</dt><dd>En un grupo general de 1 vida, quien compra un corazón en el país sigue fuera del grupo: es lo correcto, y la hoja del corazón ya dice «solo en la tabla de tu país».</dd>
+    </dl></div>
+    <div class="capa"><h4>Espectadores, Pronos y avisos</h4><dl>
+      <dt>Quien entra tarde</dt><dd>Juega de espectador con las mismas N vidas, desde que entra. Igual que hoy con 5.</dd>
+      <dt>Pronos</dt><dd>Solo en generales: juega con las N del grupo, contadas como las de cualquiera.</dd>
+      <dt>Avisos</dt><dd>El de elegir (058) ya pregunta «¿sigues vivo en el grupo?»: con la cuenta nueva funciona solo.</dd>
+    </dl></div>
+    <div class="capa"><h4>Base · migración 060</h4><dl>
+      <dt>Columna</dt><dd><code>grupos.uep_vidas</code> (1–10, 5 por omisión) con un check: general ≤ 5. Los grupos de hoy quedan en 5.</dd>
+      <dt>Funciones</dt><dd><code>crear_grupo</code> y <code>editar_grupo</code> aceptan las vidas (editar solo antes del arranque, y lo anota en Movimientos); <code>uep_vidas_grupo</code> y <code>uep_vidas_en_grupo</code> cuentan desde N; las lecturas (mis grupos, públicos, el grupo, el tablero) mandan el total.</dd>
+      <dt>Ensayo</dt><dd>En una transacción que se deshace: crear con 3 y con 10, el tope de 5 en general, editar antes y después del arranque, y la cuenta de vidas con fallos.</dd>
+    </dl></div>
+    <div class="capa"><h4>App</h4><dl>
+      <dt>Piezas</dt><dd>El selector elegido en «¿Cómo se juega?» y en «Administrar»; <code>Corazones</code> aprende el total; la pastilla «N vidas».</dd>
+      <dt>Regla pura</dt><dd><code>vidasPermitidas(eleccion)</code> y <code>puedeCambiarVidas(arranque, ahora)</code> en <code>grupo-uep.ts</code>, con su prueba. Gemelas de la 060.</dd>
+    </dl></div>
+  </div>
+</section>
+
+<section class="seccion" id="decidir">
+  <h2>Por decidir</h2>
+  <p>Con mi recomendación en verde. Basta con contestar las que no te convenzan.</p>
+  <div class="decisiones" id="decs"></div>
+  <p class="pie">Los equipos y nombres de los teléfonos son de ejemplo. Los equipos se ven por su prenda, nunca por su escudo.</p>
+</section>
+
+</div>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ── Piezas (las mismas de la 55) ───────────────────────────────────── */
+const corazon = (lleno, t = 15, claro = false) => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.9 1.3 5.3 3.1 1.4-1.8 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z" fill="${lleno ? "#E5484D" : "none"}" stroke="${lleno ? "#E5484D" : (claro ? "rgba(255,255,255,.4)" : "rgba(20,10,40,.22)")}" stroke-width="1.8"/></svg>`;
+/* Con 7 o más se encogen: una fila a 390 px */
+const corazones = (n, total = 5, t = 15) => {
+  const tam = total >= 7 ? Math.round(t * .72) : t;
+  return `<span class="corazones ${total >= 7 ? "chicos" : ""}" role="img" aria-label="${n} de ${total} vidas">${Array.from({ length: total }, (_, i) => corazon(i < n, tam)).join("")}</span>`;
+};
+const candado = (t = 11, c = "currentColor") => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" fill="${c}"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="${c}" stroke-width="2.4"/></svg>`;
+const blob = (c) => `<span class="blob" style="background:${c}"></span>`;
+const reloj = `<div class="reloj"><span>9:41</span><i></i></div>`;
+const barra = (on = 2) => `<div class="barra vidrio">${["Inicio", "En vivo", "", "Pronos", "Yo"].map((n, i) => i === 2 ? `<div class="sello">23</div>` : `<span class="${i === on ? "on" : ""}"><b></b>${n}</span>`).join("")}</div>`;
+const tel = (cuerpo, extra = "", conBarra = true, on = 2) => `<div class="tel">${reloj}<div class="cuerpo">${cuerpo}</div>${conBarra ? barra(on) : ""}${extra}</div>`;
+const fondoGrupos = `<div class="fondo-grupos"><div class="t">Grupos</div><div class="r"></div><div class="r"></div><div class="r"></div></div>`;
+const hoja = (dentro, puntos = null) => `${reloj}${fondoGrupos}<div class="velo-tel"></div><div class="hoja"><div class="asa"></div>${puntos ? `<div class="puntos-paso">${Array.from({ length: puntos[1] }, (_, i) => `<i class="${i < puntos[0] ? "on" : ""}"></i>`).join("")}</div>` : ""}${dentro}</div>`;
+const varCab = (v) => `<div class="var-cab"><span class="var-letra">${v.k}</span><h3 class="var-nombre">${esc(v.nombre)}</h3>${v.rec ? `<span class="recom">Recomendada</span>` : ""}</div><p class="var-idea">${esc(v.idea)}</p>`;
+const varNotas = (v) => `<ul class="notas">${v.mas.map((m) => `<li>${esc(m)}</li>`).join("")}${v.menos.map((m) => `<li class="menos">${esc(m)}</li>`).join("")}</ul>`;
+const pastillaVidas = (n) => n === 5 ? "" : `<span class="pild vidas">${corazon(true, 10)}${n} ${n === 1 ? "vida" : "vidas"}</span>`;
+
+const tope = (el) => el === "general" ? 5 : 10;
+const vidasTexto = (n) => `${n} ${n === 1 ? "vida" : "vidas"}`;
+
+/* ── 1 · El selector ────────────────────────────────────────────────── */
+const V = [
+  { k: "A", nombre: "Contador", rec: true,
+    idea: "Un número grande entre «−» y «+», con los corazones debajo para que se vea lo que significa. Cada toque suma o quita una. Con la elección general, el «+» se apaga en 5 y una línea dice por qué.",
+    mas: ["Cualquier número del 1 al 10, sin ambigüedad", "Toques de 44 px, cabe en una fila", "El mismo control sirve en «Administrar»"],
+    menos: ["De 1 a 10 son hasta nueve toques"] },
+  { k: "B", nombre: "Corazones tocables", idea: "Diez corazones en dos filas: tocas el tercero y el grupo es de 3. El control es el dibujo mismo. Con la general, del 6 al 10 se quedan con candado.",
+    mas: ["Se explica sola: tocas cuántas vidas", "Un solo toque para cualquier número"],
+    menos: ["Diez corazones ocupan dos filas", "Bajar a 1 obliga a tocar el primero, que no se adivina igual de fácil"] },
+  { k: "C", nombre: "Atajos con nombre", idea: "Cinco formatos con nombre en vez de un número: Muerte súbita (1), Corta (3), Clásica (5), Larga (8) y Maratón (10). El grupo se presenta por su formato.",
+    mas: ["Le da carácter al grupo («un grupo de muerte súbita»)", "Un toque, sin contar"],
+    menos: ["Solo cinco valores: no hay 2, 4, 6, 7 ni 9", "Ocupa más alto en la hoja"] },
+];
+const ATAJOS = [[1, "Muerte súbita", "un fallo y fuera"], [3, "Corta", "pocas segundas oportunidades"], [5, "Clásica", "la de siempre"], [8, "Larga", "aguanta una mala racha"], [10, "Maratón", "casi todos llegan lejos"]];
+const st1 = { A: { el: "propia", dif: "normal", v: 5 }, B: { el: "propia", dif: "normal", v: 5 }, C: { el: "propia", dif: "normal", v: 5 } };
+
+const selector = (k, st, dis = "") => {
+  const max = tope(st.el);
+  if (k === "A") return `<div class="contador">
+      <button type="button" data-v="${k}" data-d="-1" aria-label="Una vida menos" ${st.v <= 1 || dis ? "disabled" : ""}>−</button>
+      <div class="valor" aria-live="polite"><b>${st.v}</b>${corazones(st.v, st.v)}</div>
+      <button type="button" data-v="${k}" data-d="1" aria-label="Una vida más" ${st.v >= max || dis ? "disabled" : ""}>+</button>
+    </div>${st.el === "general" ? `<p class="tope">${candado(10)} Hasta 5 con la elección de tu país</p>` : ""}`;
+  if (k === "B") return `<div class="cora-tap" role="radiogroup" aria-label="Vidas">${Array.from({ length: 10 }, (_, i) => {
+      const n = i + 1, bloq = n > max;
+      return `<button type="button" role="radio" aria-checked="${n === st.v}" aria-label="${vidasTexto(n)}" class="${n === st.v ? "ult" : ""}" data-v="${k}" data-n="${n}" ${bloq || dis ? "disabled" : ""}>${corazon(n <= st.v, 26)}${bloq ? `<span class="cand">${candado(9)}</span>` : ""}</button>`;
+    }).join("")}</div>${st.el === "general" ? `<p class="tope">${candado(10)} Hasta 5 con la elección de tu país</p>` : ""}`;
+  return `<div class="atajos" role="radiogroup" aria-label="Vidas">${ATAJOS.map(([n, t, s], i) => `<button type="button" role="radio" aria-checked="${n === st.v}" class="atajo ${n === st.v ? "on" : ""} ${i === 4 ? "ancho" : ""}" data-v="${k}" data-n="${n}" ${n > max || dis ? "disabled" : ""}><span class="n">${n}</span><b>${t}</b><small>${n > max ? "solo del grupo" : s}</small></button>`).join("")}</div>`;
+};
+
+const pasoComo = (k, st, dis = "") => {
+  const general = st.el === "general";
+  const dentro = `<p class="h-titulo">¿Cómo se juega?</p>
+    <div class="etq">Elección</div>
+    <div class="segmento"><button type="button" class="${general ? "on" : ""}" data-v="${k}" data-el="general" ${dis}>La de mi país</button><button type="button" class="${!general ? "on" : ""}" data-v="${k}" data-el="propia" ${dis}>Del grupo</button></div>
+    <div class="etq">Dificultad</div>
+    <div class="segmento" style="${general ? "opacity:.4" : ""}"><button type="button" class="${st.dif === "normal" || general ? "on" : ""}" data-v="${k}" data-dif="normal" ${general || dis ? "disabled" : ""}>Normal</button><button type="button" class="${st.dif === "dificil" && !general ? "on" : ""}" data-v="${k}" data-dif="dificil" ${general || dis ? "disabled" : ""}>Difícil</button></div>
+    <div class="vid-cab"><div class="etq">Vidas</div>${k === "A" ? "" : `<b>${vidasTexto(st.v)}</b>`}</div>
+    ${selector(k, st, dis)}
+    <div style="margin-top:auto"><button type="button" class="boton">Siguiente</button></div>`;
+  return `<div class="tel">${hoja(dentro, [2, 4])}</div>`;
+};
+
+$("#s1").innerHTML = V.map((v) => `<div class="var">${varCab(v)}<div id="s1-${v.k}">${pasoComo(v.k, st1[v.k])}</div>${varNotas(v)}</div>`).join("");
+$("#s1").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button[data-v]"); if (!b || b.disabled) return;
+  const k = b.dataset.v, st = st1[k];
+  if (b.dataset.el) { st.el = b.dataset.el; if (st.el === "general") { st.dif = "normal"; if (st.v > 5) st.v = k === "C" ? 5 : 5; } }
+  if (b.dataset.dif) st.dif = b.dataset.dif;
+  if (b.dataset.d) st.v = Math.max(1, Math.min(tope(st.el), st.v + +b.dataset.d));
+  if (b.dataset.n) st.v = +b.dataset.n;
+  $("#s1-" + k).innerHTML = pasoComo(k, st);
+  $(`#s1-${k} [data-v="${k}"][data-n="${st.v}"], #s1-${k} [data-v="${k}"][data-d="${b.dataset.d}"]`)?.focus?.();
+});
+
+/* ── 2 · Editar ─────────────────────────────────────────────────────── */
+const ed = { empezo: false, v: 3 };
+const pantallaEditar = () => {
+  const vidas = ed.empezo
+    ? `<div class="fijo"><div class="tx"><b>${vidasTexto(ed.v)}</b><span>${candado(10)} Fijas desde el 9 de enero</span></div>${corazones(ed.v, ed.v, 16)}</div>`
+    : `<div class="contador">
+        <button type="button" data-ed="-1" aria-label="Una vida menos" ${ed.v <= 1 ? "disabled" : ""}>−</button>
+        <div class="valor" aria-live="polite"><b>${ed.v}</b>${corazones(ed.v, ed.v)}</div>
+        <button type="button" data-ed="1" aria-label="Una vida más" ${ed.v >= 10 ? "disabled" : ""}>+</button>
+      </div>`;
+  const dentro = `<p class="h-titulo">Administrar</p>
+    <div class="etq">Nombre</div><div class="campo">Los del barrio</div>
+    <div class="renglon"><div class="tx"><b>Público</b><span>aparece en el catálogo</span></div><span class="interruptor off"></span></div>
+    <div class="etq">Vidas</div>${vidas}
+    <div class="etq">Movimientos</div>
+    <div class="movs">
+      <div class="mov">${blob("#EF3093")}<span><b>Braulio</b> cambió las vidas a ${ed.v} · ${ed.empezo ? "2 ene" : "hoy"}</span></div>
+      <div class="mov">${blob("#5CB0FF")}<span><b>Ana</b> entró al grupo · ayer</span></div>
+    </div>
+    <div style="margin-top:auto"><button type="button" class="boton" ${ed.empezo ? "" : ""}>Guardar</button></div>`;
+  return `<div class="tel">${hoja(dentro)}</div>`;
+};
+const pintarEditar = () => { $("#editar-tel").innerHTML = `<div class="conmutador" id="c-ed"><button type="button" aria-pressed="${!ed.empezo}" data-emp="0">Antes del arranque</button><button type="button" aria-pressed="${ed.empezo}" data-emp="1">Empezó</button></div>${pantallaEditar()}`; };
+pintarEditar();
+$("#editar-tel").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button"); if (!b || b.disabled) return;
+  if (b.dataset.emp) ed.empezo = b.dataset.emp === "1";
+  if (b.dataset.ed) ed.v = Math.max(1, Math.min(10, ed.v + +b.dataset.ed));
+  pintarEditar();
+});
+
+/* ── 3 · Cómo se ve ─────────────────────────────────────────────────── */
+let vista = "tableros";
+const P = (n) => `<span class="pild">${n}</span>`;
+const verTableros = () => tel(`
+  <div class="cab-grupo"><span class="n">Último en pie</span><div class="contexto">${P("Liga MX")}${P("Clausura 2027")}</div></div>
+  <div class="tabl vidrio"><div class="cab"><b>Tu país</b>${corazones(4, 5)}</div><div class="pie-t"><span>Vale también para Oficina</span><span>Toluca</span></div></div>
+  <div class="tabl vidrio"><div class="cab"><b>Los del barrio</b>${corazones(2, 3)}</div><div class="pildoras">${P("Del grupo")}<span class="pild dificil">Difícil</span>${pastillaVidas(3)}</div><div class="pie-t"><span>Sin elegir</span><span style="color:var(--magenta-tinta);font-weight:700">Elegir</span></div></div>
+  <div class="tabl vidrio"><div class="cab"><b>Maratón primos</b>${corazones(6, 8)}</div><div class="pildoras">${P("Del grupo")}${pastillaVidas(8)}</div><div class="pie-t"><span>Pumas</span><span style="color:var(--magenta-tinta);font-weight:700">Cambiar</span></div></div>
+  <div class="tabl vidrio"><div class="cab"><b>Muerte súbita</b>${corazones(1, 1)}</div><div class="pildoras">${P("Del grupo")}<span class="pild dificil">Difícil</span>${pastillaVidas(1)}</div><div class="pie-t"><span>Tigres</span><span>cerrado</span></div></div>
+`, "", true, 0);
+const LUG = [["Ana", "#5CB0FF", 8, 8], ["Braulio", "#EF3093", 7, 8, "yo"], ["Memo", "#18A058", 5, 8], ["Lalo", "#F5A524", 2, 8], ["Sofi", "#8E8B99", 0, 8, "fuera"]];
+const verTabla = () => tel(`
+  <div class="cab-grupo"><span class="n">Maratón primos</span><div class="contexto">${P("Liga MX")}${P("Clausura 2027")}${P("Del grupo")}${pastillaVidas(8)}</div></div>
+  <div class="tabl vidrio"><div class="cab"><b>Quién sigue</b></div>
+  ${LUG.map(([n, c, v, t, cl], i) => `<div class="lugar ${cl || ""}"><span class="pos">${i + 1}</span>${blob(c)}<b>${n}</b>${corazones(v, t, 14)}</div>`).join("")}
+  </div>
+`, "", true, 2);
+const verGrupos = () => tel(`
+  <div class="cab-grupo"><span class="n">Grupos</span></div>
+  <div class="tabl vidrio">
+    ${[["Oficina", "Liga MX · Último en pie", [P("Clausura 2027")]], ["Los del barrio", "Liga MX · Último en pie", [P("Del grupo"), `<span class="pild dificil">Difícil</span>`, pastillaVidas(3)]], ["Maratón primos", "Liga MX · Último en pie", [P("Del grupo"), pastillaVidas(8)]], ["Muerte súbita", "Premier · Último en pie", [P("Del grupo"), pastillaVidas(1)]]].map(([n, s, ps]) => `<div class="fila"><span class="blob" style="background:#EDE9F2"></span><div class="tx"><b>${n}</b><span>${s}</span><div class="pildoras" style="margin-top:4px">${ps.join("")}</div></div></div>`).join("")}
+  </div>
+`, "", true, 2);
+const pintarVerse = () => {
+  $("#verse-tel").innerHTML = `<div class="conmutador" id="c-v">${[["tableros", "Tableros"], ["tabla", "Tabla del grupo"], ["grupos", "Lista de grupos"]].map(([c, n]) => `<button type="button" aria-pressed="${vista === c}" data-vista="${c}">${n}</button>`).join("")}</div>${vista === "tableros" ? verTableros() : vista === "tabla" ? verTabla() : verGrupos()}`;
+};
+pintarVerse();
+$("#verse-tel").addEventListener("click", (ev) => { const b = ev.target.closest("button[data-vista]"); if (!b) return; vista = b.dataset.vista; pintarVerse(); });
+
+/* Portada: la recomendada, en un grupo propio Difícil de 3 */
+$("#portada-tel").innerHTML = pasoComo("A", { el: "propia", dif: "dificil", v: 3 }, "disabled").replace(/data-v="A"/g, "");
+
+/* ── Decisiones ────────────────────────────────────────────────────── */
+const DECS = [
+  ["D1", "¿Qué variante del selector?", ["A · Contador", "B · Corazones tocables", "C · Atajos con nombre"], [0], "La misma pieza va al crear y en «Administrar». Se puede mezclar: el contador de A con los nombres de C debajo del número, por ejemplo."],
+  ["D2", "¿Qué rango?", ["1–10 del grupo, 1–5 con la general", "1–5 en todos", "1–10 en todos"], [0], "Con la general no se puede pasar de 5 sin que el grupo marque vivo a quien la base ya no deja elegir. Con el grupo propio no hay choque."],
+  ["D3", "¿Hasta cuándo se puede cambiar?", ["Hasta el primer partido de la jornada de arranque", "Hasta que entre el segundo miembro"], [0], "Es el mismo reloj que cierra todo lo demás. Quien ya entró lo ve en Movimientos, así que nadie queda sorprendido."],
+  ["D4", "¿El cambio se anota en Movimientos?", ["Sí, a la vista del grupo", "No"], [0], "Si cambian las reglas después de que entraste, tienes que poder verlo."],
+  ["D5", "¿Cómo se dibujan más de 5 corazones?", ["Todos, más chicos desde 7", "Uno con el número («♥ 8»)"], [0], "Ver cuántas quedan de cuántas es la gracia del juego; el número solo pierde eso."],
+  ["D6", "¿Cuándo sale la pastilla «N vidas»?", ["Solo cuando no son 5", "Siempre"], [0], "5 es lo de siempre y no hace falta decirlo; lo distinto, sí, también en el catálogo de públicos."],
+  ["D7", "¿Los corazones de Coin cuentan en un grupo?", ["No: solo en el país, como hoy", "Sí, en los grupos propios"], [0], "Se decidió el 7 de diciembre que lo comprado solo cuenta en la tabla del país. Abrirlo a los grupos convierte las vidas compradas en ventaja entre amigos."],
+];
+$("#decs").innerHTML = DECS.map(([id, q, ops, rec, p]) => `<div class="dec"><div class="q"><em>${id}</em><span>${esc(q)}</span></div><div class="ops">${ops.map((o, i) => `<span class="${rec.includes(i) ? "rec" : ""}">${esc(o)}</span>`).join("")}</div><p>${esc(p)}</p></div>`).join("");
+}
+</script>
+</body>
+</html>
