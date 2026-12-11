@@ -219,7 +219,7 @@ export const es = {
     temporada: "Temporada", ya: "ya", enCurso: "en curso", paraArrancar: "para arrancar",
     dias: "días", dia: "día", semanas: "semanas", semana: "semana", meses: "meses",
     jornadas: "jornadas", jornadaA: "a", calendarioListo: "calendario listo", calendarioPendiente: "calendario pendiente",
-    sinTemporadas: "Esta liga no tiene una temporada abierta para crear grupos.", arrancaPrimera: "Todos arrancan en la primera jornada con 5 vidas.",
+    sinTemporadas: "La próxima temporada todavía no se anuncia.", arrancaPrimera: "Todos arrancan en la primera jornada con 5 vidas.",
     pasoJuego: "¿Cómo se juega?", eleccion: "Elección", dificultad: "Dificultad",
     general: "General", generalSub: "La de tu país", propia: "Del grupo", propiaSub: "Una aparte",
     normal: "Normal", normalSub: "El usado se apaga", dificil: "Difícil", dificilSub: "Repetir cuesta",

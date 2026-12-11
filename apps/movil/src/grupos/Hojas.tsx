@@ -108,7 +108,7 @@ export function CrearGrupo({ visible, alCerrar, alAbrirGrupo }: { visible: boole
             <>
               <Text style={e.etiqueta}>{t.gruposUep.temporada}</Text>
               {temporadas.isPending ? <ActivityIndicator color={color.magenta} />
-                : opciones.length === 0 ? <Text style={e.error}>{t.gruposUep.sinTemporadas}</Text>
+                : opciones.length === 0 ? <Text style={e.nota} testID="crear-sin-temporada">{t.gruposUep.sinTemporadas}</Text>
                 : <TarjetasTemporada opciones={opciones} valor={iTemporada} alElegir={(i) => { setTemporada(i); setArranca(null); }} />}
               {enCurso ? (
                 <>

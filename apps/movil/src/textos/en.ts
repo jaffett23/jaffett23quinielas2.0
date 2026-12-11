@@ -220,7 +220,7 @@ export const en: Textos = {
     temporada: "Season", ya: "now", enCurso: "in progress", paraArrancar: "to kick off",
     dias: "days", dia: "day", semanas: "weeks", semana: "week", meses: "months",
     jornadas: "rounds", jornadaA: "to", calendarioListo: "schedule ready", calendarioPendiente: "schedule pending",
-    sinTemporadas: "This league has no season open for new groups.", arrancaPrimera: "Everyone starts on the first round with 5 lives.",
+    sinTemporadas: "The next season hasn't been announced yet.", arrancaPrimera: "Everyone starts on the first round with 5 lives.",
     pasoJuego: "How do you play?", eleccion: "Pick", dificultad: "Difficulty",
     general: "General", generalSub: "Your country's", propia: "Group's own", propiaSub: "A separate one",
     normal: "Normal", normalSub: "Used teams lock", dificil: "Hard", dificilSub: "Repeats cost",
