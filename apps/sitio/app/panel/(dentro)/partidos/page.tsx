@@ -8,7 +8,7 @@ import { cuando, ESTATUS, paraCampo } from "../../../../lib/panel-textos";
 import { llamar } from "../../../../lib/supabase-servidor";
 import { ACCION } from "../../../../lib/panel-textos";
 import { Accion } from "../../Accion";
-import { corregirHora, corregirMarcador, moverPartido, soltarHora, soltarJornada, soltarMarcador } from "../../acciones";
+import { anunciarTemporada, corregirHora, corregirMarcador, moverPartido, soltarHora, soltarJornada, soltarMarcador } from "../../acciones";
 import type { Partido, Partidos as DatosPartidos } from "../../tipos";
 import { Resultado } from "../Resultado";
 
@@ -78,6 +78,14 @@ export default async function PaginaPartidos({ searchParams }: { searchParams: P
         {datos ? <label style={{ flex: "1 1 200px" }}><span>Jornada</span><select name="jornada" defaultValue={String(datos.jornada)}>{datos.jornadas.map((j) => <option key={j.id} value={j.id}>{j.nombre} · {j.partidos} partidos</option>)}</select></label> : null}
         <button className="boton" type="submit" style={{ alignSelf: "end" }}>Ver</button>
       </form>
+      <div className="acciones" style={{ marginBottom: 12 }}>
+        <Accion titulo="Anunciar una temporada" accion={anunciarTemporada} volver={base} campos={{}} confirmar="Anunciar"
+          nota="Para crear grupos de Último en pie antes de que exista el calendario. Usa el nombre exacto con que lo publica el proveedor (por ejemplo «Clausura 2027»): así la ingesta adopta esta temporada con sus jornadas y los grupos que la esperan arrancan solos. La fecha es aproximada: alimenta la cuenta regresiva.">
+          <label><span>Liga</span><select name="liga" defaultValue="liga-mx">{LIGAS.filter(([k]) => k !== "champions").map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+          <label><span>Nombre</span><input type="text" name="nombre" minLength={4} maxLength={30} required /></label>
+          <label><span>Arranca más o menos el</span><input type="date" name="inicia" required /></label>
+        </Accion>
+      </div>
       <div className={p ? "dos" : undefined}>
         <div className="caja">
           {!datos || datos.partidos.length === 0 ? <p className="vacio">Esa jornada no tiene partidos.</p> : (

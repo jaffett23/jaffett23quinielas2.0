@@ -9,7 +9,8 @@ import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { Boton } from "@/ui/Boton";
 import { Segmento } from "@/ui/Segmento";
-import { buscarPorCodigo, compartir, type Juego, useArranques, useCrearGrupo, useGruposPublicos, useLigasParaGrupo, useUnirse, type VistaGrupo } from "./datos";
+import { buscarPorCodigo, compartir, type DificultadUep, type EleccionUep, type Juego, useCrearGrupo, useGruposPublicos, useLigasParaGrupo, useTemporadasParaGrupo, useUnirse, type VistaGrupo } from "./datos";
+import { ComoSeJuega, estiloCrearUep, nombreEdicion, PastillasUep, TarjetasTemporada } from "./CrearUep";
 import { CaraGrupo, FondoGrupo } from "./Cara";
 import { Hoja } from "./Piezas";
 import { useFuncion } from "@/ui/funciones";
@@ -34,12 +35,18 @@ function Chips<T extends string | number>({ opciones, valor, alElegir }: { opcio
 }
 
 // ── Crear, por pasos ───────────────────────────────────────────────────────
+// Quiniela: liga y juego · nombre · código. Último en pie (artefacto 55, 11 dic 2026) suma la
+// temporada al primer paso (tarjetas con cuenta regresiva) y un paso «¿Cómo se juega?».
+
+type PasoCrear = "liga" | "como" | "nombre" | "codigo";
 
 export function CrearGrupo({ visible, alCerrar, alAbrirGrupo }: { visible: boolean; alCerrar: () => void; alAbrirGrupo: (id: string) => void }) {
-  const [paso, setPaso] = useState<1 | 2 | 3>(1);
+  const [paso, setPaso] = useState<PasoCrear>("liga");
   const [liga, setLiga] = useState<string | null>(null);
   const [juego, setJuego] = useState<Juego>("quiniela");
+  const [temporada, setTemporada] = useState<number | null>(null);
   const [arranca, setArranca] = useState<number | null>(null);
+  const [como, setComo] = useState<{ eleccion: EleccionUep; dificultad: DificultadUep }>({ eleccion: "general", dificultad: "normal" });
   const [nombre, setNombre] = useState("");
   const [publico, setPublico] = useState<"privado" | "publico">("privado");
   const [aviso, setAviso] = useState<string | null>(null);
@@ -51,43 +58,85 @@ export function CrearGrupo({ visible, alCerrar, alAbrirGrupo }: { visible: boole
   const uepAbierto = useFuncion("ultimo_en_pie").activa;
   const conUep = uepAbierto && !!elegida?.modalidades.includes("ultimo_en_pie");
   const esUep = juego === "ultimo_en_pie" && conUep;
-  const arranques = useArranques(liga, visible && esUep);
-  const arranqueElegido = arranca ?? arranques.data?.[0]?.id ?? null;
+  const temporadas = useTemporadasParaGrupo(liga, visible && esUep);
+  const opciones = temporadas.data ?? [];
+  // Sin elegir, la primera que se ofrece: la en curso si hay, si no la siguiente.
+  const iTemporada = temporada != null && temporada < opciones.length ? temporada : opciones.length > 0 ? 0 : null;
+  const opcion = iTemporada != null ? opciones[iTemporada]! : null;
+  const enCurso = opcion?.tipo === "en_curso";
+  const arranqueElegido = enCurso ? (arranca ?? opcion.arranques[0]?.id ?? null) : null;
+  const listoLiga = !!liga && (!esUep || (!!opcion && (!enCurso || arranqueElegido != null)));
   const nombreListo = nombre.trim().length >= 3;
+  const pasos: PasoCrear[] = esUep ? ["liga", "como", "nombre", "codigo"] : ["liga", "nombre", "codigo"];
+  const n = pasos.indexOf(paso) + 1;
 
-  const cerrar = () => { alCerrar(); setPaso(1); setLiga(null); setJuego("quiniela"); setArranca(null); setNombre(""); setPublico("privado"); setAviso(null); setCreado(null); setCopiado(false); };
+  const cerrar = () => {
+    alCerrar(); setPaso("liga"); setLiga(null); setJuego("quiniela"); setTemporada(null); setArranca(null); setComo({ eleccion: "general", dificultad: "normal" });
+    setNombre(""); setPublico("privado"); setAviso(null); setCreado(null); setCopiado(false);
+  };
   const alCrear = () => {
     if (!liga) return;
     setAviso(null);
-    crear.mutate({ nombre: nombre.trim(), liga, juego: esUep ? "ultimo_en_pie" : "quiniela", publico: publico === "publico", arranca: esUep ? arranqueElegido : null }, {
-      onSuccess: (r) => { setCreado(r); setPaso(3); },
-      onError: (err) => setAviso(falla(err, { nombre_invalido: t.grupos.errNombre, arranque_invalido: t.grupos.errArranque, modalidad_no_disponible: t.grupos.errJuego, uep_cerrado: t.home.uepPronto })),
+    crear.mutate({
+      nombre: nombre.trim(), liga, juego: esUep ? "ultimo_en_pie" : "quiniela", publico: publico === "publico",
+      arranca: esUep && enCurso ? arranqueElegido : null,
+      temporada: esUep && !enCurso ? opcion?.temporada_id ?? null : null, edicion: esUep && !enCurso ? opcion?.edicion ?? null : null,
+      eleccion: esUep ? como.eleccion : "general", dificultad: esUep ? como.dificultad : "normal",
+    }, {
+      onSuccess: (r) => { setCreado(r); setPaso("codigo"); },
+      onError: (err) => setAviso(falla(err, {
+        nombre_invalido: t.grupos.errNombre, arranque_invalido: t.grupos.errArranque, modalidad_no_disponible: t.grupos.errJuego, uep_cerrado: t.home.uepPronto,
+        temporada_invalida: t.gruposUep.errTemporada, reglas_invalidas: t.gruposUep.errReglas,
+      })),
     });
   };
+  const resumen = esUep && opcion ? [elegida?.nombre, nombreEdicion(opcion), t.home.ultimoEnPie] : [elegida?.nombre, t.grupos.quiniela];
 
   return (
     <Hoja visible={visible} alCerrar={cerrar} testID="hoja-crear">
-      <View style={e.pasos}>{[1, 2, 3].map((n) => <View key={n} style={[e.pasoPunto, n <= paso && e.pasoHecho]} />)}</View>
-      {paso === 1 ? (
+      <View style={e.pasos}>{pasos.map((p, i) => <View key={p} style={[e.pasoPunto, i < n && e.pasoHecho]} />)}</View>
+      {paso === "liga" ? (
         <>
+          <ScrollView style={e.rueda} contentContainerStyle={e.ruedaDentro} showsVerticalScrollIndicator={false}>
           <Text style={e.titulo}>{t.grupos.pasoLiga}</Text>
           <Text style={e.etiqueta}>{t.grupos.liga}</Text>
-          {ligas.isPending ? <ActivityIndicator color={color.magenta} /> : <Chips opciones={(ligas.data ?? []).map((l) => ({ valor: l.clave, rotulo: l.nombre }))} valor={liga} alElegir={(v) => { setLiga(v); setArranca(null); }} />}
+          {ligas.isPending ? <ActivityIndicator color={color.magenta} /> : <Chips opciones={(ligas.data ?? []).map((l) => ({ valor: l.clave, rotulo: l.nombre }))} valor={liga} alElegir={(v) => { setLiga(v); setTemporada(null); setArranca(null); }} />}
           <Text style={e.etiqueta}>{t.grupos.juego}</Text>
           <Chips<Juego> opciones={[{ valor: "quiniela", rotulo: t.grupos.quiniela }, { valor: "ultimo_en_pie", rotulo: t.home.ultimoEnPie, apagada: !uepAbierto || (!!elegida && !conUep) }]} valor={esUep ? "ultimo_en_pie" : "quiniela"} alElegir={setJuego} />
           {!uepAbierto ? <Text style={e.nota}>{t.home.ultimoEnPie} · {t.home.uepPronto}</Text> : elegida && !conUep ? <Text style={e.nota}>{elegida.nombre} {t.grupos.sinUep}</Text> : null}
           {esUep ? (
             <>
-              <Text style={e.etiqueta}>{t.grupos.arrancaEn}</Text>
-              {arranques.isPending ? <ActivityIndicator color={color.magenta} />
-                : (arranques.data ?? []).length === 0 ? <Text style={e.error}>{t.grupos.sinArranques}</Text>
-                : <Chips opciones={(arranques.data ?? []).map((a, i) => ({ valor: a.id, rotulo: i === 0 ? `${a.nombre} · ${t.grupos.laSiguiente}` : a.nombre }))} valor={arranqueElegido} alElegir={setArranca} />}
-              <Text style={e.nota}>{t.grupos.arrancaNota}</Text>
+              <Text style={e.etiqueta}>{t.gruposUep.temporada}</Text>
+              {temporadas.isPending ? <ActivityIndicator color={color.magenta} />
+                : opciones.length === 0 ? <Text style={e.error}>{t.gruposUep.sinTemporadas}</Text>
+                : <TarjetasTemporada opciones={opciones} valor={iTemporada} alElegir={(i) => { setTemporada(i); setArranca(null); }} />}
+              {enCurso ? (
+                <>
+                  <Text style={e.etiqueta}>{t.grupos.arrancaEn}</Text>
+                  {opcion.arranques.length === 0 ? <Text style={e.error}>{t.grupos.sinArranques}</Text>
+                    : <Chips opciones={opcion.arranques.map((a, i) => ({ valor: a.id, rotulo: i === 0 ? `${a.nombre} · ${t.grupos.laSiguiente}` : a.nombre }))} valor={arranqueElegido} alElegir={setArranca} />}
+                  <Text style={e.nota}>{t.grupos.arrancaNota}</Text>
+                </>
+              ) : opcion ? <Text style={e.nota}>{t.gruposUep.arrancaPrimera}</Text> : null}
             </>
           ) : null}
-          <Boton texto={t.acceso.siguiente} alPulsar={() => setPaso(2)} deshabilitado={!liga || (esUep && arranqueElegido == null)} testID="crear-siguiente" />
+          </ScrollView>
+          <Boton texto={t.acceso.siguiente} alPulsar={() => setPaso(esUep ? "como" : "nombre")} deshabilitado={!listoLiga} testID="crear-siguiente" />
         </>
-      ) : paso === 2 ? (
+      ) : paso === "como" ? (
+        <>
+          <ScrollView style={e.rueda} contentContainerStyle={e.ruedaDentro} showsVerticalScrollIndicator={false}>
+          <View style={e.contexto}>{resumen.filter(Boolean).map((r) => <View key={r} style={estiloCrearUep.pild}><Text style={estiloCrearUep.pildTexto}>{r}</Text></View>)}</View>
+          <Text style={e.titulo}>{t.gruposUep.pasoJuego}</Text>
+          <ComoSeJuega eleccion={como.eleccion} dificultad={como.dificultad} alCambiar={setComo} />
+          <Text style={e.nota}>{t.gruposUep.fijo}</Text>
+          </ScrollView>
+          <View style={e.dos}>
+            <View style={e.mitad}><Boton papel="claro" texto={t.acceso.atras} alPulsar={() => setPaso("liga")} /></View>
+            <View style={e.mitad}><Boton texto={t.acceso.siguiente} alPulsar={() => setPaso("nombre")} testID="como-siguiente" /></View>
+          </View>
+        </>
+      ) : paso === "nombre" ? (
         <>
           <Text style={e.titulo}>{t.grupos.pasoNombre}</Text>
           <Text style={e.etiqueta}>{t.grupos.nombre}</Text>
@@ -97,14 +146,15 @@ export function CrearGrupo({ visible, alCerrar, alAbrirGrupo }: { visible: boole
           <Text style={e.nota}>{publico === "publico" ? t.grupos.publicoNota : t.grupos.privadoNota}</Text>
           {aviso ? <Text style={e.error} accessibilityLiveRegion="polite">{aviso}</Text> : null}
           <View style={e.dos}>
-            <View style={e.mitad}><Boton papel="claro" texto={t.acceso.atras} alPulsar={() => setPaso(1)} /></View>
+            <View style={e.mitad}><Boton papel="claro" texto={t.acceso.atras} alPulsar={() => setPaso(esUep ? "como" : "liga")} /></View>
             <View style={e.mitad}><Boton texto={t.grupos.crearGrupo} alPulsar={alCrear} ocupado={crear.isPending} deshabilitado={!nombreListo} testID="crear-confirmar" /></View>
           </View>
         </>
       ) : creado ? (
         <>
           <Text style={e.titulo}>{nombre.trim()}</Text>
-          <Text style={e.nota}>{elegida?.nombre} · {juegoTexto(esUep ? "ultimo_en_pie" : "quiniela")} · {publico === "publico" ? t.grupos.publico.toLowerCase() : t.grupos.privado.toLowerCase()}</Text>
+          <Text style={e.nota}>{resumen.filter(Boolean).join(" · ")} · {publico === "publico" ? t.grupos.publico.toLowerCase() : t.grupos.privado.toLowerCase()}</Text>
+          {esUep && (como.eleccion === "propia" || como.dificultad === "dificil") ? <View style={e.contexto}><PastillasUep eleccion={como.eleccion} dificultad={como.dificultad} /></View> : null}
           <View style={e.codigoCaja}><Text style={e.codigoRotulo}>{t.grupos.codigoDelGrupo}</Text><Text style={e.codigo} selectable testID="crear-codigo">{creado.codigo}</Text></View>
           <Boton texto={copiado ? t.grupos.copiado : t.grupos.compartirCodigo} alPulsar={() => void compartir(`${t.grupos.mensajeInvita} ${nombre.trim()}: ${creado.codigo}`).then(setCopiado)} testID="crear-compartir" />
           <Boton papel="claro" texto={t.grupos.irAlGrupo} alPulsar={() => { const id = creado.id; cerrar(); alAbrirGrupo(id); }} testID="crear-ir" />
@@ -186,6 +236,8 @@ export function ListaPublicos({ alAbrirGrupo, activa }: { alAbrirGrupo: (id: str
           <View style={e.tarjetaTexto}>
             <Text style={e.tarjetaNombre} numberOfLines={1}>{g.nombre}</Text>
             <Text style={e.tarjetaNota} numberOfLines={1}>{g.liga} · {juegoTexto(g.modalidad)}</Text>
+            {g.modalidad === "ultimo_en_pie" && (g.uep_eleccion === "propia" || g.uep_dificultad === "dificil" || g.en_espera)
+              ? <View style={e.contexto}><PastillasUep eleccion={g.uep_eleccion} dificultad={g.uep_dificultad} temporada={g.temporada} enEspera={g.en_espera} /></View> : null}
             <View style={e.tarjetaPie}>
               <Text style={e.tarjetaNota}>{g.miembros} {t.uep.de} 100</Text>
               <Pressable style={e.entrar} accessibilityRole="button" accessibilityLabel={`${t.grupos.entrar}: ${g.nombre}`} onPress={() => unirse.mutate({ grupo: g.id }, { onSuccess: (id) => alAbrirGrupo(id), onError: (err) => setAviso(falla(err, { grupo_lleno: t.grupos.errLleno })) })}>
@@ -226,6 +278,10 @@ const e = StyleSheet.create({
   campo: { height: 48, borderRadius: radio.campo, borderWidth: 1, borderColor: color.linea, backgroundColor: "#fff", paddingHorizontal: 14, fontFamily: fuente.textoMedio, fontSize: 16, color: color.tinta },
   campoCodigo: { fontFamily: fuente.titulo, fontSize: 24, letterSpacing: 6, textAlign: "center" },
   dos: { flexDirection: "row", gap: 8 },
+  contexto: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
+  // Con Último en pie el primer paso crece (tarjetas y arranques): rueda dentro de la hoja.
+  rueda: { flexGrow: 0, flexShrink: 1 },
+  ruedaDentro: { gap: 12 },
   mitad: { flex: 1 },
   codigoCaja: { alignItems: "center", gap: 2, paddingVertical: 16, borderRadius: 18, backgroundColor: color.velo },
   codigoRotulo: { fontFamily: fuente.texto, fontSize: 11.5, color: color.tinta2 },

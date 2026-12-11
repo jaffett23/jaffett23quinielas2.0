@@ -15,6 +15,10 @@ import { Miembros, puntosEnVivo, TablaJornada, TablaTemporada } from "@/grupos/I
 import { celdaPozo, FranjaPozo, HojaPozo, notaPozo, PildoraPozo, vistaPozo } from "@/grupos/Pozo";
 import { Marca } from "@/grupos/Piezas";
 import { estiloPortada, PortadaGrupo } from "@/grupos/Portada";
+import { estiloCrearUep, nombreEdicion, PastillasUep, textoCuenta } from "@/grupos/CrearUep";
+import type { Grupo } from "@/grupos/datos";
+import { Corazones } from "@/ui/Corazones";
+import { useAhora } from "@/ui/reloj";
 import { BarraJornadas } from "@/liga/BarraJornadas";
 import { Ambito } from "@/persona/Persona";
 import { ReportarGrupo } from "@/persona/ReportarGrupo";
@@ -110,18 +114,30 @@ function Pantalla({ id }: { id: string }) {
             </Vidrio>
           ) : null}
 
+          {uep && (g.uep_eleccion === "propia" || g.uep_dificultad === "dificil" || g.temporada) ? (
+            <View style={e.contexto}>
+              {g.temporada ? <View style={estiloCrearUep.pild}><Text style={estiloCrearUep.pildTexto}>{nombreEdicion(g.temporada)}</Text></View> : null}
+              <PastillasUep eleccion={g.uep_eleccion} dificultad={g.uep_dificultad} />
+            </View>
+          ) : null}
+          {uep && g.en_espera ? <EsperaGrupo g={g} /> : null}
+
           {!g.soy_miembro ? <Boton texto={t.grupos.entrarAlGrupo} alPulsar={() => unirse.mutate({ grupo: g.id })} ocupado={unirse.isPending} testID="grupo-entrar" /> : null}
-          {g.soy_miembro ? (
-            <Boton papel="claro" texto={uep ? t.grupos.irAElegir : t.grupos.irALlenar} alPulsar={() => router.navigate(uep ? `/uep/${g.liga_clave}` : `/liga/${g.liga_clave}`)} testID="grupo-jugar" />
+          {g.soy_miembro && !g.en_espera ? (
+            <Boton papel="claro" texto={uep ? t.grupos.irAElegir : t.grupos.irALlenar} testID="grupo-jugar"
+              alPulsar={() => router.navigate(uep ? (g.uep_eleccion === "propia" ? { pathname: "/uep/[clave]", params: { clave: g.liga_clave, tablero: g.id } } : `/uep/${g.liga_clave}`) : `/liga/${g.liga_clave}`)} />
           ) : null}
 
-          <Segmento<Pestana> opciones={[["tabla", t.liga.tabla], ["jornada", t.grupos.jornada], ["miembros", t.grupos.miembrosTitulo]]} valor={pestana} alCambiar={setElegida} />
+          {/* En espera no hay tabla ni jornada todavía: solo quién ya entró. */}
+          {uep && g.en_espera ? null : <Segmento<Pestana> opciones={[["tabla", t.liga.tabla], ["jornada", t.grupos.jornada], ["miembros", t.grupos.miembrosTitulo]]} valor={pestana} alCambiar={setElegida} />}
 
-          {pestana === "miembros" ? <Miembros g={g} alSalir={volver} />
+          {pestana === "miembros" || (uep && g.en_espera) ? <Miembros g={g} alSalir={volver} />
             : uep ? (
               pestana === "tabla"
                 ? <EnPie filas={enPie.data?.filas} cargando={enPie.isPending} deporte={g.deporte} />
-                : <><BarraJornadas jornadas={g.jornadas} valor={jornadaId} alCambiar={setJornadaElegida} /><EnPie filas={enPieJornada.data?.filas} cargando={enPieJornada.isPending} deporte={g.deporte} /></>
+                : <><BarraJornadas jornadas={g.jornadas} valor={jornadaId} alCambiar={setJornadaElegida} />
+                  {enPieJornada.data?.oculta ? <Text style={e.vacio} testID="grupo-oculta">{t.gruposUep.oculta}</Text> : null}
+                  <EnPie filas={enPieJornada.data?.filas} cargando={enPieJornada.isPending} deporte={g.deporte} /></>
             ) : pestana === "tabla" ? <TablaTemporada tabla={tabla.data} cargando={tabla.isPending} />
             : <><BarraJornadas jornadas={g.jornadas} valor={jornadaId} alCambiar={setJornadaElegida} /><TablaJornada jornada={jornada.data} tabla={tabla.data} jornadaId={jornadaId} cargando={jornada.isPending}
                 pozo={{ franja: <FranjaPozo d={pozo.data} v={vPozo} humanos={humanos} admin={g.miembros.find((m) => m.es_admin)?.usuario ?? null} soyAdmin={g.soy_admin} alAbrir={abrirPozo} />, celda: vPozo ? (u) => celdaPozo(pozo.data, vPozo, u) : null, nota: notaPozo(pozo.data, vPozo) }} /></>}
@@ -133,7 +149,25 @@ function Pantalla({ id }: { id: string }) {
   );
 }
 
+/** El grupo que espera el calendario de su temporada (057): la cuenta regresiva y las 5 vidas con que se arranca. */
+function EsperaGrupo({ g }: { g: Grupo }) {
+  const ahora = useAhora();
+  const cuenta = textoCuenta(g.temporada?.inicia ?? null, ahora);
+  return (
+    <Vidrio style={e.espera}>
+      <View style={[estiloCrearUep.pild, { alignSelf: "center", backgroundColor: color.ambarVelo }]}><Text style={[estiloCrearUep.pildTexto, { color: color.ambarTinta }]}>{t.gruposUep.enEspera}</Text></View>
+      <Text style={e.esperaGrande}>{cuenta.cifra}<Text style={e.esperaChica}> {cuenta.rotulo}</Text></Text>
+      {g.temporada ? <Text style={e.sub}>{t.gruposUep.arrancaCon} {nombreEdicion(g.temporada)}</Text> : null}
+      <Corazones vidas={5} tamano={20} />
+    </Vidrio>
+  );
+}
+
 const e = StyleSheet.create({
+  contexto: { flexDirection: "row", flexWrap: "wrap", gap: 6, paddingHorizontal: 4 },
+  espera: { borderRadius: radio.tarjeta, padding: 16, gap: 8, alignItems: "center" },
+  esperaGrande: { fontFamily: fuente.titulo, fontSize: 46, lineHeight: 50, letterSpacing: -1.6, color: color.tinta, fontVariant: ["tabular-nums"] },
+  esperaChica: { fontSize: 16, letterSpacing: 0 },
   pantalla: { flex: 1, backgroundColor: color.fondo },
   contenido: { paddingHorizontal: 14, alignItems: "center" },
   columna: { width: "100%", maxWidth: 520, gap: 10 },

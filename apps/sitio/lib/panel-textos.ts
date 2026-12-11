@@ -15,6 +15,7 @@ export const ACCION: Record<string, string> = {
   palabra_desbloqueada: "Desbloqueó una palabra", fuente_agregada: "Agregó una fuente de noticias", fuente_cambiada: "Cambió una fuente de noticias",
   fuente_encendida: "Encendió una fuente de noticias", fuente_apagada: "Apagó una fuente de noticias",
   grupo_imagen_quitada: "Quitó la imagen de un grupo",
+  temporada_anunciada: "Anunció una temporada para los grupos de Último en pie",
 };
 export const ERROR: Record<string, string> = {
   falta_motivo: "Escribe el motivo: al menos 10 caracteres.", dias_invalidos: "El veto va de 1 a 90 días.", ya_atendido: "Ese caso ya estaba atendido.", sin_veto: "Ese veto ya estaba levantado.",
@@ -26,6 +27,8 @@ export const ERROR: Record<string, string> = {
   estatus_invalido: "Ese estatus no existe.", no_fijado: "No estaba fijado.", misma_jornada: "Ya está en esa jornada.", otra_temporada: "Solo se mueve dentro de su temporada.",
   ya_empezo: "Ese partido ya empezó o terminó: su hora no se cambia.", hora_invalida: "Esa fecha y hora no se entienden o ya pasaron.", no_fijada: "La hora no estaba fijada.",
   ingesta_fallo: "La ingesta corrió con errores: revisa la liga en Salud.",
+  liga_sin_ultimo_en_pie: "Esa liga no tiene Último en pie.", fecha_invalida: "La fecha va de mañana a 400 días.",
+  temporada_con_calendario: "Esa temporada ya tiene calendario: la lleva la ingesta.",
   monto_invalido: "El monto va de 1 a 1,000 Chispas por asiento (en un reto, de 0 a 1,000).", saldo_insuficiente: "Ese descuento dejaría el saldo por debajo de cero.",
   sin_cambio: "No había nada que cambiar.", sin_precio: "Las piezas de logro no tienen precio: se ganan.", precio_invalido: "El precio va de 1 a 5,000.",
   vida_sin_coin: "La vida extra solo se vende con Coin, y Coin todavía no se vende.", articulo_no_encontrado: "Esa pieza no existe.", ya_la_tiene: "Esa cuenta ya tiene la pieza.",
