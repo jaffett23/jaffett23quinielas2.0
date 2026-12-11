@@ -8,6 +8,7 @@ import { t } from "@/textos";
 import { Corazones } from "@/ui/Corazones";
 import { Vidrio } from "@/ui/Vidrio";
 import { CaraGrupo } from "./Cara";
+import { PastillasUep } from "./CrearUep";
 import type { MiGrupo } from "./datos";
 
 export function Marca({ texto, tono }: { texto: string; tono?: "toca" | "uep" }) {
@@ -33,6 +34,7 @@ export function FilaGrupo({ g, alAbrir, alFavorito }: { g: MiGrupo; alAbrir: () 
             {uep && g.vidas != null ? <Corazones vidas={g.vidas} tamano={12} /> : null}
             {toca ? <Marca texto={toca} tono="toca" /> : null}
             {uep ? <Marca texto={t.home.ultimoEnPie} tono="uep" /> : null}
+            {uep ? <PastillasUep eleccion={g.uep_eleccion} dificultad={g.uep_dificultad} temporada={g.temporada} enEspera={g.en_espera} /> : null}
             {g.publico ? <Marca texto={t.grupos.publico} /> : null}
           </View>
         </View>

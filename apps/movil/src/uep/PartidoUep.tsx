@@ -11,6 +11,7 @@
 import { fichaDeVisita, type EstadoReto } from "@jaffett23/reglas";
 import * as Haptics from "expo-haptics";
 import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import Svg, { Path, Rect } from "react-native-svg";
 import { EnVivo } from "@/liga/EnVivo";
 import { textoDia, textoHora } from "@/liga/fechas";
 import { color, fuente } from "@/tema";
@@ -28,6 +29,8 @@ type Props = {
   reto?: { monedas: number; estado: EstadoReto } | null;
   /** Tu elección de la jornada es un local: el reto ya no se puede cumplir con ella. */
   eligioLocal?: boolean;
+  /** Difícil (057): el favorito disponible vetado esta jornada por repetir. Candado y no se toca. */
+  vetado?: number | null;
 };
 
 function Forma({ forma }: { forma: string }) {
@@ -38,7 +41,7 @@ function Forma({ forma }: { forma: string }) {
   );
 }
 
-export function PartidoUep({ p, deporte, elegido, usados, bloqueado, alElegir, reto = null, eligioLocal = false }: Props) {
+export function PartidoUep({ p, deporte, elegido, usados, bloqueado, alElegir, reto = null, eligioLocal = false, vetado = null }: Props) {
   const ahora = useAhora();
   const abierto = p.estatus === "programado" && new Date(p.inicia_en).getTime() > ahora;
   const futbol = deporte === "futbol";
@@ -46,7 +49,8 @@ export function PartidoUep({ p, deporte, elegido, usados, bloqueado, alElegir, r
   const mitad = (eq: EquipoUep, local: boolean) => {
     const mio = elegido === eq.id;
     const usado = usados.get(eq.id);
-    const libre = abierto && !bloqueado && !usado;
+    const esVeto = vetado === eq.id;
+    const libre = abierto && !bloqueado && !usado && !esVeto;
     const lugar = local ? t.uep.local : t.uep.visita;
     const dato = futbol ? (eq.puesto ? `${eq.puesto}.º` : "") : `${eq.g}-${eq.p}${eq.e ? `-${eq.e}` : ""}`;
     const ficha = fichaDeVisita({ estado: reto?.estado ?? null, esVisitante: !local, esMio: mio, libre, eligioLocal });
@@ -54,12 +58,18 @@ export function PartidoUep({ p, deporte, elegido, usados, bloqueado, alElegir, r
       <Pressable
         onPress={() => { if (!libre || mio) return; if (Platform.OS !== "web") void Haptics.selectionAsync(); alElegir(p.partido_id, eq.id); }}
         disabled={!libre && !mio}
-        style={[e.mitad, ficha === "mas" && !mio && e.conReto, mio && e.mia, !libre && !mio && e.apagada]}
+        style={[e.mitad, ficha === "mas" && !mio && e.conReto, mio && e.mia, esVeto && !mio ? e.vetada : !libre && !mio && e.apagada]}
         accessibilityRole="button"
         accessibilityState={{ selected: mio, disabled: !libre && !mio }}
-        accessibilityLabel={`${eq.nombre}, ${lugar}${usado ? `, ${t.uep.usadoEn} ${usado}` : ""}${ficha && reto ? `, ${t.pronos.reto.de_visita.titulo} ${reto.monedas} ${t.pronos.chispas}` : ""}`}
+        accessibilityLabel={`${eq.nombre}, ${lugar}${usado ? `, ${t.uep.usadoEn} ${usado}` : ""}${esVeto ? `, ${t.gruposUep.vetado}` : ""}${ficha && reto ? `, ${t.pronos.reto.de_visita.titulo} ${reto.monedas} ${t.pronos.chispas}` : ""}`}
         testID={`uep-equipo-${eq.id}`}
       >
+        {esVeto && !mio ? (
+          <View style={e.marcaVeto} testID={`uep-vetado-${eq.id}`}>
+            <Svg width={9} height={9} viewBox="0 0 24 24"><Rect x={4} y={10} width={16} height={11} rx={3} fill="#fff" /><Path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" strokeWidth={2.4} /></Svg>
+            <Text style={e.marcaVetoTexto}>{t.gruposUep.vetado}</Text>
+          </View>
+        ) : null}
         {ficha && reto ? (
           <View style={[e.ficha, ficha === "cobrado" && e.fichaCobrada]} testID={`uep-reto-${eq.id}`}>
             {ficha === "cobrado" ? <Chispa tono="#fff" tamano={9} /> : <Text style={e.fichaTexto}>+</Text>}
@@ -69,6 +79,7 @@ export function PartidoUep({ p, deporte, elegido, usados, bloqueado, alElegir, r
         <Prenda deporte={deporte} c1={eq.c1} c2={eq.c2} patron={eq.patron} tamano={30} />
         <Text style={e.nombre} numberOfLines={1}>{eq.nombre}</Text>
         {mio ? <Text style={[e.detalle, e.detalleMio]} numberOfLines={1}>{t.uep.tuEquipo}</Text>
+          : esVeto ? <Text style={e.detalle} numberOfLines={1}>{t.gruposUep.favoritoDisponible}</Text>
           : usado ? <Text style={e.detalle} numberOfLines={1}>{t.uep.usadoEn} {usado}</Text>
           : <View style={e.dato}><Text style={e.detalle} numberOfLines={1}>{lugar}{dato ? ` · ${dato}` : ""}</Text>{eq.forma ? <Forma forma={eq.forma} /> : null}</View>}
       </Pressable>
@@ -104,6 +115,10 @@ const e = StyleSheet.create({
   fichaCobrada: { backgroundColor: color.verde, gap: 2 },
   fichaTexto: { fontFamily: fuente.titulo, fontSize: 10.5, color: color.limaTinta, fontVariant: ["tabular-nums"] },
   apagada: { opacity: 0.45 },
+  // El vetado de Difícil: rayado y con su candado, distinto de un partido que ya empezó.
+  vetada: { backgroundColor: "rgba(20,10,40,0.08)", borderStyle: "dashed", borderColor: "rgba(20,10,40,0.25)" },
+  marcaVeto: { position: "absolute", top: 5, left: 5, flexDirection: "row", alignItems: "center", gap: 3, height: 18, paddingHorizontal: 6, borderRadius: 9, backgroundColor: "#1B1530", zIndex: 1 },
+  marcaVetoTexto: { fontFamily: fuente.textoNegro, fontSize: 9.5, color: "#fff" },
   nombre: { fontFamily: fuente.titulo, fontSize: 14.5, color: color.tinta, letterSpacing: -0.2, maxWidth: "100%" },
   dato: { alignItems: "center", gap: 4 },
   detalle: { fontFamily: fuente.texto, fontSize: 11, color: color.tinta2, fontVariant: ["tabular-nums"] },

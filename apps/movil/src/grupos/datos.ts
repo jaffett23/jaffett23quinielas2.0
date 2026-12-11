@@ -6,12 +6,16 @@ import type { JornadaCorta } from "@/liga/datos";
 import type { FilaEnPie } from "@/uep/datos";
 
 export type Juego = "quiniela" | "ultimo_en_pie";
+/** Cómo juega un grupo de Último en pie (057): la elección del país o una propia; Difícil solo con propia. */
+export type EleccionUep = "general" | "propia";
+export type DificultadUep = "normal" | "dificil";
+type ReglasUep = { uep_eleccion: EleccionUep; uep_dificultad: DificultadUep; en_espera: boolean; temporada: string | null };
 export type MiGrupo = {
   id: string; nombre: string; liga_clave: string; liga: string; deporte: string; modalidad: Juego; publico: boolean; favorito: boolean; soy_admin: boolean;
   miembros: number; puesto: number | null; puntos: number | null; vidas: number | null; oficial: boolean; lider: string | null; pendientes: number;
   imagen: string | null; portada: string | null;
-};
-export type GrupoPublico = { id: string; nombre: string; liga: string; liga_clave: string; modalidad: Juego; miembros: number; imagen: string | null; portada: string | null };
+} & ReglasUep;
+export type GrupoPublico = { id: string; nombre: string; liga: string; liga_clave: string; modalidad: Juego; miembros: number; imagen: string | null; portada: string | null } & ReglasUep;
 export type VistaGrupo = { id: string; nombre: string; liga: string; liga_clave: string; modalidad: Juego; miembros: number; imagen: string | null; portada: string | null; admin: string; ya_soy: boolean; vetado: boolean; juego_la_liga: boolean };
 /** `protegido` e `inactivo` solo llegan a quien administra: son los candados para sacar a alguien. */
 export type Miembro = { usuario: string; es_ia: boolean; semilla: number | null; es_admin: boolean; soy_yo: boolean; protegido: boolean | null; inactivo: boolean | null };
@@ -23,6 +27,8 @@ export type Grupo = {
   id: string; nombre: string; liga: string; liga_clave: string; deporte: string; modalidad: Juego; publico: boolean; con_ia: boolean; imagen: string | null; portada: string | null;
   soy_miembro: boolean; soy_admin: boolean; favorito: boolean; codigo: string | null;
   arranca: { id: number; numero: number; nombre: string } | null; en_curso: number | null; jornadas: JornadaCorta[]; miembros: Miembro[]; movimientos: Movimiento[];
+  uep_eleccion: EleccionUep; uep_dificultad: DificultadUep; en_espera: boolean;
+  temporada: { id: number; nombre: string; inicia: string | null; edicion: number | null; ediciones: number } | null;
 };
 export type FilaTablaGrupo = { usuario: string; es_ia: boolean; semilla: number | null; soy_yo: boolean; total: number; exactos: number; por_jornada: Record<string, [number, number]> };
 export type TablaGrupo = { jornadas: { id: number; numero: number; nombre: string; terminada: boolean }[]; filas: FilaTablaGrupo[] };
@@ -34,13 +40,18 @@ export type PartidoGrupo = {
   empezo: boolean; llenaron: number; marcadores: MarcadorMiembro[] | null;
 };
 export type JornadaGrupo = { miembros: number; partidos: PartidoGrupo[] };
-export type UepGrupo = { jornada_id: number; filas: FilaEnPie[] };
+export type UepGrupo = { jornada_id: number; filas: FilaEnPie[]; eleccion?: EleccionUep; dificultad?: DificultadUep; en_espera?: boolean; oculta?: boolean };
 /** El pozo de una jornada (040). `estado` ya viene con «cerrado» si el primer partido empezó. */
 export type EnPozoGrupo = { usuario: string; semilla: number | null; soy_yo: boolean; puntos: number };
 export type Pozo = { id: number; cuota: number; estado: "abierto" | "cerrado" | "repartido" | "cancelado"; motivo: "admin" | "pocos" | "grupo" | null; soy_admin: boolean; estoy: boolean; dentro: EnPozoGrupo[]; premios: Record<string, number> };
 export type GrupoPozo = { activo: boolean; empezo: boolean; cierra: string | null; soy_miembro: boolean; puedo_armar: boolean; saldo: number; pozo: Pozo | null };
 export type LigaParaGrupo = { clave: string; nombre: string; modalidades: Juego[] };
 export type Arranque = { id: number; numero: number; nombre: string; empieza: string };
+/** Una edición que se ofrece al crear (057, `temporadas_para_grupo`): la en curso y la siguiente. */
+export type TemporadaParaGrupo = {
+  tipo: "en_curso" | "siguiente"; temporada_id: number; nombre: string; edicion: number; ediciones: number;
+  primera: number | null; ultima: number | null; empieza: string | null; calendario: boolean; arranques: Arranque[];
+};
 
 async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
   const { data, error } = await supabase.rpc(fn, args);
@@ -74,6 +85,9 @@ export function useLigasParaGrupo() {
 export const useArranques = (liga: string | null, activa: boolean) =>
   useQuery({ queryKey: ["grupos", "arranques", liga], enabled: activa && !!liga, queryFn: async () => (await rpc<Arranque[] | null>("jornadas_para_arrancar", { p_liga: liga })) ?? [] });
 
+export const useTemporadasParaGrupo = (liga: string | null, activa: boolean) =>
+  useQuery({ queryKey: ["grupos", "temporadas", liga], enabled: activa && !!liga, queryFn: async () => (await rpc<TemporadaParaGrupo[] | null>("temporadas_para_grupo", { p_liga: liga })) ?? [] });
+
 export const buscarPorCodigo = (codigo: string) => rpc<VistaGrupo | null>("grupo_por_codigo", { p_codigo: codigo });
 
 /** Cada escritura refresca la pestaña, el grupo y Home (entrar a un grupo agrega su liga). */
@@ -89,8 +103,16 @@ function useEscritura<V, R>(hacer: (v: V) => Promise<R>) {
     },
   });
 }
-export const useCrearGrupo = () => useEscritura((v: { nombre: string; liga: string; juego: Juego; publico: boolean; arranca: number | null }) =>
-  rpc<{ id: string; codigo: string }>("crear_grupo", { p_nombre: v.nombre, p_liga: v.liga, p_modalidad: v.juego, p_publico: v.publico, p_arranca: v.arranca }));
+export type NuevoGrupo = {
+  nombre: string; liga: string; juego: Juego; publico: boolean; arranca: number | null;
+  /** Solo Último en pie: la edición siguiente (sin `arranca`), la elección y la dificultad. */
+  temporada?: number | null; edicion?: number | null; eleccion?: EleccionUep; dificultad?: DificultadUep;
+};
+export const useCrearGrupo = () => useEscritura((v: NuevoGrupo) =>
+  rpc<{ id: string; codigo: string }>("crear_grupo", {
+    p_nombre: v.nombre, p_liga: v.liga, p_modalidad: v.juego, p_publico: v.publico, p_arranca: v.arranca,
+    p_temporada: v.temporada ?? null, p_edicion: v.edicion ?? null, p_eleccion: v.eleccion ?? "general", p_dificultad: v.dificultad ?? "normal",
+  }));
 export const useUnirse = () => useEscritura((v: { codigo?: string; grupo?: string }) => rpc<string>("unirse_a_grupo", { p_codigo: v.codigo ?? null, p_grupo: v.grupo ?? null }));
 export const useSalir = () => useEscritura((grupo: string) => rpc<null>("salir_de_grupo", { p_grupo: grupo }));
 export const useEditarGrupo = () => useEscritura((v: { grupo: string; nombre?: string; publico?: boolean; conIa?: boolean }) =>

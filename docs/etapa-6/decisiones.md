@@ -915,6 +915,38 @@ Para probar con partidos reales antes del Clausura, y aprovechando que en la app
   - Probado en la copia local (001–057): la 058 entra limpia dos veces (el bloque queda una sola
     vez) y el ensayo da **6/6** (`supabase/ensayos/058-avisos-uep-grupos-ensayo.sql`).
 
+- **Paso 4 VALIDADO por Braulio el 11 de diciembre de 2026** (058 aplicada, ensayo 6/6; «Sí, empieza el paso 5»).
+- **Paso 5 · la app** (11 de diciembre de 2026, sin validar). Nada nativo: viaja por OTA.
+  - **Hoja de crear** (`grupos/Hojas.tsx`, `grupos/CrearUep.tsx`): con Último en pie son 4 pasos. Paso 1: liga,
+    juego y **temporada · C** (tarjetas con cuenta regresiva: «ya · en curso», días, semanas o meses; la pastilla
+    dice en curso, calendario listo o pendiente); si es la en curso, debajo los chips de arranque. Paso 2
+    **«¿Cómo se juega?» · B** (tarjetas con dibujo: General / Del grupo y Normal / Difícil; Difícil apagada con la
+    general). Pasos 3 y 4, nombre y código, como hoy. El paso 1 rueda dentro de la hoja.
+  - **Último en pie** (`app/(app)/uep/[clave].tsx`, `uep/Tableros.tsx`, `uep/datos-tableros.ts`): si tienes grupos
+    con elección propia en esa liga, arriba de los partidos salen los tableros («Tu país», que dice para qué grupos
+    generales vale, y uno por grupo propio con su dificultad y sus vidas). Tocar uno hace que los partidos elijan para
+    él («Eligiendo para…»). **«La de mi país»** copia la elección general si su partido no ha empezado y el equipo se
+    puede ahí. En Normal los usados se apagan con su «J3»; en **Difícil · Memoria** nada se marca (la base ni los
+    manda) y solo el **vetado** sale rayado con candado y «favorito disponible»; arriba, la tarjeta del castigo
+    («Repetiste a América en la J5 · −1 vida y Toluca vetado esta jornada»). «De visita» no sale en un tablero propio.
+    Desde un grupo propio, «Elegir mi equipo» abre ya en su tablero.
+  - **Grupo** (`app/(app)/grupo/[id].tsx`): pastillas de temporada, «Del grupo» y «Difícil»; en espera, la tarjeta
+    «Esperando el calendario» con la cuenta regresiva y las 5 vidas, y solo la lista de miembros. En Difícil, la
+    jornada pasada dice que sus elecciones no se ven.
+  - **Mis grupos y catálogo**: las mismas pastillas (y la temporada, en ámbar, mientras espera).
+  - **Panel** (`/panel/partidos`): «Anunciar una temporada» (liga, nombre exacto como lo publica el proveedor, fecha
+    aproximada y motivo) → `anunciar_temporada`. Para la Liga MX la ingesta nombra «Clausura 2027» (mapeo.ts).
+  - **Hallazgo y arreglo · 059** (`supabase/migrations/059_temporadas_para_grupo.sql`, **sin aplicar**): la 057
+    medía el arranque de una edición con el primer partido de cualquiera de sus jornadas; dos partidos adelantados de
+    la J23 de LaLiga (2 de diciembre) hicieron pasar la 2.ª vuelta por «en curso» y escondían la 1.ª (y su
+    siguiente). Además el `limit 4` de los arranques no limitaba. La 059 mide con la primera jornada, sin partidos
+    fuera de su ventana (033), y limita de verdad. Comprobado en solo lectura contra producción: LaLiga ofrece la
+    1.ª vuelta (J17–J19) y la 2.ª (17 de enero); NFL, Premier y Serie A sin cambio de fondo; la Liga MX, nada hasta
+    que se anuncie el Clausura.
+  - **Probado** en el navegador a 390 px con respuestas simuladas (sin cuentas reales): la hoja con Premier (en curso
+    y siguiente) y con un Clausura anunciado, el paso 2 en Difícil, los tres tableros (país, Difícil con castigo y
+    vetado, Normal con usado) y el grupo en espera. **Sin probar**: escribir de verdad (crear y elegir) contra la
+    base; eso queda para el iPhone con la OTA.
 
 ### Fantasy · los puntos de un jugador en vivo · artefacto 56 (11 de diciembre de 2026, elegido A dentro de B)
 

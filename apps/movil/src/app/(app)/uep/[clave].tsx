@@ -17,6 +17,8 @@ import { t } from "@/textos";
 import { useElegir, useEnPie, useRetoUep, useUep } from "@/uep/datos";
 import { EnPie, Historial } from "@/uep/EnPie";
 import { PartidoUep } from "@/uep/PartidoUep";
+import { Castigo, equipoPorId, Tableros } from "@/uep/Tableros";
+import { type TableroGrupo, useElegirEnGrupo, useTableros } from "@/uep/datos-tableros";
 import { detalleFuera, Situacion } from "@/uep/Situacion";
 import { HojaCorazon, Hueco, TarjetaVolver } from "@/coin/Corazon";
 import { useCorazon } from "@/coin/datos";
@@ -30,19 +32,20 @@ import { useJalar } from "@/ui/recarga";
 type Pestana = "elegir" | "pie" | "historial";
 
 const ERRORES: Record<string, string> = {
+  equipo_vetado: t.gruposUep.errVetado, grupo_en_espera: t.gruposUep.errEspera, jornada_fuera_del_grupo: t.gruposUep.errFuera,
   cerrado: t.uep.errCerrado, equipo_repetido: t.uep.errRepetido, eleccion_ya_cerrada: t.uep.errYaJuega, eliminado: t.uep.errFuera, uep_cerrado: t.home.uepPronto,
 };
 
 export default function UltimoEnPie() {
-  const { clave } = useLocalSearchParams<{ clave: string }>();
+  const { clave, tablero } = useLocalSearchParams<{ clave: string; tablero?: string }>();
   // Cerrado para todos (funciones_activas, 036): un enlace o un aviso viejo no abre la pantalla.
   const { activa, cargando } = useFuncion("ultimo_en_pie");
   if (cargando) return null;
   if (!activa) return <Redirect href="/" />;
-  return <Ambito liga={clave}><Pantalla key={clave} clave={clave} /></Ambito>;
+  return <Ambito liga={clave}><Pantalla key={clave} clave={clave} inicial={tablero ?? "pais"} /></Ambito>;
 }
 
-function Pantalla({ clave }: { clave: string }) {
+function Pantalla({ clave, inicial }: { clave: string; inicial: string }) {
   const router = useRouter();
   const margen = useSafeAreaInsets();
   const ahora = useAhora();
@@ -59,31 +62,54 @@ function Pantalla({ clave }: { clave: string }) {
   const corazon = useCorazon(clave, coinActiva && !!d?.jornada);
   const [hojaCorazon, setHojaCorazon] = useState(false);
   const ofrece = coinActiva && !!d?.jornada && !!corazon.data?.puede;
+  // Los tableros (057): tu país y un tablero por cada grupo con elección propia de esta liga.
+  const { tableros, generales, recargar: recargarTableros } = useTableros(clave);
+  const elegirEnGrupo = useElegirEnGrupo(clave);
+  const [activo, setActivo] = useState(inicial);
+  const tg = tableros.find((x) => x.grupo.id === activo) ?? null;
+  const tb = tg?.tablero ?? null;
+  const enGrupo = !!tg;
+  const [copiando, setCopiando] = useState<string | null>(null);
 
   // Con la fase regular terminada no hay nada que elegir: se abre en «En pie».
   const vista: Pestana = !d?.jornada && pestana === "elegir" ? "pie" : pestana;
-  const usados = useMemo(() => new Map((d?.usados ?? []).map((u) => [u.equipo_id, u.nombre])), [d?.usados]);
+  // En un tablero propio Normal, sus usados («J3»); en Difícil la base no los manda (Memoria).
+  const usados = useMemo(() => enGrupo
+    ? new Map((tb?.usados ?? []).map((u) => [u.equipo_id, `${t.uep.j}${u.jornada}`]))
+    : new Map((d?.usados ?? []).map((u) => [u.equipo_id, u.nombre])), [enGrupo, tb?.usados, d?.usados]);
   // Lo abierto primero, después lo que se juega y al final lo terminado.
   const partidos = useMemo(() => {
     const rango = (estatus: string, inicia: string) => (estatus === "programado" && new Date(inicia).getTime() > ahora ? 0 : estatus === "en_curso" ? 1 : 2);
     return (d?.partidos ?? []).slice().sort((a, b) => rango(a.estatus, a.inicia_en) - rango(b.estatus, b.inicia_en) || a.inicia_en.localeCompare(b.inicia_en));
   }, [d?.partidos, ahora]);
   // Con tu equipo ya en juego, la jornada queda decidida: no se puede cambiar.
-  const partidoMio = d?.eleccion ? d.partidos.find((p) => p.partido_id === d.eleccion!.partido_id) : undefined;
-  const fijo = !!d?.yo.fuera || (!!partidoMio && new Date(partidoMio.inicia_en).getTime() <= ahora);
-  const eligioLocal = !!partidoMio && partidoMio.local.id === d?.eleccion?.equipo_id;
+  const mismaJornada = !enGrupo || (!!tb && tb.jornada_id === d?.jornada?.id);
+  const eleccion = enGrupo ? (mismaJornada ? tb?.elegido ?? null : null) : d?.eleccion ?? null;
+  const partidoMio = eleccion ? d?.partidos.find((p) => p.partido_id === eleccion.partido_id) : undefined;
+  const fijo = (enGrupo ? !tb || tb.estado !== "jugando" || !mismaJornada : !!d?.yo.fuera) || (!!partidoMio && new Date(partidoMio.inicia_en).getTime() <= ahora);
+  const eligioLocal = !!partidoMio && partidoMio.local.id === eleccion?.equipo_id;
+  const vetado = enGrupo && mismaJornada ? tb?.vetado ?? null : null;
 
+  const alFallar = (err: unknown) => {
+    const clave = Object.keys(ERRORES).find((k) => String((err as { message?: string }).message ?? "").includes(k));
+    setAviso(clave ? ERRORES[clave]! : t.aviso.algoFallo);
+  };
   const alElegir = (partido: number, equipo: number) => {
     setAviso(null);
-    elegir.mutate({ partido, equipo }, {
-      onError: (err) => {
-        const clave = Object.keys(ERRORES).find((k) => String((err as { message?: string }).message ?? "").includes(k));
-        setAviso(clave ? ERRORES[clave]! : t.aviso.algoFallo);
-      },
-    });
+    if (tg) elegirEnGrupo.mutate({ grupo: tg.grupo.id, partido, equipo }, { onError: alFallar });
+    else elegir.mutate({ partido, equipo }, { onError: alFallar });
+  };
+  // «La de mi país»: tu elección general, si su partido no ha empezado y el equipo se puede ahí.
+  const paisAbierto = !!d?.eleccion && !!d.partidos.find((p) => p.partido_id === d.eleccion!.partido_id && p.estatus === "programado" && new Date(p.inicia_en).getTime() > ahora);
+  const copiable = (x: TableroGrupo) => paisAbierto && !!x.tablero && x.tablero.estado === "jugando" && x.tablero.jornada_id === d?.jornada?.id
+    && x.tablero.vetado !== d?.eleccion?.equipo_id && !(x.tablero.usados ?? []).some((u) => u.equipo_id === d?.eleccion?.equipo_id);
+  const alCopiar = (x: TableroGrupo) => {
+    if (!d?.eleccion) return;
+    setAviso(null); setCopiando(x.grupo.id);
+    elegirEnGrupo.mutate({ grupo: x.grupo.id, partido: d.eleccion.partido_id, equipo: d.eleccion.equipo_id }, { onError: alFallar, onSettled: () => setCopiando(null) });
   };
 
-  const jalar = useJalar(async () => { await Promise.all([uep.refetch(), reto.refetch(), vista === "pie" ? tabla.refetch() : null]); });
+  const jalar = useJalar(async () => { await Promise.all([uep.refetch(), reto.refetch(), recargarTableros(), vista === "pie" ? tabla.refetch() : null]); });
   if (uep.isPending) return <View style={e.pantalla}><Luces /><ActivityIndicator color={color.magenta} style={{ marginTop: margen.top + 80 }} /></View>;
   if (!d) return <View style={e.pantalla}><Luces /><Text style={[e.vacio, { marginTop: margen.top + 80 }]}>{uep.isError ? t.aviso.sinConexion : t.uep.sinUep}</Text></View>;
 
@@ -127,10 +153,21 @@ function Pantalla({ clave }: { clave: string }) {
           <Segmento<Pestana> opciones={d.jornada ? [["elegir", t.uep.elegir], ["pie", t.uep.pestanaEnPie], ["historial", t.uep.historial]] : [["pie", t.uep.pestanaEnPie], ["historial", t.uep.historial]]} valor={vista} alCambiar={setPestana} />
 
           {vista === "elegir" ? (
-            d.jornada ? partidos.map((p) => (
-              <PartidoUep key={p.partido_id} p={p} deporte={d.deporte} elegido={d.eleccion?.equipo_id ?? null} usados={usados} bloqueado={fijo} alElegir={alElegir}
-                reto={reto.data && reto.data.jornada.id === d.jornada?.id ? reto.data : null} eligioLocal={eligioLocal} />
-            )) : <Text style={e.vacio}>{t.uep.sinJornada}</Text>
+            d.jornada ? (
+              <>
+                {tableros.length > 0 ? (
+                  <Tableros partidos={d.partidos} deporte={d.deporte} generales={generales} tableros={tableros} jornadaId={d.jornada.id}
+                    pais={{ vidas: d.yo.vidas, compradas: d.yo.compradas, elegido: d.eleccion, jugando: !d.yo.fuera }}
+                    activo={tg ? tg.grupo.id : "pais"} alActivar={(id) => { setAviso(null); setActivo(id); }} copiable={copiable} alCopiar={alCopiar} copiando={copiando} />
+                ) : null}
+                {tableros.length > 0 ? <Text style={e.eligiendo} numberOfLines={1}>{t.gruposUep.eligiendoPara} {tg ? tg.grupo.nombre : t.gruposUep.tuPais}</Text> : null}
+                {tb?.castigo && mismaJornada ? <Castigo repitio={equipoPorId(d.partidos, tb.castigo.repitio)} jornada={tb.castigo.jornada} vetado={equipoPorId(d.partidos, tb.castigo.vetado)} /> : null}
+                {partidos.map((p) => (
+                  <PartidoUep key={p.partido_id} p={p} deporte={d.deporte} elegido={eleccion?.equipo_id ?? null} usados={usados} bloqueado={fijo} alElegir={alElegir}
+                    reto={!enGrupo && reto.data && reto.data.jornada.id === d.jornada?.id ? reto.data : null} eligioLocal={eligioLocal} vetado={vetado} />
+                ))}
+              </>
+            ) : <Text style={e.vacio}>{t.uep.sinJornada}</Text>
           ) : vista === "pie" ? (
             <EnPie filas={tabla.data} cargando={tabla.isPending} deporte={d.deporte} />
           ) : (
@@ -160,5 +197,6 @@ const e = StyleSheet.create({
   espectadorTitulo: { fontFamily: fuente.textoNegro, fontSize: 12.5, color: "#0F5FAE" },
   espectadorTexto: { fontFamily: fuente.texto, fontSize: 12.5, color: color.tinta2 },
   aviso: { fontFamily: fuente.textoFuerte, fontSize: 12.5, color: color.rojoTinta, textAlign: "center" },
+  eligiendo: { fontFamily: fuente.textoNegro, fontSize: 12, color: color.tinta, paddingHorizontal: 6, paddingTop: 2 },
   vacio: { fontFamily: fuente.texto, fontSize: 13, color: color.tinta2, textAlign: "center", marginTop: 24 },
 });

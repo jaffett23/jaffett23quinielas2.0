@@ -42,6 +42,9 @@ export const moverPartido = async (f: FormData) => hacer(f, "admin_mover_partido
 export const soltarJornada = async (f: FormData) => hacer(f, "admin_soltar_jornada", { p_partido: Number(texto(f, "partido")), p_motivo: texto(f, "motivo") }, "Jornada soltada: la ingesta vuelve a decidirla.");
 /** La hora llega como la de la Ciudad de México y viaja en UTC; si no se entiende, Postgres contesta hora_invalida. */
 export const corregirHora = async (f: FormData) => hacer(f, "admin_corregir_hora", { p_partido: Number(texto(f, "partido")), p_hora: deCampo(texto(f, "hora")), p_motivo: texto(f, "motivo") }, "Hora corregida y fijada: la ingesta no la pisa hasta que la sueltes.");
+/** Una temporada que todavía no tiene calendario (057): los grupos de Último en pie ya se pueden crear para ella. */
+export const anunciarTemporada = async (f: FormData) => hacer(f, "anunciar_temporada", { p_liga: texto(f, "liga"), p_nombre: texto(f, "nombre"), p_inicia: texto(f, "inicia") || null, p_motivo: texto(f, "motivo") },
+  "Temporada anunciada: ya se pueden crear grupos de Último en pie para ella. La ingesta la llena cuando el proveedor publique el calendario, si el nombre es el mismo.");
 export const soltarHora = async (f: FormData) => hacer(f, "admin_soltar_hora", { p_partido: Number(texto(f, "partido")), p_motivo: texto(f, "motivo") }, "Hora soltada: vuelve a mandar el proveedor.");
 
 /**
