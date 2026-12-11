@@ -978,6 +978,25 @@ dentro de la ficha flotante de B, pegada al jugador con un pico que le apunta.
   Falta verlo en el iPhone con la J16 real de LaLiga.
 
 
+### Fantasy · las reglas oficiales · artefacto 57 (11 de diciembre de 2026, elegida B)
+
+Pedido por Braulio (~16:51 de CDMX), al validar la ficha de puntos del artefacto 56 («Probada»): «actualizar e
+incorporar las reglas del Fantasy a reglas». `docs/etapa-6/57-fantasy-reglas.html`
+(https://claude.ai/artifact/1nzEMKJp9Jh2TjAdguXQeu): el texto propuesto de «12. Fantasy», sacado de §5 y cotejado
+con la 055 y `packages/reglas/src/fantasy.ts`, y tres formas de enseñarlo: **A** una sección más en Reglas oficiales
+(recomendada), **B** reglas por juego con selector y un «?» en Fantasy, **C** guía visual «Cómo se juega» dentro de
+Fantasy más el texto de A. Propuesto como cambio **menor** (2026-12-v3, sin reaceptar); los cambios con Coin,
+Pronos en Fantasy y los grupos de Fantasy quedan fuera del texto hasta que se enciendan.
+
+**Elegida B · Reglas por juego** por Braulio el 11 de diciembre de 2026 (~16:57 de CDMX). Construido en la rama
+`claude/project-thread-f90l4u` (sin pasar a `main` hasta que valide el texto, porque `main` publica jaffett23.com/reglas):
+`packages/legal` lleva `juegos` y `juego` por sección (`seccionesDe`: las del juego y luego las de todos), las reglas
+se numeran por juego (Quiniela 1–12, Último en pie 1, Fantasy 1–7; «Retos y Chispas» y «Si estas reglas cambian» van
+en todos), Fantasy en es y en, términos §1 y §3 mencionan Fantasy, versión 2026-12-v3 (menor, sin reaceptar). App:
+selector con `Segmento` y `?juego=` en `legal/[cual]`, tablas de cifras en fila (los puntos por posición) y un «?»
+magenta en la cabecera de Fantasy. Sitio: /reglas agrupado por juego con índice (`#juego-fantasy`). Probado a 390 px en
+la app (Fantasy, puntos, retos, cambio a Último en pie); el «?» y el sitio, solo con tipos.
+
 ## 8. Vidas por grupo de Último en pie
 
 **Pedido el 11 de diciembre de 2026:** al crear o editar un grupo de Último en pie que no haya
@@ -997,21 +1016,3 @@ grupo. Base: migración 060 (`grupos.uep_vidas`, `crear_grupo` y `editar_grupo` 
 `uep_vidas_grupo` y `uep_vidas_en_grupo` desde N). Abierto: un grupo general que arranca a media
 edición ya hoy cuenta 5 desde su arranque aunque el país te haya quitado alguna (sin verificar en
 la app); se revisa al construir.
-### Fantasy · las reglas oficiales · artefacto 57 (11 de diciembre de 2026, elegida B)
-
-Pedido por Braulio (~16:51 de CDMX), al validar la ficha de puntos del artefacto 56 («Probada»): «actualizar e
-incorporar las reglas del Fantasy a reglas». `docs/etapa-6/57-fantasy-reglas.html`
-(https://claude.ai/artifact/1nzEMKJp9Jh2TjAdguXQeu): el texto propuesto de «12. Fantasy», sacado de §5 y cotejado
-con la 055 y `packages/reglas/src/fantasy.ts`, y tres formas de enseñarlo: **A** una sección más en Reglas oficiales
-(recomendada), **B** reglas por juego con selector y un «?» en Fantasy, **C** guía visual «Cómo se juega» dentro de
-Fantasy más el texto de A. Propuesto como cambio **menor** (2026-12-v3, sin reaceptar); los cambios con Coin,
-Pronos en Fantasy y los grupos de Fantasy quedan fuera del texto hasta que se enciendan.
-
-**Elegida B · Reglas por juego** por Braulio el 11 de diciembre de 2026 (~16:57 de CDMX). Construido en la rama
-`claude/project-thread-f90l4u` (sin pasar a `main` hasta que valide el texto, porque `main` publica jaffett23.com/reglas):
-`packages/legal` lleva `juegos` y `juego` por sección (`seccionesDe`: las del juego y luego las de todos), las reglas
-se numeran por juego (Quiniela 1–12, Último en pie 1, Fantasy 1–7; «Retos y Chispas» y «Si estas reglas cambian» van
-en todos), Fantasy en es y en, términos §1 y §3 mencionan Fantasy, versión 2026-12-v3 (menor, sin reaceptar). App:
-selector con `Segmento` y `?juego=` en `legal/[cual]`, tablas de cifras en fila (los puntos por posición) y un «?»
-magenta en la cabecera de Fantasy. Sitio: /reglas agrupado por juego con índice (`#juego-fantasy`). Probado a 390 px en
-la app (Fantasy, puntos, retos, cambio a Último en pie); el «?» y el sitio, solo con tipos.
