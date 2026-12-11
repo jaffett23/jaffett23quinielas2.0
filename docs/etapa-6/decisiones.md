@@ -896,3 +896,12 @@ Para probar con partidos reales antes del Clausura, y aprovechando que en la app
     si LaLiga tiene una jornada de arranque abierta).
   - Pendiente para el paso 4: avisos de los tableros propios (hoy el aviso de «elegir» solo mira
     la elección general) y la ingesta de la temporada anunciada (la reconoce por el nombre exacto).
+
+### Fantasy · los puntos de un jugador en vivo · artefacto 56 (11 de diciembre de 2026, sin elegir)
+
+Pedido por Braulio: en la cancha, tocar a un jugador que ya juega y que se despliegue por qué lleva sus puntos.
+`docs/etapa-6/56-fantasy-jugador.html` (https://claude.ai/artifact/UuksEVsCWkeusptbt2SWfz): **A** Recibo (hoja con
+un renglón por concepto, recomendada), **B** Ficha sobre la cancha (píldoras y barra), **C** Minuto a minuto (línea de
+tiempo con acumulado). A y B salen de `fantasy_cifras` (solo app); C pide guardar el id del jugador en los eventos.
+Lo que aún puede sumar (portería en cero, el 60') se pinta punteado y no cuenta.
+
