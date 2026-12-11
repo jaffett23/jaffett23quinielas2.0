@@ -12,7 +12,7 @@ const terminos: TextoLegal = {
   titulo: "Términos y condiciones",
   secciones: [
     { id: "que-es", titulo: "1. Qué es Jaffett23", bloques: [
-      { p: "Jaffett23 es una plataforma de quinielas deportivas. Predices el marcador exacto de los partidos de las ligas disponibles —hoy la NFL, la Liga MX, LaLiga, la Premier League, la Serie A y la UEFA Champions League—, ganas puntos según lo que aciertes y compites contra tu país, tus amigos y los grupos en los que participes. También puedes jugar Último en pie: eliges un equipo por jornada y sobrevive quien no se queda sin vidas." },
+      { p: "Jaffett23 es una plataforma de quinielas deportivas. Predices el marcador exacto de los partidos de las ligas disponibles —hoy la NFL, la Liga MX, LaLiga, la Premier League, la Serie A y la UEFA Champions League—, ganas puntos según lo que aciertes y compites contra tu país, tus amigos y los grupos en los que participes. También puedes jugar Último en pie: eliges un equipo por jornada y sobrevive quien no se queda sin vidas. Y Fantasy: armas una plantilla de jugadores reales y sumas sus puntos." },
       { p: "**Sin costo de entrada, sin apuestas y sin premios.** No se paga por participar, no se apuesta dinero ni nada de valor, y no se reparte ningún premio. Jaffett23 es un juego de conocimiento deportivo y presunción entre amigos, y nada más que eso." },
       { p: "Puedes usarlo en la app de iPhone, en la de Android y en jaffett23.com. Hoy el servicio es gratuito. Si alguna vez existiera una función de pago, sería opcional, se anunciaría con antelación y nunca consistiría en cobrar por participar en una quiniela ni daría ventaja en las tablas." },
       { p: "Jaffett23 es un proyecto personal de Braulio Robles. No es una empresa de apuestas, no está afiliado a ninguna casa de apuestas y no enlaza a ninguna." },
@@ -26,7 +26,7 @@ const terminos: TextoLegal = {
       ] },
     ] },
     { id: "reglas", titulo: "3. Las reglas del juego", bloques: [
-      { p: "Las reglas completas de puntuación, de Último en pie y de los grupos están en las reglas oficiales, que forman parte de estos términos. Lo que importa aquí es cómo se aplican:" },
+      { p: "Las reglas completas de puntuación, de Último en pie, de Fantasy y de los grupos están en las reglas oficiales, que forman parte de estos términos. Lo que importa aquí es cómo se aplican:" },
       { lista: [
         "Cada partido cierra a la hora de su inicio, medida por el reloj de nuestro servidor y no por el de tu teléfono. Cerrado un partido, tu predicción ya no se puede cambiar: tampoco por soporte, por error propio ni por problemas de conexión.",
         "Las predicciones de los demás no se ven hasta que el partido cierra. Antes solo se sabe si alguien ya llenó, no qué puso.",
@@ -219,61 +219,48 @@ const privacidad: TextoLegal = {
 
 const reglas: TextoLegal = {
   titulo: "Reglas oficiales",
+  paraTodos: "Para todos los juegos",
+  juegos: [{ id: "quiniela", nombre: "Quiniela" }, { id: "ultimo-en-pie", nombre: "Último en pie" }, { id: "fantasy", nombre: "Fantasy" }],
   secciones: [
-    { id: "como", titulo: "1. Cómo se juega", bloques: [
+    { id: "como", juego: "quiniela", titulo: "1. Cómo se juega", bloques: [
       { p: "Eliges las ligas que juegas: NFL y Liga MX vienen puestas y puedes sumar LaLiga, Premier League, Serie A y Champions League. En cada partido escribes el marcador que crees que tendrá. Quitar una liga no borra nada: tus puntos y predicciones siguen ahí y sigues contando en su tabla." },
       { p: "Nadie paga por jugar y nadie gana nada con valor económico. Lo que se gana es el lugar en las tablas y los reconocimientos." },
     ] },
-    { id: "puntos", titulo: "2. Cómo se ganan los puntos", bloques: [
+    { id: "puntos", juego: "quiniela", titulo: "2. Cómo se ganan los puntos", bloques: [
       { p: "Cada partido reparte hasta **3 puntos**:" },
       { tabla: { encabezados: ["Aciertas", "Puntos"], filas: [["Los goles (o puntos) del local", "1"], ["Los goles (o puntos) del visitante", "1"], ["Quién gana, o que empatan", "1"]] } },
       { p: "El marcador exacto vale 3 porque acierta las tres cosas; **no hay bono extra**. Los exactos se cuentan aparte y sirven para desempatar. Cuenta el marcador al final del tiempo reglamentario más la prórroga que juegue la liga; los penales solo deciden quién gana una eliminatoria y no cambian el marcador." },
     ] },
-    { id: "marcadores", titulo: "3. Qué marcadores se pueden escribir", bloques: [
+    { id: "marcadores", juego: "quiniela", titulo: "3. Qué marcadores se pueden escribir", bloques: [
       { p: "Fútbol: de 0 a 20 por equipo. NFL: de 0 a 100 por equipo. Un marcador fuera de ese rango no se guarda." },
     ] },
-    { id: "cierre", titulo: "4. Cuándo cierra cada partido", bloques: [
+    { id: "cierre", juego: "quiniela", titulo: "4. Cuándo cierra cada partido", bloques: [
       { p: "Cada partido cierra por separado, **a la hora de su inicio**, medida por el reloj de nuestro servidor y no por el de tu teléfono. Hasta entonces puedes cambiar tu marcador cuantas veces quieras; después ya no. Un partido sin predicción tuya no suma puntos." },
     ] },
-    { id: "jornadas", titulo: "5. Las jornadas", bloques: [
+    { id: "jornadas", juego: "quiniela", titulo: "5. Las jornadas", bloques: [
       { p: "Los partidos se agrupan en las jornadas que publica cada liga (en la NFL, las semanas). Si una liga adelanta o aplaza un partido a otra fecha, el partido **se queda en su jornada oficial** y ahí cuentan sus puntos; la app te avisa de él aparte, con su propio cierre. En la Liguilla de la Liga MX y en las eliminatorias, cada ronda es una jornada." },
     ] },
-    { id: "pretemporada", titulo: "6. La pretemporada no cuenta", bloques: [
+    { id: "pretemporada", juego: "quiniela", titulo: "6. La pretemporada no cuenta", bloques: [
       { p: "Los partidos de pretemporada de la NFL se pueden predecir, pero no suman a la tabla de la temporada." },
     ] },
-    { id: "correcciones", titulo: "7. Partidos cancelados y horarios o marcadores corregidos", bloques: [
+    { id: "correcciones", juego: "quiniela", titulo: "7. Partidos cancelados y horarios o marcadores corregidos", bloques: [
       { p: "Un partido cancelado no da puntos a nadie. Si un horario o un marcador se corrige después, los puntos se vuelven a calcular con el dato correcto, aunque ya los hayas visto. Los horarios se cotejan con una segunda fuente; si un partido cambia de hora, su cierre cambia con él." },
     ] },
-    { id: "tablas", titulo: "8. Las tablas", bloques: [
+    { id: "tablas", juego: "quiniela", titulo: "8. Las tablas", bloques: [
       { p: "Cada liga tiene su tabla de la temporada y la de cada jornada, en tres ámbitos: tu país, tus amigos y cada grupo en el que juegas. Pronos aparece en todas como un jugador más." },
     ] },
-    { id: "desempates", titulo: "9. Desempates", bloques: [
+    { id: "desempates", juego: "quiniela", titulo: "9. Desempates", bloques: [
       { p: "La misma regla para todas las tablas:" },
       { numerada: ["Más puntos.", "Más marcadores exactos.", "Más resultados acertados (quién gana o que empatan).", "Quien envió antes su primera predicción de la temporada."] },
       { p: "Quien empata en los cuatro comparte lugar, y el siguiente lugar se salta (1, 2, 2, 4)." },
     ] },
-    { id: "grupos", titulo: "10. Los grupos", bloques: [
+    { id: "grupos", juego: "quiniela", titulo: "10. Los grupos", bloques: [
       { p: "Un grupo juega una sola liga y un solo juego, que no se cambian después de crearlo, y admite hasta 100 miembros. Su tabla se calcula por temporada con las mismas reglas de puntos y desempates. Las predicciones de los demás miembros se ven cuando cierra cada partido; antes solo se ve quién ya llenó. Las reglas para sacar a alguien están en los términos." },
     ] },
-    { id: "ultimo-en-pie", titulo: "11. Último en pie", bloques: [
-      { lista: [
-        "Cada jornada eliges **un equipo**, que tiene que **ganar**. Si empata o pierde, pierdes una vida; si no eliges, también.",
-        "Empiezas con **cinco vidas** por edición. La vida se cobra cuando termina el partido de tu equipo.",
-        "No puedes repetir equipo en la misma edición. Si ya usaste todos los que se pueden elegir, se reinician.",
-        "Un partido aplazado anula tu elección: no cuesta vida y el equipo vuelve a estar disponible.",
-        "Cada temporada se juega en ediciones: dos en LaLiga, Premier League y Serie A (una por vuelta), y una en la NFL y en cada torneo de la Liga MX.",
-        "Orden de la tabla: más vidas; después, mayor diferencia de goles sumada de tus equipos elegidos. Entre eliminados, quien cayó más tarde va arriba. Si todos se quedan sin vidas, la tabla queda como terminó.",
-        "Si haces tu primera elección después de la primera jornada de la edición, juegas como **espectador**: eliges y tienes vidas, pero vas en una lista aparte y sin podio. En la edición siguiente entras normal.",
-        "En un grupo de Último en pie, tu elección de la jornada vale para todos tus grupos y para tu país; las vidas del grupo se cuentan desde que arrancó.",
-      ] },
-    ] },
-    { id: "pronos", titulo: "12. Pronos", bloques: [
+    { id: "pronos", juego: "quiniela", titulo: "11. Pronos", bloques: [
       { p: "Pronos es la cuenta de Jaffett23 que juega contra todos. Llena sus quinielas con un modelo estadístico, antes del cierre como cualquiera, y compite en las tablas con las mismas reglas, sin ventajas ni excepciones." },
     ] },
-    { id: "chispas", titulo: "13. Retos y Chispas", bloques: [
-      { p: "Los retos semanales y los logros pagan Chispas, la moneda del juego. Las Chispas sirven para la tienda de accesorios de tu Blobatar. No tienen valor económico, no se compran, no se transfieren —salvo por el reparto de un Pozo Social— y no se canjean por nada fuera del juego. Los montos de cada reto se publican en la app y pueden cambiar." },
-    ] },
-    { id: "pozo", titulo: "14. El Pozo Social", bloques: [
+    { id: "pozo", juego: "quiniela", titulo: "12. El Pozo Social", bloques: [
       { lista: [
         "Lo arma quien administra un grupo de quiniela, para una jornada que no haya empezado. Hay un pozo por grupo y jornada.",
         "La cuota va de 10 a 200 Chispas, de 10 en 10. Solo se paga con Chispas ganadas jugando.",
@@ -285,7 +272,78 @@ const reglas: TextoLegal = {
         "Si un marcador se corrige después del reparto, el reparto no se rehace.",
       ] },
     ] },
-    { id: "cambios", titulo: "15. Si estas reglas cambian", bloques: [
+    { id: "ultimo-en-pie", juego: "ultimo-en-pie", titulo: "1. Cómo se juega", bloques: [
+      { lista: [
+        "Cada jornada eliges **un equipo**, que tiene que **ganar**. Si empata o pierde, pierdes una vida; si no eliges, también.",
+        "Empiezas con **cinco vidas** por edición. La vida se cobra cuando termina el partido de tu equipo.",
+        "No puedes repetir equipo en la misma edición. Si ya usaste todos los que se pueden elegir, se reinician.",
+        "Un partido aplazado anula tu elección: no cuesta vida y el equipo vuelve a estar disponible.",
+        "Cada temporada se juega en ediciones: dos en LaLiga, Premier League y Serie A (una por vuelta), y una en la NFL y en cada torneo de la Liga MX.",
+        "Orden de la tabla: más vidas; después, mayor diferencia de goles sumada de tus equipos elegidos. Entre eliminados, quien cayó más tarde va arriba. Si todos se quedan sin vidas, la tabla queda como terminó.",
+        "Si haces tu primera elección después de la primera jornada de la edición, juegas como **espectador**: eliges y tienes vidas, pero vas en una lista aparte y sin podio. En la edición siguiente entras normal.",
+        "En un grupo de Último en pie, tu elección de la jornada vale para todos tus grupos y para tu país; las vidas del grupo se cuentan desde que arrancó.",
+      ] },
+    ] },
+    { id: "fantasy", juego: "fantasy", titulo: "1. Qué es", bloques: [
+      { p: "En Fantasy armas una plantilla con jugadores reales de una liga y sumas los puntos que ellos hacen en sus partidos. Se juega por **edición** (un torneo o una temporada, según la liga) y solo cuentan las jornadas regulares: la liguilla y las eliminatorias no. Nadie paga por jugar y nadie gana nada con valor económico." },
+    ] },
+    { id: "fantasy-plantilla", juego: "fantasy", titulo: "2. Tu plantilla", bloques: [
+      { lista: [
+        "Son **14 jugadores**: 11 titulares y 3 en la banca, en el orden en que entran.",
+        "Los titulares forman una alineación válida: 1 portero, de 3 a 5 defensas, de 2 a 5 medios y de 1 a 3 delanteros. En la plantilla caben como mucho 2 porteros y **3 jugadores del mismo equipo**.",
+        "Eliges **capitán** y **vicecapitán** entre tus titulares. El capitán suma **el doble**; si no juega, dobla el vicecapitán.",
+        "Si un titular termina la jornada sin minutos, entra el primero de tu banca que haya jugado y deje una alineación válida.",
+        "Tu plantilla pasa sola de una jornada a la siguiente.",
+      ] },
+    ] },
+    { id: "fantasy-presupuesto", juego: "fantasy", titulo: "3. Precios y presupuesto", bloques: [
+      { lista: [
+        "Cada jugador tiene un precio **fijo toda la edición**, de 5 a 23, calculado con sus puntos recientes: el mejor de cada posición vale 23.",
+        "Empiezas cada edición con **150** de presupuesto, y tu plantilla completa no puede costar más que eso.",
+        "Los retos de la jornada lo suben al cerrarse la jornada, hasta **200**. Lo ganado no se pierde en la edición; en la siguiente vuelves a empezar en 150.",
+      ] },
+    ] },
+    { id: "fantasy-cambios", juego: "fantasy", titulo: "4. Cambios y cierre", bloques: [
+      { lista: [
+        "Cada jugador **cierra a la hora de inicio de su partido**, medida por el reloj de nuestro servidor. Desde entonces no entra, no sale, no pasa entre titulares y banca, y no se le pone ni se le quita el gafete. Los que aún no juegan se siguen moviendo.",
+        "Tu primera plantilla de la edición se arma sin límite. Después tienes **2 cambios por jornada**, que no se acumulan. Un cambio es un jugador que entra a tu plantilla: mover a alguien entre titulares y banca, o cambiar el capitán, no cuenta.",
+        "Un partido pospuesto, o aplazado fuera de su jornada, cuenta como **sin minutos** en esa jornada. Una jornada cerrada no cambia con lo que pase después.",
+      ] },
+    ] },
+    { id: "fantasy-puntos", juego: "fantasy", titulo: "5. Cómo se ganan los puntos", bloques: [
+      { tabla: { encabezados: ["Acción", "POR", "DEF", "MED", "DEL"], filas: [
+        ["Jugar menos de 60'", "1", "1", "1", "1"],
+        ["Jugar 60' o más", "2", "2", "2", "2"],
+        ["Gol", "6", "6", "5", "4"],
+        ["Asistencia", "3", "3", "3", "3"],
+        ["Portería en cero (60' o más en la cancha sin recibir gol)", "4", "4", "1", "—"],
+        ["Cada 3 atajadas", "1", "—", "—", "—"],
+        ["Penal atajado", "5", "—", "—", "—"],
+        ["Cada 2 goles recibidos estando en la cancha", "−1", "−1", "—", "—"],
+        ["Penal fallado", "−2", "−2", "−2", "−2"],
+        ["Amarilla", "−1", "−1", "−1", "−1"],
+        ["Roja", "−3", "−3", "−3", "−3"],
+        ["Autogol", "−2", "−2", "−2", "−2"],
+      ] } },
+      { p: "Un jugador sin minutos no suma nada, tampoco lo negativo. En la cancha, al tocar a un jugador que ya jugó, ves de dónde sale cada punto." },
+    ] },
+    { id: "fantasy-retos", juego: "fantasy", titulo: "6. Los retos de la jornada", bloques: [
+      { p: "Suben tu presupuesto al cerrarse la jornada. Cuentan los once que sumaron, con quien entró de la banca; «Seis titulares» mira a los once que pusiste." },
+      { tabla: { encabezados: ["Reto", "Qué pide", "Presupuesto"], filas: [
+        ["Seis titulares", "Al menos 6 de tus 11 titulares fueron titulares en sus partidos.", "+3"],
+        ["Más de 25", "Más de 25 puntos en la jornada, con el doble del capitán.", "+6"],
+        ["Muro o goleada", "Tu portero con la portería en cero, o 3 goles o más entre tus once. Vale una vez.", "+3"],
+        ["Juego limpio", "Tus once jugaron y ninguno vio tarjeta.", "+3"],
+      ] } },
+      { p: "Como mucho, **+15 por jornada**." },
+    ] },
+    { id: "fantasy-tablas", juego: "fantasy", titulo: "7. Las tablas", bloques: [
+      { p: "Fantasy tiene tabla de la edición y de cada jornada, en tu país y con tus amigos. Con los mismos puntos se comparte el lugar, también en el podio (1, 1, 3): aquí no hay desempate. La plantilla de otra persona se ve conforme cierran sus jugadores, como las predicciones de la quiniela." },
+    ] },
+    { id: "chispas", titulo: "Retos y Chispas", bloques: [
+      { p: "Los retos semanales y los logros pagan Chispas, la moneda del juego. Las Chispas sirven para la tienda de accesorios de tu Blobatar. No tienen valor económico, no se compran, no se transfieren —salvo por el reparto de un Pozo Social— y no se canjean por nada fuera del juego. Los montos de cada reto se publican en la app y pueden cambiar." },
+    ] },
+    { id: "cambios", titulo: "Si estas reglas cambian", bloques: [
       { p: "Estas reglas llevan versión y fecha. Un cambio que afecte cómo se ganan los puntos se anuncia antes de que empiece a valer y nunca se aplica hacia atrás: lo ya jugado se queda como estaba." },
     ] },
   ],

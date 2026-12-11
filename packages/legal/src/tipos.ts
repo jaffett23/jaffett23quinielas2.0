@@ -9,9 +9,18 @@ export type Bloque =
   | { numerada: string[] }
   | { tabla: { encabezados: string[]; filas: string[][] } };
 
-export type Seccion = { id: string; titulo: string; bloques: Bloque[] };
+/** Un juego de las reglas oficiales (artefacto 57 · B, elegido el 11 dic 2026): la app y el sitio las separan por juego. */
+export type Juego = { id: string; nombre: string };
 
-export type TextoLegal = { titulo: string; entrada?: string; secciones: Seccion[] };
+/** `juego`: a qué juego pertenece; sin él, la sección vale para todos y va al final de cada uno. */
+export type Seccion = { id: string; titulo: string; juego?: string; bloques: Bloque[] };
+
+/** `paraTodos`: el título de las secciones sin juego, donde se ven todas juntas (el sitio). */
+export type TextoLegal = { titulo: string; entrada?: string; juegos?: Juego[]; paraTodos?: string; secciones: Seccion[] };
+
+/** Las secciones que se ven con un juego elegido: las suyas y, después, las de todos. */
+export const seccionesDe = (t: TextoLegal, juego: string | null): Seccion[] =>
+  juego == null || !t.juegos?.length ? t.secciones : [...t.secciones.filter((s) => s.juego === juego), ...t.secciones.filter((s) => !s.juego)];
 
 export type Cual = "terminos" | "privacidad" | "reglas";
 export type Idioma = "es" | "en";
