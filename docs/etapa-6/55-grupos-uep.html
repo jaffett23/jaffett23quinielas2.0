@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grupos de Último en pie · tres cambios</title>
+<meta name="claude:search" content="Propuesta de diseño para una app de quinielas: tres cambios a los grupos del juego de supervivencia Último en pie. Elegir liga y temporada al crear el grupo, jugar con la elección general o una propia del grupo, y un modo Difícil con castigo por repetir equipo. Teléfonos simulados con tres variantes por pieza, reglas antes y después, implicaciones por capa y decisiones pendientes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 55. Tres cambios a los grupos de Último en pie, pedidos por Braulio el 11 de
+   diciembre de 2026: (1) liga y temporada al crear, (2) elección general o propia del grupo,
+   (3) dificultad Normal o Difícil. Tres variantes por pieza, como manda CLAUDE.md. Los valores
+   salen de apps/movil/src/tema.ts. Solo tema claro, como la app. */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78; --magenta-velo: #FDEAF4;
+  --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --fondo: #FFFFFF; --azul: #1F86EA; --azul-tinta: #0F5FAE; --azul-velo: rgba(31,134,234,.10); --hielo: #5CB0FF;
+  --lima: #D8FF5E; --lima-tinta: #24330A;
+  --rojo: #E5484D; --rojo-tinta: #B42318; --rojo-velo: rgba(229,72,77,.10);
+  --verde: #18A058; --ambar: #F5A524; --ambar-tinta: #B87400; --ambar-velo: rgba(245,165,36,.16);
+  --linea: rgba(20,10,40,.10); --velo: rgba(20,10,40,.07);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vidrio: linear-gradient(140deg, rgba(255,255,255,.86), rgba(255,255,255,.56));
+  --vidrio-sombra: 0 10px 30px -14px rgba(40,20,70,.22), 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 .5px rgba(20,10,40,.07);
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--fondo); scroll-padding-top: 72px; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: var(--texto); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+code { font-size: .88em; background: var(--velo); padding: 1px 5px; border-radius: 6px; overflow-wrap: anywhere; }
+.pagina { max-width: 1240px; margin: 0 auto; padding-block: 40px 90px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--fondo); }
+
+/* ── Portada ─────────────────────────────────────────────────────────────── */
+.portada { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+@media (max-width: 900px) { .portada { grid-template-columns: minmax(0, 1fr); } }
+.etapa { font-size: 13px; color: var(--tinta-2); margin: 0 0 10px; font-weight: 600; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(32px, 5vw, 52px); line-height: 1.03; letter-spacing: -.03em; margin: 0 0 16px; text-wrap: balance; }
+.entrada { color: var(--tinta-2); max-width: 62ch; margin: 0 0 18px; }
+.cambios { display: grid; gap: 10px; margin: 0 0 22px; padding: 0; list-style: none; }
+.cambios a { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 14px; border-radius: 20px; background: var(--vidrio); box-shadow: var(--vidrio-sombra); text-decoration: none; color: var(--tinta); transition: transform .2s; }
+.cambios a:hover { transform: translateX(3px); }
+.cambios .num { width: 40px; height: 40px; border-radius: 14px; background: var(--magenta); color: #fff; font-family: var(--titulo); font-weight: 800; font-size: 20px; display: grid; place-items: center; }
+.cambios b { display: block; font-size: 15.5px; }
+.cambios span { font-size: 13.5px; color: var(--tinta-2); }
+.cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cifra { border-radius: 18px; padding: 12px 14px; background: var(--velo); }
+.cifra b { display: block; font-family: var(--titulo); font-weight: 800; font-size: 26px; letter-spacing: -.03em; line-height: 1.1; }
+.cifra span { font-size: 13px; color: var(--tinta-2); }
+.cifra.lima { background: var(--lima); color: var(--lima-tinta); } .cifra.lima span { color: var(--lima-tinta); }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 34px 0 0; padding: 0; list-style: none; }
+.indice a { display: inline-block; padding: 8px 14px; border-radius: 99px; background: var(--velo); color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 14px; }
+.indice a:hover { background: var(--magenta-velo); color: var(--magenta-tinta); }
+@media (min-width: 900px) { .indice { position: sticky; top: 0; z-index: 8; padding: 10px 0; background: color-mix(in srgb, var(--fondo) 90%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); } }
+
+/* ── Secciones ───────────────────────────────────────────────────────────── */
+.seccion { margin-top: 70px; padding-top: 30px; border-top: 1px solid var(--linea); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(26px, 3.6vw, 38px); letter-spacing: -.025em; line-height: 1.05; margin: 0 0 10px; text-wrap: balance; }
+.seccion h3 { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; margin: 40px 0 10px; }
+.seccion > p, .bajada { color: var(--tinta-2); max-width: 74ch; margin: 0 0 22px; }
+.cinta-sec { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13.5px; color: var(--magenta-tinta); background: var(--magenta-velo); padding: 5px 12px; border-radius: 99px; margin-bottom: 12px; }
+
+.conmutador { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--velo); max-width: 100%; overflow-x: auto; scrollbar-width: none; margin: 0 0 22px; }
+.conmutador::-webkit-scrollbar { display: none; }
+.conmutador button { border: 0; background: none; padding: 8px 16px; min-height: 40px; border-radius: 99px; font-size: 14px; font-weight: 600; color: var(--tinta-2); white-space: nowrap; transition: background .2s, color .2s; }
+.conmutador button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 1100px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+.var { display: flex; flex-direction: column; gap: 14px; }
+.var-cab { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 22px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 21px; letter-spacing: -.015em; margin: 0; }
+.recom { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); }
+.var-idea { margin: 0; color: var(--tinta-2); font-size: 14.5px; min-height: 9.6em; }
+@media (max-width: 1100px) { .var-idea { min-height: 0; } }
+.notas { margin: 0 auto; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 14px; color: var(--tinta-2); max-width: 350px; width: 100%; }
+.notas li { position: relative; padding-left: 22px; }
+.notas li::before { content: "+"; position: absolute; left: 2px; top: 0; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo); }
+
+/* ── El teléfono ─────────────────────────────────────────────────────────── */
+.tel { position: relative; width: 100%; max-width: 350px; height: 720px; margin: 0 auto; border-radius: 46px; background: #fff; border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30,10,40,.28); overflow: hidden; isolation: isolate; display: flex; flex-direction: column; font-size: 13px; line-height: 1.3; }
+.tel::before, .tel::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(50px); pointer-events: none; }
+.tel::before { width: 240px; height: 240px; left: -90px; top: -20px; background: rgba(239,48,147,.22); }
+.tel::after { width: 270px; height: 270px; right: -110px; top: 40px; background: rgba(92,176,255,.30); }
+.reloj { flex: none; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 6px 28px 0; font-weight: 700; font-size: 13px; }
+.reloj i { width: 22px; height: 11px; border-radius: 3px; border: 1.5px solid var(--tinta); position: relative; }
+.reloj i::after { content: ""; position: absolute; inset: 1.5px 5px 1.5px 1.5px; background: var(--tinta); border-radius: 1px; }
+.cuerpo { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 12px 100px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none; overscroll-behavior: contain; }
+.cuerpo::-webkit-scrollbar { display: none; }
+.cuerpo > * { flex: none; }
+.vidrio { background: var(--vidrio); box-shadow: var(--vidrio-sombra); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.barra { position: absolute; left: 10px; right: 10px; bottom: 12px; height: 62px; border-radius: 30px; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; z-index: 3; }
+.barra span { display: grid; justify-items: center; gap: 3px; font-size: 9.5px; font-weight: 600; color: var(--tinta-2); }
+.barra span b { width: 20px; height: 18px; border-radius: 6px; background: var(--velo); }
+.barra span.on { color: var(--azul); } .barra span.on b { background: color-mix(in srgb, var(--azul) 22%, white); }
+.barra .sello { width: 48px; height: 48px; border-radius: 50%; background: var(--magenta); color: #fff; font-family: var(--titulo); font-weight: 800; font-size: 21px; display: grid; place-items: center; margin: -24px auto 0; box-shadow: 0 8px 20px -6px rgba(239,48,147,.7); letter-spacing: -.04em; }
+
+/* La hoja de crear, abierta sobre Grupos */
+.fondo-grupos { padding: 0 16px; display: grid; gap: 8px; filter: saturate(.8); opacity: .55; }
+.fondo-grupos .t { font-family: var(--titulo); font-weight: 800; font-size: 26px; letter-spacing: -.03em; }
+.fondo-grupos .r { height: 64px; border-radius: 20px; background: var(--velo); }
+.hoja { position: absolute; left: 6px; right: 6px; bottom: 0; top: 74px; z-index: 6; border-radius: 30px 30px 0 0; background: #fff; box-shadow: 0 -12px 40px -8px rgba(20,10,40,.28); padding: 8px 16px 20px; display: flex; flex-direction: column; gap: 9px; overflow-y: auto; scrollbar-width: none; }
+.hoja::-webkit-scrollbar { display: none; }
+.hoja > * { flex: none; }
+.velo-tel { position: absolute; inset: 0; z-index: 5; background: rgba(12,11,18,.22); }
+.asa { width: 36px; height: 4px; border-radius: 2px; background: var(--linea); margin: 0 auto 4px; }
+.puntos-paso { display: flex; gap: 6px; justify-content: center; }
+.puntos-paso i { width: 24px; height: 4px; border-radius: 2px; background: var(--linea); }
+.puntos-paso i.on { background: var(--magenta); }
+.h-titulo { font-family: var(--titulo); font-weight: 800; font-size: 21px; letter-spacing: -.02em; margin: 4px 0 0; line-height: 1.1; }
+.etq { font-size: 11px; font-weight: 700; color: var(--tinta-2); margin-top: 4px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { border: 0; padding: 0 12px; height: 32px; display: inline-grid; place-items: center; border-radius: 99px; background: var(--velo); font-weight: 700; font-size: 11.5px; white-space: nowrap; color: var(--tinta); }
+.chip.on { background: var(--tinta); color: #fff; }
+.chip.apagado { opacity: .4; }
+.nota { font-size: 11px; color: var(--tinta-2); margin: 0; }
+.meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11px; color: var(--tinta-2); }
+.pild { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 99px; font-size: 10px; font-weight: 800; background: var(--velo); color: var(--tinta-2); }
+.pild.lista { background: rgba(24,160,88,.14); color: var(--verde); }
+.pild.pend { background: var(--ambar-velo); color: var(--ambar-tinta); }
+.pild.curso { background: var(--azul-velo); color: var(--azul-tinta); }
+.pild.dificil { background: #1B1530; color: #fff; }
+.pild.rojo { background: var(--rojo-velo); color: var(--rojo-tinta); }
+.boton { border: 0; height: 46px; border-radius: 14px; background: var(--magenta); color: #fff; font-weight: 700; font-size: 14px; display: grid; place-items: center; width: 100%; box-shadow: 0 8px 18px -8px rgba(239,48,147,.7); }
+.boton.claro { background: var(--velo); color: var(--tinta); box-shadow: none; }
+.boton.rojo { background: var(--rojo); box-shadow: 0 8px 18px -8px rgba(229,72,77,.7); }
+.dosb { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+.contexto { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* Selector de temporada · A, B, C */
+.tl { position: relative; padding-top: 18px; }
+.tl .meses { display: grid; grid-template-columns: repeat(13, 1fr); font-size: 8.5px; font-weight: 700; color: var(--tinta-3); text-align: center; }
+.tl .pista { position: relative; height: 92px; border-radius: 14px; background: var(--velo); margin-top: 4px; }
+.tl .bloque { position: absolute; height: 36px; border-radius: 10px; border: 0; padding: 0 6px; background: #fff; box-shadow: 0 2px 8px rgba(30,10,50,.1); font-size: 9.5px; font-weight: 800; text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tl .bloque.on { background: var(--magenta); color: #fff; }
+.tl .bloque.f1 { top: 8px; } .tl .bloque.f2 { top: 48px; }
+.tl .hoy { position: absolute; top: -2px; bottom: -4px; z-index: 1; width: 2px; background: var(--tinta); border-radius: 1px; }
+.tl .hoy::before { content: "hoy"; position: absolute; top: -14px; left: -7px; background: #fff; padding: 0 2px; border-radius: 4px; font-size: 9px; font-weight: 800; }
+.tarjetas-t { display: grid; gap: 8px; }
+.tarjeta-t { border: 1.5px solid transparent; text-align: left; border-radius: 18px; padding: 10px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; background: var(--velo); }
+.tarjeta-t.on { border-color: var(--magenta); background: var(--magenta-velo); }
+.tarjeta-t .n { font-family: var(--titulo); font-weight: 800; font-size: 16px; letter-spacing: -.02em; }
+.tarjeta-t .c { font-family: var(--titulo); font-weight: 800; font-size: 18px; text-align: right; line-height: 1; }
+.tarjeta-t .c small { display: block; font-family: var(--texto); font-size: 9.5px; font-weight: 700; color: var(--tinta-2); }
+.tarjeta-t .meta { grid-column: 1 / -1; }
+
+/* El grupo en espera */
+.cab-grupo { display: grid; gap: 4px; padding: 0 4px; }
+.cab-grupo .n { font-family: var(--titulo); font-weight: 800; font-size: 24px; letter-spacing: -.03em; line-height: 1.05; }
+.espera { border-radius: 24px; padding: 16px; display: grid; gap: 8px; justify-items: center; text-align: center; }
+.espera .grande { font-family: var(--titulo); font-weight: 800; font-size: 46px; letter-spacing: -.04em; line-height: 1; }
+.espera .grande small { font-size: 16px; letter-spacing: 0; }
+.espera .sub { font-size: 11.5px; color: var(--tinta-2); }
+.fila { display: flex; align-items: center; gap: 10px; padding: 9px 10px; }
+.fila + .fila { border-top: 1px solid var(--linea); }
+.fila .tx { flex: 1; min-width: 0; }
+.fila .tx b { display: block; font-size: 12.5px; }
+.fila .tx span { font-size: 10.5px; color: var(--tinta-2); }
+.lista { border-radius: 20px; padding: 2px 4px; }
+.blob { flex: none; width: 30px; height: 30px; border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%; }
+
+/* Paso «¿Cómo se juega?» · A, B, C */
+.segmento { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 99px; background: var(--velo); }
+.segmento button { border: 0; background: none; min-height: 34px; border-radius: 99px; font-weight: 700; font-size: 12px; color: var(--tinta-2); }
+.segmento button.on { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px rgba(30,10,50,.12); }
+.opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.opcion { border: 1.5px solid transparent; border-radius: 18px; padding: 10px 8px 9px; background: var(--velo); display: grid; justify-items: center; gap: 6px; text-align: center; }
+.opcion.on { border-color: var(--magenta); background: var(--magenta-velo); }
+.opcion.apagada { opacity: .38; }
+.opcion b { font-family: var(--titulo); font-weight: 800; font-size: 14px; letter-spacing: -.01em; }
+.opcion span { font-size: 10px; color: var(--tinta-2); line-height: 1.25; }
+.opcion svg { display: block; }
+.ajuste { border-radius: 18px; padding: 4px 12px; }
+.ajuste .r { display: flex; align-items: center; gap: 10px; padding: 10px 0; }
+.ajuste .r + .r { border-top: 1px solid var(--linea); }
+.ajuste .r .tx { flex: 1; }
+.ajuste .r .tx b { display: block; font-size: 13px; }
+.ajuste .r .tx span { font-size: 10.5px; color: var(--tinta-2); }
+.ajuste .r.apagada { opacity: .4; }
+.inter { flex: none; width: 46px; height: 28px; border-radius: 99px; border: 0; background: var(--linea); position: relative; transition: background .2s; padding: 0; }
+.inter::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); transition: transform .25s cubic-bezier(.2,.9,.25,1.2); }
+.inter.on { background: var(--magenta); } .inter.on::after { transform: translateX(18px); }
+.inter.dif.on { background: #1B1530; }
+
+/* Último en pie: cabeza, tableros y partidos */
+.cabeza { border-radius: 24px; padding: 12px 14px; display: grid; gap: 5px; }
+.cabeza .f { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.cabeza .liga { font-family: var(--titulo); font-weight: 800; font-size: 20px; letter-spacing: -.02em; line-height: 1.1; }
+.cabeza .sub { font-size: 11px; color: var(--tinta-2); }
+.corazones { display: flex; gap: 3px; flex: none; }
+.tablero { border-radius: 20px; padding: 10px 12px; display: grid; gap: 6px; }
+.tablero .f { display: flex; align-items: center; gap: 8px; }
+.tablero .n { font-weight: 800; font-size: 13px; flex: 1; min-width: 0; }
+.tablero .vale { font-size: 10.5px; color: var(--tinta-2); }
+.eleccion { display: flex; align-items: center; gap: 8px; border-radius: 14px; background: rgba(255,255,255,.75); padding: 7px 9px; }
+.eleccion b { font-family: var(--titulo); font-weight: 800; font-size: 13px; flex: 1; }
+.eleccion.falta { background: var(--magenta-velo); color: var(--magenta-tinta); }
+.mini-b { border: 0; height: 28px; padding: 0 10px; border-radius: 99px; font-size: 10.5px; font-weight: 800; background: var(--tinta); color: #fff; }
+.mini-b.claro { background: #fff; color: var(--tinta); box-shadow: 0 1px 4px rgba(30,10,50,.12); }
+.partido { border-radius: 22px; padding: 8px; display: grid; gap: 6px; }
+.partido .cab { display: flex; justify-content: space-between; padding: 2px 6px 0; font-size: 10.5px; color: var(--tinta-2); }
+.partido .cab b { color: var(--tinta); }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.mitad { position: relative; border: 1.5px solid transparent; display: grid; justify-items: center; gap: 3px; padding: 10px 6px 9px; border-radius: 16px; background: rgba(255,255,255,.75); }
+.mitad .n { font-family: var(--titulo); font-weight: 800; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.mitad .d { font-size: 10px; color: var(--tinta-2); }
+.mitad.mia { border-color: var(--magenta); background: var(--magenta-velo); }
+.mitad.mia .d { color: var(--magenta-tinta); font-weight: 800; }
+.mitad.apagada { opacity: .42; }
+.mitad.mia.repetida { border-color: var(--rojo); background: var(--rojo-velo); }
+.mitad.mia.repetida .d { color: var(--rojo-tinta); }
+.mitad.tentacion { border: 1.5px dashed color-mix(in srgb, var(--rojo) 55%, transparent); opacity: .62; }
+.mitad.vetada { background: repeating-linear-gradient(135deg, rgba(20,10,40,.05) 0 6px, rgba(20,10,40,.1) 6px 12px); }
+.mitad.vetada > svg, .mitad.vetada .n { opacity: .45; }
+.marca { position: absolute; top: 5px; right: 5px; height: 18px; padding: 0 6px; border-radius: 99px; font-size: 9.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 3px; background: var(--rojo-velo); color: var(--rojo-tinta); }
+.marca.oscura { background: #1B1530; color: #fff; }
+.forma { display: flex; gap: 3px; }
+.forma i { width: 5px; height: 5px; border-radius: 50%; }
+.castigo { border-radius: 18px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; background: #1B1530; color: #fff; }
+.castigo .tx { flex: 1; font-size: 11px; color: rgba(255,255,255,.75); }
+.castigo .tx b { display: block; color: #fff; font-size: 12.5px; }
+.castigo.claro { background: var(--rojo-velo); color: var(--rojo-tinta); }
+.castigo.claro .tx { color: var(--tinta-2); } .castigo.claro .tx b { color: var(--rojo-tinta); }
+.hojita { position: absolute; left: 8px; right: 8px; bottom: 0; z-index: 7; border-radius: 30px 30px 0 0; background: #fff; box-shadow: 0 -12px 40px -8px rgba(20,10,40,.28); padding: 8px 18px 26px; transform: translateY(105%); transition: transform .42s cubic-bezier(.2,.9,.25,1); display: grid; gap: 10px; }
+.hojita.abierta { transform: none; }
+.hojita h4 { margin: 0; font-family: var(--titulo); font-weight: 800; font-size: 20px; letter-spacing: -.02em; display: flex; align-items: center; gap: 8px; }
+.costo { display: grid; gap: 6px; }
+.costo div { display: flex; align-items: center; gap: 10px; border-radius: 14px; background: var(--velo); padding: 9px 10px; font-size: 12px; font-weight: 600; }
+.costo div i { flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; font-style: normal; font-family: var(--titulo); font-weight: 800; font-size: 13px; background: #fff; }
+.velo-h { position: absolute; inset: 0; z-index: 6; background: rgba(12,11,18,.2); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.velo-h.abierto { opacity: 1; pointer-events: auto; }
+
+/* Pares: teléfono + texto */
+.par { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 56px; }
+@media (max-width: 900px) { .par { grid-template-columns: minmax(0, 1fr); } }
+.par h3 { margin-top: 0; }
+.bloque-t { display: grid; gap: 18px; }
+.caja { border-radius: 22px; padding: 18px 20px; background: var(--velo); }
+.caja h4 { margin: 0 0 8px; font-family: var(--titulo); font-weight: 800; font-size: 18px; letter-spacing: -.015em; }
+.caja ul, .caja ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; }
+.caja.aviso { background: var(--ambar-velo); }
+.caja.aviso h4 { color: var(--ambar-tinta); }
+.caja.oscura { background: #1B1530; color: #fff; }
+.caja.oscura h4 { color: var(--lima); }
+.caja.oscura code { background: rgba(255,255,255,.12); }
+
+/* Línea de jornadas (modo Difícil) */
+.jornadas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+@media (max-width: 760px) { .jornadas { grid-template-columns: minmax(0, 1fr); } }
+.jor { border-radius: 20px; padding: 14px; background: var(--velo); display: grid; gap: 6px; align-content: start; }
+.jor .j { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.03em; }
+.jor .q { font-size: 14px; }
+.jor .v { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
+.jor.mal { background: var(--rojo-velo); } .jor.mal .j { color: var(--rojo-tinta); }
+.jor.veto { background: #1B1530; color: #fff; } .jor.veto .j { color: var(--lima); }
+.jor.ok .j { color: var(--verde); }
+
+/* Tablas */
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; font-size: 13px; color: var(--tinta-2); font-weight: 700; padding: 8px 10px; border-bottom: 1px solid var(--linea); }
+td { padding: 12px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+td.antes { color: var(--tinta-2); }
+td.despues b { color: var(--magenta-tinta); }
+.capas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 14px; }
+.capa { border-radius: 22px; padding: 18px 20px; background: var(--vidrio); box-shadow: var(--vidrio-sombra); }
+.capa h4 { margin: 0 0 10px; font-family: var(--titulo); font-weight: 800; font-size: 18px; letter-spacing: -.015em; }
+.capa dl { margin: 0; display: grid; gap: 8px; font-size: 14.5px; }
+.capa dt { font-weight: 800; font-size: 12.5px; color: var(--magenta-tinta); }
+.capa dd { margin: 0; color: var(--tinta-2); }
+.pasos-c { display: grid; gap: 10px; counter-reset: p; padding: 0; margin: 0; list-style: none; }
+.pasos-c li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px 16px; border-radius: 20px; background: var(--velo); }
+.pasos-c li::before { counter-increment: p; content: counter(p); width: 44px; height: 44px; border-radius: 14px; background: #fff; display: grid; place-items: center; font-family: var(--titulo); font-weight: 800; font-size: 20px; }
+.pasos-c b { display: block; }
+.pasos-c span { color: var(--tinta-2); font-size: 14.5px; }
+.decisiones { display: grid; gap: 12px; }
+.dec { border-radius: 22px; padding: 16px 18px; border: 1px solid var(--linea); display: grid; gap: 8px; }
+.dec .q { font-weight: 800; font-size: 16px; display: flex; gap: 10px; align-items: baseline; }
+.dec .q em { font-style: normal; font-family: var(--titulo); color: var(--magenta); flex: none; }
+.dec .ops { display: flex; flex-wrap: wrap; gap: 8px; }
+.dec .ops span { font-size: 13.5px; padding: 5px 12px; border-radius: 99px; background: var(--velo); }
+.dec .ops span.rec { background: var(--lima); color: var(--lima-tinta); font-weight: 700; }
+.dec p { margin: 0; color: var(--tinta-2); font-size: 14.5px; }
+.pie { margin-top: 60px; color: var(--tinta-3); font-size: 13px; }
+
+@media (max-width: 600px) {
+  table { font-size: 13px; }
+  .stack thead { display: none; } .stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--linea); }
+  .stack td { display: flow-root; border: 0; padding: 3px 0; padding-inline-start: 6.5em; }
+  .stack td::before { content: attr(data-l); float: inline-start; width: 6em; margin-inline-start: -6.5em; font-weight: 700; font-size: 12px; color: var(--tinta-3); }
+  .cifras { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="pagina">
+
+<header class="portada">
+  <div>
+    <p class="etapa">Etapa 6 · 55 · pedido el 11 de diciembre de 2026</p>
+    <h1>Grupos de Último en pie con temporada, juego propio y modo Difícil</h1>
+    <p class="entrada">Tres cambios a la hoja de crear un grupo. Cada uno con tres variantes para elegir (o mezclar), cómo funcionaría, qué toca en la base, en Pronos, en los retos y en la app, y lo que queda por decidir. Nada de esto se ha construido.</p>
+    <ul class="cambios">
+      <li><a href="#temporada"><span class="num">1</span><div><b>Liga y temporada</b><span>Crear hoy el grupo del Clausura o del Apertura 2027 y que espere su arranque.</span></div></a></li>
+      <li><a href="#eleccion"><span class="num">2</span><div><b>General o del grupo</b><span>Jugar con la misma elección del país, o con una aparte que solo vale ahí.</span></div></a></li>
+      <li><a href="#dificultad"><span class="num">3</span><div><b>Normal o Difícil</b><span>En Difícil nada se apaga: repetir se puede, y se paga con una vida y el favorito vetado.</span></div></a></li>
+    </ul>
+    <div class="cifras">
+      <div class="cifra lima"><b>0</b><span>compilaciones: viaja todo por OTA</span></div>
+      <div class="cifra"><b>1</b><span>migración nueva, la 057</span></div>
+      <div class="cifra"><b>4</b><span>reglas del negocio que cambian</span></div>
+    </div>
+  </div>
+  <div id="portada-tel"></div>
+</header>
+
+<ul class="indice">
+  <li><a href="#temporada">1 · Temporada</a></li>
+  <li><a href="#eleccion">2 · General o del grupo</a></li>
+  <li><a href="#dificultad">3 · Difícil</a></li>
+  <li><a href="#reglas">Reglas que cambian</a></li>
+  <li><a href="#implica">Qué implica</a></li>
+  <li><a href="#construir">Cómo se construye</a></li>
+  <li><a href="#decidir">Por decidir</a></li>
+</ul>
+
+<!-- ═══ 1 · TEMPORADA ═══════════════════════════════════════════════════ -->
+<section class="seccion" id="temporada">
+  <span class="cinta-sec">Cambio 1</span>
+  <h2>Al crear, eliges la liga y la temporada; el grupo espera su arranque</h2>
+  <p>Hoy un grupo de Último en pie solo puede arrancar en una de las cuatro jornadas siguientes de la temporada en curso. Con este cambio, quien lo crea elige también la <b>temporada</b>, incluida la que todavía no empieza. Lo que se elige en realidad es una <b>edición</b>: en la Liga MX es el torneo (Clausura, Apertura); en LaLiga, Premier y Serie A, la vuelta (J1–19 o J20–38); en la NFL, la temporada. Toca las ligas en los teléfonos: cada una cambia sus temporadas.</p>
+  <div class="tres" id="t1"></div>
+
+  <div class="par">
+    <div id="espera-tel"></div>
+    <div class="bloque-t">
+      <h3>Después de crearlo: el grupo en espera</h3>
+      <p class="bajada">Igual para las tres variantes. El grupo ya existe, tiene código y la gente entra; lo único que falta es el calendario. Cuando la ingesta carga la temporada, el arranque se fija solo en la primera jornada de la edición y la cuenta regresiva pasa de «enero» a días exactos.</p>
+      <div class="caja">
+        <h4>Cómo funciona</h4>
+        <ul>
+          <li>Se puede elegir la <b>edición en curso</b> (con sus jornadas de arranque, como hoy) o la <b>siguiente</b>. Mi recomendación es no ofrecer más de una hacia adelante: un grupo que espera ocho meses se olvida.</li>
+          <li>Todos los que entran <b>antes del arranque</b> juegan como oficiales con 5 vidas. Quien llega después, de espectador, como hoy.</li>
+          <li>La liga, la temporada y el juego son fijos después de crear el grupo (la regla de hoy, ampliada a la temporada).</li>
+          <li>Un grupo de una temporada que ya terminó queda como archivo: su tabla y su podio se siguen viendo; para la siguiente se crea otro (o se ofrece «Repetir el grupo» con la misma gente, idea para después).</li>
+        </ul>
+      </div>
+      <div class="caja aviso">
+        <h4>Lo que hoy no existe y hace falta</h4>
+        <ul>
+          <li><b>La temporada futura no está en la base.</b> Comprobado hoy: la Liga MX solo tiene el Apertura 2026 (termina el 14 de diciembre); el Clausura 2027 todavía no existe. La ingesta la crea cuando API-Sports publica el calendario.</li>
+          <li>Por eso hace falta una temporada <b>anunciada</b>: una fila con nombre y fecha aproximada, sin jornadas, que se da de alta desde el panel (o la crea la ingesta en cuanto el proveedor la tenga). Al llegar el calendario se llena esa misma fila, no una nueva.</li>
+          <li>La fecha exacta de arranque del Clausura 2027 en la base: sin verificar hasta que llegue el calendario.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 2 · GENERAL O DEL GRUPO ═════════════════════════════════════════ -->
+<section class="seccion" id="eleccion">
+  <span class="cinta-sec">Cambio 2</span>
+  <h2>El grupo juega con tu elección general o con una propia</h2>
+  <p>Un paso nuevo en la hoja, solo para Último en pie: <b>¿Cómo se juega?</b> Ahí se elige si el grupo usa la elección que ya haces para tu país (lo de hoy) o si cada miembro hace una elección aparte que solo vale en ese grupo, con sus vidas y sus equipos usados. La dificultad (cambio 3) vive en el mismo paso y solo se abre con «Del grupo», por la razón que se explica abajo. Toca las opciones.</p>
+  <div class="tres" id="t2"></div>
+
+  <div class="par">
+    <div id="tableros-tel"></div>
+    <div class="bloque-t">
+      <h3>Elegir cuando tienes grupos propios: tableros</h3>
+      <p class="bajada">Igual para las tres variantes. En Último en pie, arriba de los partidos, aparece una lista corta de <b>tableros</b>: tu país (que arrastra a todos tus grupos generales) y cada grupo propio. Cada tablero tiene su elección, sus vidas y sus equipos usados. Desde el interior de un grupo, «Elegir mi equipo» abre ya en su tablero.</p>
+      <div class="caja">
+        <h4>Cómo funciona</h4>
+        <ul>
+          <li><b>General</b> (lo de hoy): una elección por jornada que vale para el país y para el grupo. El grupo solo cuenta las vidas desde su arranque.</li>
+          <li><b>Del grupo</b>: una elección por jornada <b>en ese grupo</b>. No toca tu país ni tus otros grupos. Puedes ir con América en tu país y con Toluca en el grupo.</li>
+          <li>Para no multiplicar el trabajo: <b>«La de mi país»</b> copia tu elección general a un tablero propio con un toque, si ese equipo está permitido ahí.</li>
+          <li>El cierre no cambia: cada partido cierra a su hora, contra el reloj de Postgres, en cada tablero.</li>
+        </ul>
+      </div>
+      <div class="caja aviso">
+        <h4>Corrijo de más</h4>
+        <ul>
+          <li>Esto rompe una regla escrita: «Una sola elección por jornada, que vale para el país y para todos los grupos». Pasa a valer para el país y los grupos generales; cada grupo propio tiene la suya.</li>
+          <li>Quien esté en cinco grupos propios tendrá que elegir seis veces por jornada. Lo alivian el botón «La de mi país» y un solo aviso que agrupa todos los tableros pendientes (cuenta una vez en el tope de 3 al día).</li>
+          <li>Pronos también tendría que elegir en cada grupo propio (ver «Qué implica»).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 3 · DIFICULTAD ══════════════════════════════════════════════════ -->
+<section class="seccion" id="dificultad">
+  <span class="cinta-sec">Cambio 3</span>
+  <h2>Difícil: nada se apaga, y repetir sale caro</h2>
+  <p><b>Normal</b> es lo de hoy: el equipo que ya usaste se apaga. En <b>Difícil</b> se sigue pudiendo tocar; repetir sigue siendo contra las reglas, y el castigo es <b>una vida</b> y que <b>la jornada siguiente no puedas elegir al favorito disponible</b>. Solo existe en grupos «Del grupo»: la elección general es la de tu país, y en el país repetir no se permite. Toca un equipo marcado como usado; cambia de pantalla con el conmutador para ver la jornada del castigo.</p>
+  <div class="conmutador" role="group" aria-label="Pantalla" id="c3">
+    <button type="button" data-p3="elegir" aria-pressed="true">J5 · elegir</button>
+    <button type="button" data-p3="veto" aria-pressed="false">J6 · la jornada del castigo</button>
+  </div>
+  <div class="tres" id="t3"></div>
+
+  <h3>Una edición con un repetido, jornada por jornada</h3>
+  <p class="bajada">Ejemplo con la regla que recomiendo: la elección repetida juega normal, así que si además no gana cuesta otra vida.</p>
+  <div class="jornadas">
+    <div class="jor ok"><span class="j">J3</span><span class="q">Eliges a América. Gana.</span><span class="v" data-c="5"></span></div>
+    <div class="jor"><span class="j">J4</span><span class="q">Eliges a Cruz Azul. Empata: −1.</span><span class="v" data-c="4"></span></div>
+    <div class="jor mal"><span class="j">J5</span><span class="q">Repites a América. Al empezar su partido: −1. Gana, y ahí queda.</span><span class="v" data-c="3"></span></div>
+    <div class="jor veto"><span class="j">J6</span><span class="q">Toluca es el favorito disponible (64 % según el proveedor): vetado esta jornada.</span><span class="v" data-c="3" data-claro="1"></span></div>
+    <div class="jor ok"><span class="j">J7</span><span class="q">Todo vuelve a la normalidad. América sigue usado.</span><span class="v" data-c="3"></span></div>
+  </div>
+
+  <div class="par" style="grid-template-columns: minmax(0,1fr) minmax(0,1fr);">
+    <div class="caja">
+      <h4>La regla de Difícil, completa (propuesta)</h4>
+      <ol>
+        <li>Puedes elegir cualquier equipo que juegue, aunque ya lo hayas usado en el ciclo.</li>
+        <li>Si ya lo habías usado, es un <b>repetido</b>: cuesta <b>una vida</b> cuando empieza su partido. Hasta ese momento lo puedes cambiar sin costo.</li>
+        <li>El repetido <b>juega normal</b>: si empata o pierde, cuesta su vida también (dos en esa jornada).</li>
+        <li>La jornada siguiente queda <b>vetado el favorito disponible</b>: de los equipos que juegan y no has usado en el ciclo, el que tiene la probabilidad de ganar más alta según el proveedor. Sin probabilidad, el mejor lugar en la tabla (en la NFL, el mejor récord).</li>
+        <li>El veto se fija cuando empieza el partido del repetido, con los datos de ese momento, y no se mueve después. Se ve desde entonces.</li>
+        <li>Si el equipo vetado era el único que te quedaba, el veto no aplica (no se puede dejar a alguien sin elección).</li>
+        <li>Los ciclos, el desempate y el espectador no cambian. Pronos nunca repite.</li>
+      </ol>
+    </div>
+    <div class="bloque-t">
+      <div class="caja oscura">
+        <h4>Por qué solo con «Del grupo»</h4>
+        <p style="margin:0">Con «General», el grupo usa tu elección del país, y en el país el equipo usado está apagado. Para que en un grupo se pueda repetir, ese grupo necesita su propia elección. Por eso la hoja abre la dificultad solo después de elegir «Del grupo». Las dos piezas son una sola decisión de diseño.</p>
+      </div>
+      <div class="caja aviso">
+        <h4>Dos lecturas mías, por confirmar</h4>
+        <ul>
+          <li><b>«El equipo favorito disponible»</b> lo leí como el favorito de la jornada (el más probable de ganar entre los que aún puedes usar). Si querías decir tu equipo favorito (el de En vivo), cambia el punto 4 y es más fácil de esquivar.</li>
+          <li><b>«Perder una vida»</b> lo leí como castigo aparte del resultado. Si preferías que el repetido no juegue (solo cuesta la vida y ya), es el punto 3.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REGLAS ══════════════════════════════════════════════════════════ -->
+<section class="seccion" id="reglas">
+  <h2>Las reglas del negocio que cambian</h2>
+  <p>Están en CLAUDE.md como «no cambiar sin preguntar». Este pedido las cambia; al validarlo se reescriben con la fecha.</p>
+  <table class="stack">
+    <thead><tr><th>Regla</th><th>Hoy</th><th>Con los tres cambios</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Regla">Una elección por jornada</td><td class="antes" data-l="Hoy">Una sola, que vale para el país y para todos los grupos.</td><td class="despues" data-l="Después">Una para el país y los grupos <b>generales</b>; <b>una más por cada grupo propio</b>.</td></tr>
+      <tr><td data-l="Regla">No se repite equipo</td><td class="antes" data-l="Hoy">No se repite en la edición; el usado se apaga.</td><td class="despues" data-l="Después">Igual en el país y en Normal. En <b>Difícil</b> se puede, con castigo: −1 vida y favorito vetado la jornada siguiente.</td></tr>
+      <tr><td data-l="Regla">Arranque de un grupo</td><td class="antes" data-l="Hoy">Una de las 4 jornadas siguientes de la temporada en curso.</td><td class="despues" data-l="Después">Esas mismas, o la <b>primera jornada de la edición siguiente</b>, aunque su calendario aún no exista.</td></tr>
+      <tr><td data-l="Regla">Lo fijo de un grupo</td><td class="antes" data-l="Hoy">La liga y el juego.</td><td class="despues" data-l="Después">La liga, el juego, <b>la temporada, la elección y la dificultad</b>.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ═══ IMPLICA ═════════════════════════════════════════════════════════ -->
+<section class="seccion" id="implica">
+  <h2>Qué implica, capa por capa</h2>
+  <p>Leído en el código de hoy: <code>crear_grupo</code> (017), <code>uep_elegir_por</code> (045), los índices <code>uep_una_por_jornada</code> y <code>uep_sin_repetir</code> (003), <code>uep_ediciones</code> (015) y la hoja <code>CrearGrupo</code> de <code>apps/movil/src/grupos/Hojas.tsx</code>.</p>
+  <div class="capas">
+    <div class="capa"><h4>Base (migración 057)</h4><dl>
+      <dt>Grupos</dt><dd><code>grupos.temporada_id</code>, <code>edicion</code> (número), <code>uep_eleccion</code> ('general' | 'propia') y <code>uep_dificultad</code> ('normal' | 'dificil'), con un check: Difícil exige propia. Los de hoy quedan general y normal.</dd>
+      <dt>Elecciones</dt><dd><code>uep_elecciones.grupo_id</code> (nulo = general). Los dos índices únicos pasan a incluir el grupo, y <code>uep_sin_repetir</code> deja fuera a los grupos Difíciles; ahí se marca <code>repetida</code>.</dd>
+      <dt>Castigos</dt><dd>Tabla <code>uep_vetos</code> (grupo, persona, jornada, equipo, de qué repetido salió). La escribe la base, nunca la app.</dd>
+      <dt>Temporada anunciada</dt><dd><code>temporadas.anunciada</code> y una fecha aproximada. <code>crear_grupo</code> acepta una edición futura; el arranque se fija al llegar el calendario.</dd>
+      <dt>RLS</dt><dd>Las elecciones de un grupo propio: las propias siempre; las ajenas, solo miembros y solo con el partido empezado.</dd>
+    </dl></div>
+    <div class="capa"><h4>Reglas puras y pruebas</h4><dl>
+      <dt>packages/reglas</dt><dd><code>ultimo-en-pie.ts</code> aprende el tablero, el repetido y el veto. Nuevo <code>favoritoDisponible()</code> con su prueba (probabilidad del proveedor, si falta la tabla, y el caso del único equipo libre).</dd>
+      <dt>Gemelo en la base</dt><dd>El veto se calcula en la base (es la que cobra) y la regla pura lo enseña. Como el pozo: si cambia una, cambia la otra.</dd>
+    </dl></div>
+    <div class="capa"><h4>Ingesta y Pronos</h4><dl>
+      <dt>Resolver</dt><dd>Resolver la jornada recorre también las elecciones de cada grupo propio y cobra el repetido al empezar su partido.</dd>
+      <dt>Pronos</dt><dd>Elige en cada grupo propio con el mismo modelo, usando los equipos usados de ese tablero. No gasta peticiones de API-Sports (usa lo ya cargado). Nunca repite.</dd>
+      <dt>Temporada nueva</dt><dd>Al cargar un calendario, la ingesta llena la temporada anunciada y fija el arranque de los grupos que la esperaban.</dd>
+    </dl></div>
+    <div class="capa"><h4>App</h4><dl>
+      <dt>Hoja de crear</dt><dd>De 3 a 4 pasos: liga, juego y temporada · cómo se juega (solo Último en pie) · nombre · código.</dd>
+      <dt>Último en pie</dt><dd>Los tableros arriba de los partidos; el partido sabe en qué tablero está; Difícil marca los usados sin apagarlos y enseña el veto.</dd>
+      <dt>Grupo</dt><dd>El estado «en espera» con su cuenta regresiva; en el encabezado, la temporada y las pastillas «Del grupo» y «Difícil».</dd>
+      <dt>Catálogo de públicos</dt><dd>Agrupa por temporada («Próximas») y enseña las pastillas, para que nadie entre a un Difícil sin saberlo.</dd>
+      <dt>Textos</dt><dd>Nuevos en <code>es.ts</code> y <code>en.ts</code>, los dos.</dd>
+    </dl></div>
+    <div class="capa"><h4>Chispas, Coin y retos</h4><dl>
+      <dt>«De visita»</dt><dd>Paga solo por la elección <b>general</b>. Si pagara por cada tablero, crear grupos propios sería una fábrica de Chispas.</dd>
+      <dt>Corazones con Coin</dt><dd>No entran a los grupos propios (hoy ya solo cuentan en el país). Sin cambio en el libro.</dd>
+      <dt>Pozo</dt><dd>Sigue siendo solo de grupos de quiniela.</dd>
+    </dl></div>
+    <div class="capa"><h4>Avisos, widgets y panel</h4><dl>
+      <dt>Avisos</dt><dd>«Elegir en Último en pie» agrupa todos los tableros pendientes en un aviso; sale aunque se haya llegado al tope, como hoy.</dd>
+      <dt>Widgets y Live Activity</dt><dd>Siguen la elección general. Enseñar un tablero propio queda para después.</dd>
+      <dt>Panel</dt><dd>Alta de una temporada anunciada (nombre y fecha aproximada) y, en el grupo, su modo y dificultad.</dd>
+      <dt>Reglas publicadas</dt><dd><code>packages/legal</code>: las reglas del juego explican Difícil y los grupos propios. Son reglas, no términos: no obliga a reaceptar (lectura mía).</dd>
+    </dl></div>
+  </div>
+</section>
+
+<!-- ═══ CONSTRUIR ═══════════════════════════════════════════════════════ -->
+<section class="seccion" id="construir">
+  <h2>Cómo se construiría, una vez elegidas las variantes</h2>
+  <p>Nada es nativo: viaja todo por OTA y por la migración. No hace falta compilación, y no estorba a la 2.1.0 que está en revisión.</p>
+  <ol class="pasos-c">
+    <li><div><b>Paso 1 · Este artefacto</b><span>Eliges variante por pieza y contestas las decisiones de abajo. Se escribe en <code>docs/etapa-6/decisiones.md</code> con la fecha.</span></div></li>
+    <li><div><b>Paso 2 · La regla pura</b><span>Tableros, repetido, veto y favorito disponible en <code>packages/reglas</code>, con sus pruebas.</span></div></li>
+    <li><div><b>Paso 3 · La 057 y su ensayo</b><span>Columnas, índices, <code>uep_vetos</code>, temporada anunciada y las funciones reescritas (<code>crear_grupo</code>, <code>uep_elegir_por</code>, la tabla del grupo). Se ensaya dentro de una transacción que se deshace.</span></div></li>
+    <li><div><b>Paso 4 · Ingesta y Pronos</b><span>Resolver por tablero, cobrar el repetido, fijar el veto y que Pronos elija en cada grupo propio.</span></div></li>
+    <li><div><b>Paso 5 · La app</b><span>Hoja de crear, tableros, Difícil, grupo en espera y catálogo. Se prueba en el navegador a 390 px con cuentas temporales.</span></div></li>
+    <li><div><b>Paso 6 · OTA a preview</b><span>Tu iPhone primero; después, producción.</span></div></li>
+  </ol>
+</section>
+
+<!-- ═══ DECIDIR ═════════════════════════════════════════════════════════ -->
+<section class="seccion" id="decidir">
+  <h2>Por decidir</h2>
+  <p>Con mi recomendación en verde. Basta con contestar las que no te convenzan.</p>
+  <div class="decisiones" id="decs"></div>
+  <p class="pie">Los equipos, porcentajes y fechas de los teléfonos son de ejemplo. Las fechas de arranque del Clausura y el Apertura 2027 están sin verificar hasta que el proveedor publique los calendarios. Los equipos se ven por su prenda, nunca por su escudo.</p>
+</section>
+
+</div>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ── Piezas ─────────────────────────────────────────────────────────── */
+let nId = 0;
+const prenda = (c1, c2, pat = "liso", t = 30) => {
+  const id = "p" + (++nId);
+  const cuerpo = "M10 4 L13 3 Q16 6.5 19 3 L22 4 L29 9.5 L25.5 14 L23 12.5 L23 29 L9 29 L9 12.5 L6.5 14 L3 9.5 Z";
+  let dentro = "";
+  if (pat === "rayas") dentro = [11, 15, 19].map((x) => `<rect x="${x}" y="0" width="2.4" height="32" fill="${c2}"/>`).join("");
+  else if (pat === "franja") dentro = `<rect x="0" y="14" width="32" height="5" fill="${c2}"/>`;
+  else if (pat === "banda") dentro = `<path d="M3 6 L8 6 L29 27 L24 27 Z" fill="${c2}"/>`;
+  return `<svg width="${t}" height="${t}" viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="${id}"><path d="${cuerpo}"/></clipPath></defs><path d="${cuerpo}" fill="${c1}"/><g clip-path="url(#${id})">${dentro}<path d="M13 3 Q16 6.5 19 3" fill="none" stroke="${c2}" stroke-width="1.6"/></g><path d="${cuerpo}" fill="none" stroke="rgba(12,11,18,.18)" stroke-width=".8"/></svg>`;
+};
+const corazon = (lleno, t = 15, claro = false) => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.9 1.3 5.3 3.1 1.4-1.8 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z" fill="${lleno ? "#E5484D" : "none"}" stroke="${lleno ? "#E5484D" : (claro ? "rgba(255,255,255,.4)" : "rgba(20,10,40,.22)")}" stroke-width="1.8"/></svg>`;
+const corazones = (n, t = 15, claro = false) => `<span class="corazones" role="img" aria-label="${n} de 5 vidas">${[0, 1, 2, 3, 4].map((i) => corazon(i < n, t, claro)).join("")}</span>`;
+const candado = (t = 11, c = "currentColor") => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" fill="${c}"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="${c}" stroke-width="2.4"/></svg>`;
+const blob = (c) => `<span class="blob" style="background:${c}"></span>`;
+const reloj = `<div class="reloj"><span>9:41</span><i></i></div>`;
+const barra = (on = 2) => `<div class="barra vidrio">${["Inicio", "En vivo", "", "Pronos", "Yo"].map((n, i) => i === 2 ? `<div class="sello">23</div>` : `<span class="${i === on ? "on" : ""}"><b></b>${n}</span>`).join("")}</div>`;
+const tel = (cuerpo, extra = "", conBarra = true, on = 2) => `<div class="tel">${reloj}<div class="cuerpo">${cuerpo}</div>${conBarra ? barra(on) : ""}${extra}</div>`;
+const fondoGrupos = `<div class="fondo-grupos"><div class="t">Grupos</div><div class="r"></div><div class="r"></div><div class="r"></div></div>`;
+const hojaCrear = (paso, total, dentro) => `${reloj}${fondoGrupos}<div class="velo-tel"></div><div class="hoja"><div class="asa"></div><div class="puntos-paso">${Array.from({ length: total }, (_, i) => `<i class="${i < paso ? "on" : ""}"></i>`).join("")}</div>${dentro}</div>`;
+
+const EQ = {
+  ame: ["América", "#FFD200", "#0B2A5B", "liso"], nec: ["Necaxa", "#D2122E", "#FFFFFF", "franja"],
+  tol: ["Toluca", "#D50032", "#FFFFFF", "liso"], pum: ["Pumas", "#FFFFFF", "#002B5C", "liso"],
+  tig: ["Tigres", "#FDB913", "#1B3A73", "liso"], san: ["Santos", "#00843D", "#FFFFFF", "rayas"],
+  chv: ["Chivas", "#FFFFFF", "#CE1126", "rayas"], atl: ["Atlas", "#C8102E", "#111111", "rayas"],
+  mty: ["Monterrey", "#0B1F4B", "#FFFFFF", "rayas"], leo: ["León", "#006847", "#FFFFFF", "liso"],
+  pac: ["Pachuca", "#003DA5", "#FFFFFF", "rayas"], cru: ["Cruz Azul", "#0047AB", "#FFFFFF", "banda"],
+  maz: ["Mazatlán", "#5B2C83", "#FFFFFF", "liso"], tij: ["Tijuana", "#C8102E", "#111111", "franja"],
+};
+const pr = (k, t = 30) => prenda(EQ[k][1], EQ[k][2], EQ[k][3], t);
+const FORMA = { G: "#18A058", E: "#8E8B99", P: "#E5484D" };
+const forma = (f) => `<span class="forma">${f.split("").map((x) => `<i style="background:${FORMA[x]}"></i>`).join("")}</span>`;
+
+/* ── 1 · Temporada ──────────────────────────────────────────────────── */
+const LIGAS = [["nfl", "NFL"], ["liga-mx", "Liga MX"], ["laliga", "LaLiga"], ["premier", "Premier"], ["serie-a", "Serie A"]];
+const MESES = ["D", "E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+const vuelta = (pref) => [
+  { n: "1.ª vuelta 26-27", corto: "1.ª vuelta", curso: true, cuando: "arranca J17", dias: "esta semana", j: "J17 a J19", e: "curso", ini: 0, fin: 1.1, f: 1, arr: ["J17", "J18", "J19"] },
+  { n: "2.ª vuelta 26-27", corto: "2.ª vuelta", cuando: "enero 2027", dias: "en 4 semanas", j: "J20 a J38", e: "lista", ini: 1.2, fin: 6, f: 2 },
+];
+const TEMP = {
+  "liga-mx": [
+    { n: "Clausura 2027", corto: "Clausura 27", cuando: "enero 2027", dias: "en 4 semanas", j: "17 jornadas", e: "pend", ini: 1.25, fin: 4.9, f: 1 },
+    { n: "Apertura 2027", corto: "Apertura 27", cuando: "julio 2027", dias: "en 7 meses", j: "17 jornadas", e: "pend", ini: 7.5, fin: 11.6, f: 2, lejos: true },
+  ],
+  laliga: vuelta(), premier: vuelta(), "serie-a": vuelta(),
+  nfl: [
+    { n: "2026", corto: "2026", curso: true, cuando: "arranca S16", dias: "esta semana", j: "S16 a S18", e: "curso", ini: 0, fin: 1.35, f: 1, arr: ["S16", "S17", "S18"] },
+    { n: "2027", corto: "2027", cuando: "septiembre 2027", dias: "en 9 meses", j: "18 semanas", e: "pend", ini: 9.3, fin: 13, f: 2, lejos: true },
+  ],
+};
+const EST = { lista: ["lista", "calendario listo"], pend: ["pend", "calendario pendiente"], curso: ["curso", "en curso"] };
+const s1 = { A: { liga: "liga-mx", t: 0 }, B: { liga: "liga-mx", t: 0 }, C: { liga: "liga-mx", t: 0 } };
+
+const V1 = [
+  { k: "A", nombre: "Chips con fecha", rec: true, idea: "La temporada es una fila más de chips, como la liga y el juego. Debajo, una sola línea con cuándo arranca, cuántas jornadas y si el calendario ya llegó. Si eliges la temporada en curso, aparecen los chips de arranque de hoy.",
+    mas: ["Cabe en la hoja de hoy sin moverla", "Se lee de un vistazo"], menos: ["La distancia en el tiempo solo se lee en texto"] },
+  { k: "B", nombre: "Línea de tiempo", idea: "Un año en una barra: cada edición es un bloque en sus meses, con «hoy» marcado. Se ve de golpe que el Clausura está a la vuelta y el Apertura lejos, y que la vuelta en curso casi se acaba.",
+    mas: ["La distancia se ve, no se lee", "Sirve igual en ligas de vuelta y de torneo"], menos: ["Bloques chicos en ligas cortas", "Más trabajo de dibujo y de accesibilidad"] },
+  { k: "C", nombre: "Tarjetas con cuenta regresiva", idea: "Cada temporada es una tarjeta con su nombre grande y una cuenta regresiva a la derecha. Es la más enfática: elegir temporada se siente como apartar lugar.",
+    mas: ["La cuenta regresiva vende la espera", "Toques grandes"], menos: ["Ocupa el doble de alto", "Hay que hacer scroll en la hoja"] },
+];
+
+const selTemporada = (k, st) => {
+  const ts = TEMP[st.liga], sel = ts[st.t];
+  const meta = `<div class="meta"><span>${esc(sel.cuando)} · ${esc(sel.j)}</span><span class="pild ${EST[sel.e][0]}">${EST[sel.e][1]}</span></div>`;
+  const arranque = sel.curso ? `<div class="etq">Arranca en</div><div class="chips">${sel.arr.map((a, i) => `<button type="button" class="chip ${i === 0 ? "on" : ""}">${a}${i === 0 ? " · la siguiente" : ""}</button>`).join("")}</div>` : "";
+  if (k === "A") return `<div class="chips">${ts.map((t, i) => `<button type="button" class="chip ${i === st.t ? "on" : ""}" data-v="${k}" data-t="${i}">${esc(t.n)}</button>`).join("")}</div>${meta}${arranque}`;
+  if (k === "B") {
+    const hoy = 0.33 / 13 * 100;
+    return `<div class="tl"><div class="meses">${MESES.map((m) => `<span>${m}</span>`).join("")}</div><div class="pista">${ts.map((t, i) => `<button type="button" class="bloque f${t.f} ${i === st.t ? "on" : ""}" data-v="${k}" data-t="${i}" style="left:${t.ini / 13 * 100}%;width:${Math.max(18, (Math.min(t.fin, 13) - t.ini) / 13 * 100)}%" aria-label="${esc(t.n)}">${esc(t.corto)}</button>`).join("")}<span class="hoy" style="left:${hoy}%"></span></div></div>${meta}${arranque}`;
+  }
+  return `<div class="tarjetas-t">${ts.map((t, i) => `<button type="button" class="tarjeta-t ${i === st.t ? "on" : ""}" data-v="${k}" data-t="${i}"><span class="n">${esc(t.n)}</span><span class="c">${t.curso ? "ya" : esc(t.dias.replace("en ", ""))}<small>${t.curso ? "en curso" : "para arrancar"}</small></span><span class="meta"><span>${esc(t.cuando)} · ${esc(t.j)}</span><span class="pild ${EST[t.e][0]}">${EST[t.e][1]}</span></span></button>`).join("")}</div>${i0(st) ? arranque : ""}`;
+};
+const i0 = (st) => TEMP[st.liga][st.t].curso;
+
+const pantallaT1 = (k) => {
+  const st = s1[k];
+  const dentro = `<p class="h-titulo">¿De qué liga y qué juego?</p>
+    <div class="etq">Liga</div><div class="chips">${LIGAS.map(([c, n]) => `<button type="button" class="chip ${c === st.liga ? "on" : ""}" data-v="${k}" data-liga="${c}">${n}</button>`).join("")}</div>
+    <div class="etq">Juego</div><div class="chips"><button type="button" class="chip">Quiniela</button><button type="button" class="chip on">Último en pie</button></div>
+    <div class="etq">Temporada</div>${selTemporada(k, st)}
+    <p class="nota">Todos empiezan ahí con 5 vidas.</p>
+    <div style="margin-top:auto"><button type="button" class="boton">Siguiente</button></div>`;
+  return `<div class="tel">${hojaCrear(1, 4, dentro)}</div>`;
+};
+const varCab = (v) => `<div class="var-cab"><span class="var-letra">${v.k}</span><h3 class="var-nombre">${esc(v.nombre)}</h3>${v.rec ? `<span class="recom">Recomendada</span>` : ""}</div><p class="var-idea">${esc(v.idea)}</p>`;
+const varNotas = (v) => `<ul class="notas">${v.mas.map((m) => `<li>${esc(m)}</li>`).join("")}${v.menos.map((m) => `<li class="menos">${esc(m)}</li>`).join("")}</ul>`;
+const pintarT1 = () => { $("#t1").innerHTML = V1.map((v) => `<div class="var">${varCab(v)}<div id="t1-${v.k}">${pantallaT1(v.k)}</div>${varNotas(v)}</div>`).join(""); };
+const repintarT1 = (k) => { $("#t1-" + k).innerHTML = pantallaT1(k); };
+$("#t1") && pintarT1();
+$("#t1").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button[data-v]"); if (!b) return;
+  const k = b.dataset.v;
+  if (b.dataset.liga) { s1[k].liga = b.dataset.liga; s1[k].t = TEMP[b.dataset.liga].findIndex((t) => !t.curso); if (s1[k].t < 0) s1[k].t = 0; }
+  if (b.dataset.t) s1[k].t = +b.dataset.t;
+  repintarT1(k);
+});
+
+/* El grupo en espera */
+$("#espera-tel").innerHTML = tel(`
+  <div class="cab-grupo"><span class="n">Los del barrio</span><div class="contexto"><span class="pild">Liga MX</span><span class="pild">Clausura 2027</span><span class="pild">Del grupo</span><span class="pild dificil">Difícil</span></div></div>
+  <div class="espera vidrio">
+    <span class="pild pend">Esperando el calendario</span>
+    <span class="grande">enero<small> 2027</small></span>
+    <span class="sub">Arranca con la J1 del Clausura</span>
+    ${corazones(5, 20)}
+  </div>
+  <div class="lista vidrio">
+    ${[["Braulio", "#EF3093", "administra"], ["Sofi", "#5CB0FF", "entró hoy"], ["El Tavo", "#D8FF5E", "entró hoy"], ["Pronos", "#1B1530", "elige cuando arranque"]].map(([n, c, s]) => `<div class="fila">${blob(c)}<div class="tx"><b>${n}</b><span>${s}</span></div></div>`).join("")}
+  </div>
+  <button type="button" class="boton">Invitar con el código</button>`, "", true, 2);
+
+/* ── 2 · General o del grupo ───────────────────────────────────────── */
+const s2 = { A: { el: "general", dif: "normal" }, B: { el: "propia", dif: "dificil" }, C: { el: "general", dif: "normal" } };
+const V2 = [
+  { k: "A", nombre: "Dos segmentos", idea: "Dos interruptores de dos posiciones, uno debajo del otro. El de dificultad aparece al elegir «Del grupo». Una línea corta dice qué implica la opción elegida, no las dos.",
+    mas: ["Lo más compacto", "Mismo control que Público/Privado"], menos: ["La diferencia entre opciones se explica con palabras"] },
+  { k: "B", nombre: "Tarjetas con dibujo", rec: true, idea: "Cada opción es una tarjeta con un dibujo de lo que pasa: una prenda que va al país y al grupo, o dos prendas separadas; un equipo usado con candado, o el mismo con «−1». Como no se puede cambiar después, merece verse.",
+    mas: ["Se entiende sin leer", "Pesa lo que pesa: es una decisión fija"], menos: ["Más alto", "Cuatro dibujos que mantener"] },
+  { k: "C", nombre: "Ajustes", idea: "Dos renglones con interruptor, como los ajustes del teléfono: «Elecciones propias» y «Modo difícil». El segundo vive apagado y gris hasta que el primero se enciende. Lo de hoy es todo apagado.",
+    mas: ["Lo de hoy es el valor por defecto, sin tocar nada", "Familiar"], menos: ["Se siente como un ajuste menor, y no lo es", "Un interruptor no dice qué pasa en «apagado»"] },
+];
+const dibujo = (tipo, on) => {
+  const c = on ? "#EF3093" : "#8E8B99";
+  const j = (x, y, c1, c2) => `<g transform="translate(${x} ${y}) scale(.75)"><path d="M10 4 L13 3 Q16 6.5 19 3 L22 4 L29 9.5 L25.5 14 L23 12.5 L23 29 L9 29 L9 12.5 L6.5 14 L3 9.5 Z" fill="${c1}" stroke="rgba(12,11,18,.2)" stroke-width="1"/><path d="M13 3 Q16 6.5 19 3" fill="none" stroke="${c2}" stroke-width="2"/></g>`;
+  const caja = (x, y, t) => `<rect x="${x}" y="${y}" width="36" height="16" rx="8" fill="#fff" stroke="${c}" stroke-width="1.2"/><text x="${x + 18}" y="${y + 11}" font-size="8" font-weight="800" text-anchor="middle" fill="#0C0B12" font-family="DM Sans, sans-serif">${t}</text>`;
+  if (tipo === "general") return `<svg width="110" height="58" viewBox="0 0 110 58">${j(4, 16, "#FFD200", "#0B2A5B")}<path d="M32 29 C48 29 50 12 64 12 M32 29 C48 29 50 46 64 46" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="3 3"/>${caja(66, 4, "País")}${caja(66, 38, "Grupo")}</svg>`;
+  if (tipo === "propia") return `<svg width="110" height="58" viewBox="0 0 110 58">${j(4, 0, "#FFD200", "#0B2A5B")}${j(4, 30, "#D50032", "#FFFFFF")}<path d="M32 12 H64 M32 42 H64" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="3 3"/>${caja(66, 4, "País")}${caja(66, 34, "Grupo")}</svg>`;
+  if (tipo === "normal") return `<svg width="110" height="58" viewBox="0 0 110 58"><g opacity=".38">${j(36, 6, "#FFD200", "#0B2A5B")}</g><g transform="translate(62 30)"><rect x="0" y="0" width="22" height="22" rx="8" fill="#fff" stroke="${c}"/><g transform="translate(5 4)">${candado(13, c).replace(/<svg[^>]*>|<\/svg>/g, "")}</g></g></svg>`;
+  return `<svg width="110" height="58" viewBox="0 0 110 58">${j(36, 6, "#FFD200", "#0B2A5B")}<g transform="translate(60 30)"><rect x="0" y="0" width="34" height="20" rx="10" fill="${on ? "#E5484D" : "#8E8B99"}"/><text x="17" y="14" font-size="10" font-weight="800" text-anchor="middle" fill="#fff" font-family="DM Sans, sans-serif">−1 ♥</text></g></svg>`;
+};
+const LINEA = { general: "La misma que haces para tu país.", propia: "Una aparte, con sus vidas. No toca tu país.", normal: "Lo que ya usaste se apaga.", dificil: "Nada se apaga. Repetir: −1 vida y sin el favorito la jornada siguiente." };
+const pasoJuego = (k) => {
+  const st = s2[k], propia = st.el === "propia";
+  let dentro = `<div class="contexto"><span class="pild">Liga MX</span><span class="pild">Clausura 2027</span><span class="pild">Último en pie</span></div><p class="h-titulo">¿Cómo se juega?</p>`;
+  if (k === "A") {
+    dentro += `<div class="etq">Elección</div><div class="segmento">${[["general", "General"], ["propia", "Del grupo"]].map(([v, n]) => `<button type="button" class="${st.el === v ? "on" : ""}" data-v="A" data-el="${v}" aria-pressed="${st.el === v}">${n}</button>`).join("")}</div><p class="nota">${LINEA[st.el]}</p>`;
+    if (propia) dentro += `<div class="etq">Dificultad</div><div class="segmento">${[["normal", "Normal"], ["dificil", "Difícil"]].map(([v, n]) => `<button type="button" class="${st.dif === v ? "on" : ""}" data-v="A" data-dif="${v}" aria-pressed="${st.dif === v}">${n}</button>`).join("")}</div><p class="nota">${LINEA[st.dif]}</p>`;
+  } else if (k === "B") {
+    dentro += `<div class="etq">Elección</div><div class="opciones">${[["general", "General", "La de tu país"], ["propia", "Del grupo", "Una aparte"]].map(([v, n, s]) => `<button type="button" class="opcion ${st.el === v ? "on" : ""}" data-v="B" data-el="${v}" aria-pressed="${st.el === v}">${dibujo(v, st.el === v)}<b>${n}</b><span>${s}</span></button>`).join("")}</div>`;
+    dentro += `<div class="etq">Dificultad</div><div class="opciones">${[["normal", "Normal", "El usado se apaga"], ["dificil", "Difícil", "Repetir cuesta"]].map(([v, n, s]) => `<button type="button" class="opcion ${propia && st.dif === v ? "on" : ""} ${propia ? "" : "apagada"}" data-v="B" data-dif="${v}" ${propia ? "" : "disabled"} aria-pressed="${propia && st.dif === v}">${dibujo(v, propia && st.dif === v)}<b>${n}</b><span>${s}</span></button>`).join("")}</div>`;
+    dentro += `<p class="nota">${propia ? LINEA[st.dif] : "Difícil necesita elección del grupo."}</p>`;
+  } else {
+    dentro += `<div class="ajuste vidrio">
+      <div class="r"><div class="tx"><b>Elecciones propias</b><span>${LINEA[st.el]}</span></div><button type="button" class="inter ${propia ? "on" : ""}" data-v="C" data-el="${propia ? "general" : "propia"}" role="switch" aria-checked="${propia}" aria-label="Elecciones propias"></button></div>
+      <div class="r ${propia ? "" : "apagada"}"><div class="tx"><b>Modo difícil</b><span>${propia ? LINEA[st.dif] : "Necesita elecciones propias."}</span></div><button type="button" class="inter dif ${propia && st.dif === "dificil" ? "on" : ""}" data-v="C" data-dif="${st.dif === "dificil" ? "normal" : "dificil"}" ${propia ? "" : "disabled"} role="switch" aria-checked="${propia && st.dif === "dificil"}" aria-label="Modo difícil"></button></div>
+    </div>`;
+  }
+  dentro += `<p class="nota">No se puede cambiar después de crear el grupo.</p><div class="dosb"><button type="button" class="boton claro">Atrás</button><button type="button" class="boton">Siguiente</button></div>`;
+  return `<div class="tel">${hojaCrear(2, 4, dentro)}</div>`;
+};
+$("#t2").innerHTML = V2.map((v) => `<div class="var">${varCab(v)}<div id="t2-${v.k}">${pasoJuego(v.k)}</div>${varNotas(v)}</div>`).join("");
+$("#t2").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button[data-v]"); if (!b || b.disabled) return;
+  const k = b.dataset.v;
+  if (b.dataset.el) { s2[k].el = b.dataset.el; if (b.dataset.el === "general") s2[k].dif = "normal"; }
+  if (b.dataset.dif) s2[k].dif = b.dataset.dif;
+  $("#t2-" + k).innerHTML = pasoJuego(k);
+});
+
+/* Los tableros */
+$("#tableros-tel").innerHTML = tel(`
+  <div class="cabeza vidrio"><div class="f"><span class="liga">Último en pie</span><span class="pild">Liga MX · J1</span></div><span class="sub">Cierra con el primer partido · vie 9 ene</span></div>
+  <div class="tablero vidrio">
+    <div class="f"><span class="n">Tu país</span>${corazones(5, 13)}</div>
+    <span class="vale">Vale también para La oficina y Primos</span>
+    <div class="eleccion">${pr("ame", 22)}<b>América</b><span class="pild">vs Necaxa</span></div>
+  </div>
+  <div class="tablero vidrio">
+    <div class="f"><span class="n">Los del barrio</span><span class="pild dificil">Difícil</span>${corazones(5, 13)}</div>
+    <div class="eleccion falta"><b>Sin elegir</b><button type="button" class="mini-b claro">La de mi país</button><button type="button" class="mini-b">Elegir</button></div>
+  </div>
+  <div class="tablero vidrio">
+    <div class="f"><span class="n">Amigos de la prepa</span><span class="pild">Normal</span>${corazones(5, 13)}</div>
+    <div class="eleccion">${pr("tol", 22)}<b>Toluca</b><span class="pild">vs Pumas</span></div>
+  </div>
+  <div class="meta" style="padding:4px 6px 0"><b style="color:var(--tinta)">Eligiendo para Los del barrio</b></div>
+  ${[["ame", "nec", "vie 20:00", "GGEGP", "PEPPG"], ["tol", "pum", "sáb 17:00", "GGGEG", "EPGEP"]].map(([a, b, h, fa, fb]) => `<div class="partido vidrio"><div class="cab"><b>${EQ[a][0]} vs ${EQ[b][0]}</b><span>${h}</span></div><div class="dos">${[[a, "Local", fa], [b, "Visita", fb]].map(([k, l, f]) => `<div class="mitad">${pr(k)}<span class="n">${EQ[k][0]}</span><span class="d">${l}</span>${forma(f)}</div>`).join("")}</div></div>`).join("")}`, "", true, 2);
+
+/* ── 3 · Difícil ───────────────────────────────────────────────────── */
+let p3 = "elegir";
+const s3 = { A: { el: null, hoja: null }, B: { el: null, hoja: null }, C: { el: null, hoja: null } };
+const USADO = { ame: "J3", cru: "J4", tig: "J1", leo: "J2" };
+const J5 = [["ame", "nec", "vie 20:00", "GGEGP", "PEPPG"], ["tol", "pum", "sáb 17:00", "GGGEG", "EPGEP"], ["tig", "san", "sáb 19:00", "GEGGP", "PPEGE"], ["chv", "atl", "dom 17:00", "EGPGE", "GEPPE"], ["mty", "leo", "dom 19:00", "GGPEG", "EGGPP"]];
+const J6 = [["tol", "pac", "vie 19:00", "GGEGG", "PGEGP"], ["ame", "chv", "sáb 21:00", "GEGGP", "EGPGE"], ["pum", "tig", "dom 12:00", "EPGEP", "GEGGP"], ["leo", "maz", "dom 17:00", "EGGPP", "PPEPP"], ["san", "tij", "dom 19:00", "PPEGE", "GPEPE"]];
+const V3 = [
+  { k: "A", nombre: "Marcado", rec: true, idea: "El usado se ve entero, con su marca roja «J3 · −1». Tocarlo abre una hoja que dice lo que cuesta y pide confirmar. La tentación está a la vista y el precio también: nadie repite por accidente.",
+    mas: ["Honesto: el castigo nunca sorprende", "Repetir es una decisión, no un error"], menos: ["Es la variante menos «difícil» de las tres"] },
+  { k: "B", nombre: "Tentación", idea: "El usado se ve tenue y con borde rojo punteado, como medio apagado, pero se puede tocar. La hoja de confirmación es la misma. Dice «no deberías» sin decir «no puedes».",
+    mas: ["Se distingue a la primera de un equipo libre", "Mantiene el lenguaje de Normal (apagado = usado)"], menos: ["Tenue se confunde con apagado; hay que probarlo con gente"] },
+  { k: "C", nombre: "Memoria", idea: "Ninguna pista: los usados se ven igual que los demás y se eligen sin confirmación. Te enteras del repetido cuando empieza el partido, con la vida menos y el veto. Difícil de verdad: hay que acordarse.",
+    mas: ["La más difícil, la que más se presta a la plática del grupo"], menos: ["Castiga el olvido, no la decisión", "Más quejas y reclamos a soporte", "Nada que la distinga de un error de la app"] },
+];
+const mitadUep = (k, key, local, f, veto) => {
+  const st = s3[k], [n] = EQ[key], usado = USADO[key], mio = st.el === key, esVeto = veto === key;
+  const lugar = local ? "Local" : "Visita";
+  let cls = "mitad", marca = "", d = `<span class="d">${lugar}</span>${forma(f)}`;
+  if (p3 === "elegir" || p3 === "veto") {
+    if (esVeto) { cls += " vetada"; marca = `<span class="marca oscura">${candado(9, "#fff")} Vetado</span>`; d = `<span class="d">favorito disponible</span>`; }
+    else if (mio) { cls += " mia" + (usado ? " repetida" : ""); d = `<span class="d">${usado ? "Repetido · −1" : "Tu equipo"}</span>`; }
+    else if (usado && k === "A") { marca = `<span class="marca">${usado} · −1</span>`; d = `<span class="d">usado en ${usado}</span>`; }
+    else if (usado && k === "B") { cls += " tentacion"; d = `<span class="d">usado en ${usado}</span>`; }
+  }
+  const tocable = !esVeto;
+  return `<button type="button" class="${cls}" data-v="${k}" data-eq="${key}" ${tocable ? "" : "disabled"} aria-label="${esc(n)}, ${lugar}${usado ? ", usado en " + usado : ""}${esVeto ? ", vetado" : ""}">${marca}${pr(key)}<span class="n">${esc(n)}</span>${d}</button>`;
+};
+const pantallaT3 = (k) => {
+  const st = s3[k];
+  const veto = p3 === "veto" ? "tol" : null;
+  const lista = p3 === "veto" ? J6 : J5;
+  const vidas = p3 === "veto" ? 3 : 4;
+  let cab = `<div class="cabeza vidrio"><div class="f"><span class="liga">Los del barrio</span>${corazones(vidas)}</div><div class="contexto"><span class="pild">Liga MX · ${p3 === "veto" ? "J6" : "J5"}</span><span class="pild">Del grupo</span><span class="pild dificil">Difícil</span></div></div>`;
+  if (p3 === "veto") {
+    cab += k === "C"
+      ? `<div class="castigo"><span>${corazon(true, 22)}</span><div class="tx"><b>Repetiste a América en la J5</b>−1 vida y Toluca vetado esta jornada</div></div>`
+      : `<div class="castigo"><span>${candado(20, "#D8FF5E")}</span><div class="tx"><b>Sin Toluca esta jornada</b>Castigo por repetir a América en la J5</div></div>`;
+  }
+  const partidos = lista.map(([a, b, h, fa, fb]) => `<div class="partido vidrio"><div class="cab"><b>${esc(EQ[a][0])} vs ${esc(EQ[b][0])}</b><span>${h}</span></div><div class="dos">${mitadUep(k, a, true, fa, veto)}${mitadUep(k, b, false, fb, veto)}</div></div>`).join("");
+  const eq = st.hoja ? EQ[st.hoja][0] : "";
+  const hoja = (k !== "C") ? `<div class="velo-h ${st.hoja ? "abierto" : ""}" data-v="${k}" data-cerrar="1"></div>
+    <div class="hojita ${st.hoja ? "abierta" : ""}" role="dialog" aria-label="Repetir equipo" ${st.hoja ? "" : "aria-hidden=\"true\""}><div class="asa"></div>
+      <h4>${st.hoja ? pr(st.hoja, 26) : ""}¿Repetir a ${esc(eq)}?</h4>
+      <div class="costo">
+        <div><i style="color:#E5484D">−1</i>Una vida al empezar el partido</div>
+        <div><i>${candado(14, "#0C0B12")}</i>Sin el favorito disponible la J6</div>
+        <div><i style="color:#B87400">±</i>Si no gana, cuesta otra vida</div>
+      </div>
+      <div class="dosb"><button type="button" class="boton claro" data-v="${k}" data-cerrar="1">Cancelar</button><button type="button" class="boton rojo" data-v="${k}" data-confirmar="1">Repetir</button></div>
+    </div>` : "";
+  return tel(cab + partidos, hoja, true, 2);
+};
+const pintarT3 = () => { $("#t3").innerHTML = V3.map((v) => `<div class="var">${varCab(v)}<div id="t3-${v.k}">${pantallaT3(v.k)}</div>${varNotas(v)}</div>`).join(""); };
+pintarT3();
+$("#t3").addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-v]"); if (!b || b.disabled) return;
+  const k = b.dataset.v, st = s3[k];
+  if (b.dataset.cerrar) st.hoja = null;
+  else if (b.dataset.confirmar) { st.el = st.hoja; st.hoja = null; }
+  else if (b.dataset.eq) {
+    const e = b.dataset.eq;
+    if (st.el === e) st.el = null;
+    else if (USADO[e] && k !== "C" && p3 === "elegir") st.hoja = e;
+    else st.el = e;
+  }
+  const scroll = $("#t3-" + k + " .cuerpo")?.scrollTop || 0;
+  $("#t3-" + k).innerHTML = pantallaT3(k);
+  const c = $("#t3-" + k + " .cuerpo"); if (c) c.scrollTop = scroll;
+});
+$("#c3").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button[data-p3]"); if (!b) return;
+  p3 = b.dataset.p3;
+  for (const x of $("#c3").querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
+  for (const k of ["A", "B", "C"]) { s3[k].hoja = null; s3[k].el = p3 === "veto" ? null : s3[k].el; }
+  pintarT3();
+});
+for (const v of document.querySelectorAll(".jor .v")) v.innerHTML = corazones(+v.dataset.c, 15, !!v.dataset.claro);
+
+/* Portada: el paso nuevo con la mezcla recomendada */
+s2.P = { el: "propia", dif: "dificil" };
+$("#portada-tel").innerHTML = (() => { const g = s2.B; s2.B = s2.P; const h = pasoJuego("B").replace(/data-v="B"/g, 'data-v="P" disabled'); s2.B = g; return h; })();
+
+/* ── Decisiones ────────────────────────────────────────────────────── */
+const DECS = [
+  ["D1", "¿Qué variante en cada pieza?", ["Temporada A · chips", "Elección B · tarjetas", "Difícil A · marcado"], [0, 1, 2], "Se pueden mezclar: es una pieza por cambio."],
+  ["D2", "¿Cuántas temporadas hacia adelante se ofrecen?", ["La en curso y la siguiente", "Hasta dos adelante"], [0], "Con una basta para el Clausura hoy y para el Apertura en verano. Más lejos, el grupo se enfría."],
+  ["D3", "¿Quién da de alta la temporada anunciada?", ["El panel, a mano", "La ingesta, cuando el proveedor la tenga"], [0], "API-Sports suele publicar la temporada con el calendario, a veces pocas semanas antes (sin verificar para el Clausura 2027). Desde el panel no depende de eso."],
+  ["D4", "En Difícil, ¿el repetido juega normal?", ["Sí: si no gana, otra vida", "No: solo la vida del castigo"], [0], "Si no jugara, repetir a un equipo débil saldría gratis frente a elegir uno que pierde."],
+  ["D5", "¿Qué es «el equipo favorito disponible»?", ["El más probable de ganar entre los que puedes usar", "Tu equipo favorito de En vivo"], [0], "El primero castiga de verdad y no se esquiva; el segundo depende de que tengas favoritos."],
+  ["D6", "¿Cuándo se fija el veto?", ["Al empezar el partido del repetido", "Al abrir la jornada siguiente"], [0], "Así se sabe desde el momento de la infracción y no cambia aunque se muevan las probabilidades."],
+  ["D7", "¿«De visita» paga en los grupos propios?", ["Solo la elección general", "En cada tablero"], [0], "Si pagara por tablero, crear grupos propios sería una forma de juntar Chispas."],
+  ["D8", "¿Pronos juega en los grupos propios?", ["Sí, elige en cada uno", "No, solo en generales"], [0], "Compite igual que cualquiera: es una regla de la casa. Quien administra lo puede quitar, como hoy."],
+  ["D9", "¿Lo mismo para la quiniela?", ["No: la quiniela ya pasa de temporada en temporada", "Sí, grupos de quiniela por temporada"], [0], "Un grupo de quiniela hoy sigue vivo entre temporadas con su tabla por temporada; atarlo a una no le agrega nada."],
+];
+$("#decs").innerHTML = DECS.map(([id, q, ops, rec, p]) => `<div class="dec"><div class="q"><em>${id}</em><span>${esc(q)}</span></div><div class="ops">${ops.map((o, i) => `<span class="${rec.includes(i) ? "rec" : ""}">${esc(o)}</span>`).join("")}</div><p>${esc(p)}</p></div>`).join("");
+}
+</script>
+</body>
+</html>

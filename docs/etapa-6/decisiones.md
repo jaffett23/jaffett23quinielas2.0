@@ -826,3 +826,19 @@ Para probar con partidos reales antes del Clausura, y aprovechando que en la app
   Apple el 9 de diciembre de 2026 a las 22:00 UTC**. Android 2.1.0 (21) compilada en la nube y
   entregada a Braulio para la prueba cerrada. Número de compilación a mano desde aquí
   (`appVersionSource: local`). Coin va dentro y apagado.
+
+## 7. Grupos de Último en pie: temporada, elección propia y modo Difícil
+
+- **Pedido por Braulio el 11 de diciembre de 2026:** (1) elegir liga y temporada al crear un
+  grupo, también una que aún no empieza (ej. Liga MX Apertura); (2) elegir si el grupo juega con
+  la elección general o con una propia; (3) dificultad Normal (el usado se apaga) o Difícil
+  (nada se apaga; repetir cuesta una vida y vetar al favorito disponible la jornada siguiente).
+- **Paso 1 · artefacto** `55-grupos-uep.html` (https://claude.ai/artifact/1ZegEsp9cWSqW8GWKSHoR5),
+  presentado el 11 de diciembre de 2026. Tres variantes por pieza: temporada A chips /
+  B línea de tiempo / C tarjetas; elección A segmentos / B tarjetas con dibujo / C ajustes;
+  Difícil A marcado / B tentación / C memoria. Recomendadas: A, B y A. Decisiones D1–D9 en el
+  artefacto. **Espera validación; nada construido.**
+- Hallazgos al leer el código: Difícil solo cabe con elección propia (la general es la del país,
+  donde el usado se apaga); la Clausura 2027 todavía no existe en la base (hace falta una
+  temporada «anunciada»); cambian cuatro reglas de CLAUDE.md (una elección por jornada, no
+  repetir, arranque de un grupo y lo fijo de un grupo). Migración prevista: 057. Sin compilación.
