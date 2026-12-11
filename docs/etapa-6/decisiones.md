@@ -898,7 +898,9 @@ Para probar con partidos reales antes del Clausura, y aprovechando que en la app
     si LaLiga tiene una jornada de arranque abierta).
   - Pendiente para el paso 4: avisos de los tableros propios (hoy el aviso de «elegir» solo mira
     la elección general) y la ingesta de la temporada anunciada (la reconoce por el nombre exacto).
-- **Paso 4 · la 058** (11 de diciembre de 2026, `supabase/migrations/058_avisos_uep_grupos.sql`, **sin aplicar**).
+- **Paso 4 · la 058** (11 de diciembre de 2026, `supabase/migrations/058_avisos_uep_grupos.sql`). **APLICADA por Braulio
+  en producción el 11 de diciembre de 2026 (~20:53 UTC)**: `avisos_parchado` y `avisos_cerrado` en `true`; ensayo en
+  producción **6/6**, dentro del horario de avisos.
   - `avisos_generar` gana el bloque «2b»: el aviso de elegir de Último en pie también cuenta los
     tableros propios pendientes (el grupo ya arrancó, la jornada está en su rango, sigues con vida
     y aún no eliges ahí). Usa **la misma llave** (`uep:<jornada>`) que el aviso general, así que
