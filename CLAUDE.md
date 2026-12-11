@@ -276,6 +276,7 @@ docs/proveedores/          qué se puede pedir a API-Sports y qué tiene ESPN
 | `calificacion.ts` | el motor de puntos, penales incluidos · lo describen las reglas, no al revés |
 | `tabla.ts` | el orden de una tabla y su desempate |
 | `ultimo-en-pie.ts` | qué cobra cada jornada, el desempate y qué se puede elegir |
+| `grupo-uep.ts` | grupos de Último en pie: temporada para crear, elección propia, Difícil y el favorito vetado · por construir en la base (057) |
 | `pronos.ts` · `pronos-futbol.ts` · `pronos-nfl.ts` | qué marcador maximiza los puntos esperados |
 | `duelo.ts` | tú contra Pronos · solo las jornadas que jugaron los dos |
 | `pozo.ts` | el reparto del pozo · gemelo de la función de la base |

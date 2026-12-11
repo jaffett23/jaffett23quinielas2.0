@@ -855,7 +855,14 @@ Para probar con partidos reales antes del Clausura, y aprovechando que en la app
   en todos los grupos» → en todos los generales; con D4 una jornada con repetido cuesta
   exactamente una vida; con Memoria, el historial de elecciones del grupo sigue a la vista
   (es lo que permite acordarse) y solo la pantalla de elegir no da pistas.
-- Siguiente: paso 2, la regla pura (`packages/reglas`), y después la 057.
+- **Paso 2 · la regla pura** (11 de diciembre de 2026): `packages/reglas/src/grupo-uep.ts` con
+  14 pruebas (`grupo-uep.test.ts`): `configuracionValida`, `conPronos`, `pagaDeVisita`,
+  `temporadasParaCrear` (en curso con jornadas por empezar + la siguiente, incluida la anunciada
+  por su fecha aproximada), `cuentaRegresiva` (ya · días hasta 13 · semanas hasta 8 · meses),
+  `esRepetida`, `costoDificil` (repetido = 1, gane o pierda; anulada = 0), `favoritoDisponible`
+  (probabilidad del proveedor → lugar en la tabla → id menor; null con un solo libre o nadie;
+  con todo usado mira a todos) y `tocables` (Normal apaga usados; Difícil solo el vetado, y
+  nunca deja sin opción). Reglas 241/241, tsc limpio. Espera validación antes de la 057.
 - Hallazgos al leer el código: Difícil solo cabe con elección propia (la general es la del país,
   donde el usado se apaga); la Clausura 2027 todavía no existe en la base (hace falta una
   temporada «anunciada»); cambian cuatro reglas de CLAUDE.md (una elección por jornada, no
