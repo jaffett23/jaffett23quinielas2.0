@@ -260,7 +260,7 @@ packages/reglas/           las reglas puras · puntos, tablas, Último en pie, P
 packages/ingesta/          API-Sports → base · detalle, noticias, Pronos, avisos, incidencias
 packages/datos/            el cliente de Supabase y los tipos de la base
 packages/legal/            términos, privacidad y reglas · español e inglés, versionados
-supabase/migrations/       001 a 056, se aplican en orden (todas aplicadas)
+supabase/migrations/       001 a 057, se aplican en orden (todas aplicadas)
 supabase/functions/        revisar-imagen · el filtro de la imagen de grupo
 supabase/migracion-v1/     los seis pasos del relevo desde la v1 y su LEEME
 scripts/                   apple-secreto.mjs · tienda-apple.mjs
@@ -276,7 +276,7 @@ docs/proveedores/          qué se puede pedir a API-Sports y qué tiene ESPN
 | `calificacion.ts` | el motor de puntos, penales incluidos · lo describen las reglas, no al revés |
 | `tabla.ts` | el orden de una tabla y su desempate |
 | `ultimo-en-pie.ts` | qué cobra cada jornada, el desempate y qué se puede elegir |
-| `grupo-uep.ts` | grupos de Último en pie: temporada para crear, elección propia, Difícil y el favorito vetado · por construir en la base (057) |
+| `grupo-uep.ts` | grupos de Último en pie: temporada para crear, elección propia, Difícil y el favorito vetado · gemelo de la 057 |
 | `pronos.ts` · `pronos-futbol.ts` · `pronos-nfl.ts` | qué marcador maximiza los puntos esperados |
 | `duelo.ts` | tú contra Pronos · solo las jornadas que jugaron los dos |
 | `pozo.ts` | el reparto del pozo · gemelo de la función de la base |
