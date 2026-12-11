@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   FANTASY, puntosJugador, precioJugador, validarPlantilla, contarCambios, cambiosConCoin,
-  onceFinal, capitanQueDobla, puntosJornada, retosJornada, presupuestoTras, lugaresFantasy,
+  onceFinal, capitanQueDobla, reciboJugador, totalRecibo, puntosJornada, retosJornada, presupuestoTras, lugaresFantasy,
   type CifrasPartido, type JugadorPlantilla, type Plantilla, type Jugado, type Posicion,
 } from "./fantasy.ts";
 
@@ -222,4 +222,47 @@ test("sin desempate: los mismos puntos comparten lugar y el siguiente se salta",
   const t = lugaresFantasy([{ u: "c", puntos: 40 }, { u: "a", puntos: 52 }, { u: "b", puntos: 52 }, { u: "d", puntos: 12 }]);
   assert.deepEqual(t.map((f) => f.lugar), [1, 1, 3, 4]);
   assert.equal(t[2]?.u, "c");
+});
+
+/* ── El recibo de la ficha ──────────────────────────────────────────────── */
+
+test("recibo: la suma de lo que cuenta es igual a los puntos del jugador, en mil casos", () => {
+  const pos: Posicion[] = ["POR", "DEF", "MED", "DEL"];
+  let semilla = 7;
+  const azar = (n: number) => { semilla = (semilla * 1103515245 + 12345) % 2147483648; return semilla % n; };
+  for (let i = 0; i < 1000; i++) {
+    const p = pos[azar(4)];
+    const c = cifras({
+      minutos: azar(95), goles: azar(3), asistencias: azar(3), atajadas: azar(9), penalesAtajados: azar(2),
+      penalesFallados: azar(2), amarillas: azar(2), rojas: azar(2), autogoles: azar(2), recibidosEnCancha: azar(4),
+    });
+    for (const enJuego of [true, false]) {
+      assert.equal(totalRecibo(reciboJugador(p, c, { enJuego })), puntosJugador(p, c));
+      assert.equal(totalRecibo(reciboJugador(p, c, { enJuego, capitan: true })), 2 * puntosJugador(p, c));
+    }
+  }
+});
+
+test("recibo: un defensa en el 34' sin gol en contra tiene la portería y el 60' por venir", () => {
+  const f = reciboJugador("DEF", cifras({ minutos: 34, recibidosEnCancha: 0, goles: 1 }), { enJuego: true });
+  assert.deepEqual(f.map((x) => [x.concepto, x.valor, x.estado]), [
+    ["minutos", 1, "cuenta"], ["minutos60", 1, "va"], ["gol", 6, "cuenta"], ["porteria_cero", 4, "va"],
+  ]);
+});
+
+test("recibo: con el partido terminado no quedan pendientes, y la portería perdida va tachada", () => {
+  const terminado = reciboJugador("DEF", cifras({ minutos: 45, recibidosEnCancha: 0 }));
+  assert.ok(terminado.every((x) => x.estado !== "va"));
+  const perdida = reciboJugador("POR", cifras({ minutos: 90, recibidosEnCancha: 3, atajadas: 7 }), { enJuego: true });
+  assert.deepEqual(perdida.map((x) => [x.concepto, x.valor, x.estado]), [
+    ["minutos60", 2, "cuenta"], ["porteria_cero", 0, "perdido"], ["atajadas", 2, "cuenta"], ["recibidos", -1, "cuenta"],
+  ]);
+});
+
+test("recibo: el delantero no tiene portería en cero y el capitán dobla lo que ya cuenta", () => {
+  const uno = reciboJugador("DEF", cifras({ minutos: 90, recibidosEnCancha: 1 }));
+  assert.deepEqual(uno.map((x) => [x.concepto, x.valor]), [["minutos60", 2], ["porteria_cero", 0], ["recibidos", 0]]);
+  const f = reciboJugador("DEL", cifras({ minutos: 70, goles: 2, amarillas: 1 }), { capitan: true, enJuego: true });
+  assert.deepEqual(f.map((x) => [x.concepto, x.valor]), [["minutos60", 2], ["gol", 8], ["amarilla", -1], ["capitan", 9]]);
+  assert.deepEqual(reciboJugador("MED", cifras({ minutos: 0, goles: 1 })), []);
 });

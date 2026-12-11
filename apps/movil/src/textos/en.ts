@@ -373,6 +373,15 @@ export const en: Textos = {
     pos: { POR: "Goalkeeper", DEF: "Defender", MED: "Midfielder", DEL: "Forward" } as Record<string, string>,
     elegir: { POR: "Pick a goalkeeper", DEF: "Pick a defender", MED: "Pick a midfielder", DEL: "Pick a forward" } as Record<string, string>,
     sinJornada: "No matchday to play.", sinMercado: "Prices arrive before matchday 1.", sinTabla: "The table starts with the first matchday.",
+    recibo: {
+      concepto: {
+        minutos: "Minutes", minutos60: "Minutes", gol: "Goal", asistencia: "Assist", porteria_cero: "Clean sheet",
+        atajadas: "Saves", penal_atajado: "Penalty saved", recibidos: "Goals conceded", penal_fallado: "Penalty missed",
+        amarilla: "Yellow card", roja: "Red card", autogol: "Own goal", capitan: "Captain",
+      } as Record<string, string>,
+      llegar60: "Reach 60'", siLlega: "if they reach 60'", cadaTres: "one per 3", restaDos: "minus one per 2", doble: "double",
+      punteado: "Dashed: can still add", final: "FT", cerrar: "Close", sinCifras: "No stats yet",
+    },
     err: {
       tamano: "Some spots are still empty.", repetido: "A player is repeated.", desconocido: "A player is no longer in the market.",
       formacion: "That formation isn't allowed.", porteros: "Two goalkeepers at most.", por_equipo: "Three from the same team at most.",

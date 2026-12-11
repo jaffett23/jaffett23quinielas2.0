@@ -3,8 +3,10 @@
  * Cada jugador es su playera (la prenda del equipo, nunca un escudo), su nombre en una
  * píldora y debajo su precio; con la jornada en juego, sus puntos en una píldora lima.
  * El que ya cerró lleva candado; el que ya terminó, además, se oscurece.
+ * Al tocar a uno que ya juega se abre su ficha de puntos pegada a él (artefacto 56, 11 dic 2026).
  */
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { useLayoutEffect, useRef, useState, type ReactNode, type Ref } from "react";
+import { Pressable, StyleSheet, Text, View, type HostInstance } from "react-native";
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 import type { Posicion } from "@jaffett23/reglas";
 import { color, fuente, radio } from "@/tema";
@@ -20,17 +22,17 @@ export type Vista = { estado: Estado; puntos: number | null; hora: string | null
 
 type PropsPieza = {
   j: JugadorMercado | undefined; pos: Posicion; gafete: "C" | "V" | null; vista: Vista; vivo: boolean;
-  elegido: boolean; destino: boolean; alPulsar: () => void; testID: string;
+  elegido: boolean; destino: boolean; alPulsar: () => void; testID: string; ref?: Ref<HostInstance>;
 };
 
-export function Pieza({ j, pos, gafete, vista, vivo, elegido, destino, alPulsar, testID }: PropsPieza) {
+export function Pieza({ j, pos, gafete, vista, vivo, elegido, destino, alPulsar, testID, ref }: PropsPieza) {
   const cerrado = vista.estado !== "libre";
   const etiqueta = j
     ? [j.nombre, t.fantasy.pos[j.posicion], gafete === "C" ? t.fantasy.capitan : gafete === "V" ? t.fantasy.vice : null,
        vista.puntos != null ? `${vista.puntos} ${t.fantasy.pts}` : `${j.precio}`, cerrado ? t.fantasy.cerrado : null].filter(Boolean).join(", ")
     : `${t.fantasy.elegir[pos]}`;
   return (
-    <Pressable onPress={alPulsar} style={[e.pieza, elegido && e.piezaElegida, destino && e.piezaDestino]} accessibilityRole="button" accessibilityLabel={etiqueta} accessibilityState={{ selected: elegido }} testID={testID}>
+    <Pressable ref={ref} onPress={alPulsar} style={[e.pieza, elegido && e.piezaElegida, destino && e.piezaDestino]} accessibilityRole="button" accessibilityLabel={etiqueta} accessibilityState={{ selected: elegido }} testID={testID}>
       <View style={[e.playera, vista.estado === "termino" && e.oscuro]}>
         {j ? <Prenda deporte="futbol" c1={j.equipo.c1} c2={j.equipo.c2} patron={j.equipo.patron} tamano={34} /> : <Vacia />}
         {cerrado ? <View style={e.candado}><Candado /></View> : null}
@@ -54,24 +56,60 @@ export function Pieza({ j, pos, gafete, vista, vivo, elegido, destino, alPulsar,
 type PropsCancha = {
   b: Borrador; jugadores: Map<number, JugadorMercado>; vista: (id: number | null) => Vista; vivo: boolean;
   elegido: Lugar | null; destinos: Set<string>; alPulsar: (l: Lugar) => void;
+  /** La ficha de puntos abierta: a quién apunta y lo que lleva dentro. */
+  ficha?: { lugar: Lugar; nodo: ReactNode } | null;
 };
 
 const llave = (l: Lugar) => `${l.lado}:${l.i}`;
+type Caja = { x: number; y: number; w: number; h: number };
+const MARGEN = 8;
 
-export function Cancha({ b, jugadores, vista, vivo, elegido, destinos, alPulsar }: PropsCancha) {
+export function Cancha({ b, jugadores, vista, vivo, elegido, destinos, alPulsar, ficha }: PropsCancha) {
+  const caja = useRef<HostInstance>(null);
+  const piezas = useRef(new Map<string, HostInstance>());
+  const [medida, setMedida] = useState({ w: 0, h: 0 });
+  const [alturaCancha, setAlturaCancha] = useState(0);
+  const [ancla, setAncla] = useState<{ llave: string; c: Caja } | null>(null);
+  const abierta = ficha ? llave(ficha.lugar) : null;
+
+  // Dónde quedó el jugador dentro de la caja (cancha + banca): de ahí cuelga la ficha.
+  useLayoutEffect(() => {
+    const nodo = abierta ? piezas.current.get(abierta) : undefined;
+    if (!abierta || !nodo || !caja.current) { setAncla(null); return; }
+    nodo.measureLayout(caja.current, (x, y, w, h) => setAncla({ llave: abierta, c: { x, y, w, h } }), () => setAncla(null));
+  }, [abierta, medida.w, medida.h]);
+
   const pieza = (lado: Lado, i: number) => {
     const h = b[lado][i]!;
     const l = { lado, i };
     return (
-      <Pieza key={llave(l)} j={h.id != null ? jugadores.get(h.id) : undefined} pos={h.pos} vivo={vivo}
+      <Pieza key={llave(l)} ref={(v: HostInstance | null) => { if (v) piezas.current.set(llave(l), v); else piezas.current.delete(llave(l)); }}
+        j={h.id != null ? jugadores.get(h.id) : undefined} pos={h.pos} vivo={vivo}
         gafete={h.id != null && h.id === b.capitan ? "C" : h.id != null && h.id === b.vice ? "V" : null}
         vista={vista(h.id)} elegido={elegido?.lado === lado && elegido.i === i} destino={destinos.has(llave(l))}
         alPulsar={() => alPulsar(l)} testID={`fantasy-${lado}-${i}`} />
     );
   };
+  let flotante: ReactNode = null;
+  if (ficha && ancla && ancla.llave === abierta && medida.w > 0) {
+    const ancho = Math.min(medida.w - MARGEN * 2, 340);
+    const cx = ancla.c.x + ancla.c.w / 2;
+    const izq = Math.min(Math.max(cx - ancho / 2, MARGEN), medida.w - ancho - MARGEN);
+    // En la mitad de abajo de la cancha (y en la banca) se abre hacia arriba; en la de arriba, hacia abajo.
+    const haciaArriba = ancla.c.y + ancla.c.h / 2 > (alturaCancha || medida.h) / 2;
+    const pico = Math.min(Math.max(cx - izq, 22), ancho - 22);
+    flotante = (
+      <View pointerEvents="box-none" style={[e.ficha, { width: ancho, left: izq }, haciaArriba ? { bottom: medida.h - ancla.c.y + 6 } : { top: ancla.c.y + ancla.c.h + 6 }]}>
+        <View style={[e.pico, { left: pico - 7 }, haciaArriba ? e.picoAbajo : e.picoArriba]} />
+        {ficha.nodo}
+      </View>
+    );
+  }
+
   return (
-    <>
+    <View ref={caja} style={e.caja} onLayout={(ev) => setMedida({ w: ev.nativeEvent.layout.width, h: ev.nativeEvent.layout.height })}>
       <Vidrio style={e.cancha}>
+        <View style={StyleSheet.absoluteFill} pointerEvents="none" onLayout={(ev) => setAlturaCancha(ev.nativeEvent.layout.height)} />
         <View style={e.lineas} pointerEvents="none">
           <View style={e.mitad} />
           <View style={e.circulo} />
@@ -84,7 +122,8 @@ export function Cancha({ b, jugadores, vista, vivo, elegido, destinos, alPulsar 
         <View style={e.bancaRotuloCaja}><Text style={e.bancaRotulo}>{t.fantasy.banca.toUpperCase()}</Text></View>
         <View style={e.bancaFila}>{b.banca.map((_, i) => pieza("banca", i))}</View>
       </Vidrio>
-    </>
+      {flotante}
+    </View>
   );
 }
 
@@ -108,6 +147,15 @@ function Vacia() {
 }
 
 const e = StyleSheet.create({
+  caja: { gap: 10 },
+  ficha: {
+    position: "absolute", zIndex: 20, padding: 12, borderRadius: 18, backgroundColor: color.fondo,
+    borderWidth: 1, borderColor: color.linea,
+    shadowColor: "#1E0A32", shadowOpacity: 0.2, shadowRadius: 24, shadowOffset: { width: 0, height: 10 }, elevation: 14,
+  },
+  pico: { position: "absolute", width: 14, height: 14, backgroundColor: color.fondo, borderColor: color.linea, transform: [{ rotate: "45deg" }] },
+  picoAbajo: { bottom: -7.5, borderRightWidth: 1, borderBottomWidth: 1 },
+  picoArriba: { top: -7.5, borderLeftWidth: 1, borderTopWidth: 1 },
   cancha: { borderRadius: radio.tarjeta, paddingVertical: 14, paddingHorizontal: 6, gap: 12 },
   lineas: { position: "absolute", top: 8, left: 8, right: 8, bottom: 8, borderRadius: 18, borderWidth: 1, borderColor: color.linea, alignItems: "center", justifyContent: "center" },
   mitad: { position: "absolute", left: 0, right: 0, top: "50%", height: 1, backgroundColor: color.linea },

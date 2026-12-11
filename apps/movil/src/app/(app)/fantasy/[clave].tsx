@@ -4,7 +4,8 @@
  * Plantilla: la cancha (Armar A). Antes de la jornada enseña precios y el presupuesto; con la
  * jornada en juego se vuelve la cancha viva (En vivo A): puntos en píldora lima, candado en el
  * que ya cerró y oscuro el que ya terminó. Los que no han jugado se siguen moviendo: cada
- * jugador cierra con su partido.
+ * jugador cierra con su partido. Al tocar a uno que ya juega (o ya terminó) se abre su ficha
+ * de puntos sobre la cancha, con el recibo de lo que sumó (artefacto 56, elegido el 11 dic 2026).
  * Tabla: tu lugar con los tres primeros (Tabla C), de la edición o de la jornada.
  * Todo lo valida Postgres (fantasy_guardar); aquí solo se adelanta para no hacer esperar.
  */
@@ -14,9 +15,10 @@ import { ActivityIndicator, Platform, Pressable, RefreshControl, ScrollView, Sty
 import * as Haptics from "expo-haptics";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
-import { FANTASY, validarPlantilla, type JugadorPlantilla } from "@jaffett23/reglas";
+import { FANTASY, reciboJugador, validarPlantilla, type JugadorPlantilla } from "@jaffett23/reglas";
 import { aPlantilla, costo, desdeGuardada, gafetesPorOmision, ids, intercambiar, mismo, poner, porEquipo, vacio, type Borrador, type Lugar } from "@/fantasy/borrador";
 import { Cancha, type Vista } from "@/fantasy/Cancha";
+import { FichaPuntos, type Marcador } from "@/fantasy/FichaPuntos";
 import { codigoFantasy, useGuardarPlantilla, useJornadaVivo, useMercado, useMiFantasy, useTablaFantasy, useTemporada, type Ambito, type JugadorMercado } from "@/fantasy/datos";
 import { Mercado } from "@/fantasy/Mercado";
 import { Presupuesto } from "@/fantasy/Presupuesto";
@@ -56,6 +58,7 @@ function Pantalla({ clave }: { clave: string }) {
   const [deJornada, setDeJornada] = useState(false);
   const [borrador, setBorrador] = useState<Borrador | null>(null);
   const [elegido, setElegido] = useState<Lugar | null>(null);
+  const [ficha, setFicha] = useState<Lugar | null>(null);
   const [mercadoAbierto, setMercadoAbierto] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
   const coinActiva = useFuncion("coin").activa;
@@ -132,9 +135,15 @@ function Pantalla({ clave }: { clave: string }) {
   }, [elegido, b, reglas, cerrados, jornada.data]);
 
   const alPulsar = (l: Lugar) => {
-    if (!abierta) return;
     const h = b[l.lado][l.i]!;
-    if (h.id != null && empezo(h.id)) { setElegido(null); setAviso(t.fantasy.cerrado); return; }
+    // El que ya juega (o ya terminó) no se mueve: se abre su ficha de puntos; tocarlo otra vez la cierra.
+    if (h.id != null && empezo(h.id)) {
+      setElegido(null); setAviso(null); toque();
+      setFicha((f) => (f && f.lado === l.lado && f.i === l.i ? null : l));
+      return;
+    }
+    setFicha(null);
+    if (!abierta) return;
     setAviso(null);
     toque();
     if (elegido && elegido.lado === l.lado && elegido.i === l.i) { setElegido(null); return; }
@@ -146,6 +155,25 @@ function Pantalla({ clave }: { clave: string }) {
     setElegido(l);
     if (h.id == null) setMercadoAbierto(true);
   };
+
+  const abrev = useMemo(() => new Map((mercado.data ?? []).map((j) => [j.equipo.id, j.equipo.abrev])), [mercado.data]);
+  const fichaId = ficha ? b[ficha.lado][ficha.i]?.id ?? null : null;
+  const fichaNodo = (() => {
+    const j = fichaId != null ? jugadores.get(fichaId) : undefined;
+    if (!ficha || fichaId == null || !j) return null;
+    const p = partidoDe(fichaId);
+    const c = jornada.data?.cifras.find((x) => x.jugador_id === fichaId && (!p || x.partido_id === p.id))
+      ?? jornada.data?.cifras.find((x) => x.jugador_id === fichaId);
+    const capitan = d?.vivo?.capitan_dobla === fichaId;
+    const filas = c ? reciboJugador(j.posicion, {
+      minutos: c.minutos, goles: c.goles, asistencias: c.asistencias, atajadas: c.atajadas, penalesAtajados: c.penales_atajados,
+      penalesFallados: c.penales_fallados, amarillas: c.amarillas, rojas: c.rojas, autogoles: c.autogoles, recibidosEnCancha: c.recibidos_en_cancha,
+    }, { capitan, enJuego: p?.estatus === "en_curso" }) : [];
+    const marcador: Marcador | null = p && p.goles_local != null && p.goles_visitante != null && (p.estatus === "en_curso" || p.estatus === "final")
+      ? { local: abrev.get(p.local_id) ?? "", visitante: abrev.get(p.visitante_id) ?? "", gl: p.goles_local, gv: p.goles_visitante, vivo: p.estatus === "en_curso", minuto: p.minuto }
+      : null;
+    return <FichaPuntos j={j} filas={filas} total={vista(fichaId).puntos ?? 0} capitan={capitan} marcador={marcador} alCerrar={() => setFicha(null)} />;
+  })();
 
   const sel = elegido ? b[elegido.lado][elegido.i] : undefined;
   const sale = sel?.id != null ? jugadores.get(sel.id) : undefined;
@@ -237,7 +265,7 @@ function Pantalla({ clave }: { clave: string }) {
             {equis}
           </Vidrio>
 
-          <Segmento<Pestana> opciones={[["plantilla", t.fantasy.plantilla], ["tabla", t.fantasy.tabla]]} valor={pestana} alCambiar={(v) => { setPestana(v); setElegido(null); }} />
+          <Segmento<Pestana> opciones={[["plantilla", t.fantasy.plantilla], ["tabla", t.fantasy.tabla]]} valor={pestana} alCambiar={(v) => { setPestana(v); setElegido(null); setFicha(null); }} />
 
           {pestana === "tabla" ? (
             <Tabla tabla={tabla.data} cargando={tabla.isPending} ambito={ambito} alAmbito={setAmbito}
@@ -253,7 +281,8 @@ function Pantalla({ clave }: { clave: string }) {
                   cambios={antes ? { hechos, pagados: d.cambios.pagados } : null} />
               ) : null}
               {aviso ? <Text style={e.aviso} accessibilityLiveRegion="polite" testID="fantasy-aviso">{aviso}</Text> : null}
-              <Cancha b={b} jugadores={jugadores} vista={vista} vivo={enVivo} elegido={elegido} destinos={destinos} alPulsar={alPulsar} />
+              <Cancha b={b} jugadores={jugadores} vista={vista} vivo={enVivo} elegido={elegido} destinos={destinos} alPulsar={alPulsar}
+                ficha={ficha && fichaNodo ? { lugar: ficha, nodo: fichaNodo } : null} />
             </>
           )}
         </View>
