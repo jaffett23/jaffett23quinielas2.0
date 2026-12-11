@@ -912,3 +912,13 @@ Para probar con partidos reales antes del Clausura, y aprovechando que en la app
     2027») se adopta sola, con sus jornadas, el día que el proveedor la publique.
   - Probado en la copia local (001–057): la 058 entra limpia dos veces (el bloque queda una sola
     vez) y el ensayo da **6/6** (`supabase/ensayos/058-avisos-uep-grupos-ensayo.sql`).
+
+
+### Fantasy · los puntos de un jugador en vivo · artefacto 56 (11 de diciembre de 2026, sin elegir)
+
+Pedido por Braulio: en la cancha, tocar a un jugador que ya juega y que se despliegue por qué lleva sus puntos.
+`docs/etapa-6/56-fantasy-jugador.html` (https://claude.ai/artifact/UuksEVsCWkeusptbt2SWfz): **A** Recibo (hoja con
+un renglón por concepto, recomendada), **B** Ficha sobre la cancha (píldoras y barra), **C** Minuto a minuto (línea de
+tiempo con acumulado). A y B salen de `fantasy_cifras` (solo app); C pide guardar el id del jugador en los eventos.
+Lo que aún puede sumar (portería en cero, el 60') se pinta punteado y no cuenta.
+

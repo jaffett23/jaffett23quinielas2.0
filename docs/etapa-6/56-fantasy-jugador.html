@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fantasy · los puntos de un jugador en vivo · tres variantes</title>
+<meta name="claude:search" content="Tres variantes para enseñar el desglose de puntos de un jugador de fantasy de futbol durante el partido: hoja con recibo por concepto, ficha flotante sobre la cancha y línea de tiempo minuto a minuto.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 56. Pedido por Braulio el 11 de diciembre de 2026: en la cancha de Fantasy, tocar a un
+   jugador que ya juega y que se despliegue por qué lleva los puntos que lleva.
+   Mismo lenguaje que lo elegido en 50 (la cancha A, lima para lo que suma, magenta para el gafete).
+   Colores de apps/movil/src/tema.ts. Prendas, nunca escudos. Los puntos, con la tabla de 47 §5.2. */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78; --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --lima: #D8FF5E; --lima-tinta: #24330A; --verde: #18A058; --rojo: #E5484D; --rojo-tinta: #B42318; --ambar: #F5A524;
+  --linea: rgba(20,10,40,.10); --velo: rgba(20,10,40,.07);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #fff; color: var(--tinta); font-family: var(--texto); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+svg { display: block; }
+.pagina { max-width: 1180px; margin: 0 auto; padding: 40px max(16px, env(safe-area-inset-left, 0px)) 80px; }
+.etapa { font-size: 13px; color: var(--tinta-2); margin: 0 0 10px; font-weight: 600; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+.entrada { color: var(--tinta-2); max-width: 76ch; margin: 0 0 10px; }
+.supuestos { margin: 18px 0 0; padding: 14px 16px; border-radius: 18px; background: var(--velo); font-size: 13.5px; color: var(--tinta-2); max-width: 90ch; }
+.supuestos b { color: var(--tinta); }
+.estados { position: sticky; top: 0; z-index: 20; padding: 12px 0; margin: 26px 0 18px; background: color-mix(in srgb, #fff 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: grid; gap: 6px; }
+.conmutador { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--velo); max-width: 100%; overflow-x: auto; scrollbar-width: none; justify-self: start; }
+.conmutador button { border: 0; background: none; padding: 8px 14px; min-height: 36px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--tinta-2); white-space: nowrap; }
+.conmutador button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+.leyenda { margin: 0; font-size: 13.5px; color: var(--tinta-2); min-height: 1.5em; }
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 1060px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+.var { display: flex; flex-direction: column; gap: 16px; }
+.var-cab { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 20px; letter-spacing: -.015em; margin: 0; }
+.recomendada { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); align-self: center; }
+.var-idea { margin: 0; color: var(--tinta-2); font-size: 14px; min-height: 6.2em; }
+@media (max-width: 1060px) { .var-idea { min-height: 0; } }
+.notas { margin: 0 auto; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--tinta-2); max-width: 350px; width: 100%; }
+.notas li { position: relative; padding-left: 22px; }
+.notas li::before { content: "+"; position: absolute; left: 2px; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo); }
+.cifra { font-family: var(--titulo); font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+
+/* El teléfono con la cancha de 50·A */
+.tel { position: relative; width: 100%; max-width: 350px; height: 700px; margin: 0 auto; border-radius: 46px; overflow: hidden; isolation: isolate; border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30,10,40,.32);
+  background: radial-gradient(90% 50% at 0% 0%, #FBD3E7 0%, transparent 70%), radial-gradient(90% 50% at 100% 100%, #D6E9FF 0%, transparent 70%), #fff; }
+.tel-cab { padding: 50px 20px 8px; display: flex; justify-content: space-between; align-items: end; }
+.tel-cab h3 { font-family: var(--titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; margin: 0; line-height: 1; }
+.tel-cab .sub { font-size: 12px; color: var(--tinta-2); font-weight: 600; }
+.total-cab { text-align: right; }
+.total-cab .cifra { font-size: 30px; line-height: 1; }
+.cancha { position: relative; margin: 8px 12px 0; height: 470px; border-radius: 26px; background: rgba(255,255,255,.65); border: 1px solid var(--linea); }
+.cancha::before { content: ""; position: absolute; inset: 8px; border: 1.5px solid rgba(20,10,40,.09); border-radius: 18px; }
+.cancha::after { content: ""; position: absolute; left: 50%; top: 50%; width: 80px; height: 80px; transform: translate(-50%,-50%); border: 1.5px solid rgba(20,10,40,.08); border-radius: 50%; }
+.cancha .media { position: absolute; left: 8px; right: 8px; top: 50%; border-top: 1.5px solid rgba(20,10,40,.08); }
+.pieza { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 2px; width: 70px; border: 0; background: none; padding: 0; transition: opacity .2s; }
+.pieza .nom { font-size: 10.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 70px; }
+.pieza .pts { position: absolute; top: -4px; right: 6px; }
+.pieza.fin { opacity: .45; }
+.pieza .gafete { position: absolute; top: -4px; left: 10px; width: 15px; height: 15px; border-radius: 50%; background: var(--magenta); color: #fff; font: 800 8px/15px var(--texto); text-align: center; }
+.pieza .vivo { position: absolute; bottom: 16px; right: 14px; width: 8px; height: 8px; border-radius: 50%; background: var(--verde); box-shadow: 0 0 0 2px #fff; }
+.pieza.tocada .camisa { filter: drop-shadow(0 0 0 var(--magenta)); }
+.pieza.tocada::after { content: ""; position: absolute; top: -6px; left: 50%; width: 52px; height: 52px; transform: translateX(-50%); border-radius: 50%; border: 2px solid var(--magenta); }
+.atenuada .pieza:not(.tocada) { opacity: .35; }
+.pts { display: inline-block; min-width: 24px; padding: 1px 7px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-weight: 800; font-size: 11.5px; text-align: center; font-variant-numeric: tabular-nums; }
+.pts.neg { background: rgba(229,72,77,.14); color: var(--rojo-tinta); }
+.pts.cero { background: var(--velo); color: var(--tinta-2); }
+
+/* A · la hoja con el recibo */
+.hoja { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 30px 30px 0 0; box-shadow: 0 -18px 40px -20px rgba(20,10,40,.35); padding: 10px 20px 26px; display: grid; gap: 12px; animation: sube .35s cubic-bezier(.2,.9,.25,1); }
+.hoja::before { content: ""; justify-self: center; width: 40px; height: 5px; border-radius: 3px; background: #DDD9E2; }
+@keyframes sube { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+.jug { display: flex; align-items: center; gap: 10px; }
+.jug .quien { flex: 1; }
+.jug .quien b { display: block; font-size: 17px; font-family: var(--titulo); letter-spacing: -.015em; line-height: 1.1; }
+.jug .quien span { font-size: 12.5px; color: var(--tinta-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+.minuto { display: inline-flex; align-items: center; gap: 5px; color: var(--verde); font-weight: 700; }
+.minuto::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.minuto.fin { color: var(--tinta-2); } .minuto.fin::before { display: none; }
+.grande { font-size: 40px; line-height: .9; text-align: right; }
+.grande small { display: block; font: 600 11.5px var(--texto); color: var(--tinta-2); letter-spacing: 0; }
+.recibo { display: grid; gap: 0; border-top: 1px solid var(--linea); }
+.renglon { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--linea); font-size: 14px; }
+.renglon .ico { width: 26px; height: 26px; border-radius: 9px; background: var(--velo); display: grid; place-items: center; font-size: 13px; }
+.renglon .que small { color: var(--tinta-3); font-weight: 600; margin-left: 4px; font-size: 12px; }
+.renglon .v { font-weight: 800; font-variant-numeric: tabular-nums; }
+.renglon.va { color: var(--tinta-2); }
+.renglon.va .v { color: var(--tinta-3); border: 1.5px dashed #CFCBD6; border-radius: 99px; padding: 0 7px; font-size: 12.5px; }
+.renglon.perdido { color: var(--tinta-3); }
+.renglon.perdido .que { text-decoration: line-through; text-decoration-color: rgba(20,10,40,.3); }
+.renglon.capi .ico { background: var(--magenta); color: #fff; font-weight: 800; font-size: 11px; }
+.renglon.capi .v { color: var(--magenta-tinta); }
+.suma { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; padding-top: 2px; }
+.suma .cifra { font-size: 22px; }
+
+/* B · la ficha sobre la cancha */
+.ficha { position: absolute; width: 236px; background: #fff; border-radius: 22px; box-shadow: 0 18px 40px -14px rgba(20,10,40,.40), 0 0 0 1px var(--linea); padding: 12px 13px 13px; display: grid; gap: 10px; z-index: 6; animation: brota .28s cubic-bezier(.2,.9,.25,1); transform-origin: var(--ox, 50%) var(--oy, 100%); }
+@keyframes brota { from { transform: scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+.ficha::after { content: ""; position: absolute; left: var(--pico, 50%); width: 14px; height: 14px; background: #fff; transform: translateX(-50%) rotate(45deg); box-shadow: 1px 1px 0 var(--linea); }
+.ficha.abajo::after { bottom: -7px; }
+.ficha.arriba::after { top: -7px; box-shadow: -1px -1px 0 var(--linea); }
+.ficha .jug .quien b { font-size: 15px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px 4px 7px; border-radius: 99px; background: var(--velo); font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.chip b { font-weight: 800; }
+.chip.mas b { color: #12703E; }
+.chip.menos { background: rgba(229,72,77,.10); } .chip.menos b { color: var(--rojo-tinta); }
+.chip.va { background: none; border: 1.5px dashed #CFCBD6; color: var(--tinta-2); }
+.chip.perdido { color: var(--tinta-3); text-decoration: line-through; }
+.barra { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--velo); gap: 2px; }
+.barra i { display: block; height: 100%; }
+.ficha .pie { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--tinta-2); font-weight: 600; }
+.ficha .pie .cifra { font-size: 20px; color: var(--tinta); }
+
+/* C · minuto a minuto */
+.hoja.c { gap: 10px; }
+.partido { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 10px; border-radius: 16px; background: var(--velo); font-weight: 700; font-size: 13px; }
+.partido .marcador { font-family: var(--titulo); font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+.linea { position: relative; display: grid; gap: 0; padding-left: 52px; }
+.linea::before { content: ""; position: absolute; left: 33px; top: 10px; bottom: 10px; width: 2px; background: #E6E2EA; }
+.hito { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 6px 0; font-size: 13.5px; }
+.hito .m { position: absolute; left: -52px; width: 28px; text-align: right; font-size: 12px; font-weight: 700; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.hito::before { content: ""; position: absolute; left: -23px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid #CFCBD6; }
+.hito.mas::before { background: var(--lima); border-color: var(--lima-tinta); }
+.hito.menos::before { background: var(--rojo); border-color: var(--rojo); }
+.hito.ahora::before { background: var(--verde); border-color: var(--verde); box-shadow: 0 0 0 4px rgba(24,160,88,.18); }
+.hito.va { color: var(--tinta-2); }
+.hito .acum { font-size: 11.5px; color: var(--tinta-3); font-weight: 600; margin-left: 6px; }
+.curva { height: 46px; }
+
+.seccion { margin-top: 60px; padding-top: 26px; border-top: 1px solid var(--linea); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(22px, 3vw, 28px); letter-spacing: -.025em; margin: 0 0 8px; }
+.seccion p, .seccion li { color: var(--tinta-2); max-width: 80ch; }
+.seccion b { color: var(--tinta); }
+.tabla { border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+.tabla th, .tabla td { text-align: left; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--linea); }
+.tabla th { color: var(--tinta-3); font-weight: 700; font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { .hoja, .ficha { animation: none; } }
+</style>
+</head>
+<body>
+<main class="pagina">
+  <p class="etapa">Etapa 6 · Fantasy · 56</p>
+  <h1>Los puntos de un jugador, en vivo</h1>
+  <p class="entrada">En la cancha de tu jornada, tocas a un jugador que ya juega (o que ya terminó) y se despliega por qué lleva los puntos que lleva. Tres formas de enseñarlo. Mueve el conmutador para ver cuatro jugadores distintos: el capitán, un portero, un defensa con la portería en cero aún en juego y uno que ya terminó.</p>
+  <p class="supuestos"><b>Datos de muestra.</b> LaLiga, jornada 16. Los puntos siguen la tabla de Fantasy: minutos (1, o 2 desde el 60'), gol (6 portero o defensa, 5 medio, 4 delantero), asistencia 3, portería en cero desde el 60' (4 portero o defensa, 1 medio), portero +1 por cada 3 atajadas y +5 por penal atajado, −1 por cada 2 goles recibidos (portero o defensa), −1 amarilla, −3 roja, −2 penal fallado, −2 autogol; el capitán, doble. <b>Lo que aún puede cambiar</b> (la portería en cero que no llega al 60', por ejemplo) se pinta punteado y no suma hasta que se cumple.</p>
+
+  <div class="estados">
+    <div class="conmutador" id="momento" role="group" aria-label="Jugador tocado"></div>
+    <p class="leyenda" id="leyenda" aria-live="polite"></p>
+  </div>
+
+  <div class="tres" id="tres"></div>
+
+  <section class="seccion">
+    <h2>Qué cuesta cada una</h2>
+    <p><b>A</b> y <b>B</b> salen de lo que ya se guarda de cada jugador en cada partido (minutos, goles, asistencias, atajadas, tarjetas, goles recibidos en la cancha): <b>sin peticiones de más a la API y sin tocar la base</b>, solo la app, por actualización. <b>C</b> necesita además <b>el minuto</b> de cada cosa: los eventos del partido ya llegan con su minuto, pero hoy se guardan con el nombre del jugador y no con su id; habría que guardar el id (un cambio chico en la ingesta, también sin peticiones de más). Las atajadas y el 60' no tienen evento: C los pone en el minuto en que se cumplen.</p>
+    <table class="tabla">
+      <tr><th></th><th>A · Recibo</th><th>B · Ficha</th><th>C · Minuto a minuto</th></tr>
+      <tr><td>Peticiones a la API</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>Cambios en la base</td><td>No</td><td>No</td><td>Guardar el id del jugador en los eventos</td></tr>
+      <tr><td>La cancha sigue a la vista</td><td>A medias (la hoja tapa abajo)</td><td>Sí</td><td>A medias</td></tr>
+    </table>
+  </section>
+</main>
+
+<script>
+const camisa = (c1, c2, t = 44) => `<svg class="camisa" width="${t}" height="${t}" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 4l-6 3-3 7 5 2v12h18V16l5-2-3-7-6-3c-.6 2-2.6 3.2-5 3.2S11.6 6 11 4z" fill="${c1}" stroke="rgba(12,11,18,.18)" stroke-width=".8"/><path d="M13 7.5v20.5h2.2V7.9M17 7.9V28h2.2V7.5" fill="${c2}"/></svg>`;
+const EQ = { BAR: ["#A50044", "#004D98"], ATM: ["#CB3524", "#FFFFFF"], RMA: ["#FFFFFF", "#E6E2EA"], BET: ["#0BB363", "#FFFFFF"], ATH: ["#EE2523", "#FFFFFF"], VIL: ["#FFE667", "#005187"], RSO: ["#0067B1", "#FFFFFF"], SEV: ["#FFFFFF", "#D4021D"] };
+
+// El once (4-4-2) y cómo va cada uno. e: espera | juega | fin. p: puntos ya con el capitán.
+const ONCE = [
+  { id: "raphinha", n: "Raphinha", eq: "BAR", x: 34, y: 12, e: "juega", p: 18, capi: true },
+  { id: "mbappe", n: "Mbappé", eq: "RMA", x: 66, y: 12, e: "espera", p: 0 },
+  { id: "baena", n: "Baena", eq: "ATM", x: 12, y: 34, e: "juega", p: 2 },
+  { id: "guler", n: "Güler", eq: "RMA", x: 37, y: 34, e: "espera", p: 0 },
+  { id: "flopez", n: "F. López", eq: "BAR", x: 63, y: 34, e: "juega", p: 7 },
+  { id: "yamal", n: "Yamal", eq: "BAR", x: 88, y: 34, e: "fin", p: 5 },
+  { id: "grimaldo", n: "Grimaldo", eq: "ATM", x: 12, y: 60, e: "juega", p: 1 },
+  { id: "hancko", n: "Hancko", eq: "ATM", x: 37, y: 60, e: "juega", p: 0 },
+  { id: "vivian", n: "Vivian", eq: "ATH", x: 63, y: 60, e: "fin", p: 4 },
+  { id: "mosquera", n: "Mosquera", eq: "VIL", x: 88, y: 60, e: "espera", p: 0 },
+  { id: "oblak", n: "Oblak", eq: "ATM", x: 50, y: 84, e: "juega", p: 8 },
+];
+
+// Cada jugador que se puede tocar: su partido, minuto y el desglose.
+// k: concepto · t: texto · d: detalle · v: puntos (sin el doble) · m: minuto · est: "" | va | perdido
+const DESGLOSE = {
+  raphinha: {
+    rot: "Capitán", ley: "Raphinha, tu capitán: gol y asistencia, ya pasó del 60'. Lo suyo vale doble.",
+    pos: "Delantero", partido: ["BAR", 2, 0, "VIL"], min: "67'", vivo: true, capi: true,
+    lineas: [
+      { k: "min", ico: "⏱", t: "Minutos", d: "67'", v: 2, m: [0, 60], txt: ["Titular", "Pasó del 60'"], parte: [1, 1] },
+      { k: "gol", ico: "⚽", t: "Gol", d: "", v: 4, m: [23] },
+      { k: "asi", ico: "👟", t: "Asistencia", d: "", v: 3, m: [51] },
+    ],
+  },
+  oblak: {
+    rot: "Portero", ley: "Oblak: le atajó un penal, lleva 5 atajadas y le metieron uno; la portería en cero se perdió en el 61'.",
+    pos: "Portero", partido: ["ATM", 1, 1, "RSO"], min: "78'", vivo: true,
+    lineas: [
+      { k: "min", ico: "⏱", t: "Minutos", d: "78'", v: 2, m: [0, 60], txt: ["Titular", "Pasó del 60'"], parte: [1, 1] },
+      { k: "pen", ico: "🧤", t: "Penal atajado", d: "", v: 5, m: [34] },
+      { k: "ata", ico: "✋", t: "Atajadas", d: "5 · una cada 3", v: 1, m: [55] },
+      { k: "cero", ico: "🛡", t: "Portería en cero", d: "", v: 4, est: "perdido", m: [61], txt: ["Gol recibido · se pierde la portería en cero"] },
+      { k: "rec", ico: "🥅", t: "Goles recibidos", d: "1 · resta cada 2", v: 0, m: [] },
+    ],
+  },
+  hancko: {
+    rot: "Defensa en vilo", ley: "Hancko: amarilla en el 40'. Si llega al 60' sin que le metan gol a su equipo, suma 4 por la portería en cero y 1 por el 60'.",
+    pos: "Defensa", partido: ["ATM", 1, 0, "RSO"], min: "55'", vivo: true,
+    lineas: [
+      { k: "min", ico: "⏱", t: "Minutos", d: "55'", v: 1, m: [0], txt: ["Titular"] },
+      { k: "ama", ico: "🟨", t: "Amarilla", d: "", v: -1, m: [40] },
+      { k: "min60", ico: "⏱", t: "Llegar al 60'", d: "", v: 1, est: "va", m: [60] },
+      { k: "cero", ico: "🛡", t: "Portería en cero", d: "", v: 4, est: "va", m: [60] },
+    ],
+  },
+  yamal: {
+    rot: "Ya terminó", ley: "Yamal ya terminó su partido: jugó 90', un gol y una amarilla. Sus puntos ya no se mueven.",
+    pos: "Delantero", partido: ["BAR", 3, 1, "SEV"], min: "Final", vivo: false,
+    lineas: [
+      { k: "min", ico: "⏱", t: "Minutos", d: "90'", v: 2, m: [0, 60], txt: ["Titular", "Pasó del 60'"], parte: [1, 1] },
+      { k: "gol", ico: "⚽", t: "Gol", d: "", v: 4, m: [12] },
+      { k: "ama", ico: "🟨", t: "Amarilla", d: "", v: -1, m: [77] },
+    ],
+  },
+};
+const ORDEN = ["raphinha", "oblak", "hancko", "yamal"];
+let tocado = "raphinha";
+
+const suma = (d) => d.lineas.filter((l) => !l.est).reduce((s, l) => s + l.v, 0);
+const signo = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : "0");
+const pts = (n) => `<span class="pts${n < 0 ? " neg" : n === 0 ? " cero" : ""}">${n}</span>`;
+const jug = (id) => ONCE.find((j) => j.id === id);
+const minuto = (d) => `<span class="minuto${d.vivo ? "" : " fin"}">${d.min}</span>`;
+const partido = (d) => `${d.partido[0]} ${d.partido[1]}–${d.partido[2]} ${d.partido[3]}`;
+
+function cancha(atenuar, dentro = "") {
+  return `<div class="cancha${atenuar ? " atenuada" : ""}"><div class="media"></div>${dentro}${ONCE.map((j) => {
+    const [c1, c2] = EQ[j.eq];
+    return `<button class="pieza ${j.e}${j.id === tocado ? " tocada" : ""}" style="left:${j.x}%;top:${j.y}%" data-id="${j.id}" aria-label="${j.n}">
+      ${camisa(c1, c2)}${j.capi ? `<span class="gafete">C</span>` : ""}${j.e === "juega" ? `<i class="vivo"></i>` : ""}
+      ${j.e !== "espera" ? `<span class="pts${j.p === 0 ? " cero" : ""}">${j.p}</span>` : ""}
+      <span class="nom">${j.n}</span></button>`;
+  }).join("")}</div>`;
+}
+function cabeza() {
+  const total = ONCE.reduce((s, j) => s + j.p, 0);
+  return `<div class="tel-cab"><div><h3>Jornada 16</h3><span class="sub">6 jugando · 3 por jugar</span></div><div class="total-cab"><span class="cifra">${total}</span><div class="sub">pts</div></div></div>`;
+}
+function quien(d, id) {
+  const j = jug(id), [c1, c2] = EQ[j.eq];
+  return `<div class="jug">${camisa(c1, c2, 40)}<div class="quien"><b>${j.n}</b><span>${d.pos} · ${partido(d)} · ${minuto(d)}</span></div>`;
+}
+
+// A · Recibo
+function varA() {
+  const d = DESGLOSE[tocado], base = suma(d), total = d.capi ? base * 2 : base;
+  const renglones = d.lineas.map((l) => `<div class="renglon${l.est ? " " + l.est : ""}"><span class="ico" aria-hidden="true">${l.ico}</span>
+      <span class="que">${l.t}${l.d ? `<small>${l.d}</small>` : ""}${l.est === "va" && l.k !== "min60" ? `<small>si llega al 60'</small>` : ""}</span>
+      <span class="v">${l.est === "perdido" ? "0" : signo(l.v)}</span></div>`).join("");
+  const capi = d.capi ? `<div class="renglon capi"><span class="ico">C</span><span class="que">Capitán<small>doble</small></span><span class="v">+${base}</span></div>` : "";
+  return `<div class="tel">${cabeza()}${cancha(true)}
+    <div class="hoja">${quien(d, tocado)}<div class="grande cifra">${total}<small>pts</small></div></div>
+      <div class="recibo">${renglones}${capi}</div>
+    </div></div>`;
+}
+
+// B · Ficha sobre la cancha
+function varB() {
+  const d = DESGLOSE[tocado], j = jug(tocado), base = suma(d), total = d.capi ? base * 2 : base;
+  const chips = d.lineas.filter((l) => !(l.k === "rec" && l.v === 0)).map((l) => {
+    const cls = l.est === "va" ? "va" : l.est === "perdido" ? "perdido" : l.v < 0 ? "menos" : "mas";
+    return `<span class="chip ${cls}"><span aria-hidden="true">${l.ico}</span>${l.t === "Minutos" ? l.d : l.t}<b>${l.est ? signo(l.v) : signo(l.v)}</b></span>`;
+  }).join("") + (d.capi ? `<span class="chip mas" style="background:rgba(239,48,147,.12)"><span style="color:#C81F78">C</span>Doble<b style="color:#C81F78">+${base}</b></span>` : "");
+  // La barra: cada concepto que suma, a su tamaño.
+  const que = d.lineas.filter((l) => !l.est && l.v > 0);
+  const bruto = que.reduce((s, l) => s + l.v, 0) * (d.capi ? 2 : 1);
+  const colores = ["#B9E83A", "#D8FF5E", "#EAFFA8", "#C6F06A"];
+  const barra = que.map((l, i) => `<i style="flex:${l.v * (d.capi ? 2 : 1)};background:${colores[i % colores.length]}"></i>`).join("")
+    + d.lineas.filter((l) => !l.est && l.v < 0).map((l) => `<i style="flex:${-l.v};background:#F3A7A9"></i>`).join("");
+  // Se abre arriba del jugador si está abajo en la cancha; si está arriba, debajo. El pico apunta a él.
+  const W = 326, H = 470, ANCHO = 236;
+  const cx = (j.x / 100) * W, cy = (j.y / 100) * H;
+  const izq = Math.max(6, Math.min(W - ANCHO - 6, cx - ANCHO / 2));
+  const arriba = j.y > 50;
+  const pos = arriba ? `bottom:${H - cy + 34}px` : `top:${cy + 46}px`;
+  const ficha = `<div class="ficha ${arriba ? "abajo" : "arriba"}" style="${pos};left:${izq}px;--pico:${cx - izq}px;--ox:${cx - izq}px;--oy:${arriba ? "100%" : "0%"}">
+      ${quien(d, tocado)}</div>
+      <div class="chips">${chips}</div>
+      <div class="barra" aria-hidden="true">${barra}</div>
+      <div class="pie"><span>${d.lineas.some((l) => l.est === "va") ? "Punteado: aún puede sumar" : d.vivo ? "Se mueve con el partido" : "Ya no cambia"}</span><span class="cifra">${total}</span></div>
+    </div>`;
+  return `<div class="tel">${cabeza()}${cancha(false, ficha)}    </div></div>`;
+}
+
+// C · Minuto a minuto
+function varC() {
+  const d = DESGLOSE[tocado], base = suma(d), total = d.capi ? base * 2 : base, x = d.capi ? 2 : 1;
+  const hitos = [];
+  for (const l of d.lineas) {
+    if (l.k === "rec") continue;
+    if (l.k === "min" || l.k === "min60") l.m.forEach((m, i) => hitos.push({ m, t: l.est === "va" ? "Llegar al 60'" : l.txt[i], v: l.parte ? l.parte[i] : l.v, est: l.est }));
+    else if (l.k === "cero" && l.est === "perdido") hitos.push({ m: l.m[0], t: l.txt[0], v: 0, est: "perdido" });
+    else hitos.push({ m: l.m[0], t: l.t + (l.d ? ` · ${l.d}` : ""), v: l.v, est: l.est });
+  }
+  hitos.sort((a, b) => a.m - b.m || (a.est ? 1 : -1));
+  let acum = 0;
+  // Lo que falta por cumplirse va después de «Ahora».
+  const pendientes = hitos.filter((h) => h.est === "va");
+  const fila = (h) => {
+    if (!h.est) acum += h.v * x;
+    const cls = h.est === "va" ? "va" : h.v > 0 ? "mas" : h.v < 0 ? "menos" : "";
+    return `<div class="hito ${cls}"><span class="m">${h.m}'</span><span>${h.t}${!h.est ? `<span class="acum">${acum}</span>` : ""}</span>
+      ${h.est === "va" ? `<span class="pts cero" style="border:1.5px dashed #CFCBD6;background:none">${signo(h.v * x)}</span>` : h.v === 0 ? "" : pts(h.v * x)}</div>`;
+  };
+  const filas = hitos.filter((h) => h.est !== "va").map(fila);
+  if (d.vivo) filas.push(`<div class="hito ahora"><span class="m">${d.min.replace("'", "")}'</span><span><b>Ahora</b></span><span class="cifra" style="font-size:18px">${total}</span></div>`);
+  else filas.push(`<div class="hito"><span class="m">90'</span><span><b>Final</b></span><span class="cifra" style="font-size:18px">${total}</span></div>`);
+  filas.push(...pendientes.map(fila));
+  return `<div class="tel">${cabeza()}${cancha(true)}
+    <div class="hoja c">${quien(d, tocado)}<div class="grande cifra">${total}<small>pts${d.capi ? " · doble" : ""}</small></div></div>
+      <div class="linea">${filas.join("")}</div>
+    </div></div>`;
+}
+
+const VARIANTES = [
+  { letra: "A", nombre: "Recibo", rec: true, f: varA,
+    idea: "Una hoja desde abajo, como un recibo: un renglón por cada cosa que sumó o restó, con su valor, y el doble del capitán al final. Lo que aún puede pasar (la portería en cero antes del 60') va punteado y no cuenta.",
+    notas: [["Responde directo «¿por qué lleva 18?»: se suma con los ojos.", 1], ["Sale de lo que ya se guarda: solo cambia la app.", 1], ["Tapa la mitad de la cancha mientras está abierta.", 0]] },
+  { letra: "B", nombre: "Ficha sobre la cancha", f: varB,
+    idea: "Una ficha que brota del jugador, sin tapar la cancha: lo que sumó en píldoras y una barra que dice de dónde salieron sus puntos. Tocas a otro y la ficha salta a él.",
+    notas: [["Sigues viendo a tu once y puedes ir de jugador en jugador.", 1], ["Sale de lo que ya se guarda: solo cambia la app.", 1], ["Más apretada: con muchos conceptos (un portero) se lee menos de un vistazo.", 0]] },
+  { letra: "C", nombre: "Minuto a minuto", f: varC,
+    idea: "Su partido contado en el tiempo: en qué minuto llegó cada punto, con el acumulado al lado, hasta «Ahora». Lo que falta por cumplirse queda punteado al final.",
+    notas: [["Cuenta la historia: ves cuándo cambió todo.", 1], ["La más rica para el capitán y los porteros.", 1], ["Pide guardar el id del jugador en los eventos (ingesta, sin peticiones de más).", 0]] },
+];
+
+const sel = document.getElementById("momento");
+sel.innerHTML = ORDEN.map((id) => `<button data-id="${id}" aria-pressed="${id === tocado}">${DESGLOSE[id].rot}</button>`).join("");
+sel.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; tocado = b.dataset.id; pintar(); });
+document.getElementById("tres").addEventListener("click", (e) => { const b = e.target.closest(".pieza"); if (!b || !DESGLOSE[b.dataset.id]) return; tocado = b.dataset.id; pintar(); });
+
+function pintar() {
+  sel.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.id === tocado)));
+  document.getElementById("leyenda").textContent = DESGLOSE[tocado].ley;
+  document.getElementById("tres").innerHTML = VARIANTES.map((v) => `<section class="var">
+    <div class="var-cab"><span class="var-letra">${v.letra}</span><h2 class="var-nombre">${v.nombre}</h2>${v.rec ? `<span class="recomendada">Recomendada</span>` : ""}</div>
+    <p class="var-idea">${v.idea}</p>${v.f()}
+    <ul class="notas">${v.notas.map(([t, b]) => `<li class="${b ? "" : "menos"}">${t}</li>`).join("")}</ul></section>`).join("");
+}
+pintar();
+</script>
+</body>
+</html>
