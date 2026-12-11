@@ -916,11 +916,32 @@ Para probar con partidos reales antes del Clausura, y aprovechando que en la app
     vez) y el ensayo da **6/6** (`supabase/ensayos/058-avisos-uep-grupos-ensayo.sql`).
 
 
-### Fantasy · los puntos de un jugador en vivo · artefacto 56 (11 de diciembre de 2026, sin elegir)
+### Fantasy · los puntos de un jugador en vivo · artefacto 56 (11 de diciembre de 2026, elegido A dentro de B)
 
 Pedido por Braulio: en la cancha, tocar a un jugador que ya juega y que se despliegue por qué lleva sus puntos.
 `docs/etapa-6/56-fantasy-jugador.html` (https://claude.ai/artifact/UuksEVsCWkeusptbt2SWfz): **A** Recibo (hoja con
 un renglón por concepto, recomendada), **B** Ficha sobre la cancha (píldoras y barra), **C** Minuto a minuto (línea de
 tiempo con acumulado). A y B salen de `fantasy_cifras` (solo app); C pide guardar el id del jugador en los eventos.
 Lo que aún puede sumar (portería en cero, el 60') se pinta punteado y no cuenta.
+
+**Elegido por Braulio el 11 de diciembre de 2026 (~16:29 de CDMX):** «el formato de la A pero en ficha sobre la cancha
+como B». El recibo de A (un renglón por concepto con su ícono, su detalle y su valor; el doble del capitán al final)
+dentro de la ficha flotante de B, pegada al jugador con un pico que le apunta.
+
+**Cómo quedó hecho** (solo app, viaja por actualización; sin base ni peticiones de más):
+
+- `reciboJugador(pos, cifras, {capitan, enJuego})` y `totalRecibo` en `packages/reglas/src/fantasy.ts`: la suma de lo que
+  cuenta es exactamente `puntosJugador` (doble con capitán), probado en mil casos al azar. Pendientes («va», solo con el
+  partido en curso): llegar al 60' (+1) y la portería en cero (POR/DEF +4, MED +1) mientras no reciba gol. Portería
+  perdida: tachada, en 0. Atajadas y recibidos se enseñan aunque aún no sumen (explican el cero).
+- `useJornadaVivo` lee ahora todas las columnas de `fantasy_cifras` y el marcador del partido (lectura pública de la 055).
+- `fantasy/FichaPuntos.tsx` (el contenido) y `Cancha.tsx` (la ficha flotante): se mide al jugador con `measureLayout`;
+  en la mitad de abajo de la cancha y en la banca abre hacia arriba, en la de arriba hacia abajo. Cabecera: playera,
+  nombre, posición y equipo, marcador con el minuto en vivo (o «Final») y el total grande, el mismo de la píldora.
+- Tocar a un jugador que ya empezó abre su ficha (antes salía el aviso «Su partido ya empezó»); tocarlo otra vez o
+  tocar la ficha la cierra; tocar a otro que ya juega cambia de ficha. Funciona también con la jornada ya cerrada.
+  Con el partido empezado y sin cifras todavía dice «Aún sin cifras».
+- Probado a 390 px en el arnés con datos simulados (capitán 18 = 2+4+3 y +9; portero 8 con penal atajado y la portería
+  perdida; defensa en el 34' con dos pendientes; medio; suplente sin cifras; un jugador sin empezar no abre ficha).
+  Falta verlo en el iPhone con la J16 real de LaLiga.
 

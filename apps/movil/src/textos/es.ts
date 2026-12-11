@@ -349,6 +349,15 @@ export const es = {
     pos: { POR: "Portero", DEF: "Defensa", MED: "Medio", DEL: "Delantero" } as Record<string, string>,
     elegir: { POR: "Elegir portero", DEF: "Elegir defensa", MED: "Elegir medio", DEL: "Elegir delantero" } as Record<string, string>,
     sinJornada: "Sin jornada por jugar.", sinMercado: "Los precios llegan antes de la jornada 1.", sinTabla: "La tabla arranca con la primera jornada.",
+    recibo: {
+      concepto: {
+        minutos: "Minutos", minutos60: "Minutos", gol: "Gol", asistencia: "Asistencia", porteria_cero: "Portería en cero",
+        atajadas: "Atajadas", penal_atajado: "Penal atajado", recibidos: "Goles recibidos", penal_fallado: "Penal fallado",
+        amarilla: "Amarilla", roja: "Roja", autogol: "Autogol", capitan: "Capitán",
+      } as Record<string, string>,
+      llegar60: "Llegar al 60'", siLlega: "si llega al 60'", cadaTres: "una cada 3", restaDos: "resta cada 2", doble: "doble",
+      punteado: "Punteado: aún puede sumar", final: "Final", cerrar: "Cerrar", sinCifras: "Aún sin cifras",
+    },
     err: {
       tamano: "Faltan lugares por llenar.", repetido: "Hay un jugador repetido.", desconocido: "Un jugador ya no está en el mercado.",
       formacion: "Esa formación no vale.", porteros: "Dos porteros como mucho.", por_equipo: "Tres del mismo equipo como mucho.",

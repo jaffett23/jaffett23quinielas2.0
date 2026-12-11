@@ -73,6 +73,73 @@ export function puntosJugador(pos: Posicion, c: CifrasPartido): number {
   return p;
 }
 
+/* ── El recibo de un jugador (la ficha sobre la cancha) ───────────────── */
+
+/**
+ * Artefacto 56, elegido por Braulio el 11 de diciembre de 2026: el recibo de A dentro de la
+ * ficha de B. Una fila por concepto que ya suma (o resta), y «va» para lo que todavía puede
+ * caer: la portería en cero mientras no llega al 60' sin recibir gol, y el segundo punto de
+ * minutos. Una portería en cero que se perdió va tachada, en cero. La suma de las filas que
+ * cuentan es exactamente `puntosJugador` (doble con el capitán).
+ */
+export type ConceptoRecibo =
+  | "minutos" | "minutos60" | "gol" | "asistencia" | "porteria_cero" | "atajadas"
+  | "penal_atajado" | "recibidos" | "penal_fallado" | "amarilla" | "roja" | "autogol" | "capitan";
+export type EstadoRecibo = "cuenta" | "va" | "perdido";
+export type FilaRecibo = {
+  concepto: ConceptoRecibo;
+  /** Cuántas veces (goles, atajadas, recibidos…); 1 en lo que no se cuenta. */
+  veces: number;
+  valor: number;
+  estado: EstadoRecibo;
+};
+
+export function reciboJugador(
+  pos: Posicion,
+  c: CifrasPartido,
+  opciones: { capitan?: boolean; enJuego?: boolean } = {},
+): FilaRecibo[] {
+  const filas: FilaRecibo[] = [];
+  if (c.minutos <= 0) return filas;
+  const enJuego = opciones.enJuego ?? false;
+  // Atajadas y recibidos se enseñan aunque todavía no sumen (2 atajadas, 1 recibido): explican el cero.
+  const cuenta = (concepto: ConceptoRecibo, veces: number, valor: number, aunEnCero = false) => {
+    if (veces > 0 && (valor !== 0 || aunEnCero)) filas.push({ concepto, veces, valor, estado: "cuenta" });
+  };
+  const va = (concepto: ConceptoRecibo, valor: number) => filas.push({ concepto, veces: 1, valor, estado: "va" });
+
+  if (c.minutos >= 60) filas.push({ concepto: "minutos60", veces: c.minutos, valor: 2, estado: "cuenta" });
+  else {
+    filas.push({ concepto: "minutos", veces: c.minutos, valor: 1, estado: "cuenta" });
+    if (enJuego) va("minutos60", 1);
+  }
+  cuenta("gol", c.goles, GOL[pos] * c.goles);
+  cuenta("asistencia", c.asistencias, 3 * c.asistencias);
+  if (CERO[pos] > 0) {
+    if (porteriaEnCero(c)) filas.push({ concepto: "porteria_cero", veces: 1, valor: CERO[pos], estado: "cuenta" });
+    else if (c.recibidosEnCancha > 0) filas.push({ concepto: "porteria_cero", veces: 1, valor: 0, estado: "perdido" });
+    else if (enJuego) va("porteria_cero", CERO[pos]);
+  }
+  if (pos === "POR") {
+    cuenta("atajadas", c.atajadas, Math.floor(c.atajadas / 3), true);
+    cuenta("penal_atajado", c.penalesAtajados, 5 * c.penalesAtajados);
+  }
+  if (pos === "POR" || pos === "DEF") cuenta("recibidos", c.recibidosEnCancha, -Math.floor(c.recibidosEnCancha / 2) || 0, true);
+  cuenta("penal_fallado", c.penalesFallados, -2 * c.penalesFallados);
+  cuenta("amarilla", c.amarillas, -c.amarillas);
+  cuenta("roja", c.rojas, -3 * c.rojas);
+  cuenta("autogol", c.autogoles, -2 * c.autogoles);
+  if (opciones.capitan) {
+    const base = filas.reduce((s, f) => s + (f.estado === "cuenta" ? f.valor : 0), 0);
+    if (base !== 0) filas.push({ concepto: "capitan", veces: 2, valor: base, estado: "cuenta" });
+  }
+  return filas;
+}
+
+/** Lo que suman las filas que cuentan. */
+export const totalRecibo = (filas: FilaRecibo[]) =>
+  filas.reduce((s, f) => s + (f.estado === "cuenta" ? f.valor : 0), 0);
+
 /* ── Precios ─────────────────────────────────────────────────────────────── */
 
 /**
