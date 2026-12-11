@@ -977,3 +977,23 @@ dentro de la ficha flotante de B, pegada al jugador con un pico que le apunta.
   perdida; defensa en el 34' con dos pendientes; medio; suplente sin cifras; un jugador sin empezar no abre ficha).
   Falta verlo en el iPhone con la J16 real de LaLiga.
 
+
+## 8. Vidas por grupo de Último en pie
+
+**Pedido el 11 de diciembre de 2026:** al crear o editar un grupo de Último en pie que no haya
+empezado, poder variar el número de vidas.
+
+**Paso 1 · artefacto 58** (`58-vidas-grupo-uep.html`, https://claude.ai/artifact/N14TipigCDaXHnxP5oqLjD),
+presentado el 11 de diciembre de 2026, **sin elegir todavía**. Tres variantes del selector, que va
+en «¿Cómo se juega?» debajo de la dificultad: A Contador (recomendada), B Corazones tocables,
+C Atajos con nombre (1 Muerte súbita, 3 Corta, 5 Clásica, 8 Larga, 10 Maratón). Además: editar en
+«Administrar» hasta el primer partido de la jornada de arranque, con el cambio en Movimientos;
+corazones del total del grupo (más chicos desde 7); pastilla «N vidas» cuando no son 5.
+
+Propuesto (D1–D7): rango 1–10 con elección del grupo y 1–5 con la general (con más de 5, el grupo
+marcaría vivo a quien el país ya sacó); los corazones de Coin siguen solo en el país; Difícil sin
+cambio (con 1 vida, repetir es quedar fuera); espectadores y Pronos (solo generales) con las N del
+grupo. Base: migración 060 (`grupos.uep_vidas`, `crear_grupo` y `editar_grupo` con vidas,
+`uep_vidas_grupo` y `uep_vidas_en_grupo` desde N). Abierto: un grupo general que arranca a media
+edición ya hoy cuenta 5 desde su arranque aunque el país te haya quitado alguna (sin verificar en
+la app); se revisa al construir.
