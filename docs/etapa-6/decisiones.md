@@ -862,7 +862,13 @@ Para probar con partidos reales antes del Clausura, y aprovechando que en la app
   `esRepetida`, `costoDificil` (repetido = 1, gane o pierda; anulada = 0), `favoritoDisponible`
   (probabilidad del proveedor → lugar en la tabla → id menor; null con un solo libre o nadie;
   con todo usado mira a todos) y `tocables` (Normal apaga usados; Difícil solo el vetado, y
-  nunca deja sin opción). Reglas 241/241, tsc limpio. Espera validación antes de la 057.
+  nunca deja sin opción). Reglas 241/241, tsc limpio.
+- **Paso 2 VALIDADO por Braulio el 11 de diciembre de 2026 (12:24 CDMX)**, con las tres
+  consecuencias: (1) Pronos solo en grupos generales, de acuerdo; (2) el repetido cuesta una vida
+  aunque pierda, sí; (3) **en Difícil también se esconde el historial de elecciones del grupo**.
+  Lectura mía de (3): en un grupo Difícil nadie ve elecciones de jornadas cerradas, ni las
+  propias ni las ajenas; las de la jornada en juego se ven mientras se juega (lo de hoy: lo
+  ajeno al empezar el partido) y desaparecen al cerrarla. Se ven las vidas y la tabla.
 - Hallazgos al leer el código: Difícil solo cabe con elección propia (la general es la del país,
   donde el usado se apaga); la Clausura 2027 todavía no existe en la base (hace falta una
   temporada «anunciada»); cambian cuatro reglas de CLAUDE.md (una elección por jornada, no
