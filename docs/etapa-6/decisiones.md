@@ -996,3 +996,7 @@ en todos), Fantasy en es y en, términos §1 y §3 mencionan Fantasy, versión 2
 selector con `Segmento` y `?juego=` en `legal/[cual]`, tablas de cifras en fila (los puntos por posición) y un «?»
 magenta en la cabecera de Fantasy. Sitio: /reglas agrupado por juego con índice (`#juego-fantasy`). Probado a 390 px en
 la app (Fantasy, puntos, retos, cambio a Último en pie); el «?» y el sitio, solo con tipos.
+**Validado y publicado** por Braulio el 11 de diciembre de 2026 (~17:13 de CDMX: «revisadas y aprobadas»). En `main`
+(b51f6c6); jaffett23.com/reglas ya enseña la versión 2026-12-v3 agrupada por juego. OTA `production` para la 2.0.0 de
+las tiendas (`VERSION_APP=2.0.0` en la línea de la orden, 84ef464d) y para la 2.1.0 (1db775a8), que la recibe cuando
+esté instalada desde la tienda o la prueba cerrada.
