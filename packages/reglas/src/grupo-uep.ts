@@ -163,3 +163,37 @@ export function tocables(
   const sinVeto = juegan.filter((e) => e !== vetado);
   return sinVeto.length > 0 ? sinVeto : [...juegan];
 }
+
+// ── Vidas del grupo ───────────────────────────────────────────────────────
+// Decidido por Braulio el 11 de diciembre de 2026 (decisiones.md §8, artefacto 58):
+// quien crea el grupo elige de 1 a 5 vidas (5 por omisión), con cualquier elección.
+// Quien administra las puede cambiar hasta que empieza el primer partido de la jornada
+// de arranque; un grupo en espera, todo el tiempo que espere. El cambio queda a la vista.
+// Los corazones de Coin no cuentan en los grupos. Gemelo de la 060.
+
+export const VIDAS_GRUPO = { min: 1, max: 5, omision: 5 } as const;
+
+export function vidasValidas(n: number): boolean {
+  return Number.isInteger(n) && n >= VIDAS_GRUPO.min && n <= VIDAS_GRUPO.max;
+}
+
+/**
+ * ¿Todavía se pueden cambiar? `arranque` es la hora del primer partido de la jornada de
+ * arranque, o null si el grupo espera una temporada sin calendario.
+ */
+export function puedeCambiarVidas(arranque: string | null, ahora: Date): boolean {
+  return arranque === null || new Date(arranque).getTime() > ahora.getTime();
+}
+
+/**
+ * Con la elección general, las vidas del grupo salen de la cuenta del país desde el arranque
+ * (que parte de 5): un grupo de N pierde lo mismo y empieza con N.
+ */
+export function vidasGeneral(vidasDesdeArranque: number, total: number): number {
+  return Math.max(0, vidasDesdeArranque - VIDAS_GRUPO.omision + total);
+}
+
+/** Con elección propia: el total menos fallos, repetidos empezados y jornadas sin elegir. */
+export function vidasPropia(total: number, e: { fallos: number; repetidas: number; sin: number }): number {
+  return Math.max(0, total - e.fallos - e.repetidas - e.sin);
+}

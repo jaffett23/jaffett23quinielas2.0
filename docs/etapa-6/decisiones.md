@@ -1021,3 +1021,23 @@ grupo. Base: migración 060 (`grupos.uep_vidas`, `crear_grupo` y `editar_grupo` 
 `uep_vidas_grupo` y `uep_vidas_en_grupo` desde N). Abierto: un grupo general que arranca a media
 edición ya hoy cuenta 5 desde su arranque aunque el país te haya quitado alguna (sin verificar en
 la app); se revisa al construir.
+
+**Elegido por Braulio el 11 de diciembre de 2026 (~17:23 de CDMX):**
+- **D1 · A Contador** (− número +, con los corazones debajo).
+- **D2 · de 1 a 5 en todos los grupos**, con elección general o propia (no 1–10). 5 por omisión.
+- **D3 ·** se cambian hasta que empieza el primer partido de la jornada de arranque; en espera, siempre.
+- **D4 ·** el cambio queda a la vista del grupo, en Movimientos.
+- **D5 · no** (con 5 como máximo no hace falta encoger corazones).
+- **D6 · «NA»**: con tarjeta de decisión aparte (¿pastilla «N vidas» cuando no son 5, o ninguna?).
+- **D7 ·** los corazones de Coin siguen contando solo en el país.
+
+**Paso 2 · la base (060)**, escrito el 11 de diciembre de 2026: `grupos.uep_vidas` (1–5, 5 por
+omisión, con check), tabla `grupo_cambios` (RLS sin políticas; la lee `grupo_abierto` en
+«cambios»), `uep_vidas_editables(grupo)` (en espera, o antes del primer partido de la jornada de
+arranque, adelantados incluidos), `crear_grupo(…, p_vidas)` y `editar_grupo(…, p_vidas)` (errores
+`vidas_invalidas`, `grupo_empezado`; mandar el mismo valor no anota ni falla). Cuenta: propia = N −
+fallos − repetidos − sin elegir; general = `greatest(0, vidas_desde − 5 + N)`, también en
+`uep_vivo_en_grupo`, `uep_desde_grupos` y `uep_pronos_vivo_en_grupo`. Las lecturas mandan el total
+(`uep_vidas` en mis grupos, públicos, código y grupo abierto; `vidas_total` en el tablero y la tabla).
+Regla gemela en `grupo-uep.ts` (`vidasValidas`, `puedeCambiarVidas`, `vidasGeneral`, `vidasPropia`).
+Ensayo en copia local: 35/35, y las de 057 (36/36) y 058 (6/6) siguen pasando con la 060 encima.

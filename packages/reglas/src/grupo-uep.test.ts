@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   configuracionValida, conPronos, costoDificil, cuentaRegresiva, esRepetida, favoritoDisponible,
   pagaDeVisita, tocables, temporadasParaCrear, type EdicionParaCrear,
+  VIDAS_GRUPO, vidasValidas, puedeCambiarVidas, vidasGeneral, vidasPropia,
 } from "./grupo-uep.ts";
 
 test("Difícil solo con elección propia", () => {
@@ -96,4 +97,35 @@ test("qué se puede tocar: Normal apaga lo usado; Difícil solo el vetado", () =
   assert.deepEqual(tocables([1, 2, 3, 4], [2], "dificil"), [1, 2, 3, 4]);
   assert.deepEqual(tocables([1, 2, 3, 4], [2], "dificil", 3), [1, 2, 4]);
   assert.deepEqual(tocables([3], [], "dificil", 3), [3]);
+});
+
+test("Vidas del grupo: de 1 a 5, enteras, 5 por omisión", () => {
+  assert.equal(VIDAS_GRUPO.omision, 5);
+  for (const n of [1, 2, 3, 4, 5]) assert.equal(vidasValidas(n), true);
+  for (const n of [0, 6, 10, -1, 2.5, Number.NaN]) assert.equal(vidasValidas(n), false);
+});
+
+test("Las vidas se cambian hasta el primer partido del arranque; en espera, siempre", () => {
+  const ahora = new Date("2027-01-09T01:00:00Z");
+  assert.equal(puedeCambiarVidas(null, ahora), true);
+  assert.equal(puedeCambiarVidas("2027-01-09T01:00:01Z", ahora), true);
+  assert.equal(puedeCambiarVidas("2027-01-09T01:00:00Z", ahora), false, "a la hora exacta ya cerró");
+  assert.equal(puedeCambiarVidas("2027-01-08T20:00:00Z", ahora), false);
+});
+
+test("General: un grupo de N pierde lo mismo que el país desde el arranque", () => {
+  assert.equal(vidasGeneral(5, 3), 3);
+  assert.equal(vidasGeneral(4, 3), 2);
+  assert.equal(vidasGeneral(2, 3), 0, "tres fallos: fuera del grupo con 2 en el país");
+  assert.equal(vidasGeneral(0, 3), 0);
+  assert.equal(vidasGeneral(5, 5), 5, "un grupo de 5 es el de hoy");
+  assert.equal(vidasGeneral(5, 1), 1);
+  assert.equal(vidasGeneral(4, 1), 0, "muerte súbita");
+});
+
+test("Propia: el total menos lo que cuesta; nunca baja de cero", () => {
+  assert.equal(vidasPropia(3, { fallos: 1, repetidas: 0, sin: 0 }), 2);
+  assert.equal(vidasPropia(1, { fallos: 0, repetidas: 1, sin: 0 }), 0, "Difícil con 1: repetir es quedar fuera");
+  assert.equal(vidasPropia(2, { fallos: 2, repetidas: 1, sin: 1 }), 0);
+  assert.equal(vidasPropia(5, { fallos: 0, repetidas: 0, sin: 0 }), 5);
 });
