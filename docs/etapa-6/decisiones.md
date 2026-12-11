@@ -873,3 +873,26 @@ Para probar con partidos reales antes del Clausura, y aprovechando que en la app
   donde el usado se apaga); la Clausura 2027 todavía no existe en la base (hace falta una
   temporada «anunciada»); cambian cuatro reglas de CLAUDE.md (una elección por jornada, no
   repetir, arranque de un grupo y lo fijo de un grupo). Migración prevista: 057. Sin compilación.
+- **Paso 3 · la 057** (11 de diciembre de 2026, `supabase/migrations/057_grupos_uep.sql`), **sin aplicar**:
+  - Las elecciones propias viven en su tabla, `uep_elecciones_grupo`, y los castigos en
+    `uep_vetos` (las dos con RLS y sin permisos: todo por funciones). Así nada de lo que lee
+    `uep_elecciones` (el país, «De visita», Pronos, avisos, widgets, Yo) las ve: D7 y D8 salen
+    solos, sin tocar esas funciones.
+  - `grupos` gana `temporada_id`, `edicion`, `uep_eleccion` y `uep_dificultad` (check: Difícil
+    exige propia). Los grupos de hoy quedan general/normal con su temporada.
+  - Nuevas: `temporadas_para_grupo` (gemelo de `temporadasParaCrear`), `anunciar_temporada`
+    (panel, `admin_ok`), `elegir_uep_grupo`, `uep_grupo_tablero` (en Difícil no manda usados;
+    el repetido se descubre al empezar su partido), `uep_vidas_grupo`, `uep_veto_calcular`
+    (gemelo de `favoritoDisponible`), `uep_fijar_vetos`, `uep_grupos_resolver`.
+  - Reescritas: `crear_grupo` (misma puerta para la app de hoy), `editar_grupo` (Pronos no entra
+    a un propio), `grupo_uep` (Memoria: en Difícil una jornada que no es la actual sale `oculta`),
+    `mis_grupos`, `grupos_publicos`, `grupo_por_codigo`, `grupo_abierto` (la temporada del grupo,
+    no la vigente), `uep_vivo_en_grupo`, `uep_desde_grupos` y `uep_pronos_vivo_en_grupo` (solo
+    generales), `uep_asegurar_todas` (los grupos en espera arrancan solos).
+  - Parches de una línea: `grupo_candados`, `calificar` (resuelve y fija vetos en cada corrida,
+    aunque no haya partidos por calificar) y `admin_mover_partido`.
+  - Probado en una copia local de la base (001–056 aplicadas): la 057 entra limpia dos veces y el
+    ensayo da **36/36** (`supabase/ensayos/057-grupos-uep-ensayo.sql`; en producción suma uno más
+    si LaLiga tiene una jornada de arranque abierta).
+  - Pendiente para el paso 4: avisos de los tableros propios (hoy el aviso de «elegir» solo mira
+    la elección general) y la ingesta de la temporada anunciada (la reconoce por el nombre exacto).
