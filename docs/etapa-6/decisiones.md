@@ -977,3 +977,13 @@ dentro de la ficha flotante de B, pegada al jugador con un pico que le apunta.
   perdida; defensa en el 34' con dos pendientes; medio; suplente sin cifras; un jugador sin empezar no abre ficha).
   Falta verlo en el iPhone con la J16 real de LaLiga.
 
+
+### Fantasy · las reglas oficiales · artefacto 57 (11 de diciembre de 2026, sin elegir)
+
+Pedido por Braulio (~16:51 de CDMX), al validar la ficha de puntos del artefacto 56 («Probada»): «actualizar e
+incorporar las reglas del Fantasy a reglas». `docs/etapa-6/57-fantasy-reglas.html`
+(https://claude.ai/artifact/1nzEMKJp9Jh2TjAdguXQeu): el texto propuesto de «12. Fantasy», sacado de §5 y cotejado
+con la 055 y `packages/reglas/src/fantasy.ts`, y tres formas de enseñarlo: **A** una sección más en Reglas oficiales
+(recomendada), **B** reglas por juego con selector y un «?» en Fantasy, **C** guía visual «Cómo se juega» dentro de
+Fantasy más el texto de A. Propuesto como cambio **menor** (2026-12-v3, sin reaceptar); los cambios con Coin,
+Pronos en Fantasy y los grupos de Fantasy quedan fuera del texto hasta que se enciendan.

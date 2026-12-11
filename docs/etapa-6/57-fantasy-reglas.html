@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fantasy · las reglas oficiales · tres variantes</title>
+<meta name="claude:search" content="Propuesta del texto oficial de las reglas de un juego de fantasy de futbol (plantilla, precios, presupuesto, cambios, puntos por posición, retos y tablas) y tres formas de enseñarlo en una app de quinielas: una sección más en las reglas, reglas separadas por juego, o una guía visual dentro del juego. Tres teléfonos lado a lado y el texto completo abajo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 57. Pedido por Braulio el 11 de diciembre de 2026, ~16:51 de CDMX: «actualizar e incorporar
+   las reglas del Fantasy a Reglas». Las reglas salen de docs/etapa-6/decisiones.md §5, cotejadas con la
+   055 y con packages/reglas/src/fantasy.ts. Colores y letras de apps/movil/src/tema.ts. */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78; --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --lima: #D8FF5E; --lima-tinta: #24330A; --verde: #18A058; --rojo-tinta: #B42318; --oro: #F2B01E;
+  --linea: rgba(20,10,40,.10); --velo: rgba(20,10,40,.07);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #fff; color: var(--tinta); font: 15px/1.5 var(--texto); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pagina { max-width: 1180px; margin: 0 auto; padding: 40px 16px 80px; }
+.etapa { font-size: 13px; color: var(--tinta-2); margin: 0 0 10px; font-weight: 600; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+.entrada { color: var(--tinta-2); max-width: 78ch; margin: 0 0 10px; }
+.validar { margin: 22px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.validar div { padding: 14px 16px; border-radius: 18px; background: var(--velo); font-size: 13.5px; color: var(--tinta-2); }
+.validar b { display: block; color: var(--tinta); font-size: 14px; margin-bottom: 2px; }
+.tres { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 1060px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+.var { display: flex; flex-direction: column; gap: 14px; }
+.var-cab { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 20px; letter-spacing: -.015em; margin: 0; }
+.recomendada { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); align-self: center; }
+.var-idea { margin: 0; color: var(--tinta-2); font-size: 14px; min-height: 6.4em; }
+@media (max-width: 1060px) { .var-idea { min-height: 0; } }
+.notas { margin: 0 auto; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--tinta-2); max-width: 350px; width: 100%; }
+.notas li { position: relative; padding-left: 22px; }
+.notas li::before { content: "+"; position: absolute; left: 2px; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo-tinta); }
+
+/* El teléfono */
+.tel { position: relative; width: 100%; max-width: 350px; height: 720px; margin: 0 auto; border-radius: 46px; overflow: hidden; isolation: isolate; border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30,10,40,.32);
+  background: radial-gradient(90% 50% at 0% 0%, #FBD3E7 0%, transparent 70%), radial-gradient(90% 50% at 100% 100%, #D6E9FF 0%, transparent 70%), #fff; }
+.rollo { position: absolute; inset: 0; overflow-y: auto; padding: 50px 18px 40px; scrollbar-width: none; }
+.rollo::-webkit-scrollbar { display: none; }
+.cab { display: flex; align-items: center; gap: 10px; }
+.cab h3 { flex: 1; font-family: var(--titulo); font-weight: 800; font-size: 26px; letter-spacing: -.025em; margin: 0; line-height: 1.05; }
+.equis { width: 30px; height: 30px; border-radius: 50%; background: var(--velo); display: grid; place-items: center; color: var(--tinta-2); font-weight: 700; font-size: 13px; flex: none; }
+.chips { display: flex; gap: 6px; margin: 12px 0 6px; flex-wrap: wrap; }
+.chip { padding: 6px 12px; border-radius: 99px; background: var(--velo); font-size: 12.5px; font-weight: 600; color: var(--tinta-2); }
+.chip.si { background: var(--tinta); color: #fff; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 3px; border-radius: 99px; background: var(--velo); margin: 12px 0 4px; }
+.seg span { text-align: center; padding: 7px 0; border-radius: 99px; font-size: 12.5px; font-weight: 700; color: var(--tinta-2); white-space: nowrap; }
+.seg span.si { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px -2px rgba(20,10,40,.18); }
+
+/* El texto legal, como lo pinta legal/[cual].tsx */
+.doc h4 { font-family: var(--titulo); font-weight: 800; font-size: 18px; letter-spacing: -.02em; margin: 18px 0 6px; line-height: 1.15; }
+.doc h5 { font-family: var(--titulo); font-weight: 700; font-size: 15px; margin: 14px 0 4px; }
+.doc p { margin: 0 0 8px; font-size: 13.5px; color: #2b2935; }
+.doc ul { margin: 0 0 8px; padding-left: 18px; font-size: 13.5px; color: #2b2935; display: grid; gap: 5px; }
+.doc b { color: var(--tinta); }
+.doc table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 2px 0 10px; font-variant-numeric: tabular-nums; }
+.doc th { text-align: left; font-weight: 700; color: var(--tinta-3); font-size: 11.5px; padding: 5px 6px 5px 0; border-bottom: 1px solid var(--linea); }
+.doc td { padding: 5px 6px 5px 0; border-bottom: 1px solid var(--linea); vertical-align: top; }
+.doc td.n, .doc th.n { text-align: center; width: 2.3em; padding-right: 0; }
+.doc .nuevo { background: linear-gradient(90deg, rgba(216,255,94,.55), rgba(216,255,94,.15)); border-radius: 6px; padding: 0 3px; }
+.pie { margin-top: 16px; font-size: 11.5px; color: var(--tinta-3); }
+.atenuado { opacity: .38; }
+
+/* B · la entrada desde Fantasy */
+.desde { max-width: 350px; width: 100%; margin: 0 auto; padding: 12px 14px; border-radius: 22px; border: 1px solid var(--linea); background: rgba(255,255,255,.8); display: flex; align-items: center; gap: 10px; }
+.desde .t { flex: 1; }
+.desde b { display: block; font-family: var(--titulo); font-size: 18px; letter-spacing: -.02em; }
+.desde small { color: var(--tinta-2); font-size: 12px; }
+.desde .tot { font-family: var(--titulo); font-weight: 800; font-size: 30px; letter-spacing: -.03em; }
+.ayuda { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--magenta); color: var(--magenta); display: grid; place-items: center; font-weight: 800; font-size: 14px; flex: none; position: relative; }
+.ayuda::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid rgba(239,48,147,.25); }
+
+/* C · la guía dentro de Fantasy */
+.fondo-fantasy { position: absolute; inset: 0; padding: 50px 16px; filter: blur(1px); opacity: .5; }
+.velo-negro { position: absolute; inset: 0; background: rgba(12,11,18,.28); }
+.hoja { position: absolute; left: 0; right: 0; bottom: 0; top: 84px; background: #fff; border-radius: 30px 30px 0 0; box-shadow: 0 -18px 40px -20px rgba(20,10,40,.35); overflow-y: auto; padding: 10px 16px 30px; scrollbar-width: none; }
+.hoja::-webkit-scrollbar { display: none; }
+.hoja::before { content: ""; display: block; margin: 0 auto 10px; width: 40px; height: 5px; border-radius: 3px; background: #DDD9E2; }
+.hoja h3 { font-family: var(--titulo); font-weight: 800; font-size: 24px; letter-spacing: -.025em; margin: 0 0 10px; }
+.bloque { padding: 12px; border-radius: 20px; background: var(--velo); margin-bottom: 10px; }
+.bloque h6 { margin: 0 0 8px; font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; }
+.bloque h6 span { font-weight: 600; color: var(--tinta-2); font-size: 12px; }
+.mini-cancha { position: relative; height: 128px; border-radius: 14px; background: #fff; border: 1px solid var(--linea); display: grid; grid-template-rows: repeat(4, 1fr); padding: 6px 4px; }
+.mini-cancha .f { display: flex; justify-content: space-evenly; align-items: center; }
+.mini-cancha i { width: 18px; height: 18px; border-radius: 6px 6px 4px 4px; background: #CFCBD6; display: block; position: relative; }
+.mini-cancha i.c::after { content: "C"; position: absolute; top: -6px; right: -7px; width: 12px; height: 12px; border-radius: 50%; background: var(--magenta); color: #fff; font: 800 7px/12px var(--texto); text-align: center; }
+.mini-cancha i.v::after { content: "V"; position: absolute; top: -6px; right: -7px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 1px solid var(--magenta); color: var(--magenta); font: 800 7px/10px var(--texto); text-align: center; }
+.banca-mini { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 11.5px; color: var(--tinta-2); font-weight: 600; }
+.banca-mini i { width: 16px; height: 16px; border-radius: 5px 5px 3px 3px; background: #E3DFE6; display: block; }
+.datos { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.datos span { padding: 4px 9px; border-radius: 99px; background: #fff; font-size: 11.5px; font-weight: 700; }
+.rejilla { display: grid; grid-template-columns: 1fr repeat(4, 30px); gap: 0; font-size: 12px; background: #fff; border-radius: 14px; padding: 4px 8px; font-variant-numeric: tabular-nums; }
+.rejilla > div { padding: 4px 0; border-bottom: 1px solid var(--linea); display: flex; align-items: center; gap: 6px; }
+.rejilla > div:nth-last-child(-n+5) { border-bottom: 0; }
+.rejilla .n { justify-content: center; font-weight: 800; }
+.rejilla .cab { justify-content: center; font-size: 10.5px; color: var(--tinta-3); font-weight: 700; }
+.rejilla .mas { color: #12703E; } .rejilla .menos { color: var(--rojo-tinta); } .rejilla .nada { color: #CFCBD6; font-weight: 600; }
+.ico { width: 20px; height: 20px; border-radius: 7px; background: var(--velo); display: grid; place-items: center; font-size: 11px; flex: none; }
+.retos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.reto { background: #fff; border-radius: 14px; padding: 9px 10px; display: grid; gap: 2px; }
+.reto b { font-size: 12.5px; }
+.reto small { font-size: 11px; color: var(--tinta-2); line-height: 1.35; }
+.reto .mas { justify-self: start; margin-top: 3px; padding: 1px 8px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-weight: 800; font-size: 12px; }
+.riel { position: relative; height: 12px; border-radius: 6px; background: #fff; overflow: hidden; margin: 8px 0 4px; }
+.riel i { position: absolute; inset: 0 auto 0 0; width: 55%; background: var(--magenta); border-radius: 6px; }
+.riel-rot { display: flex; justify-content: space-between; font-size: 11px; color: var(--tinta-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+.lista-c { margin: 0; padding-left: 16px; font-size: 12.5px; color: #2b2935; display: grid; gap: 4px; }
+.enlace { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--linea); font-size: 13px; font-weight: 700; margin-top: 4px; }
+.enlace span { color: var(--magenta); }
+
+.seccion { margin-top: 64px; padding-top: 26px; border-top: 1px solid var(--linea); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.025em; margin: 0 0 8px; }
+.seccion > p, .seccion li { color: var(--tinta-2); max-width: 80ch; }
+.seccion b { color: var(--tinta); }
+.oficial { max-width: 760px; padding: 22px 24px; border-radius: 26px; border: 1px solid var(--linea); margin-top: 16px; }
+.oficial.doc p, .oficial.doc ul { font-size: 15px; }
+.oficial.doc table { font-size: 14px; }
+.oficial.doc h4 { font-size: 22px; margin-top: 0; }
+.oficial.doc h5 { font-size: 17px; margin-top: 18px; }
+.cambios { display: grid; gap: 10px; margin-top: 14px; max-width: 900px; }
+.cambio { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--linea); font-size: 14px; }
+.cambio b { font-size: 14px; }
+.cambio span { color: var(--tinta-2); }
+@media (max-width: 640px) { .cambio { grid-template-columns: 1fr; gap: 2px; } }
+.fuera { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+</style>
+</head>
+<body>
+<main class="pagina">
+  <p class="etapa">Etapa 6 · 57 · Fantasy · 11 de diciembre de 2026</p>
+  <h1>Las reglas de Fantasy, dentro de las Reglas oficiales</h1>
+  <p class="entrada">Hoy las Reglas oficiales hablan de la quiniela, de Último en pie, de Pronos, de los retos y del Pozo, pero no de Fantasy, que ya está abierto para todos con LaLiga de prueba. Abajo está el texto que propongo, sacado de lo que decidiste el 8 de diciembre y cotejado con la base (055) y con las reglas puras. El texto es el mismo en las tres variantes: lo que cambia es dónde y cómo lo ve la gente.</p>
+  <div class="validar">
+    <div><b>1 · El texto</b>La sección «12. Fantasy», completa más abajo. Lo resaltado en lima es lo nuevo en las demás secciones.</div>
+    <div><b>2 · Cómo se ve</b>A, B o C. Recomiendo A.</div>
+    <div><b>3 · Cambio menor</b>No cambia cómo se gana un punto de la quiniela ni de Último en pie: versión nueva sin volver a aceptar.</div>
+    <div><b>4 · Coin, todavía fuera</b>Los 2 cambios con Coin entran al texto el día que se encienda Coin, con el cambio material de los términos.</div>
+  </div>
+
+  <section class="tres" aria-label="Las tres variantes">
+    <article class="var">
+      <div class="var-cab"><span class="var-letra">A</span><h2 class="var-nombre">Una sección más</h2><span class="recomendada">Recomendada</span></div>
+      <p class="var-idea">«12. Fantasy» entra a las Reglas oficiales como Último en pie: después de él, con sus listas y sus dos tablas (puntos por posición y retos). Las secciones de abajo se recorren un número. La app y jaffett23.com/reglas la enseñan solas, porque leen el mismo texto.</p>
+      <div class="tel"><div class="rollo">
+        <div class="cab"><h3>Reglas oficiales</h3><span class="equis">✕</span></div>
+        <div class="chips"><span class="chip">Términos</span><span class="chip">Privacidad</span><span class="chip si">Reglas</span></div>
+        <div class="doc atenuado"><h4>11. Último en pie</h4><ul><li>Cada jornada eliges <b>un equipo</b>, que tiene que <b>ganar</b>…</li><li>Empiezas con <b>cinco vidas</b> por edición…</li></ul></div>
+        <div class="doc" id="docA"></div>
+        <div class="doc atenuado"><h4>13. Pronos</h4><p>Pronos es la cuenta de Jaffett23 que juega contra todos…</p></div>
+        <p class="pie">Versión 2026-12-v3 · vigente desde el 2026-12-12</p>
+      </div></div>
+      <ul class="notas">
+        <li>Ni una pantalla nueva: solo texto en packages/legal (es y en). Viaja por actualización y por el despliegue del sitio.</li>
+        <li>Todas las reglas en un solo lugar, con la versión y la fecha al pie, como lo piden los términos.</li>
+        <li class="menos">Para llegar a Fantasy hay que bajar más allá de la quiniela y de Último en pie.</li>
+      </ul>
+    </article>
+
+    <article class="var">
+      <div class="var-cab"><span class="var-letra">B</span><h2 class="var-nombre">Reglas por juego</h2></div>
+      <p class="var-idea">Las Reglas oficiales se parten por juego con un selector arriba: Quiniela, Último en pie y Fantasy. Fantasy tiene sus apartados con título propio. Desde la cabecera de Fantasy, un botón «?» abre las reglas ya en Fantasy.</p>
+      <div class="desde"><div class="t"><b>Jornada 16</b><small>3 jugando · 8 por jugar</small></div><span class="tot">24</span><span class="ayuda" aria-label="Reglas de Fantasy">?</span><span class="equis">✕</span></div>
+      <div class="tel"><div class="rollo">
+        <div class="cab"><h3>Reglas oficiales</h3><span class="equis">✕</span></div>
+        <div class="chips"><span class="chip">Términos</span><span class="chip">Privacidad</span><span class="chip si">Reglas</span></div>
+        <div class="seg"><span>Quiniela</span><span>Último en pie</span><span class="si">Fantasy</span></div>
+        <div class="doc" id="docB"></div>
+        <p class="pie">Versión 2026-12-v3 · vigente desde el 2026-12-12</p>
+      </div></div>
+      <ul class="notas">
+        <li>Quien juega Fantasy llega a sus reglas en un toque, sin pasar por las de la quiniela.</li>
+        <li>Deja lugar para los juegos que vienen (minijuegos, la LFA).</li>
+        <li class="menos">Cambia la pantalla de reglas y el sitio (selector y tipo de texto nuevo en packages/legal) y suma un botón a Fantasy.</li>
+      </ul>
+    </article>
+
+    <article class="var">
+      <div class="var-cab"><span class="var-letra">C</span><h2 class="var-nombre">Guía en Fantasy</h2></div>
+      <p class="var-idea">El texto oficial entra como en A, y además Fantasy trae una hoja «Cómo se juega» con lo mismo en dibujo: la formación, los puntos por posición con los íconos de la ficha, los cuatro retos y el riel del presupuesto. Al final, el enlace a las Reglas oficiales.</p>
+      <div class="tel">
+        <div class="fondo-fantasy" aria-hidden="true"><div class="desde" style="border:0"><div class="t"><b>Jornada 16</b><small>3 jugando</small></div><span class="tot">24</span></div></div>
+        <div class="velo-negro"></div>
+        <div class="hoja">
+          <h3>Cómo se juega</h3>
+          <div class="bloque">
+            <h6>Tu plantilla <span>11 + 3</span></h6>
+            <div class="mini-cancha" aria-hidden="true">
+              <div class="f"><i class="c"></i><i></i></div>
+              <div class="f"><i class="v"></i><i></i><i></i><i></i></div>
+              <div class="f"><i></i><i></i><i></i><i></i></div>
+              <div class="f"><i></i></div>
+            </div>
+            <div class="banca-mini"><span>Banca</span><i></i><i></i><i></i><span>entra la primera que jugó</span></div>
+            <div class="datos"><span>1 POR</span><span>3–5 DEF</span><span>2–5 MED</span><span>1–3 DEL</span><span>3 por equipo</span><span>C × 2</span></div>
+          </div>
+          <div class="bloque">
+            <h6>Puntos <span>POR · DEF · MED · DEL</span></h6>
+            <div class="rejilla" id="rejilla"></div>
+          </div>
+          <div class="bloque">
+            <h6>Retos de la jornada <span>suben tu presupuesto</span></h6>
+            <div class="retos" id="retosC"></div>
+          </div>
+          <div class="bloque">
+            <h6>Presupuesto <span>cada edición</span></h6>
+            <div class="riel"><i></i></div>
+            <div class="riel-rot"><span>150</span><span>178</span><span>200</span></div>
+          </div>
+          <div class="bloque">
+            <h6>Cambios y cierre</h6>
+            <ul class="lista-c"><li>2 cambios por jornada; no se acumulan.</li><li>Cada jugador cierra cuando empieza su partido.</li><li>Pospuesto = sin minutos.</li></ul>
+          </div>
+          <div class="enlace">Reglas oficiales · 12. Fantasy <span>›</span></div>
+        </div>
+      </div>
+      <ul class="notas">
+        <li>Se entiende de un vistazo, en el lugar donde se juega; reusa los íconos de la ficha de puntos.</li>
+        <li>El texto oficial sigue siendo uno solo (el de A).</li>
+        <li class="menos">Es pantalla nueva: las mismas reglas viven dos veces (texto y dibujo) y, si cambia una, hay que cambiar la otra.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="seccion">
+    <h2>El texto oficial que propongo</h2>
+    <p>Es el que se valida. Va igual en la app y en jaffett23.com/reglas, y en inglés con la misma estructura (manda el español). En A y en C se lee así; en B cada título en negrita pasa a ser un apartado.</p>
+    <div class="oficial doc" id="docOficial"></div>
+  </section>
+
+  <section class="seccion">
+    <h2>Lo que también cambia</h2>
+    <div class="cambios" id="cambios"></div>
+    <h2 style="margin-top:34px">Lo que todavía no entra</h2>
+    <p>Son cosas decididas que aún no están encendidas en la app. Escribirlas antes prometería algo que la gente no encuentra:</p>
+    <ul class="fuera">
+      <li><b>Los 2 cambios extra con Coin</b> (5 Coin cada uno): entran el día que se encienda Coin, junto con el cambio material de los términos que ya está escrito en 45.</li>
+      <li><b>Pronos en Fantasy</b> (paso propio antes del estreno con la Liga MX) y <b>ganarle a Pronos</b> como reto de Chispas.</li>
+      <li><b>Grupos de Fantasy:</b> hoy las tablas son de tu país y de tus amigos.</li>
+      <li><b>Grupos de Último en pie con elección propia y Difícil:</b> su texto entra en §11 cuando se abran.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+{
+  // El texto oficial: una sola fuente para A, B y el bloque de abajo (como packages/legal).
+  const POS = ["POR", "DEF", "MED", "DEL"];
+  const puntos = [
+    ["⏱", "Jugar menos de 60'", ["1", "1", "1", "1"]],
+    ["⏱", "Jugar 60' o más", ["2", "2", "2", "2"]],
+    ["⚽", "Gol", ["6", "6", "5", "4"]],
+    ["👟", "Asistencia", ["3", "3", "3", "3"]],
+    ["🛡", "Portería en cero (60' o más en la cancha sin recibir gol)", ["4", "4", "1", "—"]],
+    ["✋", "Cada 3 atajadas", ["1", "—", "—", "—"]],
+    ["🧤", "Penal atajado", ["5", "—", "—", "—"]],
+    ["🥅", "Cada 2 goles recibidos estando en la cancha", ["−1", "−1", "—", "—"]],
+    ["✖", "Penal fallado", ["−2", "−2", "−2", "−2"]],
+    ["🟨", "Amarilla", ["−1", "−1", "−1", "−1"]],
+    ["🟥", "Roja", ["−3", "−3", "−3", "−3"]],
+    ["↩", "Autogol", ["−2", "−2", "−2", "−2"]],
+  ];
+  const retos = [
+    ["Seis titulares", "Al menos 6 de tus 11 titulares fueron titulares en sus partidos.", "+3"],
+    ["Más de 25", "Más de 25 puntos en la jornada, con el doble del capitán.", "+6"],
+    ["Muro o goleada", "Tu portero con la portería en cero, o 3 goles o más entre tus once. Vale una vez.", "+3"],
+    ["Juego limpio", "Tus once jugaron y ninguno vio tarjeta.", "+3"],
+  ];
+  const fantasy = [
+    { p: "En Fantasy armas una plantilla con jugadores reales de una liga y sumas los puntos que ellos hacen en sus partidos. Se juega por **edición** (un torneo o una temporada, según la liga) y solo cuentan las jornadas regulares: la liguilla y las eliminatorias no. Nadie paga por jugar y nadie gana nada con valor económico." },
+    { h: "Tu plantilla" },
+    { lista: [
+      "Son **14 jugadores**: 11 titulares y 3 en la banca, en el orden en que entran.",
+      "Los titulares forman una alineación válida: 1 portero, de 3 a 5 defensas, de 2 a 5 medios y de 1 a 3 delanteros. En la plantilla caben como mucho 2 porteros y **3 jugadores del mismo equipo**.",
+      "Eliges **capitán** y **vicecapitán** entre tus titulares. El capitán suma **el doble**; si no juega, dobla el vicecapitán.",
+      "Si un titular termina la jornada sin minutos, entra el primero de tu banca que haya jugado y deje una alineación válida.",
+      "Tu plantilla pasa sola de una jornada a la siguiente.",
+    ] },
+    { h: "Precios y presupuesto" },
+    { lista: [
+      "Cada jugador tiene un precio **fijo toda la edición**, de 5 a 23, calculado con sus puntos recientes: el mejor de cada posición vale 23.",
+      "Empiezas cada edición con **150** de presupuesto, y tu plantilla completa no puede costar más que eso.",
+      "Los retos de la jornada lo suben al cerrarse la jornada, hasta **200**. Lo ganado no se pierde en la edición; en la siguiente vuelves a empezar en 150.",
+    ] },
+    { h: "Cambios y cierre" },
+    { lista: [
+      "Cada jugador **cierra a la hora de inicio de su partido**, medida por el reloj de nuestro servidor. Desde entonces no entra, no sale, no pasa entre titulares y banca, y no se le pone ni se le quita el gafete. Los que aún no juegan se siguen moviendo.",
+      "Tu primera plantilla de la edición se arma sin límite. Después tienes **2 cambios por jornada**, que no se acumulan. Un cambio es un jugador que entra a tu plantilla: mover a alguien entre titulares y banca, o cambiar el capitán, no cuenta.",
+      "Un partido pospuesto, o aplazado fuera de su jornada, cuenta como **sin minutos** en esa jornada. Una jornada cerrada no cambia con lo que pase después.",
+    ] },
+    { h: "Cómo se ganan los puntos" },
+    { tabla: { encabezados: ["Acción", ...POS], filas: puntos.map(([, a, v]) => [a, ...v]) } },
+    { p: "Un jugador sin minutos no suma nada, tampoco lo negativo. En la cancha, al tocar a un jugador que ya jugó, ves de dónde sale cada punto." },
+    { h: "Los retos de la jornada" },
+    { p: "Suben tu presupuesto al cerrarse la jornada. Cuentan los once que sumaron, con quien entró de la banca; «Seis titulares» mira a los once que pusiste." },
+    { tabla: { encabezados: ["Reto", "Qué pide", "Presupuesto"], filas: retos } },
+    { p: "Como mucho, **+15 por jornada**." },
+    { h: "Las tablas" },
+    { p: "Fantasy tiene tabla de la edición y de cada jornada, en tu país y con tus amigos. Con los mismos puntos se comparte el lugar, también en el podio (1, 1, 3): aquí no hay desempate. La plantilla de otra persona se ve conforme cierran sus jugadores, como las predicciones de la quiniela." },
+  ];
+
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const negr = (s) => esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  const num = (i, n) => i > 0 && n > 2;
+  const pinta = (bloques, { titulo = "12. Fantasy", apartados = false } = {}) =>
+    (titulo ? `<h4>${titulo}</h4>` : "") + bloques.map((b) => {
+      if (b.h) return apartados ? `<h4>${esc(b.h)}</h4>` : `<h5>${esc(b.h)}</h5>`;
+      if (b.p) return `<p>${negr(b.p)}</p>`;
+      if (b.lista) return `<ul>${b.lista.map((x) => `<li>${negr(x)}</li>`).join("")}</ul>`;
+      const { encabezados: e, filas: f } = b.tabla;
+      return `<table><thead><tr>${e.map((x, i) => `<th class="${num(i, e.length) && e.length > 3 ? "n" : ""}">${esc(x)}</th>`).join("")}</tr></thead><tbody>${
+        f.map((r) => `<tr>${r.map((c, i) => `<td class="${(i > 0 && r.length === 5) || (i === 2 && r.length === 3) ? "n" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    }).join("");
+
+  document.getElementById("docA").innerHTML = pinta(fantasy);
+  document.getElementById("docB").innerHTML = pinta(fantasy, { titulo: "", apartados: true }).replace("<p>", '<p style="margin-top:10px">');
+  document.getElementById("docOficial").innerHTML = pinta(fantasy);
+
+  // C · la rejilla de puntos con los íconos de la ficha
+  const clase = (v) => (v === "—" ? "nada" : v.startsWith("−") ? "menos" : "mas");
+  const corto = { "Portería en cero (60' o más en la cancha sin recibir gol)": "Portería en cero", "Cada 2 goles recibidos estando en la cancha": "Cada 2 recibidos" };
+  document.getElementById("rejilla").innerHTML = `<div></div>${POS.map((p) => `<div class="cab">${p}</div>`).join("")}` +
+    puntos.map(([ico, a, v]) => `<div><span class="ico">${ico}</span>${esc(corto[a] ?? a)}</div>${v.map((x) => `<div class="n ${clase(x)}">${x}</div>`).join("")}`).join("");
+  document.getElementById("retosC").innerHTML = retos.map(([n, q, v]) => `<div class="reto"><b>${esc(n)}</b><small>${esc(q)}</small><span class="mas">${v}</span></div>`).join("");
+
+  const cambios = [
+    ["Reglas · 1. Cómo se juega", "Se agrega: «Además de la quiniela hay dos juegos más, con sus reglas abajo: <span class='nuevo'><b>Último en pie</b> y <b>Fantasy</b></span>.»"],
+    ["Reglas · 12 a 16", "Pronos, Retos y Chispas, el Pozo Social y «Si estas reglas cambian» se recorren un número (13 a 16). Sus anclas en el sitio no cambian."],
+    ["Términos · 1. Qué es", "Se agrega una frase: «<span class='nuevo'>Y Fantasy: armas una plantilla de jugadores reales y sumas sus puntos.</span>»"],
+    ["Términos · 3", "«Las reglas completas de puntuación, de Último en pie, <span class='nuevo'>de Fantasy</span> y de los grupos están en las reglas oficiales…»"],
+    ["Versión", "2026-12-v2 → <b>2026-12-v3</b>, vigente desde el día que se publique. <b>Cambio menor:</b> MATERIAL_DESDE se queda en 2026-12-03, así que nadie vuelve a aceptar."],
+    ["Inglés", "Las mismas secciones en en.ts, con la misma estructura. La prueba de legal comprueba que es y en tengan las mismas secciones."],
+  ];
+  document.getElementById("cambios").innerHTML = cambios.map(([a, b]) => `<div class="cambio"><b>${a}</b><span>${b}</span></div>`).join("");
+}
+</script>
+</body>
+</html>
