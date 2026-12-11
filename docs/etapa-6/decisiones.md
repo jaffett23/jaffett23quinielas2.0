@@ -936,7 +936,7 @@ Para probar con partidos reales antes del Clausura, y aprovechando que en la app
   - **Mis grupos y catálogo**: las mismas pastillas (y la temporada, en ámbar, mientras espera).
   - **Panel** (`/panel/partidos`): «Anunciar una temporada» (liga, nombre exacto como lo publica el proveedor, fecha
     aproximada y motivo) → `anunciar_temporada`. Para la Liga MX la ingesta nombra «Clausura 2027» (mapeo.ts).
-  - **Hallazgo y arreglo · 059** (`supabase/migrations/059_temporadas_para_grupo.sql`, **sin aplicar**): la 057
+  - **Hallazgo y arreglo · 059** (`supabase/migrations/059_temporadas_para_grupo.sql`; **APLICADA por Braulio el 11 de diciembre de 2026 ~22:40 UTC**, verificada: LaLiga ofrece la 1.ª vuelta con 3 arranques y la 2.ª desde la J20): la 057
     medía el arranque de una edición con el primer partido de cualquiera de sus jornadas; dos partidos adelantados de
     la J23 de LaLiga (2 de diciembre) hicieron pasar la 2.ª vuelta por «en curso» y escondían la 1.ª (y su
     siguiente). Además el `limit 4` de los arranques no limitaba. La 059 mide con la primera jornada, sin partidos
