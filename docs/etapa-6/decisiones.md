@@ -873,7 +873,9 @@ Para probar con partidos reales antes del Clausura, y aprovechando que en la app
   donde el usado se apaga); la Clausura 2027 todavía no existe en la base (hace falta una
   temporada «anunciada»); cambian cuatro reglas de CLAUDE.md (una elección por jornada, no
   repetir, arranque de un grupo y lo fijo de un grupo). Migración prevista: 057. Sin compilación.
-- **Paso 3 · la 057** (11 de diciembre de 2026, `supabase/migrations/057_grupos_uep.sql`), **sin aplicar**:
+- **Paso 3 · la 057** (11 de diciembre de 2026, `supabase/migrations/057_grupos_uep.sql`). **APLICADA por Braulio
+  en producción el 11 de diciembre de 2026 (~20:45 UTC)**: comprobaciones 0 · 0 y todo `true`; ensayo en producción
+  **37/37** (incluye que la app de hoy siga creando en LaLiga). Verificado después: 0 filas propias, 0 restos del ensayo.
   - Las elecciones propias viven en su tabla, `uep_elecciones_grupo`, y los castigos en
     `uep_vetos` (las dos con RLS y sin permisos: todo por funciones). Así nada de lo que lee
     `uep_elecciones` (el país, «De visita», Pronos, avisos, widgets, Yo) las ve: D7 y D8 salen
