@@ -133,6 +133,12 @@ se lleva a mano** (`appVersionSource: local`): antes de cada compilación de tie
   en la NFL y una por torneo en la Liga MX. La Champions no tiene. Quien entra tarde juega de
   **espectador**, en lista aparte y sin podio, hasta la siguiente edición.
 - **Una sola elección por jornada**, que vale para el país y para todos los grupos.
+  **Decidido el 11 de diciembre de 2026, por construir** (`docs/etapa-6/decisiones.md` §7): un
+  grupo se crea para una temporada (la en curso o la siguiente) y elige **elección general** (lo
+  de arriba) o **propia** (una elección aparte por jornada, solo en ese grupo, sin Pronos y sin
+  «De visita»). Con elección propia puede ser **Difícil**: nada se apaga, y repetir equipo cuesta
+  una vida (el repetido no juega) y veta, la jornada siguiente, al favorito disponible según el
+  proveedor, fijado al empezar el partido del repetido.
 - Un aplazado anula la elección sin costo. Desempate: más vidas, luego diferencia de goles.
 - **Abierto para todos desde el 4 de diciembre de 2026** (`funciones_activas`, clave
   `ultimo_en_pie`; 043 fijó la jornada de arranque de cada edición). Se cierra con un `update`.

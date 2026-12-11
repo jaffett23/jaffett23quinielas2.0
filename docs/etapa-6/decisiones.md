@@ -837,7 +837,25 @@ Para probar con partidos reales antes del Clausura, y aprovechando que en la app
   presentado el 11 de diciembre de 2026. Tres variantes por pieza: temporada A chips /
   B línea de tiempo / C tarjetas; elección A segmentos / B tarjetas con dibujo / C ajustes;
   Difícil A marcado / B tentación / C memoria. Recomendadas: A, B y A. Decisiones D1–D9 en el
-  artefacto. **Espera validación; nada construido.**
+  artefacto.
+- **Paso 1 VALIDADO por Braulio el 11 de diciembre de 2026 (11:28 CDMX):**
+  - **D1 · variantes:** temporada **C · tarjetas con cuenta regresiva**; elección **B · tarjetas
+    con dibujo**; Difícil **C · Memoria** (los usados se ven y se eligen igual que los demás, sin
+    marca ni confirmación; el repetido se descubre al empezar su partido).
+  - **D2:** se ofrecen la edición en curso y la siguiente, nada más lejos.
+  - **D3:** la temporada anunciada se da de alta **en el panel, a mano**.
+  - **D4:** el repetido **no juega**: cuesta solo la vida del castigo, gane o pierda.
+  - **D5:** «el favorito disponible» = el más probable de ganar según el proveedor entre los
+    equipos que aún puedes usar (sin probabilidad: el mejor lugar en la tabla).
+  - **D6:** el veto se fija **al empezar el partido del repetido** y no se mueve.
+  - **D7:** «De visita» paga **solo por la elección general**.
+  - **D8:** Pronos juega **solo en grupos generales**; en los grupos con elección propia no está.
+  - **D9:** la quiniela no cambia: sus grupos siguen pasando de temporada en temporada.
+- Consecuencias que se derivan (lecturas mías, se dicen al validar): con D8 cambia «Pronos está
+  en todos los grupos» → en todos los generales; con D4 una jornada con repetido cuesta
+  exactamente una vida; con Memoria, el historial de elecciones del grupo sigue a la vista
+  (es lo que permite acordarse) y solo la pantalla de elegir no da pistas.
+- Siguiente: paso 2, la regla pura (`packages/reglas`), y después la 057.
 - Hallazgos al leer el código: Difícil solo cabe con elección propia (la general es la del país,
   donde el usado se apaga); la Clausura 2027 todavía no existe en la base (hace falta una
   temporada «anunciada»); cambian cuatro reglas de CLAUDE.md (una elección por jornada, no
