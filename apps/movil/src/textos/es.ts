@@ -363,7 +363,7 @@ export const es = {
     } as Record<string, string>,
   },
   fantasy: {
-    todos: "Todos", precio: "Precio", puntos: "Puntos", miPlantilla: "Mi plantilla", cierraConCada: "cierra con cada partido", de: "de", plantilla: "Plantilla", tabla: "Tabla",
+    reglas: "Reglas de Fantasy", todos: "Todos", precio: "Precio", puntos: "Puntos", miPlantilla: "Mi plantilla", cierraConCada: "cierra con cada partido", de: "de", plantilla: "Plantilla", tabla: "Tabla",
     pais: "País", amigos: "Amigos", edicion: "Edición", banca: "Banca", tu: "tú", pts: "pts",
     jugando: "jugando", porJugar: "por jugar", sale: "Sale", hasta: "hasta", buscar: "Buscar",
     cambiar: "Cambiar", guardar: "Guardar", deshacer: "Deshacer", capitan: "Capitán", vice: "Vice",

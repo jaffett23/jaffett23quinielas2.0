@@ -13,7 +13,7 @@ const terminos: TextoLegal = {
   entrada: GOVERNS,
   secciones: [
     { id: "que-es", titulo: "1. What Jaffett23 is", bloques: [
-      { p: "Jaffett23 is a sports prediction platform. You predict the exact score of matches in the available leagues —today the NFL, Liga MX, LaLiga, the Premier League, Serie A and the UEFA Champions League—, earn points for what you get right and compete against your country, your friends and the groups you take part in. You can also play Last One Standing: you pick one team per round and whoever doesn't run out of lives survives." },
+      { p: "Jaffett23 is a sports prediction platform. You predict the exact score of matches in the available leagues —today the NFL, Liga MX, LaLiga, the Premier League, Serie A and the UEFA Champions League—, earn points for what you get right and compete against your country, your friends and the groups you take part in. You can also play Last One Standing: you pick one team per round and whoever doesn't run out of lives survives. And Fantasy: you build a squad of real players and add up their points." },
       { p: "**No entry fee, no betting and no prizes.** You don't pay to take part, you don't bet money or anything of value, and no prize of any kind is awarded. Jaffett23 is a game of sports knowledge and bragging rights among friends, and nothing more." },
       { p: "You can use it in the iPhone app, the Android app and at jaffett23.com. Today the service is free. If a paid feature ever existed, it would be optional, announced in advance, would never consist of charging to take part in a pick'em and would give no advantage in the rankings." },
       { p: "Jaffett23 is a personal project of Braulio Robles. It is not a betting company, is not affiliated with any sportsbook and does not link to any." },
@@ -27,7 +27,7 @@ const terminos: TextoLegal = {
       ] },
     ] },
     { id: "reglas", titulo: "3. The rules of the game", bloques: [
-      { p: "The full rules for scoring, Last One Standing and groups are in the official rules, which are part of these terms. What matters here is how they apply:" },
+      { p: "The full rules for scoring, Last One Standing, Fantasy and groups are in the official rules, which are part of these terms. What matters here is how they apply:" },
       { lista: [
         "Each match closes at its kickoff time, measured by our server's clock and not your phone's. Once a match closes, your prediction can no longer be changed: not through support, not because of your own mistake and not because of connection problems.",
         "Other people's predictions are not visible until the match closes. Before that, you can only see whether someone has filled in, not what they picked.",
@@ -222,61 +222,48 @@ const privacidad: TextoLegal = {
 const reglas: TextoLegal = {
   titulo: "Official rules",
   entrada: GOVERNS,
+  paraTodos: "For every game",
+  juegos: [{ id: "quiniela", nombre: "Pick'em" }, { id: "ultimo-en-pie", nombre: "Last One Standing" }, { id: "fantasy", nombre: "Fantasy" }],
   secciones: [
-    { id: "como", titulo: "1. How to play", bloques: [
+    { id: "como", juego: "quiniela", titulo: "1. How to play", bloques: [
       { p: "You choose the leagues you play: NFL and Liga MX come on by default and you can add LaLiga, Premier League, Serie A and Champions League. For each match you enter the score you think it will have. Removing a league deletes nothing: your points and predictions stay and you still count in its ranking." },
       { p: "Nobody pays to play and nobody wins anything of monetary value. What you win is your place in the rankings and the awards." },
     ] },
-    { id: "puntos", titulo: "2. How points are earned", bloques: [
+    { id: "puntos", juego: "quiniela", titulo: "2. How points are earned", bloques: [
       { p: "Each match awards up to **3 points**:" },
       { tabla: { encabezados: ["You get right", "Points"], filas: [["The home team's goals (or points)", "1"], ["The away team's goals (or points)", "1"], ["Who wins, or that it's a draw", "1"]] } },
       { p: "The exact score is worth 3 because it gets all three right; **there is no extra bonus**. Exact scores are counted separately and break ties. The score counts at the end of regulation time plus any extra time the league plays; penalties only decide who wins a knockout tie and do not change the score." },
     ] },
-    { id: "marcadores", titulo: "3. Which scores you can enter", bloques: [
+    { id: "marcadores", juego: "quiniela", titulo: "3. Which scores you can enter", bloques: [
       { p: "Soccer: 0 to 20 per team. NFL: 0 to 100 per team. A score outside that range is not saved." },
     ] },
-    { id: "cierre", titulo: "4. When each match closes", bloques: [
+    { id: "cierre", juego: "quiniela", titulo: "4. When each match closes", bloques: [
       { p: "Each match closes separately, **at its kickoff time**, measured by our server's clock and not your phone's. Until then you can change your score as many times as you want; afterwards you can't. A match without your prediction earns no points." },
     ] },
-    { id: "jornadas", titulo: "5. Rounds", bloques: [
+    { id: "jornadas", juego: "quiniela", titulo: "5. Rounds", bloques: [
       { p: "Matches are grouped into the rounds each league publishes (weeks, in the NFL). If a league brings a match forward or postpones it to another date, the match **stays in its official round** and its points count there; the app alerts you about it separately, with its own closing time. In the Liga MX Liguilla and in knockout stages, each round is a round." },
     ] },
-    { id: "pretemporada", titulo: "6. The preseason doesn't count", bloques: [
+    { id: "pretemporada", juego: "quiniela", titulo: "6. The preseason doesn't count", bloques: [
       { p: "NFL preseason games can be predicted, but they do not count toward the season ranking." },
     ] },
-    { id: "correcciones", titulo: "7. Cancelled matches and corrected times or scores", bloques: [
+    { id: "correcciones", juego: "quiniela", titulo: "7. Cancelled matches and corrected times or scores", bloques: [
       { p: "A cancelled match gives no points to anyone. If a kickoff time or a score is corrected later, points are recalculated with the correct data, even if you already saw them. Kickoff times are checked against a second source; if a match changes time, its closing time changes with it." },
     ] },
-    { id: "tablas", titulo: "8. Rankings", bloques: [
+    { id: "tablas", juego: "quiniela", titulo: "8. Rankings", bloques: [
       { p: "Each league has a season ranking and a ranking for each round, in three scopes: your country, your friends and each group you play in. Pronos appears in all of them as one more player." },
     ] },
-    { id: "desempates", titulo: "9. Tiebreakers", bloques: [
+    { id: "desempates", juego: "quiniela", titulo: "9. Tiebreaks", bloques: [
       { p: "The same rule for every ranking:" },
       { numerada: ["Most points.", "Most exact scores.", "Most correct results (who wins or that it's a draw).", "Whoever sent their first prediction of the season earlier."] },
       { p: "Whoever ties on all four shares the place, and the next place is skipped (1, 2, 2, 4)." },
     ] },
-    { id: "grupos", titulo: "10. Groups", bloques: [
+    { id: "grupos", juego: "quiniela", titulo: "10. Groups", bloques: [
       { p: "A group plays a single league and a single game, which cannot be changed after it is created, and allows up to 100 members. Its ranking is calculated per season with the same scoring and tiebreak rules. Other members' predictions become visible when each match closes; before that you can only see who has filled in. The rules for removing someone are in the terms." },
     ] },
-    { id: "ultimo-en-pie", titulo: "11. Last One Standing", bloques: [
-      { lista: [
-        "Each round you pick **one team**, which has to **win**. If it draws or loses, you lose a life; if you don't pick, too.",
-        "You start with **five lives** per edition. The life is taken when your team's match ends.",
-        "You can't repeat a team in the same edition. If you have already used every eligible team, they reset.",
-        "A postponed match voids your pick: it costs no life and the team becomes available again.",
-        "Each season is played in editions: two in LaLiga, Premier League and Serie A (one per half), and one in the NFL and in each Liga MX tournament.",
-        "Ranking order: most lives; then, highest goal difference added up across your picked teams. Among those eliminated, whoever fell later ranks higher. If everyone runs out of lives, the ranking stays as it ended.",
-        "If you make your first pick after the edition's first round, you play as a **spectator**: you pick and have lives, but you are on a separate list and off the podium. In the next edition you join normally.",
-        "In a Last One Standing group, your pick for the round counts for all your groups and for your country; the group's lives are counted from when it started.",
-      ] },
-    ] },
-    { id: "pronos", titulo: "12. Pronos", bloques: [
+    { id: "pronos", juego: "quiniela", titulo: "11. Pronos", bloques: [
       { p: "Pronos is the Jaffett23 account that plays against everyone. It fills in its pick'ems with a statistical model, before closing like anyone else, and competes in the rankings under the same rules, with no advantages or exceptions." },
     ] },
-    { id: "chispas", titulo: "13. Challenges and Chispas", bloques: [
-      { p: "Weekly challenges and achievements pay Chispas, the game's currency. Chispas are used in your Blobatar's accessory store. They have no monetary value, cannot be bought, cannot be transferred —except through the payout of a Social Pot— and cannot be exchanged for anything outside the game. The amount of each challenge is published in the app and may change." },
-    ] },
-    { id: "pozo", titulo: "14. The Social Pot", bloques: [
+    { id: "pozo", juego: "quiniela", titulo: "12. The Social Pot", bloques: [
       { lista: [
         "It is set up by whoever manages a quiniela group, for a round that has not started. There is one pot per group and round.",
         "The fee goes from 10 to 200 Chispas, in steps of 10. It is paid only with Chispas earned by playing.",
@@ -288,7 +275,78 @@ const reglas: TextoLegal = {
         "If a score is corrected after the payout, the payout is not redone.",
       ] },
     ] },
-    { id: "cambios", titulo: "15. If these rules change", bloques: [
+    { id: "ultimo-en-pie", juego: "ultimo-en-pie", titulo: "1. How to play", bloques: [
+      { lista: [
+        "Each round you pick **one team**, which has to **win**. If it draws or loses, you lose a life; if you don't pick, too.",
+        "You start with **five lives** per edition. The life is taken when your team's match ends.",
+        "You can't repeat a team in the same edition. If you have already used every eligible team, they reset.",
+        "A postponed match voids your pick: it costs no life and the team becomes available again.",
+        "Each season is played in editions: two in LaLiga, Premier League and Serie A (one per half), and one in the NFL and in each Liga MX tournament.",
+        "Ranking order: most lives; then, highest goal difference added up across your picked teams. Among those eliminated, whoever fell later ranks higher. If everyone runs out of lives, the ranking stays as it ended.",
+        "If you make your first pick after the edition's first round, you play as a **spectator**: you pick and have lives, but you are on a separate list and off the podium. In the next edition you join normally.",
+        "In a Last One Standing group, your pick for the round counts for all your groups and for your country; the group's lives are counted from when it started.",
+      ] },
+    ] },
+    { id: "fantasy", juego: "fantasy", titulo: "1. What it is", bloques: [
+      { p: "In Fantasy you build a squad of real players from a league and add up the points they score in their matches. It is played by **edition** (a tournament or a season, depending on the league) and only regular rounds count: playoffs and knockout rounds don't. Nobody pays to play and nobody wins anything of monetary value." },
+    ] },
+    { id: "fantasy-plantilla", juego: "fantasy", titulo: "2. Your squad", bloques: [
+      { lista: [
+        "It has **14 players**: 11 starters and 3 on the bench, in the order they come in.",
+        "Your starters form a valid lineup: 1 goalkeeper, 3 to 5 defenders, 2 to 5 midfielders and 1 to 3 forwards. The squad holds at most 2 goalkeepers and **3 players from the same team**.",
+        "You pick a **captain** and a **vice-captain** among your starters. The captain scores **double**; if they don't play, the vice-captain doubles.",
+        "If a starter ends the round without minutes, the first player on your bench who played and keeps a valid lineup comes in.",
+        "Your squad carries over from one round to the next on its own.",
+      ] },
+    ] },
+    { id: "fantasy-presupuesto", juego: "fantasy", titulo: "3. Prices and budget", bloques: [
+      { lista: [
+        "Each player has a price **fixed for the whole edition**, from 5 to 23, based on their recent points: the best in each position costs 23.",
+        "You start each edition with a budget of **150**, and your full squad can't cost more than that.",
+        "The round's challenges raise it when the round closes, up to **200**. What you earn isn't lost during the edition; in the next one you start again at 150.",
+      ] },
+    ] },
+    { id: "fantasy-cambios", juego: "fantasy", titulo: "4. Transfers and locking", bloques: [
+      { lista: [
+        "Each player **locks at the kickoff time of their match**, measured by our server's clock. From then on they can't come in, go out, move between starters and bench, or get or lose the armband. Those who haven't played yet can still be moved.",
+        "Your first squad of the edition is built with no limit. After that you have **2 transfers per round**, which don't roll over. A transfer is a player coming into your squad: moving someone between starters and bench, or changing the captain, doesn't count.",
+        "A postponed match, or one moved outside its round, counts as **no minutes** in that round. A closed round doesn't change with what happens later.",
+      ] },
+    ] },
+    { id: "fantasy-puntos", juego: "fantasy", titulo: "5. How points are earned", bloques: [
+      { tabla: { encabezados: ["Action", "GK", "DEF", "MID", "FWD"], filas: [
+        ["Playing under 60'", "1", "1", "1", "1"],
+        ["Playing 60' or more", "2", "2", "2", "2"],
+        ["Goal", "6", "6", "5", "4"],
+        ["Assist", "3", "3", "3", "3"],
+        ["Clean sheet (60' or more on the pitch without conceding)", "4", "4", "1", "—"],
+        ["Every 3 saves", "1", "—", "—", "—"],
+        ["Penalty saved", "5", "—", "—", "—"],
+        ["Every 2 goals conceded while on the pitch", "−1", "−1", "—", "—"],
+        ["Penalty missed", "−2", "−2", "−2", "−2"],
+        ["Yellow card", "−1", "−1", "−1", "−1"],
+        ["Red card", "−3", "−3", "−3", "−3"],
+        ["Own goal", "−2", "−2", "−2", "−2"],
+      ] } },
+      { p: "A player with no minutes scores nothing, negatives included. On the pitch, tapping a player who has played shows where each point comes from." },
+    ] },
+    { id: "fantasy-retos", juego: "fantasy", titulo: "6. The round's challenges", bloques: [
+      { p: "They raise your budget when the round closes. The eleven who scored count, including whoever came in from the bench; «Six starters» looks at the eleven you picked." },
+      { tabla: { encabezados: ["Challenge", "What it takes", "Budget"], filas: [
+        ["Six starters", "At least 6 of your 11 starters started their matches.", "+3"],
+        ["Over 25", "More than 25 points in the round, with the captain's double.", "+6"],
+        ["Wall or rout", "Your goalkeeper keeps a clean sheet, or your eleven score 3 goals or more. Counts once.", "+3"],
+        ["Fair play", "Your eleven played and none was booked.", "+3"],
+      ] } },
+      { p: "At most **+15 per round**." },
+    ] },
+    { id: "fantasy-tablas", juego: "fantasy", titulo: "7. Rankings", bloques: [
+      { p: "Fantasy has a ranking for the edition and for each round, in your country and with your friends. Equal points share the place, podium included (1, 1, 3): there is no tiebreak here. Someone else's squad becomes visible as their players lock, like pick'em predictions." },
+    ] },
+    { id: "chispas", titulo: "Challenges and Chispas", bloques: [
+      { p: "Weekly challenges and achievements pay Chispas, the game's currency. Chispas are used in your Blobatar's accessory store. They have no monetary value, cannot be bought, cannot be transferred —except through the payout of a Social Pot— and cannot be exchanged for anything outside the game. The amount of each challenge is published in the app and may change." },
+    ] },
+    { id: "cambios", titulo: "If these rules change", bloques: [
       { p: "These rules carry a version and date. A change affecting how points are earned is announced before it takes effect and is never applied retroactively: what has already been played stays as it was." },
     ] },
   ],

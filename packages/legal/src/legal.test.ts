@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { TEXTOS, trozos } from "./index.ts";
+import { seccionesDe, TEXTOS, trozos } from "./index.ts";
 
 test("el inglés tiene las mismas secciones y bloques que el español", () => {
   for (const cual of ["terminos", "privacidad", "reglas"] as const) {
@@ -35,4 +35,21 @@ test("ningún texto promete premios ni menciona tablas por estado", () => {
     const x = JSON.stringify(b);
     assert.ok(!/tu estado/.test(x), s.id);
   }
+});
+
+test("las reglas por juego: cada sección es de un juego que existe o de todos, igual en los dos idiomas", () => {
+  for (const idioma of ["es", "en"] as const) {
+    const r = TEXTOS[idioma].reglas;
+    const juegos = new Set((r.juegos ?? []).map((j) => j.id));
+    assert.deepEqual([...juegos], ["quiniela", "ultimo-en-pie", "fantasy"], idioma);
+    for (const s of r.secciones) if (s.juego) assert.ok(juegos.has(s.juego), `${idioma}/${s.id}`);
+    for (const j of juegos) assert.ok(seccionesDe(r, j).some((s) => s.juego === j), `${idioma}/${j}`);
+  }
+  assert.deepEqual(TEXTOS.en.reglas.secciones.map((s) => s.juego ?? null), TEXTOS.es.reglas.secciones.map((s) => s.juego ?? null));
+});
+
+test("las secciones de todos van al final de cada juego", () => {
+  const f = seccionesDe(TEXTOS.es.reglas, "fantasy").map((s) => s.id);
+  assert.deepEqual(f.slice(-2), ["chispas", "cambios"]);
+  assert.ok(f[0] === "fantasy" && !f.includes("puntos"));
 });

@@ -227,6 +227,13 @@ function Pantalla({ clave }: { clave: string }) {
   const porJugar = once.filter((x) => !empezo(x)).length;
   const panel = pestana === "plantilla" && abierta && (!!sel?.id || sucio);
 
+  // Las reglas de Fantasy, ya abiertas en su juego (artefacto 57 · B).
+  const ayuda = (
+    <Pressable onPress={() => router.push({ pathname: "/legal/[cual]", params: { cual: "reglas", juego: "fantasy" } })} hitSlop={10} style={e.ayuda}
+      accessibilityRole="link" accessibilityLabel={t.fantasy.reglas} testID="fantasy-reglas">
+      <Text style={e.ayudaTexto}>?</Text>
+    </Pressable>
+  );
   const equis = (
     <Pressable onPress={() => router.navigate("/")} hitSlop={12} style={e.equis} accessibilityRole="button" accessibilityLabel={t.liga.volver} testID="fantasy-cerrar">
       <Svg width={10} height={10} viewBox="0 0 10 10"><Path d="M1 1l8 8M9 1L1 9" stroke={color.tinta2} strokeWidth={2} strokeLinecap="round" /></Svg>
@@ -262,6 +269,7 @@ function Pantalla({ clave }: { clave: string }) {
                 {d?.jornada ? <Text style={e.sub}>{d.jornada.nombre} · {t.fantasy.cierraConCada}</Text> : null}
               </>
             )}
+            {ayuda}
             {equis}
           </Vidrio>
 
@@ -347,12 +355,14 @@ const e = StyleSheet.create({
   pantalla: { flex: 1, backgroundColor: color.fondo },
   contenido: { paddingHorizontal: 14, alignItems: "center" },
   columna: { width: "100%", maxWidth: 520, gap: 10 },
-  cabeza: { padding: 14, paddingRight: 44, borderRadius: radio.tarjeta, gap: 4 },
+  cabeza: { padding: 14, paddingRight: 78, borderRadius: radio.tarjeta, gap: 4 },
   titulo: { fontFamily: fuente.titulo, fontSize: 22, color: color.tinta, letterSpacing: -0.4 },
   sub: { fontFamily: fuente.texto, fontSize: 12, color: color.tinta2, fontVariant: ["tabular-nums"] },
   vivoFila: { flexDirection: "row", alignItems: "center", gap: 10 },
   vivoTexto: { flex: 1, minWidth: 0, gap: 4 },
   total: { fontFamily: fuente.titulo, fontSize: 40, color: color.tinta, letterSpacing: -1.2, fontVariant: ["tabular-nums"] },
+  ayuda: { position: "absolute", top: 9, right: 43, width: 26, height: 26, borderRadius: 13, borderWidth: 1.5, borderColor: color.magenta, alignItems: "center", justifyContent: "center" },
+  ayudaTexto: { fontFamily: fuente.textoNegro, fontSize: 13, color: color.magenta, marginTop: -1 },
   equis: { position: "absolute", top: 9, right: 9, width: 26, height: 26, borderRadius: 13, backgroundColor: color.velo, alignItems: "center", justifyContent: "center" },
   aviso: { fontFamily: fuente.textoFuerte, fontSize: 12.5, color: color.rojoTinta, textAlign: "center" },
   vacio: { fontFamily: fuente.texto, fontSize: 13, color: color.tinta2, textAlign: "center", marginTop: 24 },

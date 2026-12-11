@@ -1,11 +1,13 @@
 /**
  * Un texto legal en el sitio: /terminos, /privacidad y /reglas, desde @jaffett23/legal (el mismo
  * dato que pinta la app). En español; con ?lang=en, la traducción, que avisa que manda el español.
- * Es la dirección que se da a Apple y a Google.
+ * Es la dirección que se da a Apple y a Google. Las reglas oficiales van agrupadas por juego, con un
+ * índice arriba (artefacto 57 · B, 11 dic 2026); las de todos los juegos, al final.
  */
 import { type Bloque, type Cual, type Idioma, pieLegal, textoLegal, trozos } from "@jaffett23/legal";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import type { Seccion } from "@jaffett23/legal";
 
 export const MAGENTA = "#EF3093", TINTA = "#0C0B12", TINTA2 = "#5F5C6B", LINEA = "rgba(20,10,40,.10)";
 
@@ -43,14 +45,38 @@ export function PaginaLegal({ cual, idioma }: { cual: Cual; idioma: Idioma }) {
         <Link href={idioma === "en" ? RUTA[cual] : `${RUTA[cual]}?lang=en`} style={{ color: TINTA2 }}>{idioma === "en" ? "Español" : "English"}</Link>
       </nav>
       {t.entrada ? <p style={{ fontStyle: "italic", color: TINTA2 }}>{t.entrada}</p> : null}
-      {t.secciones.map((s) => (
-        <section key={s.id} id={s.id} style={{ marginTop: 26 }}>
-          <h2 style={{ fontSize: 21, letterSpacing: "-.01em", margin: "0 0 10px" }}>{s.titulo}</h2>
-          {s.bloques.map((b, i) => <PintaBloque key={i} b={b} />)}
-        </section>
-      ))}
+      {t.juegos?.length ? (
+        <>
+          <nav style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "4px 0 6px" }}>
+            {[...t.juegos, ...(t.paraTodos ? [{ id: "todos", nombre: t.paraTodos }] : [])].map((j) => (
+              <a key={j.id} href={`#juego-${j.id}`} style={{ padding: "6px 14px", borderRadius: 999, background: "rgba(20,10,40,.07)", color: TINTA, fontWeight: 600, fontSize: 14, textDecoration: "none" }}>{j.nombre}</a>
+            ))}
+          </nav>
+          {t.juegos.map((j) => <Grupo key={j.id} id={j.id} nombre={j.nombre} secciones={t.secciones.filter((s) => s.juego === j.id)} />)}
+          {t.paraTodos ? <Grupo id="todos" nombre={t.paraTodos} secciones={t.secciones.filter((s) => !s.juego)} /> : null}
+        </>
+      ) : t.secciones.map((s) => <Apartado key={s.id} s={s} nivel={2} />)}
       <p style={{ marginTop: 40, fontSize: 13, color: TINTA2 }}>{pieLegal(idioma)}</p>
     </main>
+  );
+}
+
+function Apartado({ s, nivel }: { s: Seccion; nivel: 2 | 3 }) {
+  const estilo = { fontSize: nivel === 2 ? 21 : 19, letterSpacing: "-.01em", margin: "0 0 10px" };
+  return (
+    <section id={s.id} style={{ marginTop: 26 }}>
+      {nivel === 2 ? <h2 style={estilo}>{s.titulo}</h2> : <h3 style={estilo}>{s.titulo}</h3>}
+      {s.bloques.map((b, i) => <PintaBloque key={i} b={b} />)}
+    </section>
+  );
+}
+
+function Grupo({ id, nombre, secciones }: { id: string; nombre: string; secciones: Seccion[] }) {
+  return (
+    <section id={`juego-${id}`} style={{ marginTop: 44, paddingTop: 22, borderTop: `2px solid ${MAGENTA}` }}>
+      <h2 style={{ fontSize: 28, letterSpacing: "-.02em", margin: 0 }}>{nombre}</h2>
+      {secciones.map((s) => <Apartado key={s.id} s={s} nivel={3} />)}
+    </section>
   );
 }
 
