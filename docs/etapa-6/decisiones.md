@@ -1028,7 +1028,7 @@ la app); se revisa al construir.
 - **D3 ·** se cambian hasta que empieza el primer partido de la jornada de arranque; en espera, siempre.
 - **D4 ·** el cambio queda a la vista del grupo, en Movimientos.
 - **D5 · no** (con 5 como máximo no hace falta encoger corazones).
-- **D6 · «NA»**: con tarjeta de decisión aparte (¿pastilla «N vidas» cuando no son 5, o ninguna?).
+- **D6 · pastilla «N vidas» solo cuando no son 5** (elegida en tarjeta aparte, 11 dic ~18:01 CDMX), también en el catálogo.
 - **D7 ·** los corazones de Coin siguen contando solo en el país.
 
 **Paso 2 · la base (060)**, escrito el 11 de diciembre de 2026: `grupos.uep_vidas` (1–5, 5 por
