@@ -219,7 +219,7 @@ export const es = {
     temporada: "Temporada", ya: "ya", enCurso: "en curso", paraArrancar: "para arrancar",
     dias: "días", dia: "día", semanas: "semanas", semana: "semana", meses: "meses",
     jornadas: "jornadas", jornadaA: "a", calendarioListo: "calendario listo", calendarioPendiente: "calendario pendiente",
-    sinTemporadas: "La próxima temporada todavía no se anuncia.", arrancaPrimera: "Todos arrancan en la primera jornada con 5 vidas.",
+    sinTemporadas: "La próxima temporada todavía no se anuncia.", arrancaPrimera: "Todos arrancan en la primera jornada.",
     pasoJuego: "¿Cómo se juega?", eleccion: "Elección", dificultad: "Dificultad",
     general: "General", generalSub: "La de tu país", propia: "Del grupo", propiaSub: "Una aparte",
     normal: "Normal", normalSub: "El usado se apaga", dificil: "Difícil", dificilSub: "Repetir cuesta",
@@ -236,6 +236,9 @@ export const es = {
     errVetado: "Ese equipo está vetado esta jornada.", errEspera: "El grupo todavía no arranca.", errFuera: "Ese partido no es de la jornada del grupo.",
     errNoPermitido: "Ese equipo no se puede en este grupo.",
     oculta: "En Difícil, las elecciones de jornadas pasadas no se ven.",
+    vidas: "Vidas", vida: "vida", vidasPlural: "vidas", unaMenos: "Una vida menos", unaMas: "Una vida más",
+    vidasFijas: "Fijas desde que empezó el grupo", vidasHastaArranque: "Se pueden cambiar hasta el primer partido.",
+    cambioVidas: "cambió las vidas de", a: "a", errVidas: "Las vidas van de 1 a 5.", errEmpezado: "El grupo ya empezó: las vidas ya no se cambian.",
     proximas: "Próximas",
   },
   vivo: {

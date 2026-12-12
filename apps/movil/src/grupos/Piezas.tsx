@@ -31,10 +31,10 @@ export function FilaGrupo({ g, alAbrir, alFavorito }: { g: MiGrupo; alAbrir: () 
           <Text style={e.nombre} numberOfLines={1}>{g.nombre}</Text>
           <Text style={e.detalle} numberOfLines={1}>{g.liga} · {g.miembros} {g.miembros === 1 ? t.grupos.miembro : t.grupos.miembros}{g.lider && g.miembros > 1 ? ` · ${t.grupos.vaPrimero} ${g.lider}` : ""}</Text>
           <View style={e.marcas}>
-            {uep && g.vidas != null ? <Corazones vidas={g.vidas} tamano={12} /> : null}
+            {uep && g.vidas != null ? <Corazones vidas={g.vidas} base={g.uep_vidas ?? 5} tamano={12} /> : null}
             {toca ? <Marca texto={toca} tono="toca" /> : null}
             {uep ? <Marca texto={t.home.ultimoEnPie} tono="uep" /> : null}
-            {uep ? <PastillasUep eleccion={g.uep_eleccion} dificultad={g.uep_dificultad} temporada={g.temporada} enEspera={g.en_espera} /> : null}
+            {uep ? <PastillasUep eleccion={g.uep_eleccion} dificultad={g.uep_dificultad} temporada={g.temporada} enEspera={g.en_espera} vidas={g.uep_vidas} /> : null}
             {g.publico ? <Marca texto={t.grupos.publico} /> : null}
           </View>
         </View>

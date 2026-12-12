@@ -114,10 +114,10 @@ function Pantalla({ id }: { id: string }) {
             </Vidrio>
           ) : null}
 
-          {uep && (g.uep_eleccion === "propia" || g.uep_dificultad === "dificil" || g.temporada) ? (
+          {uep && (g.uep_eleccion === "propia" || g.uep_dificultad === "dificil" || g.temporada || (g.uep_vidas ?? 5) !== 5) ? (
             <View style={e.contexto}>
               {g.temporada ? <View style={estiloCrearUep.pild}><Text style={estiloCrearUep.pildTexto}>{nombreEdicion(g.temporada)}</Text></View> : null}
-              <PastillasUep eleccion={g.uep_eleccion} dificultad={g.uep_dificultad} />
+              <PastillasUep eleccion={g.uep_eleccion} dificultad={g.uep_dificultad} vidas={g.uep_vidas} />
             </View>
           ) : null}
           {uep && g.en_espera ? <EsperaGrupo g={g} /> : null}
@@ -134,10 +134,10 @@ function Pantalla({ id }: { id: string }) {
           {pestana === "miembros" || (uep && g.en_espera) ? <Miembros g={g} alSalir={volver} />
             : uep ? (
               pestana === "tabla"
-                ? <EnPie filas={enPie.data?.filas} cargando={enPie.isPending} deporte={g.deporte} />
+                ? <EnPie filas={enPie.data?.filas} cargando={enPie.isPending} deporte={g.deporte} base={enPie.data?.vidas_total ?? g.uep_vidas ?? 5} />
                 : <><BarraJornadas jornadas={g.jornadas} valor={jornadaId} alCambiar={setJornadaElegida} />
                   {enPieJornada.data?.oculta ? <Text style={e.vacio} testID="grupo-oculta">{t.gruposUep.oculta}</Text> : null}
-                  <EnPie filas={enPieJornada.data?.filas} cargando={enPieJornada.isPending} deporte={g.deporte} /></>
+                  <EnPie filas={enPieJornada.data?.filas} cargando={enPieJornada.isPending} deporte={g.deporte} base={enPieJornada.data?.vidas_total ?? g.uep_vidas ?? 5} /></>
             ) : pestana === "tabla" ? <TablaTemporada tabla={tabla.data} cargando={tabla.isPending} />
             : <><BarraJornadas jornadas={g.jornadas} valor={jornadaId} alCambiar={setJornadaElegida} /><TablaJornada jornada={jornada.data} tabla={tabla.data} jornadaId={jornadaId} cargando={jornada.isPending}
                 pozo={{ franja: <FranjaPozo d={pozo.data} v={vPozo} humanos={humanos} admin={g.miembros.find((m) => m.es_admin)?.usuario ?? null} soyAdmin={g.soy_admin} alAbrir={abrirPozo} />, celda: vPozo ? (u) => celdaPozo(pozo.data, vPozo, u) : null, nota: notaPozo(pozo.data, vPozo) }} /></>}
@@ -149,7 +149,7 @@ function Pantalla({ id }: { id: string }) {
   );
 }
 
-/** El grupo que espera el calendario de su temporada (057): la cuenta regresiva y las 5 vidas con que se arranca. */
+/** El grupo que espera el calendario de su temporada (057): la cuenta regresiva y las vidas con que se arranca (060). */
 function EsperaGrupo({ g }: { g: Grupo }) {
   const ahora = useAhora();
   const cuenta = textoCuenta(g.temporada?.inicia ?? null, ahora);
@@ -158,7 +158,7 @@ function EsperaGrupo({ g }: { g: Grupo }) {
       <View style={[estiloCrearUep.pild, { alignSelf: "center", backgroundColor: color.ambarVelo }]}><Text style={[estiloCrearUep.pildTexto, { color: color.ambarTinta }]}>{t.gruposUep.enEspera}</Text></View>
       <Text style={e.esperaGrande}>{cuenta.cifra}<Text style={e.esperaChica}> {cuenta.rotulo}</Text></Text>
       {g.temporada ? <Text style={e.sub}>{t.gruposUep.arrancaCon} {nombreEdicion(g.temporada)}</Text> : null}
-      <Corazones vidas={5} tamano={20} />
+      <Corazones vidas={g.uep_vidas ?? 5} base={g.uep_vidas ?? 5} tamano={20} />
     </Vidrio>
   );
 }

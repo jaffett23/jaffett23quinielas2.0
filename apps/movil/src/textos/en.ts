@@ -220,7 +220,7 @@ export const en: Textos = {
     temporada: "Season", ya: "now", enCurso: "in progress", paraArrancar: "to kick off",
     dias: "days", dia: "day", semanas: "weeks", semana: "week", meses: "months",
     jornadas: "rounds", jornadaA: "to", calendarioListo: "schedule ready", calendarioPendiente: "schedule pending",
-    sinTemporadas: "The next season hasn't been announced yet.", arrancaPrimera: "Everyone starts on the first round with 5 lives.",
+    sinTemporadas: "The next season hasn't been announced yet.", arrancaPrimera: "Everyone starts on the first round.",
     pasoJuego: "How do you play?", eleccion: "Pick", dificultad: "Difficulty",
     general: "General", generalSub: "Your country's", propia: "Group's own", propiaSub: "A separate one",
     normal: "Normal", normalSub: "Used teams lock", dificil: "Hard", dificilSub: "Repeats cost",
@@ -237,6 +237,9 @@ export const en: Textos = {
     errVetado: "That team is banned this round.", errEspera: "The group hasn't started yet.", errFuera: "That match isn't in the group's round.",
     errNoPermitido: "That team isn't allowed in this group.",
     oculta: "In Hard, picks from past rounds stay hidden.",
+    vidas: "Lives", vida: "life", vidasPlural: "lives", unaMenos: "One life fewer", unaMas: "One more life",
+    vidasFijas: "Fixed since the group started", vidasHastaArranque: "Can be changed until the first match.",
+    cambioVidas: "changed the lives from", a: "to", errVidas: "Lives go from 1 to 5.", errEmpezado: "The group already started: lives can't change anymore.",
     proximas: "Upcoming",
   },
   vivo: {

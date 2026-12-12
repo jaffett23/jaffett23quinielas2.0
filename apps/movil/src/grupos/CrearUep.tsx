@@ -4,14 +4,17 @@
  *     regresiva a la derecha. Si la elegida es la en curso, debajo van los chips de arranque.
  *   · Cómo se juega · variante B: dos pares de tarjetas con dibujo (General / Del grupo y
  *     Normal / Difícil). Difícil se apaga mientras la elección sea la general.
+ *   · Vidas · artefacto 58, variante A (Contador), elegida el 11 de diciembre de 2026: «−» número
+ *     «+», con los corazones del grupo debajo. De 1 a 5 (060); la pastilla «N vidas» solo si no son 5.
  * Las ediciones las decide la base (`temporadas_para_grupo`, 057/059); la cuenta regresiva,
  * la regla pura `cuentaRegresiva` (packages/reglas/src/grupo-uep.ts).
  */
-import { cuentaRegresiva } from "@jaffett23/reglas";
+import { cuentaRegresiva, VIDAS_GRUPO } from "@jaffett23/reglas";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Svg, { G, Path, Rect, Text as SvgText } from "react-native-svg";
 import { color, fuente, radio } from "@/tema";
 import { localeApp, t } from "@/textos";
+import { Corazones } from "@/ui/Corazones";
 import { useAhora } from "@/ui/reloj";
 import type { DificultadUep, EleccionUep, TemporadaParaGrupo } from "./datos";
 
@@ -159,13 +162,41 @@ export function ComoSeJuega({ eleccion, dificultad, alCambiar }: {
   );
 }
 
-/** Las pastillas de un grupo de Último en pie: «Del grupo» y «Difícil». Nada para el general normal. */
-export function PastillasUep({ eleccion, dificultad, temporada, enEspera }: { eleccion: EleccionUep; dificultad: DificultadUep; temporada?: string | null; enEspera?: boolean }) {
+export const textoVidas = (n: number) => `${n} ${n === 1 ? t.gruposUep.vida : t.gruposUep.vidasPlural}`;
+
+/** El contador de vidas (artefacto 58 · A): al crear y en «Administrar». */
+export function ContadorVidas({ valor, alCambiar, ocupado }: { valor: number; alCambiar: (n: number) => void; ocupado?: boolean }) {
+  const menos = valor > VIDAS_GRUPO.min && !ocupado;
+  const mas = valor < VIDAS_GRUPO.max && !ocupado;
+  return (
+    <View style={e.contador}
+      accessible accessibilityRole="adjustable" accessibilityLabel={t.gruposUep.vidas} accessibilityValue={{ min: VIDAS_GRUPO.min, max: VIDAS_GRUPO.max, now: valor, text: textoVidas(valor) }}
+      accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
+      onAccessibilityAction={(ev) => { if (ev.nativeEvent.actionName === "increment" && mas) alCambiar(valor + 1); if (ev.nativeEvent.actionName === "decrement" && menos) alCambiar(valor - 1); }}>
+      <Pressable onPress={() => menos && alCambiar(valor - 1)} disabled={!menos} style={[e.paso, !menos && e.pasoApagado]} hitSlop={4} accessibilityLabel={t.gruposUep.unaMenos} testID="vidas-menos">
+        <Text style={e.pasoTexto}>−</Text>
+      </Pressable>
+      <View style={e.contadorValor}>
+        <Text style={e.contadorCifra} testID="vidas-valor">{valor}</Text>
+        <Corazones vidas={valor} base={valor} tamano={15} />
+      </View>
+      <Pressable onPress={() => mas && alCambiar(valor + 1)} disabled={!mas} style={[e.paso, !mas && e.pasoApagado]} hitSlop={4} accessibilityLabel={t.gruposUep.unaMas} testID="vidas-mas">
+        <Text style={e.pasoTexto}>+</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+/** Las pastillas de un grupo de Último en pie: «Del grupo», «Difícil» y «N vidas» si no son 5. Nada para el general normal de 5. */
+export function PastillasUep({ eleccion, dificultad, temporada, enEspera, vidas }: { eleccion: EleccionUep; dificultad: DificultadUep; temporada?: string | null; enEspera?: boolean; vidas?: number | null }) {
   return (
     <>
       {enEspera && temporada ? <View style={[e.pild, { backgroundColor: color.ambarVelo }]}><Text style={[e.pildTexto, { color: color.ambarTinta }]}>{temporada}</Text></View> : null}
       {eleccion === "propia" ? <View style={e.pild}><Text style={e.pildTexto}>{t.gruposUep.propia}</Text></View> : null}
       {dificultad === "dificil" ? <View style={[e.pild, e.pildDificil]}><Text style={[e.pildTexto, { color: "#fff" }]}>{t.gruposUep.dificil}</Text></View> : null}
+      {vidas != null && vidas !== VIDAS_GRUPO.omision ? (
+        <View style={[e.pild, e.pildVidas]} testID="pastilla-vidas"><Corazones vidas={1} base={1} tamano={9} /><Text style={[e.pildTexto, { color: color.rojoTinta }]}>{textoVidas(vidas)}</Text></View>
+      ) : null}
     </>
   );
 }
@@ -174,6 +205,7 @@ export const estiloCrearUep = StyleSheet.create({
   pild: { alignSelf: "flex-start", height: 20, paddingHorizontal: 8, borderRadius: radio.pildora, backgroundColor: color.velo, justifyContent: "center" },
   pildTexto: { fontFamily: fuente.textoNegro, fontSize: 10, color: color.tinta2 },
   pildDificil: { backgroundColor: "#1B1530" },
+  pildVidas: { backgroundColor: color.rojoVelo, flexDirection: "row", alignItems: "center", gap: 3 },
 });
 
 const e = StyleSheet.create({
@@ -196,4 +228,10 @@ const e = StyleSheet.create({
   opcionTitulo: { fontFamily: fuente.titulo, fontSize: 14, color: color.tinta, letterSpacing: -0.1 },
   opcionSub: { fontFamily: fuente.texto, fontSize: 10.5, color: color.tinta2, textAlign: "center" },
   nota: { fontFamily: fuente.texto, fontSize: 12.5, color: color.tinta2 },
+  contador: { flexDirection: "row", alignItems: "center", gap: 8, padding: 8, borderRadius: 20, backgroundColor: color.velo },
+  paso: { width: 44, height: 44, borderRadius: 14, backgroundColor: "#fff", alignItems: "center", justifyContent: "center", shadowColor: "#1E0A32", shadowOpacity: 0.1, shadowRadius: 8, shadowOffset: { width: 0, height: 2 }, elevation: 1 },
+  pasoApagado: { opacity: 0.35, shadowOpacity: 0, elevation: 0 },
+  pasoTexto: { fontFamily: fuente.titulo, fontSize: 22, lineHeight: 26, color: color.tinta },
+  contadorValor: { flex: 1, alignItems: "center", gap: 4 },
+  contadorCifra: { fontFamily: fuente.titulo, fontSize: 30, lineHeight: 32, letterSpacing: -1, color: color.tinta, fontVariant: ["tabular-nums"] },
 });

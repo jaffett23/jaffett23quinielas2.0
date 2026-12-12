@@ -10,7 +10,7 @@ import { t } from "@/textos";
 import { Boton } from "@/ui/Boton";
 import { Segmento } from "@/ui/Segmento";
 import { buscarPorCodigo, compartir, type DificultadUep, type EleccionUep, type Juego, useCrearGrupo, useGruposPublicos, useLigasParaGrupo, useTemporadasParaGrupo, useUnirse, type VistaGrupo } from "./datos";
-import { ComoSeJuega, estiloCrearUep, nombreEdicion, PastillasUep, TarjetasTemporada } from "./CrearUep";
+import { ComoSeJuega, ContadorVidas, estiloCrearUep, nombreEdicion, PastillasUep, TarjetasTemporada } from "./CrearUep";
 import { CaraGrupo, FondoGrupo } from "./Cara";
 import { Hoja } from "./Piezas";
 import { useFuncion } from "@/ui/funciones";
@@ -47,6 +47,7 @@ export function CrearGrupo({ visible, alCerrar, alAbrirGrupo }: { visible: boole
   const [temporada, setTemporada] = useState<number | null>(null);
   const [arranca, setArranca] = useState<number | null>(null);
   const [como, setComo] = useState<{ eleccion: EleccionUep; dificultad: DificultadUep }>({ eleccion: "general", dificultad: "normal" });
+  const [vidas, setVidas] = useState(5);
   const [nombre, setNombre] = useState("");
   const [publico, setPublico] = useState<"privado" | "publico">("privado");
   const [aviso, setAviso] = useState<string | null>(null);
@@ -71,7 +72,7 @@ export function CrearGrupo({ visible, alCerrar, alAbrirGrupo }: { visible: boole
   const n = pasos.indexOf(paso) + 1;
 
   const cerrar = () => {
-    alCerrar(); setPaso("liga"); setLiga(null); setJuego("quiniela"); setTemporada(null); setArranca(null); setComo({ eleccion: "general", dificultad: "normal" });
+    alCerrar(); setPaso("liga"); setLiga(null); setJuego("quiniela"); setTemporada(null); setArranca(null); setComo({ eleccion: "general", dificultad: "normal" }); setVidas(5);
     setNombre(""); setPublico("privado"); setAviso(null); setCreado(null); setCopiado(false);
   };
   const alCrear = () => {
@@ -81,12 +82,12 @@ export function CrearGrupo({ visible, alCerrar, alAbrirGrupo }: { visible: boole
       nombre: nombre.trim(), liga, juego: esUep ? "ultimo_en_pie" : "quiniela", publico: publico === "publico",
       arranca: esUep && enCurso ? arranqueElegido : null,
       temporada: esUep && !enCurso ? opcion?.temporada_id ?? null : null, edicion: esUep && !enCurso ? opcion?.edicion ?? null : null,
-      eleccion: esUep ? como.eleccion : "general", dificultad: esUep ? como.dificultad : "normal",
+      eleccion: esUep ? como.eleccion : "general", dificultad: esUep ? como.dificultad : "normal", vidas: esUep ? vidas : 5,
     }, {
       onSuccess: (r) => { setCreado(r); setPaso("codigo"); },
       onError: (err) => setAviso(falla(err, {
         nombre_invalido: t.grupos.errNombre, arranque_invalido: t.grupos.errArranque, modalidad_no_disponible: t.grupos.errJuego, uep_cerrado: t.home.uepPronto,
-        temporada_invalida: t.gruposUep.errTemporada, reglas_invalidas: t.gruposUep.errReglas,
+        temporada_invalida: t.gruposUep.errTemporada, reglas_invalidas: t.gruposUep.errReglas, vidas_invalidas: t.gruposUep.errVidas,
       })),
     });
   };
@@ -130,6 +131,9 @@ export function CrearGrupo({ visible, alCerrar, alAbrirGrupo }: { visible: boole
           <Text style={e.titulo}>{t.gruposUep.pasoJuego}</Text>
           <ComoSeJuega eleccion={como.eleccion} dificultad={como.dificultad} alCambiar={setComo} />
           <Text style={e.nota}>{t.gruposUep.fijo}</Text>
+          <Text style={e.etiqueta}>{t.gruposUep.vidas}</Text>
+          <ContadorVidas valor={vidas} alCambiar={setVidas} />
+          <Text style={e.nota}>{t.gruposUep.vidasHastaArranque}</Text>
           </ScrollView>
           <View style={e.dos}>
             <View style={e.mitad}><Boton papel="claro" texto={t.acceso.atras} alPulsar={() => setPaso("liga")} /></View>
@@ -154,7 +158,7 @@ export function CrearGrupo({ visible, alCerrar, alAbrirGrupo }: { visible: boole
         <>
           <Text style={e.titulo}>{nombre.trim()}</Text>
           <Text style={e.nota}>{resumen.filter(Boolean).join(" · ")} · {publico === "publico" ? t.grupos.publico.toLowerCase() : t.grupos.privado.toLowerCase()}</Text>
-          {esUep && (como.eleccion === "propia" || como.dificultad === "dificil") ? <View style={e.contexto}><PastillasUep eleccion={como.eleccion} dificultad={como.dificultad} /></View> : null}
+          {esUep && (como.eleccion === "propia" || como.dificultad === "dificil" || vidas !== 5) ? <View style={e.contexto}><PastillasUep eleccion={como.eleccion} dificultad={como.dificultad} vidas={vidas} /></View> : null}
           <View style={e.codigoCaja}><Text style={e.codigoRotulo}>{t.grupos.codigoDelGrupo}</Text><Text style={e.codigo} selectable testID="crear-codigo">{creado.codigo}</Text></View>
           <Boton texto={copiado ? t.grupos.copiado : t.grupos.compartirCodigo} alPulsar={() => void compartir(`${t.grupos.mensajeInvita} ${nombre.trim()}: ${creado.codigo}`).then(setCopiado)} testID="crear-compartir" />
           <Boton papel="claro" texto={t.grupos.irAlGrupo} alPulsar={() => { const id = creado.id; cerrar(); alAbrirGrupo(id); }} testID="crear-ir" />
@@ -236,8 +240,8 @@ export function ListaPublicos({ alAbrirGrupo, activa }: { alAbrirGrupo: (id: str
           <View style={e.tarjetaTexto}>
             <Text style={e.tarjetaNombre} numberOfLines={1}>{g.nombre}</Text>
             <Text style={e.tarjetaNota} numberOfLines={1}>{g.liga} · {juegoTexto(g.modalidad)}</Text>
-            {g.modalidad === "ultimo_en_pie" && (g.uep_eleccion === "propia" || g.uep_dificultad === "dificil" || g.en_espera)
-              ? <View style={e.contexto}><PastillasUep eleccion={g.uep_eleccion} dificultad={g.uep_dificultad} temporada={g.temporada} enEspera={g.en_espera} /></View> : null}
+            {g.modalidad === "ultimo_en_pie" && (g.uep_eleccion === "propia" || g.uep_dificultad === "dificil" || g.en_espera || (g.uep_vidas ?? 5) !== 5)
+              ? <View style={e.contexto}><PastillasUep eleccion={g.uep_eleccion} dificultad={g.uep_dificultad} temporada={g.temporada} enEspera={g.en_espera} vidas={g.uep_vidas} /></View> : null}
             <View style={e.tarjetaPie}>
               <Text style={e.tarjetaNota}>{g.miembros} {t.uep.de} 100</Text>
               <Pressable style={e.entrar} accessibilityRole="button" accessibilityLabel={`${t.grupos.entrar}: ${g.nombre}`} onPress={() => unirse.mutate({ grupo: g.id }, { onSuccess: (id) => alAbrirGrupo(id), onError: (err) => setAviso(falla(err, { grupo_lleno: t.grupos.errLleno })) })}>

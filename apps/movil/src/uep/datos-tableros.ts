@@ -12,7 +12,7 @@ export type Tablero = {
   eleccion: "propia" | "general"; dificultad: DificultadUep;
   estado: "en_espera" | "fuera" | "terminado" | "jugando";
   temporada: { id: number; nombre: string; inicia: string | null } | null;
-  jornada_id: number | null; vidas: number | null; diferencia: number | null; oficial: boolean;
+  jornada_id: number | null; vidas: number | null; vidas_total?: number; diferencia: number | null; oficial: boolean;
   elegido: { partido_id: number; equipo_id: number; repetida: boolean } | null;
   /** Solo en Normal: los equipos del ciclo, con su jornada. */
   usados: { equipo_id: number; jornada: number }[] | null;

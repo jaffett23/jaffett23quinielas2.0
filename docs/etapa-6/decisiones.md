@@ -1046,3 +1046,14 @@ Ensayo en copia local: 35/35, y las de 057 (36/36) y 058 (6/6) siguen pasando co
 toda en true (0 grupos con vidas distintas de 5, `grupo_cambios` con RLS, firmas viejas fuera); ensayo en
 producción 35/35 sin fallas; en solo lectura, la cuenta general ya recorta a N y los 2 grupos de Último
 en pie siguen en 5.
+
+**Paso 3 · la app**, hecho el 12 de diciembre de 2026 (OTA a preview):
+- `grupos/CrearUep.tsx`: `ContadorVidas` (− número +, corazones del grupo debajo, «adjustable» para lector de
+  pantalla) y la pastilla «N vidas» en `PastillasUep` (solo si no son 5, D6).
+- Crear (`Hojas.tsx`): «Vidas» al final de «¿Cómo se juega?», 5 por omisión; `crear_grupo` con `p_vidas`.
+- «Administrar» (`Interior.tsx`): el contador con «Guardar» aparte (un toque no anota un cambio cada vez); después
+  del arranque, el renglón fijo «Fijas desde que empezó el grupo». Errores `vidas_invalidas` y `grupo_empezado`.
+- Movimientos (`Sacar.tsx`): «X cambió las vidas de 5 a 3» junto a los «sacó a», por fecha.
+- `Corazones` aprende `base` (las vidas del grupo): lista de Grupos, portada en espera, tabla del grupo y tableros.
+- Probado a 390 px con datos simulados: crear (Del grupo, 5→3, «+» se apaga en 5), lista con «3 vidas» y «1 vida»,
+  grupo en espera con 3 corazones, «Administrar» editable y fijo, Movimientos. Sin probar contra la base real.

@@ -9,7 +9,7 @@ import { t } from "@/textos";
 import { Corazones } from "@/ui/Corazones";
 import { Prenda } from "@/ui/Prenda";
 import { Vidrio } from "@/ui/Vidrio";
-import { estiloCrearUep } from "@/grupos/CrearUep";
+import { estiloCrearUep, PastillasUep } from "@/grupos/CrearUep";
 import type { MiGrupo } from "@/grupos/datos";
 import type { EquipoUep, PartidoUep } from "./datos";
 import type { TableroGrupo } from "./datos-tableros";
@@ -73,7 +73,8 @@ export function Tableros({ partidos, deporte, pais, generales, tableros, jornada
                 {tg.grupo.uep_dificultad === "dificil"
                   ? <View style={[estiloCrearUep.pild, estiloCrearUep.pildDificil]}><Text style={[estiloCrearUep.pildTexto, { color: "#fff" }]}>{t.gruposUep.dificil}</Text></View>
                   : <View style={estiloCrearUep.pild}><Text style={estiloCrearUep.pildTexto}>{t.gruposUep.normal}</Text></View>}
-                {tb?.vidas != null ? <Corazones vidas={tb.vidas} tamano={13} /> : null}
+                <PastillasUep eleccion="general" dificultad="normal" vidas={tg.grupo.uep_vidas} />
+                {tb?.vidas != null ? <Corazones vidas={tb.vidas} base={tb.vidas_total ?? tg.grupo.uep_vidas ?? 5} tamano={13} /> : null}
               </View>
               {tb?.estado === "fuera" ? <Text style={e.falta}>{t.uep.fuera}</Text>
                 : elegido ? <Eleccion partidos={partidos} elegido={elegido} deporte={deporte} />

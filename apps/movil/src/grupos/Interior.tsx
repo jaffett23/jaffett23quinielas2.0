@@ -17,7 +17,9 @@ import { Blobatar } from "@/ui/Blobatar";
 import { Boton } from "@/ui/Boton";
 import { Chispa } from "@/ui/Chispa";
 import { Segmento } from "@/ui/Segmento";
+import { Corazones } from "@/ui/Corazones";
 import { Vidrio } from "@/ui/Vidrio";
+import { ContadorVidas } from "./CrearUep";
 import { compartir, type Grupo, type JornadaGrupo, type Miembro, type PartidoGrupo, type TablaGrupo, useEditarGrupo, useSalir } from "./datos";
 import { type FilaMatriz, Matriz, Podio } from "./Matriz";
 import { HojaSacar, Movimientos } from "./Sacar";
@@ -120,6 +122,12 @@ export function Miembros({ g, alSalir }: { g: Grupo; alSalir: () => void }) {
   const [confirma, setConfirma] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
   const [aSacar, setASacar] = useState<Miembro | null>(null);
+  const [vidas, setVidas] = useState<number | null>(null);
+  const vidasVal = vidas ?? g.uep_vidas ?? 5;
+  const guardarVidas = () => editar.mutate({ grupo: g.id, vidas: vidasVal }, {
+    onSuccess: () => setVidas(null),
+    onError: (err) => { setVidas(null); setAviso(String((err as { message?: string })?.message ?? "").includes("grupo_empezado") ? t.gruposUep.errEmpezado : t.gruposUep.errVidas); },
+  });
   const humanos = g.miembros.filter((m) => !m.es_ia).length;
   const hayIa = g.miembros.some((m) => m.es_ia);
   return (
@@ -164,6 +172,24 @@ export function Miembros({ g, alSalir }: { g: Grupo; alSalir: () => void }) {
             <Text style={e.etiqueta}>{t.grupos.pronos}</Text>
             <Segmento<"si" | "no"> opciones={[["si", t.grupos.pronosSi], ["no", t.grupos.pronosNo]]} valor={g.con_ia ? "si" : "no"} alCambiar={(v) => editar.mutate({ grupo: g.id, conIa: v === "si" })} />
             {g.con_ia && !hayIa ? <Text style={e.tenue}>{t.grupos.pronosAun}</Text> : null}
+            {g.modalidad === "ultimo_en_pie" && g.uep_vidas != null ? (
+              <>
+                <Text style={e.etiqueta}>{t.gruposUep.vidas}</Text>
+                {g.vidas_editables ? (
+                  <>
+                    <ContadorVidas valor={vidasVal} alCambiar={setVidas} ocupado={editar.isPending} />
+                    {vidasVal !== g.uep_vidas ? <Boton papel="oscuro" texto={t.grupos.guardar} ocupado={editar.isPending} alPulsar={guardarVidas} testID="vidas-guardar" /> : null}
+                  </>
+                ) : (
+                  <View style={e.vidasFijas} testID="vidas-fijas">
+                    <Text style={e.vidasCifra}>{g.uep_vidas}</Text>
+                    <Corazones vidas={g.uep_vidas} base={g.uep_vidas} tamano={15} />
+                    <View style={{ flex: 1 }} />
+                    <Text style={e.tenue}>{t.gruposUep.vidasFijas}</Text>
+                  </View>
+                )}
+              </>
+            ) : null}
             <Text style={e.tenue}>{t.grupos.fijos}</Text>
           </Vidrio>
         </>
@@ -215,6 +241,8 @@ const e = StyleSheet.create({
   admin: { padding: 14, borderRadius: 20, gap: 8 },
   etiqueta: { fontFamily: fuente.textoNegro, fontSize: 10.5, letterSpacing: 0.8, textTransform: "uppercase", color: color.tinta3, marginTop: 4 },
   renglon: { flexDirection: "row", alignItems: "center", gap: 8 },
+  vidasFijas: { flexDirection: "row", alignItems: "center", gap: 8, padding: 12, borderRadius: 16, backgroundColor: color.velo },
+  vidasCifra: { fontFamily: fuente.titulo, fontSize: 20, color: color.tinta, fontVariant: ["tabular-nums"] },
   campo: { flex: 1, height: 48, borderRadius: radio.campo, borderWidth: 1, borderColor: color.linea, backgroundColor: "#fff", paddingHorizontal: 14, fontFamily: fuente.textoMedio, fontSize: 16, color: color.tinta },
   confirma: { padding: 14, borderRadius: 18, backgroundColor: "#FDE7E8", gap: 10 },
   confirmaTexto: { fontFamily: fuente.textoFuerte, fontSize: 13, color: color.rojoTinta },

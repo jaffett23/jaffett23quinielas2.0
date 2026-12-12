@@ -45,25 +45,25 @@ function Eleccion({ f, deporte }: { f: FilaEnPie; deporte: string }) {
   );
 }
 
-export function EnPie({ filas, cargando, deporte }: { filas: FilaEnPie[] | undefined; cargando: boolean; deporte: string }) {
+export function EnPie({ filas, cargando, deporte, base }: { filas: FilaEnPie[] | undefined; cargando: boolean; deporte: string; base?: number }) {
   if (cargando) return <ActivityIndicator color={color.magenta} style={{ marginTop: 30 }} />;
   const todas = filas ?? [];
   const oficiales = todas.filter((f) => f.oficial), espectadores = todas.filter((f) => !f.oficial);
   // Dos listas: los oficiales, con puesto y podio, y aparte quienes entraron con la edición empezada.
   return (
     <View style={e.grupos}>
-      {oficiales.length > 0 ? <Grupo lista={oficiales} deporte={deporte} /> : <Text style={e.vacio}>{t.uep.sinOficiales}</Text>}
+      {oficiales.length > 0 ? <Grupo lista={oficiales} deporte={deporte} base={base} /> : <Text style={e.vacio}>{t.uep.sinOficiales}</Text>}
       {espectadores.length > 0 ? (
         <>
           <View style={e.rotulo}><Text style={e.rotuloTexto}>{t.uep.espectadores}</Text><Text style={e.oculta}>{t.uep.sinPodio}</Text></View>
-          <Grupo lista={espectadores} deporte={deporte} sinPuesto />
+          <Grupo lista={espectadores} deporte={deporte} base={base} sinPuesto />
         </>
       ) : null}
     </View>
   );
 }
 
-function Grupo({ lista, deporte, sinPuesto }: { lista: FilaEnPie[]; deporte: string; sinPuesto?: boolean }) {
+function Grupo({ lista, deporte, sinPuesto, base }: { lista: FilaEnPie[]; deporte: string; sinPuesto?: boolean; base?: number }) {
   const nombre = useNombre();
   return (
     <Vidrio style={e.lista}>
@@ -76,7 +76,7 @@ function Grupo({ lista, deporte, sinPuesto }: { lista: FilaEnPie[]; deporte: str
             {f.es_ia ? <View style={e.ia}><Text style={e.iaTexto}>IA</Text></View> : null}
           </View>
           <Eleccion f={f} deporte={deporte} />
-          <Corazones vidas={f.vidas} compradas={f.compradas} tamano={11} />
+          <Corazones vidas={f.vidas} compradas={f.compradas} base={base} tamano={11} />
         </View>
       ))}
     </Vidrio>

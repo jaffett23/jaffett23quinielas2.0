@@ -72,12 +72,23 @@ export function HojaSacar({ g, miembro, alCerrar }: { g: Grupo; miembro: Miembro
 
 export function Movimientos({ g }: { g: Grupo }) {
   const readmitir = useReadmitir();
-  if (!g.movimientos?.length) return null;
+  const cambios = g.cambios ?? [];
+  if (!g.movimientos?.length && !cambios.length) return null;
+  // Sacar a alguien y cambiar las vidas (060), en una sola lista por fecha.
+  const filas = [...(g.movimientos ?? []).map((m) => ({ tipo: "sacar" as const, fecha: m.fecha, m })), ...cambios.map((c) => ({ tipo: "vidas" as const, fecha: c.fecha, c }))]
+    .sort((a, b) => b.fecha.localeCompare(a.fecha));
   return (
     <>
       <View style={e.rotulo}><Text style={e.rotuloTexto}>{t.grupos.movimientos}</Text><Text style={e.tenue}>{t.grupos.aLaVista}</Text></View>
       <View testID="grupo-movimientos"><Vidrio style={e.lista}>
-        {g.movimientos.map((m, i) => (
+        {filas.map((f, i) => f.tipo === "vidas" ? (
+          <View key={`vidas-${f.fecha}`} style={[e.mov, i > 0 && e.linea]} testID="mov-vidas">
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Text style={e.movTexto}><Text style={e.fuerte}>{f.c.por ?? "—"}</Text> {t.gruposUep.cambioVidas} <Text style={e.fuerte}>{f.c.antes}</Text> {t.gruposUep.a} <Text style={e.fuerte}>{f.c.despues}</Text></Text>
+              <Text style={e.tenue}>{fecha(f.fecha)}</Text>
+            </View>
+          </View>
+        ) : (() => { const m = f.m; return (
           <View key={`${m.usuario}-${m.fecha}`} style={[e.mov, i > 0 && e.linea]}>
             <View style={{ flex: 1, minWidth: 0 }}>
               <Text style={e.movTexto}><Text style={e.fuerte}>{m.por ?? "—"}</Text> {t.grupos.saco} <Text style={e.fuerte}>{m.usuario}</Text></Text>
@@ -89,7 +100,7 @@ export function Movimientos({ g }: { g: Grupo }) {
               </Pressable>
             ) : null}
           </View>
-        ))}
+        ); })())}
       </Vidrio></View>
     </>
   );
