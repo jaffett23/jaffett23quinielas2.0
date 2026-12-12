@@ -601,6 +601,23 @@ juego limpio 5.6.
 las 16:38 de CDMX). Dos cambios extra en una semana cuestan 10 Coin, lo mismo que un corazón.
 Vive en `config.fantasy` (`cambio_coin`), así que cambiarlo es un `update`.
 
+### Los retos a la vista: artefacto 59 (12 de diciembre de 2026, sin elegir)
+
+Braulio preguntó dónde se enseñan los retos que suben el presupuesto. Hoy, solo en la Live
+Activity al cerrar la jornada y en Reglas oficiales; la tarjeta del presupuesto dibuja los 10
+tramos lima sin decir qué los llena. Artefacto `59-fantasy-retos.html`
+(https://claude.ai/artifact/DrnsKScQUvgKa8BLhYBGF2), con tres momentos (antes, en vivo, al cierre):
+
+- **A · Tarjeta bajo el presupuesto** (recomendada): «Retos de la jornada +N de +15», los 4 retos
+  con su medidor y su valor.
+- **B · El presupuesto se abre**: fila de iconos y «+N esta jornada» que se despliega dentro de la
+  tarjeta del presupuesto.
+- **C · Pestaña Retos**: Plantilla · Retos · Tabla, con el presupuesto grande y el historial por
+  jornada (C necesita una lectura nueva en una migración propia).
+
+Para construir: regla pura `avanceRetos` (gemela de `retosJornada`), leer `fantasy_cifras.titular`;
+viaja por OTA.
+
 ## 6. Tus equipos en En vivo
 
 - **8 de diciembre de 2026 · Braulio** pide, en En vivo, un carrusel con los equipos más

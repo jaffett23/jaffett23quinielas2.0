@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fantasy · los retos que suben el presupuesto · tres variantes</title>
+<meta name="claude:search" content="Tres variantes para enseñar, dentro de un juego de fantasy de futbol, los cuatro retos de cada jornada que suben el presupuesto de 150 a 200: una tarjeta bajo el presupuesto, el presupuesto que se despliega, o una pestaña propia con el historial. Teléfonos lado a lado con un conmutador de momentos de la jornada.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 59. Pregunta de Braulio, 12 de diciembre de 2026 (~12:03 de CDMX): «¿Dónde vamos a mostrar los
+   retos que se tienen que cumplir para aumentar tu presupuesto en fantasy?». Hoy solo salen en la Live
+   Activity al cerrar la jornada y en las Reglas oficiales. Colores de apps/movil/src/tema.ts. */
+:root {
+  --magenta: #EF3093; --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --lima: #D8FF5E; --lima-tinta: #24330A; --verde: #18A058; --rojo-tinta: #B42318; --rojo-velo: rgba(229,72,77,.10);
+  --linea: rgba(20,10,40,.10); --velo: rgba(20,10,40,.07);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #fff; color: var(--tinta); font: 15px/1.5 var(--texto); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pagina { max-width: 1180px; margin: 0 auto; padding: 40px 16px 80px; }
+.etapa { font-size: 13px; color: var(--tinta-2); margin: 0 0 10px; font-weight: 600; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+.entrada { color: var(--tinta-2); max-width: 80ch; margin: 0 0 10px; }
+.entrada b { color: var(--tinta); }
+.estados { position: sticky; top: 0; z-index: 20; padding: 12px 0; margin: 22px 0 18px; background: color-mix(in srgb, #fff 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: grid; gap: 6px; }
+.conmutador { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--velo); max-width: 100%; overflow-x: auto; scrollbar-width: none; justify-self: start; }
+.conmutador button { border: 0; background: none; padding: 8px 14px; min-height: 40px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--tinta-2); white-space: nowrap; }
+.conmutador button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+.leyenda { margin: 0; font-size: 13.5px; color: var(--tinta-2); }
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 1060px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+.var { display: flex; flex-direction: column; gap: 14px; }
+.var-cab { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 20px; letter-spacing: -.015em; margin: 0; }
+.recomendada { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); align-self: center; }
+.var-idea { margin: 0; color: var(--tinta-2); font-size: 14px; min-height: 6.4em; }
+@media (max-width: 1060px) { .var-idea { min-height: 0; } }
+.notas { margin: 0 auto; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--tinta-2); max-width: 350px; width: 100%; }
+.notas li { position: relative; padding-left: 22px; }
+.notas li::before { content: "+"; position: absolute; left: 2px; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo-tinta); }
+
+.tel { position: relative; width: 100%; max-width: 350px; height: 720px; margin: 0 auto; border-radius: 46px; overflow: hidden; isolation: isolate; border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30,10,40,.32);
+  background: radial-gradient(90% 50% at 0% 0%, #FBD3E7 0%, transparent 70%), radial-gradient(90% 50% at 100% 100%, #D6E9FF 0%, transparent 70%), #fff; }
+.rollo { position: absolute; inset: 0; overflow-y: auto; padding: 50px 14px 40px; scrollbar-width: none; display: grid; gap: 10px; align-content: start; }
+.rollo::-webkit-scrollbar { display: none; }
+.vidrio { background: rgba(255,255,255,.72); border: 1px solid var(--linea); border-radius: 24px; }
+.cab { padding: 14px 44px 14px 14px; position: relative; }
+.cab b { display: block; font-family: var(--titulo); font-size: 22px; letter-spacing: -.02em; line-height: 1.1; }
+.cab small { color: var(--tinta-2); font-size: 12px; }
+.cab .x, .cab .q { position: absolute; right: 9px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; }
+.cab .x { top: 9px; background: var(--velo); color: var(--tinta-2); }
+.cab .q { top: 41px; border: 1.5px solid var(--magenta); color: var(--magenta); }
+.seg { display: grid; gap: 3px; padding: 4px; border-radius: 99px; background: var(--velo); }
+.seg span { text-align: center; padding: 8px 0; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--tinta-2); }
+.seg span.si { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px -2px rgba(20,10,40,.18); }
+
+/* El presupuesto de hoy (artefacto 50 · Armar A) */
+.pres { padding: 14px; display: grid; gap: 8px; }
+.pres-arriba { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.pres .cifra { font-family: var(--titulo); font-weight: 800; font-size: 28px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.pres .cifra small { font: 600 13px var(--texto); color: var(--tinta-2); letter-spacing: 0; }
+.cambios { display: flex; gap: 4px; align-items: center; font-size: 11.5px; color: var(--tinta-2); font-weight: 600; }
+.cambios i { width: 12px; height: 12px; border-radius: 4px; background: var(--tinta); display: block; }
+.barra { position: relative; height: 10px; border-radius: 5px; background: repeating-linear-gradient(135deg, #EDEAF0 0 4px, #F7F5F8 4px 8px); overflow: hidden; }
+.barra .libre { position: absolute; inset: 0 auto 0 0; background: #fff; border-right: 1px solid var(--linea); }
+.barra .gastado { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, var(--magenta), #F86BB6); }
+.tramos { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+.tramos i { height: 5px; border-radius: 3px; background: var(--velo); display: block; }
+.tramos i.si { background: var(--lima); box-shadow: inset 0 0 0 1px rgba(36,51,10,.2); }
+.tramos i.va { background: repeating-linear-gradient(90deg, var(--lima) 0 3px, transparent 3px 5px); }
+.riel-rot { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--tinta-3); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Un reto */
+.reto { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--linea); }
+.reto:first-of-type { border-top: 0; }
+.reto .ico { width: 30px; height: 30px; border-radius: 10px; background: var(--velo); display: grid; place-items: center; font-size: 15px; }
+.reto.si .ico { background: var(--lima); }
+.reto.no .ico { background: var(--rojo-velo); }
+.reto b { display: block; font-size: 13.5px; line-height: 1.2; }
+.reto small { display: block; color: var(--tinta-2); font-size: 11.5px; line-height: 1.3; }
+.medidor { height: 5px; border-radius: 3px; background: var(--velo); margin-top: 5px; overflow: hidden; }
+.medidor i { display: block; height: 100%; background: var(--tinta); border-radius: 3px; }
+.reto.si .medidor i { background: var(--verde); }
+.reto.no .medidor i { background: var(--rojo-tinta); }
+.valor { font-weight: 800; font-size: 13px; padding: 2px 9px; border-radius: 99px; font-variant-numeric: tabular-nums; border: 1.5px dashed #CFCBD6; color: var(--tinta-3); }
+.reto.si .valor { border: 0; background: var(--lima); color: var(--lima-tinta); }
+.reto.no .valor { border: 0; background: none; color: var(--tinta-3); text-decoration: line-through; }
+.tarjeta { padding: 12px 14px 4px; }
+.tarjeta h4 { margin: 0 0 2px; font-size: 13px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.tarjeta h4 span { font-size: 12px; color: var(--tinta-2); font-weight: 600; }
+.tarjeta h4 em { font-style: normal; font-family: var(--titulo); font-weight: 800; font-size: 18px; letter-spacing: -.02em; }
+.nota-cierre { font-size: 11.5px; color: var(--tinta-3); padding: 0 0 10px; }
+
+/* B · el presupuesto que se abre */
+.abrir { display: flex; justify-content: space-between; align-items: center; padding-top: 4px; font-size: 12.5px; font-weight: 700; }
+.abrir .ch { display: flex; gap: 4px; }
+.abrir .ch span { width: 22px; height: 22px; border-radius: 8px; display: grid; place-items: center; font-size: 11px; background: var(--velo); }
+.abrir .ch span.si { background: var(--lima); }
+.abrir .ch span.no { background: var(--rojo-velo); }
+.abrir .flecha { color: var(--magenta); }
+.desplegado { border-top: 1px solid var(--linea); margin-top: 6px; padding-top: 2px; }
+
+/* C · la pestaña Retos */
+.grande { padding: 16px 14px; text-align: center; }
+.grande .n { font-family: var(--titulo); font-weight: 800; font-size: 44px; letter-spacing: -.03em; line-height: 1; }
+.grande .n small { font: 600 14px var(--texto); color: var(--tinta-2); letter-spacing: 0; }
+.grande p { margin: 4px 0 10px; font-size: 12px; color: var(--tinta-2); }
+.historia { padding: 8px 14px; }
+.historia h4 { margin: 4px 0 6px; font-size: 13px; }
+.jornada { display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--linea); font-size: 12.5px; }
+.jornada .j { font-weight: 800; color: var(--tinta-2); }
+.jornada .pts { display: flex; gap: 3px; }
+.jornada .pts i { width: 16px; height: 16px; border-radius: 5px; background: var(--velo); display: block; }
+.jornada .pts i.si { background: var(--lima); }
+.jornada b { font-variant-numeric: tabular-nums; }
+
+.cancha-mini { height: 210px; border-radius: 24px; background: rgba(255,255,255,.6); border: 1px solid var(--linea); display: grid; place-items: center; color: var(--tinta-3); font-size: 12px; font-weight: 600; }
+
+.seccion { margin-top: 64px; padding-top: 26px; border-top: 1px solid var(--linea); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.025em; margin: 0 0 8px; }
+.seccion p, .seccion li { color: var(--tinta-2); max-width: 82ch; }
+.seccion b { color: var(--tinta); }
+.seccion ul { padding-left: 18px; display: grid; gap: 6px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="pagina">
+  <p class="etapa">Etapa 6 · 59 · Fantasy · 12 de diciembre de 2026</p>
+  <h1>Los retos que suben tu presupuesto, a la vista en Fantasy</h1>
+  <p class="entrada">Hoy los cuatro retos <b>solo se ven en la Live Activity al cerrar la jornada</b> y en las Reglas oficiales. En la pantalla de Fantasy está la barra del presupuesto con sus diez tramos lima, pero nada dice qué hay que cumplir ni cómo vas. Las tres variantes enseñan lo mismo: los cuatro retos de la jornada, cómo va cada uno en vivo y cuánto suben (3 por punto de reto: +3, +6, +3 y +3, como mucho +15). Mueve el conmutador para ver cada momento de la jornada.</p>
+
+  <div class="estados">
+    <div class="conmutador" role="group" aria-label="Momento de la jornada" id="momentos"></div>
+    <p class="leyenda" id="leyenda"></p>
+  </div>
+
+  <section class="tres" aria-label="Las tres variantes">
+    <article class="var">
+      <div class="var-cab"><span class="var-letra">A</span><h2 class="var-nombre">Tarjeta bajo el presupuesto</h2><span class="recomendada">Recomendada</span></div>
+      <p class="var-idea">Una tarjeta fija entre el presupuesto y la cancha: «Retos de la jornada», cuánto llevas ganado de +15, y los cuatro retos con su medidor. Lo logrado va en lima, lo que aún puede caer punteado, lo perdido tachado.</p>
+      <div class="tel"><div class="rollo" id="telA"></div></div>
+      <ul class="notas">
+        <li>Siempre a la vista, justo donde se decide la plantilla: se entiende por qué conviene meter titulares fijos o un portero que no reciba.</li>
+        <li>Una sola pieza nueva; los datos ya vienen en lo que la app lee.</li>
+        <li class="menos">Empuja la cancha unos 230 px hacia abajo.</li>
+      </ul>
+    </article>
+    <article class="var">
+      <div class="var-cab"><span class="var-letra">B</span><h2 class="var-nombre">El presupuesto se abre</h2></div>
+      <p class="var-idea">La tarjeta del presupuesto gana una línea: los cuatro retos en miniatura (un ícono por reto, en lima si ya cayó) y «+6 esta jornada». Al tocarla se despliega la lista con los medidores, dentro de la misma tarjeta.</p>
+      <div class="tel"><div class="rollo" id="telB"></div></div>
+      <ul class="notas">
+        <li>Casi no ocupa espacio cerrada; el detalle está a un toque.</li>
+        <li>Une la causa (los retos) con el efecto (los tramos lima de la barra).</li>
+        <li class="menos">Cerrada, los íconos solos dicen poco la primera vez.</li>
+      </ul>
+    </article>
+    <article class="var">
+      <div class="var-cab"><span class="var-letra">C</span><h2 class="var-nombre">Pestaña Retos</h2></div>
+      <p class="var-idea">Un tercer apartado, Plantilla · Retos · Tabla. Arriba, tu presupuesto en grande con el riel de 150 a 200; luego los cuatro retos de la jornada con sus medidores, y abajo lo que sumaste en cada jornada.</p>
+      <div class="tel"><div class="rollo" id="telC"></div></div>
+      <ul class="notas">
+        <li>Lugar propio con historia: se ve el camino hacia 200 jornada a jornada.</li>
+        <li>No toca la cancha ni el presupuesto de la Plantilla.</li>
+        <li class="menos">Fuera de la vista mientras armas: hay que ir a buscarlo.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="seccion">
+    <h2>Cómo se mide cada reto en vivo</h2>
+    <ul>
+      <li><b>Seis titulares</b>: cuántos de tus 11 titulares salieron de titulares en sus partidos (6 de 11). Se sabe al salir cada alineación; con 6 se da por logrado.</li>
+      <li><b>Más de 25</b>: tus puntos de la jornada contra 25, con el doble del capitán. Logrado al pasar de 25.</li>
+      <li><b>Muro o goleada</b>: los goles de tus once contra 3, y si tu portero aún no recibe gol («portería en juego»). Con 3 goles queda logrado; la portería solo cuenta si llega al 60' sin recibir.</li>
+      <li><b>Juego limpio</b>: tarjetas de tus once. Con la primera tarjeta se pierde (tachado).</li>
+      <li>Lo que se ve en vivo es una cuenta de la app con las cifras que ya lee (sin peticiones de más); <b>lo que suma de verdad lo decide la base al cerrar la jornada</b>, como hoy. Por eso lo logrado en vivo dice «se suma al cerrar».</li>
+      <li>Con el presupuesto en 200, la tarjeta sigue con los retos pero dice «Ya tienes 200».</li>
+    </ul>
+    <h2 style="margin-top:30px">Cómo se construye</h2>
+    <ul>
+      <li>Una regla pura nueva en <b>packages/reglas/src/fantasy.ts</b> (<b>avanceRetos</b>), gemela de <b>retosJornada</b>: con lo jugado hasta ahora da, por reto, el avance (7 de 6, 18 de 25, 2 de 3 goles, 1 tarjeta) y su estado (logrado, va o perdido). Con pruebas: al final de la jornada debe dar lo mismo que retosJornada.</li>
+      <li>La app ya lee las cifras de tus catorce; solo hay que sumar la columna <b>titular</b> de fantasy_cifras. La historia de C sale del libro del presupuesto (fantasy_presupuesto, una fila por jornada): pediría una función de lectura nueva, una migración nueva (la siguiente libre).</li>
+      <li>Sin compilación: viaja por actualización.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+{
+  const RETOS = [
+    { k: "seis", ico: "🧢", n: "Seis titulares", q: "6 de tus 11 salen de titulares", v: 3 },
+    { k: "mas25", ico: "🔥", n: "Más de 25", q: "Más de 25 puntos en la jornada", v: 6 },
+    { k: "muro", ico: "🧱", n: "Muro o goleada", q: "Portería en cero o 3 goles", v: 3 },
+    { k: "limpio", ico: "🤝", n: "Juego limpio", q: "Tus once, sin tarjetas", v: 3 },
+  ];
+  // Cada momento: estado y avance de cada reto, presupuesto y gasto.
+  const MOMENTOS = {
+    antes: { rot: "Antes de la jornada", ley: "La jornada no empieza: los cuatro retos en espera, con lo que pide cada uno.", pres: 162, gasto: 158.5, r: {
+      seis: ["va", 0, "Salen las alineaciones"], mas25: ["va", 0, "0 de 25"], muro: ["va", 0, "0 de 3 goles"], limpio: ["va", 0, "Sin tarjetas"] } },
+    vivo: { rot: "Sábado en vivo", ley: "Seis titulares ya cayó (7 de 11); vas en 18 de 25; 2 goles y el portero aún sin recibir; una amarilla tumbó el juego limpio.", pres: 162, gasto: 158.5, r: {
+      seis: ["si", 100, "7 de 11 titulares"], mas25: ["va", 72, "18 de 25"], muro: ["va", 66, "2 de 3 goles · portería en juego"], limpio: ["no", 100, "1 amarilla (Pepelu)"] } },
+    cierre: { rot: "Jornada cerrada", ley: "Se cerró la jornada: +9 sumados al presupuesto (seis titulares, más de 25 y muro). 162 → 171.", pres: 171, gasto: 158.5, r: {
+      seis: ["si", 100, "7 de 11 titulares"], mas25: ["si", 100, "29 puntos"], muro: ["si", 100, "3 goles"], limpio: ["no", 100, "1 amarilla"] } },
+  };
+  const HIST = [["J16", 9, [1, 1, 1, 0]], ["J15", 3, [1, 0, 0, 0]], ["J14", 0, [0, 0, 0, 0]], ["J13", 0, [0, 0, 0, 0]]];
+  let actual = "vivo", abiertoB = true;
+
+  const ganado = (m) => RETOS.reduce((s, r) => s + (m.r[r.k][0] === "si" ? r.v : 0), 0);
+  const val = (r, e) => (e === "si" ? `+${r.v}` : e === "no" ? `+${r.v}` : `+${r.v}`);
+  const reto = (r, m) => {
+    const [e, p, d] = m.r[r.k];
+    return `<div class="reto ${e === "va" ? "" : e}"><span class="ico" aria-hidden="true">${r.ico}</span>
+      <div><b>${r.n}</b><small>${actual === "antes" ? r.q : d}</small><div class="medidor"><i style="width:${p}%"></i></div></div>
+      <span class="valor">${val(r, e)}</span></div>`;
+  };
+  const cab = (m) => `<div class="vidrio cab"><b>Jornada 16</b><small>${actual === "antes" ? "LaLiga · cierra con cada partido" : actual === "vivo" ? "5 jugando · 3 por jugar" : "Final"}</small><span class="x">✕</span><span class="q">?</span></div>`;
+  const pres = (m, extra = "") => {
+    const ancho = (v) => (v / 200) * 100;
+    const tr = Math.round((m.pres - 150) / 5);
+    const va = actual === "vivo" ? Math.round(ganado(m) / 5) : 0;
+    return `<div class="vidrio pres"><div class="pres-arriba"><span class="cifra">${(m.pres - m.gasto).toFixed(1)} <small>de ${m.pres}</small></span><span class="cambios">Cambios <i></i><i></i></span></div>
+      <div class="barra"><span class="libre" style="width:${ancho(m.pres)}%"></span><span class="gastado" style="width:${ancho(m.gasto)}%"></span></div>
+      <div class="tramos">${Array.from({ length: 10 }, (_, i) => `<i class="${i < tr ? "si" : i < tr + va ? "va" : ""}"></i>`).join("")}</div>
+      <div class="riel-rot"><span>150</span><span>200</span></div>${extra}</div>`;
+  };
+  const tarjeta = (m) => {
+    const g = ganado(m);
+    const pie = actual === "cierre" ? `Sumado al presupuesto: ${m.pres - 9} → ${m.pres}` : actual === "vivo" ? "Lo logrado se suma al cerrar la jornada" : "Cada reto sube tu presupuesto, hasta 200";
+    return `<div class="vidrio tarjeta"><h4>Retos de la jornada <span><em>+${g}</em> de +15</span></h4>${RETOS.map((r) => reto(r, m)).join("")}<div class="nota-cierre">${pie}</div></div>`;
+  };
+  const seg = (ops, si) => `<div class="seg" style="grid-template-columns:repeat(${ops.length},1fr)">${ops.map((o) => `<span class="${o === si ? "si" : ""}">${o}</span>`).join("")}</div>`;
+
+  const pinta = () => {
+    const m = MOMENTOS[actual];
+    document.getElementById("leyenda").textContent = m.ley;
+    document.getElementById("telA").innerHTML = cab(m) + seg(["Plantilla", "Tabla"], "Plantilla") + pres(m) + tarjeta(m) + `<div class="cancha-mini">La cancha</div>`;
+    const mini = `<div class="abrir" role="button" tabindex="0" id="abrirB"><span class="ch">${RETOS.map((r) => `<span class="${m.r[r.k][0] === "si" ? "si" : m.r[r.k][0] === "no" ? "no" : ""}" aria-hidden="true">${r.ico}</span>`).join("")}</span><span>+${ganado(m)} esta jornada <span class="flecha">${abiertoB ? "▴" : "▾"}</span></span></div>`;
+    const lista = abiertoB ? `<div class="desplegado">${RETOS.map((r) => reto(r, m)).join("")}</div>` : "";
+    document.getElementById("telB").innerHTML = cab(m) + seg(["Plantilla", "Tabla"], "Plantilla") + pres(m, mini + lista) + `<div class="cancha-mini">La cancha</div>`;
+    const tr = Math.round((m.pres - 150) / 5);
+    document.getElementById("telC").innerHTML = cab(m) + seg(["Plantilla", "Retos", "Tabla"], "Retos") +
+      `<div class="vidrio grande"><div class="n">${m.pres} <small>de 200</small></div><p>Te faltan ${200 - m.pres} para el tope</p><div class="tramos">${Array.from({ length: 10 }, (_, i) => `<i class="${i < tr ? "si" : ""}"></i>`).join("")}</div></div>` +
+      tarjeta(m) +
+      `<div class="vidrio historia"><h4>Lo que sumaste</h4>${(actual === "cierre" ? HIST : HIST.slice(1)).map(([j, n, p]) => `<div class="jornada"><span class="j">${j}</span><span class="pts">${p.map((x) => `<i class="${x ? "si" : ""}"></i>`).join("")}</span><b>+${n}</b></div>`).join("")}</div>`;
+    const b = document.getElementById("abrirB");
+    const alterna = () => { abiertoB = !abiertoB; pinta(); };
+    b.addEventListener("click", alterna);
+    b.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); alterna(); } });
+  };
+
+  const sw = document.getElementById("momentos");
+  sw.innerHTML = Object.entries(MOMENTOS).map(([k, m]) => `<button type="button" data-k="${k}" aria-pressed="${k === actual}">${m.rot}</button>`).join("");
+  sw.addEventListener("click", (ev) => {
+    const b = ev.target.closest("button"); if (!b) return;
+    actual = b.dataset.k;
+    sw.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.k === actual)));
+    pinta();
+  });
+  pinta();
+}
+</script>
+</body>
+</html>
