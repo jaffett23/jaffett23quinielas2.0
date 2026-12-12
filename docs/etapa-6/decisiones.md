@@ -1041,3 +1041,8 @@ fallos − repetidos − sin elegir; general = `greatest(0, vidas_desde − 5 + 
 (`uep_vidas` en mis grupos, públicos, código y grupo abierto; `vidas_total` en el tablero y la tabla).
 Regla gemela en `grupo-uep.ts` (`vidasValidas`, `puedeCambiarVidas`, `vidasGeneral`, `vidasPropia`).
 Ensayo en copia local: 35/35, y las de 057 (36/36) y 058 (6/6) siguen pasando con la 060 encima.
+
+**060 APLICADA por Braulio el 12 de diciembre de 2026 (~00:10 UTC)** y verificada: fila de verificación
+toda en true (0 grupos con vidas distintas de 5, `grupo_cambios` con RLS, firmas viejas fuera); ensayo en
+producción 35/35 sin fallas; en solo lectura, la cuenta general ya recorta a N y los 2 grupos de Último
+en pie siguen en 5.
