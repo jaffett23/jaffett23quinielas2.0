@@ -312,6 +312,10 @@ de Braulio con su fecha, y entonces se construye.
     juego. Proyección de un sábado lleno (unas 14 h con futbol en juego, Europa y Liga MX):
     ~1,700 más el gasto normal de ~1,400 ≈ **3,100 de 7,500 (41 %)**. Domingo de NFL (~10.5 h):
     ~1,260 más ~1,250 ≈ **2,500 de 7,500 (33 %)**. Sin verificar con un sábado real.
+  - **Medido el sábado 12 de diciembre de 2026** (revisión que pidió Braulio): futbol **1,863 de
+    7,500 (25 %)** con 11 partidos entre las 13:00 y las 22:00 UTC (Liga MX en receso); americano
+    46. El jueves 11, con la NFL del jueves, americano 671 (9 %). Cuadra con ~120 peticiones por
+    hora de juego más el gasto normal. Se queda encendida.
 - **Llaves de APNs en Vercel, 8 de diciembre de 2026 (~18:47 UTC):** Braulio puso `APNS_LLAVE`,
   `APNS_LLAVE_ID` y `APNS_EQUIPO` en Production (en el listado no aparecen en Preview; no hace
   falta, la tarea solo corre en producción). Hay despliegue de producción posterior. La ruta
