@@ -384,6 +384,16 @@ export const es = {
       llegar60: "Llegar al 60'", siLlega: "si llega al 60'", cadaTres: "una cada 3", restaDos: "resta cada 2", doble: "doble",
       punteado: "Punteado: aún puede sumar", final: "Final", cerrar: "Cerrar", sinCifras: "Aún sin cifras",
     },
+    retos: {
+      nombre: { seis: "Seis titulares", mas25: "Más de 25", muro: "Muro o goleada", limpio: "Juego limpio" },
+      pide: { seis: "6 de tus 11 salen de titulares", mas25: "Más de 25 puntos en la jornada", muro: "Portería en cero o 3 goles", limpio: "Tus once, sin tarjetas" },
+      titulares: "de 11 titulares", porSaber: "por saber", de25: "de 25", puntos: "puntos", deTres: "de 3 goles", goles: "goles",
+      porteria: { en_juego: "portería en juego", cero: "portería en cero" } as Record<string, string>,
+      sinTarjetas: "Sin tarjetas", tarjeta: "tarjeta", tarjetas: "tarjetas",
+      estaJornada: "esta jornada", hasta: "hasta", yaTienes: "Ya tienes", alCerrar: "Lo logrado se suma al cerrar la jornada",
+      sumado: "Sumado al presupuesto", abrir: "Retos de la jornada",
+      estado: { logrado: "logrado", va: "en juego", perdido: "perdido" } as Record<string, string>,
+    },
     err: {
       tamano: "Faltan lugares por llenar.", repetido: "Hay un jugador repetido.", desconocido: "Un jugador ya no está en el mercado.",
       formacion: "Esa formación no vale.", porteros: "Dos porteros como mucho.", por_equipo: "Tres del mismo equipo como mucho.",

@@ -385,6 +385,16 @@ export const en: Textos = {
       llegar60: "Reach 60'", siLlega: "if they reach 60'", cadaTres: "one per 3", restaDos: "minus one per 2", doble: "double",
       punteado: "Dashed: can still add", final: "FT", cerrar: "Close", sinCifras: "No stats yet",
     },
+    retos: {
+      nombre: { seis: "Six starters", mas25: "Over 25", muro: "Wall or rout", limpio: "Fair play" },
+      pide: { seis: "6 of your 11 start their match", mas25: "More than 25 points in the round", muro: "Clean sheet or 3 goals", limpio: "Your XI, no cards" },
+      titulares: "of 11 started", porSaber: "to come", de25: "of 25", puntos: "points", deTres: "of 3 goals", goles: "goals",
+      porteria: { en_juego: "clean sheet alive", cero: "clean sheet" } as Record<string, string>,
+      sinTarjetas: "No cards", tarjeta: "card", tarjetas: "cards",
+      estaJornada: "this round", hasta: "up to", yaTienes: "You already have", alCerrar: "What you hit is added when the round closes",
+      sumado: "Added to your budget", abrir: "Round challenges",
+      estado: { logrado: "done", va: "in play", perdido: "missed" } as Record<string, string>,
+    },
     err: {
       tamano: "Some spots are still empty.", repetido: "A player is repeated.", desconocido: "A player is no longer in the market.",
       formacion: "That formation isn't allowed.", porteros: "Two goalkeepers at most.", por_equipo: "Three from the same team at most.",

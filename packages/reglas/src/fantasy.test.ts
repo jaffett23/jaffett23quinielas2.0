@@ -2,8 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   FANTASY, puntosJugador, precioJugador, validarPlantilla, contarCambios, cambiosConCoin,
-  onceFinal, capitanQueDobla, reciboJugador, totalRecibo, puntosJornada, retosJornada, presupuestoTras, lugaresFantasy,
-  type CifrasPartido, type JugadorPlantilla, type Plantilla, type Jugado, type Posicion,
+  onceFinal, capitanQueDobla, reciboJugador, totalRecibo, puntosJornada, retosJornada, avanceRetos, presupuestoTras, lugaresFantasy,
+  type CifrasPartido, type JugadorPlantilla, type Plantilla, type Jugado, type JugadoVivo, type Posicion,
 } from "./fantasy.ts";
 
 const cifras = (c: Partial<CifrasPartido> = {}): CifrasPartido => ({
@@ -209,6 +209,60 @@ test("juego limpio: una tarjeta en los once lo pierde; en la banca que no entró
   assert.equal(retosJornada(plantilla(), jornada({ 14: { tarjetas: 1 } })).juegoLimpio, 1);
 });
 
+/* ── Retos en vivo ──────────────────────────────────────────────────────── */
+
+const vivo = (cambios: Record<number, Partial<JugadoVivo>> = {}, base: Partial<JugadoVivo> = {}) => new Map<number, JugadoVivo>(
+  [...jornada().entries()].map(([id, j]) => [id, { ...j, empezo: true, recibidos: 0, ...base, ...cambios[id] }]),
+);
+const sinEmpezar: Partial<JugadoVivo> = { empezo: false, termino: false, titularEnSuPartido: false, puntos: 0, minutos: 0 };
+
+test("avance: antes de la jornada nada está logrado ni perdido", () => {
+  const a = avanceRetos(plantilla(), vivo({}, sinEmpezar));
+  assert.deepEqual([a.seisTitulares.estado, a.masDe25.estado, a.muroOGoleada.estado, a.juegoLimpio.estado], ["va", "va", "va", "va"]);
+  assert.equal(a.seisTitulares.porSaber, 11);
+  assert.equal(a.muroOGoleada.porteria, "por_jugar");
+  assert.equal(a.logrado, 0);
+});
+
+test("avance: en vivo, seis titulares cae al sexto y la tarjeta tumba el juego limpio al momento", () => {
+  const enJuego: Partial<JugadoVivo> = { termino: false };
+  const a = avanceRetos(plantilla(), vivo({ 5: { tarjetas: 1 }, 10: { goles: 2 } }, enJuego));
+  assert.equal(a.seisTitulares.estado, "logrado");
+  assert.equal(a.juegoLimpio.estado, "perdido");
+  assert.equal(a.muroOGoleada.estado, "va");
+  assert.equal(a.muroOGoleada.goles, 2);
+  assert.equal(a.muroOGoleada.porteria, "en_juego");
+  assert.equal(a.logrado, 3);
+});
+
+test("avance: seis titulares se pierde cuando ya no alcanzan los que faltan", () => {
+  const tit = (ids: number[], v: Partial<JugadoVivo>) => Object.fromEntries(ids.map((id) => [id, v]));
+  const a = avanceRetos(plantilla(), vivo({ ...tit([1, 2, 3, 4, 5], { titularEnSuPartido: false, termino: false }), ...tit([6, 7, 8, 9, 10, 11], sinEmpezar) }));
+  assert.equal(a.seisTitulares.estado, "va", "0 con 6 por saber: aún se puede");
+  const b = avanceRetos(plantilla(), vivo({ ...tit([1, 2, 3, 4, 5, 6], { titularEnSuPartido: false, termino: false }), ...tit([7, 8, 9, 10, 11], sinEmpezar) }));
+  assert.equal(b.seisTitulares.estado, "perdido");
+});
+
+test("avance: con todo terminado da exactamente lo de retosJornada (1000 jornadas al azar)", () => {
+  let semilla = 23;
+  const azar = (n: number) => { semilla = (semilla * 1103515245 + 12345) % 2147483648; return semilla % n; };
+  for (let k = 0; k < 1000; k++) {
+    const cambios: Record<number, Partial<JugadoVivo>> = {};
+    for (const id of jugadores.keys()) {
+      const minutos = azar(4) === 0 ? 0 : 1 + azar(95);
+      cambios[id] = { minutos, puntos: minutos ? azar(9) - 1 : 0, goles: azar(5) === 0 ? 1 + azar(2) : 0, tarjetas: azar(6) === 0 ? 1 : 0,
+        titularEnSuPartido: azar(3) > 0, porteriaEnCero: minutos >= 60 && azar(3) === 0, recibidos: azar(3) };
+    }
+    const j = vivo(cambios);
+    const r = retosJornada(plantilla(), j), a = avanceRetos(plantilla(), j);
+    assert.deepEqual(
+      [a.seisTitulares.estado, a.masDe25.estado, a.muroOGoleada.estado, a.juegoLimpio.estado],
+      [r.seisTitulares, r.masDe25, r.muroOGoleada, r.juegoLimpio].map((x) => (x > 0 ? "logrado" : "perdido")),
+    );
+    assert.equal(a.logrado, r.total * 3);
+  }
+});
+
 /* ── Presupuesto y tabla ────────────────────────────────────────────────── */
 
 test("cada punto de reto sube 3 el presupuesto, sin pasar de 200", () => {
@@ -231,7 +285,7 @@ test("recibo: la suma de lo que cuenta es igual a los puntos del jugador, en mil
   let semilla = 7;
   const azar = (n: number) => { semilla = (semilla * 1103515245 + 12345) % 2147483648; return semilla % n; };
   for (let i = 0; i < 1000; i++) {
-    const p = pos[azar(4)];
+    const p = pos[azar(4)]!;
     const c = cifras({
       minutos: azar(95), goles: azar(3), asistencias: azar(3), atajadas: azar(9), penalesAtajados: azar(2),
       penalesFallados: azar(2), amarillas: azar(2), rojas: azar(2), autogoles: azar(2), recibidosEnCancha: azar(4),

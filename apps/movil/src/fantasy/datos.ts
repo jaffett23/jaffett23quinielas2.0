@@ -27,9 +27,9 @@ export type PartidoJornada = {
   id: number; inicia_en: string; estatus: string; minuto: string | null; local_id: number; visitante_id: number;
   goles_local: number | null; goles_visitante: number | null;
 };
-/** Las cifras de un jugador en su partido: lo que alimenta su recibo en la ficha (artefacto 56). */
+/** Las cifras de un jugador en su partido: su recibo en la ficha (artefacto 56) y los retos en vivo (59). */
 export type CifraVivo = {
-  jugador_id: number; partido_id: number; puntos: number; minutos: number;
+  jugador_id: number; partido_id: number; titular: boolean; puntos: number; minutos: number;
   goles: number; asistencias: number; atajadas: number; penales_atajados: number; penales_fallados: number;
   amarillas: number; rojas: number; autogoles: number; recibidos_en_cancha: number;
 };
@@ -110,7 +110,7 @@ export function useJornadaVivo(jornada: number | undefined, mios: number[]) {
       let cifras: CifraVivo[] = [];
       if (ids.length && mios.length) {
         const r = await supabase.from("fantasy_cifras").select(
-          "jugador_id, partido_id, puntos, minutos, goles, asistencias, atajadas, penales_atajados, penales_fallados, amarillas, rojas, autogoles, recibidos_en_cancha",
+          "jugador_id, partido_id, titular, puntos, minutos, goles, asistencias, atajadas, penales_atajados, penales_fallados, amarillas, rojas, autogoles, recibidos_en_cancha",
         ).in("partido_id", ids).in("jugador_id", mios);
         if (r.error) throw r.error;
         cifras = (r.data ?? []) as CifraVivo[];

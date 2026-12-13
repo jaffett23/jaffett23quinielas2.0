@@ -6,6 +6,8 @@
  * que ya cerró y oscuro el que ya terminó. Los que no han jugado se siguen moviendo: cada
  * jugador cierra con su partido. Al tocar a uno que ya juega (o ya terminó) se abre su ficha
  * de puntos sobre la cancha, con el recibo de lo que sumó (artefacto 56, elegido el 11 dic 2026).
+ * En la tarjeta del presupuesto, los cuatro retos que lo suben, con su avance en vivo (artefacto 59 · B,
+ * elegido el 12 dic 2026); la tarjeta se queda también con la jornada en juego.
  * Tabla: tu lugar con los tres primeros (Tabla C), de la edición o de la jornada.
  * Todo lo valida Postgres (fantasy_guardar); aquí solo se adelanta para no hacer esperar.
  */
@@ -15,13 +17,14 @@ import { ActivityIndicator, Platform, Pressable, RefreshControl, ScrollView, Sty
 import * as Haptics from "expo-haptics";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
-import { FANTASY, reciboJugador, validarPlantilla, type JugadorPlantilla } from "@jaffett23/reglas";
+import { FANTASY, avanceRetos, reciboJugador, validarPlantilla, type JugadoVivo, type JugadorPlantilla } from "@jaffett23/reglas";
 import { aPlantilla, costo, desdeGuardada, gafetesPorOmision, ids, intercambiar, mismo, poner, porEquipo, vacio, type Borrador, type Lugar } from "@/fantasy/borrador";
 import { Cancha, type Vista } from "@/fantasy/Cancha";
 import { FichaPuntos, type Marcador } from "@/fantasy/FichaPuntos";
 import { codigoFantasy, useGuardarPlantilla, useJornadaVivo, useMercado, useMiFantasy, useTablaFantasy, useTemporada, type Ambito, type JugadorMercado } from "@/fantasy/datos";
 import { Mercado } from "@/fantasy/Mercado";
 import { Presupuesto } from "@/fantasy/Presupuesto";
+import { RetosPresupuesto } from "@/fantasy/RetosPresupuesto";
 import { Tabla } from "@/fantasy/Tabla";
 import { textoDiaCorto, textoHora, llaveDia } from "@/liga/fechas";
 import { color, fuente, radio } from "@/tema";
@@ -106,6 +109,44 @@ function Pantalla({ clave }: { clave: string }) {
     const doble = d?.vivo?.capitan_dobla === id ? 2 : 1;
     return { estado: p?.estatus === "final" || !p ? "termino" : "jugando", puntos: base * doble, hora: null };
   };
+
+  // Los retos se miden sobre la plantilla guardada (la que paga la base); sin guardar, sobre la que armas.
+  const retos = useMemo(() => {
+    const titulares = guardada?.titulares ?? b.titulares, banca = guardada?.banca ?? b.banca;
+    const ti = titulares.map((h) => h.id), ba = banca.map((h) => h.id);
+    if (ti.some((x) => x == null) || !mercado.data) return null;
+    const p = { titulares: ti as number[], banca: ba.filter((x): x is number => x != null), capitan: (guardada ?? b).capitan ?? -1, vice: (guardada ?? b).vice ?? -1 };
+    const jugado = new Map<number, JugadoVivo>();
+    let alguno = false;
+    for (const id of [...p.titulares, ...p.banca]) {
+      const j = jugadores.get(id);
+      if (!j) return null;
+      const pa = partidoDe(id);
+      const ya = empezo(id);
+      alguno ||= ya;
+      const c = jornada.data?.cifras.filter((x) => x.jugador_id === id) ?? [];
+      const minutos = c.reduce((s, x) => s + x.minutos, 0);
+      const recibidos = c.reduce((s, x) => s + x.recibidos_en_cancha, 0);
+      jugado.set(id, {
+        posicion: j.posicion, titularEnSuPartido: c.some((x) => x.titular), puntos: c.reduce((s, x) => s + x.puntos, 0), minutos,
+        goles: c.reduce((s, x) => s + x.goles, 0), tarjetas: c.reduce((s, x) => s + x.amarillas + x.rojas, 0),
+        porteriaEnCero: c.some((x) => x.minutos >= 60 && x.recibidos_en_cancha === 0), recibidos, empezo: ya,
+        termino: !pa || (pa.estatus !== "en_curso" && pa.estatus !== "programado"),
+      });
+    }
+    if (!alguno) return { avance: null };
+    const a = avanceRetos(p, jugado);
+    // Cerrada la jornada manda la base: lo que pagó.
+    const r = d?.vivo?.cerrada ? d.vivo.retos : null;
+    if (r) {
+      const de01 = (x: number) => (x > 0 ? "logrado" as const : "perdido" as const);
+      a.seisTitulares.estado = de01(r.seis_titulares); a.masDe25.estado = de01(r.mas_de_25);
+      a.muroOGoleada.estado = de01(r.muro_o_goleada); a.juegoLimpio.estado = de01(r.juego_limpio);
+      a.logrado = r.total * FANTASY.presupuestoPorPunto;
+    }
+    return { avance: a };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [guardada, b, mercado.data, jugadores, jornada.data, cerrados, d?.vivo, ahora]);
 
   const abierta = !!d?.jornada?.abierta;
   const antes = d?.cambios.antes ? new Set(d.cambios.antes) : null;
@@ -284,10 +325,14 @@ function Pantalla({ clave }: { clave: string }) {
             <Text style={e.vacio}>{t.fantasy.sinJornada}</Text>
           ) : (
             <>
-              {!enVivo || sucio || !d.plantilla ? (
-                <Presupuesto gastado={gastado} presupuesto={presupuesto} tope={d.presupuesto_tope}
-                  cambios={antes ? { hechos, pagados: d.cambios.pagados } : null} />
-              ) : null}
+              <Presupuesto gastado={gastado} presupuesto={presupuesto} tope={d.presupuesto_tope}
+                cambios={antes ? { hechos, pagados: d.cambios.pagados } : null}
+                porSumar={retos?.avance && !d.vivo?.cerrada ? retos.avance.logrado : 0}>
+                {retos ? (
+                  <RetosPresupuesto avance={retos.avance} restante={d.presupuesto_tope - presupuesto + (d.vivo?.cerrada ? retos.avance?.logrado ?? 0 : 0)} tope={d.presupuesto_tope}
+                    cerrada={!!d.vivo?.cerrada} />
+                ) : null}
+              </Presupuesto>
               {aviso ? <Text style={e.aviso} accessibilityLiveRegion="polite" testID="fantasy-aviso">{aviso}</Text> : null}
               <Cancha b={b} jugadores={jugadores} vista={vista} vivo={enVivo} elegido={elegido} destinos={destinos} alPulsar={alPulsar}
                 ficha={ficha && fichaNodo ? { lugar: ficha, nodo: fichaNodo } : null} />

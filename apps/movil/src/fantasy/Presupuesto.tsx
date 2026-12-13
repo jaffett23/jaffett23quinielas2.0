@@ -4,7 +4,7 @@
  * rayado). Debajo, diez tramos lima: el camino de 150 a 200 que abren los retos. A la derecha,
  * los cambios de la jornada: dos gratis (negros) y dos con Coin (dorados).
  */
-import { useId } from "react";
+import { useId, type ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import Svg, { Defs, G, Line, LinearGradient, Pattern, Rect, Stop } from "react-native-svg";
 import { FANTASY } from "@jaffett23/reglas";
@@ -12,17 +12,25 @@ import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { Vidrio } from "@/ui/Vidrio";
 
-type Props = { gastado: number; presupuesto: number; tope: number; cambios: { hechos: number; pagados: number } | null };
+type Props = {
+  gastado: number; presupuesto: number; tope: number; cambios: { hechos: number; pagados: number } | null;
+  /** Lo logrado en los retos que la base suma al cerrar la jornada: tramos punteados (artefacto 59 · B). */
+  porSumar?: number;
+  /** Los retos, dentro de la misma tarjeta. */
+  children?: ReactNode;
+};
 
 const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 
-export function Presupuesto({ gastado, presupuesto, tope, cambios }: Props) {
+export function Presupuesto({ gastado, presupuesto, tope, cambios, porSumar = 0, children }: Props) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const queda = presupuesto - gastado;
   const ancho = 300;
   const x = (v: number) => (Math.max(0, Math.min(v, tope)) / tope) * ancho;
   const tramos = 10;
-  const ganado = Math.round(((presupuesto - FANTASY.presupuestoInicial) / (tope - FANTASY.presupuestoInicial)) * tramos);
+  const aTramos = (v: number) => Math.round(((Math.min(v, tope) - FANTASY.presupuestoInicial) / (tope - FANTASY.presupuestoInicial)) * tramos);
+  const ganado = aTramos(presupuesto);
+  const viene = aTramos(presupuesto + porSumar);
   return (
     <Vidrio style={e.caja}>
       <View style={e.arriba}>
@@ -51,8 +59,9 @@ export function Presupuesto({ gastado, presupuesto, tope, cambios }: Props) {
         </G>
       </Svg>
       <View style={e.tramos} accessibilityLabel={`${presupuesto} ${t.fantasy.de} ${tope}`}>
-        {Array.from({ length: tramos }, (_, i) => <View key={i} style={[e.tramo, i < ganado && e.tramoGanado]} />)}
+        {Array.from({ length: tramos }, (_, i) => <View key={i} style={[e.tramo, i < ganado ? e.tramoGanado : i < viene && e.tramoViene]} />)}
       </View>
+      {children}
     </Vidrio>
   );
 }
@@ -79,6 +88,7 @@ const e = StyleSheet.create({
   de: { fontFamily: fuente.textoFuerte, fontSize: 13, color: color.tinta2 },
   tramos: { flexDirection: "row", gap: 4 },
   tramo: { flex: 1, height: 4, borderRadius: 2, backgroundColor: color.velo },
+  tramoViene: { backgroundColor: color.limaVelo, borderWidth: 1, borderColor: color.lima },
   tramoGanado: { backgroundColor: color.lima, borderWidth: 0.5, borderColor: "rgba(36, 51, 10, 0.25)" },
   cambios: { flexDirection: "row", gap: 5 },
   punto: { width: 16, height: 16, borderRadius: 8, borderWidth: 1.5, borderColor: color.tinta },

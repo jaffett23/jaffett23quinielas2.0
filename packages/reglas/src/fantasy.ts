@@ -308,6 +308,67 @@ export function retosJornada(p: Plantilla, jugado: Map<number, Jugado>): RetosJo
   return { seisTitulares, masDe25, muroOGoleada, juegoLimpio, total: seisTitulares + masDe25 + muroOGoleada + juegoLimpio };
 }
 
+/* ── Los retos en vivo (artefacto 59 · B, elegido el 12 de diciembre de 2026) ── */
+
+export type EstadoRetoFantasy = "logrado" | "va" | "perdido";
+/** Lo jugado hasta ahora: además, si su partido ya empezó y cuántos goles le han hecho a su equipo con él en la cancha. */
+export type JugadoVivo = Jugado & { empezo: boolean; recibidos: number };
+export type Porteria = "por_jugar" | "en_juego" | "cero" | "rota";
+export type AvanceRetos = {
+  seisTitulares: { estado: EstadoRetoFantasy; valor: number; titulares: number; porSaber: number };
+  masDe25: { estado: EstadoRetoFantasy; valor: number; puntos: number };
+  muroOGoleada: { estado: EstadoRetoFantasy; valor: number; goles: number; porteria: Porteria };
+  juegoLimpio: { estado: EstadoRetoFantasy; valor: number; tarjetas: number };
+  /** Lo que ya está logrado, en presupuesto (3 por punto de reto), sin tope. */
+  logrado: number;
+};
+
+/**
+ * Cómo va cada reto mientras se juega la jornada: gemela de retosJornada. «Logrado» solo cuando ya
+ * no se puede caer; «perdido» cuando ya no se puede alcanzar. Con todos los partidos terminados
+ * da exactamente lo de retosJornada (lo que paga la base al cerrar).
+ */
+export function avanceRetos(p: Plantilla, jugado: Map<number, JugadoVivo>): AvanceRetos {
+  const k = FANTASY.presupuestoPorPunto;
+  const valor = { seis: k, mas25: 2 * k, muro: k, limpio: k };
+  const fin = [...p.titulares, ...p.banca].every((id) => jugado.get(id)?.termino ?? false);
+  const { once } = onceFinal(p, jugado);
+  const de = (ids: number[]) => ids.map((id) => jugado.get(id)).filter((x): x is JugadoVivo => !!x);
+  const titulares = de(p.titulares), cuentan = de(once);
+
+  const nTit = titulares.filter((j) => j.empezo && j.titularEnSuPartido).length;
+  const porSaber = p.titulares.length - titulares.filter((j) => j.empezo).length;
+  const puntos = puntosJornada(p, jugado);
+  const goles = cuentan.reduce((s, j) => s + j.goles, 0);
+  const tarjetas = cuentan.reduce((s, j) => s + j.tarjetas, 0);
+  const portero = cuentan.find((j) => j.posicion === "POR");
+  const porteria: Porteria = !portero || !portero.empezo ? "por_jugar"
+    : portero.recibidos > 0 || (portero.termino && !portero.porteriaEnCero) ? "rota"
+    : portero.termino ? "cero" : "en_juego";
+
+  let e: Record<"seis" | "mas25" | "muro" | "limpio", EstadoRetoFantasy>;
+  if (fin) {
+    const r = retosJornada(p, jugado);
+    const de01 = (x: number): EstadoRetoFantasy => (x > 0 ? "logrado" : "perdido");
+    e = { seis: de01(r.seisTitulares), mas25: de01(r.masDe25), muro: de01(r.muroOGoleada), limpio: de01(r.juegoLimpio) };
+  } else {
+    e = {
+      seis: nTit >= FANTASY.titularesReto ? "logrado" : nTit + porSaber < FANTASY.titularesReto ? "perdido" : "va",
+      mas25: puntos > 25 ? "logrado" : "va",
+      muro: goles >= FANTASY.golesGoleada || porteria === "cero" ? "logrado" : "va",
+      limpio: tarjetas > 0 ? "perdido" : "va",
+    };
+  }
+  const suma = (["seis", "mas25", "muro", "limpio"] as const).reduce((s, x) => s + (e[x] === "logrado" ? valor[x] : 0), 0);
+  return {
+    seisTitulares: { estado: e.seis, valor: valor.seis, titulares: nTit, porSaber },
+    masDe25: { estado: e.mas25, valor: valor.mas25, puntos },
+    muroOGoleada: { estado: e.muro, valor: valor.muro, goles, porteria },
+    juegoLimpio: { estado: e.limpio, valor: valor.limpio, tarjetas },
+    logrado: suma,
+  };
+}
+
 /** Cada punto de reto sube el presupuesto, al momento, hasta 200 (16:31 CDMX; 3 por punto desde las 16:36). */
 export const presupuestoTras = (actual: number, puntosDeReto: number) =>
   Math.min(FANTASY.presupuestoTope, actual + FANTASY.presupuestoPorPunto * Math.max(0, puntosDeReto));

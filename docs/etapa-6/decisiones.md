@@ -618,6 +618,25 @@ tramos lima sin decir qué los llena. Artefacto `59-fantasy-retos.html`
 Para construir: regla pura `avanceRetos` (gemela de `retosJornada`), leer `fantasy_cifras.titular`;
 viaja por OTA.
 
+**Elegida B · El presupuesto se abre** (Braulio, 12 de diciembre de 2026, ~19:16 CDMX).
+
+Cómo quedó hecho:
+
+- `avanceRetos` en `packages/reglas/src/fantasy.ts`: por reto, el estado (logrado, va, perdido) y su
+  avance. «Logrado» solo cuando ya no se cae (seis titulares al sexto, más de 25 al pasar de 25,
+  3 goles o la portería en cero con el partido del portero terminado); «perdido» cuando ya no se
+  alcanza (la primera tarjeta, o los titulares por saber ya no llegan a 6). Con todo terminado da
+  lo mismo que `retosJornada`: prueba con 1000 jornadas al azar.
+- `fantasy/RetosPresupuesto.tsx` dentro de la tarjeta del presupuesto: cuatro íconos y «+N esta
+  jornada» (antes de empezar, «hasta +15»; en el tope, «Ya tienes 200»); al tocar se despliegan los
+  cuatro con medidor y valor. Los tramos de lo logrado y aún no sumado se pintan en lima claro.
+- **La tarjeta del presupuesto ya no se esconde con la jornada en juego** (antes desaparecía en
+  vivo): los retos viven en ella.
+- Cerrada la jornada manda la base: el estado sale de `fantasy_mia.vivo.retos` y el pie dice
+  «Sumado al presupuesto: +N».
+- La lectura suma la columna `titular` de `fantasy_cifras`. Sin migración; viaja por OTA.
+- Probado a 390 px con datos simulados: antes, en vivo, cerrada y con el presupuesto en 200.
+
 ## 6. Tus equipos en En vivo
 
 - **8 de diciembre de 2026 · Braulio** pide, en En vivo, un carrusel con los equipos más
