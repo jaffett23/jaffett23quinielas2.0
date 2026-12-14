@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablero del panel · tres variantes</title>
+<meta name="claude:search" content="Propuesta, con tres variantes, del tablero de inicio de un panel de administración para una app de quinielas deportivas: diez cifras clave como personas registradas, activas por día, semana y mes, retención, predicciones, grupos, juegos y avisos. Variantes de tarjetas con mini gráficas, una semana con gráfica grande y tabla, y un embudo de participación. Parecido a un dashboard de métricas de producto o KPIs.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 67. Tablero del panel, paso 1 (artefacto). Pedido por Braulio el 14 de diciembre de 2026.
+   Los valores salen de apps/sitio/app/panel/panel.css: el panel es una herramienta, sobria y densa.
+   Cifras reales de producción, leídas en solo lectura el 14 dic 2026 a las 23:45 UTC. Solo tema claro (DISENO.md §1). */
+:root{
+  --magenta:#EF3093;--magenta-t:#C81F78;--tinta:#0C0B12;--tinta2:#5F5C6B;--tinta3:#8E8B99;
+  --linea:rgba(20,10,40,.12);--velo:rgba(20,10,40,.05);--fondo:#F7F6F9;
+  --lima:#D8FF5E;--lima-t:#24330A;--rojo:#B42318;--rojo-f:#FDE7E8;--verde:#0E6B39;--verde-f:#DDF3E6;--ambar:#7A5200;--ambar-f:#FCEFCB;--azul:#1F86EA;
+  --titulo:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --texto:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--tinta);font:16px/1.55 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--magenta);outline-offset:2px;border-radius:6px}
+.pagina{max-width:1240px;margin:0 auto;padding:40px 16px 90px}
+.etapa{font-size:13px;color:var(--tinta2);margin:0 0 10px;font-weight:600}
+h1{font:800 clamp(32px,5vw,50px)/1.05 var(--titulo);letter-spacing:-.03em;margin:0 0 14px;max-width:22ch;text-wrap:balance}
+h2{font:800 clamp(24px,3vw,32px)/1.1 var(--titulo);letter-spacing:-.02em;margin:0 0 8px}
+.entrada{color:var(--tinta2);max-width:72ch;margin:0 0 22px;font-size:17px}
+.secc{margin-top:64px}
+.secc>p{color:var(--tinta2);max-width:74ch;margin:0 0 18px}
+.indice{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px}
+.indice a{flex:none;font-size:14px;font-weight:700;color:var(--tinta);text-decoration:none;padding:9px 15px;border-radius:999px;background:var(--velo)}
+@media(min-width:900px){.indice{position:sticky;top:0;z-index:5;background:linear-gradient(#fff 70%,rgba(255,255,255,0))}}
+
+/* selector de variantes */
+.selector{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.selector button{min-height:44px;padding:8px 16px;border-radius:14px;background:var(--velo);font-weight:700;font-size:15px;text-align:left}
+.selector button small{display:block;font-weight:500;font-size:13px;color:var(--tinta2)}
+.selector button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.selector button[aria-pressed=true] small{color:rgba(255,255,255,.7)}
+.rec{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--lima);color:var(--lima-t);vertical-align:2px}
+.porque{color:var(--tinta2);max-width:78ch;margin:0 0 14px;font-size:15px}
+
+/* el panel simulado: los mismos valores que panel.css */
+.marco{container-type:inline-size;border-radius:18px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(30,10,60,.35),0 0 0 1px var(--linea)}
+.pn{display:grid;grid-template-columns:200px minmax(0,1fr);background:var(--fondo);font:14px/1.45 var(--texto);min-height:640px}
+.menu{background:var(--tinta);color:#fff;padding:18px 12px;display:flex;flex-direction:column;gap:3px}
+.menu .marca{font:800 22px/1 var(--titulo);color:var(--magenta);padding:4px 10px 14px}
+.menu .marca small{display:block;font:600 11px/1.4 var(--texto);color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+.menu span{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;font-weight:600;color:rgba(255,255,255,.78)}
+.menu span.ya{background:rgba(255,255,255,.12);color:#fff}
+.insignia{min-width:22px;padding:1px 7px;border-radius:99px;background:var(--magenta);color:#fff;font-size:12px;font-weight:700;text-align:center}
+.cuerpo{padding:22px 24px 40px}
+.cuerpo h3{font:800 24px/1.15 var(--titulo);letter-spacing:-.02em;margin:0 0 4px}
+.cuerpo h4{font:700 16px/1.2 var(--titulo);margin:0 0 8px}
+.sub{color:var(--tinta2);margin:0 0 16px}
+.caja{background:#fff;border:1px solid var(--linea);border-radius:16px}
+.rot{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--tinta2);font-weight:700}
+.cifra{font:800 30px/1 var(--titulo);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tenue{color:var(--tinta2);font-size:12.5px}
+.chip{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sube{background:var(--verde-f);color:var(--verde)}.baja{background:var(--rojo-f);color:var(--rojo)}.igual{background:var(--velo);color:var(--tinta2)}
+.periodo{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.periodo span{padding:6px 13px;border-radius:99px;background:var(--velo);font-weight:600;font-size:13px}
+.periodo span.ya{background:var(--tinta);color:#fff}
+@container (max-width:760px){
+  .pn{grid-template-columns:minmax(0,1fr);min-height:0}
+  .menu{flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px 12px}
+  .menu .marca{padding:4px 10px}.menu .marca small{display:none}
+  .menu span:not(.ya):not(.bandeja){display:none}
+  .cuerpo{padding:16px 14px 30px}
+}
+
+/* barras de 30 días (gráfica y miniatura) */
+.barritas{display:flex;align-items:flex-end;gap:2px;height:34px}
+.barritas i{flex:1;background:#CFCBD8;border-radius:2px 2px 0 0;min-height:2px;position:relative}
+.barritas i.hoy{background:var(--tinta)}
+.grafica{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 8px}
+.ejey{display:flex;flex-direction:column;justify-content:space-between;font-size:10.5px;color:var(--tinta3);text-align:right;font-variant-numeric:tabular-nums;padding-bottom:18px}
+.columnas{display:flex;align-items:flex-end;gap:3px;border-bottom:1px solid var(--linea);background:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),rgba(20,10,40,.06) calc(25% - 1px) 25%)}
+.columnas i{flex:1;border-radius:4px 4px 0 0;min-height:2px;position:relative;cursor:default}
+.columnas i::after,.barritas i::after{content:attr(data-t);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--tinta);color:#fff;font:600 12px/1.3 var(--texto);padding:5px 8px;border-radius:8px;white-space:nowrap;pointer-events:none;opacity:0;z-index:3}
+.columnas i:hover::after,.barritas i:hover::after{opacity:1}
+.columnas i:hover,.barritas i:hover{filter:brightness(.8)}
+.fechas{grid-column:2;display:flex;justify-content:space-between;font-size:10.5px;color:var(--tinta3);margin-top:4px}
+
+/* A · diez tarjetas */
+.diez{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px}
+.t{padding:14px;display:grid;gap:6px;align-content:start}
+.t .fila{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.medidor{height:8px;border-radius:4px;background:var(--velo);overflow:hidden}
+.medidor b{display:block;height:100%;border-radius:4px;background:var(--azul)}
+.partes{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden}
+.partes b{display:block;height:100%}
+
+/* B · la semana */
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.tres .caja{padding:16px;display:grid;gap:6px}
+.tres .cifra{font-size:40px}
+.dosg{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:16px;margin-bottom:12px}
+.tabla{width:100%;border-collapse:collapse}
+.tabla th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--tinta2);padding:10px 14px;border-bottom:1px solid var(--linea)}
+.tabla td{padding:11px 14px;border-bottom:1px solid var(--linea);vertical-align:top}
+.tabla tr:last-child td{border-bottom:0}
+.tabla td.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabla th.n{text-align:right}
+@container (max-width:760px){.tres{grid-template-columns:minmax(0,1fr)}.tres .cifra{font-size:34px}.tabla .ocultable{display:none}}
+
+/* C · el embudo */
+.emb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start}
+.embudo{padding:18px;display:grid;gap:12px}
+.paso{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:12px;align-items:center}
+.paso .nom{font-weight:700;line-height:1.25}
+.paso .nom small{display:block;font-weight:500;color:var(--tinta2);font-size:12px}
+.paso .pista{height:30px;border-radius:8px;background:var(--velo);overflow:hidden}
+.paso .pista b{display:block;height:100%;border-radius:8px;background:var(--magenta)}
+.paso .val{text-align:right;font:800 20px/1 var(--titulo);font-variant-numeric:tabular-nums}
+.paso .val small{display:block;font:600 12px/1.4 var(--texto);color:var(--tinta2)}
+.lado{display:grid;gap:12px}
+.lado .caja{padding:14px;display:grid;gap:6px}
+@container (max-width:760px){.emb{grid-template-columns:minmax(0,1fr)}.paso{grid-template-columns:minmax(0,1fr) 80px}.paso .pista{grid-column:1/-1;grid-row:2}}
+
+/* los diez datos y las decisiones */
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;counter-reset:n;padding:0;margin:0;list-style:none}
+.datos li{background:var(--fondo);border-radius:16px;padding:14px 16px 14px 56px;position:relative}
+.datos li::before{counter-increment:n;content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:10px;background:var(--tinta);color:#fff;font:800 15px/30px var(--titulo);text-align:center}
+.datos b{display:block;font-size:16px}
+.datos p{margin:4px 0 0;color:var(--tinta2);font-size:14.5px}
+.datos .hoy{font-weight:700;color:var(--tinta)}
+.dec{display:grid;gap:10px}
+.d{background:var(--fondo);border-radius:16px;padding:16px 18px}
+.d h3{font:800 18px/1.2 var(--titulo);margin:0 0 6px}
+.d p{margin:0 0 6px;color:var(--tinta2);font-size:15px;max-width:80ch}
+.d p:last-child{margin:0}
+.d .r{color:var(--tinta);font-weight:600}
+.d .r::before{content:"Recomiendo: ";color:var(--magenta-t);font-weight:800}
+.nota{font-size:13.5px;color:var(--tinta2);margin-top:12px}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:no-preference){.columnas i,.barritas i{transition:filter .12s}}
+</style>
+</head>
+<body>
+<main class="pagina">
+  <p class="etapa">Etapa 6 · 67 · Panel · 14 de diciembre de 2026</p>
+  <h1>Siete personas jugaron esta semana, una más que la anterior</h1>
+  <p class="entrada">El tablero que abriría el panel: diez cifras que dicen si Jaffett23 crece, si la gente vuelve y qué juega. Las tres variantes llevan los mismos diez datos con los números reales de producción de hoy; cambian en cómo se leen. Elige una, o mezcla, y contesta las seis decisiones de abajo.</p>
+  <nav class="indice" aria-label="Secciones"><a href="#variantes">Las tres variantes</a><a href="#datos">Los diez datos</a><a href="#decisiones">Seis decisiones</a></nav>
+
+  <section class="secc" id="variantes" aria-labelledby="t-var">
+    <h2 id="t-var">Las tres variantes</h2>
+    <div class="selector" role="group" aria-label="Variante">
+      <button type="button" data-v="a" aria-pressed="true">A · Diez tarjetas <span class="rec">Recomendada</span><small>Todo a la vista, cada cifra con su tendencia</small></button>
+      <button type="button" data-v="b" aria-pressed="false">B · La semana<small>Tres grandes, una gráfica y una tabla</small></button>
+      <button type="button" data-v="c" aria-pressed="false">C · El embudo<small>De registrada a jugó hoy</small></button>
+    </div>
+    <p class="porque" id="porque"></p>
+    <div class="marco"><div class="pn">
+      <nav class="menu" aria-label="Menú del panel (simulado)">
+        <div class="marca">23<small>Administración</small></div>
+        <span class="ya">Tablero</span><span class="bandeja">Bandeja</span><span>Grupos</span><span>Cuentas</span><span>Salud</span><span>Partidos</span><span>Chispas</span><span>Coin</span><span>Tienda</span><span>Retos</span><span>Noticias</span><span>Imágenes</span><span>Auditoría</span>
+      </nav>
+      <div class="cuerpo" id="cuerpo"></div>
+    </div></div>
+    <p class="nota">Cifras reales de producción, leídas en solo lectura el 14 de diciembre de 2026 a las 17:45 de Ciudad de México. Sin Pronos, sin cuentas internas ni de revisión y sin las que esperan su borrado. Pasa el cursor por una barra para ver su día.</p>
+  </section>
+
+  <section class="secc" id="datos" aria-labelledby="t-datos">
+    <h2 id="t-datos">Los diez datos</h2>
+    <p>Elegidos para contestar tres preguntas: ¿llega gente?, ¿vuelve?, ¿qué juega? Cada uno dice cómo se mide, porque «activa» se puede contar de muchas maneras y el número cambia.</p>
+    <ol class="datos" id="lista-datos"></ol>
+  </section>
+
+  <section class="secc" id="decisiones" aria-labelledby="t-dec">
+    <h2 id="t-dec">Seis decisiones antes de construir</h2>
+    <p>Con tu elección de variante y estas seis, el paso 2 es la función de la base con su ensayo; el paso 3, la página del panel.</p>
+    <div class="dec">
+      <div class="d"><h3>D1 · Qué cuenta como «activa»</h3>
+        <p>Hoy la base no guarda cuándo alguien abre la app. Lo más cercano: guardó o cambió una predicción, eligió en Último en pie, tocó su plantilla de Fantasy, inició sesión, o abrió la app <em>con los avisos encendidos</em> (al abrir, el teléfono se vuelve a dar de alta y la base anota la hora). Quien abre solo para mirar, sin avisos y sin jugar, no se cuenta.</p>
+        <p class="r">contar con esas señales desde ya (así el tablero nace con 30 días de historia) y sumar una tabla pequeña de visitas, una fila por persona y día que la app escribe al abrirse, con su migración propia (la siguiente libre al escribirla; hoy sería la 076). Va por OTA, sin compilación. Desde ese día la cifra es exacta.</p></div>
+      <div class="d"><h3>D2 · A quién se cuenta</h3>
+        <p>Las cifras de arriba ya dejan fuera a Pronos, las cuentas internas (las de campeones), la de revisión de Apple y las 14 días de gracia de un borrado.</p>
+        <p class="r">así, y decirlo en una línea al pie del tablero.</p></div>
+      <div class="d"><h3>D3 · Dónde vive</h3>
+        <p>Hoy /panel abre en la Bandeja. Un tablero suele ser la portada, pero la Bandeja guarda lo que tiene plazo (los reportes se atienden en menos de 48 horas).</p>
+        <p class="r">«Tablero» primero en el menú, en /panel/tablero, y la entrada sigue en la Bandeja. La insignia magenta ya avisa si hay algo pendiente; si prefieres que el tablero sea la portada, se mueve la Bandeja a /panel/bandeja y se ajustan sus enlaces.</p></div>
+      <div class="d"><h3>D4 · Contra qué se compara</h3>
+        <p>Una cifra sola no dice si va bien. Cada una se compara con el mismo periodo anterior: los 7 días previos, o el mismo día de la semana pasada para «hoy» (un domingo de jornada no se compara con un miércoles).</p>
+        <p class="r">así, con la diferencia en número (con 28 personas, un porcentaje exagera: «+1» dice más que «+17 %»). Verde si sube y rojo si baja, solo en esa pastilla.</p></div>
+      <div class="d"><h3>D5 · El día de quién</h3>
+        <p>«Hoy» y cada barra de la gráfica son días de Ciudad de México, como el resto del panel (deCampo). En la base se sigue guardando todo en UTC.</p>
+        <p class="r">Ciudad de México. Las cifras de este artefacto se leyeron por día UTC; en el tablero cambian unas décimas.</p></div>
+      <div class="d"><h3>D6 · Cómo se calcula</h3>
+        <p>Una sola función, <code>admin_tablero()</code>, que pasa por <code>admin_ok()</code> como todas las del panel y devuelve los diez datos y las dos series de 30 días en una lectura. Sin llave secreta en la página y sin escribir nada.</p>
+        <p class="r">calcular en vivo en cada visita: con estas tablas tarda milisegundos. Si un día pasa de un segundo, se guarda una foto diaria desde la tarea de cada 6 horas.</p></div>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+// Cifras reales, 14 dic 2026 (solo lectura). Serie: 15 nov → 14 dic.
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const dias=Array.from({length:30},(_,i)=>{const d=new Date(2026,10,15+i);return d.getDate()+" "+MES[d.getMonth()]});
+const dau=[1,0,0,0,2,0,0,2,1,2,3,3,2,1,1,1,2,1,2,1,3,3,3,4,3,0,2,2,4,3];
+const pred=[2,0,0,0,53,0,0,42,13,48,2,16,11,48,10,16,13,14,28,2,4,18,24,54,0,0,6,11,30,0];
+const acum=[23,23,23,23,23,23,23,23,23,23,23,24,24,25,25,25,25,25,26,26,26,27,28,28,28,28,28,28,28,28];
+const D={reg:28,reg7:0,v1:26,paises:[["México",24],["Colombia",2],["Chile",1],["Perú",1]],hoy:3,hoyAntes:3,sem:7,semAntes:6,mes:8,vuelven:5,deAntes:6,pred7:101,predAntes:103,llenaron:4,grupos:8,grupos7:2,miembros:3.4,uep:11,uepVivos:11,fantasy:2,plantillas:4,avisos:5,ios:2,android:3};
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const adher=Math.round(dau.reduce((s,x)=>s+x,0)/30/D.mes*100);
+
+const cambio=(a,b,sufijo="")=>{const d=a-b;const c=d>0?"sube":d<0?"baja":"igual";const s=d>0?"+"+d:d<0?"−"+Math.abs(d):"igual";return `<span class="chip ${c}" title="Antes: ${b}">${s}${d?sufijo:""}</span>`};
+const barritas=(serie,f)=>`<div class="barritas" aria-hidden="true">${serie.map((v,i)=>`<i class="${i===serie.length-1?"hoy":""}" style="height:${Math.max(6,v/Math.max(...serie)*100)}%" data-t="${dias[i]} · ${f(v)}"></i>`).join("")}</div>`;
+const columnas=(serie,color,alto,f,nombre)=>{const max=Math.max(...serie),tope=Math.ceil(max/(max>10?10:2))*(max>10?10:2);return `<div class="grafica" role="img" aria-label="${nombre}, últimos 30 días; hoy ${serie[29]}, máximo ${max}">
+  <div class="ejey" style="height:${alto+18}px"><span>${tope}</span><span>${tope/2}</span><span>0</span></div>
+  <div class="columnas" style="height:${alto}px">${serie.map((v,i)=>`<i style="height:${v/tope*100}%;background:${i===29?"var(--tinta)":color}" data-t="${dias[i]} · ${f(v)}"></i>`).join("")}</div>
+  <div class="fechas"><span>${dias[0]}</span><span>${dias[14]}</span><span>Hoy</span></div></div>`};
+const medidor=(p,col="var(--azul)")=>`<div class="medidor" aria-hidden="true"><b style="width:${p}%;background:${col}"></b></div>`;
+const pers=v=>v===1?"1 persona":v+" personas";
+
+const encabezado=(extra="")=>`<h3>Tablero</h3><p class="sub">Lunes 14 de diciembre · 17:45 · comparado con los 7 días anteriores</p>${extra}`;
+
+const V={
+a:{porque:"Diez tarjetas del mismo tamaño, en dos filas de cinco en escritorio y en una columna en el teléfono. Cada una: la cifra, cuánto cambió y su tendencia (30 días en barritas o una proporción en medidor). Es la que mejor se lee de un vistazo y la que más se parece a Salud, que ya conoces.",
+ html:()=>encabezado()+`<div class="diez">
+  ${[
+  {r:"Registradas",c:D.reg,ch:cambio(D.reg,D.reg-D.reg7),x:barritas(acum,v=>v+" registradas"),t:`${D.v1} vienen de la v1 · ${D.reg7} nuevas en 7 días`},
+  {r:"Activas hoy",c:D.hoy,ch:cambio(D.hoy,D.hoyAntes),x:barritas(dau,pers),t:"contra el lunes pasado"},
+  {r:"Activas · 7 días",c:D.sem,ch:cambio(D.sem,D.semAntes),x:medidor(pct(D.sem,D.reg)),t:`${pct(D.sem,D.reg)} % de las registradas`},
+  {r:"Activas · 30 días",c:D.mes,ch:"",x:medidor(adher),t:`Adherencia ${adher} %: una activa del mes viene ${Math.round(adher/100*30)} de cada 30 días`},
+  {r:"Vuelven",c:pct(D.vuelven,D.deAntes)+" %",ch:"",x:medidor(pct(D.vuelven,D.deAntes),"var(--verde)"),t:`${D.vuelven} de las ${D.deAntes} activas de la semana pasada volvieron`},
+  {r:"Predicciones · 7 días",c:D.pred7,ch:cambio(D.pred7,D.predAntes),x:barritas(pred,v=>v+" predicciones"),t:"marcadores guardados, sin Pronos"},
+  {r:"Llenaron la quiniela",c:D.llenaron,ch:"",x:medidor(pct(D.llenaron,D.sem),"var(--magenta)"),t:`${pct(D.llenaron,D.sem)} % de las activas de la semana`},
+  {r:"Grupos",c:D.grupos,ch:`<span class="chip sube">+${D.grupos7} nuevos</span>`,x:"",t:`${D.miembros} personas por grupo en promedio`},
+  {r:"Juegos",c:D.uep,ch:"",x:`<div class="partes" aria-hidden="true"><b style="flex:${D.uep};background:var(--tinta)"></b><b style="flex:${D.fantasy};background:var(--magenta)"></b></div>`,t:`${D.uepVivos} de ${D.uep} siguen vivas en Último en pie · ${D.fantasy} en Fantasy`},
+  {r:"Con avisos",c:D.avisos,ch:"",x:`<div class="partes" aria-hidden="true"><b style="flex:${D.ios};background:var(--tinta)"></b><b style="flex:${D.android};background:var(--azul)"></b><b style="flex:${D.reg-D.avisos};background:var(--velo)"></b></div>`,t:`${pct(D.avisos,D.reg)} % de las registradas · iPhone ${D.ios} · Android ${D.android}`}
+  ].map(k=>`<div class="caja t"><span class="rot">${k.r}</span><div class="fila"><span class="cifra">${k.c}</span>${k.ch}</div>${k.x}<span class="tenue">${k.t}</span></div>`).join("")}
+ </div>`},
+b:{porque:"Arriba, las tres que importan más (activas en la semana, vuelven, predicciones) en grande. En medio, una gráfica de 30 días: personas activas por día y, debajo y con su propia escala, predicciones por día; se ve en qué días de jornada se mueve la gente. Abajo, las otras siete en una tabla con hoy, antes y cambio. Más lectura y menos vistazo.",
+ html:()=>encabezado()+`<div class="tres">
+   <div class="caja"><span class="rot">Activas · 7 días</span><span class="cifra">${D.sem}</span><span>${cambio(D.sem,D.semAntes)} <span class="tenue">de ${D.reg} registradas</span></span></div>
+   <div class="caja"><span class="rot">Vuelven</span><span class="cifra">${pct(D.vuelven,D.deAntes)} %</span><span class="tenue">${D.vuelven} de las ${D.deAntes} de la semana pasada</span></div>
+   <div class="caja"><span class="rot">Predicciones · 7 días</span><span class="cifra">${D.pred7}</span><span>${cambio(D.pred7,D.predAntes)} <span class="tenue">${D.llenaron} personas llenaron</span></span></div>
+  </div>
+  <div class="caja dosg">
+   <h4>Personas activas por día</h4>${columnas(dau,"var(--magenta)",130,pers,"Personas activas por día")}
+   <h4 style="margin-top:10px">Predicciones por día</h4>${columnas(pred,"#9A96A8",70,v=>v+" predicciones","Predicciones por día")}
+  </div>
+  <div class="caja scroll"><table class="tabla"><thead><tr><th>Dato</th><th class="n">Hoy</th><th class="n ocultable">Antes</th><th class="n">Cambio</th></tr></thead><tbody>
+   ${[["Registradas",D.reg,D.reg-D.reg7,`${D.v1} de la v1`],["Activas hoy",D.hoy,D.hoyAntes,"contra el lunes pasado"],["Activas · 30 días",D.mes,null,`adherencia ${adher} %`],["Llenaron la quiniela",D.llenaron,null,`${pct(D.llenaron,D.sem)} % de las activas`],["Grupos",D.grupos,D.grupos-D.grupos7,`${D.miembros} por grupo`],["Último en pie · Fantasy",`${D.uep} · ${D.fantasy}`,null,`${D.uepVivos} siguen vivas`],["Con avisos",D.avisos,null,`iPhone ${D.ios} · Android ${D.android}`]].map(([n,h,a,t])=>`<tr><td><b>${n}</b><br><span class="tenue">${t}</span></td><td class="n">${h}</td><td class="n ocultable tenue">${a??"—"}</td><td class="n">${a!=null?cambio(h,a):"<span class='tenue'>—</span>"}</td></tr>`).join("")}
+  </tbody></table></div>`},
+c:{porque:"Los datos de personas como un embudo: de todas las registradas, cuántas vinieron en el mes, en la semana, cuántas llenaron la quiniela y cuántas hoy. Dice de un golpe dónde se pierde la gente (hoy, entre registrarse y volver en el mes). A un lado, lo que no es embudo: vuelven, predicciones, juegos y avisos. Es la que mejor guía decisiones, y la que menos sirve para seguir una cifra día a día.",
+ html:()=>encabezado(`<div class="periodo" aria-hidden="true"><span>Hoy</span><span class="ya">7 días</span><span>30 días</span></div>`)+`<div class="emb">
+  <div class="caja embudo" role="list" aria-label="Embudo de participación">
+   ${[["Registradas","todas las cuentas",D.reg,null],["Activas · 30 días","vinieron en el mes",D.mes,null],["Activas · 7 días","vinieron esta semana",D.sem,cambio(D.sem,D.semAntes)],["Llenaron la quiniela","guardaron un marcador",D.llenaron,null],["Activas hoy","lunes",D.hoy,null]].map(([n,s,v,c])=>`<div class="paso" role="listitem"><span class="nom">${n}<small>${s}</small></span><div class="pista"><b style="width:${pct(v,D.reg)}%"></b></div><span class="val">${v}<small>${pct(v,D.reg)} % ${c??""}</small></span></div>`).join("")}
+   <p class="tenue" style="margin:4px 0 0">Grupos: ${D.grupos} activos, ${D.grupos7} nuevos esta semana, ${D.miembros} personas en promedio.</p>
+  </div>
+  <div class="lado">
+   <div class="caja"><span class="rot">Vuelven</span><span class="cifra">${pct(D.vuelven,D.deAntes)} %</span>${medidor(pct(D.vuelven,D.deAntes),"var(--verde)")}<span class="tenue">${D.vuelven} de las ${D.deAntes} activas de la semana pasada</span></div>
+   <div class="caja"><span class="rot">Predicciones · 7 días</span><div style="display:flex;gap:8px;align-items:baseline"><span class="cifra">${D.pred7}</span>${cambio(D.pred7,D.predAntes)}</div>${barritas(pred,v=>v+" predicciones")}</div>
+   <div class="caja"><span class="rot">Juegos</span><span><b>${D.uep}</b> en Último en pie <span class="tenue">(${D.uepVivos} vivas)</span> · <b>${D.fantasy}</b> en Fantasy</span></div>
+   <div class="caja"><span class="rot">Con avisos</span><span><b>${D.avisos}</b> de ${D.reg} <span class="tenue">· iPhone ${D.ios} · Android ${D.android}</span></span>${medidor(pct(D.avisos,D.reg))}</div>
+  </div>
+ </div>`}
+};
+
+const cuerpo=document.getElementById("cuerpo"),porque=document.getElementById("porque");
+const poner=v=>{cuerpo.innerHTML=V[v].html();porque.textContent=V[v].porque;document.querySelectorAll(".selector button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v))};
+document.querySelectorAll(".selector button").forEach(b=>b.addEventListener("click",()=>poner(b.dataset.v)));
+poner("a");
+
+const DATOS=[
+ ["Registradas","Cuentas de personas con su perfil completo. Debajo, cuántas son de la v1 y cuántas nuevas en 7 días, más el reparto por país.",`${D.reg} · México ${D.paises[0][1]}, Colombia 2, Chile 1, Perú 1`],
+ ["Activas hoy","Personas distintas con alguna señal de uso en el día (ver D1).",`${D.hoy}, igual que el lunes pasado`],
+ ["Activas · 7 días","Lo mismo en la semana. Es la cifra que mejor resume la salud de una app de jornadas semanales.",`${D.sem}, antes ${D.semAntes}`],
+ ["Activas · 30 días","Lo mismo en el mes, con la adherencia: el promedio de activas por día entre las del mes (cuánto vuelve quien viene).",`${D.mes} · adherencia ${adher} %`],
+ ["Vuelven","De quienes vinieron la semana pasada, cuántas volvieron esta. La retención en su forma más simple.",`${D.vuelven} de ${D.deAntes} (${pct(D.vuelven,D.deAntes)} %)`],
+ ["Predicciones · 7 días","Marcadores guardados en la semana, sin Pronos. Mide cuánto se juega, no solo cuánto se entra.",`${D.pred7}, antes ${D.predAntes}`],
+ ["Llenaron la quiniela","Personas con al menos una predicción en la semana, y qué parte de las activas son.",`${D.llenaron} de ${D.sem}`],
+ ["Grupos","Grupos sin archivar, los nuevos en 7 días y su tamaño medio. Los grupos son lo que hace volver.",`${D.grupos} · ${D.grupos7} nuevos · ${D.miembros} por grupo`],
+ ["Juegos","Quién juega más allá de la quiniela: personas en Último en pie (y cuántas siguen vivas) y en Fantasy.",`${D.uep} en Último en pie · ${D.fantasy} en Fantasy`],
+ ["Con avisos","Personas con un teléfono dado de alta para avisos, por plataforma. Sin avisos, la última llamada no llega.",`${D.avisos} · iPhone ${D.ios} · Android ${D.android}`]
+];
+document.getElementById("lista-datos").innerHTML=DATOS.map(([n,p,h])=>`<li><b>${n}</b><p>${p}</p><p class="hoy">Hoy: ${h}</p></li>`).join("");
+}
+</script>
+</body>
+</html>
