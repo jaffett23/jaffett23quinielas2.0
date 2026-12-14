@@ -919,6 +919,11 @@ equipo 3 → 4 → 5 → 8, el eliminado suma 0, la prórroga cuenta y la tanda 
 ida y vuelta, «solo regulares» por liga en configuración, y el equipo por edición en la base. Hay que
 tenerlo prendido antes del 19 de enero de 2027.
 
+**D1–D12 validadas por Braulio el 14 de diciembre de 2026 a las 11:30 de CDMX**, con una sola
+excepción: **D11 no va** (no se agrega apartado de Champions en Reglas oficiales). Artefacto 64
+(`64-fantasy-champions.html`, https://claude.ai/artifact/4XjkCMJTE3WaPDkZKoKg4r) con D12: A · El sello
+(recomendada), B · El riel de rondas, C · La tarjeta de ronda. Sin elegir.
+
 ## LFA · pitch a la liga (9 de diciembre de 2026)
 
 - **Contacto:** Gonzalo Sevilla, comisionado y Managing Director de la LFA Finsus (Récord, marzo de

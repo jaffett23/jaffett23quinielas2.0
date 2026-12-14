@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fantasy · Champions con eliminatorias · tres variantes</title>
+<meta name="claude:search" content="Tres variantes para enseñar, en un fantasy de futbol con eliminatorias, a los jugadores eliminados o que descansan, los cambios libres al empezar cada ronda y el tope por equipo que crece: sello en la pieza, riel de rondas o tarjeta de ronda. Teléfonos lado a lado con un conmutador de momentos.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 64. D12 del paso 1 (63-fantasy-champions-paso-1.md), validado por Braulio el 14 de diciembre
+   de 2026 a las 11:30 de CDMX. Colores de apps/movil/src/tema.ts; cancha y piezas de 50·A y 56. */
+:root {
+  --magenta: #EF3093; --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --lima: #D8FF5E; --lima-tinta: #24330A; --verde: #18A058; --rojo: #E5484D; --rojo-tinta: #B42318; --rojo-velo: rgba(229,72,77,.10);
+  --oro: #F2B01E; --linea: rgba(20,10,40,.10); --velo: rgba(20,10,40,.07);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #fff; color: var(--tinta); font: 15px/1.5 var(--texto); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pagina { max-width: 1180px; margin: 0 auto; padding: 40px 16px 80px; }
+.etapa { font-size: 13px; color: var(--tinta-2); margin: 0 0 10px; font-weight: 600; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+.entrada { color: var(--tinta-2); max-width: 80ch; margin: 0 0 10px; }
+.entrada b { color: var(--tinta); }
+.estados { position: sticky; top: 0; z-index: 20; padding: 12px 0; margin: 22px 0 18px; background: color-mix(in srgb, #fff 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: grid; gap: 6px; }
+.conmutador { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--velo); max-width: 100%; overflow-x: auto; scrollbar-width: none; justify-self: start; }
+.conmutador button { border: 0; background: none; padding: 8px 14px; min-height: 40px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--tinta-2); white-space: nowrap; }
+.conmutador button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+.leyenda { margin: 0; font-size: 13.5px; color: var(--tinta-2); }
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 1060px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+.var { display: flex; flex-direction: column; gap: 14px; }
+.var-cab { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 20px; letter-spacing: -.015em; margin: 0; }
+.recomendada { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); align-self: center; }
+.var-idea { margin: 0; color: var(--tinta-2); font-size: 14px; min-height: 6.4em; }
+@media (max-width: 1060px) { .var-idea { min-height: 0; } }
+.notas { margin: 0 auto; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--tinta-2); max-width: 350px; width: 100%; }
+.notas li { position: relative; padding-left: 22px; }
+.notas li::before { content: "+"; position: absolute; left: 2px; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo-tinta); }
+
+.tel { position: relative; width: 100%; max-width: 350px; height: 740px; margin: 0 auto; border-radius: 46px; overflow: hidden; isolation: isolate; border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30,10,40,.32);
+  background: radial-gradient(90% 50% at 0% 0%, #FBD3E7 0%, transparent 70%), radial-gradient(90% 50% at 100% 100%, #D6E9FF 0%, transparent 70%), #fff; }
+.rollo { position: absolute; inset: 0; overflow-y: auto; padding: 50px 14px 40px; scrollbar-width: none; display: grid; gap: 10px; align-content: start; }
+.rollo::-webkit-scrollbar { display: none; }
+.vidrio { background: rgba(255,255,255,.74); border: 1px solid var(--linea); border-radius: 24px; }
+.cab { padding: 14px 44px 14px 14px; position: relative; }
+.cab b { display: block; font-family: var(--titulo); font-size: 22px; letter-spacing: -.02em; line-height: 1.1; }
+.cab small { color: var(--tinta-2); font-size: 12px; }
+.cab .x, .cab .q { position: absolute; right: 9px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; }
+.cab .x { top: 9px; background: var(--velo); color: var(--tinta-2); }
+.cab .q { top: 41px; border: 1.5px solid var(--magenta); color: var(--magenta); }
+.cab .total { position: absolute; right: 44px; top: 12px; font-family: var(--titulo); font-size: 34px; letter-spacing: -.03em; line-height: 1; }
+
+/* El presupuesto de 50·A, corto */
+.pres { padding: 12px 14px; display: grid; gap: 8px; }
+.pres-arriba { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pres .cifra { font-family: var(--titulo); font-weight: 800; font-size: 26px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.pres .cifra small { font: 600 13px var(--texto); color: var(--tinta-2); letter-spacing: 0; }
+.puntos { display: flex; gap: 5px; }
+.puntos i { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid var(--tinta); display: block; }
+.puntos i.oro { border-color: var(--oro); border-style: dashed; }
+.barra { height: 9px; border-radius: 5px; background: var(--velo); overflow: hidden; }
+.barra i { display: block; height: 100%; width: 78%; background: linear-gradient(90deg, #5CB0FF, #A86BE0 60%, var(--magenta)); border-radius: 5px; }
+.libres { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.libres svg { flex: none; }
+
+/* La cancha de 50·A */
+.cancha { position: relative; height: 380px; border-radius: 24px; background: rgba(255,255,255,.62); border: 1px solid var(--linea); }
+.cancha::before { content: ""; position: absolute; inset: 8px; border: 1.5px solid rgba(20,10,40,.09); border-radius: 17px; }
+.cancha::after { content: ""; position: absolute; left: 50%; top: 50%; width: 70px; height: 70px; transform: translate(-50%,-50%); border: 1.5px solid rgba(20,10,40,.08); border-radius: 50%; }
+.cancha .media { position: absolute; left: 8px; right: 8px; top: 50%; border-top: 1.5px solid rgba(20,10,40,.08); }
+.pieza { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 1px; width: 70px; }
+.pieza .camisa { position: relative; }
+.pieza .nom { font-size: 10.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 70px; padding: 0 6px; border-radius: 99px; background: rgba(255,255,255,.9); }
+.pieza .sub { font-size: 10px; color: var(--tinta-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+.pieza .pts { font-size: 10.5px; font-weight: 800; padding: 0 7px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); }
+.pieza .gafete { position: absolute; top: -4px; right: -6px; width: 15px; height: 15px; border-radius: 50%; background: var(--magenta); color: #fff; font: 800 8px/15px var(--texto); text-align: center; }
+.banca { display: flex; justify-content: space-around; padding: 10px 6px 8px; }
+.banca .pieza { position: relative; transform: none; }
+
+/* A · el sello */
+.sello { position: absolute; left: 50%; top: 13px; transform: translateX(-50%) rotate(-8deg); font: 800 9px/1 var(--texto); letter-spacing: .06em; text-transform: uppercase; padding: 3px 6px; border-radius: 5px; background: var(--tinta); color: #fff; white-space: nowrap; }
+.sello.descansa { background: #fff; color: var(--tinta-2); border: 1.5px solid var(--tinta-3); }
+.pieza.fuera .camisa svg, .pieza.descansa .camisa svg { filter: grayscale(1); opacity: .55; }
+.pieza.fuera .nom { color: var(--tinta-3); }
+
+/* B · el riel de rondas */
+.riel { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-top: 10px; }
+.riel span { display: grid; justify-items: center; gap: 3px; font-size: 9.5px; font-weight: 700; color: var(--tinta-3); }
+.riel span i { width: 100%; height: 5px; border-radius: 3px; background: var(--velo); display: block; }
+.riel span.ya i { background: var(--tinta); }
+.riel span.ya { color: var(--tinta-2); }
+.riel span.esta i { background: var(--magenta); }
+.riel span.esta { color: var(--magenta); }
+.aviso-b { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border-radius: 18px; background: var(--magenta); color: #fff; }
+.aviso-b b { font-family: var(--titulo); font-size: 17px; letter-spacing: -.01em; }
+.aviso-b small { font-size: 12px; font-weight: 600; opacity: .9; font-variant-numeric: tabular-nums; }
+.pieza.ghost .camisa svg { opacity: .3; }
+.pieza.ghost .camisa::after { content: ""; position: absolute; inset: -4px -2px; border: 1.5px dashed var(--rojo); border-radius: 12px; }
+.pieza.ghost .nom { text-decoration: line-through; color: var(--tinta-3); }
+.pieza.zz .camisa svg { opacity: .35; }
+.cruz { position: absolute; top: -5px; left: -7px; width: 15px; height: 15px; border-radius: 50%; background: var(--rojo); color: #fff; font: 800 9px/15px var(--texto); text-align: center; }
+.zzz { position: absolute; top: -6px; left: -8px; font-size: 11px; }
+
+/* C · la tarjeta de ronda */
+.ronda { padding: 14px; display: grid; gap: 10px; }
+.ronda-arriba { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.ronda-arriba b { font-family: var(--titulo); font-size: 18px; letter-spacing: -.015em; }
+.reloj { display: flex; gap: 5px; }
+.reloj span { display: grid; justify-items: center; min-width: 38px; padding: 5px 0 4px; border-radius: 12px; background: var(--tinta); color: #fff; }
+.reloj span b { font: 800 16px/1 var(--titulo); font-variant-numeric: tabular-nums; }
+.reloj span small { font-size: 9px; font-weight: 700; opacity: .7; text-transform: uppercase; letter-spacing: .05em; }
+.caidos { display: flex; align-items: center; gap: 10px; }
+.caidos .caras { display: flex; }
+.caidos .caras span { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--linea); margin-left: -8px; }
+.caidos .caras span:first-child { margin-left: 0; }
+.caidos p { margin: 0; flex: 1; font-size: 12.5px; color: var(--tinta-2); line-height: 1.3; }
+.caidos p b { color: var(--tinta); }
+.boton { border: 0; border-radius: 14px; padding: 10px 14px; background: var(--tinta); color: #fff; font-weight: 700; font-size: 13px; white-space: nowrap; }
+.datos-c { display: flex; gap: 6px; flex-wrap: wrap; }
+.datos-c span { font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 99px; background: var(--velo); color: var(--tinta-2); }
+.datos-c span.lima { background: var(--lima); color: var(--lima-tinta); }
+.pieza.tenue { opacity: .3; }
+.pieza.tenue .nom { background: none; }
+
+/* El mercado */
+.merc { padding: 12px; display: grid; gap: 8px; }
+.merc h4 { margin: 0; font-family: var(--titulo); font-size: 18px; letter-spacing: -.015em; display: flex; justify-content: space-between; align-items: baseline; }
+.merc h4 small { font: 600 12px var(--texto); color: var(--tinta-2); }
+.chips { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.chips span { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 6px 9px; border-radius: 99px; background: var(--velo); font-size: 11.5px; font-weight: 700; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.chips span.si { background: var(--tinta); color: #fff; }
+.chips span.lleno { background: var(--rojo-velo); color: var(--rojo-tinta); }
+.chips span.muerto { text-decoration: line-through; opacity: .5; }
+.chips span em { font-style: normal; font-weight: 800; opacity: .75; }
+.fila { display: grid; grid-template-columns: 30px 1fr auto auto; gap: 10px; align-items: center; padding: 7px 0; border-top: 1px solid var(--linea); font-size: 13px; }
+.fila:first-of-type { border-top: 0; }
+.fila b { display: block; font-size: 13px; }
+.fila small { color: var(--tinta-2); font-size: 11px; }
+.fila .precio { font-weight: 800; font-variant-numeric: tabular-nums; }
+.fila .pts2 { font-size: 11px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.fila.no { opacity: .4; }
+.fila .motivo { grid-column: 2 / -1; font-size: 11px; color: var(--rojo-tinta); font-weight: 700; margin-top: -4px; }
+.tope { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-radius: 14px; background: var(--lima); color: var(--lima-tinta); font-size: 12.5px; font-weight: 800; }
+.separa { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-3); padding-top: 6px; }
+
+.seccion { margin-top: 64px; padding-top: 26px; border-top: 1px solid var(--linea); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.025em; margin: 0 0 8px; }
+.seccion p, .seccion li { color: var(--tinta-2); max-width: 82ch; }
+.seccion b { color: var(--tinta); }
+.seccion ul { padding-left: 18px; display: grid; gap: 6px; }
+table.cmp { border-collapse: collapse; width: 100%; max-width: 900px; font-size: 14px; margin-top: 8px; }
+table.cmp th, table.cmp td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+table.cmp th { font-size: 12.5px; color: var(--tinta-2); font-weight: 700; }
+@media (max-width: 640px) { table.cmp { font-size: 12.5px; } table.cmp th, table.cmp td { padding: 7px 5px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="pagina">
+  <p class="etapa">Etapa 6 · 64 · Fantasy de la Champions · 14 de diciembre de 2026</p>
+  <h1>Champions con eliminatorias: eliminados, cambios libres y el tope que crece</h1>
+  <p class="entrada">Lo que validaste en el paso 1 pide tres cosas nuevas en la pantalla de Fantasy: <b>ver quién ya quedó fuera</b> (o descansa en el Playoff), <b>saber que hay cambios libres</b> hasta que empiece la ronda, y <b>el tope por equipo</b> que sube de 3 a 4, 5 y 8. Cada variante resuelve las tres con una idea distinta. Mueve el conmutador para ver los tres momentos de una ronda: los Cuartos antes de empezar, en juego y el mercado.</p>
+
+  <div class="estados">
+    <div class="conmutador" role="group" aria-label="Momento" id="momentos"></div>
+    <p class="leyenda" id="leyenda"></p>
+  </div>
+
+  <section class="tres" aria-label="Las tres variantes">
+    <article class="var">
+      <div class="var-cab"><span class="var-letra">A</span><h2 class="var-nombre">El sello</h2><span class="recomendada">Recomendada</span></div>
+      <p class="var-idea">Todo vive donde ya está. El eliminado lleva un sello «Fuera» sobre su camiseta en gris; el que descansa, «Descansa». Los cambios libres reemplazan a los cuatro puntos de cambios con una píldora lima. En el mercado, cada equipo dice cuántos llevas de su tope y los eliminados no aparecen.</p>
+      <div class="tel"><div class="rollo" id="telA"></div></div>
+      <ul class="notas">
+        <li>No agrega tarjetas: la pantalla se ve igual que en LaLiga.</li>
+        <li>El sello se lee sin explicación y dice la causa del 0.</li>
+        <li class="menos">Cuándo cierran los cambios libres solo se ve en la píldora.</li>
+      </ul>
+    </article>
+    <article class="var">
+      <div class="var-cab"><span class="var-letra">B</span><h2 class="var-nombre">El riel de rondas</h2></div>
+      <p class="var-idea">La cabeza enseña el camino completo (J7 · J8 · Playoff · 8vos · 4tos · Semis · Final) y la ronda en curso en magenta. Al empezar una ronda, una franja magenta avisa los cambios libres con su cierre. El eliminado queda fantasma, con contorno rojo y una ✕; el que descansa, con «z».</p>
+      <div class="tel"><div class="rollo" id="telB"></div></div>
+      <ul class="notas">
+        <li>Ubica en el torneo: cuánto falta para la final.</li>
+        <li>El aviso de cambios libres es imposible de pasar por alto.</li>
+        <li class="menos">La franja empuja la cancha hacia abajo justo cuando más se usa.</li>
+      </ul>
+    </article>
+    <article class="var">
+      <div class="var-cab"><span class="var-letra">C</span><h2 class="var-nombre">La tarjeta de ronda</h2></div>
+      <p class="var-idea">Una tarjeta propia mientras hay cambios libres: la cuenta regresiva grande, las caras de tus eliminados y un botón que te lleva directo a cambiar al primero. En la cancha el eliminado solo se apaga. El tope de la ronda va como dato en la tarjeta y en el mercado.</p>
+      <div class="tel"><div class="rollo" id="telC"></div></div>
+      <ul class="notas">
+        <li>Lleva de la mano: «tienes 4 fuera, cámbialos».</li>
+        <li>La cuenta regresiva empuja a volver antes del cierre.</li>
+        <li class="menos">Una tarjeta más que entra y sale con cada ronda.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="seccion">
+    <h2>Lo que no cambia entre variantes</h2>
+    <ul>
+      <li><b>Eliminado</b>: su equipo ya no juega ninguna ronda que quede. <b>Descansa</b>: solo en el Playoff, para los ocho primeros de la fase de liga, que vuelven en Octavos. Los dos suman 0 y dejan entrar a la banca (D5).</li>
+      <li><b>Cambios libres</b>: desde que se conocen los cruces de la ronda hasta el primer partido de la ronda (D3). Mientras duran, no se cuentan cambios ni aparecen los dorados de Coin.</li>
+      <li><b>El tope</b>: 3 hasta Octavos, 4 en Cuartos, 5 en Semifinales y 8 en la Final (D4). La base lo valida al guardar; la pantalla solo lo adelanta.</li>
+      <li>Nada de esto toca la Live Activity: un eliminado no juega, así que nunca está «jugando» ni «por jugar».</li>
+    </ul>
+    <h2 style="margin-top:30px">Cómo se compara</h2>
+    <table class="cmp">
+      <tr><th></th><th>A · Sello</th><th>B · Riel</th><th>C · Tarjeta</th></tr>
+      <tr><td>Piezas nuevas en pantalla</td><td>Ninguna (sello y píldora)</td><td>Riel en la cabeza y franja</td><td>Tarjeta de ronda</td></tr>
+      <tr><td>Se ve el cierre de los cambios</td><td>En la píldora, corto</td><td>Sí, en la franja</td><td>Sí, en grande</td></tr>
+      <tr><td>Dónde queda la cancha</td><td>Donde siempre</td><td>Más abajo con la franja</td><td>Más abajo con la tarjeta</td></tr>
+      <tr><td>Sirve igual en LaLiga y Premier</td><td>Sí (el sello no sale)</td><td>El riel solo tiene sentido en copas</td><td>Solo en copas</td></tr>
+    </table>
+    <h2 style="margin-top:30px">Cómo se construye</h2>
+    <ul>
+      <li>La base (paso 3) dice por jugador <b>eliminado</b> o <b>descansa</b>, si la ronda tiene <b>cambios libres</b> y hasta cuándo, y el <b>tope</b> de la ronda: tres campos más en lo que ya leen la plantilla y el mercado.</li>
+      <li>La app cambia la pieza de la cancha, la tarjeta del presupuesto (o la cabeza en B, o una tarjeta nueva en C) y el filtro de equipos del mercado. Sin compilación: viaja por actualización.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+{
+  const camisa = (c1, c2, t = 34) => `<svg width="${t}" height="${t}" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 5l-9 5 3 8 4-2v19h18V16l4 2 3-8-9-5c-1 3-4 5-7 5s-6-2-7-5z" fill="${c1}" stroke="${c2}" stroke-width="2" stroke-linejoin="round"/><path d="M13 5c1 3 4 5 7 5s6-2 7-5" fill="none" stroke="${c2}" stroke-width="2"/></svg>`;
+  const EQ = { RMA: ["#FFFFFF", "#2B2B8C"], ARS: ["#E30613", "#FFFFFF"], INT: ["#1A3A8F", "#0C0B12"], BAY: ["#DC052D", "#FFFFFF"], PSG: ["#0B2A5B", "#DA291C"], MCI: ["#6CABDD", "#FFFFFF"], BAR: ["#A50044", "#004D98"], LIV: ["#C8102E", "#F6EB61"] };
+  // Tu plantilla antes de Cuartos: Arsenal, Inter y PSG ya quedaron fuera en Octavos.
+  const ONCE = [
+    { n: "Raya", eq: "ARS", x: 50, y: 88, e: "fuera" },
+    { n: "Hakimi", eq: "PSG", x: 15, y: 68, e: "fuera" }, { n: "Saliba", eq: "ARS", x: 38, y: 70 , e: "fuera"}, { n: "Rüdiger", eq: "RMA", x: 62, y: 70 }, { n: "Kimmich", eq: "BAY", x: 85, y: 68 },
+    { n: "Barella", eq: "INT", x: 17, y: 42, e: "fuera" }, { n: "Bellingham", eq: "RMA", x: 39, y: 45, c: 1 }, { n: "Pedri", eq: "BAR", x: 61, y: 45 }, { n: "Musiala", eq: "BAY", x: 83, y: 42 },
+    { n: "Mbappé", eq: "RMA", x: 33, y: 16 }, { n: "Haaland", eq: "MCI", x: 67, y: 16 },
+  ];
+  const BANCA = [{ n: "Courtois", eq: "RMA" }, { n: "Gvardiol", eq: "MCI" }, { n: "Szoboszlai", eq: "LIV" }];
+  const VIVO = { Rüdiger: 2, Kimmich: 6, Bellingham: 14, Pedri: 3, Musiala: 9, Mbappé: 7, Haaland: 2, Courtois: 3 };
+
+  const MOMENTOS = {
+    antes: { rot: "Cuartos · antes", ley: "Se conocen los cruces de Cuartos. Cuatro de tus once quedaron fuera en Octavos y hay cambios libres hasta el primer partido (martes 6 de abril, 13:45)." },
+    vivo: { rot: "Cuartos · en juego", ley: "No cambiaste a nadie. Juega la ida: los eliminados suman 0 y Courtois entró por Raya desde la banca." },
+    mercado: { rot: "Mercado", ley: "Buscas defensa. El tope en Cuartos es 4 por equipo: ya tienes 4 del Real Madrid, así que sus jugadores no se pueden elegir." },
+  };
+  let actual = "antes";
+
+  const cab = (titulo, sub, extra = "", total = "") => `<div class="vidrio cab"><b>${titulo}</b><small>${sub}</small>${total ? `<span class="total">${total}</span>` : ""}<span class="x">✕</span><span class="q">?</span>${extra}</div>`;
+  const reloj = `<svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 3v3l2 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+  const pres = (derecha) => `<div class="vidrio pres"><div class="pres-arriba"><span class="cifra">6.5 <small>de 171</small></span>${derecha}</div><div class="barra"><i></i></div></div>`;
+  const puntos = `<span class="puntos"><i></i><i></i><i class="oro"></i><i class="oro"></i></span>`;
+
+  // estilo: cómo se marca al eliminado en cada variante
+  const pieza = (j, estilo, conPuntos, banca = false) => {
+    const fuera = j.e === "fuera";
+    const entro = conPuntos && j.n === "Courtois";
+    let cls = "", marca = "";
+    if (fuera && estilo === "A") { cls = "fuera"; marca = `<span class="sello">Fuera</span>`; }
+    if (fuera && estilo === "B") { cls = "ghost"; marca = `<span class="cruz">✕</span>`; }
+    if (fuera && estilo === "C") { cls = "tenue"; }
+    const pts = conPuntos ? (fuera ? `<span class="pts" style="background:var(--velo);color:var(--tinta-3)">0</span>` : VIVO[j.n] != null && (!banca || entro) ? `<span class="pts">${VIVO[j.n]}</span>` : "") : "";
+    const sub = !conPuntos && !fuera ? `<span class="sub">${{ RMA: "mar 13:45", BAY: "mar 13:45", BAR: "mié 13:45", MCI: "mié 13:45", LIV: "mar 13:45" }[j.eq] ?? ""}</span>` : "";
+    const estilo2 = banca ? "" : `style="left:${j.x}%;top:${j.y}%"`;
+    return `<div class="pieza ${cls}" ${estilo2}><span class="camisa">${camisa(...EQ[j.eq])}${marca}${j.c ? `<span class="gafete">C</span>` : ""}</span><span class="nom">${j.n}</span>${pts || sub}</div>`;
+  };
+  const cancha = (estilo, conPuntos) => `<div class="cancha"><div class="media"></div>${ONCE.map((j) => pieza(j, estilo, conPuntos)).join("")}</div>
+    <div class="vidrio banca">${BANCA.map((j) => pieza(j, estilo, conPuntos, true)).join("")}</div>`;
+
+  const fila = (n, eq, pos, precio, pts, no, motivo) => `<div class="fila${no ? " no" : ""}"><span>${camisa(...EQ[eq], 28)}</span><span><b>${n}</b><small>${pos} · ${eq}</small></span><span class="pts2">${pts} pts</span><span class="precio">${precio}</span>${motivo ? `<span class="motivo">${motivo}</span>` : ""}</div>`;
+  const chipsA = `<div class="chips"><span class="si">Todos</span><span class="lleno">RMA <em>4/4</em></span><span>BAY <em>2/4</em></span><span>BAR <em>1/4</em></span><span>MCI <em>2/4</em></span><span>LIV <em>1/4</em></span></div>`;
+
+  const mercado = (v) => {
+    if (v === "A") return `<div class="vidrio merc"><h4>Defensas <small>hasta 14.5</small></h4>${chipsA}
+      ${fila("Kimmich", "BAY", "DEF", "13.5", 61)}${fila("Upamecano", "BAY", "DEF", "11.0", 44)}${fila("Van Dijk", "LIV", "DEF", "12.5", 52)}${fila("Gvardiol", "MCI", "DEF", "11.5", 47)}${fila("Koundé", "BAR", "DEF", "10.5", 40)}${fila("Carvajal", "RMA", "DEF", "12.0", 49, true)}</div>`;
+    if (v === "B") return `<div class="vidrio merc"><h4>Defensas <small>hasta 14.5</small></h4>
+      <div class="chips"><span class="si">Todos</span><span>RMA</span><span>BAY</span><span>BAR</span><span>MCI</span><span>LIV</span><span class="muerto">ARS</span><span class="muerto">INT</span><span class="muerto">PSG</span></div>
+      ${fila("Kimmich", "BAY", "DEF", "13.5", 61)}${fila("Van Dijk", "LIV", "DEF", "12.5", 52)}${fila("Gvardiol", "MCI", "DEF", "11.5", 47)}${fila("Carvajal", "RMA", "DEF", "12.0", 49, true, "Ya tienes 4 del Real Madrid")}
+      <div class="separa">Eliminados</div>${fila("Saliba", "ARS", "DEF", "14.0", 66, true)}${fila("Bastoni", "INT", "DEF", "12.5", 55, true)}</div>`;
+    return `<div class="tope"><span>Tope 4 por equipo</span><span>RMA 4 · BAY 2 · MCI 2</span></div>
+      <div class="vidrio merc"><h4>Defensas <small>hasta 14.5</small></h4><div class="chips"><span class="si">Todos</span><span>RMA</span><span>BAY</span><span>BAR</span><span>MCI</span><span>LIV</span></div>
+      ${fila("Kimmich", "BAY", "DEF", "13.5", 61)}${fila("Van Dijk", "LIV", "DEF", "12.5", 52)}${fila("Gvardiol", "MCI", "DEF", "11.5", 47)}${fila("Koundé", "BAR", "DEF", "10.5", 40)}${fila("Carvajal", "RMA", "DEF", "12.0", 49, true, "Tope del Real Madrid")}</div>`;
+  };
+
+  const rielB = (en) => `<div class="riel">${["J7", "J8", "Playoff", "8vos", "4tos", "Semis", "Final"].map((r, i) => `<span class="${i < 4 ? "ya" : i === 4 ? "esta" : ""}"><i></i>${r}</span>`).join("")}</div>`;
+
+  const pinta = () => {
+    const m = MOMENTOS[actual];
+    document.getElementById("leyenda").textContent = m.ley;
+    const enJuego = actual === "vivo";
+    // A
+    let a;
+    if (actual === "mercado") a = cab("Cuartos de final", "Cambios libres · tope 4") + mercado("A");
+    else a = (enJuego ? cab("Cuartos de final", "6 jugando · 1 por jugar", "", "46") : cab("Mi plantilla", "Cuartos de final · cierra con cada partido"))
+      + pres(enJuego ? puntos : `<span class="libres">${reloj}Libres · mar 13:45</span>`) + cancha("A", enJuego);
+    document.getElementById("telA").innerHTML = a;
+    // B
+    let b;
+    const cabB = (sub, total) => `<div class="vidrio cab"><b>${enJuego ? "Cuartos de final" : "Mi plantilla"}</b><small>${sub}</small>${total ? `<span class="total">${total}</span>` : ""}<span class="x">✕</span><span class="q">?</span>${rielB()}</div>`;
+    if (actual === "mercado") b = cabB("Cuartos de final") + mercado("B");
+    else b = (enJuego ? cabB("6 jugando · 1 por jugar", "46") : cabB("Cuartos de final") + `<div class="aviso-b"><b>Cambios libres</b><small>cierran en 1 d 04 h</small></div>`)
+      + pres(enJuego ? puntos : `<span class="puntos"><i style="border-style:dashed;border-color:var(--magenta)"></i><i style="border-style:dashed;border-color:var(--magenta)"></i></span>`) + cancha("B", enJuego);
+    document.getElementById("telB").innerHTML = b;
+    // C
+    let c;
+    const caras = ONCE.filter((j) => j.e === "fuera").map((j) => `<span>${camisa(...EQ[j.eq], 22)}</span>`).join("");
+    const tarjeta = `<div class="vidrio ronda"><div class="ronda-arriba"><b>Cambios libres</b><div class="reloj"><span><b>1</b><small>d</small></span><span><b>04</b><small>h</small></span><span><b>12</b><small>m</small></span></div></div>
+      <div class="caidos"><div class="caras">${caras}</div><p><b>4 fuera</b> en Octavos</p><button class="boton" type="button">Cambiar</button></div>
+      <div class="datos-c"><span class="lima">Sin límite</span><span>Tope 4 por equipo</span></div></div>`;
+    if (actual === "mercado") c = cab("Cuartos de final", "Cambios libres") + mercado("C");
+    else c = (enJuego ? cab("Cuartos de final", "6 jugando · 1 por jugar", "", "46") + pres(puntos) : cab("Mi plantilla", "Cuartos de final · cierra con cada partido") + tarjeta + pres(""))
+      + cancha("C", enJuego);
+    document.getElementById("telC").innerHTML = c;
+  };
+
+  const sw = document.getElementById("momentos");
+  sw.innerHTML = Object.entries(MOMENTOS).map(([k, m]) => `<button type="button" data-k="${k}" aria-pressed="${k === actual}">${m.rot}</button>`).join("");
+  sw.addEventListener("click", (ev) => {
+    const b = ev.target.closest("button"); if (!b) return;
+    actual = b.dataset.k;
+    sw.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.k === actual)));
+    pinta();
+  });
+  pinta();
+}
+</script>
+</body>
+</html>
