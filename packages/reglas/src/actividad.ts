@@ -244,6 +244,21 @@ export function huella(props: Props, conMinuto = false): string {
 
 export type Enviado = { huella: string; desde: number | null } | null;
 
+/**
+ * Afina el arranque del reloj con cada lectura. Una lectura («38'» consultado en t) solo dice que
+ * el reloj arrancó entre t−39 y t−38 minutos: `relojDe` da el centro de esa ventana (±30 s). En vez
+ * de saltar al centro en cada envío (el reloj brincaría hasta 30 s para atrás o adelante), se
+ * conserva el arranque anterior y solo se recorre lo justo para caber en la ventana nueva. Cuando
+ * el proveedor cambia de minuto entre dos pasadas (cada 30 s), la ventana pisa el borde y el reloj
+ * queda a menos de 30 s del real, sin brincos. Un medio tiempo o un desfase grande lo lleva al
+ * borde más cercano. Pedido por Braulio el 14 de diciembre de 2026: «que esté lo más actualizado a
+ * lo real posible».
+ */
+export function afinarDesde(previo: number | null, lectura: number | null): number | null {
+  if (lectura == null || previo == null) return lectura;
+  return Math.min(Math.max(previo, lectura - 30_000), lectura + 30_000);
+}
+
 /** El reloj del teléfono puede ir hasta un minuto desfasado antes de corregirlo. */
 export const DESFASE_MAX_MS = 60_000;
 

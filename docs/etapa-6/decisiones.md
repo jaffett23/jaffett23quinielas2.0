@@ -415,6 +415,14 @@ Cómo quedó hecho (14 dic):
   los puntos volteados) para que las franjas casen. Con patrón, la abreviatura lleva una franja
   del primario detrás. Evaluado con el `ExpoWidgets.bundle` de la 2.1.0 (los cinco patrones);
   sin ver aún en el teléfono.
+- **Envío de cada minuto también en iOS, decidido por Braulio el 14 dic, 14:20 CDMX** («me gusta
+  el envío de cada minuto, sobre todo para actualizar el reloj y que esté lo más actualizado a lo
+  real posible»). `SOLO_ANDROID_CON_MINUTO` se queda en `false`. Cada envío ya no recentra el
+  reloj, porque eso lo hacía brincar hasta 30 s: `afinarDesde` (reglas) conserva el arranque y
+  solo lo recorre lo justo para caber en la ventana de la lectura nueva. Así queda a 30 s o menos
+  del minuto del proveedor y sin brincos. El retraso del propio proveedor no se puede medir desde
+  aquí (sin verificar). Confirmado antes en su iPhone (captura Juventus–Monza, 14:13 CDMX): la
+  tarjeta nueva, una por persona.
 - **Tarjeta chica de Fantasy** (pedida en la misma captura): centrada, «Fantasy · J16», el total
   grande con «pts» y cuántos juegan.
 - **Probado:** 255 + 79 + 14 pruebas; las tres tarjetas se evaluaron con el `ExpoWidgets.bundle`
@@ -979,7 +987,8 @@ sección «La Champions» de `packages/reglas/src/fantasy.ts`, con sus pruebas:
   lo que ya estuviera marcado (hoy nada). Ensayo de 11 pruebas en Postgres local: 11/11 con la 069 y
   5 fallas sin ella (`/mnt/project-files/ensayos/069-vuelta-no-va-aparte-ensayo.sql`). Lectura mía: un
   partido de eliminatoria aplazado de verdad se queda en su ronda, que sigue en curso hasta que se
-  juegue. Sin aplicar: la corre Braulio. (Los números 067, 068 y 070 son de otros hilos.)
+  juegue. **Aplicada por Braulio el 14 de diciembre de 2026** y verificada (ninguna eliminatoria aparte,
+  anon no la ejecuta, sin restos del ensayo). (Los números 067, 068, 070 y 071 son de otros hilos.)
 - **Paso 4 · la app (14 de diciembre de 2026, variante A · El sello).** Sin pantalla nueva: piezas
   dentro de la de Fantasy.
   - Sello «Fuera» / «Descansa» sobre la prenda en gris (`fantasy/Cancha.tsx`); el eliminado no suma ni

@@ -18,7 +18,7 @@
  */
 import { createPrivateKey, sign } from "node:crypto";
 import { connect, type ClientHttp2Session } from "node:http2";
-import { avisoArranque, debeMandar, elegirTurno, huella, prioridad, propsDe, propsFantasy, type Enviado, type FantasyActividad, type PartidoActividad, type Props, type Tipo, type Turno } from "@jaffett23/reglas";
+import { afinarDesde, avisoArranque, debeMandar, elegirTurno, huella, prioridad, propsDe, propsFantasy, type Enviado, type FantasyActividad, type PartidoActividad, type Props, type Tipo, type Turno } from "@jaffett23/reglas";
 import { rpc, type Base } from "./base.ts";
 
 export const BUNDLE = "com.jaffett23.app";
@@ -52,8 +52,9 @@ export function planear(c: Candidato, ahora: number): Envio[] {
   // En iOS el reloj corre con segundos en el teléfono y se detiene en 45:00 o 90:00; el añadido
   // llega aparte («+4»). Braulio, 14 de diciembre de 2026 (artefacto 60), sobre lo del 8 de
   // diciembre (minuto quieto también en iOS, porque el reloj se pasaba de 90 y se cortaba).
-  // Mientras la tarjeta nueva no llegue a la 2.1.0 de TestFlight (OTA production pendiente de
-  // Braulio), iOS sigue recibiendo cada minuto: la vieja enseña el minuto quieto. Luego, solo Android.
+  // iOS también recibe cada minuto, por decisión de Braulio (14 dic 2026, 14:20 CDMX: «me gusta el
+  // envío de cada minuto… que esté lo más actualizado a lo real posible»): cada envío corrige el
+  // arranque del reloj con afinarDesde. Con `true`, iOS solo recibiría cambios de lo visible.
   const conMinuto = c.plataforma === "android" || SOLO_ANDROID_CON_MINUTO === false;
   const nota = (props: Props, terminar: string | null, inicio = false): Anotacion => ({
     instalacion: c.instalacion, partido_id: props.partido_id, tipo: props.tipo, huella: huella(props, conMinuto), reloj_desde: props.reloj.desde, terminar,
@@ -101,6 +102,8 @@ export function planear(c: Candidato, ahora: number): Envio[] {
       }
     } else if (v) {
       const previo = enviadoDe(actual);
+      // El arranque del reloj se afina con cada lectura, sin brincos (afinarDesde, en reglas).
+      if (v.props.reloj.desde != null) v.props = { ...v.props, reloj: { ...v.props.reloj, desde: afinarDesde(previo?.desde ?? null, v.props.reloj.desde) } } as Props;
       if (debeMandar(previo, v.props, conMinuto)) envios.push({ candidato: c, evento: "update", props: v.props, prioridad: prioridad(previo, v.props), terminar: null, anotar: nota(v.props, null) });
       return envios;
     }

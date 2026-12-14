@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { avisoArranque, debeMandar, elegirTurno, huella, prioridad, propsDe, propsFantasy, puntosVivos, relojDe, type FantasyActividad, type PartidoActividad } from "./actividad.ts";
+import { afinarDesde, avisoArranque, debeMandar, elegirTurno, huella, prioridad, propsDe, propsFantasy, puntosVivos, relojDe, type FantasyActividad, type PartidoActividad } from "./actividad.ts";
 
 const eq = (abrev: string) => ({ abrev, c1: "#000000", c2: "#FFFFFF", patron: null });
 const p = (o: Partial<PartidoActividad> & { partido_id: number }): PartidoActividad => ({
@@ -145,4 +145,28 @@ test("la tarjeta de Fantasy: retos solo al cerrar; su prioridad sigue al total",
   assert.equal(prioridad(previo, { ...vivo, jugando: 2 }), 5);
   assert.equal(prioridad(previo, { ...vivo, puntos: 40 }), 10);
   assert.deepEqual(avisoArranque(vivo, "es"), { titulo: "Fantasy · J9", cuerpo: "28 pts · 3 jugando" });
+});
+
+test("afinarDesde: conserva el arranque si cabe, se recorre lo justo si no, y nunca brinca al centro", () => {
+  const r = (minuto: string, t: number) => relojDe({ deporte: "futbol", estatus: "en_curso", minuto }, t).desde;
+  assert.equal(afinarDesde(null, r("10'", AHORA)), r("10'", AHORA));
+  assert.equal(afinarDesde(5, null), null);
+  // Arranque real: AHORA − 10:50. Lecturas cada 30 s, como la ingesta.
+  const real = AHORA - 650_000;
+  const lectura = (t: number) => `${Math.floor((t - real) / 60_000)}'`;
+  let d = afinarDesde(null, r(lectura(AHORA), AHORA))!;
+  for (let k = 1; k <= 20; k++) {
+    const t = AHORA + k * 30_000;
+    const nuevo = afinarDesde(d, r(lectura(t), t))!;
+    // Nunca se aleja del real más de 30 s y, mientras cabe, no se mueve (sin brincos).
+    assert.ok(Math.abs(nuevo - real) <= 30_000, `paso ${k}`);
+    assert.ok(Math.abs(nuevo - d) <= 30_000, `paso ${k}`);
+    d = nuevo;
+  }
+  assert.equal(d, AHORA - 630_000);
+  // Una lectura que contradice el arranque lo lleva al borde más cercano: aquí, el segundo tiempo.
+  const t2 = AHORA + 40 * 60_000;
+  assert.equal(afinarDesde(d, r("46'", t2)), r("46'", t2)! - 30_000);
+  // Y uno que se adelantó de más se regresa al borde de arriba.
+  assert.equal(afinarDesde(AHORA, r("10'", AHORA)), r("10'", AHORA)! + 30_000);
 });
