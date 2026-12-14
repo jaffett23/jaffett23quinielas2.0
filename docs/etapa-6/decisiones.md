@@ -1369,5 +1369,13 @@ Visto bueno de Braulio a las 12:44 de CDMX («Sí, empieza el paso 3»). Todo en
   la hoja del salón y la vitrina. Sin errores en la consola. **Sin probar:** el sello en la tabla
   de un grupo (mismo componente que la tabla de la liga) y la ceremonia en el teléfono.
 
-Pendiente: coronar el Apertura (por el panel o la ingesta, a decidir por Braulio), conectar
-`coronar_pendientes` en la ingesta, el botón «Coronar» del panel y el aviso de coronación.
+OTA preview 0a68658f (main cd67712).
+
+**Apertura 2026 CORONADO el 14 de diciembre de 2026 a las 19:49 UTC (13:49 CDMX)**, por pedido de
+Braulio («ya corona ahora»), con `coronar_quiniela(6, 'panel')`: México (10 personas que compiten)
+1.º Benhamin26 (campeón, 123), 2.º brauliorobles23 (110), 3.º Pronos23 (92); grupo «Liga Mx»
+(5) Benhamin26 campeón. Benhamin26 recibió anillo y trofeo. Ese mismo día, OTA **production
+2.1.0** 3a80eecd (main 10b71bb), también a su pedido. La 2.0.0 de las tiendas no trae la ceremonia.
+
+Pendiente: conectar `coronar_pendientes` en la ingesta, el botón «Coronar» del panel y el aviso
+de coronación.
