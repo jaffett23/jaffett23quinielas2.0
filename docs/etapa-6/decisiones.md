@@ -1000,8 +1000,9 @@ sección «La Champions» de `packages/reglas/src/fantasy.ts`, con sus pruebas:
   - Ida y vuelta: cada jugador tiene dos partidos; el estado nuevo `espera` (jugó la ida, falta la
     vuelta), la portería en cero se pide en los dos y la ficha suma el recibo de ambos.
   - `fantasy-carga.ts`: los precios de la Champions usan el equipo de la edición (`equiposVistos`).
-    Ensayo en seco: 965 jugadores con precio; **sin cargar** hasta que Braulio lo diga (cargarlos
-    enciende la Champions en Inicio para la J7, 19–20 ene).
+    **Cargados el 14 de diciembre de 2026 (14:15 CDMX), a pedido de Braulio:** 965 jugadores de 36
+    equipos de la edición, ninguno sin equipo, de 5 a 23. La Champions sale en Inicio con la J7
+    (19–20 ene), tope 3 y «Más de 25».
   - Probado a 390 px con datos simulados (Cuartos, RMA 4/4, ARS/INT/PSG fuera): píldora, sellos,
     espera y mercado bien. Pruebas: reglas 271, ingesta 80.
 
@@ -1283,6 +1284,17 @@ servidor (10,000 vueltas, `liga_datos` tipo `simulacion`, una migración nueva, 
 Sin compilación, sin Chispas y sin tabla. **Espera que Braulio valide D1–D10** antes del paso 2
 (artefacto `62-simulador.html`).
 
+**D1–D10 VALIDADAS por Braulio el 14 de diciembre de 2026 (14:18 de CDMX):** D1 solo NFL ahora · D2 desempates
+oficiales · D3 relleno tu quiniela → proveedor → «Fuerza 23» · D4 tu quiniela rellena el simulador · D5 el empate
+con pulsación larga · D6 el escenario en el teléfono y se comparte por enlace · D7 sin «clasificado» ni
+«eliminado» · D8 pestaña «Liga» de la NFL siempre y tarjeta en Inicio de la semana 16 al Super Bowl · D9 sin
+«Llevar a mi quiniela» en la primera versión · D10 sin reto ni quiniela de llave por ahora.
+
+**Pedido nuevo con D8:** un apartado en la página web (`jaffett23.com`) para que quien no tiene la app haga sus
+simulaciones y las comparta. Entra al artefacto del paso 2 con sus propias tres variantes. Sin cuenta: el
+escenario vive en la dirección del enlace, igual que el de la app, así que la web abre los enlaces que se
+comparten desde la app.
+
 ## 10. Campeones de temporada
 
 Pedido por Braulio el 14 de diciembre de 2026, el día después de la Final del Apertura 2026:
@@ -1445,3 +1457,26 @@ Visto bueno de Braulio a las 13:58 de CDMX («Empieza con lo siguiente»).
 - **Panel** (`/panel/partidos`): «Coronar una temporada», junto a «Anunciar una temporada», con la
   liga y el motivo. Revisado con tsc; **sin probar en el navegador** (exige sesión de admin con
   segundo factor).
+
+### La temporada anterior se queda una semana (071), 14 de diciembre de 2026
+
+Pedido de Braulio (14 dic, ~14:10 de CDMX): la Liga MX pasó sola al Clausura 2027 en cuanto se
+jugó la Final, y la pantalla de la liga dejó de enseñar los resultados y los puntos de la última
+jornada. «Deja una semana la temporada pasada».
+
+- `temporadas.vigente` no cambia (la sigue calculando la ingesta; de ella dependen Inicio, avisos,
+  Pronos, Último en pie, Fantasy y pozos). Cambia solo lo que **enseña** la pantalla de la liga.
+- `temporada_a_mostrar(liga)`: la anterior mientras (1) su último partido empezó hace menos de
+  `config.temporada_anterior_dias` días (7), (2) no le queda nada por jugar y (3) faltan más de 3
+  días para el primer partido de la vigente. Con `0` se apaga. Vale para todas las ligas.
+- `liga_abierta` usa esa temporada y devuelve `vigente`; `tabla_liga` suma la temporada de la
+  jornada pedida (antes, siempre la vigente).
+- Liga MX: la pantalla enseña el Apertura 2026 con la Final abierta hasta el **21 dic 2026 02:07
+  UTC (20 dic, 20:07 de CDMX)**; después vuelve sola al Clausura 2027 (arranca el 8 ene, 19:00 de
+  CDMX).
+- Ensayo en producción dentro de una transacción deshecha: Apertura 2026, en curso «Final», 20
+  jornadas, tabla Benhamin26 123 · brauliorobles23 110 · Pronos23 92; con `0` días, Clausura; las
+  demás ligas sin cambio. APLICADA por Claude vía `execute_sql` el 14 dic ~20:20 UTC. Sin OTA:
+  la app ya lee lo que devuelve la base.
+- No cambian (a propósito): Inicio (sigue en el Clausura para que se pueda llenar), las tablas de
+  grupos y la página pública de la liga.
