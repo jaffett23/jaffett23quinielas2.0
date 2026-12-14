@@ -967,6 +967,12 @@ sección «La Champions» de `packages/reglas/src/fantasy.ts`, con sus pruebas:
   (`/mnt/project-files/ensayos/066-fantasy-champions-ensayo.sql`); la migración se aplica dos veces
   limpia; el ensayo de la 056 sigue 26/26 y el de la 055 solo cambia donde compara los retos completos
   (ahora llevan `umbral`) y en un permiso que en local se dio de más. Reglas: 271 pruebas.
+- **Aplicada por Braulio el 14 de diciembre de 2026 (~19:50 UTC)**; ensayo en producción **53/53**.
+  Verificado en solo lectura: 8 funciones nuevas, ningún precio sin equipo, Affengruber en Elche,
+  `fantasy_plantillas.base`, sin restos del ensayo, permisos (anon no ejecuta). LaLiga, Premier y
+  Serie A siguen con la misma jornada abierta, tope 3 y umbral 25. **Paso 3 validado por Braulio a
+  las 13:52 de CDMX**, con las dos lecturas: el eliminado no se ficha y los ocho que descansan van por
+  3/1/0, diferencia y goles a favor.
 
 ## LFA · pitch a la liga (9 de diciembre de 2026)
 
@@ -1378,5 +1384,13 @@ Visto bueno de Braulio a las 12:44 de CDMX («Sí, empieza el paso 3»). Todo en
   la hoja del salón y la vitrina. Sin errores en la consola. **Sin probar:** el sello en la tabla
   de un grupo (mismo componente que la tabla de la liga) y la ceremonia en el teléfono.
 
-Pendiente: coronar el Apertura (por el panel o la ingesta, a decidir por Braulio), conectar
-`coronar_pendientes` en la ingesta, el botón «Coronar» del panel y el aviso de coronación.
+OTA preview 0a68658f (main cd67712).
+
+**Apertura 2026 CORONADO el 14 de diciembre de 2026 a las 19:49 UTC (13:49 CDMX)**, por pedido de
+Braulio («ya corona ahora»), con `coronar_quiniela(6, 'panel')`: México (10 personas que compiten)
+1.º Benhamin26 (campeón, 123), 2.º brauliorobles23 (110), 3.º Pronos23 (92); grupo «Liga Mx»
+(5) Benhamin26 campeón. Benhamin26 recibió anillo y trofeo. Ese mismo día, OTA **production
+2.1.0** 3a80eecd (main 10b71bb), también a su pedido. La 2.0.0 de las tiendas no trae la ceremonia.
+
+Pendiente: conectar `coronar_pendientes` en la ingesta, el botón «Coronar» del panel y el aviso
+de coronación.
