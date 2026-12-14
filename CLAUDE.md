@@ -265,7 +265,7 @@ packages/reglas/           las reglas puras · puntos, tablas, Último en pie, P
 packages/ingesta/          API-Sports → base · detalle, noticias, Pronos, avisos, incidencias
 packages/datos/            el cliente de Supabase y los tipos de la base
 packages/legal/            términos, privacidad y reglas · español e inglés, versionados
-supabase/migrations/       001 a 062, se aplican en orden (la 061, pendiente)
+supabase/migrations/       001 a 063, se aplican en orden (061 y 063, pendientes)
 supabase/functions/        revisar-imagen · el filtro de la imagen de grupo
 supabase/migracion-v1/     los seis pasos del relevo desde la v1 y su LEEME
 scripts/                   apple-secreto.mjs · tienda-apple.mjs
@@ -285,6 +285,7 @@ docs/proveedores/          qué se puede pedir a API-Sports y qué tiene ESPN
 | `pronos.ts` · `pronos-futbol.ts` · `pronos-nfl.ts` | qué marcador maximiza los puntos esperados |
 | `duelo.ts` | tú contra Pronos · solo las jornadas que jugaron los dos |
 | `pozo.ts` | el reparto del pozo · gemelo de la función de la base |
+| `campeones.ts` | quién corona (mínimos, Pronos en su lugar, desempate) y qué paso de la ceremonia toca · gemelo de la 063 |
 | `previa.ts` | el titular de la previa a partir de los tres porcentajes del proveedor |
 | `horas.ts` | «hora por confirmar» · tres o más partidos a la misma hora exacta |
 | `orden-cierre.ts` | el orden de las ligas en Inicio |
