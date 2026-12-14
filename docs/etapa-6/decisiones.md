@@ -1298,6 +1298,10 @@ producción 15/15** (todo se deshizo). Lo que probó con los datos reales:
 - La ceremonia arranca en el telón; para brauliorobles23: 2.º de 12, duelo 7–5 contra Pronos,
   mejor jornada la 7 (12 puntos). Inmutabilidad, saltos y permisos, bien.
 
+**Confirmado por Braulio el 14 de diciembre de 2026 (12:43 CDMX):** D5, Pronos ocupa su lugar en
+el podio **sin título**; y «jugado por completo» = la edición arrancó en su primera jornada, así
+que las ediciones de Último en pie y Fantasy que terminan en enero de 2027 **no coronan**.
+
 **Todavía no se corona nada:** la ingesta no llama `coronar_pendientes` (a propósito, hasta que la
 app tenga la ceremonia). Siguiente paso, al visto bueno: la app (telón, Tu temporada, sello,
 salón de la fama).
