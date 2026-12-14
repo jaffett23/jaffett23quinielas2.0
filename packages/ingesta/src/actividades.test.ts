@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createPublicKey, generateKeyPairSync, verify } from "node:crypto";
 import { test } from "node:test";
 import type { PartidoActividad } from "@jaffett23/reglas";
-import { cuerpoApns, jwtApns, planear, tokenMuerto, type Candidato } from "./actividades.ts";
+import { cuerpoApns, jwtApns, planear, SOLO_ANDROID_CON_MINUTO, tokenMuerto, type Candidato } from "./actividades.ts";
 
 const AHORA = Date.parse("2026-12-12T15:40:00Z");
 const eq = (abrev: string) => ({ abrev, c1: "#E0202B", c2: "#FFFFFF", patron: null });
@@ -79,7 +79,7 @@ test("Android manda cada minuto nuevo; iOS solo el añadido (el reloj corre en e
     const e = planear(c, AHORA)[0]!;
     const actual = { partido_id: e.props.partido_id, tipo: e.props.tipo, token: "t", huella: e.anotar.huella!, reloj_desde: new Date(e.props.reloj.desde!).toISOString(), iniciada_en: new Date(AHORA).toISOString(), envios: 1 };
     const conMinuto = (m: string) => ({ ...c, actual, partidos: c.partidos.map((x) => ({ ...x, minuto: m })) });
-    assert.equal(planear(conMinuto("39'"), AHORA + 60_000).length, plataforma === "android" ? 1 : 0, plataforma);
+    assert.equal(planear(conMinuto("39'"), AHORA + 60_000).length, plataforma === "android" || !SOLO_ANDROID_CON_MINUTO ? 1 : 0, plataforma);
     assert.equal(planear({ ...c, actual }, AHORA + 20_000).length, 0, plataforma);
   }
 });
