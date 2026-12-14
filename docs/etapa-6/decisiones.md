@@ -889,6 +889,15 @@ Braulio pidió preparar Premier, Champions y Serie A (14 dic, 10:14 CDMX).
 - Costo total: 55 peticiones de futbol (incluye volver a cargar LaLiga, Premier y Serie A); en vivo, 0
   de más.
 
+### Champions con eliminatorias (elegido por Braulio el 14 de diciembre de 2026, 10:40 CDMX)
+
+Braulio eligió que el Fantasy de la Champions cuente también las eliminatorias. Paso 1 (reglas) en
+`63-fantasy-champions-paso-1.md`, con D1–D12 por validar: una jornada por ronda (ida y vuelta
+juntas), edición desde la J7 con precios de J1–J6, cambios libres al empezar cada ronda, tope por
+equipo 3 → 4 → 5 → 8, el eliminado suma 0, la prórroga cuenta y la tanda no, «Más de 40» en rondas de
+ida y vuelta, «solo regulares» por liga en configuración, y el equipo por edición en la base. Hay que
+tenerlo prendido antes del 19 de enero de 2027.
+
 ## LFA · pitch a la liga (9 de diciembre de 2026)
 
 - **Contacto:** Gonzalo Sevilla, comisionado y Managing Director de la LFA Finsus (Récord, marzo de
