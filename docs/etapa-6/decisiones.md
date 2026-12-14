@@ -1257,4 +1257,28 @@ parchada, y `otorgar_logros()` corre sin error en un ensayo que se deshace (devo
   arrancar) y **no coronan en enero**; tampoco el Fantasy de prueba de LaLiga, Premier y Serie A.
   Los primeros campeones de UeP y Fantasy serán los de la edición 2 europea y el Clausura 2027.
 
-Estado: decisiones tomadas; sigue la 063 (la base) con su ensayo.
+### Paso 2 · la base (063), 14 de diciembre de 2026
+
+`supabase/migrations/063_campeones.sql` y su gemelo `packages/reglas/src/campeones.ts` (8 pruebas).
+
+- **Tablas:** `campeones` (el podio 1–3 de cada ámbito, con `titulo` en la persona campeona; un
+  disparador impide editarlo), `coronaciones` (una por temporada y juego, `automatica` o
+  `panel`) y `ceremonias` (Telón visto, «Tu temporada» terminada, saltos).
+- **Cuentas internas:** `perfiles_privado.cuenta_interna` (marcada la de prueba de Braulio) más la
+  de revisión: juegan, pero no coronan ni cuentan para el mínimo.
+- **Coronar:** `temporada_lista_para_coronar` exige la última ronda terminada (Final en Liga MX y
+  Champions, Super Bowl en la NFL, jornada 38 en las demás) y nada pendiente en la temporada, y
+  suma 12 horas al último partido calificado. `coronar_quiniela` escribe los podios de país y de
+  grupo y entrega anillo (país) y trofeo (grupo). `coronar_pendientes` es para la ingesta;
+  `admin_coronar` para el panel (no espera las 12 horas).
+- **Lecturas:** `mi_ceremonia` (la ceremonia que toca, con «Tu temporada»: puntos, lugar, mejor
+  jornada y duelo con Pronos), `ceremonia_vista`, `campeones_liga` (el sello) y
+  `salon_de_la_fama`.
+- **Fuera de esta migración, a propósito:** la coronación de Último en pie y Fantasy (ninguna
+  edición completa termina antes de mayo de 2027), el aviso de coronación y la llamada desde la
+  ingesta (se conectan cuando la app tenga la ceremonia, para no coronar en silencio).
+- **Ensayo:** 14 pruebas con los datos reales del Apertura, en
+  `/mnt/project-files/ensayos/063-campeones-ensayo.sql`. La base pidió confirmación al correrlo
+  desde aquí y se quedó sin respuesta: lo corre Braulio después de aplicar la 063.
+
+Estado: **063 escrita, sin aplicar.**
