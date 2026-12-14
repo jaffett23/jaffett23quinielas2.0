@@ -404,8 +404,17 @@ Cómo quedó hecho (14 dic):
   servidor ya no manda cada minuto a iOS (`conMinuto` solo en Android), solo cuando cambia el
   tope o el añadido, un gol o un desfase de más de un minuto.
 - **Banderín en SwiftUI:** rectángulo del primario + `triangle.fill` estirado y volteado, franja
-  del secundario arriba y la abreviatura en el color que contraste. Sin el patrón de rayas (no
-  hay recorte con forma propia en @expo/ui). Degradado: `background` con `linearGradient`.
+  del secundario arriba y la abreviatura en el color que contraste. Degradado: `background` con
+  `linearGradient`.
+- **El patrón del equipo, corregido el 14 dic** (Braulio, con captura de Juventus–Monza: «los
+  banderines salen sin las rayas»). La primera versión lo había dejado fuera sin decirlo. Ahora
+  cuerpo y punta se pintan con un `linearGradient` de cortes duros (cada color repetido seis
+  veces): rayas y mitades a lo ancho, aros a lo alto, banda en diagonal. Las dos piezas son 22 %
+  más anchas y se recortan a la del banderín (`clipped`), lo que también quita las muescas de la
+  punta; cada pieza traduce la misma línea global a sus coordenadas (la punta, girada 180°, con
+  los puntos volteados) para que las franjas casen. Con patrón, la abreviatura lleva una franja
+  del primario detrás. Evaluado con el `ExpoWidgets.bundle` de la 2.1.0 (los cinco patrones);
+  sin ver aún en el teléfono.
 - **Tarjeta chica de Fantasy** (pedida en la misma captura): centrada, «Fantasy · J16», el total
   grande con «pts» y cuántos juegan.
 - **Probado:** 255 + 79 + 14 pruebas; las tres tarjetas se evaluaron con el `ExpoWidgets.bundle`

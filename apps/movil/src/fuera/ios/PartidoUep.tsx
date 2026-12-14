@@ -10,7 +10,7 @@
  * en minúscula, cifras en SF Rounded.
  */
 import { Circle, HStack, Image, Rectangle, RoundedRectangle, Spacer, Text, VStack, ZStack } from "@expo/ui/swift-ui";
-import { activityBackgroundTint, background, font, foregroundStyle, frame, lineLimit, minimumScaleFactor, monospacedDigit, opacity, padding, resizable, rotationEffect, shapes, strokeBorder } from "@expo/ui/swift-ui/modifiers";
+import { activityBackgroundTint, background, font, foregroundStyle, frame, lineLimit, minimumScaleFactor, monospacedDigit, clipped, opacity, padding, resizable, rotationEffect, shapes, strokeBorder } from "@expo/ui/swift-ui/modifiers";
 import { createLiveActivity, type LiveActivityEnvironment } from "expo-widgets";
 import type { PropsUep } from "@jaffett23/reglas";
 
@@ -62,15 +62,40 @@ const PartidoUep = (p: PropsTarjetaUep, env: LiveActivityEnvironment) => {
 
   const banderin = (e: Equipo, h: number) => {
     const w = Math.round(h * 0.8), c1 = hex(e.c1, C.tinta3), c2 = hex(e.c2, "#FFFFFF");
+    // La tela del equipo (rayas, mitades, aros o banda) con un degradado de cortes duros: cada
+    // color se repite seis veces y el paso entre dos dura 1/(n·6−1) del largo. Las dos piezas
+    // (cuerpo y punta) son más anchas que el banderín y se recortan a w, para que la punta del
+    // símbolo llene de orilla a orilla; cada una traduce la misma línea global a sus coordenadas
+    // y así las franjas casan entre las dos.
+    const p = e.patron ?? "liso";
+    const W = Math.round(w * 1.22), cuerpo = Math.round(h * 0.36), monta = Math.max(1, Math.round(h * 0.05)), punta = h - cuerpo + monta;
+    const telas: Record<string, { cs: string[]; de: [number, number]; a: [number, number] }> = {
+      rayas: { cs: [c1, c2, c1, c2, c1], de: [0, 0.5], a: [1, 0.5] },
+      mitades: { cs: [c1, c2], de: [0, 0.5], a: [1, 0.5] },
+      aros: { cs: [c1, c2, c1, c2, c1], de: [0.5, 0], a: [0.5, 1] },
+      banda: { cs: [c1, c1, c2, c1, c1], de: [0, 0], a: [1, 1] },
+    };
+    const t = telas[p];
+    // La punta va girada 180°, y el giro se lleva su relleno: sus puntos se voltean antes.
+    const tela = (y0: number, alto: number, girada: boolean) => {
+      if (!t) return foregroundStyle(c1);
+      const g = (u: number) => (girada ? 1 - u : u);
+      const ux = (gx: number) => g((gx * w + (W - w) / 2) / W), uy = (gy: number) => g((gy * h - y0) / alto);
+      return foregroundStyle({ type: "linearGradient", colors: t.cs.flatMap((c) => [c, c, c, c, c, c]),
+        startPoint: { x: ux(t.de[0]), y: uy(t.de[1]) }, endPoint: { x: ux(t.a[0]), y: uy(t.a[1]) } });
+    };
+    const fs = Math.round(h * 0.25);
     return (
-      <ZStack alignment="top" modifiers={[frame({ width: w, height: h })]}>
-        <VStack spacing={-1}>
-          <Rectangle modifiers={[foregroundStyle(c1), frame({ width: w, height: Math.round(h * 0.34) })]} />
-          <Image systemName="triangle.fill" color={c1} modifiers={[resizable(), frame({ width: w, height: Math.round(h * 0.67) }), rotationEffect(180)]} />
+      <ZStack alignment="top" modifiers={[frame({ width: w, height: h }), clipped()]}>
+        <VStack spacing={-monta}>
+          <Rectangle modifiers={[tela(0, cuerpo, false), frame({ width: W, height: cuerpo })]} />
+          <Image systemName="triangle.fill" modifiers={[resizable(), tela(cuerpo - monta, punta, true), frame({ width: W, height: punta }), rotationEffect(180)]} />
         </VStack>
         <Rectangle modifiers={[foregroundStyle(c2), frame({ width: w, height: Math.max(2, Math.round(h * 0.1)) })]} />
-        <Text modifiers={[font({ size: Math.round(h * 0.25), weight: "heavy", design: "rounded" }), foregroundStyle(sobre(c1, c2)), lineLimit(1), minimumScaleFactor(0.5),
-          frame({ width: w - 4 }), padding({ top: Math.round(h * 0.15) })]}>{e.abrev}</Text>
+        <ZStack modifiers={[padding({ top: Math.round(h * 0.17) })]}>
+          {t ? <Rectangle modifiers={[foregroundStyle(c1), opacity(0.92), frame({ width: w, height: fs + 4 })]} /> : <Spacer modifiers={[frame({ width: 1, height: 1 })]} />}
+          <Text modifiers={[font({ size: fs, weight: "heavy", design: "rounded" }), foregroundStyle(sobre(c1, c2)), lineLimit(1), minimumScaleFactor(0.5), frame({ width: w - 4 })]}>{e.abrev}</Text>
+        </ZStack>
       </ZStack>
     );
   };
