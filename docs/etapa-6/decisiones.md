@@ -1006,6 +1006,13 @@ sección «La Champions» de `packages/reglas/src/fantasy.ts`, con sus pruebas:
     (19–20 ene), tope 3 y «Más de 25».
   - Probado a 390 px con datos simulados (Cuartos, RMA 4/4, ARS/INT/PSG fuera): píldora, sellos,
     espera y mercado bien. Pruebas: reglas 271, ingesta 80.
+  - **OTA production 2.1.0 `01a2763d`** (14 dic 2026, 14:28 CDMX, con el OK de Braulio) y **paso 4
+    VALIDADO por Braulio a las 14:56 de CDMX** («Listo»), junto con la tarjeta de retos del
+    presupuesto y el «?» bajo la ✕.
+  - **Penales de la tanda, comprobado** con la final de la Liga MX (API-Sports 1654581, 4-5 en
+    penales): la tanda no entra en `penalty.saved`/`missed` ni en `goals.total` de nadie (Gudiño
+    detuvo uno y quedó en `saved: null`). Así que en Fantasy una tanda no suma ni resta; la prórroga
+    sí. Comprobado con un partido, no con uno de la Champions.
 
 ## LFA · pitch a la liga (9 de diciembre de 2026)
 
