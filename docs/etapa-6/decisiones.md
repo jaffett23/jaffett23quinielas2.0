@@ -1097,3 +1097,7 @@ en pie siguen en 5.
 - `Corazones` aprende `base` (las vidas del grupo): lista de Grupos, portada en espera, tabla del grupo y tableros.
 - Probado a 390 px con datos simulados: crear (Del grupo, 5→3, «+» se apaga en 5), lista con «3 vidas» y «1 vida»,
   grupo en espera con 3 corazones, «Administrar» editable y fijo, Movimientos. Sin probar contra la base real.
+
+**Paso 3 VALIDADO por Braulio el 14 de diciembre de 2026 (~9:48 de CDMX)** en su iPhone con la app interna
+2.1.0 (preview): «Listo, funciona bien». Con eso quedan probados también, contra la base real, crear un grupo del
+Clausura 2027 y el paso 5 de §7. Tema cerrado.

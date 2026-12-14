@@ -139,6 +139,11 @@ se lleva a mano** (`appVersionSource: local`): antes de cada compilación de tie
   «De visita»). Con elección propia puede ser **Difícil**: nada se apaga, y repetir equipo cuesta
   una vida (el repetido no juega) y veta, la jornada siguiente, al favorito disponible según el
   proveedor, fijado al empezar el partido del repetido.
+- **Vidas por grupo** (060, validado el 14 de diciembre de 2026, `docs/etapa-6/decisiones.md` §8):
+  quien crea un grupo de Último en pie elige de 1 a 5 vidas (5 por omisión), con elección general
+  o propia. Se cambian hasta el primer partido de la jornada de arranque y el cambio queda en
+  Movimientos. En la general, el grupo cuenta lo que pierdes en el país desde su arranque, a partir
+  de sus N. Los corazones de Coin solo cuentan en el país.
 - Un aplazado anula la elección sin costo. Desempate: más vidas, luego diferencia de goles.
 - **Abierto para todos desde el 4 de diciembre de 2026** (`funciones_activas`, clave
   `ultimo_en_pie`; 043 fijó la jornada de arranque de cada edición). Se cierra con un `update`.
