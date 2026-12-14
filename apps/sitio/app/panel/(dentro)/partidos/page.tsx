@@ -8,7 +8,7 @@ import { cuando, ESTATUS, paraCampo } from "../../../../lib/panel-textos";
 import { llamar } from "../../../../lib/supabase-servidor";
 import { ACCION } from "../../../../lib/panel-textos";
 import { Accion } from "../../Accion";
-import { anunciarTemporada, corregirHora, corregirMarcador, moverPartido, soltarHora, soltarJornada, soltarMarcador } from "../../acciones";
+import { anunciarTemporada, coronar, corregirHora, corregirMarcador, moverPartido, soltarHora, soltarJornada, soltarMarcador } from "../../acciones";
 import type { Partido, Partidos as DatosPartidos } from "../../tipos";
 import { Resultado } from "../Resultado";
 
@@ -84,6 +84,10 @@ export default async function PaginaPartidos({ searchParams }: { searchParams: P
           <label><span>Liga</span><select name="liga" defaultValue="liga-mx">{LIGAS.filter(([k]) => k !== "champions").map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
           <label><span>Nombre</span><input type="text" name="nombre" minLength={4} maxLength={30} required /></label>
           <label><span>Arranca más o menos el</span><input type="date" name="inicia" required /></label>
+        </Accion>
+        <Accion titulo="Coronar una temporada" accion={coronar} volver={base} campos={{}} confirmar="Coronar" peligro
+          nota="Corona la temporada más reciente de esa liga que ya jugó su última ronda (Final, Super Bowl o jornada 38). No espera las 12 horas de la coronación automática. No se deshace: el podio queda escrito para siempre, se entregan anillo y trofeo, y sale la ceremonia en la app y el aviso a quien jugó.">
+          <label><span>Liga</span><select name="liga" defaultValue={liga}>{LIGAS.map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
         </Accion>
       </div>
       <div className={p ? "dos" : undefined}>

@@ -1392,5 +1392,25 @@ Braulio («ya corona ahora»), con `coronar_quiniela(6, 'panel')`: México (10 p
 (5) Benhamin26 campeón. Benhamin26 recibió anillo y trofeo. Ese mismo día, OTA **production
 2.1.0** 3a80eecd (main 10b71bb), también a su pedido. La 2.0.0 de las tiendas no trae la ceremonia.
 
-Pendiente: conectar `coronar_pendientes` en la ingesta, el botón «Coronar» del panel y el aviso
-de coronación.
+### Paso 4 · coronar solo, el botón y el aviso, 14 de diciembre de 2026
+
+Visto bueno de Braulio a las 13:58 de CDMX («Empieza con lo siguiente»).
+
+- **Ingesta** (`packages/ingesta/src/corrida.ts`): en cada pasada, después de los pozos y antes de
+  los avisos, llama `coronar_pendientes()`. Corona cada temporada 12 horas después de calificado
+  el último partido de su última ronda. El resultado sale en `coronadas`.
+- **070 · el aviso** (se aplicó como «067» y se renumeró por choque con la 067 de imágenes de grupos; parche de una línea sobre `avisos_generar`, bloque 8): a cada persona que sumó
+  puntos en una temporada coronada en los dos últimos días, una vez (`corona:<temporada>`), familia
+  `resultado`, urgente (sale aunque se haya llegado al tope, D9) y dentro del horario de 8:00 a
+  22:00. Campeón: «Eres campeón · Liga MX · Apertura 2026: 1.º en México, 123 pts.»; los demás:
+  «Campeón en México: Benhamin26 · 123 pts. Tú: 2.º de 12.». **Aplicada por Claude** el 14 dic
+  ~20:05 UTC; ensayo en producción (se deshizo): 14 avisos del Apertura, todos urgentes y de la
+  familia `resultado`. Con la ingesta conectada, esos 14 salen en la siguiente pasada.
+- **068 · el botón**: la 063 traía `admin_coronar(integer)` rota (`not admin_ok()`, y admin_ok
+  devuelve un uuid). Se borra y la reemplaza `admin_coronar(p_liga, p_motivo)` con rol, segundo
+  factor, motivo y bitácora (`temporada_coronada`). Corona la temporada más reciente de la liga con
+  la última ronda terminada y sin coronar; no espera las 12 horas. **Sin aplicar:** el conector pidió
+  confirmación por el `drop` y caducó; la corre Braulio en el SQL Editor.
+- **Panel** (`/panel/partidos`): «Coronar una temporada», junto a «Anunciar una temporada», con la
+  liga y el motivo. Revisado con tsc; **sin probar en el navegador** (exige sesión de admin con
+  segundo factor).
