@@ -415,6 +415,14 @@ Cómo quedó hecho (14 dic):
   los puntos volteados) para que las franjas casen. Con patrón, la abreviatura lleva una franja
   del primario detrás. Evaluado con el `ExpoWidgets.bundle` de la 2.1.0 (los cinco patrones);
   sin ver aún en el teléfono.
+- **Envío de cada minuto también en iOS, decidido por Braulio el 14 dic, 14:20 CDMX** («me gusta
+  el envío de cada minuto, sobre todo para actualizar el reloj y que esté lo más actualizado a lo
+  real posible»). `SOLO_ANDROID_CON_MINUTO` se queda en `false`. Cada envío ya no recentra el
+  reloj, porque eso lo hacía brincar hasta 30 s: `afinarDesde` (reglas) conserva el arranque y
+  solo lo recorre lo justo para caber en la ventana de la lectura nueva. Así queda a 30 s o menos
+  del minuto del proveedor y sin brincos. El retraso del propio proveedor no se puede medir desde
+  aquí (sin verificar). Confirmado antes en su iPhone (captura Juventus–Monza, 14:13 CDMX): la
+  tarjeta nueva, una por persona.
 - **Tarjeta chica de Fantasy** (pedida en la misma captura): centrada, «Fantasy · J16», el total
   grande con «pts» y cuántos juegan.
 - **Probado:** 255 + 79 + 14 pruebas; las tres tarjetas se evaluaron con el `ExpoWidgets.bundle`
