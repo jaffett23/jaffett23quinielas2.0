@@ -1489,3 +1489,8 @@ Mitades (recomendada) / B Interruptor / C Probabilidad · «Qué necesita» A Me
 C Titulares · Inicio A La raya / B Tu porcentaje (recomendada) / C Llave chica · web A Dos columnas
 (recomendada) / B Llave al centro / C Por pasos · imagen A La llave (recomendada) / B Mi campeón / C Mi equipo.
 **Espera la elección de Braulio.**
+
+**ELEGIDO por Braulio el 14 de diciembre de 2026 (14:31 de CDMX):** pantalla **A · Tablero** · fila **A · Mitades** ·
+«Qué necesita» **A · Medidor** · Inicio **A · La raya** · web **B · Llave al centro** · imagen para compartir: **dos
+opciones a elegir al compartir**, la primera la llave con el campeón al centro (como la web B) y la segunda **C · Mi
+equipo** (lectura mía de «la primera la Llave al centro y la segunda la C»).
