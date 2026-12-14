@@ -1620,3 +1620,35 @@ Fantasy de cada liga, como las de quiniela (`/quiniela-*`). Paso 2, el artefacto
   nada sobre personas (31 perfiles), dos lecturas públicas nuevas (`uep_publica`, `fantasy_publica`;
   número libre al construir, la 073 está apartada) y corregir «3 juegos» de la portada (falta Fantasy).
 - Sin código del sitio hasta que Braulio elija.
+
+### Lo elegido (14 de diciembre de 2026, 17:27 CDMX)
+
+- **Último en pie: A · Elige uno. Fantasy: C · El once de la jornada. Cómo se juega: A · Cuatro
+  fichas. Cómo se llega: A · Pestañas por juego.**
+- D1–D8 validadas tal cual: las diez páginas desde el día uno (Liga MX y Champions con cuenta
+  regresiva y armado con los precios ya cargados), «survivor» en la descripción, de práctica,
+  proveedor en futbol y Fuerza 23 en la NFL, Fantasy de práctica con 11 y 150, nada sobre
+  personas (Pronos sí en Último en pie, con su partido empezado), dos lecturas públicas nuevas,
+  y la franja de la portada pasa a «Quiniela, Último en pie y Fantasy».
+
+### Paso 3 · la base (075)
+
+`supabase/migrations/075_paginas_uep_fantasy.sql`: `uep_publica(clave)` y `fantasy_publica(clave)`,
+de solo lectura, para anon. Ensayo de 13 pruebas en `supabase/ensayos/075-paginas-uep-fantasy-ensayo.sql`.
+
+- **Último en pie:** la jornada de `uep_jornada`, la edición, cada partido con su prenda y `prob`:
+  del proveedor (`partido_detalle.datos->prediccion`) en futbol y de Fuerza 23 (la simulación de
+  la 072) en la NFL. `partido_contexto` (la línea) no se lee. Pronos: el id de su equipo, solo
+  con su partido empezado.
+- **Fantasy:** precios de la edición vigente en forma compacta `[id, nombre, posición, equipo,
+  precio, puntos, estado]`, los equipos aparte, presupuesto y tope de la regla, la jornada
+  abierta con su cierre y la **referencia**: la última jornada que contó y terminó, de la
+  edición si ya jugó alguna; si no, la última de la liga (Liga MX: J17 del Apertura 2026, con
+  `de_esta_edicion: false`).
+- Comprobado en solo lectura contra producción (los cuerpos como consultas, 14 dic ~23:55 UTC):
+  NFL Semana 14 con 15 partidos (1 con Fuerza 23: el resto ya se jugó) y la elección de Pronos
+  visible por partido empezado; futbol sin probabilidades todavía para la jornada que viene (el
+  proveedor no las ha publicado). Fantasy: Liga MX 557 jugadores (28.7 KB), LaLiga 611, Premier
+  544 (Lewis-Potter 23 · 12 pts en la J15), Serie A 667, Champions 965 (49.3 KB; J7 cierra el
+  19 ene). Sintaxis e idempotencia probadas en un Postgres 16 local. Sin aplicar: la aplica
+  Braulio en el SQL Editor.
