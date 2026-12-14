@@ -80,8 +80,16 @@ async function engancharTarjetas(inst: string, suscripciones: { remove(): void }
   if (!fabricas) return;
   const vivas = new Set<string>();
   const vistas = new Set(await leerVistas());
+  // El servidor lleva una sola tarjeta por teléfono: si apareció una nueva, las que ya habíamos
+  // visto quedaron atrás. Si su final no llegó (sin token, 14 dic 2026: se quedaban horas), se
+  // quitan aquí. Con la app de 16.4–17.1 las locales ya se cierran solas al abrir otra.
+  const quitadas = new Set<string>();
+  const todas = TIPOS.flatMap((tipo) => fabricas![tipo].getInstances());
+  if (todas.some((a) => !vistas.has(a.getId()))) {
+    for (const a of todas) if (vistas.has(a.getId())) { quitadas.add(a.getId()); await a.end("immediate").catch(anotar("terminar vieja")); }
+  }
   for (const tipo of TIPOS) {
-    const instancias = fabricas[tipo].getInstances();
+    const instancias = fabricas[tipo].getInstances().filter((a) => !quitadas.has(a.getId()));
     // Con más de una desconocida a la vez no se sabe cuál es la del servidor: ninguna entrega.
     const nuevas = instancias.filter((a) => !vistas.has(a.getId()));
     for (const a of instancias) {

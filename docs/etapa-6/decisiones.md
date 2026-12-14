@@ -364,6 +364,22 @@ de Braulio con su fecha, y entonces se construye.
     widget). **Sin probar:** todo lo que necesita la extensión compilada: se prueba en la
     compilación interna 2.1.0.
 
+### Tarjetas repetidas y que no se quitan (14 de diciembre de 2026)
+
+Braulio, 14 dic, 9:59 de CDMX: «en varias ocasiones las tarjetas salen repetidas y se tardan mucho
+después de un partido en quitarse». Lo que enseñó la base:
+
+- Su iPhone tenía **dos instalaciones** registradas: la de la compilación interna (vista por última
+  vez el 11 dic, 22:40 UTC) y la de la 2.1.0 de TestFlight. El token de arranque de la vieja seguía
+  vivo en Apple: el servidor arrancaba **dos tarjetas por partido** en el mismo teléfono.
+- La de la instalación vieja no recibió nunca su token de actualización: 17 de 19 filas sin token
+  desde el 12 dic. Sin token no hay actualización ni final: se quedaba en el primer minuto hasta
+  que iOS la quitaba, horas después. Y dos tarjetas nuevas a la vez dejaban también a la buena sin
+  entregar el suyo (6 de 17 sin token).
+- **Arreglo:** la 061 (de cada persona y plataforma solo cuenta la instalación vista al último, y
+  lo abierto de las demás se cierra) y, en la app, cuando aparece una tarjeta nueva las que ya se
+  habían visto se terminan al momento (`engancharTarjetas`).
+
 ## 5. Fantasy
 
 Paso 1 en `47-fantasy-paso-1.md` (7 de diciembre de 2026). Tabla de precios de prueba con el
