@@ -68,6 +68,12 @@ export const PORTADA = {
     /** El pozo no es dinero: va escrito donde se nombra. */
     notaPozo: "Las Chispas se ganan jugando. No se compran, no se cambian por dinero y no son un premio.",
   },
+  /** Las seis páginas de quiniela por liga, desde la portada (pedido de Braulio, 14 dic 2026). */
+  ligas: {
+    titulo: "Elige tu liga",
+    baja: "Llena la jornada que sigue, aquí mismo y sin cuenta.",
+    accion: "Jugar",
+  },
   /** La banda que lleva a los simuladores (pedido de Braulio, 14 dic 2026). */
   simuladores: {
     sello: "Nuevo · sin cuenta",

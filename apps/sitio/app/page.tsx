@@ -6,6 +6,7 @@
  */
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
+import { LIGAS_PUBLICAS } from "../lib/ligas-publicas";
 import { PORTADA as T } from "../lib/portada-textos";
 import Link from "next/link";
 import { Cabecera, FUENTES, Pie, Tiendas } from "./_sitio/Piezas";
@@ -85,6 +86,21 @@ export default function Portada() {
       </div>
 
       <div className="pt-dentro">
+        <section className="pt-seccion pt-ligas" id="ligas">
+          <h2>{T.ligas.titulo}</h2>
+          <p className="pt-baja">{T.ligas.baja}</p>
+          <ul>
+            {LIGAS_PUBLICAS.map((l) => (
+              <li key={l.ruta}>
+                <Link href={`/${l.ruta}`} className="pt-vidrio pt-liga-enlace">
+                  <b>{l.nombre}</b>
+                  <span>{T.ligas.accion}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section className="pt-seccion" id="trae">
           <h2>{T.trae.titulo}</h2>
           <p className="pt-baja">{T.trae.baja}</p>

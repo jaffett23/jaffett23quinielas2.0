@@ -5,7 +5,7 @@
 .sx-hero .pt-sub { font-size: 16px; max-width: 52ch; color: var(--tinta-2); }
 
 .sx-rejilla { list-style: none; margin: clamp(26px, 4vw, 44px) 0 56px; padding: 0; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 760px) { .sx-rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sx-liga.viva { grid-column: 1 / -1; } }
+@media (min-width: 760px) { .sx-rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sx-liga.viva { grid-column: 1 / -1; } }
 .sx-liga { border-radius: 24px; min-width: 0; }
 .sx-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .sx-liga h2 { font-size: 22px; }

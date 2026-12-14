@@ -47,9 +47,6 @@ export const SIMULADORES = {
     { clave: "nfl", nombre: "NFL", que: "Postemporada y Super Bowl", ruta: "/simulador/nfl" },
     { clave: "liga-mx", nombre: "Liga MX", que: "Liguilla" },
     { clave: "champions", nombre: "Champions League", que: "Fase de liga y eliminatorias" },
-    { clave: "laliga", nombre: "LaLiga", que: "Título, Europa y descenso" },
-    { clave: "premier", nombre: "Premier League", que: "Título, Europa y descenso" },
-    { clave: "serie-a", nombre: "Serie A", que: "Título, Europa y descenso" },
   ] as { clave: string; nombre: string; que: string; ruta?: string }[],
   nota: "Jaffett23 no está afiliado a ninguna liga ni a sus equipos. Los equipos se identifican por sus colores.",
 };

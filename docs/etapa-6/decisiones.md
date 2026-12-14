@@ -1589,4 +1589,6 @@ corrida se saltó por la huella.
   «Simuladores» en la cabecera y una banda en la portada (main 9ecb79c). Probado a 390 y 1280 px.
 - OTA production 2.1.0 del simulador: grupo f4041c1c (iOS 01a2769d-…-7bb5, Android 01a2769d-…-7638).
   La 2.0.0 de las tiendas no se tocó.
-- Paso 1 de las demás ligas: `65-simuladores-ligas-paso-1.md`, espera validación de D1–D12.
+- Paso 1 de las demás ligas: `65-simuladores-ligas-paso-1.md`. Corrección de Braulio (16:30 CDMX):
+  LaLiga, Premier y Serie A NO llevan simulador; quedan Champions y Liga MX, D1–D10 por validar.
+  Lo que pedía era entrar a las páginas de quiniela por liga desde la portada: sección «Elige tu liga».

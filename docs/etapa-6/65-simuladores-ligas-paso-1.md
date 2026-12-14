@@ -1,9 +1,12 @@
-# Simuladores de las demás ligas · paso 1, propuesta
+# Simuladores de Champions y Liga MX · paso 1, propuesta
 
 Sigue al simulador de la NFL (doc 61, artefacto 62, decisiones.md §9). Braulio lo pidió el 14 de
 diciembre de 2026 («prepara las siguientes ligas pendientes»), el mismo día en que el de la NFL
 salió a producción. Escrito el 14 de diciembre de 2026, **sin código, sin SQL y sin diseño**:
-espera la validación de las decisiones de §8 antes del paso 2 (el artefacto con tres variantes).
+espera la validación de las decisiones de §8 (D1–D10) antes del paso 2 (el artefacto con tres variantes).
+
+**Corrección del 14 de diciembre de 2026 (16:30 CDMX):** Braulio dejó fuera a LaLiga, Premier y
+Serie A («no tienen simulador; quítalo»). El documento quedó solo con la Champions y la Liga MX.
 
 Las cifras salen de la base `jaffett23-v2` (lecturas del 14 de diciembre de 2026, ~22:30 UTC), del
 repositorio (`main` 9ecb79c) y del reglamento publicado. Lo que no se pudo comprobar lleva
@@ -11,27 +14,26 @@ repositorio (`main` 9ecb79c) y del reglamento publicado. Lo que no se pudo compr
 
 ---
 
-## 0. En ocho líneas
+## 0. En siete líneas
 
-1. **Quedan cinco ligas, y son tres problemas distintos:** la **Champions** (fase de liga de 36 →
-   llave), la **Liga MX** (17 jornadas → ocho a la Liguilla) y las **tres ligas largas** (LaLiga,
-   Premier, Serie A: no tienen postemporada, se simula la tabla: título, Europa y descenso).
+1. **Quedan dos ligas con postemporada:** la **Champions** (fase de liga de 36 → llave) y la
+   **Liga MX** (17 jornadas → ocho a la Liguilla). LaLiga, Premier y Serie A no llevan simulador
+   (decidido por Braulio el 14 de diciembre de 2026).
 2. **El orden que recomiendo es el del calendario:** Champions primero (le quedan **36 partidos**,
-   J7 el 20–21 de enero y J8 el 28; el sorteo del playoff es al día siguiente), Liga MX después
-   (el Clausura 2027 arranca el 8 de enero y el simulador sirve de verdad a partir de la J10),
-   y las ligas largas al final, juntas, para la primavera.
+   J7 el 20–21 de enero y J8 el 28; el sorteo del playoff es al día siguiente) y Liga MX después
+   (el Clausura 2027 arranca el 8 de enero y el simulador sirve de verdad a partir de la J10).
 3. **El motor de la NFL se reutiliza a medias.** La simulación de 10,000 vueltas, la huella, el
    enlace `?e=`, el Tablero, las Mitades, el Medidor y la web sirven tal cual. Lo nuevo es el
    **empate como resultado normal**, los **desempates por goles** y una **Fuerza 23 de futbol**.
-4. **El futbol necesita goles, no solo ganador.** En las cinco ligas el primer desempate es la
-   diferencia de goles (o el cara a cara). Propongo que tocar elija el resultado y que tu marcador
-   de la quiniela, si lo hay, ponga los goles (§3).
+4. **El futbol necesita goles, no solo ganador.** En las dos ligas el primer desempate es la
+   diferencia de goles. Propongo que tocar elija el resultado y que tu marcador de la quiniela, si
+   lo hay, ponga los goles (§3).
 5. **El relleno:** lo que tú elegiste → tu quiniela → la probabilidad del proveedor (rotulada,
-   solo existe pocos días antes de cada partido: hoy la tienen 0 de 867 pendientes) → Fuerza 23.
-   Nunca la línea del mercado ni Pronos.
-6. **Cero peticiones nuevas a API-Sports.** Calendario, resultados y tabla ya están en la base.
-7. **Sin compilación.** Todo por OTA en la 2.0.0 y la 2.1.0, y la web en `/simulador/<liga>`.
-8. **Una migración** (la siguiente libre al escribirla; la 073 está apartada para la Tabla C de
+   solo existe pocos días antes de cada partido: hoy no la tiene ninguno de los 189 pendientes) →
+   Fuerza 23. Nunca la línea del mercado ni Pronos.
+6. **Cero peticiones nuevas a API-Sports y sin compilación.** Todo por OTA en la 2.0.0 y la 2.1.0,
+   y la web en `/simulador/<liga>`.
+7. **Una migración** (la siguiente libre al escribirla; la 073 está apartada para la Tabla C de
    Fantasy): la entrada de la simulación por liga y la lectura pública, gemelas de la 072.
 
 ---
@@ -42,11 +44,8 @@ repositorio (`main` 9ecb79c) y del reglamento publicado. Lo que no se pudo compr
 |---|---|---:|---:|---|---|
 | Champions | 2026-27 | 108 | **36** | J7 (20–21 ene) | Lugar 1–36 → 1–8 a octavos, 9–24 al playoff, llave hasta la final |
 | Liga MX | Clausura 2027 | 0 | 153 | J1 (8 ene) | Lugar 1–18 → 1–8 a cuartos, llave con re-siembra |
-| LaLiga | 2026-27 | 162 | 218 | J17 | Título, plazas europeas, descenso (3) |
-| Premier | 2026-27 | 150 | 230 | J16 | Título, plazas europeas, descenso (3) |
-| Serie A | 2026-27 | 150 | 230 | J16 | Título, plazas europeas, descenso (3) |
 
-Ninguno de los 867 pendientes tiene hoy la predicción del proveedor (`partido_detalle.datos ->
+Ninguno de los 189 pendientes tiene hoy la predicción del proveedor (`partido_detalle.datos ->
 prediccion`): llega en la ventana previa de cada partido. Por eso Fuerza 23 es imprescindible.
 
 ---
@@ -87,22 +86,6 @@ prediccion`): llega en la ventana previa de cada partido. Por eso Fuerza 23 es i
   sembrado, la posición final vale más que en cualquier otra liga. «Qué necesita tu equipo»
   debería decir también «para terminar arriba de X».
 
-### 2.3 LaLiga, Premier y Serie A
-
-- **No hay llave.** Se simula la tabla final y se pintan las zonas: campeón, plazas de Champions,
-  Europa y Conference, y los tres que descienden.
-- **Las plazas europeas no son fijas:** dependen de la copa de cada país y del rendimiento
-  europeo (la quinta plaza de Champions). Propongo pintar solo las que se saben al día de hoy
-  y marcar «puede cambiar» en la frontera.
-- **Desempates distintos en cada una** (**sin verificar** contra el reglamento de esta temporada):
-  - LaLiga: cara a cara primero (puntos, luego diferencia entre ellos), después la general.
-  - Premier: diferencia de goles → goles a favor → cara a cara.
-  - Serie A: cara a cara → diferencia de goles. Y un **partido de desempate** si el empate es por
-    el título o por el descenso: el simulador lo trataría como una llave de un cruce.
-- **Volumen:** 218–230 partidos por liga, 9–10 por jornada. La pantalla funciona por jornada como
-  la NFL por semana; lo que crece es el tiempo de cálculo (se mide en el paso 3: la NFL tarda
-  2.1 s por corrida con 65 partidos).
-
 ---
 
 ## 3. Lo que cambia frente a la NFL
@@ -114,7 +97,7 @@ prediccion`): llega en la ventana previa de cada partido. Por eso Fuerza 23 es i
 | Goles | No importan para la siembra | Deciden casi todos los desempates |
 | Fuerza 23 | Elo con ventaja de local | Elo con **probabilidad de empate** (modelo de Davidson o Poisson), ajustado con las temporadas pasadas como se hizo con la NFL (Brier) |
 | Relleno | Tú → quiniela → Fuerza 23 | Tú → quiniela → proveedor (rotulado) → Fuerza 23 |
-| Llave | Fija por siembra | Champions: fija con sorteo en parejas · Liga MX: re-siembra · Ligas largas: no hay |
+| Llave | Fija por siembra | Champions: fija con sorteo en parejas · Liga MX: re-siembra |
 
 **El marcador de tu escenario.** Recomiendo esto: si en ese partido tienes marcador en la
 quiniela y elegiste el mismo resultado, se usan tus goles; si no, el resultado elegido vale
@@ -141,10 +124,10 @@ ofrecer en el artefacto como variante.
 
 - **App:** la fila «Simulador» en la pestaña Liga de cada liga, siempre. La tarjeta de Inicio
   («La raya»), solo en el tramo que importa: Champions desde la J7, Liga MX en las cuatro últimas
-  jornadas, ligas largas en las ocho últimas.
-- **Web:** el índice `/simulador` ya existe (14 dic 2026) y enseña cada liga «En preparación»;
+  jornadas.
+- **Web:** el índice `/simulador` ya existe (14 dic 2026) y enseña la Champions y la Liga MX «En preparación»;
   la tarjeta se enciende sola cuando su simulación existe.
-- **Imágenes para compartir:** las mismas dos (la llave o la tabla final, y «Mi equipo»).
+- **Imágenes para compartir:** las mismas dos (la llave y «Mi equipo»).
 
 ---
 
@@ -154,12 +137,12 @@ ofrecer en el artefacto como variante.
 |---|---|---|---|
 | Champions | Ya (J7 el 20 ene) | **15 de enero de 2027** | J7, J8 y la llave hasta la final (5 jun) |
 | Liga MX | J10 (≈ mediados de marzo) | 1 de marzo de 2027 | J10–J17 y la Liguilla |
-| Ligas largas | Ya, pero pesa en primavera | 1 de marzo de 2027 | Hasta la J38 (mayo) |
 
 ---
 
 ## 7. Lo que no se hace
 
+- LaLiga, Premier y Serie A: sin simulador (Braulio, 14 dic 2026).
 - Copa del Rey, FA Cup, Coppa Italia, Europa League, Conference: no están en la app.
 - Llevar el escenario a la quiniela: sigue fuera, como en la NFL (D9 del doc 61).
 - Un reto o quiniela de llave: fuera por ahora (D10 del doc 61).
@@ -170,21 +153,19 @@ ofrecer en el artefacto como variante.
 
 | # | Pregunta | Recomiendo |
 |---|---|---|
-| D1 | Orden | **Champions → Liga MX → las tres largas juntas** |
+| D1 | Orden | **Champions → Liga MX** |
 | D2 | Champions: sorteo de parejas en tu escenario | Se ve una opción y se cambia con un toque; las 10,000 vueltas sortean |
 | D3 | Liga MX: formato | Ocho directo, re-siembra, empate global = mejor sembrado (sin Play-In, salvo comunicado) |
-| D4 | Ligas largas: qué se pinta | Campeón, Champions, Europa, Conference y descenso; «puede cambiar» en las fronteras europeas |
-| D5 | Goles del escenario | Tu marcador si coincide; si no, 1–0 / 1–1, y «supuesto» cuando decide |
-| D6 | Fuerza 23 de futbol | Elo con empate, ajustado con temporadas pasadas, una por liga; la Champions hereda la fuerza doméstica |
-| D7 | Relleno | Tú → quiniela → proveedor (rotulado) → Fuerza 23 |
-| D8 | Desempates que no se pueden simular (coeficiente, juego limpio, sorteo) | «Por confirmar», sin inventar |
-| D9 | Serie A: partido de desempate por título o descenso | Se simula como un cruce más |
-| D10 | Tarjeta en Inicio | Champions desde la J7; Liga MX, cuatro últimas; largas, ocho últimas |
-| D11 | Web | Una página por liga en `/simulador/<liga>`, el índice se enciende solo |
-| D12 | Pantalla | La misma del Tablero (artefacto 62 A) para Champions y Liga MX; para las largas, el artefacto trae tres variantes de **tabla con zonas** (la única pieza nueva) |
+| D4 | Goles del escenario | Tu marcador si coincide; si no, 1–0 / 1–1, y «supuesto» cuando decide |
+| D5 | Fuerza 23 de futbol | Elo con empate, ajustado con temporadas pasadas, una por liga; la Champions hereda la fuerza doméstica |
+| D6 | Relleno | Tú → quiniela → proveedor (rotulado) → Fuerza 23 |
+| D7 | Desempates que no se pueden simular (coeficiente, juego limpio, sorteo) | «Por confirmar», sin inventar |
+| D8 | Tarjeta en Inicio | Champions desde la J7; Liga MX, cuatro últimas |
+| D9 | Web | Una página por liga en `/simulador/<liga>`, el índice se enciende solo |
+| D10 | Pantalla | La del Tablero (artefacto 62 A); el artefacto trae tres variantes de lo nuevo: la fila con empate, la llave con sorteo de la Champions y la re-siembra de la Liguilla |
 
-Con D1–D12 validadas, el paso 2 es el artefacto: la tabla con zonas (tres variantes), la fila
-de futbol con empate y la llave de la Champions con el sorteo de parejas.
+Con D1–D10 validadas, el paso 2 es el artefacto: la fila de futbol con empate, la llave de la
+Champions con el sorteo de parejas y la Liguilla con re-siembra, cada una con tres variantes.
 
 ---
 

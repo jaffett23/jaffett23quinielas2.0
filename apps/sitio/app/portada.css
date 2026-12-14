@@ -138,3 +138,14 @@
 .pt-simu-btn { display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 14px; background: var(--tinta); color: #fff !important; font-weight: 700; transition: transform .16s var(--sale); }
 .pt-simu-btn:active { transform: scale(.97); }
 @media (hover: hover) { .pt-simu-btn:hover { background: var(--magenta); } }
+
+/* las seis ligas: cada una lleva a su página de quiniela (14 dic 2026) */
+.pt-ligas { padding-bottom: 0; }
+.pt-ligas ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 860px) { .pt-ligas ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pt-liga-enlace { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 112px; padding: 18px 20px; border-radius: 22px; transition: transform .2s var(--sale), box-shadow .2s; }
+.pt-liga-enlace b { font: 800 clamp(19px, 2.4vw, 24px)/1.08 var(--f-titulo); letter-spacing: -.02em; }
+.pt-liga-enlace span { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; color: var(--magenta-tinta); }
+.pt-liga-enlace svg { width: 16px; height: 16px; transition: transform .2s var(--sale); }
+@media (hover: hover) { .pt-liga-enlace:hover { transform: translateY(-2px); box-shadow: var(--vidrio-sombra), 0 0 0 2px var(--magenta); } .pt-liga-enlace:hover svg { transform: translateX(3px); } }
+.pt-liga-enlace:active { transform: scale(.98); }
