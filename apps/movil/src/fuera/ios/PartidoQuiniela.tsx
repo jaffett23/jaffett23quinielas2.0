@@ -1,23 +1,27 @@
 /**
- * Live Activity de la quiniela (iOS). Elegido por Braulio el 8 de diciembre de 2026
- * (docs/etapa-6/49-widgets.html, «Lo elegido»): la tarjeta de A en la pantalla de bloqueo; en la
- * Isla compacta, tu prenda local con el marcador y, a la derecha, el minuto (ajuste de las 11:08);
- * la Isla mínima, el minuto; la desplegada y la tarjeta chica del reloj, de A.
+ * Live Activity de la quiniela (iOS). Rediseño elegido por Braulio el 14 de diciembre de 2026 a
+ * las 11:23 de CDMX (docs/etapa-6/60-partido-fuera.html, decisiones.md §4):
+ *   · Pantalla de bloqueo: B «Dos aficiones». Banderín grande y nombre de cada equipo en las
+ *     orillas, el marcador al centro y el reloj en una cápsula; el fondo, un degradado sutil del
+ *     color del local al del visitante.
+ *   · Reloj y CarPlay: C «Imágenes y marcador». Los dos banderines y el marcador; abajo el reloj
+ *     y tu marcador.
+ *   · El equipo es su banderín (51 · C): los dos colores y la abreviatura. Nunca un escudo.
+ *   · El reloj corre con segundos en el teléfono (`Text` con `timerInterval`, `showsHours` del
+ *     parche de @expo/ui) y se detiene en 45:00, 90:00, 105:00 o 120:00 (`reloj.tope`); el
+ *     añadido llega del servidor y se lee aparte («90:00 +4»). Así no pasa de 90 ni se corta en la
+ *     Isla, que era el problema del 8 de diciembre.
  *
  * Reglas de la casa que aquí cambian de forma, no de fondo:
  *   · La función viaja como TEXTO a la extensión (directiva 'widget'): no puede importar nada.
  *     Los colores son los de tema.ts escritos a mano y los textos van en los dos idiomas;
  *     `fuera-espejo.test.ts` comprueba que no se separen de tema.ts ni de textos/.
- *   · La prenda es la silueta de jersey del sistema (SF Symbols «tshirt») con los dos colores del
- *     equipo: nunca un escudo. El dibujo de ui/Prenda.tsx no cabe aquí (@expo/ui solo trae figuras
- *     básicas) y una imagen exigiría la ruta del aparato, que el servidor no conoce.
- *   · Las cifras van en SF Rounded Heavy: Bricolage no llega a la extensión (sin verificar que
- *     se pueda; el plugin no copia fuentes).
- *   · El minuto llega del servidor con cada minuto nuevo y se enseña quieto («38'», «90+4'»):
- *     el reloj del teléfono solo sabía «mm:ss» y en la Isla se cortaba (8 de diciembre de 2026).
+ *   · Las piezas son funciones en minúscula que se llaman (`banderin(...)`): un componente con
+ *     Mayúscula anidado lleva `_c` del React Compiler y la tarjeta sale negra.
+ *   · Las cifras van en SF Rounded Heavy: Bricolage no llega a la extensión.
  */
-import { Circle, HStack, Image, RoundedRectangle, Spacer, Text, VStack, ZStack } from "@expo/ui/swift-ui";
-import { activityBackgroundTint, background, cornerRadius, font, foregroundStyle, frame, lineLimit, monospacedDigit, opacity, padding } from "@expo/ui/swift-ui/modifiers";
+import { Circle, HStack, Image, Rectangle, RoundedRectangle, Spacer, Text, VStack, ZStack } from "@expo/ui/swift-ui";
+import { activityBackgroundTint, background, font, foregroundStyle, frame, lineLimit, minimumScaleFactor, monospacedDigit, opacity, padding, resizable, rotationEffect, shapes } from "@expo/ui/swift-ui/modifiers";
 import { createLiveActivity, type LiveActivityEnvironment } from "expo-widgets";
 import type { PropsQuiniela } from "@jaffett23/reglas";
 
@@ -26,12 +30,14 @@ export const NOMBRE = "PartidoQuiniela";
 
 const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) => {
   "widget";
-  /* espejo:colores */ const C = { magenta: "#EF3093", magentaTinta: "#C81F78", tinta: "#0C0B12", tinta2: "#5F5C6B", tinta3: "#8E8B99", lima: "#D8FF5E", verde: "#18A058" }; /* fin */
-  /* espejo:textos */ const TX = { es: { tu: "Tú", final: "Final" }, en: { tu: "You", final: "Final" } }; /* fin */
+  /* espejo:colores */ const C = { magenta: "#EF3093", tinta: "#0C0B12", tinta2: "#5F5C6B", tinta3: "#8E8B99", lima: "#D8FF5E", limaTinta: "#24330A", rojo: "#E5484D", verde: "#18A058" }; /* fin */
+  /* espejo:textos */ const TX = { es: { tu: "Tú", final: "Final", quiniela: "Quiniela" }, en: { tu: "You", final: "Final", quiniela: "Pick'em" } }; /* fin */
   /* espejo:ligas */ const LIGAS: Record<string, string> = { nfl: "NFL", "liga-mx": "Liga MX", laliga: "LaLiga", premier: "Premier", "serie-a": "Serie A", champions: "Champions" }; /* fin */
+  type Equipo = PropsQuiniela["local"];
   const T = p.idioma === "en" ? TX.en : TX.es;
   const liga = LIGAS[p.liga] ?? p.liga;
-  const corre = p.reloj.desde != null && !p.final;
+  const desde = p.reloj.desde;
+  const corre = desde != null && !p.final;
   const quieto = p.final ? T.final : p.reloj.texto;
   const oscuro = env.colorScheme === "dark";
   const tinta = oscuro ? "#FFFFFF" : C.tinta;
@@ -39,18 +45,51 @@ const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) 
   const velo = oscuro ? "#FFFFFF1F" : "#0C0B1212";
   const cifra = (tam: number) => font({ size: tam, weight: "heavy", design: "rounded" });
 
-  const prenda = (e: PropsQuiniela["local"], t: number) => (
-    <ZStack modifiers={[frame({ width: t, height: t })]}>
-      <Image systemName="tshirt.fill" size={t} color={e.c1 ?? C.tinta3} />
-      <Image systemName="tshirt" size={t} color={e.c2 ?? "#0C0B1240"} />
-    </ZStack>
-  );
+  // Colores del equipo: el primario para el degradado, salvo que sea casi blanco o casi negro.
+  const hex = (c: string | null | undefined, d: string) => (c && /^#[0-9a-fA-F]{6}/.test(c) ? c.slice(0, 7) : d);
+  const lum = (h: string) => {
+    const n = parseInt(h.slice(1, 7), 16);
+    const v = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((x) => { const y = x / 255; return y <= 0.03928 ? y / 12.92 : Math.pow((y + 0.055) / 1.055, 2.4); });
+    return 0.2126 * v[0]! + 0.7152 * v[1]! + 0.0722 * v[2]!;
+  };
+  const contraste = (a: string, b: string) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const sobre = (fondo: string, pref: string) => (contraste(fondo, pref) >= 3.2 ? pref : contraste(fondo, "#FFFFFF") > contraste(fondo, C.tinta) ? "#FFFFFF" : C.tinta);
+  const tono = (e: Equipo) => { const c1 = hex(e.c1, C.tinta3); const l = lum(c1); return l > 0.8 || l < 0.02 ? hex(e.c2, c1) : c1; };
+  const degradado = (alfa: string) => background({
+    type: "linearGradient",
+    colors: [tono(p.local) + alfa, tono(p.local) + "00", tono(p.visitante) + "00", tono(p.visitante) + alfa],
+    startPoint: { x: 0, y: 0.5 }, endPoint: { x: 1, y: 0.5 },
+  });
 
-  // El minuto, quieto, como lo da el proveedor: «38'», «90+4'». Llega con cada minuto nuevo (el
-  // servidor lo manda); el reloj que corría solo decía «mm:ss» y en la Isla se cortaba («100:…»).
-  const reloj = (tam: number, color: string, ancho: number) => (
-    <Text modifiers={[font({ size: tam, weight: "bold" }), monospacedDigit(), foregroundStyle(corre ? color : tenue), lineLimit(1), frame({ minWidth: ancho, alignment: "trailing" })]}>{quieto}</Text>
-  );
+  // El banderín (51 · C): el cuerpo y la punta en el primario, la franja de arriba en el
+  // secundario y la abreviatura en el color que se lea.
+  const banderin = (e: Equipo, h: number) => {
+    const w = Math.round(h * 0.8), c1 = hex(e.c1, C.tinta3), c2 = hex(e.c2, "#FFFFFF");
+    return (
+      <ZStack alignment="top" modifiers={[frame({ width: w, height: h })]}>
+        <VStack spacing={-1}>
+          <Rectangle modifiers={[foregroundStyle(c1), frame({ width: w, height: Math.round(h * 0.34) })]} />
+          <Image systemName="triangle.fill" color={c1} modifiers={[resizable(), frame({ width: w, height: Math.round(h * 0.67) }), rotationEffect(180)]} />
+        </VStack>
+        <Rectangle modifiers={[foregroundStyle(c2), frame({ width: w, height: Math.max(2, Math.round(h * 0.1)) })]} />
+        <Text modifiers={[font({ size: Math.round(h * 0.25), weight: "heavy", design: "rounded" }), foregroundStyle(sobre(c1, c2)), lineLimit(1), minimumScaleFactor(0.5),
+          frame({ width: w - 4 }), padding({ top: Math.round(h * 0.15) })]}>{e.abrev}</Text>
+      </ZStack>
+    );
+  };
+
+  // El reloj que corre solo, con segundos, hasta su tope; el añadido, aparte.
+  const reloj = (tam: number, color: string, ancho: number) => {
+    if (!corre) return <Text modifiers={[font({ size: tam, weight: "bold" }), foregroundStyle(color), lineLimit(1), minimumScaleFactor(0.6)]}>{quieto}</Text>;
+    const tope = p.reloj.tope ?? 240;
+    return (
+      <HStack spacing={3}>
+        <Text timerInterval={{ lower: new Date(desde ?? 0), upper: new Date((desde ?? 0) + tope * 60_000) }} countsDown={false} {...{ showsHours: false }}
+          modifiers={[font({ size: tam, weight: "bold" }), monospacedDigit(), foregroundStyle(color), lineLimit(1), minimumScaleFactor(0.6), frame({ width: ancho })]} />
+        {p.reloj.anadido ? <Text modifiers={[font({ size: tam * 0.85, weight: "heavy", design: "rounded" }), foregroundStyle(color)]}>{p.reloj.anadido}</Text> : null}
+      </HStack>
+    );
+  };
 
   const sello = () => (
     <ZStack modifiers={[frame({ width: 18, height: 18 })]}>
@@ -65,77 +104,94 @@ const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) 
     </HStack>
   );
 
-  const marcador = (tam: number, tPrenda: number, color: string) => (
-    <HStack spacing={8}>
-      {prenda(p.local, tPrenda)}
-      <Text modifiers={[font({ size: 15, weight: "bold" }), foregroundStyle(color)]}>{p.local.abrev}</Text>
-      <Spacer />
+  const pastilla = (fondo: string, color: string) => (
+    <Text modifiers={[cifra(13), foregroundStyle(color), padding({ horizontal: 8, vertical: 2 }), background(fondo, shapes.capsule())]}>{`+${p.puntos}`}</Text>
+  );
+
+  const lado = (e: Equipo, color: string) => (
+    <VStack spacing={4} modifiers={[frame({ width: 86 })]}>
+      {banderin(e, 46)}
+      <Text modifiers={[font({ size: 12, weight: "bold" }), foregroundStyle(color), lineLimit(1), minimumScaleFactor(0.7)]}>{e.nombre ?? e.abrev}</Text>
+    </VStack>
+  );
+
+  const marcador = (tam: number, color: string) => (
+    <HStack spacing={6}>
       <Text modifiers={[cifra(tam), monospacedDigit(), foregroundStyle(color)]}>{p.gl}</Text>
       <Text modifiers={[cifra(tam * 0.7), foregroundStyle(color), opacity(0.3)]}>–</Text>
       <Text modifiers={[cifra(tam), monospacedDigit(), foregroundStyle(color)]}>{p.gv}</Text>
-      <Spacer />
-      <Text modifiers={[font({ size: 15, weight: "bold" }), foregroundStyle(color)]}>{p.visitante.abrev}</Text>
-      {prenda(p.visitante, tPrenda)}
     </HStack>
   );
 
-  const tu = (fondo: string, color: string) => (
-    <HStack spacing={5} modifiers={[padding({ horizontal: 10, vertical: 5 }), background(fondo), cornerRadius(14)]}>
-      <Text modifiers={[font({ size: 12.5, weight: "semibold" }), foregroundStyle(color)]}>{T.tu}</Text>
-      <Text modifiers={[cifra(14), foregroundStyle(color)]}>{`${p.tu[0]}–${p.tu[1]}`}</Text>
-    </HStack>
-  );
+  // La cápsula del reloj: negra sobre claro, blanca sobre oscuro; quieta, en el velo.
+  const capFondo = corre ? (oscuro ? "#FFFFFF" : C.tinta) : velo;
+  const capTinta = corre ? (oscuro ? C.tinta : "#FFFFFF") : tinta;
 
   return {
-    // Pantalla de bloqueo: la tarjeta de A.
+    // Pantalla de bloqueo: B «Dos aficiones».
     banner: (
-      <VStack spacing={10} modifiers={[padding({ all: 14 }), activityBackgroundTint(oscuro ? "#0C0B12D1" : "#FFFFFFDB")]}>
+      <VStack spacing={10} modifiers={[padding({ all: 14 }), degradado(oscuro ? "59" : "38"), activityBackgroundTint(oscuro ? "#0C0B12D9" : "#FFFFFFE6")]}>
         <HStack spacing={6}>
           {sello()}
           <Text modifiers={[font({ size: 12, weight: "semibold" }), foregroundStyle(tenue)]}>{liga}</Text>
           <Spacer />
-          {corre ? <Circle modifiers={[foregroundStyle(oscuro ? C.lima : C.magentaTinta), frame({ width: 6, height: 6 })]} /> : null}
-          {reloj(12, oscuro ? C.lima : C.magentaTinta, 44)}
+          <Text modifiers={[font({ size: 12, weight: "semibold" }), foregroundStyle(tenue)]}>{T.quiniela}</Text>
         </HStack>
-        {marcador(40, 26, tinta)}
-        <HStack spacing={8}>
-          {tu(velo, tinta)}
+        <HStack spacing={4}>
+          {lado(p.local, tinta)}
           <Spacer />
+          <VStack spacing={6}>
+            {marcador(42, tinta)}
+            <HStack spacing={5} modifiers={[padding({ horizontal: 10, vertical: 3 }), background(capFondo, shapes.capsule())]}>
+              {corre ? <Circle modifiers={[foregroundStyle(C.rojo), frame({ width: 6, height: 6 })]} /> : null}
+              {reloj(13, capTinta, 40)}
+            </HStack>
+          </VStack>
+          <Spacer />
+          {lado(p.visitante, tinta)}
+        </HStack>
+        <HStack spacing={10}>
+          <Spacer />
+          <HStack spacing={5}>
+            <Text modifiers={[font({ size: 12.5, weight: "semibold" }), foregroundStyle(tenue)]}>{T.tu}</Text>
+            <Text modifiers={[cifra(14), foregroundStyle(tinta)]}>{`${p.tu[0]}–${p.tu[1]}`}</Text>
+          </HStack>
           {casillas(oscuro ? C.lima : C.verde, velo)}
-          <Text modifiers={[cifra(24), foregroundStyle(tinta)]}>{`+${p.puntos}`}</Text>
+          {pastilla(p.puntos > 0 ? C.lima : velo, p.puntos > 0 ? C.limaTinta : tenue)}
+          <Spacer />
         </HStack>
       </VStack>
     ),
-    // El reloj y CarPlay: la tarjeta chica de A.
+    // El reloj y CarPlay: C «Imágenes y marcador».
     bannerSmall: (
-      <VStack spacing={4} modifiers={[padding({ all: 10 })]}>
-        <HStack>
-          <Text modifiers={[font({ size: 11, weight: "semibold" }), foregroundStyle("#FFFFFFB3")]}>{`${p.local.abrev} · ${p.visitante.abrev}`}</Text>
+      <VStack spacing={5} modifiers={[padding({ all: 10 }), frame({ maxWidth: 4000 }), degradado("8C")]}>
+        <HStack spacing={4}>
+          {banderin(p.local, 34)}
           <Spacer />
-          {reloj(11, "#FFFFFFB3", 40)}
+          {marcador(24, "#FFFFFF")}
+          <Spacer />
+          {banderin(p.visitante, 34)}
         </HStack>
-        <HStack>
-          <Text modifiers={[cifra(22), monospacedDigit(), foregroundStyle("#FFFFFF")]}>{`${p.gl}–${p.gv}`}</Text>
+        <HStack spacing={5}>
           <Spacer />
-          <Text modifiers={[cifra(18), foregroundStyle(C.lima)]}>{`+${p.puntos}`}</Text>
+          {reloj(11, "#FFFFFFCC", 34)}
+          <Text modifiers={[font({ size: 11, weight: "semibold" }), foregroundStyle("#FFFFFF99")]}>·</Text>
+          <Text modifiers={[font({ size: 11, weight: "semibold" }), foregroundStyle("#FFFFFFCC")]}>{`${T.tu} ${p.tu[0]}–${p.tu[1]}`}</Text>
+          <Text modifiers={[cifra(11), foregroundStyle(C.lima)]}>{`+${p.puntos}`}</Text>
+          <Spacer />
         </HStack>
       </VStack>
     ),
-    // Isla compacta (C con el minuto): tu prenda local y el marcador; el minuto en lima.
+    // Isla compacta: el banderín local y el marcador; el reloj en lima.
     compactLeading: (
       <HStack spacing={5}>
-        {prenda(p.local, 18)}
+        {banderin(p.local, 20)}
         <Text modifiers={[cifra(14), monospacedDigit(), foregroundStyle("#FFFFFF")]}>{`${p.gl}–${p.gv}`}</Text>
       </HStack>
     ),
-    compactTrailing: (
-      <HStack spacing={4}>
-        {corre ? <Circle modifiers={[foregroundStyle(C.lima), frame({ width: 6, height: 6 })]} /> : null}
-        {reloj(14, C.lima, 44)}
-      </HStack>
-    ),
+    compactTrailing: reloj(14, C.lima, 44),
     minimal: reloj(12, C.lima, 36),
-    // Isla desplegada de A.
+    // Isla desplegada: lo mismo que la tarjeta, en negro.
     expandedLeading: (
       <HStack spacing={6} modifiers={[padding({ leading: 6 })]}>
         {sello()}
@@ -144,18 +200,26 @@ const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) 
     ),
     expandedTrailing: (
       <HStack spacing={5} modifiers={[padding({ trailing: 6 })]}>
-        {corre ? <Circle modifiers={[foregroundStyle(C.lima), frame({ width: 6, height: 6 })]} /> : null}
-        {reloj(12, C.lima, 44)}
+        {corre ? <Circle modifiers={[foregroundStyle(C.rojo), frame({ width: 6, height: 6 })]} /> : null}
+        {reloj(12, C.lima, 40)}
       </HStack>
     ),
     expandedBottom: (
       <VStack spacing={10} modifiers={[padding({ horizontal: 6, bottom: 4 })]}>
-        {marcador(32, 24, "#FFFFFF")}
-        <HStack>
-          {tu("#FFFFFF1F", "#FFFFFF")}
+        <HStack spacing={4}>
+          {lado(p.local, "#FFFFFF")}
           <Spacer />
+          {marcador(34, "#FFFFFF")}
+          <Spacer />
+          {lado(p.visitante, "#FFFFFF")}
+        </HStack>
+        <HStack spacing={10}>
+          <Spacer />
+          <Text modifiers={[font({ size: 12.5, weight: "semibold" }), foregroundStyle("#FFFFFFA6")]}>{T.tu}</Text>
+          <Text modifiers={[cifra(14), foregroundStyle("#FFFFFF")]}>{`${p.tu[0]}–${p.tu[1]}`}</Text>
           {casillas(C.lima, "#FFFFFF29")}
-          <Text modifiers={[cifra(22), foregroundStyle(C.lima)]}>{`+${p.puntos}`}</Text>
+          {pastilla(p.puntos > 0 ? C.lima : "#FFFFFF29", p.puntos > 0 ? C.limaTinta : "#FFFFFFB3")}
+          <Spacer />
         </HStack>
       </VStack>
     ),

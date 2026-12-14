@@ -73,13 +73,13 @@ test("410 y BadDeviceToken matan el token; un 500 no", () => {
   assert.equal(tokenMuerto({ status: 500 }), false);
 });
 
-test("cada minuto nuevo se manda, en iOS y en Android; el mismo minuto, no", () => {
+test("Android manda cada minuto nuevo; iOS solo el añadido (el reloj corre en el teléfono)", () => {
   for (const plataforma of ["ios", "android"] as const) {
     const c = { ...cand(), plataforma };
     const e = planear(c, AHORA)[0]!;
     const actual = { partido_id: e.props.partido_id, tipo: e.props.tipo, token: "t", huella: e.anotar.huella!, reloj_desde: new Date(e.props.reloj.desde!).toISOString(), iniciada_en: new Date(AHORA).toISOString(), envios: 1 };
     const conMinuto = (m: string) => ({ ...c, actual, partidos: c.partidos.map((x) => ({ ...x, minuto: m })) });
-    assert.equal(planear(conMinuto("39'"), AHORA + 60_000).length, 1, plataforma);
+    assert.equal(planear(conMinuto("39'"), AHORA + 60_000).length, plataforma === "android" ? 1 : 0, plataforma);
     assert.equal(planear({ ...c, actual }, AHORA + 20_000).length, 0, plataforma);
   }
 });

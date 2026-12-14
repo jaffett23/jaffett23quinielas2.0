@@ -391,6 +391,27 @@ B Dos aficiones / C Tablero; reloj y auto A Dos renglones (recomendada) / B Nomb
 C Imágenes y marcador; imagen playera / ficha / banderín. El reloj corre en el teléfono y se
 detiene en 45:00 y 90:00 (el añadido lo pone el servidor). Falta: nombre corto en las props.
 
+**Elegido por Braulio el 14 de diciembre de 2026 a las 11:23 de CDMX:** teléfono **B · Dos
+aficiones**, reloj y auto **C · Imágenes y marcador**, imagen **banderín**, nombre corto en una
+migración pequeña y entrega por OTA. Agregó: **se conserva el contorno de Último en pie** (verde
+gana, ámbar empata, rojo pierde), solo en Último en pie, para saber si conservas o pierdes la vida.
+
+Cómo quedó hecho (14 dic):
+- **064** (`actividades_candidatas` manda `nombre` = `equipos.nombre_corto`, 146 de 146 con
+  valor, el más largo de 13 letras). Hasta que se corra, las tarjetas enseñan la abreviatura.
+- **Reloj:** `relojDe` da `tope` (45, 90, 105 o 120) y `anadido` («+3»). En iOS el teléfono
+  cuenta con segundos hasta el tope (`timerInterval`, sin horas) y el añadido va aparte; el
+  servidor ya no manda cada minuto a iOS (`conMinuto` solo en Android), solo cuando cambia el
+  tope o el añadido, un gol o un desfase de más de un minuto.
+- **Banderín en SwiftUI:** rectángulo del primario + `triangle.fill` estirado y volteado, franja
+  del secundario arriba y la abreviatura en el color que contraste. Sin el patrón de rayas (no
+  hay recorte con forma propia en @expo/ui). Degradado: `background` con `linearGradient`.
+- **Tarjeta chica de Fantasy** (pedida en la misma captura): centrada, «Fantasy · J16», el total
+  grande con «pts» y cuántos juegan.
+- **Probado:** 255 + 79 + 14 pruebas; las tres tarjetas se evaluaron con el `ExpoWidgets.bundle`
+  de la 2.1.0 (todas las partes salen, con reloj, degradado y contorno). **Sin probar:** cómo
+  se ve en el teléfono (el banderín con el triángulo del sistema y el degradado son lecturas mías).
+
 ## 5. Fantasy
 
 Paso 1 en `47-fantasy-paso-1.md` (7 de diciembre de 2026). Tabla de precios de prueba con el
