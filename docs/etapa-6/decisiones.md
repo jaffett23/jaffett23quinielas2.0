@@ -1276,6 +1276,17 @@ servidor (10,000 vueltas, `liga_datos` tipo `simulacion`, una migración nueva, 
 Sin compilación, sin Chispas y sin tabla. **Espera que Braulio valide D1–D10** antes del paso 2
 (artefacto `62-simulador.html`).
 
+**D1–D10 VALIDADAS por Braulio el 14 de diciembre de 2026 (14:18 de CDMX):** D1 solo NFL ahora · D2 desempates
+oficiales · D3 relleno tu quiniela → proveedor → «Fuerza 23» · D4 tu quiniela rellena el simulador · D5 el empate
+con pulsación larga · D6 el escenario en el teléfono y se comparte por enlace · D7 sin «clasificado» ni
+«eliminado» · D8 pestaña «Liga» de la NFL siempre y tarjeta en Inicio de la semana 16 al Super Bowl · D9 sin
+«Llevar a mi quiniela» en la primera versión · D10 sin reto ni quiniela de llave por ahora.
+
+**Pedido nuevo con D8:** un apartado en la página web (`jaffett23.com`) para que quien no tiene la app haga sus
+simulaciones y las comparta. Entra al artefacto del paso 2 con sus propias tres variantes. Sin cuenta: el
+escenario vive en la dirección del enlace, igual que el de la app, así que la web abre los enlaces que se
+comparten desde la app.
+
 ## 10. Campeones de temporada
 
 Pedido por Braulio el 14 de diciembre de 2026, el día después de la Final del Apertura 2026:
