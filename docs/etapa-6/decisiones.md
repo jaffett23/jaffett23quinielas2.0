@@ -1592,3 +1592,23 @@ corrida se saltó por la huella.
 - Paso 1 de las demás ligas: `65-simuladores-ligas-paso-1.md`. Corrección de Braulio (16:30 CDMX):
   LaLiga, Premier y Serie A NO llevan simulador; quedan Champions y Liga MX, D1–D10 por validar.
   Lo que pedía era entrar a las páginas de quiniela por liga desde la portada: sección «Elige tu liga».
+
+## 11. Páginas web de Último en pie y Fantasy por liga
+
+Pedido por Braulio el 14 de diciembre de 2026: páginas en jaffett23.com para Último en pie y para
+Fantasy de cada liga, como las de quiniela (`/quiniela-*`). Paso 2, el artefacto:
+`66-paginas-uep-fantasy.html` (https://claude.ai/artifact/TiTRFwfNxMJuEnmcyhNQuD).
+
+- Diez páginas: Último en pie en NFL, Liga MX, LaLiga, Premier y Serie A (la Champions no tiene);
+  Fantasy en Liga MX, LaLiga, Premier, Serie A y Champions (la NFL no tiene).
+- Cuatro piezas con tres variantes, con datos reales de la Premier (J16 y puntos de la J15):
+  1. Último en pie: A Elige uno (recomendada) · B Tu camino · C El semáforo.
+  2. Fantasy: A Arma tu once · B El mercado · C El once de la jornada (recomendada).
+  3. Cómo se juega: A Cuatro fichas (recomendada) · B Una línea · C Cinco jornadas de alguien.
+  4. Cómo se llega: A Pestañas por juego (recomendada) · B La tarjeta de la liga · C Juego primero.
+- Por validar, D1–D8: qué páginas, direcciones (`/ultimo-en-pie-<liga>`, `/fantasy-<liga>`; «survivor»
+  en la descripción, volumen de búsqueda sin verificar), de práctica en el navegador, probabilidad
+  (proveedor en futbol, Fuerza 23 en la NFL, nunca la línea), Fantasy de práctica con 11 y 150,
+  nada sobre personas (31 perfiles), dos lecturas públicas nuevas (`uep_publica`, `fantasy_publica`;
+  número libre al construir, la 073 está apartada) y corregir «3 juegos» de la portada (falta Fantasy).
+- Sin código del sitio hasta que Braulio elija.

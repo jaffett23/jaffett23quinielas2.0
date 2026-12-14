@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Páginas web de Último en pie y Fantasy · tres variantes</title>
+<meta name="claude:search" content="Propuesta, con tres variantes por pieza, de las páginas web públicas de Último en pie y Fantasy para cada liga de una app de quinielas: elegir un equipo que gane para sobrevivir, y armar un once con presupuesto. Cada variante se toca a 390 px, con partidos y precios reales de la Premier League, camisetas de dos colores en vez de escudos. Parecido a un survivor pool y a un fantasy de futbol.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 66. Páginas web de Último en pie y Fantasy por liga, paso 2 (artefacto).
+   Pedido por Braulio el 14 de diciembre de 2026. Valores de apps/sitio/app/portada.css (.pt) y
+   apps/movil/src/tema.ts. Prendas de dos colores: nunca escudos. Solo tema claro (DISENO.md §1). */
+:root{
+  --magenta:#EF3093;--magenta-t:#C81F78;--tinta:#0C0B12;--tinta2:#5F5C6B;--tinta3:#8E8B99;
+  --azul:#1F86EA;--hielo:#5CB0FF;--lima:#D8FF5E;--lima-t:#24330A;--verde:#18A058;--rojo:#E5484D;--ambar:#F5A524;
+  --linea:rgba(20,10,40,.10);--velo:rgba(20,10,40,.06);
+  --vidrio:linear-gradient(140deg,rgba(255,255,255,.92),rgba(255,255,255,.66));
+  --sombra:0 14px 34px -16px rgba(40,20,70,.26),0 1px 0 rgba(255,255,255,.9) inset,0 0 0 .5px rgba(20,10,40,.08);
+  --titulo:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --texto:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sale:cubic-bezier(.22,1,.36,1);
+  color-scheme:light;
+}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--tinta);font:16px/1.55 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible{outline:2px solid var(--magenta);outline-offset:2px;border-radius:8px}
+svg{display:block}
+.pagina{max-width:1240px;margin:0 auto;padding:40px 16px 90px}
+.luz{position:fixed;inset:-20vh -10vw auto;height:70vh;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 50% at 18% 30%,rgba(239,48,147,.10),transparent 70%),radial-gradient(40% 50% at 82% 20%,rgba(92,176,255,.14),transparent 70%)}
+.etapa{font-size:13px;color:var(--tinta2);margin:0 0 10px;font-weight:600}
+h1{font:800 clamp(32px,5vw,52px)/1.04 var(--titulo);letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance;max-width:20ch}
+h2{font:800 clamp(25px,3vw,34px)/1.08 var(--titulo);letter-spacing:-.02em;margin:0 0 8px}
+h3{font:800 19px/1.15 var(--titulo);letter-spacing:-.01em;margin:0}
+.entrada{color:var(--tinta2);max-width:72ch;margin:0 0 22px;font-size:17px}
+.secc{margin-top:72px}
+.secc>p{color:var(--tinta2);max-width:74ch;margin:0 0 20px}
+.indice{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px;margin:0 0 8px}
+.indice a{flex:none;font-size:14px;font-weight:700;color:var(--tinta);text-decoration:none;padding:9px 15px;border-radius:999px;background:var(--vidrio);box-shadow:var(--sombra)}
+@media(min-width:900px){.indice{position:sticky;top:0;z-index:5;background:linear-gradient(#fff 70%,rgba(255,255,255,0))}}
+
+/* mapa de páginas */
+.mapa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px}
+.juego{border-radius:26px;padding:22px;background:var(--vidrio);box-shadow:var(--sombra)}
+.juego.oscuro{background:var(--tinta);color:#fff;box-shadow:none;background-image:radial-gradient(60% 90% at 0% 0%,rgba(239,48,147,.32),transparent 70%),radial-gradient(50% 80% at 100% 100%,rgba(92,176,255,.26),transparent 70%)}
+.juego h3{font-size:24px;margin-bottom:4px}
+.juego>p{margin:0 0 14px;color:var(--tinta2);font-size:15px}
+.juego.oscuro>p{color:rgba(255,255,255,.72)}
+.rutas{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rutas li{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.7);box-shadow:0 0 0 .5px var(--linea);font-size:14.5px}
+.oscuro .rutas li{background:rgba(255,255,255,.08);box-shadow:0 0 0 .5px rgba(255,255,255,.14)}
+.rutas code{font:600 13.5px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.est{flex:none;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--lima);color:var(--lima-t);white-space:nowrap}
+.est.gris{background:var(--velo);color:var(--tinta2)}
+.oscuro .est.gris{background:rgba(255,255,255,.14);color:#fff}
+.fuera{margin-top:10px;font-size:13.5px;color:var(--tinta2)}
+.oscuro .fuera{color:rgba(255,255,255,.66)}
+
+/* decisiones */
+.dec{display:grid;gap:10px;counter-reset:d}
+.d{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;padding:16px 18px;border-radius:20px;background:var(--vidrio);box-shadow:var(--sombra)}
+.d b.n{grid-row:span 3;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--tinta);color:#fff;font:800 16px var(--titulo)}
+.d h3{font-size:17.5px}
+.d p{margin:0;color:var(--tinta2);font-size:15px}
+.d .rec{color:var(--tinta);font-weight:600}
+.d .rec::before{content:"Propongo · ";color:var(--magenta-t);font-weight:800}
+
+/* variantes */
+.vars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,372px),1fr));gap:22px;align-items:start}
+.var{display:grid;gap:12px}
+.vcab{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.letra{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--tinta);color:#fff;font:800 16px var(--titulo);flex:none}
+.reco{font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--magenta);color:#fff}
+.pros{margin:0;padding:0 0 0 18px;font-size:14.5px;color:var(--tinta2)}
+.pros li{margin:3px 0}
+.pros li.mas::marker{content:"+  ";color:var(--verde);font-weight:800}
+.pros li.menos::marker{content:"–  ";color:var(--rojo);font-weight:800}
+
+/* el teléfono */
+.tel{width:100%;max-width:390px;justify-self:center;border-radius:40px;padding:10px;background:var(--tinta);box-shadow:0 30px 60px -30px rgba(40,20,70,.55)}
+.pan{position:relative;height:760px;overflow:auto;border-radius:31px;background:radial-gradient(60% 40% at 8% 0%,rgba(239,48,147,.14),transparent 70%),radial-gradient(55% 40% at 100% 18%,rgba(92,176,255,.20),transparent 70%),#fff;scrollbar-width:none;font-size:15px;line-height:1.45}
+.pan::-webkit-scrollbar{display:none}
+.in{padding:14px 16px 120px}
+.cab{display:flex;align-items:center;gap:8px;font:800 16px var(--titulo);letter-spacing:-.02em;margin-bottom:14px}
+.bola{width:28px;height:28px;border-radius:50%;background:var(--magenta);display:grid;place-items:center;color:#fff;font:800 12px var(--titulo)}
+.cab .ent{margin-left:auto;font:700 13px var(--texto);background:var(--tinta);color:#fff;padding:6px 12px;border-radius:10px}
+.sello{display:inline-flex;gap:6px;align-items:center;padding:5px 11px;border-radius:99px;background:var(--lima);color:var(--lima-t);font-weight:700;font-size:12.5px}
+.hero{display:grid;justify-items:center;text-align:center;gap:10px;padding:6px 0 16px}
+.hero h4{margin:0;font:800 31px/1.03 var(--titulo);letter-spacing:-.03em;text-wrap:balance}
+.hero h4 b{color:var(--magenta);font-weight:inherit}
+.vidas{display:flex;gap:4px;justify-content:center}
+.vidas svg{width:22px;height:22px}
+.fila{display:flex;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--velo);color:var(--tinta2)}
+.chip.on{background:var(--tinta);color:#fff}
+.barra{position:sticky;bottom:10px;margin:16px 0 0;padding:10px 12px;border-radius:20px;background:linear-gradient(140deg,rgba(255,255,255,.97),rgba(255,255,255,.88));box-shadow:var(--sombra);display:flex;align-items:center;gap:10px;justify-content:space-between;z-index:3;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.barra b{display:block;font:800 15.5px/1.15 var(--titulo);letter-spacing:-.01em}
+.barra small{display:block;color:var(--tinta2);font-size:12px}
+.tienda{flex:none;height:38px;padding:0 13px;border-radius:10px;background:var(--tinta);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.nota{font-size:12px;color:var(--tinta3);margin:8px 0 0}
+
+/* Último en pie */
+.par{padding:10px;border-radius:18px;background:var(--vidrio);box-shadow:var(--sombra);margin-bottom:10px}
+.par .hora{font-size:12px;font-weight:700;color:var(--tinta2);display:flex;justify-content:space-between;margin:0 4px 8px}
+.lados{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lado{display:grid;gap:6px;justify-items:start;text-align:left;padding:10px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--linea) inset;transition:box-shadow .15s,transform .12s var(--sale),opacity .15s}
+.lado:active{transform:scale(.97)}
+.lado .nom{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.lado .pct{font:800 20px var(--titulo);font-variant-numeric:tabular-nums}
+.lado .pct small{font:600 11px var(--texto);color:var(--tinta2);margin-left:3px}
+.lado.elegido{box-shadow:0 0 0 2.5px var(--magenta) inset;background:#fff5fa}
+.lado.apagado{opacity:.38}
+.pbar{height:5px;width:100%;border-radius:9px;background:var(--velo);overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:9px;background:var(--tinta)}
+.camino{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.paso{display:grid;justify-items:center;gap:4px;padding:8px 4px;border-radius:14px;background:var(--velo);font-size:12px;font-weight:700;color:var(--tinta2);border:2px solid transparent}
+.paso.on{border-color:var(--magenta);background:#fff;color:var(--tinta)}
+.paso .hueco{width:26px;height:26px;border-radius:8px;border:1.5px dashed var(--tinta3)}
+.rej{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.eq{display:grid;justify-items:center;gap:2px;padding:8px 2px;border-radius:13px;background:#fff;box-shadow:0 0 0 1px var(--linea) inset;font-size:12px;font-weight:800}
+.eq small{font-weight:600;color:var(--tinta3);font-size:10.5px}
+.eq.elegido{box-shadow:0 0 0 2.5px var(--magenta) inset;background:#fff5fa}
+.eq.usado{opacity:.35;text-decoration:line-through}
+.sem{display:grid;gap:6px}
+.sf{display:grid;grid-template-columns:24px minmax(0,1fr) 44px;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--linea) inset;text-align:left}
+.sf .n{font-weight:700;font-size:14px;display:flex;gap:6px;align-items:baseline}
+.sf .n small{color:var(--tinta3);font-weight:600;font-size:11.5px}
+.sf .p{font:800 16px var(--titulo);text-align:right;font-variant-numeric:tabular-nums}
+.sf .pbar{grid-column:2/4;height:4px}
+.sf.elegido{box-shadow:0 0 0 2.5px var(--magenta) inset;background:#fff5fa}
+.grupo{font-size:12px;font-weight:800;color:var(--tinta2);margin:10px 2px 2px;display:flex;align-items:center;gap:6px}
+.grupo i{width:9px;height:9px;border-radius:50%}
+
+/* Fantasy */
+.pres{padding:12px 14px;border-radius:18px;background:var(--vidrio);box-shadow:var(--sombra);margin-bottom:10px}
+.pres .top{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:13px;color:var(--tinta2)}
+.pres .top b{font:800 22px var(--titulo);color:var(--tinta);font-variant-numeric:tabular-nums}
+.pres .top b.mal{color:var(--rojo)}
+.pres .pbar{height:8px;margin-top:8px}
+.pres .pbar i{background:var(--magenta);transition:width .3s var(--sale)}
+.cancha{position:relative;border-radius:22px;padding:14px 6px 12px;background:repeating-linear-gradient(180deg,#1f9a55 0 46px,#22a35b 46px 92px);box-shadow:0 0 0 1px rgba(0,0,0,.08) inset;display:grid;gap:12px;overflow:hidden}
+.cancha::before{content:"";position:absolute;left:50%;top:-34px;width:120px;height:68px;transform:translateX(-50%);border:2px solid rgba(255,255,255,.35);border-radius:0 0 60px 60px}
+.linea{display:flex;justify-content:space-evenly;gap:4px;position:relative}
+.ju{width:72px;display:grid;justify-items:center;gap:3px;color:#fff;text-align:center;position:relative}
+.ju .nm{font-size:10.5px;font-weight:700;line-height:1.1;background:rgba(12,11,18,.78);padding:2px 5px;border-radius:6px;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ju .pr{font-size:10.5px;font-weight:800;color:var(--lima-t);background:var(--lima);padding:1px 6px;border-radius:99px}
+.ju .vac{width:40px;height:40px;border-radius:12px;border:2px dashed rgba(255,255,255,.75);display:grid;place-items:center;font:800 20px var(--titulo)}
+.ju .cap{position:absolute;top:-4px;right:8px;width:18px;height:18px;border-radius:50%;background:var(--tinta);color:#fff;font:800 10px/18px var(--titulo);box-shadow:0 0 0 1.5px #fff}
+.ju.cambia{animation:salta .35s var(--sale)}
+@keyframes salta{from{transform:scale(.8);opacity:.4}}
+.hoja{position:sticky;bottom:0;margin:12px -16px 0;padding:12px 16px 16px;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -12px 30px -14px rgba(40,20,70,.35);z-index:4}
+.hoja h5{margin:0 0 8px;font:800 16px var(--titulo);display:flex;justify-content:space-between;align-items:center}
+.hoja h5 button{font:700 13px var(--texto);color:var(--tinta2);padding:6px 8px}
+.lista{display:grid;gap:6px}
+.jr{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 10px;border-radius:13px;background:#fff;box-shadow:0 0 0 1px var(--linea) inset;text-align:left;font-size:13.5px}
+.jr .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jr .nm small{display:block;font-weight:600;color:var(--tinta3);font-size:11px}
+.jr .pts{font-weight:800;font-size:12px;color:var(--lima-t);background:var(--lima);padding:2px 7px;border-radius:99px;white-space:nowrap}
+.jr .pre{font:800 15px var(--titulo);font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
+.jr:disabled{opacity:.35;cursor:default}
+.jr.dentro{box-shadow:0 0 0 2px var(--magenta) inset;background:#fff5fa}
+.mas{width:30px;height:30px;border-radius:10px;background:var(--tinta);color:#fff;display:grid;place-items:center;font-weight:800}
+.jr.dentro .mas{background:var(--magenta)}
+.filtros{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px}
+.filtros button{flex:none;font-size:13px;font-weight:700;padding:7px 12px;border-radius:99px;background:var(--velo);color:var(--tinta2)}
+.filtros button.on{background:var(--tinta);color:#fff}
+.puntos{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:18px;background:var(--tinta);color:#fff;margin:10px 0}
+.puntos b{font:800 30px var(--titulo);font-variant-numeric:tabular-nums}
+.puntos small{display:block;color:rgba(255,255,255,.7);font-size:12px}
+.puntos .cuesta b{font-size:22px}
+.puntos .cuesta b.mal{color:#ff8a8e}
+.puntos .cuesta b.bien{color:var(--lima)}
+.mini{display:flex;gap:3px;flex-wrap:wrap}
+.mini i{width:12px;height:12px;border-radius:4px;background:var(--velo);box-shadow:0 0 0 1px var(--linea) inset}
+.mini i.on{background:var(--magenta);box-shadow:none}
+
+/* cómo se juega */
+.fichas{display:grid;gap:8px}
+.ficha{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:center;padding:12px;border-radius:18px;background:var(--vidrio);box-shadow:var(--sombra)}
+.ficha .ic{grid-row:span 2;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:800 16px var(--titulo)}
+.ficha b{font:800 16px var(--titulo)}
+.ficha span{color:var(--tinta2);font-size:13.5px}
+.ic.m{background:var(--magenta);color:#fff}.ic.a{background:var(--azul);color:#fff}.ic.l{background:var(--lima);color:var(--lima-t)}.ic.t{background:var(--tinta);color:#fff}
+.ic svg{width:22px;height:22px}
+.linea-t{position:relative;display:grid;gap:14px;padding-left:28px}
+.linea-t::before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--magenta),var(--azul))}
+.linea-t div{position:relative}
+.linea-t div::before{content:"";position:absolute;left:-24px;top:5px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--magenta)}
+.linea-t b{display:block;font:800 16px var(--titulo)}
+.linea-t span{font-size:13.5px;color:var(--tinta2)}
+.demo{padding:14px;border-radius:20px;background:var(--vidrio);box-shadow:var(--sombra)}
+.demo .j{display:grid;grid-template-columns:44px 30px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--linea);font-size:13.5px;opacity:.25;transition:opacity .4s}
+.demo .j.ya{opacity:1}
+.demo .j:last-child{border:0}
+.demo .r{font-weight:800;font-size:12px;padding:2px 8px;border-radius:99px}
+.r.g{background:#e3f6ec;color:#0f6b3b}.r.e{background:#fff3dc;color:#8a5a00}.r.p{background:#fde4e5;color:#a3262a}
+.demo .vidas{justify-content:flex-start;margin:4px 0 8px}
+.otra{margin-top:8px;font-size:12.5px;color:var(--tinta2)}
+.otra button{font-weight:700;color:var(--magenta-t);text-decoration:underline;text-underline-offset:3px}
+
+/* cómo se llega */
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:var(--velo);margin:0 0 14px}
+.seg button{padding:9px 4px;border-radius:12px;font-weight:700;font-size:13px;color:var(--tinta2)}
+.seg button.on{background:#fff;color:var(--tinta);box-shadow:0 4px 12px -6px rgba(40,20,70,.35)}
+.seg button:disabled{opacity:.35;cursor:default}
+.ligas{display:grid;grid-template-columns:1fr;gap:10px}
+.lc{padding:14px;border-radius:20px;background:var(--vidrio);box-shadow:var(--sombra)}
+.lc b{font:800 19px var(--titulo);display:block;margin-bottom:10px}
+.lc .js{display:flex;gap:6px;flex-wrap:wrap}
+.lc .js span{font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--linea) inset}
+.lc .js span.p{background:var(--tinta);color:#fff;box-shadow:none}
+.lc .js span.no{opacity:.35}
+.jg{padding:16px;border-radius:22px;margin-bottom:10px;display:grid;gap:6px}
+.jg b{font:800 22px var(--titulo);letter-spacing:-.02em}
+.jg span{font-size:13.5px}
+.jg .ls{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.jg .ls i{font-style:normal;font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.55)}
+.jg.q{background:var(--magenta);color:#fff}.jg.q .ls i{background:rgba(255,255,255,.2)}
+.jg.u{background:var(--tinta);color:#fff}.jg.u .ls i{background:rgba(255,255,255,.14)}
+.jg.f{background:var(--lima);color:var(--lima-t)}
+.tambien{display:grid;gap:8px;margin-top:14px}
+.tambien a{display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:18px;background:var(--vidrio);box-shadow:var(--sombra);font-weight:700;color:inherit;text-decoration:none}
+.tambien a small{display:block;font-weight:500;color:var(--tinta2);font-size:12.5px}
+
+/* qué sigue */
+.pasos{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.pasos li{padding:16px 18px;border-radius:20px;background:var(--vidrio);box-shadow:var(--sombra)}
+.pasos b{display:block;font:800 17px var(--titulo);margin-bottom:4px}
+.pasos span{font-size:14.5px;color:var(--tinta2)}
+.pide{margin-top:18px;padding:20px 22px;border-radius:24px;background:var(--tinta);color:#fff}
+.pide b{font:800 20px var(--titulo)}
+.pide p{margin:6px 0 0;color:rgba(255,255,255,.78)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="luz"></div>
+<div class="pagina">
+  <p class="etapa">Etapa 6 · 66 · Paso 2 · Pedido por Braulio el 14 de diciembre de 2026</p>
+  <h1>Último en pie y Fantasy, una página por liga</h1>
+  <p class="entrada">Diez páginas nuevas en jaffett23.com, hermanas de /quiniela-premier-league: se juegan de práctica sin cuenta y mandan a la app para que cuente. Abajo, cuatro piezas con tres variantes cada una; todas se tocan. Los partidos son los de la Jornada 16 de la Premier y los jugadores, los que más sumaron en la Jornada 15, sacados de la base.</p>
+  <nav class="indice" aria-label="Secciones">
+    <a href="#paginas">Las diez páginas</a><a href="#decisiones">Decisiones</a><a href="#uep">1 · Último en pie</a><a href="#fantasy">2 · Fantasy</a><a href="#como">3 · Cómo se juega</a><a href="#llega">4 · Cómo se llega</a><a href="#sigue">Qué necesito</a>
+  </nav>
+
+  <section class="secc" id="paginas" style="margin-top:40px">
+    <h2>Diez páginas, cinco por juego</h2>
+    <p>Las direcciones siguen el molde de las de la quiniela: el juego y la liga, con guiones. Cada liga entra donde el juego existe hoy.</p>
+    <div class="mapa">
+      <div class="juego oscuro">
+        <h3>Último en pie</h3>
+        <p>Elige un equipo que gane. Cinco vidas por edición.</p>
+        <ul class="rutas" id="rutasU"></ul>
+        <p class="fuera">La Champions no tiene Último en pie (regla del negocio), así que no tiene página.</p>
+      </div>
+      <div class="juego">
+        <h3>Fantasy</h3>
+        <p>Arma tu once con 150 y suma lo que hacen en la cancha.</p>
+        <ul class="rutas" id="rutasF"></ul>
+        <p class="fuera">La NFL no tiene Fantasy todavía, así que no tiene página.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secc" id="decisiones">
+    <h2>Lo que hay que decidir antes de construir</h2>
+    <p>Cada punto trae lo que propongo. Si alguno no te convence, dímelo con su número.</p>
+    <div class="dec" id="dec"></div>
+  </section>
+
+  <section class="secc" id="uep">
+    <h2>1 · Último en pie: la parte que se juega</h2>
+    <p>La pieza central de la página. Las tres usan la Jornada 16 de la Premier (19 al 21 de dic). Toca un equipo para elegirlo. Las probabilidades son de muestra: el proveedor todavía no publica las de esta jornada, y la página real enseña las barras solo cuando existen.</p>
+    <div class="vars" id="varsU"></div>
+  </section>
+
+  <section class="secc" id="fantasy">
+    <h2>2 · Fantasy: la parte que se juega</h2>
+    <p>Con 150 de presupuesto, un máximo de 3 por equipo y un capitán que dobla, como en la app. Los precios son los de la temporada y los puntos, los de la Jornada 15. La muestra trae a 28 jugadores; la página real usa los 544 con precio de la Premier.</p>
+    <div class="vars" id="varsF"></div>
+  </section>
+
+  <section class="secc" id="como">
+    <h2>3 · Cómo se juega, en la misma página</h2>
+    <p>Es el «Así se cuenta» de la quiniela. Se ve con Último en pie; la versión de Fantasy usa la misma forma con plantilla, presupuesto, capitán y retos.</p>
+    <div class="vars" id="varsC"></div>
+  </section>
+
+  <section class="secc" id="llega">
+    <h2>4 · Cómo se llega a cada página</h2>
+    <p>Hoy la portada tiene «Elige tu liga» con seis tarjetas que van a la quiniela. Aquí se decide cómo se pasa de un juego a otro dentro de una liga y cómo se entra desde la portada.</p>
+    <div class="vars" id="varsL"></div>
+  </section>
+
+  <section class="secc" id="sigue">
+    <h2>Qué necesito de ti, y qué viene después</h2>
+    <ul class="pasos">
+      <li><b>Hoy</b><span>Que elijas una variante por pieza (o mezcles) y valides D1–D8.</span></li>
+      <li><b>Paso 3 · la base</b><span>Dos lecturas públicas de solo lectura en una migración nueva, con su ensayo dentro de una transacción que se deshace. La aplicas tú en el SQL Editor.</span></li>
+      <li><b>Paso 4 · el sitio</b><span>Las diez páginas, títulos y descripciones con su prueba, sitemap y las entradas. Probadas a 390 px antes de avisarte.</span></li>
+      <li><b>Sin compilar</b><span>Todo vive en el sitio: no toca la app ni las tiendas.</span></li>
+    </ul>
+    <div class="pide"><b>Para avanzar</b><p>Dime algo como «Último en pie A, Fantasy C, Cómo se juega B, Cómo se llega A; D1–D8 bien». Si una decisión te cambia algo, la nombro de nuevo antes de construir.</p></div>
+  </section>
+</div>
+
+<script>
+{
+const $=(s)=>document.querySelector(s);
+const esc=(t)=>String(t).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let idc=0;
+const JER="M7 2 4 3.5 1 8l3.5 2L6 8.5V22h12V8.5l1.5 1.5L23 8l-3-4.5L17 2c-1.4 1.6-3 2.3-5 2.3S8.4 3.6 7 2Z";
+const EQ={BRE:["#ffffff","#e30613","rayas","Brentford"],NEW:["#ffffff","#111111","rayas","Newcastle"],BOU:["#da291c","#111111","rayas","Bournemouth"],COV:["#87cced","#ffffff","liso","Coventry"],MNC:["#6cabdd","#5b9bd5","liso","Man City"],HUL:["#f5a12d","#111111","rayas","Hull"],LEE:["#ffffff","#ffcd00","liso","Leeds"],FUL:["#ffffff","#111111","liso","Fulham"],LIV:["#c8102e","#a50d25","liso","Liverpool"],TOT:["#ffffff","#132257","liso","Spurs"],BHA:["#ffffff","#0057b8","rayas","Brighton"],IPS:["#0000fa","#f5f2dc","liso","Ipswich"],NFO:["#dd0000","#ffffff","liso","Nottm Forest"],EVE:["#003399","#ffffff","liso","Everton"],SUN:["#ffffff","#eb172b","rayas","Sunderland"],CRY:["#1b458f","#c4122e","rayas","C Palace"],ARS:["#ef0107","#ffffff","liso","Arsenal"],MAN:["#da291c","#111111","liso","Man United"],CHE:["#034694","#ffffff","liso","Chelsea"],AVL:["#670e36","#95bfe5","liso","Aston Villa"]};
+function camisa(ab,t=24){
+  const [c1,c2,pat]=EQ[ab]||["#ccc","#999","liso"];const k="j"+(idc++);
+  const dentro=pat==="rayas"?`<rect x="0" y="0" width="24" height="24" fill="${c1}"/><rect x="7.2" y="0" width="3" height="24" fill="${c2}"/><rect x="13.8" y="0" width="3" height="24" fill="${c2}"/>`
+    :`<rect x="0" y="0" width="24" height="24" fill="${c1}"/><rect x="0" y="0" width="6.3" height="24" fill="${c2}"/><rect x="17.7" y="0" width="7" height="24" fill="${c2}"/>`;
+  return `<svg width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="${k}"><path d="${JER}"/></clipPath></defs><g clip-path="url(#${k})">${dentro}</g><path d="${JER}" fill="none" stroke="rgba(12,11,18,.55)" stroke-width="1"/></svg>`;
+}
+const CORA='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.4C1 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.6h2c.7-1.4 2.2-2.6 4.3-2.6 3.7 0 5.7 3.8 4.3 7.1C19.5 16.4 12 21 12 21Z" fill="var(--magenta)" stroke="var(--tinta)" stroke-width="1.4"/></svg>';
+const CORAV='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.4C1 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.6h2c.7-1.4 2.2-2.6 4.3-2.6 3.7 0 5.7 3.8 4.3 7.1C19.5 16.4 12 21 12 21Z" fill="none" stroke="var(--tinta3)" stroke-width="1.4" stroke-dasharray="2 2"/></svg>';
+const vidas=(n,t=5)=>`<div class="vidas" aria-label="${n} vidas">${CORA.repeat(n)}${CORAV.repeat(t-n)}</div>`;
+const cab='<div class="cab"><span class="bola">23</span>Jaffett23<span class="ent">Entrar</span></div>';
+const barra=(b,s,boton="Descargar")=>`<div class="barra"><div><b>${b}</b><small>${s}</small></div><span class="tienda">${boton}</span></div>`;
+
+/* ---------- las diez páginas ---------- */
+const U=[["ultimo-en-pie-nfl","Semana 15"],["ultimo-en-pie-liga-mx","Clausura · 8 ene",1],["ultimo-en-pie-laliga","Jornada 17"],["ultimo-en-pie-premier-league","Jornada 16"],["ultimo-en-pie-serie-a","Jornada 16"]];
+const F=[["fantasy-liga-mx","Clausura · 8 ene",1],["fantasy-laliga","Jornada 17"],["fantasy-premier-league","Jornada 16"],["fantasy-serie-a","Jornada 16"],["fantasy-champions-league","Jornada 7 · 19 ene",1]];
+const ruta=(r)=>`<li><code>/${r[0]}</code><span class="est${r[2]?" gris":""}">${r[1]}</span></li>`;
+$("#rutasU").innerHTML=U.map(ruta).join("");$("#rutasF").innerHTML=F.map(ruta).join("");
+
+/* ---------- decisiones ---------- */
+const D=[
+ ["Qué páginas","Último en pie en NFL, Liga MX, LaLiga, Premier y Serie A. Fantasy en Liga MX, LaLiga, Premier, Serie A y Champions.","Las diez desde el día uno. Liga MX y Champions, antes de su arranque, enseñan la cuenta regresiva y ya dejan armar con los precios cargados (Clausura: 557 jugadores; Champions: 965)."],
+ ["Direcciones y búsqueda","La gente busca «survivor» más que «último en pie», y «fantasy» más que cualquier otra palabra. El volumen de búsqueda está sin verificar.","/ultimo-en-pie-premier-league y /fantasy-premier-league. «Survivor» entra en la descripción y en el texto oculto del título, no en la dirección, para que el nombre de la casa sea el que se queda. Título y descripción, con la misma regla pura de ligas-publicas.ts (60 y 160) y su prueba."],
+ ["De práctica, como la quiniela","Lo que se elige o se arma vive en el navegador y no llega a ninguna cuenta.","La barra lo dice en una línea y manda a la tienda. No se promete que lo hecho espera en la app, porque no es cierto."],
+ ["La probabilidad que se enseña","En futbol existe la del proveedor; en la NFL no hay, y la línea del mercado nunca sale.","Futbol: la del proveedor, rotulada «según el proveedor», solo cuando ya la publicó. NFL: la de Fuerza 23, rotulada así, que ya es pública en /simulador/nfl. Sin ninguna de las dos, la fila va sin barra."],
+ ["El Fantasy de práctica","La plantilla real son 14 (11 y 3 en la banca), con cambios, retos y presupuesto que sube.","En la web, solo los 11 titulares con 150, 3 por equipo, alineación válida (1 POR, 3–5 DEF, 2–5 MED, 1–3 DEL) y capitán. La cuenta de «cuánto habrías hecho» usa los puntos reales de la última jornada jugada: respuesta al momento, sin esperar."],
+ ["Nada sobre personas","Hay 31 perfiles. Cualquier cifra agregada («el 40 % eligió al City») delataría a alguien con tan pocos.","Sin tablas, sin «los más elegidos» y sin plantillas ajenas. Sí Pronos en Último en pie: su equipo se ve cuando empieza su partido, igual que su marcador en la quiniela. En Fantasy, Pronos no sale hasta que juegue (paso propio)."],
+ ["De dónde salen los datos","Hoy anon no puede leer precios, puntos de Fantasy ni el estado de las ediciones.","Dos funciones públicas de solo lectura, como liga_publica (041): uep_publica(clave) y fantasy_publica(clave), sin datos de personas. Página estática que se refresca cada 2 minutos (Último en pie) y cada 10 (Fantasy: los precios no cambian en la edición). Número: el primero libre al construir (la 073 está apartada para la Tabla C de Fantasy)."],
+ ["Un arreglo de paso","La franja negra de la portada dice «3 juegos: Quiniela, Último en pie y Pronos». Pronos no es un juego y falta Fantasy.","«3 juegos · Quiniela, Último en pie y Fantasy», en el mismo cambio."]
+];
+$("#dec").innerHTML=D.map((d,i)=>`<div class="d"><b class="n">D${i+1}</b><h3>${d[0]}</h3><p>${d[1]}</p><p class="rec">${d[2]}</p></div>`).join("");
+
+/* ---------- datos de la Premier ---------- */
+// J16 · probabilidades de MUESTRA (local, empate, visita)
+const J16=[["BRE","NEW","sáb 6:30",[.38,.27,.35]],["BOU","COV","sáb 9:00",[.55,.24,.21]],["MNC","HUL","sáb 9:00",[.78,.14,.08]],["LEE","FUL","sáb 9:00",[.40,.29,.31]],["LIV","TOT","sáb 11:30",[.62,.21,.17]],["BHA","IPS","dom 8:00",[.58,.24,.18]],["NFO","EVE","dom 8:00",[.44,.30,.26]],["SUN","CRY","dom 8:00",[.34,.29,.37]],["ARS","MAN","dom 10:30",[.57,.23,.20]],["CHE","AVL","lun 14:00",[.47,.26,.27]]];
+const CAL={16:J16.map((p)=>[p[0],p[1]]),17:"AVL-LEE FUL-BHA EVE-SUN TOT-BOU IPS-BRE HUL-LIV NEW-MNC COV-CHE MAN-NFO CRY-ARS",18:"TOT-BHA HUL-LEE EVE-MNC MAN-SUN NEW-NFO FUL-ARS CRY-BOU COV-BRE IPS-CHE AVL-LIV",19:"LEE-EVE BHA-MAN LIV-COV ARS-IPS BRE-CRY NFO-FUL SUN-HUL BOU-AVL CHE-NEW MNC-TOT"};
+for(const k of [17,18,19])CAL[k]=CAL[k].split(" ").map((s)=>s.split("-"));
+const pct=(x)=>Math.round(x*100);
+
+/* ---------- 1 · Último en pie ---------- */
+const sU={a:null,b:{16:null,17:null,18:null,19:null},bj:16,c:null};
+function uA(){
+  const filas=J16.map((p,i)=>{
+    const lado=(k)=>{const ab=p[k],pr=k?p[3][2]:p[3][0],id=ab;const el=sU.a===id,ap=sU.a&&!el;
+      return `<button class="lado${el?" elegido":""}${ap?" apagado":""}" data-u="a" data-v="${id}" aria-pressed="${el}"><span class="nom">${camisa(ab)}${esc(EQ[ab][3])}</span><span class="pct">${pct(pr)}%<small>gana</small></span><span class="pbar"><i style="width:${pct(pr)}%"></i></span></button>`;};
+    return `<div class="par"><div class="hora"><span>${p[2]}</span><span>empate ${pct(p[3][1])}%</span></div><div class="lados">${lado(0)}${lado(1)}</div></div>`;}).join("");
+  const sel=sU.a?`${EQ[sU.a][3]}`:"";
+  return `${cab}<div class="hero"><span class="sello">Premier League · Jornada 16</span><h4>Uno que gane. <b>Y sigues.</b></h4>${vidas(5)}</div>${filas}<p class="nota">% según el proveedor, antes del partido · horas en tu zona</p>${barra(sU.a?`Elegiste ${esc(sel)}`:"Elige uno",sU.a?"Aquí es de práctica. Para que cuente, en la app.":"Si empata o pierde, cuesta una vida")}`;
+}
+function uB(){
+  const j=sU.bj,usados=Object.entries(sU.b).filter(([k,v])=>v&&+k!==j).map(([,v])=>v);
+  const pasos=[16,17,18,19].map((n)=>`<button class="paso${n===j?" on":""}" data-u="bj" data-v="${n}">J${n}${sU.b[n]?camisa(sU.b[n],26):'<span class="hueco"></span>'}</button>`).join("");
+  const eqs=CAL[j].flatMap(([l,v])=>[[l,v,"L"],[v,l,"V"]]).map(([ab,riv,lv])=>{const us=usados.includes(ab),el=sU.b[j]===ab;
+    return `<button class="eq${el?" elegido":""}${us?" usado":""}" data-u="b" data-v="${ab}" ${us?"disabled":""} aria-pressed="${el}">${camisa(ab,28)}${ab}<small>${lv==="L"?"vs":"en"} ${riv}</small></button>`;}).join("");
+  const n=Object.values(sU.b).filter(Boolean).length;
+  return `${cab}<div class="hero"><span class="sello">Premier League · 1.ª edición, J1–J19</span><h4>Cuatro jornadas. <b>Cuatro equipos distintos.</b></h4>${vidas(5)}</div><div class="camino">${pasos}</div><div class="rej">${eqs}</div>${barra(n===4?"Tu cierre de edición":`Llevas ${n} de 4`,n===4?"De práctica. En la app eliges jornada a jornada.":"Un equipo usado ya no vuelve en la edición")}`;
+}
+function uC(){
+  const t=J16.flatMap((p)=>[[p[0],p[1],p[3][0],"vs"],[p[1],p[0],p[3][2],"en"]]).sort((a,b)=>b[2]-a[2]);
+  const g=[["Arriba de 55 %","var(--verde)",(x)=>x>=.55],["De 35 a 55 %","var(--ambar)",(x)=>x>=.35&&x<.55],["Abajo de 35 %","var(--rojo)",(x)=>x<.35]];
+  const cuerpo=g.map(([tt,c,f])=>{const fs=t.filter((x)=>f(x[2]));if(!fs.length)return"";
+    return `<div class="grupo"><i style="background:${c}"></i>${tt}</div>`+fs.map(([ab,riv,pr,lv])=>{const el=sU.c===ab;
+      return `<button class="sf${el?" elegido":""}" data-u="c" data-v="${ab}" aria-pressed="${el}">${camisa(ab)}<span class="n">${esc(EQ[ab][3])}<small>${lv} ${riv}</small></span><span class="p">${pct(pr)}%</span><span class="pbar"><i style="width:${pct(pr)}%;background:${c}"></i></span></button>`;}).join("");}).join("");
+  return `${cab}<div class="hero"><span class="sello">Premier League · Jornada 16</span><h4>¿Quién gana <b>seguro?</b></h4><span class="chip">Cierra sáb 6:30</span></div><div class="sem">${cuerpo}</div><p class="nota">% de ganar según el proveedor, antes del partido</p>${barra(sU.c?`Elegiste ${esc(EQ[sU.c][3])}`:"Elige uno",sU.c?"De práctica. Para que cuente, en la app.":"5 vidas por edición")}`;
+}
+
+/* ---------- 2 · Fantasy ---------- */
+const JUG=[
+ ["C. Kelleher","POR","BRE",20.5,8],["J. Trafford","POR","LEE",21,8],["K. Tzolakis","POR","HUL",20.5,7],["L. Horníček","POR","NEW",17,6],["Z. Suzuki","POR","AVL",15.5,6],["M. Ellborg","POR","SUN",5,0],
+ ["K. Lewis-Potter","DEF","BRE",23,12],["T. Harwood-Bellis","DEF","AVL",8.5,6],["T. Mings","DEF","AVL",9.5,6],["I. Maatsen","DEF","AVL",10.5,6],["S. van den Berg","DEF","BRE",12,6],["J. Gomez","DEF","LIV",7,5],["W. Saliba","DEF","ARS",5.5,2],
+ ["M. Ødegaard","MED","ARS",21,12],["D. Osorio","MED","CRY",10,9],["J. Murphy","MED","NEW",13,9],["J. Anthony","MED","BRE",18,8],["J. Manzambi","MED","AVL",18.5,8],["D. Gómez","MED","BHA",21,8],["P. Neto","MED","CHE",19.5,8],["T. Dibling","MED","EVE",9,7],["M. Rashford","MED","MAN",9,4],
+ ["N. Jackson","DEL","AVL",19,14],["M. Fernández-Pardo","DEL","NEW",9,10],["J. Mateta","DEL","CRY",11.5,10],["D. Ndoye","DEL","NFO",12.5,9],["Alysson","DEL","AVL",13.5,9],["Kevin","DEL","FUL",7,2]
+].map((j,i)=>({i,nm:j[0],pos:j[1],eq:j[2],pr:j[3],pt:j[4]}));
+const TOPE=150,FORM={POR:1,DEF:4,MED:3,DEL:3};
+const sFa={xi:[],cap:null,abierta:null},sFb={xi:[],cap:null,filtro:"Todos"},sFc={xi:[0,6,7,8,13,14,15,16,22,23,24],cap:22,mejor:null};
+const costo=(xi)=>xi.reduce((s,i)=>s+JUG[i].pr,0);
+const suma=(xi,cap)=>xi.reduce((s,i)=>s+JUG[i].pt*(i===cap?2:1),0);
+const porEq=(xi,eq)=>xi.filter((i)=>JUG[i].eq===eq).length;
+const fmt=(n)=>(Math.round(n*10)/10).toLocaleString("es-MX",{minimumFractionDigits:n%1?1:0,maximumFractionDigits:1});
+function ju(i,cap,datos){
+  if(i==null)return `<button class="ju" ${datos}><span class="vac">+</span><span class="nm">${datos.includes("POR")?"Portero":"Elegir"}</span></button>`;
+  const j=JUG[i];return `<button class="ju" ${datos}>${i===cap?'<span class="cap">C</span>':""}${camisa(j.eq,40)}<span class="nm">${esc(j.nm.replace(/^.\. /,""))}</span><span class="pr">${fmt(j.pr)}</span></button>`;
+}
+function presu(xi){const c=costo(xi);return `<div class="pres"><div class="top"><span>Presupuesto</span><span><b class="${c>TOPE?"mal":""}">${fmt(c)}</b> de ${TOPE}</span></div><div class="pbar"><i style="width:${Math.min(100,c/TOPE*100)}%"></i></div></div>`;}
+function fA(){
+  const s=sFa,lineas=["DEL","MED","DEF","POR"].map((pos)=>{const dentro=s.xi.filter((i)=>JUG[i].pos===pos);const huecos=Array.from({length:FORM[pos]},(_,k)=>dentro[k]??null);
+    return `<div class="linea">${huecos.map((i)=>ju(i,s.cap,`data-f="a" data-pos="${pos}" data-i="${i??""}"`)).join("")}</div>`;}).join("");
+  let hoja="";
+  if(s.abierta){const pos=s.abierta;const op=JUG.filter((j)=>j.pos===pos&&!s.xi.includes(j.i)).sort((a,b)=>b.pr-a.pr);
+    hoja=`<div class="hoja"><h5>${({POR:"Porteros",DEF:"Defensas",MED:"Medios",DEL:"Delanteros"})[pos]}<button data-f="acierra">Cerrar</button></h5><div class="lista">${op.map((j)=>{const no=porEq(s.xi,j.eq)>=3||costo(s.xi)+j.pr>TOPE;
+      return `<button class="jr" data-f="aelige" data-i="${j.i}" ${no?"disabled":""}>${camisa(j.eq)}<span class="nm">${esc(j.nm)}<small>${esc(EQ[j.eq][3])}</small></span><span class="pts">${j.pt} pts</span><span class="pre">${fmt(j.pr)}</span></button>`;}).join("")}</div></div>`;}
+  const lleno=s.xi.length===11;
+  const res=lleno?`<div class="puntos"><div><small>Con estos once, en la J15</small><b>${suma(s.xi,s.cap)}</b></div><div class="cuesta"><small>${s.cap==null?"Toca a uno para capitán":"Capitán: "+esc(JUG[s.cap].nm)}</small></div></div>`:"";
+  return `${cab}<div class="hero"><span class="sello">Premier League · Fantasy · Jornada 16</span><h4>Once jugadores. <b>150 para ficharlos.</b></h4></div>${presu(s.xi)}<div class="cancha">${lineas}</div>${res}${hoja||barra(lleno?"Tu once está listo":`Llevas ${s.xi.length} de 11`,lleno?"De práctica. Para que cuente, en la app.":"Toca un hueco · 3 por equipo como mucho")}`;
+}
+function fB(){
+  const s=sFb,f=s.filtro;const ls=JUG.filter((j)=>f==="Todos"||j.pos===f).sort((a,b)=>b.pt-a.pt||b.pr-a.pr);
+  const cuenta=(pos)=>s.xi.filter((i)=>JUG[i].pos===pos).length;
+  const filas=ls.map((j)=>{const d=s.xi.includes(j.i);const no=!d&&(cuenta(j.pos)>=FORM[j.pos]||porEq(s.xi,j.eq)>=3||costo(s.xi)+j.pr>TOPE||s.xi.length>=11);
+    return `<button class="jr${d?" dentro":""}" data-f="b" data-i="${j.i}" ${no?"disabled":""} aria-pressed="${d}">${camisa(j.eq)}<span class="nm">${esc(j.nm)}<small>${j.pos} · ${esc(EQ[j.eq][3])} · ${fmt(j.pr)}</small></span><span class="pts">${j.pt} pts</span><span class="mas">${d?"✓":"+"}</span></button>`;}).join("");
+  const mini=["POR","DEF","MED","DEL"].map((p)=>Array.from({length:FORM[p]},(_,k)=>`<i class="${k<cuenta(p)?"on":""}"></i>`).join("")).join("");
+  return `${cab}<div class="hero"><span class="sello">Premier League · Fantasy · Jornada 16</span><h4>El mercado, <b>abierto.</b></h4></div>${presu(s.xi)}<div class="filtros">${["Todos","POR","DEF","MED","DEL"].map((x)=>`<button class="${x===f?"on":""}" data-f="bfil" data-v="${x}">${x}</button>`).join("")}</div><div class="lista">${filas}</div><p class="nota">Puntos de la Jornada 15 · precio fijo toda la temporada</p><div class="barra"><div><b>${s.xi.length===11?`${suma(s.xi,null)} pts en la J15`:`${s.xi.length} de 11`}</b><div class="mini" aria-hidden="true">${mini}</div></div><span class="tienda">Descargar</span></div>`;
+}
+function fC(){
+  const s=sFc,c=costo(s.xi),p=suma(s.xi,s.cap),ok=c<=TOPE;
+  if(ok&&(s.mejor==null||p>s.mejor))s.mejor=p;
+  const lineas=["DEL","MED","DEF","POR"].map((pos)=>`<div class="linea">${s.xi.filter((i)=>JUG[i].pos===pos).map((i)=>ju(i,s.cap,`data-f="c" data-i="${i}"`)).join("")}</div>`).join("");
+  return `${cab}<div class="hero"><span class="sello">Premier League · Fantasy · Jornada 15</span><h4>El once que más sumó <b>no cabía en 150.</b></h4></div><div class="puntos"><div><small>Suma, con ${esc(JUG[s.cap].nm.replace(/^.\. /,""))} de capitán</small><b>${p}</b></div><div class="cuesta" style="text-align:right"><small>Cuesta</small><b class="${ok?"bien":"mal"}">${fmt(c)}</b></div></div><div class="cancha">${lineas}</div>${barra(ok?`¡Cabe! ${p} pts${s.mejor&&s.mejor>p?` · tu mejor ${s.mejor}`:""}`:`Te pasas por ${fmt(c-TOPE)}`,ok?"Ahora arma el de la J16 en la app":"Toca a uno para cambiarlo por otro más barato",ok?"Descargar":"Descargar")}<p class="otra"><button data-f="creset">Volver al once original</button></p>`;
+}
+
+/* ---------- 3 · Cómo se juega ---------- */
+const sCc={paso:0};
+const HIST=[["J1","ARS","Gana","g",5],["J2","LIV","Empata","e",4],["J3","MNC","Gana","g",4],["J4","CHE","Pierde","p",3],["J5","NEW","Gana","g",3]];
+function cA(){return `${cab}<div class="hero"><span class="sello">Último en pie · Premier League</span><h4>Así <b>se sobrevive</b></h4></div><div class="fichas">
+<div class="ficha"><span class="ic m">1</span><b>Uno por jornada</b><span>Tiene que ganar.</span></div>
+<div class="ficha"><span class="ic a">${CORA.replace('fill="var(--magenta)"','fill="#fff"')}</span><b>Cinco vidas</b><span>Empate, derrota o no elegir: una menos.</span></div>
+<div class="ficha"><span class="ic l">×</span><b>Sin repetir</b><span>Un equipo usado no vuelve en la edición.</span></div>
+<div class="ficha"><span class="ic t">2</span><b>Dos ediciones</b><span>J1–J19 y J20–J38. Quien queda en pie, gana el podio.</span></div></div><p class="otra">Reglas completas →</p>${barra("Juega la J16","De práctica aquí, de verdad en la app")}`;}
+function cB(){return `${cab}<div class="hero"><span class="sello">Último en pie · Premier League</span><h4>Una jornada, <b>de principio a fin</b></h4></div><div class="linea-t">
+<div><b>Eliges</b><span>Un equipo de la jornada, antes de que empiece su partido.</span></div>
+<div><b>Se juega</b><span>Si gana, sigues igual. Si empata o pierde, una vida menos.</span></div>
+<div><b>Se tacha</b><span>Ese equipo ya no se elige en la edición.</span></div>
+<div><b>Siguiente</b><span>Con 0 vidas quedas fuera. Con 5 de arranque, hay margen.</span></div></div><p class="otra" style="margin-top:16px">Desempate: más vidas, luego diferencia de goles.</p>${barra("Juega la J16","De práctica aquí, de verdad en la app")}`;}
+function cC(){const n=sCc.paso;const v=n?HIST[n-1][4]:5;
+  return `${cab}<div class="hero"><span class="sello">Último en pie · Premier League</span><h4>Cinco jornadas <b>de alguien</b></h4></div><div class="demo">${vidas(v)}${HIST.map((h,i)=>`<div class="j${i<n?" ya":""}"><b>${h[0]}</b>${camisa(h[1],26)}<span>${esc(EQ[h[1]][3])}</span><span class="r ${h[3]}">${h[2]}${h[3]==="g"?"":" · −1"}</span></div>`).join("")}</div><p class="otra"><button data-c="sig">${n<5?"Siguiente jornada":"Otra vez"}</button></p>${barra("Juega la J16","De práctica aquí, de verdad en la app")}`;}
+
+/* ---------- 4 · Cómo se llega ---------- */
+const sL={a:1};
+function lA(){const t=["Quiniela","Último en pie","Fantasy"],h=[
+ `<div class="hero"><span class="sello">Premier League · Jornada 16</span><h4>¿Cómo quedan? <b>Pon tu marcador.</b></h4></div><div class="par"><div class="hora"><span>sáb 9:00</span><span>Abierto</span></div><div class="fila">${camisa("MNC")}<b>Man City</b><span style="margin-left:auto" class="chip">— : —</span>${camisa("HUL")}</div></div>`,
+ `<div class="hero"><span class="sello">Premier League · Jornada 16</span><h4>Uno que gane. <b>Y sigues.</b></h4>${vidas(5)}</div><div class="par"><div class="lados"><span class="lado"><span class="nom">${camisa("MNC")}Man City</span><span class="pct">78%</span></span><span class="lado"><span class="nom">${camisa("HUL")}Hull</span><span class="pct">8%</span></span></div></div>`,
+ `<div class="hero"><span class="sello">Premier League · Fantasy · Jornada 16</span><h4>Once jugadores. <b>150 para ficharlos.</b></h4></div>${presu([])}`][sL.a];
+ return `${cab}<div class="seg" role="tablist">${t.map((x,i)=>`<button role="tab" class="${i===sL.a?"on":""}" data-l="${i}" aria-selected="${i===sL.a}">${x}</button>`).join("")}</div>${h}<p class="nota">En la Champions la pestaña de Último en pie no aparece; en la NFL, la de Fantasy tampoco.</p>${barra("Tres juegos, una liga","La dirección cambia con la pestaña")}`;}
+function lB(){const L=[["NFL",[1,1,0]],["Liga MX",[1,1,1]],["LaLiga",[1,1,1]],["Premier League",[1,1,1]],["Serie A",[1,1,1]],["Champions League",[1,0,1]]];
+ return `${cab}<h4 style="font:800 26px/1.05 var(--titulo);margin:4px 0 4px;letter-spacing:-.02em">Elige tu liga</h4><p class="nota" style="margin:0 0 12px">La sección que ya está en la portada, con un renglón más por tarjeta.</p><div class="ligas">${L.map(([n,j])=>`<div class="lc"><b>${n}</b><div class="js">${["Quiniela","Último en pie","Fantasy"].map((x,i)=>j[i]?`<span class="${i===0?"p":""}">${x}</span>`:"").join("")}</div></div>`).join("")}</div>`;}
+function lC(){return `${cab}<h4 style="font:800 26px/1.05 var(--titulo);margin:4px 0 12px;letter-spacing:-.02em">Elige tu juego</h4>
+<div class="jg q"><b>Quiniela</b><span>El marcador de cada partido.</span><div class="ls"><i>NFL</i><i>Liga MX</i><i>LaLiga</i><i>Premier</i><i>Serie A</i><i>Champions</i></div></div>
+<div class="jg u"><b>Último en pie</b><span>Uno que gane, cinco vidas.</span><div class="ls"><i>NFL</i><i>Liga MX</i><i>LaLiga</i><i>Premier</i><i>Serie A</i></div></div>
+<div class="jg f"><b>Fantasy</b><span>Once jugadores, 150 para ficharlos.</span><div class="ls"><i>Liga MX</i><i>LaLiga</i><i>Premier</i><i>Serie A</i><i>Champions</i></div></div>
+<div class="tambien"><a href="#llega"><span>Índice /ultimo-en-pie<small>Una tarjeta por liga, como /simulador</small></span><span>→</span></a><a href="#llega"><span>Índice /fantasy<small>Con la jornada abierta y la fecha de arranque</small></span><span>→</span></a></div>`;}
+
+/* ---------- montar ---------- */
+const VU=[["A","Elige uno",1,uA,["El partido completo a la vista: se compara local contra visita de un vistazo.","Mismo molde que la quiniela por liga: quien vino de ahí ya sabe usarla."],["Diez filas: el favorito claro no salta solo."]],
+ ["B","Tu camino",0,uB,["Enseña lo que hace distinto al juego: planear sin repetir hasta cerrar la edición.","Con la 1.ª edición de la Premier en J16–J19, hoy encaja perfecto."],["Necesita el calendario de varias jornadas; en la NFL, con 18 semanas, el camino se acorta a las que faltan.","Sin probabilidades, pide más pensar."]],
+ ["C","El semáforo",0,uC,["La pregunta de todos («¿quién gana seguro?») contestada en orden.","Muy compartible."],["Sin probabilidad del proveedor (días antes, o la NFL sin Fuerza 23) se queda sin su gracia.","Empuja a todos al mismo favorito."]]];
+const VF=[["A","Arma tu once",0,fA,["La cancha de la app, idéntica: quien entra después ya la conoce.","Respuesta al momento: «con estos once, en la J15, habrías hecho N»."],["Once toques en huecos antes de ver algo; en web se cansa más que en la app."]],
+ ["B","El mercado",0,fB,["Lo que más se busca en Google: precios y puntos por jugador.","Se arma desde la lista, con la cancha resumida abajo."],["Sin cancha a la vista se siente menos «juego».","Es la pieza que más datos pide a la base."]],
+ ["C","El once de la jornada",1,fC,["Abre con un reto que engancha en un segundo: 118 puntos, cuesta 163; bájalo a 150.","Cambia cada semana sola, con datos reales: siempre hay algo nuevo que ver.","Enseña presupuesto, capitán y tope por equipo sin explicarlos."],["Juega con la jornada pasada; la que viene se arma en la app (que es lo que queremos)."]]];
+const VC=[["A","Cuatro fichas",1,cA,["El mismo «Así se cuenta» de la quiniela: el sitio se siente uno.","Se lee en cinco segundos."],["Lo más conocido; no sorprende."]],
+ ["B","Una línea",0,cB,["Cuenta el orden de una jornada, que es lo que más se pregunta."],["Más texto que las otras dos."]],
+ ["C","Cinco jornadas de alguien",0,cC,["Se entiende sin leer: las vidas caen al tocar.","En Fantasy sería un recibo de puntos que se llena."],["Ocupa media pantalla para algo que se mira una vez."]]];
+const VL=[["A","Pestañas por juego",1,lA,["En cada página se pasa de un juego a otro sin volver a la portada.","Cada pestaña es su dirección: Google indexa las tres."],["La quiniela por liga recibe un cambio pequeño (la tira de pestañas)."]],
+ ["B","La tarjeta de la liga",0,lB,["Se monta sobre «Elige tu liga», que ya está en la portada.","Seis tarjetas, todo a dos toques."],["Dentro de cada página no hay forma de pasar a otro juego, salvo al pie."]],
+ ["C","Juego primero",0,lC,["Dos índices nuevos (/ultimo-en-pie y /fantasy), como /simulador.","Le da a cada juego su propia puerta."],["Tres secciones casi iguales en la portada; más que leer."]]];
+function monta(sel,lista,cls){$(sel).innerHTML=lista.map((v,i)=>`<div class="var"><div class="vcab"><span class="letra">${v[0]}</span><h3>${v[1]}</h3>${v[2]?'<span class="reco">Recomendada</span>':""}</div><div class="tel"><div class="pan"><div class="in" id="${cls}${i}">${v[3]()}</div></div></div><ul class="pros">${v[4].map((t)=>`<li class="mas">${t}</li>`).join("")}${v[5].map((t)=>`<li class="menos">${t}</li>`).join("")}</ul></div>`).join("");}
+monta("#varsU",VU,"u");monta("#varsF",VF,"f");monta("#varsC",VC,"c");monta("#varsL",VL,"l");
+const pinta=(cls,i,lista)=>{const el=document.getElementById(cls+i);el.innerHTML=lista[i][3]();};
+
+document.addEventListener("click",(e)=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;
+  if(d.u==="a"){sU.a=sU.a===d.v?null:d.v;pinta("u",0,VU);}
+  else if(d.u==="bj"){sU.bj=+d.v;pinta("u",1,VU);}
+  else if(d.u==="b"){sU.b[sU.bj]=sU.b[sU.bj]===d.v?null:d.v;if(sU.b[sU.bj]&&sU.bj<19)sU.bj++;pinta("u",1,VU);}
+  else if(d.u==="c"){sU.c=sU.c===d.v?null:d.v;pinta("u",2,VU);}
+  else if(d.f==="a"){const i=d.i===""?null:+d.i;if(i==null){sFa.abierta=d.pos;}else if(sFa.xi.length===11){sFa.cap=sFa.cap===i?null:i;}else{sFa.xi=sFa.xi.filter((x)=>x!==i);if(sFa.cap===i)sFa.cap=null;}pinta("f",0,VF);}
+  else if(d.f==="aelige"){sFa.xi.push(+d.i);sFa.abierta=null;pinta("f",0,VF);}
+  else if(d.f==="acierra"){sFa.abierta=null;pinta("f",0,VF);}
+  else if(d.f==="b"){const i=+d.i;sFb.xi=sFb.xi.includes(i)?sFb.xi.filter((x)=>x!==i):[...sFb.xi,i];pinta("f",1,VF);}
+  else if(d.f==="bfil"){sFb.filtro=d.v;pinta("f",1,VF);}
+  else if(d.f==="c"){const i=+d.i,j=JUG[i];const resto=sFc.xi.filter((x)=>x!==i);
+    const alt=JUG.filter((o)=>o.pos===j.pos&&!resto.includes(o.i)&&(o.i===i||porEq(resto,o.eq)<3)).sort((a,b)=>b.pt-a.pt||a.pr-b.pr);
+    const sig=alt[(alt.findIndex((o)=>o.i===i)+1)%alt.length];sFc.xi=sFc.xi.map((x)=>x===i?sig.i:x);
+    if(sFc.cap===i)sFc.cap=sFc.xi.reduce((m,x)=>JUG[x].pt>JUG[m].pt?x:m,sFc.xi[0]);pinta("f",2,VF);}
+  else if(d.f==="creset"){sFc.xi=[0,6,7,8,13,14,15,16,22,23,24];sFc.cap=22;pinta("f",2,VF);}
+  else if(d.c==="sig"){sCc.paso=sCc.paso<5?sCc.paso+1:0;pinta("c",2,VC);}
+  else if(d.l!=null){sL.a=+d.l;pinta("l",0,VL);}
+});
+}
+</script>
+</body>
+</html>
