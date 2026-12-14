@@ -1166,3 +1166,41 @@ oficiales completos, relleno con tu quiniela → probabilidad del proveedor → 
 servidor (10,000 vueltas, `liga_datos` tipo `simulacion`, migración 062) y «Qué necesita tu equipo».
 Sin compilación, sin Chispas y sin tabla. **Espera que Braulio valide D1–D10** antes del paso 2
 (artefacto `62-simulador.html`).
+
+## 10. Campeones de temporada
+
+Pedido por Braulio el 14 de diciembre de 2026, el día después de la Final del Apertura 2026:
+«ser reconocido como ganador de una temporada debería ser uno de los pilares fundamentales de la
+aplicación». La Liga MX pasó sola al Clausura 2027 y nadie vio a los ganadores.
+
+**Artefacto 62** (presentación de 15 diapositivas): `docs/etapa-6/62-campeones/`
+(https://claude.ai/artifact/41vinyEAVxuEetU4nNsYxN).
+
+**Lo medido en la base ese día:**
+
+- Apertura 2026 (temporada 6): campeón de México **Benhamin26** (123 puntos, 8 exactos, 17
+  jornadas); 2.º brauliorobles23 (110, 12 exactos, el que más); 3.º Pronos23 (92). 11 personas
+  en México; 2 le ganaron a Pronos. Grupo «Liga Mx» (5 personas): Benhamin26. Último en pie:
+  la edición del Apertura no tuvo jugadores (se abrió el 4 dic). No hubo Fantasy.
+- El anillo de campeón (025, `otorgar_logros`) se entrega con `not t.vigente and t.termina <
+  current_date`, al primero de **cada** país y sin mínimo: le tocaría también a la cuenta de
+  revisión de tiendas (ZZ, 4 puntos), a Perú (2) y a Colombia (1). Y depende de que la temporada
+  siguiente ya esté cargada: la NFL coronaría en mayo. La Champions guarda como `termina` el fin
+  de su fase de liga (27 ene).
+- Primeros campeones que vienen: Último en pie edición 1 de Premier (3 ene), NFL (9 ene),
+  LaLiga y Serie A (10 y 11 ene); quiniela NFL tras el Super Bowl (14 feb, sin confirmar por la
+  NFL); Liga MX Clausura (mayo); ligas europeas (30 may); Champions (5 jun, Madrid).
+
+**Propuesta:** cuatro títulos (país, grupo, Último en pie, Fantasy) y menciones sin pieza;
+mínimo de 10 por país y 5 por grupo; cuentas internas fuera; Pronos con su lugar en el podio
+pero sin título; coronación 12 h después del último partido, disparada por la última ronda (y
+botón «Coronar» en el panel), con una tabla de campeones inmutable; oro como color nuevo solo
+para campeones. Tres piezas con tres variantes: ceremonia (A Telón, B Hoja, **C Tu temporada**),
+marca en las tablas (**A Sello**, B Aro dorado, C Defiende el título) y archivo (A Vitrina, B
+Temporadas, **C Salón de la fama** con la vitrina de A). Recomendadas en negritas. D1 a D9 en
+la diapositiva 14.
+
+**062 · el anillo espera a la coronación:** escrita el 14 dic 2026, sin aplicar. Pone el anillo
+detrás del interruptor `anillo_automatico`, que nace apagado. Espera el sí de Braulio.
+
+Estado: **espera elección de Braulio.**

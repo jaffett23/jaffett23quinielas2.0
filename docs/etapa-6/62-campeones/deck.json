@@ -1,0 +1,10 @@
+{"v":5,"createdOnFiles":{"v":1,"at":"2026-12-14T16:21:34Z"},"lists":"css","format":{"v":1,"shared":["project/deck.css"]},"title":"Campeones de temporada","cover":"portada",
+"order":["portada","campeon","silencio","pilar","quien","cuando","recorrido","ceremonia","marca","archivo","avisos","calendario","construccion","decisiones","recomendacion"],
+"sections":{
+"s1":{"description":"Lo que pasó: el Apertura 2026 tiene campeón y la app no lo dijo.","start":"portada"},
+"s2":{"description":"Las reglas: qué títulos existen, quién puede ganarlos y cuándo se coronan.","start":"pilar"},
+"s3":{"description":"Dónde se ve: el recorrido del campeón y tres variantes por pieza.","start":"recorrido"},
+"s4":{"description":"Lo que sigue: el calendario de campeones, la construcción y lo que se decide.","start":"calendario"}},
+"faces":{"bricolage-grotesque":{"family":"Bricolage Grotesque","href":"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500..800&display=swap"},
+"dm-sans":{"family":"DM Sans","href":"https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&display=swap"}},
+"designSystems":[]}
