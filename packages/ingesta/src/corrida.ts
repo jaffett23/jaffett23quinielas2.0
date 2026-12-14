@@ -24,12 +24,13 @@ import { LIGAS } from "./ligas.ts";
 import { correrLigaDatos, type ResultadoLigaDatos } from "./ligas-datos.ts";
 import { correrNoticias, type ResultadoNoticias } from "./noticias.ts";
 import { correrPronos, resultadoUepVacio, type ResultadoPronos } from "./pronos-corrida.ts";
+import { correrSimulacion, type ResultadoSimulacion } from "./simulacion.ts";
 
 export type Modo = "vivo" | "completo" | "manual";
 export type ResultadoLiga = { liga: string; partidos?: number; cambios?: number; ms: number; error?: string };
 /** Lo que hizo `pozos_resolver()` (040): pozos que cerraron, se repartieron o se cancelaron por falta de gente. */
 export type ResultadoPozos = { cerrados: number; repartidos: number; cancelados: number };
-export type Resultado = { modo: Modo; ligas: ResultadoLiga[]; calificados: number; detalles: ResultadoDetalles; ligaDatos: ResultadoLigaDatos; noticias: ResultadoNoticias; pronos: ResultadoPronos; pozos: ResultadoPozos | { error: string }; coronadas: Record<string, unknown> | { error: string }; cuentas: ResultadoCuentas | null; cotejo: ResultadoCotejo | null; consumo: Consumo[]; incidencias: ResultadoIncidencias; avisos: ResultadoAvisos; ms: number };
+export type Resultado = { modo: Modo; ligas: ResultadoLiga[]; calificados: number; detalles: ResultadoDetalles; ligaDatos: ResultadoLigaDatos; simulacion: ResultadoSimulacion; noticias: ResultadoNoticias; pronos: ResultadoPronos; pozos: ResultadoPozos | { error: string }; coronadas: Record<string, unknown> | { error: string }; cuentas: ResultadoCuentas | null; cotejo: ResultadoCotejo | null; consumo: Consumo[]; incidencias: ResultadoIncidencias; avisos: ResultadoAvisos; ms: number };
 
 type Respuesta = { partidos: number; cambios: number };
 
@@ -71,6 +72,8 @@ export async function correr(base: Base, modo: Modo, pedidas: string[] = [], aho
   let ligaDatos: ResultadoLigaDatos;
   try { ligaDatos = await correrLigaDatos(base, ligas.filter((l) => (l.cambios ?? 0) > 0).map((l) => l.liga), ahora.getTime()); }
   catch (e) { ligaDatos = { pedidos: 0, guardados: 0, errores: [e instanceof Error ? e.message : String(e)] }; }
+  // El simulador de postemporada (072): solo corre si cambió un resultado, un estatus o una división.
+  const simulacion = await correrSimulacion(base);
   if (modo !== "vivo") await rpc(base, "uep_asegurar_todas").catch(() => {});
   // Las noticias no gastan cupo de API-Sports: son RSS, y se piden como mucho cada media hora.
   const noticias = await correrNoticias(base).catch((e): ResultadoNoticias => ({ feeds: 0, guardadas: 0, errores: [e instanceof Error ? e.message : String(e)] }));
@@ -89,5 +92,5 @@ export async function correr(base: Base, modo: Modo, pedidas: string[] = [], aho
   const incidencias = await avisarIncidencias(base).catch((e): ResultadoIncidencias => ({ enviadas: 0, a: 0, error: e instanceof Error ? e.message : String(e) }));
   // Las notificaciones al final: para entonces ya se calificó, se resolvieron los retos y cerraron las jornadas.
   const avisos = await correrAvisos(base).catch((e): ResultadoAvisos => ({ generados: 0, enviados: 0, mensajes: 0, errores: [e instanceof Error ? e.message : String(e)] }));
-  return { modo, ligas, calificados, detalles, ligaDatos, noticias, pronos, pozos, coronadas, cuentas, cotejo, consumo, incidencias, avisos, ms: Date.now() - t0 };
+  return { modo, ligas, calificados, detalles, ligaDatos, simulacion, noticias, pronos, pozos, coronadas, cuentas, cotejo, consumo, incidencias, avisos, ms: Date.now() - t0 };
 }

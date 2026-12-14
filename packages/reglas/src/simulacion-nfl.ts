@@ -6,7 +6,7 @@
  * diciembre de 2026 (docs/etapa-6/61-simulador-paso-1.md §5.3).
  *
  * Juega lo que falta N veces (10,000 por omisión) con la probabilidad de cada
- * partido —la del proveedor si existe, si no Fuerza 23— y siembra cada vuelta
+ * partido —Fuerza 23: la NFL no tiene predicción del proveedor— y siembra cada vuelta
  * con `sembrarNfl`, desempates oficiales incluidos. De ahí salen:
  *
  * - por equipo: probabilidad de clasificar, de ganar la división, de ser el 1

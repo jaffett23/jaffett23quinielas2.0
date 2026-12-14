@@ -4,7 +4,7 @@
  * Función pura. Un Elo con margen de victoria, alimentado SOLO con los
  * resultados de la temporada que ya guardamos. Decidido el 14 de diciembre de
  * 2026 (docs/etapa-6/decisiones.md §9, D3): rellena los partidos del
- * simulador que no tienen ni tu quiniela ni la probabilidad del proveedor, y
+ * simulador que no tienen tu quiniela (la NFL no tiene predicción del proveedor), y
  * mueve la simulación de la temporada.
  *
  * **Nunca usa la línea del mercado** (es solo de Pronos y no sale a la app) ni

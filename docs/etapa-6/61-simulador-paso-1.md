@@ -27,8 +27,8 @@ ese mismo día. Lo que no se pudo comprobar lleva «sin verificar».
 6. **Lo que nos separa de ESPN:** los **desempates oficiales completos** (ESPN usa cinco pasos
    simplificados), la **probabilidad de clasificar** de cada equipo, y **«Qué necesita tu equipo»**:
    qué resultados de esta semana le ayudan más a tu favorito.
-7. **El relleno automático** sale de la probabilidad del proveedor cuando existe y, si no, de un
-   índice de fuerza propio calculado con los resultados de la temporada. **Nunca** de la línea del
+7. **El relleno automático** sale de un índice de fuerza propio («Fuerza 23») calculado con los
+   resultados de la temporada (en la NFL el proveedor no da probabilidad: ver §5.1). **Nunca** de la línea del
    mercado ni del marcador de Pronos.
 8. **Se puede rellenar con tu quiniela:** si ya pusiste marcador en un partido, el simulador
    arranca con lo que tú dijiste.
@@ -177,10 +177,15 @@ como «clasificado» (D7).
 En este orden, y cada fila dice de dónde salió:
 
 1. **Tu quiniela.** Si ya pusiste marcador, el simulador usa tu marcador (D4).
-2. **La probabilidad del proveedor**, la misma que ya enseña la Previa, rotulada como tal. Hoy
-   solo existe para los partidos de las próximas ~48 horas (1 de 65 en la NFL al momento de la
-   lectura).
-3. **Un índice de fuerza propio** para todo lo demás (§5.2).
+2. **Un índice de fuerza propio**, «Fuerza 23», para todo lo demás (§5.2).
+
+> **Corrección del 14 de diciembre de 2026 (paso 4).** Esta sección decía que en medio iba «la
+> probabilidad del proveedor» y que existía para 1 de 65 partidos de la NFL. Era un error de
+> lectura mío: esa cifra salía de `partido_contexto`, que es **la línea del mercado** (020, solo
+> para Pronos, sin lectura para nadie). La predicción del proveedor vive en
+> `partido_detalle.datos->prediccion` y **solo existe para el futbol** (016); API-Sports no la da
+> para la NFL. En la NFL el orden queda: **tu quiniela → Fuerza 23.** Si algún día el simulador
+> llega al futbol, ahí sí entra el proveedor en medio, como decía D3.
 
 Lo que **nunca** se usa: la línea del mercado (es solo para Pronos y nunca sale a la app) y el
 marcador de Pronos (se ve cuando el partido empieza; rellenar con él lo enseñaría antes).
@@ -234,8 +239,7 @@ proyectada y lo que falta se sigue eligiendo partido a partido.
 
 - **Sin premios y sin apuestas.** El simulador no da Chispas, no tiene tabla y no se compite con
   él. Se queda fuera de toda la conversación del régimen legal.
-- **Probabilidades:** la del proveedor ya se enseña rotulada; la nuestra es un modelo propio, no
-  un momio, y se rotula igual («Fuerza 23 · 64 %»). Ninguna cifra se escribe como cuota.
+- **Probabilidades:** la nuestra es un modelo propio, no un momio, y se rotula igual («Fuerza 23 · 64 %»). Ninguna cifra se escribe como cuota.
 - **Escudos:** prenda, como en todo el producto. También en la imagen para compartir.
 - **Integridad:** el simulador no escribe nada que puntúe. Si se aprueba «Llevar a mi quiniela»
   (D9), pasa por la misma función que guarda predicciones, con su cierre validado por Postgres.

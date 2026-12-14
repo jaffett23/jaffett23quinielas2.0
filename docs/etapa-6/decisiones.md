@@ -1279,7 +1279,7 @@ Pedido por Braulio el 14 de diciembre de 2026, con la Playoff Machine de ESPN co
 
 **Paso 1 · propuesta**, escrita el 14 de diciembre de 2026: `61-simulador-paso-1.md`. Recomienda la NFL
 sola para esta temporada (Champions en enero y Liga MX en marzo, cada una con su fila), desempates
-oficiales completos, relleno con tu quiniela → probabilidad del proveedor → índice propio «Fuerza 23»
+oficiales completos, relleno con tu quiniela → probabilidad del proveedor (en la NFL no existe: ver la corrección más abajo) → índice propio «Fuerza 23»
 (nunca la línea del mercado ni el marcador de Pronos), probabilidad de clasificar por simulación en el
 servidor (10,000 vueltas, `liga_datos` tipo `simulacion`, una migración nueva, la siguiente libre) y «Qué necesita tu equipo».
 Sin compilación, sin Chispas y sin tabla. **Espera que Braulio valide D1–D10** antes del paso 2
@@ -1513,6 +1513,30 @@ equipo** (lectura mía de «la primera la Llave al centro y la segunda la C»).
 - 296 pruebas de reglas en verde (+23 nuevas). `tsc` de reglas limpio. El `tsc` de `apps/movil` ya fallaba antes por
   `ui/BarraLateral.tsx` (no es de este paso).
 
-**Siguiente (paso 4, espera validación):** la migración (siguiente número libre) que deja a `liga_datos` guardar
-`simulacion`, y la simulación al final de la ingesta completa de la NFL.
+**Paso 3 VALIDADO por Braulio el 14 de diciembre de 2026 («Ok», 14:54 de CDMX).**
+
+**Corrección (14 de diciembre de 2026, al empezar el paso 4).** En la NFL **no existe la probabilidad del
+proveedor**: la cifra que el paso 1 y el artefacto 62 rotularon «Proveedor» (PIT en JAX 72 %, «1 de 65») salía de
+`partido_contexto`, que es la línea del mercado (020, solo para Pronos). La predicción del proveedor está en
+`partido_detalle.datos->prediccion` y solo es de futbol (016). D3 queda, para la NFL, **tu quiniela → Fuerza 23**.
+Corregidos `61-simulador-paso-1.md` §5.1 y el artefacto 62 (la muestra ahora dice Fuerza 23 · 57 %).
+
+**Paso 4 · la simulación en el servidor** (14 de diciembre de 2026):
+- `supabase/migrations/072_simulador_nfl.sql`: `liga_datos.tipo` admite `simulacion`;
+  `simulacion_nfl_entrada()` (solo `service_role`: equipos con división, jugados con marcador, pendientes con id,
+  fecha y semana, y una **huella** md5 de todo eso más la huella de lo guardado); `simulador_nfl()` (anon y
+  authenticated: la simulación guardada sin la huella y la prenda de los 32, para la app y la web sin cuenta).
+  Ninguna de las dos lee `partido_contexto`. Cancelado sale; pospuesto queda pendiente.
+- Ensayo **12/12** en Postgres local (001–071 + la 072, la temporada 2025 real como datos):
+  `/mnt/project-files/ensayos/072-simulador-nfl-ensayo.sql`.
+- `packages/ingesta/src/simulacion.ts`: `calcularSimulacion` (pura: Fuerza 23 con lo jugado, probabilidad de cada
+  pendiente, 10,000 vueltas con la huella como semilla) y `correrSimulacion`, que corre al final de **cada**
+  corrida (vivo y completa) pero **solo si la huella cambió**: en la práctica, cuando termina un partido de la NFL o
+  cambia un estatus. Exige 32 equipos en 8 divisiones de 4; si no, no guarda y deja el error en el resultado.
+  3 pruebas nuevas (83 en ingesta).
+- Corrida en seco con la temporada 2026 real (207 jugados, 65 pendientes): **2.1 s y 47 KB**. Sin guardar.
+
+**Siguiente:** que Braulio corra la 072 (y su ensayo) en el SQL Editor; la siguiente corrida de la ingesta
+guarda la primera simulación. Luego el paso 5: la app (Tablero, Mitades, Medidor, La raya) y la web
+`/simulador/nfl`.
 
