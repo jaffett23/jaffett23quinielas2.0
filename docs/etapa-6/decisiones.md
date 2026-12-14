@@ -863,6 +863,32 @@ Para probar con partidos reales antes del Clausura, y aprovechando que en la app
 - Probado a 390 px con los datos reales de LaLiga (Inicio, armar y el mercado). Coin sigue apagado: solo los 2
   cambios gratis. Con el Clausura se decide si LaLiga sigue o se apaga; cada temporada guarda lo suyo aparte.
 
+### Premier y Serie A de prueba; la Champions espera (14 de diciembre de 2026)
+
+Braulio pidió preparar Premier, Champions y Serie A (14 dic, 10:14 CDMX).
+
+- **Premier 2026-27** (temporada 8): historia J1–J15 jugada, 149 partidos, 8 peticiones; 544 precios
+  (4 en 23: Verbruggen, Haaland, Lewis-Potter, Groß). Abre en la J15 (le quedan partidos del lunes) y
+  sigue con la J16.
+- **Serie A 2026-27** (temporada 9): 148 partidos, 8 peticiones; 667 precios (Rabiot, Bremer, Mandas,
+  Malen en 23). Abre en la J15 y sigue con la J16.
+- **La Champions NO quedó prendida.** Dos razones:
+  1. **Los equipos de la base son por liga**: el Real Madrid de la Champions (66) no es el de LaLiga
+     (139). Un jugador tiene un solo `equipo_id`, y `fantasy_guardar_cifras` lo cambia al de cada
+     partido que juega: con la Champions prendida, el equipo de 367 jugadores saltaría entre su liga y
+     la Champions, y con él los cierres, el tope de 3 por equipo y el «por jugar». Se ve al cargar la
+     historia (se deshizo volviendo a cargar LaLiga, Premier y Serie A). Arreglo: el equipo de cada
+     jugador **por edición** (en `fantasy_precios`), una migración propia.
+  2. **Solo cuentan jornadas regulares**: a la Champions le quedan dos (J7 19–20 ene y J8 27–28 ene);
+     las eliminatorias no cuentan.
+  Sus precios (965) se cargaron y se borraron; la historia (108 partidos, 6 peticiones) se queda.
+- **Lo que cambió en la carga** (`fantasy-carga.ts`): la posición se corrige solo a los jugadores de la
+  liga de la temporada (con la Champions, la historia de una copa cambiaba la posición de 37 de liga);
+  los precios van solo a quien juega hoy en un equipo de la edición (se quitaron 7 de LaLiga y 9 de la
+  Premier que se fueron a otra liga; el de LaLiga que está en una plantilla se quedó).
+- Costo total: 55 peticiones de futbol (incluye volver a cargar LaLiga, Premier y Serie A); en vivo, 0
+  de más.
+
 ## LFA · pitch a la liga (9 de diciembre de 2026)
 
 - **Contacto:** Gonzalo Sevilla, comisionado y Managing Director de la LFA Finsus (Récord, marzo de
