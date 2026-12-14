@@ -20,6 +20,7 @@ import { useLigasFantasy, useMiFantasy, type LigaFantasy } from "@/fantasy/datos
 import { ordenarPorCierre } from "@jaffett23/reglas";
 import { type Juego, SelectorJuego } from "@/home/SelectorJuego";
 import { TiraUrgente } from "@/home/TiraUrgente";
+import { TarjetaRaya } from "@/simulador/Entradas";
 import { useSesion } from "@/sesion/Sesion";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
@@ -90,6 +91,7 @@ export default function Home() {
               <>
                 <TiraUrgente partidos={urgentes} />
                 {porCierre.map((l) => <FilaQuiniela key={l.liga_id} liga={l} alTocar={() => router.navigate(`/liga/${l.clave}`)} />)}
+                {porCierre.some((l) => l.clave === "nfl") ? <TarjetaRaya ahora={ahora} /> : null}
               </>
             )}
             {juego === "uep" && !uepAbierto && (

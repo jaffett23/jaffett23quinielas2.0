@@ -1,0 +1,87 @@
+/* El simulador de postemporada · variante B «Llave al centro» (14 dic 2026). Cuelga de .pt
+   (portada.css) y de .sm; mismos valores que la app (tema.ts) y que el artefacto 62. */
+.sm-dentro { max-width: 1240px; }
+.sm-hero { text-align: center; display: grid; justify-items: center; gap: 14px; padding-top: clamp(14px, 3vw, 34px); }
+.sm-hero h1 { font-size: clamp(36px, 6vw, 64px); }
+.sm-hero h1 b { color: var(--magenta); font-weight: inherit; }
+.sm-hero .pt-sub { font-size: 16px; max-width: 58ch; }
+.sm-vacio { margin: 40px auto; max-width: 520px; padding: 28px; text-align: center; color: var(--tinta-2); }
+
+.sm { margin-top: 26px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.sm > * { min-width: 0; }
+.sm button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sm button:focus-visible, .sm select:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.sm-barra { display: flex; gap: 8px; justify-content: center; }
+.sm-btn { height: 46px; padding: 0 22px; border-radius: 14px; font-weight: 700 !important; transition: transform .16s var(--sale), opacity .16s; }
+.sm-btn:active { transform: scale(.97); }
+.sm-btn:disabled { opacity: .4; cursor: default; }
+.sm-btn.prim { background: var(--magenta) !important; color: #fff !important; }
+.sm-btn.sec { background: rgba(255,255,255,.86) !important; box-shadow: 0 0 0 1px var(--linea) inset; }
+.sm-btn.osc { background: var(--tinta) !important; color: #fff !important; }
+.sm-panel { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; padding: 14px; max-width: 640px; margin: 0 auto; width: 100%; }
+.sm-mio { display: flex; gap: 8px; flex: 1 1 280px; }
+.sm-mio select { flex: 1; min-width: 0; height: 46px; border-radius: 14px; border: 1px solid var(--linea); background: #fff; padding: 0 12px; font: 600 15px var(--f-texto); color: var(--tinta); }
+.sm-copiado { width: 100%; font-size: 13px; color: var(--tinta-2); display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.sm-copiado span { overflow-wrap: anywhere; }
+.sm-copiado a { color: var(--magenta-tinta); font-weight: 700; }
+
+/* la llave: siete columnas, el Super Bowl al centro; en un teléfono se desliza, empezando al centro */
+.sm-llave { display: grid; grid-template-columns: repeat(7, minmax(150px, 1fr)); gap: 12px; align-items: center; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px 6px 10px; scrollbar-width: thin; }
+@media (min-width: 1100px) { .sm-llave { grid-template-columns: repeat(7, minmax(0, 1fr)); overflow: visible; } }
+.sm-col { display: grid; gap: 10px; scroll-snap-align: center; }
+.sm-col h3 { font: 700 12px/1.2 var(--f-texto); letter-spacing: 0; color: var(--tinta-3); text-align: center; }
+.sm-cruce { display: grid; gap: 4px; padding: 6px; border-radius: 16px; background: rgba(255,255,255,.9); box-shadow: 0 0 0 1px var(--linea); }
+.sm-cruce.tuyo { box-shadow: 0 0 0 2.5px var(--lima), 0 0 0 3.5px var(--tinta); }
+.sm-eq { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 4px 8px; border-radius: 11px; font-weight: 700 !important; font-size: 13.5px !important; text-align: left; transition: background-color .18s, color .18s; }
+.sm-eq i { font: 800 12px/1 var(--f-titulo); font-style: normal; color: var(--tinta-3); width: 12px; text-align: center; }
+.sm-eq span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sm-eq.gana { background: var(--c); color: var(--k) !important; }
+.sm-eq.gana svg, .sm-fila button.gana svg { background: #fff; border-radius: 50%; padding: 2px; box-sizing: content-box; }
+.sm-eq.gana i { color: inherit; opacity: .7; }
+@media (hover: hover) { .sm-eq:not(.gana):hover { background: var(--velo); } }
+.sm-bye { display: flex; align-items: center; gap: 7px; padding: 8px 10px; border-radius: 16px; background: var(--velo); font-weight: 700; font-size: 13.5px; }
+.sm-bye i { font: 800 12px/1 var(--f-titulo); font-style: normal; color: var(--tinta-3); }
+.sm-bye em { margin-left: auto; font-style: normal; font-size: 11px; background: var(--lima); color: var(--lima-tinta); padding: 3px 7px; border-radius: 99px; }
+.sm-sb { gap: 12px; }
+.sm-campeon { display: grid; justify-items: center; gap: 6px; padding: 18px 12px; border-radius: 22px; background: var(--c); color: var(--k); text-align: center; box-shadow: 0 18px 34px -18px rgba(40,20,70,.55); }
+.sm-campeon svg { filter: drop-shadow(0 6px 10px rgba(0,0,0,.25)); }
+.sm-campeon b { font: 800 20px/1.05 var(--f-titulo); letter-spacing: -.02em; }
+.sm-campeon small { font-weight: 600; font-size: 12px; opacity: .8; }
+
+/* la semana */
+.sm-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px; justify-content: safe center; }
+.sm-chips button { flex: none; min-height: 44px; padding: 6px 14px; border-radius: 14px; background: var(--velo) !important; font-weight: 700; font-size: 14px; color: var(--tinta-2) !important; line-height: 1.15; text-align: left; }
+.sm-chips button small { display: block; font-weight: 500; font-size: 11px; }
+.sm-chips button[aria-selected=true] { background: var(--tinta) !important; color: #fff !important; }
+.sm-lista { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 18px; margin-top: 12px; }
+@media (min-width: 860px) { .sm-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sm-fila { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 6px; position: relative; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.sm-fila button { display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 16px; box-shadow: 0 0 0 1.5px var(--linea) inset; min-height: 58px; text-align: left; background: #fff !important; transition: background-color .18s, box-shadow .18s; touch-action: manipulation; }
+.sm-fila button + button { flex-direction: row-reverse; text-align: right; }
+.sm-fila button span { min-width: 0; }
+.sm-fila button b { display: block; font-size: 14px; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sm-fila button small { display: block; font-size: 12px; color: var(--tinta-3); font-weight: 500; }
+.sm-fila button.gana { background: var(--c) !important; color: var(--k) !important; box-shadow: none; }
+.sm-fila button.gana small { color: inherit; opacity: .75; }
+.sm-fila button.gana.tuyo { box-shadow: 0 0 0 2.5px var(--lima) inset; }
+.sm-fila.empate button { background: var(--velo) !important; box-shadow: 0 0 0 1.5px #F5A524 inset; }
+.sm-hora { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 11px; font-weight: 700; background: #fff; box-shadow: 0 0 0 1px var(--linea); border-radius: 99px; padding: 2px 8px; color: var(--tinta-2); white-space: nowrap; pointer-events: none; }
+.sm-fuente { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--tinta-3); margin: 4px 4px 12px; }
+
+/* así queda cada conferencia */
+.sm-siembras { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 860px) { .sm-siembras { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sm-conf { padding: 14px 16px; }
+.sm-conf h3 { font-size: 18px; margin-bottom: 6px; }
+.sm-sem { display: grid; grid-template-columns: 18px 20px minmax(0,1fr) auto 52px; align-items: center; gap: 10px; padding: 7px 2px; border-top: 1px solid var(--linea); font-weight: 700; font-size: 14px; }
+.sm-sem i { font: 800 14px/1 var(--f-titulo); font-style: normal; color: var(--tinta-3); }
+.sm-sem small { font-weight: 500; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.sm-sem b { text-align: right; font-variant-numeric: tabular-nums; }
+.sm-sem.corte { border-top: 2px dashed var(--magenta); }
+.sm-sem:nth-child(n+10), .sm-sem.corte, .sm-sem.corte ~ .sm-sem { opacity: .6; }
+.sm-nota { grid-column: 1 / -1; font-size: 12.5px; color: var(--tinta-3); text-align: center; }
+
+.sm-app { margin: 34px 0 10px; padding: 24px; display: grid; gap: 16px; justify-items: center; text-align: center; }
+.sm-app h2 { font-size: 24px; }
+.sm-app p { color: var(--tinta-2); max-width: 52ch; margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) { .sm * { transition: none !important; } }

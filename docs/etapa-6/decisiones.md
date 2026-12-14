@@ -1550,7 +1550,33 @@ Corregidos `61-simulador-paso-1.md` §5.1 y el artefacto 62 (la muestra ahora di
   3 pruebas nuevas (83 en ingesta).
 - Corrida en seco con la temporada 2026 real (207 jugados, 65 pendientes): **2.1 s y 47 KB**. Sin guardar.
 
-**Siguiente:** que Braulio corra la 072 (y su ensayo) en el SQL Editor; la siguiente corrida de la ingesta
-guarda la primera simulación. Luego el paso 5: la app (Tablero, Mitades, Medidor, La raya) y la web
-`/simulador/nfl`.
+**072 APLICADA por Braulio el 14 de diciembre de 2026 (15:04 de CDMX, «Listo la 72, sigue»)**, verificada (el tipo,
+anon no ejecuta la entrada y sí la lectura). Primera simulación guardada a mano con la ingesta (2.7 s); la segunda
+corrida se saltó por la huella.
+
+**Paso 5 · la app y la web** (14 de diciembre de 2026):
+- `packages/reglas/src/simulador-nfl.ts` (+10 pruebas): `decidir` (tú → tu quiniela → Fuerza 23; un empate en tu
+  quiniela es empate), `tocar`/`tocarCruce` (otro toque regresa a lo automático), `resolverSimulador` (siembra con
+  desempates oficiales + llave; cada cruce, lo tuyo o el favorito de Fuerza 23 con ventaja de local, el Super Bowl
+  neutral), `codificarEscenario`/`leerEscenario` (el enlace `e=<desde>.<partidos>.<llave>`, ~30 caracteres: guarda el
+  ganador de TODOS los pendientes y los 13 cruces; al abrirlo, lo ya jugado lo decide la realidad; uno roto o de más
+  de 400 caracteres da un escenario vacío).
+- App: `app/(app)/simulador/nfl.tsx` (pantalla A Tablero: llave de la conferencia, Medidor de tu equipo en la
+  próxima semana en que juega, semanas con la fila Mitades, tabla por división o conferencia con el motivo del
+  desempate, «Clasifica» = las 10,000 vueltas) y `src/simulador/` (Piezas, Medidor, Entradas, datos, compartir).
+  Tu equipo: el que tocas en la tabla (se guarda en el teléfono) o tu primer favorito de la NFL de En vivo. Un
+  enlace ajeno se ve tal cual (no se mezcla tu quiniela). Entrada: fila en la pestaña «Liga» de la NFL; tarjeta La
+  raya en Inicio de la semana 16 a ~45 días sin pendientes, si juegas la NFL. Interruptor
+  `funciones_activas.simulador` (sin fila = encendido).
+- Compartir: dos opciones, «La llave» y «Mi equipo» (lectura del 14 de diciembre). Se comparte el ENLACE de
+  `jaffett23.com/simulador/nfl`; su vista previa es la imagen elegida (`/simulador/nfl/imagen`, `next/og`, fuentes
+  de la marca en `apps/sitio/assets/fuentes`). Adjuntar el PNG desde la app necesita `expo-sharing`: va con la
+  próxima compilación.
+- Web `jaffett23.com/simulador/nfl` (B Llave al centro): siete columnas con el campeón al centro (en el teléfono se
+  desliza), la semana con la fila Mitades (mantener = empate), así va cada conferencia, la dirección se reescribe
+  con el escenario a cada cambio, «Mi equipo» con un selector. Sin cuenta, lee `simulador_nfl()` con la llave
+  publicable, caché de 10 minutos.
+- Probado: la web a 390 y 1280 px contra la base real (sin desbordes ni errores de consola) y las dos imágenes; la
+  app exportada a la web a 390 px con la simulación real y una quiniela simulada (Tablero, semana 15 con quiniela,
+  empate y compartir). Sin probar: el teléfono de verdad (la hoja de compartir nativa).
 

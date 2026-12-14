@@ -25,3 +25,4 @@ export * from "./campeones.ts";
 export * from "./postemporada-nfl.ts";
 export * from "./fuerza.ts";
 export * from "./simulacion-nfl.ts";
+export * from "./simulador-nfl.ts";

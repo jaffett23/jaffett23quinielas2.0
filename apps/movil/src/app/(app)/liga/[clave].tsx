@@ -20,6 +20,7 @@ import { Fila, Tabla } from "@/liga/Tabla";
 import { Ambito as Donde } from "@/persona/Persona";
 import { ConSello } from "@/campeones/datos";
 import { EntradaSalon } from "@/campeones/Salon";
+import { EntradaSimulador } from "@/simulador/Entradas";
 import { color, fuente } from "@/tema";
 import { t } from "@/textos";
 import { Luces } from "@/ui/Luces";
@@ -118,7 +119,10 @@ function Pantalla({ clave }: { clave: string }) {
               </View>
             ))
           ) : pestana === "equipos" ? (
+            <>
+            {clave === "nfl" ? <EntradaSimulador /> : null}
             <LigaEquipos datos={equipos.data} cargando={equipos.isPending} deporte={liga.data.deporte} />
+            </>
           ) : (
             <>
             <EntradaSalon liga={clave} nombreLiga={liga.data.nombre} />

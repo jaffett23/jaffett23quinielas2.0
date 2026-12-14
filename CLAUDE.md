@@ -287,6 +287,7 @@ docs/proveedores/          qué se puede pedir a API-Sports y qué tiene ESPN
 | `pozo.ts` | el reparto del pozo · gemelo de la función de la base |
 | `postemporada-nfl.ts` | la siembra de la NFL con los desempates oficiales completos y la llave · simulador de postemporada |
 | `fuerza.ts` · `simulacion-nfl.ts` | Fuerza 23 (el Elo propio) y las 10,000 temporadas: probabilidad de clasificar y «qué necesita tu equipo» |
+| `simulador-nfl.ts` | el escenario del simulador (tú → tu quiniela → Fuerza 23), la siembra, la llave y el enlace `?e=` · lo usan la app y la web |
 | `campeones.ts` | quién corona (mínimos, Pronos en su lugar, desempate) y qué paso de la ceremonia toca · gemelo de la 063 |
 | `previa.ts` | el titular de la previa a partir de los tres porcentajes del proveedor |
 | `horas.ts` | «hora por confirmar» · tres o más partidos a la misma hora exacta |
