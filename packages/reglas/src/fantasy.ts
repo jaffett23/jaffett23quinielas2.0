@@ -11,7 +11,8 @@
  *   · Si un titular termina la jornada sin minutos, entra el primero de la banca que
  *     haya jugado y deje una formación válida.
  *   · Sin desempate: con los mismos puntos se comparte el lugar (1, 1, 3).
- *   · Cuatro retos por jornada suben el presupuesto (1 + 2 + 1 + 1).
+ *   · Cuatro retos por jornada suben el presupuesto (1 + 1 + 1 + 1; «Más de 25» valía 2 hasta el
+ *     14 dic 2026, cuando Braulio lo bajó a 1).
  * La base aplica lo mismo en la migración 055; si cambia una, cambia la otra.
  *
  * La Champions con eliminatorias (paso 1 validado el 14 de diciembre de 2026, migración 066): una
@@ -293,7 +294,7 @@ export function puntosJornada(p: Plantilla, jugado: Map<number, Jugado>): number
 
 /* ── Los retos que suben el presupuesto ─────────────────────────────────── */
 
-export type RetosJornada = { seisTitulares: 0 | 1; masDe25: 0 | 2; muroOGoleada: 0 | 1; juegoLimpio: 0 | 1; total: number };
+export type RetosJornada = { seisTitulares: 0 | 1; masDe25: 0 | 1; muroOGoleada: 0 | 1; juegoLimpio: 0 | 1; total: number };
 
 /**
  * Los cuatro retos de Braulio (8 dic 2026, 16:21 CDMX; ajustados a las 16:36), medidos al cerrar
@@ -310,7 +311,7 @@ export function retosJornada(p: Plantilla, jugado: Map<number, Jugado>, umbral: 
   const de = (ids: number[]) => ids.map((id) => jugado.get(id)).filter((x): x is Jugado => !!x);
   const titulares = de(p.titulares), cuentan = de(once);
   const seisTitulares = titulares.filter((j) => j.titularEnSuPartido).length >= FANTASY.titularesReto ? 1 : 0;
-  const masDe25 = puntosJornada(p, jugado) > umbral ? 2 : 0;
+  const masDe25 = puntosJornada(p, jugado) > umbral ? 1 : 0;
   const portero = cuentan.find((j) => j.posicion === "POR");
   const goles = cuentan.reduce((s, j) => s + j.goles, 0);
   const muroOGoleada = (portero?.porteriaEnCero ?? false) || goles >= FANTASY.golesGoleada ? 1 : 0;
@@ -340,7 +341,7 @@ export type AvanceRetos = {
  */
 export function avanceRetos(p: Plantilla, jugado: Map<number, JugadoVivo>, umbral: number = FANTASY.umbralReto): AvanceRetos {
   const k = FANTASY.presupuestoPorPunto;
-  const valor = { seis: k, mas25: 2 * k, muro: k, limpio: k };
+  const valor = { seis: k, mas25: k, muro: k, limpio: k };
   const fin = [...p.titulares, ...p.banca].every((id) => jugado.get(id)?.termino ?? false);
   const { once } = onceFinal(p, jugado);
   const de = (ids: number[]) => ids.map((id) => jugado.get(id)).filter((x): x is JugadoVivo => !!x);

@@ -610,7 +610,7 @@ los once titulares de tu plantilla (la banca no cuenta):
 | # | Reto | Recompensa por jornada |
 |---|---|---|
 | 1 | **Once titulares:** tus once titulares fueron titulares en sus partidos | 1 |
-| 2 | **Más de 25:** hiciste más de 25 puntos en la jornada | 2 |
+| 2 | **Más de 25:** hiciste más de 25 puntos en la jornada | 2 → **1** desde el 14 dic 2026 (073) |
 | 3 | **Muro o goleada:** no recibiste goles (tu portero con la portería en cero) o tus jugadores marcaron más de tres goles entre todos; lo que llegue primero, una sola vez | 1 |
 | 4 | **Juego limpio:** ninguno de tus once vio tarjeta en la jornada | 1 |
 
@@ -1020,6 +1020,13 @@ sección «La Champions» de `packages/reglas/src/fantasy.ts`, con sus pruebas:
   J1, tope 3, «Más de 25». **Falta:** los fichajes de invierno que no jugaron el Apertura no tienen
   precio (la carga solo valora a quien tiene cifras); antes de la J1 hay que darles precio de piso y
   quitar a los que se fueron.
+- **«Más de 25» sube +3, no +6** (pedido de Braulio el 14 de diciembre de 2026, 16:38 CDMX, con
+  captura de la J17 de LaLiga). Vale 1 punto de reto como los otros tres; tope +12 por jornada. Base:
+  `supabase/migrations/073_fantasy_mas25_vale_uno.sql` (valor en `config.fantasy.reto_mas25`, parche de
+  `fantasy_resultado`; lo ya cobrado con 2 se corrige con un asiento de ajuste: hoy solo la J16 de
+  Braulio, 159 → 156, y su plantilla cuesta 150). Reglas puras, tarjeta de retos y Reglas oficiales
+  (v4, cambio menor: «+3» y «+12 por jornada»). Ensayo local 55/55 y la migración dos veces limpia
+  (`/mnt/project-files/ensayos/073-mas25-vale-uno-ensayo.sql`).
 
 ## LFA · pitch a la liga (9 de diciembre de 2026)
 

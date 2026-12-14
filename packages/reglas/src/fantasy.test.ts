@@ -180,7 +180,7 @@ test("puntos de la jornada: los once que cuentan, con quien entró de la banca",
 test("los cuatro retos en una jornada perfecta dan 5", () => {
   const r = retosJornada(plantilla(), jornada({ 1: { porteriaEnCero: true }, 10: { puntos: 5 } }));
   // 11 × 2 + 3 + 5 (capitán) = 30 > 25
-  assert.deepEqual(r, { seisTitulares: 1, masDe25: 2, muroOGoleada: 1, juegoLimpio: 1, total: 5 });
+  assert.deepEqual(r, { seisTitulares: 1, masDe25: 1, muroOGoleada: 1, juegoLimpio: 1, total: 4 });
 });
 
 test("seis titulares: con 6 de los once alcanza, con 5 no", () => {
@@ -192,7 +192,7 @@ test("seis titulares: con 6 de los once alcanza, con 5 no", () => {
 test("más de 25 es estricto: 25 no alcanza", () => {
   // 11 × 2 + 2 (capitán) = 24; con 1 más en el 9, 25.
   assert.equal(retosJornada(plantilla(), jornada({ 9: { puntos: 3 } })).masDe25, 0);
-  assert.equal(retosJornada(plantilla(), jornada({ 9: { puntos: 4 } })).masDe25, 2);
+  assert.equal(retosJornada(plantilla(), jornada({ 9: { puntos: 4 } })).masDe25, 1);
 });
 
 test("muro o goleada: cero del portero que cuenta, o 3 goles o más entre los once; vale 1 aunque se cumplan los dos", () => {
@@ -352,8 +352,8 @@ test("Champions: Más de 40 solo en ida y vuelta (D8)", () => {
   assert.equal(umbralReto(ronda(2, 1)), 25);
   // Base 24 (11 × 2 y el capitán doble): con 18 del medio 9 son 40, que no pasa; con 19, sí.
   assert.equal(retosJornada(plantilla(), jornada({ 9: { puntos: 18 } }), 40).masDe25, 0);
-  assert.equal(retosJornada(plantilla(), jornada({ 9: { puntos: 19 } }), 40).masDe25, 2);
-  assert.equal(retosJornada(plantilla(), jornada({ 9: { puntos: 4 } })).masDe25, 2);
+  assert.equal(retosJornada(plantilla(), jornada({ 9: { puntos: 19 } }), 40).masDe25, 1);
+  assert.equal(retosJornada(plantilla(), jornada({ 9: { puntos: 4 } })).masDe25, 1);
   const a = avanceRetos(plantilla(), vivo({ 9: { puntos: 19 } }, { empezo: true, recibidos: 0 }), 40);
   assert.equal(a.masDe25.umbral, 40);
   assert.equal(a.masDe25.estado, "logrado");

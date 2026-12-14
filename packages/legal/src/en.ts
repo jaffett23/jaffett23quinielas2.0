@@ -334,11 +334,11 @@ const reglas: TextoLegal = {
       { p: "They raise your budget when the round closes. The eleven who scored count, including whoever came in from the bench; «Six starters» looks at the eleven you picked." },
       { tabla: { encabezados: ["Challenge", "What it takes", "Budget"], filas: [
         ["Six starters", "At least 6 of your 11 starters started their matches.", "+3"],
-        ["Over 25", "More than 25 points in the round, with the captain's double.", "+6"],
+        ["Over 25", "More than 25 points in the round, with the captain's double.", "+3"],
         ["Wall or rout", "Your goalkeeper keeps a clean sheet, or your eleven score 3 goals or more. Counts once.", "+3"],
         ["Fair play", "Your eleven played and none was booked.", "+3"],
       ] } },
-      { p: "At most **+15 per round**." },
+      { p: "At most **+12 per round**." },
     ] },
     { id: "fantasy-tablas", juego: "fantasy", titulo: "7. Rankings", bloques: [
       { p: "Fantasy has a ranking for the edition and for each round, in your country and with your friends. Equal points share the place, podium included (1, 1, 3): there is no tiebreak here. Someone else's squad becomes visible as their players lock, like pick'em predictions." },

@@ -331,11 +331,11 @@ const reglas: TextoLegal = {
       { p: "Suben tu presupuesto al cerrarse la jornada. Cuentan los once que sumaron, con quien entró de la banca; «Seis titulares» mira a los once que pusiste." },
       { tabla: { encabezados: ["Reto", "Qué pide", "Presupuesto"], filas: [
         ["Seis titulares", "Al menos 6 de tus 11 titulares fueron titulares en sus partidos.", "+3"],
-        ["Más de 25", "Más de 25 puntos en la jornada, con el doble del capitán.", "+6"],
+        ["Más de 25", "Más de 25 puntos en la jornada, con el doble del capitán.", "+3"],
         ["Muro o goleada", "Tu portero con la portería en cero, o 3 goles o más entre tus once. Vale una vez.", "+3"],
         ["Juego limpio", "Tus once jugaron y ninguno vio tarjeta.", "+3"],
       ] } },
-      { p: "Como mucho, **+15 por jornada**." },
+      { p: "Como mucho, **+12 por jornada**." },
     ] },
     { id: "fantasy-tablas", juego: "fantasy", titulo: "7. Las tablas", bloques: [
       { p: "Fantasy tiene tabla de la edición y de cada jornada, en tu país y con tus amigos. Con los mismos puntos se comparte el lugar, también en el podio (1, 1, 3): aquí no hay desempate. La plantilla de otra persona se ve conforme cierran sus jugadores, como las predicciones de la quiniela." },

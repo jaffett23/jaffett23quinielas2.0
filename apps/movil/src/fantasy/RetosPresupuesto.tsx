@@ -37,7 +37,7 @@ type Props = {
 
 const R = t.fantasy.retos;
 const k = FANTASY.presupuestoPorPunto;
-const VALOR: Record<Clave, number> = { seis: k, mas25: 2 * k, muro: k, limpio: k };
+const VALOR: Record<Clave, number> = { seis: k, mas25: k, muro: k, limpio: k };
 
 const conN = (s: string, n: number) => s.replace("{n}", String(n));
 
