@@ -411,7 +411,7 @@ export const en: Textos = {
       tu: "You", pronos: "Pronos", listo: "All set", ultimoEnPie: "Last One Standing", sinElegir: "No pick", sinLigas: "No leagues",
     },
     partido: {
-      tu: "You", final: "Final", ultimoEnPie: "Last One Standing", canal: "Live match",
+      tu: "You", final: "Final", quiniela: "Pick'em", ultimoEnPie: "Last One Standing", canal: "Live match",
       estado: { gana: "Winning", empata: "Drawing", pierde: "Losing", sigue: "Still standing", cae: "One life lost" },
     },
     fantasy: {

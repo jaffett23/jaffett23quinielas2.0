@@ -46,10 +46,11 @@ type Vista = { props: Props; vivo: boolean; motivo: "final" | "turno" };
 /** Lo que hay que mandar a un aparato en esta pasada. Puro: lo prueba actividades.test.ts. */
 export function planear(c: Candidato, ahora: number): Envio[] {
   const envios: Envio[] = [];
-  // El minuto se enseña quieto en las dos («38'», «90+4'»): cada minuto nuevo es un cambio que se
-  // manda. En iOS primero lo contaba el teléfono (`Text` con timer), pero solo sabe «mm:ss», no
-  // distingue el añadido y en la Isla se cortaba («100:…»). Decidido el 8 de diciembre de 2026.
-  const conMinuto = true;
+  // Android enseña el minuto quieto («38'», «90+4'»): cada minuto nuevo es un cambio que se manda.
+  // En iOS el reloj corre con segundos en el teléfono y se detiene en 45:00 o 90:00; el añadido
+  // llega aparte («+4»). Braulio, 14 de diciembre de 2026 (artefacto 60), sobre lo del 8 de
+  // diciembre (minuto quieto también en iOS, porque el reloj se pasaba de 90 y se cortaba).
+  const conMinuto = c.plataforma === "android";
   const nota = (props: Props, terminar: string | null, inicio = false): Anotacion => ({
     instalacion: c.instalacion, partido_id: props.partido_id, tipo: props.tipo, huella: huella(props, conMinuto), reloj_desde: props.reloj.desde, terminar,
     ...(inicio ? { inicio } : {}),

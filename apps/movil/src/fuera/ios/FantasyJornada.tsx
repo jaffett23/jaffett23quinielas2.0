@@ -167,18 +167,17 @@ const FantasyJornada = (p: PropsTarjetaFantasy, env: LiveActivityEnvironment) =>
       </VStack>
     ),
     // Reloj (y CarPlay): tu total y el anillo de B.
+    // El reloj y CarPlay (14 de diciembre de 2026, artefacto 60 · C): centrada, con «Fantasy · J16»,
+    // tu total grande y cuántos juegan; «7» con el anillo solo no decía de qué era.
     bannerSmall: (
-      <VStack spacing={4} modifiers={[padding({ all: 10 })]}>
-        <HStack>
-          <Text modifiers={[font({ size: 11, weight: "semibold" }), foregroundStyle("#FFFFFFB3")]}>{titulo}</Text>
-          <Spacer />
-          <Text modifiers={[font({ size: 11, weight: "semibold" }), foregroundStyle(p.jugando > 0 ? C.lima : "#FFFFFFB3")]}>{p.jugando > 0 ? `${p.jugando} ▸` : T.final}</Text>
+      <VStack spacing={3} modifiers={[padding({ all: 10 }), frame({ maxWidth: 4000 }),
+        background({ type: "linearGradient", colors: [C.lima + "47", C.lima + "00"], startPoint: { x: 0, y: 0 }, endPoint: { x: 1, y: 1 } })]}>
+        <Text modifiers={[font({ size: 11, weight: "semibold" }), foregroundStyle("#FFFFFFB3")]}>{titulo}</Text>
+        <HStack spacing={4}>
+          <Text modifiers={[cifra(26), monospacedDigit(), foregroundStyle("#FFFFFF")]}>{`${p.puntos}`}</Text>
+          <Text modifiers={[font({ size: 12, weight: "semibold" }), foregroundStyle("#FFFFFFB3")]}>{T.pts}</Text>
         </HStack>
-        <HStack>
-          <Text modifiers={[cifra(24), monospacedDigit(), foregroundStyle("#FFFFFF")]}>{`${p.puntos}`}</Text>
-          <Spacer />
-          {anillo(22)}
-        </HStack>
+        {estado(11, "#FFFFFFCC")}
       </VStack>
     ),
     // Isla compacta de B: el sello y tu total; el anillo.

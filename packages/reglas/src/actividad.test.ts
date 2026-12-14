@@ -35,10 +35,26 @@ test("puntos vivos: los marcadores solo suben", () => {
 });
 
 test("el reloj del futbol cuenta desde el minuto consultado; el añadido se suma", () => {
-  assert.deepEqual(relojDe({ deporte: "futbol", estatus: "en_curso", minuto: "38'" }, AHORA), { texto: "38'", desde: AHORA - 38 * 60_000 - 30_000 });
-  assert.deepEqual(relojDe({ deporte: "futbol", estatus: "en_curso", minuto: "45+2'" }, AHORA), { texto: "45+2'", desde: AHORA - 47 * 60_000 - 30_000 });
+  assert.deepEqual(relojDe({ deporte: "futbol", estatus: "en_curso", minuto: "38'" }, AHORA), { texto: "38'", desde: AHORA - 38 * 60_000 - 30_000, tope: 45, anadido: null });
+  assert.deepEqual(relojDe({ deporte: "futbol", estatus: "en_curso", minuto: "45+2'" }, AHORA), { texto: "45+2'", desde: AHORA - 47 * 60_000 - 30_000, tope: 45, anadido: "+2" });
   assert.deepEqual(relojDe({ deporte: "futbol", estatus: "en_curso", minuto: "MT" }, AHORA), { texto: "MT", desde: null });
   assert.deepEqual(relojDe({ deporte: "futbol", estatus: "final", minuto: null }, AHORA), { texto: "Final", desde: null });
+});
+test("el reloj del teléfono se detiene en 45, 90, 105 o 120; el añadido va aparte (artefacto 60)", () => {
+  const r = (minuto: string) => relojDe({ deporte: "futbol", estatus: "en_curso", minuto }, AHORA);
+  assert.equal(r("46'").tope, 90);
+  assert.equal(r("90'").tope, 90);
+  assert.deepEqual([r("90+8'").tope, r("90+8'").anadido], [90, "+8"]);
+  assert.equal(r("97'").tope, 105);
+  assert.equal(r("118'").tope, 120);
+});
+test("con el reloj corriendo, cambia lo que se ve al cambiar de tiempo o de añadido, no con cada minuto", () => {
+  const a = propsDe(p({ partido_id: 1, minuto: "44'" }), "quiniela", AHORA);
+  const enviado = { huella: huella(a), desde: a.reloj.desde };
+  assert.equal(debeMandar(enviado, propsDe(p({ partido_id: 1, minuto: "45'" }), "quiniela", AHORA + 60_000)), false);
+  assert.equal(debeMandar(enviado, propsDe(p({ partido_id: 1, minuto: "45+1'" }), "quiniela", AHORA + 120_000)), true);
+  const b = propsDe(p({ partido_id: 1, minuto: "45+1'" }), "quiniela", AHORA);
+  assert.equal(debeMandar({ huella: huella(b), desde: b.reloj.desde }, propsDe(p({ partido_id: 1, minuto: "46'" }), "quiniela", AHORA)), true);
 });
 test("en la NFL el reloj se enseña quieto, como lo da el proveedor", () => {
   assert.deepEqual(relojDe({ deporte: "americano", estatus: "en_curso", minuto: "Q2 08:31" }, AHORA), { texto: "Q2 08:31", desde: null });

@@ -19,7 +19,11 @@
  */
 import { calificar, type Lado } from "./calificacion.ts";
 
-export type EquipoActividad = { abrev: string; c1: string | null; c2: string | null; patron: string | null };
+export type EquipoActividad = {
+  abrev: string; c1: string | null; c2: string | null; patron: string | null;
+  /** El nombre corto («Lecce», «Real Madrid»): lo manda actividades_candidatas desde la 064. */
+  nombre?: string | null;
+};
 export type Deporte = "futbol" | "americano";
 export type EstatusPartido = "programado" | "en_curso" | "final" | "pospuesto" | "cancelado";
 
@@ -106,6 +110,14 @@ export type Reloj = {
   texto: string;
   /** Desde cuándo cuenta el teléfono (ms UTC), si corre. El `Text` con `timer` hace el resto. */
   desde: number | null;
+  /**
+   * Hasta qué minuto corre el reloj del teléfono: 45, 90, 105 o 120. Ahí se detiene y el añadido
+   * se lee aparte («45:00 +2»), para que nunca pase de 90 ni se corte en la Isla («100:…»).
+   * Decidido por Braulio el 14 de diciembre de 2026 (artefacto 60: «el reloj con todo y segundos»).
+   */
+  tope?: number | null;
+  /** El añadido como lo da el proveedor («+2»), o null. */
+  anadido?: string | null;
 };
 
 /**
@@ -119,9 +131,11 @@ export function relojDe(p: Pick<PartidoActividad, "deporte" | "estatus" | "minut
   if (p.deporte === "americano") return { texto: p.minuto ?? "", desde: null };
   const m = p.minuto?.match(/^(\d+)(?:\+(\d+))?'$/);
   if (!m) return { texto: p.minuto ?? "", desde: null };
-  const minutos = Number(m[1]) + Number(m[2] ?? 0);
+  const base = Number(m[1]);
+  const minutos = base + Number(m[2] ?? 0);
+  const tope = base <= 45 ? 45 : base <= 90 ? 90 : base <= 105 ? 105 : 120;
   // El texto respeta el añadido como lo da el proveedor: «90+4'», no «94'» (8 dic 2026).
-  return { texto: m[2] ? `${m[1]}+${m[2]}'` : `${m[1]}'`, desde: consultadoEn - minutos * 60_000 - 30_000 };
+  return { texto: m[2] ? `${m[1]}+${m[2]}'` : `${m[1]}'`, desde: consultadoEn - minutos * 60_000 - 30_000, tope, anadido: m[2] ? `+${m[2]}` : null };
 }
 
 // ── Lo que se enseña ────────────────────────────────────────────────────────
@@ -222,7 +236,10 @@ export function propsDe(p: PartidoActividad, tipo: TipoPartido, consultadoEn: nu
  */
 export function huella(props: Props, conMinuto = false): string {
   const { reloj, ...resto } = props;
-  return JSON.stringify({ ...resto, reloj: conMinuto || (reloj.texto && reloj.desde == null) ? reloj.texto : reloj.desde == null ? "" : "corre" });
+  // Con el reloj corriendo en el teléfono, lo que se ve cambia al cambiar de tope (otro tiempo)
+  // o de añadido, no con cada minuto.
+  const corre = reloj.tope == null ? "corre" : `corre:${reloj.tope}:${reloj.anadido ?? ""}`;
+  return JSON.stringify({ ...resto, reloj: conMinuto || (reloj.texto && reloj.desde == null) ? reloj.texto : reloj.desde == null ? "" : corre });
 }
 
 export type Enviado = { huella: string; desde: number | null } | null;

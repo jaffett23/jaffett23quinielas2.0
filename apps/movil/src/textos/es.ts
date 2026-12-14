@@ -410,7 +410,7 @@ export const es = {
       tu: "Tú", pronos: "Pronos", listo: "Todo lleno", ultimoEnPie: "Último en pie", sinElegir: "Sin elegir", sinLigas: "Sin ligas",
     },
     partido: {
-      tu: "Tú", final: "Final", ultimoEnPie: "Último en pie", canal: "Partido en vivo",
+      tu: "Tú", final: "Final", quiniela: "Quiniela", ultimoEnPie: "Último en pie", canal: "Partido en vivo",
       estado: { gana: "Va ganando", empata: "Va empatando", pierde: "Va perdiendo", sigue: "Sigues en pie", cae: "Una vida menos" },
     },
     /** La Live Activity de Fantasy (artefacto 52). Copiados en ios/FantasyJornada.tsx. */
