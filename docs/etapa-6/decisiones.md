@@ -1472,3 +1472,11 @@ jornada. «Deja una semana la temporada pasada».
   la app ya lee lo que devuelve la base.
 - No cambian (a propósito): Inicio (sigue en el Clausura para que se pueda llenar), las tablas de
   grupos y la página pública de la liga.
+
+**Paso 2 · artefacto 62** (`62-simulador.html`, https://claude.ai/artifact/8sy8nyV8ed19M353gjyjYD), 14 de diciembre de
+2026: tres variantes de seis piezas, con datos reales de la base y probabilidades de muestra (4,000 temporadas, Elo
+y desempates simplificados). Pantalla A Tablero (recomendada) / B Semana a semana / C Tu equipo primero · fila A
+Mitades (recomendada) / B Interruptor / C Probabilidad · «Qué necesita» A Medidor (recomendada) / B Escalera /
+C Titulares · Inicio A La raya / B Tu porcentaje (recomendada) / C Llave chica · web A Dos columnas
+(recomendada) / B Llave al centro / C Por pasos · imagen A La llave (recomendada) / B Mi campeón / C Mi equipo.
+**Espera la elección de Braulio.**
