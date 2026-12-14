@@ -1013,6 +1013,13 @@ sección «La Champions» de `packages/reglas/src/fantasy.ts`, con sus pruebas:
     penales): la tanda no entra en `penalty.saved`/`missed` ni en `goals.total` de nadie (Gudiño
     detuvo uno y quedó en `saved: null`). Así que en Fantasy una tanda no suma ni resta; la prórroga
     sí. Comprobado con un partido, no con uno de la Champions.
+- **Liga MX Clausura 2027 con precios** (14 de diciembre de 2026, 15:05 CDMX, Braulio confirmó que la
+  temporada ya existe): temporada 18, 17 jornadas, 153 partidos, J1 el 8 de enero (21:00 CDMX).
+  Precios con la historia del Apertura (`--fantasy-precios 6 18 --aplicar`): 557 jugadores de los 18
+  equipos, ninguno sin equipo, de 5 a 23 (Rangel, Brunetta, Rondón y Cuevas en 23). Jornada abierta
+  J1, tope 3, «Más de 25». **Falta:** los fichajes de invierno que no jugaron el Apertura no tienen
+  precio (la carga solo valora a quien tiene cifras); antes de la J1 hay que darles precio de piso y
+  quitar a los que se fueron.
 
 ## LFA · pitch a la liga (9 de diciembre de 2026)
 
