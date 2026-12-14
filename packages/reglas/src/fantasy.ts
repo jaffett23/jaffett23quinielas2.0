@@ -13,6 +13,10 @@
  *   · Sin desempate: con los mismos puntos se comparte el lugar (1, 1, 3).
  *   · Cuatro retos por jornada suben el presupuesto (1 + 2 + 1 + 1).
  * La base aplica lo mismo en la migración 055; si cambia una, cambia la otra.
+ *
+ * La Champions con eliminatorias (paso 1 validado el 14 de diciembre de 2026, migración 066): una
+ * jornada por ronda con la ida y la vuelta juntas, cambios libres antes de cada ronda, tope por
+ * equipo que crece, eliminados que se quedan con 0 y «Más de 40» en ida y vuelta. Al final.
  */
 
 export type Posicion = "POR" | "DEF" | "MED" | "DEL";
@@ -35,6 +39,9 @@ export const FANTASY = {
   titularesReto: 6,
   /** Reto 3: goles de tus once que hacen la goleada. */
   golesGoleada: 3,
+  /** Reto 2: más de 25 puntos; en una ronda de ida y vuelta, más de 40 (D8, 14 dic 2026). */
+  umbralReto: 25,
+  umbralRetoDoble: 40,
   cambiosGratis: 2,
   cambiosCoin: 2,
 } as const;
@@ -181,7 +188,9 @@ export function formacionValida(c: Record<Posicion, number>): boolean {
 }
 
 /** Todo lo que está mal en una plantilla; vacío si se puede guardar. */
-export function validarPlantilla(p: Plantilla, jugadores: Map<number, JugadorPlantilla>, presupuesto: number): ErrorPlantilla[] {
+export function validarPlantilla(
+  p: Plantilla, jugadores: Map<number, JugadorPlantilla>, presupuesto: number, tope: number = FANTASY.porEquipo,
+): ErrorPlantilla[] {
   const errores = new Set<ErrorPlantilla>();
   const todos = [...p.titulares, ...p.banca];
   if (p.titulares.length !== FANTASY.titulares || p.banca.length !== FANTASY.banca) errores.add("tamano");
@@ -191,7 +200,7 @@ export function validarPlantilla(p: Plantilla, jugadores: Map<number, JugadorPla
   if (cuentaPorPosicion(todos, jugadores).POR > FANTASY.porterosEnPlantilla) errores.add("porteros");
   const porEquipo = new Map<number, number>();
   for (const id of todos) { const j = jugadores.get(id); if (j) porEquipo.set(j.equipo, (porEquipo.get(j.equipo) ?? 0) + 1); }
-  if ([...porEquipo.values()].some((n) => n > FANTASY.porEquipo)) errores.add("por_equipo");
+  if ([...porEquipo.values()].some((n) => n > tope)) errores.add("por_equipo");
   const costo = todos.reduce((s, id) => s + (jugadores.get(id)?.precio ?? 0), 0);
   if (costo > presupuesto) errores.add("presupuesto");
   if (!p.titulares.includes(p.capitan)) errores.add("capitan");
@@ -212,10 +221,11 @@ export function contarCambios(antes: Plantilla, despues: Plantilla): number {
 
 /**
  * Cuántos de los cambios de una jornada se pagan con Coin, o null si no se permiten.
- * Antes de su primera jornada, quien arma su plantilla cambia sin límite.
+ * Antes de su primera jornada, quien arma su plantilla cambia sin límite; también en la ventana
+ * libre antes de una ronda de eliminatoria (D3).
  */
-export function cambiosConCoin(cambiosDeLaJornada: number, primeraJornada: boolean): number | null {
-  if (primeraJornada) return 0;
+export function cambiosConCoin(cambiosDeLaJornada: number, primeraJornada: boolean, libres = false): number | null {
+  if (primeraJornada || libres) return 0;
   const extra = Math.max(0, cambiosDeLaJornada - FANTASY.cambiosGratis);
   return extra > FANTASY.cambiosCoin ? null : extra;
 }
@@ -289,18 +299,18 @@ export type RetosJornada = { seisTitulares: 0 | 1; masDe25: 0 | 2; muroOGoleada:
  * Los cuatro retos de Braulio (8 dic 2026, 16:21 CDMX; ajustados a las 16:36), medidos al cerrar
  * la jornada:
  *   1. Seis titulares: al menos 6 de los 11 titulares de tu plantilla fueron titulares en sus partidos.
- *   2. Más de 25: más de 25 puntos en la jornada (capitán incluido).
+ *   2. Más de 25: más de 25 puntos en la jornada (capitán incluido); en ida y vuelta, más de 40.
  *   3. Muro o goleada: tu portero (el que cuenta) dejó su portería en cero, o tus once
  *      marcaron 3 goles o más entre todos. Una sola vez.
  *   4. Juego limpio: ninguno de tus once vio tarjeta.
  * La banca no cuenta, salvo quien entró por un titular sin minutos.
  */
-export function retosJornada(p: Plantilla, jugado: Map<number, Jugado>): RetosJornada {
+export function retosJornada(p: Plantilla, jugado: Map<number, Jugado>, umbral: number = FANTASY.umbralReto): RetosJornada {
   const { once } = onceFinal(p, jugado);
   const de = (ids: number[]) => ids.map((id) => jugado.get(id)).filter((x): x is Jugado => !!x);
   const titulares = de(p.titulares), cuentan = de(once);
   const seisTitulares = titulares.filter((j) => j.titularEnSuPartido).length >= FANTASY.titularesReto ? 1 : 0;
-  const masDe25 = puntosJornada(p, jugado) > 25 ? 2 : 0;
+  const masDe25 = puntosJornada(p, jugado) > umbral ? 2 : 0;
   const portero = cuentan.find((j) => j.posicion === "POR");
   const goles = cuentan.reduce((s, j) => s + j.goles, 0);
   const muroOGoleada = (portero?.porteriaEnCero ?? false) || goles >= FANTASY.golesGoleada ? 1 : 0;
@@ -316,7 +326,7 @@ export type JugadoVivo = Jugado & { empezo: boolean; recibidos: number };
 export type Porteria = "por_jugar" | "en_juego" | "cero" | "rota";
 export type AvanceRetos = {
   seisTitulares: { estado: EstadoRetoFantasy; valor: number; titulares: number; porSaber: number };
-  masDe25: { estado: EstadoRetoFantasy; valor: number; puntos: number };
+  masDe25: { estado: EstadoRetoFantasy; valor: number; puntos: number; umbral: number };
   muroOGoleada: { estado: EstadoRetoFantasy; valor: number; goles: number; porteria: Porteria };
   juegoLimpio: { estado: EstadoRetoFantasy; valor: number; tarjetas: number };
   /** Lo que ya está logrado, en presupuesto (3 por punto de reto), sin tope. */
@@ -328,7 +338,7 @@ export type AvanceRetos = {
  * no se puede caer; «perdido» cuando ya no se puede alcanzar. Con todos los partidos terminados
  * da exactamente lo de retosJornada (lo que paga la base al cerrar).
  */
-export function avanceRetos(p: Plantilla, jugado: Map<number, JugadoVivo>): AvanceRetos {
+export function avanceRetos(p: Plantilla, jugado: Map<number, JugadoVivo>, umbral: number = FANTASY.umbralReto): AvanceRetos {
   const k = FANTASY.presupuestoPorPunto;
   const valor = { seis: k, mas25: 2 * k, muro: k, limpio: k };
   const fin = [...p.titulares, ...p.banca].every((id) => jugado.get(id)?.termino ?? false);
@@ -348,13 +358,13 @@ export function avanceRetos(p: Plantilla, jugado: Map<number, JugadoVivo>): Avan
 
   let e: Record<"seis" | "mas25" | "muro" | "limpio", EstadoRetoFantasy>;
   if (fin) {
-    const r = retosJornada(p, jugado);
+    const r = retosJornada(p, jugado, umbral);
     const de01 = (x: number): EstadoRetoFantasy => (x > 0 ? "logrado" : "perdido");
     e = { seis: de01(r.seisTitulares), mas25: de01(r.masDe25), muro: de01(r.muroOGoleada), limpio: de01(r.juegoLimpio) };
   } else {
     e = {
       seis: nTit >= FANTASY.titularesReto ? "logrado" : nTit + porSaber < FANTASY.titularesReto ? "perdido" : "va",
-      mas25: puntos > 25 ? "logrado" : "va",
+      mas25: puntos > umbral ? "logrado" : "va",
       muro: goles >= FANTASY.golesGoleada || porteria === "cero" ? "logrado" : "va",
       limpio: tarjetas > 0 ? "perdido" : "va",
     };
@@ -362,7 +372,7 @@ export function avanceRetos(p: Plantilla, jugado: Map<number, JugadoVivo>): Avan
   const suma = (["seis", "mas25", "muro", "limpio"] as const).reduce((s, x) => s + (e[x] === "logrado" ? valor[x] : 0), 0);
   return {
     seisTitulares: { estado: e.seis, valor: valor.seis, titulares: nTit, porSaber },
-    masDe25: { estado: e.mas25, valor: valor.mas25, puntos },
+    masDe25: { estado: e.mas25, valor: valor.mas25, puntos, umbral },
     muroOGoleada: { estado: e.muro, valor: valor.muro, goles, porteria },
     juegoLimpio: { estado: e.limpio, valor: valor.limpio, tarjetas },
     logrado: suma,
@@ -379,4 +389,77 @@ export const presupuestoTras = (actual: number, puntosDeReto: number) =>
 export function lugaresFantasy<T extends { puntos: number }>(filas: T[]): (T & { lugar: number })[] {
   const orden = [...filas].sort((a, b) => b.puntos - a.puntos);
   return orden.map((f, i) => ({ ...f, lugar: orden.findIndex((x) => x.puntos === f.puntos) + 1 }));
+}
+
+/* ── La Champions con eliminatorias (14 dic 2026 · migración 066) ─────────── */
+
+/** Una jornada vista por sus partidos (sin cancelados). */
+export type Ronda = {
+  /** tipo 'eliminatoria' de una liga que las cuenta (config.fantasy.eliminatorias: hoy la Champions). */
+  eliminatoria: boolean;
+  /** Equipos distintos que juegan en la jornada. */
+  equipos: number;
+  partidos: number;
+};
+
+/** D4, gemela de fantasy_tope: 3; en eliminatoria, 4 con 8 equipos, 5 con 4 y 8 en la final. */
+export function topePorEquipo(r: Ronda): number {
+  if (!r.eliminatoria || r.equipos === 0 || r.equipos > 8) return FANTASY.porEquipo;
+  if (r.equipos > 4) return 4;
+  if (r.equipos > 2) return 5;
+  return 8;
+}
+
+/** La ronda se juega a ida y vuelta: hay más partidos que la mitad de los equipos. */
+export const idaYVuelta = (r: Ronda) => r.eliminatoria && r.partidos * 2 > r.equipos;
+
+/** D8, gemela de fantasy_umbral: «Más de 40» en ida y vuelta; si no, «Más de 25». */
+export const umbralReto = (r: Ronda) => (idaYVuelta(r) ? FANTASY.umbralRetoDoble : FANTASY.umbralReto);
+
+/**
+ * D8: la portería en cero de una ronda, gemela de `cero` en fantasy_jugado: en CADA partido que
+ * jugó (con minutos), 60 o más y sin goles en contra. Sin partidos jugados, no.
+ */
+export function porteriaEnLaRonda(partidos: CifrasPartido[]): boolean {
+  const jugados = partidos.filter((c) => c.minutos > 0);
+  return jugados.length > 0 && jugados.every(porteriaEnCero);
+}
+
+/**
+ * D3, gemela de fantasy_libres_hasta: los cambios son libres en una eliminatoria mientras no
+ * empiece su primer partido.
+ */
+export function cambiosLibres(r: { eliminatoria: boolean; primerInicio: Date | null; algunoEmpezo: boolean }, ahora: Date): boolean {
+  return r.eliminatoria && !r.algunoEmpezo && r.primerInicio != null && r.primerInicio.getTime() > ahora.getTime();
+}
+
+export type ResultadoFase = { local: number; visitante: number; golesLocal: number; golesVisitante: number };
+
+/** Los ocho primeros de la fase de liga, gemela de fantasy_top8: 3/1/0, diferencia, goles a favor, id. */
+export function ochoPrimeros(partidos: ResultadoFase[]): number[] {
+  const t = new Map<number, { pts: number; dif: number; gf: number }>();
+  const suma = (eq: number, gf: number, gc: number) => {
+    const x = t.get(eq) ?? { pts: 0, dif: 0, gf: 0 };
+    x.pts += gf > gc ? 3 : gf === gc ? 1 : 0; x.dif += gf - gc; x.gf += gf;
+    t.set(eq, x);
+  };
+  for (const p of partidos) { suma(p.local, p.golesLocal, p.golesVisitante); suma(p.visitante, p.golesVisitante, p.golesLocal); }
+  return [...t.entries()]
+    .sort(([a, x], [b, y]) => y.pts - x.pts || y.dif - x.dif || y.gf - x.gf || a - b)
+    .slice(0, 8).map(([eq]) => eq);
+}
+
+export type EstadoEnRonda = "fuera" | "descansa" | null;
+
+/**
+ * D5, gemela de fantasy_estado_equipo: en una eliminatoria, el equipo que no juega está «fuera»,
+ * salvo en el Playoff (la primera ronda), donde los ocho primeros «descansan». Se queda en la
+ * plantilla con 0 y entra la banca por él.
+ */
+export function estadoEnRonda(
+  equipo: number,
+  r: { eliminatoria: boolean; juegan: Set<number>; playoff: boolean; ochoPrimeros: Set<number> },
+): EstadoEnRonda {
+  if (!r.eliminatoria || r.juegan.has(equipo)) return null;
+  return r.playoff && r.ochoPrimeros.has(equipo) ? "descansa" : "fuera";
 }

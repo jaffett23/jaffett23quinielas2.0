@@ -922,7 +922,42 @@ tenerlo prendido antes del 19 de enero de 2027.
 **D1–D12 validadas por Braulio el 14 de diciembre de 2026 a las 11:30 de CDMX**, con una sola
 excepción: **D11 no va** (no se agrega apartado de Champions en Reglas oficiales). Artefacto 64
 (`64-fantasy-champions.html`, https://claude.ai/artifact/4XjkCMJTE3WaPDkZKoKg4r) con D12: A · El sello
-(recomendada), B · El riel de rondas, C · La tarjeta de ronda. Sin elegir.
+(recomendada), B · El riel de rondas, C · La tarjeta de ronda. **Elegida por Braulio: A · El sello
+(14 de diciembre de 2026, ~12:45 de CDMX)**: sello «Fuera» o «Descansa» sobre la playera en gris,
+píldora lima «Libres · <cierre>» en lugar de los puntos de cambios, y en el mercado fichas por
+equipo con «n/tope» y los eliminados escondidos.
+
+**Paso 3 · la base y las reglas (14 de diciembre de 2026).** Migración
+`supabase/migrations/066_fantasy_champions.sql` (sin aplicar; la corre Braulio en el SQL Editor) y la
+sección «La Champions» de `packages/reglas/src/fantasy.ts`, con sus pruebas:
+- **Equipo por edición (D10):** `fantasy_precios.equipo_id`, llenado con el equipo con que se le vio
+  jugar por última vez en esa edición (y un disparador para cada precio nuevo). `fantasy_equipo()` lo
+  leen el cierre, lo jugado, el tope, el mercado y la Live Activity. `fantasy_guardar_cifras` ya no
+  cambia el equipo del jugador con un partido de otra liga; sí el de esa edición. En producción, al
+  aplicarla solo cambia una fila: D. Affengruber, que en LaLiga queda en Elche (hoy decía Fulham).
+- **Qué cuenta (D9):** `config.fantasy.eliminatorias = ["champions"]`; `fantasy_cuenta()` reemplaza a
+  «solo regulares» en la jornada abierta, el cálculo y la pasada en vivo.
+- **La ventana de 4 días:** sí marca la vuelta de la Champions como aparte (ida y vuelta a una semana;
+  la mediana cae en la ida). Para Fantasy, en una eliminatoria ningún partido va aparte
+  (`fantasy_jornada_en_curso()` y cada función). **La quiniela sigue igual y sí se tropezaría:** entre
+  la ida y la vuelta, su «jornada en curso» saltaría a la ronda siguiente. Queda dicho a Braulio; no
+  se toca sin su visto bueno.
+- **Cambios libres (D3):** `fantasy_libres_hasta()` = el inicio del primer partido de la ronda, si
+  nadie ha empezado. En la ventana los cambios no cuentan; lo guardado queda en
+  `fantasy_plantillas.base` y, al cerrar la ventana, los 2 gratis se cuentan contra eso.
+- **Tope (D4):** `fantasy_tope()` por los equipos que juegan la jornada: más de 8 → 3, 8 → 4, 4 → 5,
+  2 → 8. **Umbral (D8):** `fantasy_umbral()` 40 si hay más partidos que la mitad de los equipos (ida y
+  vuelta), si no 25; los retos guardan `umbral`. La portería en cero se exige en cada partido jugado.
+- **Fuera y Descansa (D5):** `fantasy_estado_equipo()`; en la primera eliminatoria (Playoff), los ocho
+  primeros de la fase de liga descansan (3/1/0, diferencia, goles a favor: lectura mía, la UEFA usa
+  más criterios; solo cambia la etiqueta). **Lectura mía:** a un eliminado se le conserva, pero no se
+  le ficha (`eliminado`).
+- `fantasy_mia` suma `tope`, `umbral`, `libres_hasta`, `jornada.tipo` y `plantilla.estados`;
+  `fantasy_mercado` suma `estado` y el equipo de la edición.
+- **Probado:** ensayo de 53 pruebas en Postgres 16 local, 53/53
+  (`/mnt/project-files/ensayos/066-fantasy-champions-ensayo.sql`); la migración se aplica dos veces
+  limpia; el ensayo de la 056 sigue 26/26 y el de la 055 solo cambia donde compara los retos completos
+  (ahora llevan `umbral`) y en un permiso que en local se dio de más. Reglas: 271 pruebas.
 
 ## LFA · pitch a la liga (9 de diciembre de 2026)
 

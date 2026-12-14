@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   FANTASY, puntosJugador, precioJugador, validarPlantilla, contarCambios, cambiosConCoin,
   onceFinal, capitanQueDobla, reciboJugador, totalRecibo, puntosJornada, retosJornada, avanceRetos, presupuestoTras, lugaresFantasy,
+  topePorEquipo, idaYVuelta, umbralReto, porteriaEnLaRonda, cambiosLibres, ochoPrimeros, estadoEnRonda,
   type CifrasPartido, type JugadorPlantilla, type Plantilla, type Jugado, type JugadoVivo, type Posicion,
 } from "./fantasy.ts";
 
@@ -319,4 +320,88 @@ test("recibo: el delantero no tiene portería en cero y el capitán dobla lo que
   const f = reciboJugador("DEL", cifras({ minutos: 70, goles: 2, amarillas: 1 }), { capitan: true, enJuego: true });
   assert.deepEqual(f.map((x) => [x.concepto, x.valor]), [["minutos60", 2], ["gol", 8], ["amarilla", -1], ["capitan", 9]]);
   assert.deepEqual(reciboJugador("MED", cifras({ minutos: 0, goles: 1 })), []);
+});
+
+/* ── La Champions con eliminatorias (066) ───────────────────────────────── */
+
+const ronda = (equipos: number, partidos: number, eliminatoria = true) => ({ eliminatoria, equipos, partidos });
+
+test("Champions: el tope por equipo crece con las rondas (D4)", () => {
+  assert.equal(topePorEquipo(ronda(36, 18, false)), 3);
+  assert.equal(topePorEquipo(ronda(16, 16)), 3); // Playoff y Octavos, ida y vuelta
+  assert.equal(topePorEquipo(ronda(8, 8)), 4); // Cuartos
+  assert.equal(topePorEquipo(ronda(4, 4)), 5); // Semifinales
+  assert.equal(topePorEquipo(ronda(2, 1)), 8); // Final
+  assert.equal(topePorEquipo(ronda(0, 0)), 3); // sin partidos todavía
+  assert.equal(topePorEquipo(ronda(8, 4, false)), 3); // una jornada regular chica no cambia nada
+});
+
+test("Champions: la final con 8 deja armar 8 + 6", () => {
+  const mapa = new Map([...jugadores].map(([id, j]) => [id, { ...j, equipo: id <= 8 ? 1 : 2 }]));
+  assert.deepEqual(validarPlantilla(plantilla(), mapa, 200, 8), []);
+  assert.deepEqual(validarPlantilla(plantilla(), mapa, 200, 5), ["por_equipo"]);
+  assert.deepEqual(validarPlantilla(plantilla(), mapa, 200), ["por_equipo"]);
+});
+
+test("Champions: Más de 40 solo en ida y vuelta (D8)", () => {
+  assert.equal(idaYVuelta(ronda(16, 16)), true);
+  assert.equal(idaYVuelta(ronda(2, 1)), false);
+  assert.equal(idaYVuelta(ronda(36, 18)), false);
+  assert.equal(idaYVuelta(ronda(4, 4, false)), false);
+  assert.equal(umbralReto(ronda(16, 16)), 40);
+  assert.equal(umbralReto(ronda(2, 1)), 25);
+  // Base 24 (11 × 2 y el capitán doble): con 18 del medio 9 son 40, que no pasa; con 19, sí.
+  assert.equal(retosJornada(plantilla(), jornada({ 9: { puntos: 18 } }), 40).masDe25, 0);
+  assert.equal(retosJornada(plantilla(), jornada({ 9: { puntos: 19 } }), 40).masDe25, 2);
+  assert.equal(retosJornada(plantilla(), jornada({ 9: { puntos: 4 } })).masDe25, 2);
+  const a = avanceRetos(plantilla(), vivo({ 9: { puntos: 19 } }, { empezo: true, recibidos: 0 }), 40);
+  assert.equal(a.masDe25.umbral, 40);
+  assert.equal(a.masDe25.estado, "logrado");
+});
+
+test("Champions: la portería en cero cuenta en cada partido que jugó (D8)", () => {
+  const cero = cifras({ minutos: 90, recibidosEnCancha: 0 });
+  assert.equal(porteriaEnLaRonda([cero, cero]), true);
+  assert.equal(porteriaEnLaRonda([cero, cifras({ minutos: 90, recibidosEnCancha: 1 })]), false);
+  assert.equal(porteriaEnLaRonda([cero, cifras({ minutos: 0 })]), true); // la vuelta no la jugó
+  assert.equal(porteriaEnLaRonda([cero, cifras({ minutos: 45, recibidosEnCancha: 0 })]), false); // jugó, sin 60
+  assert.equal(porteriaEnLaRonda([cifras({ minutos: 0 })]), false);
+  assert.equal(porteriaEnLaRonda([]), false);
+});
+
+test("Champions: cambios libres hasta que empieza la ronda (D3)", () => {
+  const ahora = new Date("2027-02-16T12:00:00Z");
+  const r = { eliminatoria: true, primerInicio: new Date("2027-02-16T17:45:00Z"), algunoEmpezo: false };
+  assert.equal(cambiosLibres(r, ahora), true);
+  assert.equal(cambiosLibres({ ...r, algunoEmpezo: true }, ahora), false);
+  assert.equal(cambiosLibres(r, new Date("2027-02-16T17:45:00Z")), false);
+  assert.equal(cambiosLibres({ ...r, eliminatoria: false }, ahora), false);
+  assert.equal(cambiosLibres({ ...r, primerInicio: null }, ahora), false);
+  assert.equal(cambiosConCoin(9, false, true), 0);
+  assert.equal(cambiosConCoin(9, false), null);
+});
+
+test("Champions: los ocho primeros con 3/1/0, diferencia y goles a favor", () => {
+  const p = (local: number, visitante: number, golesLocal: number, golesVisitante: number) => ({ local, visitante, golesLocal, golesVisitante });
+  const top = ochoPrimeros([
+    p(1, 9, 3, 0), p(2, 10, 3, 0), p(3, 11, 3, 0), p(4, 12, 3, 0), p(5, 6, 1, 0), p(7, 8, 1, 1),
+  ]);
+  assert.deepEqual(top, [1, 2, 3, 4, 5, 7, 8, 6]);
+  assert.deepEqual(ochoPrimeros([p(1, 2, 2, 2), p(3, 4, 4, 4)]), [3, 4, 1, 2]); // empate: más goles a favor
+  assert.deepEqual(ochoPrimeros([]), []);
+});
+
+test("Champions: fuera y descansa (D5)", () => {
+  const base = { eliminatoria: true, juegan: new Set([9, 10]), playoff: true, ochoPrimeros: new Set([1, 2]) };
+  assert.equal(estadoEnRonda(9, base), null);
+  assert.equal(estadoEnRonda(1, base), "descansa");
+  assert.equal(estadoEnRonda(13, base), "fuera");
+  assert.equal(estadoEnRonda(1, { ...base, playoff: false }), "fuera");
+  assert.equal(estadoEnRonda(13, { ...base, eliminatoria: false }), null);
+});
+
+test("Champions: el eliminado suma 0 y entra la banca por él", () => {
+  // El medio 7 está fuera: sin minutos y sin partido por jugar. Entra el defensa 13.
+  const r = onceFinal(plantilla(), jornada({ 7: { minutos: 0, puntos: 0, titularEnSuPartido: false } }));
+  assert.deepEqual(r.entraron, [{ sale: 7, entra: 13 }]);
 });
