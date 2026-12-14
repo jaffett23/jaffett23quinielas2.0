@@ -1128,3 +1128,15 @@ en pie siguen en 5.
 **Paso 3 VALIDADO por Braulio el 14 de diciembre de 2026 (~9:48 de CDMX)** en su iPhone con la app interna
 2.1.0 (preview): «Listo, funciona bien». Con eso quedan probados también, contra la base real, crear un grupo del
 Clausura 2027 y el paso 5 de §7. Tema cerrado.
+
+## 9. Simulador de postemporada
+
+Pedido por Braulio el 14 de diciembre de 2026, con la Playoff Machine de ESPN como inspiración.
+
+**Paso 1 · propuesta**, escrita el 14 de diciembre de 2026: `61-simulador-paso-1.md`. Recomienda la NFL
+sola para esta temporada (Champions en enero y Liga MX en marzo, cada una con su fila), desempates
+oficiales completos, relleno con tu quiniela → probabilidad del proveedor → índice propio «Fuerza 23»
+(nunca la línea del mercado ni el marcador de Pronos), probabilidad de clasificar por simulación en el
+servidor (10,000 vueltas, `liga_datos` tipo `simulacion`, migración 062) y «Qué necesita tu equipo».
+Sin compilación, sin Chispas y sin tabla. **Espera que Braulio valide D1–D10** antes del paso 2
+(artefacto `62-simulador.html`).
