@@ -205,7 +205,7 @@ Bowl; y por partido pendiente, cómo cambia la probabilidad de cada equipo segú
 De ahí salen la cuarta columna de la tabla y «Qué necesita tu equipo».
 
 - Corre con la ingesta completa (cada 6 horas), no con la de 5 minutos.
-- Se guarda en `liga_datos` con un tipo nuevo, `simulacion`. **Hace falta la migración 062**:
+- Se guarda en `liga_datos` con un tipo nuevo, `simulacion`. **Hace falta una migración** (la siguiente libre al escribirla; la 062 y la 063 ya son del hilo de campeones):
   la tabla tiene un `check` que hoy solo admite `posiciones`, `goles`, `asistencias`,
   `amarillas` y `rojas` (comprobado).
 - 65 partidos × 10,000 vueltas con desempates: segundos en Node (estimado, sin medir). En el
@@ -219,7 +219,7 @@ De ahí salen la cuarta columna de la tabla y «Qué necesita tu equipo».
 |---|---|---|
 | Reglas | `postemporada-nfl.ts`, `fuerza.ts`, `simulacion.ts` (+ las de futbol cuando toque) en `packages/reglas` | Pruebas con siembras reales |
 | Simulación | `packages/ingesta`, al final de la corrida completa | 0 peticiones a API-Sports |
-| Base | 062: amplía el `check` de `liga_datos`. Nada más | Una migración corta |
+| Base | Migración nueva (la siguiente libre): amplía el `check` de `liga_datos`. Nada más | Una migración corta |
 | App | Ruta nueva `app/(app)/simulador/[clave].tsx`, carpeta `src/simulador/`. Entrada desde la pestaña «Liga» de la liga y, en las últimas semanas, desde Inicio (D8) | OTA |
 | Tu escenario | En el teléfono (almacenamiento local), no en la base (D6) | Sin tabla, sin RLS nueva, sin datos personales |
 | Compartir | Un enlace a `jaffett23.com/simulador/nfl?e=…` con tu escenario codificado en la dirección (65 partidos de tres estados caben en ~14 bytes) y una imagen para redes hecha por el sitio | Sin compilación: la app usa el `Share` que ya usa |
@@ -257,7 +257,7 @@ local (ya instalado). Viaja por OTA a la 2.0.0 de las tiendas y a la 2.1.0.
 | 1 | Esta propuesta | Validación de D1–D10 |
 | 2 | Artefacto con tres variantes de las cuatro piezas (§3) | Un día después de validar |
 | 3 | Reglas puras y pruebas con siembras reales; índice de fuerza calibrado | Dos días |
-| 4 | Migración 062, simulación en la ingesta | Un día |
+| 4 | Migración (la siguiente libre), simulación en la ingesta | Un día |
 | 5 | La app y la página para compartir, a 390 px; OTA de preview; tu prueba en el iPhone | Dos días |
 | 6 | OTA de producción | Al OK |
 

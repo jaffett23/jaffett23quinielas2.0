@@ -1172,7 +1172,7 @@ Pedido por Braulio el 14 de diciembre de 2026, con la Playoff Machine de ESPN co
 sola para esta temporada (Champions en enero y Liga MX en marzo, cada una con su fila), desempates
 oficiales completos, relleno con tu quiniela → probabilidad del proveedor → índice propio «Fuerza 23»
 (nunca la línea del mercado ni el marcador de Pronos), probabilidad de clasificar por simulación en el
-servidor (10,000 vueltas, `liga_datos` tipo `simulacion`, migración 062) y «Qué necesita tu equipo».
+servidor (10,000 vueltas, `liga_datos` tipo `simulacion`, una migración nueva, la siguiente libre) y «Qué necesita tu equipo».
 Sin compilación, sin Chispas y sin tabla. **Espera que Braulio valide D1–D10** antes del paso 2
 (artefacto `62-simulador.html`).
 
