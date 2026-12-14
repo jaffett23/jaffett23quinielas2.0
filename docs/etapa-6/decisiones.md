@@ -1200,7 +1200,9 @@ marca en las tablas (**A Sello**, B Aro dorado, C Defiende el título) y archivo
 Temporadas, **C Salón de la fama** con la vitrina de A). Recomendadas en negritas. D1 a D9 en
 la diapositiva 14.
 
-**062 · el anillo espera a la coronación:** escrita el 14 dic 2026, sin aplicar. Pone el anillo
-detrás del interruptor `anillo_automatico`, que nace apagado. Espera el sí de Braulio.
+**062 · el anillo espera a la coronación:** pone el anillo detrás del interruptor
+`anillo_automatico`, que nace apagado. Braulio eligió «Detenerlo hasta decidir» el 14 dic 2026
+(10:40 de CDMX); aplicada ese día a las ~16:42 UTC y verificada: interruptor apagado, función
+parchada, y `otorgar_logros()` corre sin error en un ensayo que se deshace (devolvió `{}`).
 
 Estado: **espera elección de Braulio.**
