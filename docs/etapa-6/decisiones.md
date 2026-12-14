@@ -1277,8 +1277,22 @@ parchada, y `otorgar_logros()` corre sin error en un ensayo que se deshace (devo
 - **Fuera de esta migración, a propósito:** la coronación de Último en pie y Fantasy (ninguna
   edición completa termina antes de mayo de 2027), el aviso de coronación y la llamada desde la
   ingesta (se conectan cuando la app tenga la ceremonia, para no coronar en silencio).
-- **Ensayo:** 14 pruebas con los datos reales del Apertura, en
-  `/mnt/project-files/ensayos/063-campeones-ensayo.sql`. La base pidió confirmación al correrlo
-  desde aquí y se quedó sin respuesta: lo corre Braulio después de aplicar la 063.
+- **Ensayo:** 15 pruebas con los datos reales del Apertura, en
+  `/mnt/project-files/ensayos/063-campeones-ensayo.sql` (copia en `docs/etapa-6/62-campeones/`).
+  Corona por el panel; la prueba 1b comprueba que la vía automática espera.
 
-Estado: **063 escrita, sin aplicar.**
+Estado: **063 APLICADA por Braulio en el SQL Editor el 14 de diciembre de 2026; ensayo en
+producción 15/15** (todo se deshizo). Lo que probó con los datos reales:
+
+- La Final (partido 1921) se recalificó a las 12:17 UTC: la coronación automática del Apertura
+  es posible desde el **15 de diciembre de 2026 00:17 UTC (14 de diciembre, 18:17 CDMX)**, y antes
+  `coronar_pendientes` contesta `{"lista": false}`.
+- Podio de México: 1.º Benhamin26 (campeón, 123), 2.º brauliorobles23 (110), 3.º Pronos23 (92);
+  grupo «Liga Mx»: Benhamin26. Con Pronos primero (prueba 3), Pronos conserva su lugar y el título
+  va a la primera persona.
+- La ceremonia arranca en el telón; para brauliorobles23: 2.º de 12, duelo 7–5 contra Pronos,
+  mejor jornada la 7 (12 puntos). Inmutabilidad, saltos y permisos, bien.
+
+**Todavía no se corona nada:** la ingesta no llama `coronar_pendientes` (a propósito, hasta que la
+app tenga la ceremonia). Siguiente paso, al visto bueno: la app (telón, Tu temporada, sello,
+salón de la fama).
