@@ -987,7 +987,8 @@ sección «La Champions» de `packages/reglas/src/fantasy.ts`, con sus pruebas:
   lo que ya estuviera marcado (hoy nada). Ensayo de 11 pruebas en Postgres local: 11/11 con la 069 y
   5 fallas sin ella (`/mnt/project-files/ensayos/069-vuelta-no-va-aparte-ensayo.sql`). Lectura mía: un
   partido de eliminatoria aplazado de verdad se queda en su ronda, que sigue en curso hasta que se
-  juegue. Sin aplicar: la corre Braulio. (Los números 067, 068 y 070 son de otros hilos.)
+  juegue. **Aplicada por Braulio el 14 de diciembre de 2026** y verificada (ninguna eliminatoria aparte,
+  anon no la ejecuta, sin restos del ensayo). (Los números 067, 068, 070 y 071 son de otros hilos.)
 - **Paso 4 · la app (14 de diciembre de 2026, variante A · El sello).** Sin pantalla nueva: piezas
   dentro de la de Fantasy.
   - Sello «Fuera» / «Descansa» sobre la prenda en gris (`fantasy/Cancha.tsx`); el eliminado no suma ni
