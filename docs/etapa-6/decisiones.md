@@ -1675,3 +1675,21 @@ de solo lectura, para anon. Ensayo de 13 pruebas en `supabase/ensayos/075-pagina
   de Champions sin Último en pie (404), la hoja de cambio de Fantasy, la elección en Último en pie,
   la fila de 5 medios de la Liga MX (se encogía mal: arreglado) y la barra de tiendas. 42 pruebas
   del sitio y `tsc` en verde. No probado: un teléfono real.
+
+## 12. Tablero del panel
+
+Pedido por Braulio el 14 de diciembre de 2026: un tablero en el panel con los diez datos más
+importantes (registradas, activas…). Paso 1, el artefacto: `67-panel-tablero.html`
+(https://claude.ai/artifact/W1Drup7vrT3ik8BhDkxuPb), con cifras reales de producción leídas en
+solo lectura el 14 dic a las 23:45 UTC.
+
+- Los diez datos: registradas (v1, nuevas, país), activas hoy, activas en 7 días, activas en 30
+  días (con adherencia), vuelven (retención semana a semana), predicciones en 7 días, llenaron la
+  quiniela, grupos, juegos (Último en pie y Fantasy) y con avisos (por plataforma).
+- Variantes: A · Diez tarjetas (recomendada) · B · La semana · C · El embudo.
+- Por validar, D1–D6: qué cuenta como activa (señales de hoy + tabla de visitas por día en una
+  migración propia, la siguiente libre), a quién se cuenta (sin Pronos, internas, revisión ni
+  borrados), dónde vive (/panel/tablero primero en el menú; la entrada sigue en la Bandeja),
+  contra qué se compara (7 días antes, en número), el día de Ciudad de México y una sola función
+  `admin_tablero()` detrás de `admin_ok()`, calculada en vivo.
+- Sin código hasta que Braulio elija.
