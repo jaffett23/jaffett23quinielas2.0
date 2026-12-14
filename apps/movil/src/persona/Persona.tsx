@@ -17,6 +17,7 @@ import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { Blobatar, BlobatarGrande } from "@/ui/Blobatar";
 import { Boton } from "@/ui/Boton";
+import { Vitrina } from "@/campeones/Vitrina";
 import { DETALLE_MIN, errorDeReporte, type FichaPersona, MOTIVOS_PERSONA, type MotivoPersona, useBloquear, useDesbloquear, useEsBloqueado, useFicha, useReportarPersona } from "./datos";
 
 type Donde = { liga: string | null; grupo: string | null };
@@ -140,6 +141,7 @@ function Contenido({ f, donde, alCerrar }: { f: FichaPersona; donde: Donde; alCe
           <Cifra valor={String(f.exactos)} rotulo={t.persona.exactos} />
         </View>
       ) : null}
+      {f.bloqueado || f.es_ia ? null : <Vitrina usuario={f.usuario} conRotulo={false} />}
       {f.bloqueado ? <Text style={e.estado} testID="ficha-bloqueado">{t.persona.loBloqueaste}</Text> : null}
       {f.reportado ? <Text style={e.estado} testID="ficha-reportado">{t.persona.yaReportado}</Text> : null}
       {aviso ? <Text style={e.error} accessibilityLiveRegion="polite">{aviso}</Text> : null}

@@ -8,7 +8,8 @@ import { color, fuente } from "@/tema";
 import { t } from "@/textos";
 import { useNombre } from "@/persona/datos";
 import { Cara } from "@/persona/Persona";
-import { Blobatar } from "@/ui/Blobatar";
+import { useEsCampeon } from "@/campeones/datos";
+import { Sello } from "@/campeones/Sello";
 import { Segmento } from "@/ui/Segmento";
 import { Vidrio } from "@/ui/Vidrio";
 import type { Ambito, FilaTabla, Orden } from "./datos";
@@ -22,13 +23,17 @@ type Props = {
 
 export function Fila({ f, orden }: { f: FilaTabla; orden: Orden }) {
   const nombre = useNombre();
+  const campeon = useEsCampeon()(f.usuario);
   return (
     <View style={[e.fila, f.soy_yo && e.yo]} testID={f.soy_yo ? "tabla-yo" : undefined}>
       <Text style={[e.puesto, f.soy_yo && e.textoYo]}>{f.puesto}</Text>
       <Cara usuario={f.usuario} semilla={f.semilla} esIa={f.es_ia} tamano={26} />
-      <View style={e.nombreCaja}>
-        <Text style={[e.nombre, f.soy_yo && e.textoYo]} numberOfLines={1}>{nombre(f.usuario)}</Text>
-        {f.es_ia ? <View style={e.ia}><Text style={e.iaTexto}>IA</Text></View> : null}
+      <View style={e.nombreColumna}>
+        <View style={e.nombreCaja}>
+          <Text style={[e.nombre, f.soy_yo && e.textoYo]} numberOfLines={1}>{nombre(f.usuario)}</Text>
+          {f.es_ia ? <View style={e.ia}><Text style={e.iaTexto}>IA</Text></View> : null}
+        </View>
+        {campeon ? <Sello chico /> : null}
       </View>
       <Text style={[e.jornada, orden === "jornada" && e.cifraFuerte]}>{f.jornada}</Text>
       <Text style={[e.total, orden === "temporada" && e.cifraFuerte]}>{f.total}</Text>
@@ -38,6 +43,7 @@ export function Fila({ f, orden }: { f: FilaTabla; orden: Orden }) {
 
 export function Tabla({ filas, cargando, ambito, alAmbito, orden, alOrden, jornadaCorta }: Props) {
   const nombre = useNombre();
+  const campeon = useEsCampeon();
   const lista = filas ?? [];
   const conPodio = lista.length >= 3;
   const podio = conPodio ? lista.slice(0, 3) : [];
@@ -51,6 +57,7 @@ export function Tabla({ filas, cargando, ambito, alAmbito, orden, alOrden, jorna
       {/* Dentro de una View: un SVG suelto queda por debajo del desenfoque del vidrio en la web. */}
       <View><Cara usuario={f.usuario} semilla={f.semilla} esIa={f.es_ia} tamano={primero ? 50 : 38} /></View>
       <Text style={e.lugarNombre} numberOfLines={1}>{nombre(f.usuario)}</Text>
+      {campeon(f.usuario) ? <View style={e.lugarSello}><Sello chico /></View> : null}
       <Text style={e.lugarCifra}>{cifra(f)}</Text>
     </Vidrio>
   );
@@ -100,7 +107,9 @@ const e = StyleSheet.create({
   yo: { backgroundColor: "#FDEAF4", borderRadius: 12 },
   textoYo: { color: color.magentaTinta, fontFamily: fuente.textoNegro },
   puesto: { width: 24, textAlign: "right", fontFamily: fuente.textoFuerte, fontSize: 12, color: color.tinta2, fontVariant: ["tabular-nums"] },
-  nombreCaja: { flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 6 },
+  nombreColumna: { flex: 1, minWidth: 0, gap: 2 },
+  nombreCaja: { minWidth: 0, flexDirection: "row", alignItems: "center", gap: 6 },
+  lugarSello: { alignItems: "center" },
   nombre: { fontFamily: fuente.textoFuerte, fontSize: 13, color: color.tinta, flexShrink: 1 },
   jornada: { width: 34, textAlign: "right", fontFamily: fuente.texto, fontSize: 13, color: color.tinta2, fontVariant: ["tabular-nums"] },
   total: { width: 42, textAlign: "right", fontFamily: fuente.texto, fontSize: 13, color: color.tinta2, fontVariant: ["tabular-nums"] },

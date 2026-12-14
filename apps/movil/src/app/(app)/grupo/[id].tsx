@@ -21,6 +21,7 @@ import { Corazones } from "@/ui/Corazones";
 import { useAhora } from "@/ui/reloj";
 import { BarraJornadas } from "@/liga/BarraJornadas";
 import { Ambito } from "@/persona/Persona";
+import { ConSello } from "@/campeones/datos";
 import { ReportarGrupo } from "@/persona/ReportarGrupo";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
@@ -76,6 +77,7 @@ function Pantalla({ id }: { id: string }) {
   const abrirPozo = () => setHojaPozo(true);
   return (
     <Ambito liga={g.liga_clave} grupo={g.id}>
+    <ConSello liga={uep ? null : g.liga_clave} grupo={g.id}>
     <View style={e.pantalla}>
       <Luces />
       <ScrollView
@@ -145,6 +147,7 @@ function Pantalla({ id }: { id: string }) {
       </ScrollView>
       <HojaPozo visible={hojaPozo} alCerrar={() => setHojaPozo(false)} grupo={g.id} jornadaId={jornadaId} jornadaNombre={g.jornadas.find((j) => j.id === jornadaId)?.nombre ?? ""} humanos={humanos} d={pozo.data} v={vPozo} />
     </View>
+    </ConSello>
     </Ambito>
   );
 }

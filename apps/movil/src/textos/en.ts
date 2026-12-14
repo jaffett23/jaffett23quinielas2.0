@@ -424,6 +424,15 @@ export const en: Textos = {
       reto: { seis_titulares: "Six starters", mas_de_25: "Over 25", muro_o_goleada: "Wall or rout", juego_limpio: "Fair play" },
     },
   },
+  campeones: {
+    campeon: "Champion", eresCampeon: "You're the champion", anilloTuyo: "The ring is yours.",
+    tu: "Your", tuMayus: "You", pronos: "Pronos", deCuantos: "of", enTuPais: "in your country",
+    puntos: "points", exactos: "exact", mejorJornada: "Your best round",
+    contraPronos: "You vs Pronos", ganadasPerdidas: "rounds won · lost",
+    podio: "The podium", tusGrupos: "Your groups",
+    tuTemporada: "Your season", siguiente: "Next", listo: "Done", cerrar: "Close",
+    salon: "Champions", tuLugar: "You", vitrina: "Trophy case", grupo: "Group", pais: "Country",
+  },
   nav: { vivo: "Live", grupos: "Groups", home: "Home", pronos: "Pronos", yo: "Me" },
   web: { llevala: "Take it with you", llevalaNota: "Alerts before the deadline, only in the app.", appStore: "App Store", googlePlay: "Google Play" },
   aviso: {

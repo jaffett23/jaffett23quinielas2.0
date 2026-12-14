@@ -1305,3 +1305,34 @@ que las ediciones de Último en pie y Fantasy que terminan en enero de 2027 **no
 **Todavía no se corona nada:** la ingesta no llama `coronar_pendientes` (a propósito, hasta que la
 app tenga la ceremonia). Siguiente paso, al visto bueno: la app (telón, Tu temporada, sello,
 salón de la fama).
+
+### Paso 3 · la app, 14 de diciembre de 2026
+
+Visto bueno de Braulio a las 12:44 de CDMX («Sí, empieza el paso 3»). Todo en `apps/movil/src/campeones/`:
+
+- **`Ceremonia.tsx`** (D1): capa encima de las pestañas (por debajo de «Actualizamos los términos»).
+  Telón con confeti, el campeón de tu país con halo de oro, la píldora «Campeón · temporada» y el
+  resto del podio; botón «Tu temporada». Luego páginas tipo historias (barras arriba, tocar a la
+  izquierda regresa y a la derecha avanza): tus cifras, tú contra Pronos (si hubo jornadas de los
+  dos), el podio que sube con el resorte gelatina y los campeones de tus grupos, y «Eres campeón»
+  con el anillo puesto si ganaste (país o grupo). La ✕ cuenta como salto (sale una vez más y ya);
+  ver el Telón se anota en cuanto se pasa a «Tu temporada». Sin campeón en el país (no llegó al
+  mínimo) no hay Telón ni podio. Con «reducir movimiento», sin confeti ni resortes.
+- **`Sello.tsx` + `ConSello`** (D2): la píldora «Campeón» bajo el nombre en la tabla de la liga
+  (podio y filas, país y amigos) y en las tablas de los grupos de quiniela (título del país o de
+  ese grupo). Dura hasta que la liga corone la temporada siguiente.
+- **`Salon.tsx`** (D3): entrada dorada arriba de la Tabla de cada liga, solo si ya hay una temporada
+  coronada; abre una hoja con una tarjeta por temporada (podio de tu país, campeones de tus grupos
+  y tu lugar).
+- **`Vitrina.tsx`**: en Yo › Resumen y en la ficha de cualquier persona, un estante con cada título.
+  Sin títulos no se enseña.
+- **Oro de campeones** (D7): `campeon`, `campeonTinta`, `campeonVelo` en `tema.ts` y DISENO.md.
+- **065** (`vitrina(p_usuario)` y `campeones_liga` con el usuario): **aplicada por Claude** el 14 dic
+  2026 ~18:50 UTC vía execute_sql (solo funciones) y verificada (permisos solo `authenticated`).
+- **Probado** a 390 px en el navegador con respuestas simuladas: Telón, las cuatro páginas, el
+  camino de campeón (directo en «Tu temporada», «Eres campeón»), el sello en el podio de la tabla,
+  la hoja del salón y la vitrina. Sin errores en la consola. **Sin probar:** el sello en la tabla
+  de un grupo (mismo componente que la tabla de la liga) y la ceremonia en el teléfono.
+
+Pendiente: coronar el Apertura (por el panel o la ingesta, a decidir por Braulio), conectar
+`coronar_pendientes` en la ingesta, el botón «Coronar» del panel y el aviso de coronación.

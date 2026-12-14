@@ -4,6 +4,7 @@ import { Redirect, Tabs } from "expo-router";
 import { View } from "react-native";
 import { AvisosProvider } from "@/avisos/Avisos";
 import { Fuera } from "@/fuera/Fuera";
+import { Ceremonia } from "@/campeones/Ceremonia";
 import { PersonaProvider } from "@/persona/Persona";
 import { useSesion } from "@/sesion/Sesion";
 import { TerminosNuevos } from "@/sesion/TerminosNuevos";
@@ -38,6 +39,7 @@ export default function Pestanas() {
       <Tabs.Screen name="fantasy/[clave]" />
       <Tabs.Screen name="grupo/[id]" />
     </Tabs>
+    <Ceremonia />
     <TerminosNuevos />
     <Fuera />
     </PersonaProvider>

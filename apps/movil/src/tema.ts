@@ -26,6 +26,11 @@ export const color = {
   oroCanto: "#B87400",
   oroClaro: "#FFE08A",
   oroVelo: "rgba(242, 176, 30, 0.16)",
+  /** El oro de los campeones (D7, 14 dic 2026): solo para quien ganó una temporada. No se usa
+   *  para nada más; el oro de Coin es otro y se queda en Coin. */
+  campeon: "#E2B33C",
+  campeonTinta: "#5A4200",
+  campeonVelo: "#FBF1D6",
   /** Lo comprado en Último en pie: el corazón extra y su hueco. */
   azulVelo: "rgba(31, 134, 234, 0.10)",
   azulTinta: "#0F5FAE",

@@ -18,6 +18,8 @@ import { llaveDia, textoDia } from "@/liga/fechas";
 import { FichaPartido } from "@/liga/FichaPartido";
 import { Fila, Tabla } from "@/liga/Tabla";
 import { Ambito as Donde } from "@/persona/Persona";
+import { ConSello } from "@/campeones/datos";
+import { EntradaSalon } from "@/campeones/Salon";
 import { color, fuente } from "@/tema";
 import { t } from "@/textos";
 import { Luces } from "@/ui/Luces";
@@ -32,7 +34,7 @@ type Pestana = "partidos" | "tabla" | "equipos";
 /** Cada liga arranca limpia: sin la llave, la pestaña y la jornada de una liga se quedaban al abrir otra. */
 export default function Liga() {
   const { clave } = useLocalSearchParams<{ clave: string }>();
-  return <Donde liga={clave}><Pantalla key={clave} clave={clave} /></Donde>;
+  return <Donde liga={clave}><ConSello liga={clave}><Pantalla key={clave} clave={clave} /></ConSello></Donde>;
 }
 
 function Pantalla({ clave }: { clave: string }) {
@@ -118,7 +120,10 @@ function Pantalla({ clave }: { clave: string }) {
           ) : pestana === "equipos" ? (
             <LigaEquipos datos={equipos.data} cargando={equipos.isPending} deporte={liga.data.deporte} />
           ) : (
+            <>
+            <EntradaSalon liga={clave} nombreLiga={liga.data.nombre} />
             <Tabla filas={tabla.data} cargando={tabla.isPending} ambito={ambito} alAmbito={setAmbito} orden={orden} alOrden={setOrden} jornadaCorta={jornadaCorta} />
+            </>
           )}
         </View>
       </ScrollView>

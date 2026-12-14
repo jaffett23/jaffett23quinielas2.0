@@ -30,6 +30,7 @@ import { Segmento } from "@/ui/Segmento";
 import { Vidrio } from "@/ui/Vidrio";
 import { AvisoBorrado, AvisoSuspension, Cuenta } from "@/yo/Cuenta";
 import { Tienda } from "@/yo/Tienda";
+import { Vitrina } from "@/campeones/Vitrina";
 import { AVISOS, AVISOS_CON_PANTALLA, type Yo as DatosYo, useCambiarAjustes, usePonerLiga, useYo, zonaDelAparato } from "@/yo/datos";
 import { fueraDisponible } from "@/fuera/base";
 import { useJalar } from "@/ui/recarga";
@@ -59,6 +60,7 @@ function Resumen({ y, alVerRetos }: { y: DatosYo; alVerRetos: () => void }) {
     : t.yo.motivo[m.motivo as keyof typeof t.yo.motivo] ?? t.yo.motivo.otro;
   return (
     <View style={e.grupo} testID="yo-resumen">
+      <Vitrina usuario={y.usuario} />
       <View style={e.losas}>
         <Losa rotulo={t.yo.puntos} cifra={String(puntos)} testID="yo-puntos" />
         <Losa rotulo={t.yo.mejorPuesto} cifra={mejor ? `${mejor.puesto}.º` : "—"} nota={mejor ? `${t.yo.en} ${mejor.nombre} · ${t.yo.de} ${mejor.jugadores}` : t.yo.sinPuesto} />

@@ -10,6 +10,8 @@ import { color, fuente } from "@/tema";
 import { useNombre } from "@/persona/datos";
 import { Cara } from "@/persona/Persona";
 import { Vidrio } from "@/ui/Vidrio";
+import { useEsCampeon } from "@/campeones/datos";
+import { Sello } from "@/campeones/Sello";
 
 export type FilaMatriz = { usuario: string; es_ia: boolean; semilla: number | null; soy_yo: boolean; puesto: number; total: number; celdas: ReactNode[]; extra?: ReactNode };
 type Props = { columnas: { clave: string; titulo: ReactNode }[]; filas: FilaMatriz[]; rotuloTotal: string; rotuloGente: string; ancho?: number; alFinal?: boolean; altoCab?: number; extra?: { titulo: ReactNode; ancho: number } };
@@ -18,12 +20,14 @@ const ALTO = 40;
 
 export function Podio({ filas }: { filas: FilaMatriz[] }) {
   const nombre = useNombre();
+  const campeon = useEsCampeon();
   if (filas.length < 3) return null;
   const lugar = (f: FilaMatriz, primero: boolean) => (
     <Vidrio key={f.usuario} style={[e.lugar, primero ? e.lugarUno : {}, f.soy_yo ? e.lugarYo : {}]}>
       <View style={[e.medalla, primero && e.medallaUno]}><Text style={e.medallaTexto}>{f.puesto}</Text></View>
       <View><Cara usuario={f.usuario} semilla={f.semilla} esIa={f.es_ia} tamano={primero ? 48 : 36} /></View>
       <Text style={e.lugarNombre} numberOfLines={1}>{nombre(f.usuario)}</Text>
+      {campeon(f.usuario) ? <Sello chico /> : null}
       <Text style={e.lugarCifra}>{f.total}</Text>
     </Vidrio>
   );
@@ -33,6 +37,7 @@ export function Podio({ filas }: { filas: FilaMatriz[] }) {
 export function Matriz({ columnas, filas, rotuloTotal, rotuloGente, ancho = 38, alFinal, altoCab = 26, extra }: Props) {
   const tira = useRef<ComponentRef<typeof ScrollView>>(null);
   const nombre = useNombre();
+  const campeon = useEsCampeon();
   const fondo = (f: FilaMatriz) => (f.soy_yo ? e.yo : null);
   return (
     <Vidrio style={e.caja}>
@@ -42,7 +47,12 @@ export function Matriz({ columnas, filas, rotuloTotal, rotuloGente, ancho = 38, 
           <View key={f.usuario} style={[e.celdaGente, e.linea, fondo(f), f.soy_yo && e.yoIzq]} testID={f.soy_yo ? "matriz-yo" : undefined}>
             <Text style={[e.puesto, f.soy_yo && e.textoYo]}>{f.puesto}</Text>
             <Cara usuario={f.usuario} semilla={f.semilla} esIa={f.es_ia} tamano={24} />
-            <Text style={[e.nombre, f.soy_yo && e.textoYo]} numberOfLines={1}>{nombre(f.usuario)}</Text>
+            {campeon(f.usuario) ? (
+              <View style={e.nombreSello}>
+                <Text style={[e.nombre, e.nombreConSello, f.soy_yo && e.textoYo]} numberOfLines={1}>{nombre(f.usuario)}</Text>
+                <Sello chico />
+              </View>
+            ) : <Text style={[e.nombre, f.soy_yo && e.textoYo]} numberOfLines={1}>{nombre(f.usuario)}</Text>}
             {f.es_ia ? <View style={e.ia}><Text style={e.iaTexto}>IA</Text></View> : null}
           </View>
         ))}
@@ -90,6 +100,8 @@ const e = StyleSheet.create({
   cabTotal: { color: color.tinta },
   puesto: { width: 18, textAlign: "right", fontFamily: fuente.textoFuerte, fontSize: 12, color: color.tinta2, fontVariant: ["tabular-nums"] },
   nombre: { flexShrink: 1, fontFamily: fuente.textoFuerte, fontSize: 12.5, color: color.tinta },
+  nombreSello: { flexShrink: 1, minWidth: 0, gap: 1 },
+  nombreConSello: { fontSize: 12, lineHeight: 15 },
   total: { fontFamily: fuente.titulo, fontSize: 15, color: color.tinta, fontVariant: ["tabular-nums"] },
   ia: { paddingHorizontal: 4, paddingVertical: 1, borderRadius: 5, backgroundColor: color.lima },
   iaTexto: { fontFamily: fuente.textoNegro, fontSize: 8.5, color: color.limaTinta },

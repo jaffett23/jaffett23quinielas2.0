@@ -424,6 +424,15 @@ export const es = {
       reto: { seis_titulares: "Seis titulares", mas_de_25: "Más de 25", muro_o_goleada: "Muro o goleada", juego_limpio: "Juego limpio" },
     },
   },
+  campeones: {
+    campeon: "Campeón", eresCampeon: "Eres campeón", anilloTuyo: "El anillo ya es tuyo.",
+    tu: "Tu", tuMayus: "Tú", pronos: "Pronos", deCuantos: "de", enTuPais: "en tu país",
+    puntos: "puntos", exactos: "exactos", mejorJornada: "Tu mejor jornada",
+    contraPronos: "Tú contra Pronos", ganadasPerdidas: "jornadas ganadas · perdidas",
+    podio: "El podio", tusGrupos: "Tus grupos",
+    tuTemporada: "Tu temporada", siguiente: "Siguiente", listo: "Listo", cerrar: "Cerrar",
+    salon: "Campeones", tuLugar: "Tú", vitrina: "Vitrina", grupo: "Grupo", pais: "País",
+  },
   nav: { vivo: "En vivo", grupos: "Grupos", home: "Inicio", pronos: "Pronos", yo: "Yo" },
   web: { llevala: "Llévala contigo", llevalaNota: "Avisos antes del cierre, solo en la app.", appStore: "App Store", googlePlay: "Google Play" },
   aviso: {

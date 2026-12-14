@@ -37,6 +37,7 @@ escribe suelto en un componente.
 | `rojo` · `rojoTinta` | `#E5484D` · `#B42318` | Las vidas de Último en pie, lo perdido, lo destructivo |
 | `verde` | `#18A058` | Lo logrado, «va ganando» |
 | `ambar` · `ambarTinta` | `#F5A524` · `#B87400` | Lo dudoso: «en duda» en las bajas, «va empatando». Con `rojoVelo` y `ambarVelo` (al 10 y 16 %) de fondo en las píldoras de bajas de la NFL (7 dic 2026) |
+| `campeon` · `campeonTinta` · `campeonVelo` | `#E2B33C` · `#5A4200` · `#FBF1D6` | **Solo para campeones de temporada** (D7, 14 dic 2026): el sello «Campeón» en las tablas, el Telón, el salón de la fama y la vitrina. No se usa para nada más, para que no se gaste. El oro de Coin (`oro`) es otro |
 | `linea` · `velo` | tinta al 10 % · al 7 % | Separadores y fondos apenas marcados |
 
 Los estados de En vivo en Último en pie son tres y solo tres: verde (va ganando), ámbar (va
