@@ -1214,4 +1214,26 @@ la diapositiva 14.
 (10:40 de CDMX); aplicada ese día a las ~16:42 UTC y verificada: interruptor apagado, función
 parchada, y `otorgar_logros()` corre sin error en un ensayo que se deshace (devolvió `{}`).
 
-Estado: **espera elección de Braulio.**
+### Lo elegido, 14 de diciembre de 2026 (11:17 de CDMX)
+
+- **D1 · Ceremonia:** primero **A Telón** y después **C Tu temporada**. Si alguien se salta
+  «Tu temporada» desde el Telón, vuelve a salirle una segunda vez (la siguiente vez que abra la
+  app); después ya no.
+- **D2 · Tablas:** **A Sello** (píldora dorada «Campeón» bajo el nombre, todo el torneo siguiente).
+- **D3 · Archivo:** **C Salón de la fama** dentro de cada liga.
+- **D4 · Mínimos:** **5 personas por país y 3 por grupo** para que haya título (no 10 y 5).
+- **D5 · Pronos:** «Pronos en su lugar». Lectura: conserva su lugar en el podio; el título y la
+  pieza son de personas (como propuse). Si Braulio quiso decir que Pronos puede ser campeón, se
+  corrige antes de la 063.
+- **D6 · Cuándo:** 12 horas después del último partido.
+- **D7 · El oro:** color nuevo del sistema, solo para campeones (entra a `tema.ts` y DISENO.md).
+- **D8 · Piezas nuevas** para Último en pie y Fantasy, sin Chispas ni Coin: sí.
+- **D9 · El aviso** de coronación **no cuenta** en el tope de 3 al día.
+- **Regla nueva de Braulio:** Último en pie y Fantasy solo coronan una edición **jugada por
+  completo**. Lectura: la edición abrió en su primera jornada (`arranca = primera` en UeP; en
+  Fantasy, precios desde la jornada 1). Consecuencia medida hoy: las cinco ediciones 1 de UeP
+  en curso arrancaron tarde (Premier J14, Serie A J15, LaLiga J16, NFL J18, Liga MX sin
+  arrancar) y **no coronan en enero**; tampoco el Fantasy de prueba de LaLiga, Premier y Serie A.
+  Los primeros campeones de UeP y Fantasy serán los de la edición 2 europea y el Clausura 2027.
+
+Estado: decisiones tomadas; sigue la 063 (la base) con su ensayo.
