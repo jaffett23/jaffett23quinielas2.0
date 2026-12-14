@@ -958,6 +958,12 @@ sección «La Champions» de `packages/reglas/src/fantasy.ts`, con sus pruebas:
   (`/mnt/project-files/ensayos/066-fantasy-champions-ensayo.sql`); la migración se aplica dos veces
   limpia; el ensayo de la 056 sigue 26/26 y el de la 055 solo cambia donde compara los retos completos
   (ahora llevan `umbral`) y en un permiso que en local se dio de más. Reglas: 271 pruebas.
+- **Aplicada por Braulio el 14 de diciembre de 2026 (~19:50 UTC)**; ensayo en producción **53/53**.
+  Verificado en solo lectura: 8 funciones nuevas, ningún precio sin equipo, Affengruber en Elche,
+  `fantasy_plantillas.base`, sin restos del ensayo, permisos (anon no ejecuta). LaLiga, Premier y
+  Serie A siguen con la misma jornada abierta, tope 3 y umbral 25. **Paso 3 validado por Braulio a
+  las 13:52 de CDMX**, con las dos lecturas: el eliminado no se ficha y los ocho que descansan van por
+  3/1/0, diferencia y goles a favor.
 
 ## LFA · pitch a la liga (9 de diciembre de 2026)
 
