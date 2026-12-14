@@ -1494,3 +1494,25 @@ C Titulares · Inicio A La raya / B Tu porcentaje (recomendada) / C Llave chica 
 «Qué necesita» **A · Medidor** · Inicio **A · La raya** · web **B · Llave al centro** · imagen para compartir: **dos
 opciones a elegir al compartir**, la primera la llave con el campeón al centro (como la web B) y la segunda **C · Mi
 equipo** (lectura mía de «la primera la Llave al centro y la segunda la C»).
+
+**Paso 3 · las reglas puras**, 14 de diciembre de 2026 (sin base y sin app todavía):
+- `packages/reglas/src/postemporada-nfl.ts`: `sembrarNfl` (divisiones, siembra 1–7 y el resto en orden, con el
+  motivo de cada desempate) y `llaveNfl` (2–7, 3–6, 4–5; el 1 recibe al peor vivo). Los pasos oficiales de
+  división (12) y de comodín (11 con dos; con tres o más, mejor de cada división y barrida), con la vuelta al paso 1
+  cuando alguien se separa. Un simulado sin marcador no suma puntos; los touchdowns solo si todos los partidos los
+  traen; moneda determinista (FNV-1a con semilla).
+- **Probado contra las siembras reales de 2023, 2024 y 2025** (los 42 lugares, más los cruces de comodines que se
+  jugaron), con los partidos que da API-Sports (3 peticiones, `datos-prueba/nfl-2023-2025.json`). Más siete casos
+  de laboratorio: empate a medias, cara a cara, tres empatados que vuelven a empezar, barrida, mejor de su
+  división, moneda y puntos solo con marcador.
+- `fuerza.ts`: Fuerza 23, Elo con margen (base 1500, K 20, local 48: los de FiveThirtyEight). Medido con 2023–2025
+  desde la semana 5: **Brier 0.2206 y 63.3 % de acierto** en 624 partidos. Sin línea del mercado y sin Pronos.
+- `simulacion-nfl.ts`: `simularNfl` (N vueltas con semilla; por equipo playoffs, división, el 1 y cada lugar; por
+  partido pendiente, la probabilidad de cada equipo si gana el local o la visita) y `queNecesita` (su partido y las
+  ayudas ordenadas). 2,000 vueltas de la temporada 2025 tardan ~0.5 s en Node: 10,000 caben en la ingesta.
+- 296 pruebas de reglas en verde (+23 nuevas). `tsc` de reglas limpio. El `tsc` de `apps/movil` ya fallaba antes por
+  `ui/BarraLateral.tsx` (no es de este paso).
+
+**Siguiente (paso 4, espera validación):** la migración (siguiente número libre) que deja a `liga_datos` guardar
+`simulacion`, y la simulación al final de la ingesta completa de la NFL.
+
