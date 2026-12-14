@@ -133,6 +133,15 @@ una vez; pegado en el SQL Editor, cero, y abortó con «alguna ancla no aparece 
 vez» (7 de diciembre de 2026). *Desde entonces:* toda ancla de un `replace` sobre
 `pg_get_functiondef` es de **una sola línea**, y cada una avisa por separado si no aparece.
 
+**Una función se reescribe desde la base, no desde la migración que la creó.** La 057 rehízo
+`mis_grupos`, `grupos_publicos`, `grupo_por_codigo` y `grupo_abierto` partiendo de la 017/018, y
+la 060 encima de la 057: se perdieron la imagen del grupo (031), el filtro de archivados (024) y,
+en `crear_grupo`, el interruptor de Último en pie (036) y los grupos privados de la cuenta de
+revisión (037). Tres días sin imágenes en la app hasta que Braulio lo notó (14 de diciembre de
+2026; la 067 lo repone). *Desde entonces:* antes de reescribir una función se lee su
+`pg_get_functiondef` vigente (o se buscan **todas** las migraciones que la tocan, también las que la
+parchan con `replace`) y el ensayo prueba que lo viejo sigue: una columna que la app lee, un candado.
+
 **Una política de `UPDATE` abre más de lo que parece.** Las dos que tenía `grupos` dejaban
 cambiar la liga del grupo o la propia fecha de ingreso escribiendo a la tabla. *Desde
 entonces:* las ediciones van por función (`editar_grupo`, `marcar_favorito`) y las tablas no
