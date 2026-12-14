@@ -1652,3 +1652,26 @@ de solo lectura, para anon. Ensayo de 13 pruebas en `supabase/ensayos/075-pagina
   544 (Lewis-Potter 23 · 12 pts en la J15), Serie A 667, Champions 965 (49.3 KB; J7 cierra el
   19 ene). Sintaxis e idempotencia probadas en un Postgres 16 local. Sin aplicar: la aplica
   Braulio en el SQL Editor.
+
+### Paso 4 · las páginas (14 de diciembre de 2026)
+
+- **Rutas:** `/ultimo-en-pie-{liga}` (NFL, Liga MX, LaLiga, Premier, Serie A) y `/fantasy-{liga}`
+  (Liga MX, LaLiga, Premier, Serie A, Champions), dentro de la misma ruta `app/[liga]` que las
+  quinielas (`lib/juegos-publicos.ts`, 16 páginas fijas, `dynamicParams = false`). La Champions
+  no tiene Último en pie y la NFL no tiene Fantasy: esas direcciones dan 404 y sus pestañas no salen.
+- **Títulos:** «Último en pie Premier League» y «Fantasy de la Premier League» (no el nombre
+  oficial «Fantasy Premier League», que es un producto de la liga).
+- **Último en pie · A «Elige uno»** (`ElegirUno.tsx`): la jornada de la base (`uep_publica`), la
+  probabilidad del proveedor o Fuerza 23 en la NFL, rotulada; la elección de Pronos solo cuando su
+  partido empezó; la práctica se guarda en el navegador, sin cuenta.
+- **Fantasy · C «El once de la jornada»** (`OnceJornada.tsx`, regla pura `lib/once-jornada.ts` con
+  pruebas): el mejor once de la jornada de referencia con los precios de la edición, el capitán
+  dobla, tope de 3 por equipo y formación válida; si no cabe en 150, se dice cuánto se pasa y se
+  puede cambiar a cualquiera desde la hoja.
+- **Pestañas por juego** arriba de las tres páginas de una liga, **«Así se juega» en cuatro fichas**,
+  sitemap con **24 direcciones** (las 16 de juego, /simulador, /simulador/nfl y las legales) y la
+  portada dice «3 juegos · Quiniela, Último en pie y Fantasy».
+- **Probado** en el navegador a 390 px y a 1280 px contra la base real: las diez páginas (200), la
+  de Champions sin Último en pie (404), la hoja de cambio de Fantasy, la elección en Último en pie,
+  la fila de 5 medios de la Liga MX (se encogía mal: arreglado) y la barra de tiendas. 42 pruebas
+  del sitio y `tsc` en verde. No probado: un teléfono real.

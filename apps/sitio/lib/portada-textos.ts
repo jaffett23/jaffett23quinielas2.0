@@ -52,7 +52,7 @@ export const PORTADA = {
   },
   tira: [
     { cifra: "6 ligas", baja: "NFL, Liga MX, LaLiga, Premier, Serie A y Champions" },
-    { cifra: "3 juegos", baja: "Quiniela, Último en pie y Pronos" },
+    { cifra: "3 juegos", baja: "Quiniela, Último en pie y Fantasy" },
     { cifra: "Grupos", baja: "Privados con código o públicos, hasta 100" },
     { cifra: "$0", baja: "Sin costo, sin apuestas, sin premios" },
   ],
