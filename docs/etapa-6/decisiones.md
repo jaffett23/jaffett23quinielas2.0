@@ -380,6 +380,17 @@ después de un partido en quitarse». Lo que enseñó la base:
   lo abierto de las demás se cierra) y, en la app, cuando aparece una tarjeta nueva las que ya se
   habían visto se terminan al momento (`engancharTarjetas`).
 
+### Rediseño del partido fuera de la app · artefacto 60 (14 de diciembre de 2026, sin elegir)
+
+Braulio, 14 dic, 9:59 y 10:01 de CDMX: en el reloj y el auto «no se entiende ni quién está
+jugando»; en el teléfono, el equipo en una sola imagen, el reloj con segundos y el fondo con los
+colores de los dos equipos en un degradado sutil, inspirado en Apple Sports, y una opción con
+banderines o el nombre con color (51). Artefacto `60-partido-fuera.html`
+(https://claude.ai/artifact/Ad5YStqeSZ2mNTTDZ9QihE): teléfono A Marcador (recomendada) /
+B Dos aficiones / C Tablero; reloj y auto A Dos renglones (recomendada) / B Nombres en color /
+C Imágenes y marcador; imagen playera / ficha / banderín. El reloj corre en el teléfono y se
+detiene en 45:00 y 90:00 (el añadido lo pone el servidor). Falta: nombre corto en las props.
+
 ## 5. Fantasy
 
 Paso 1 en `47-fantasy-paso-1.md` (7 de diciembre de 2026). Tabla de precios de prueba con el
