@@ -27,6 +27,7 @@ export function Cabecera() {
       </Link>
       <nav>
         <Link href="/#trae">{T.nav.trae}</Link>
+        <Link href="/simulador">{T.nav.simuladores}</Link>
         <Link href="/reglas">{T.nav.reglas}</Link>
         {APP_WEB.lista ? <a className="pt-entrar" href={APP_WEB.ruta}>{T.nav.entrar}</a> : null}
       </nav>

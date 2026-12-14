@@ -7,7 +7,9 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import { PORTADA as T } from "../lib/portada-textos";
+import Link from "next/link";
 import { Cabecera, FUENTES, Pie, Tiendas } from "./_sitio/Piezas";
+import { Casco } from "./simulador/nfl/Casco";
 import "./portada.css";
 
 export const metadata: Metadata = {
@@ -96,6 +98,23 @@ export default function Portada() {
             ))}
           </ul>
           <p className="pt-nota">{T.trae.notaPozo}</p>
+        </section>
+
+        <section className="pt-vidrio pt-simu">
+          <div>
+            <span className="pt-sello">{T.simuladores.sello}</span>
+            <h2>{T.simuladores.titulo}</h2>
+            <p>{T.simuladores.texto}</p>
+          </div>
+          <div className="pt-simu-pie">
+            {/* Cascos de ejemplo: dos colores, ningún equipo real. */}
+            <span className="pt-simu-cascos" aria-hidden="true">
+              <Casco e={{ c1: "#1F86EA", c2: "#FFFFFF" }} tamano={52} />
+              <Casco e={{ c1: "#EF3093", c2: "#0C0B12" }} tamano={52} />
+              <Casco e={{ c1: "#D8FF5E", c2: "#0C0B12" }} tamano={52} />
+            </span>
+            <Link className="pt-simu-btn" href="/simulador">{T.simuladores.accion}</Link>
+          </div>
         </section>
 
         <section className="pt-final">

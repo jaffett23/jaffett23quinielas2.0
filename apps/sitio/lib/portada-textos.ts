@@ -23,7 +23,7 @@ export const PORTADA = {
       "Predice el marcador de cada partido y compite con tus amigos en la NFL, la Liga MX, LaLiga, la Premier, la Serie A y la Champions. Sin costo, sin apuestas y sin premios.",
   },
   marca: "Jaffett23",
-  nav: { trae: "Qué trae", reglas: "Reglas", entrar: "Entrar" },
+  nav: { trae: "Qué trae", simuladores: "Simuladores", reglas: "Reglas", entrar: "Entrar" },
   sello: "Nueva versión · iPhone, Android y web",
   titulo: { antes: "La quiniela de tus amigos, en ", rosa: "tu bolsillo." },
   sub: "Llena tu jornada en un minuto, míralo en vivo y entérate cuando alguien te rebasa. Sin costo, sin apuestas y sin premios.",
@@ -67,6 +67,13 @@ export const PORTADA = {
     ],
     /** El pozo no es dinero: va escrito donde se nombra. */
     notaPozo: "Las Chispas se ganan jugando. No se compran, no se cambian por dinero y no son un premio.",
+  },
+  /** La banda que lleva a los simuladores (pedido de Braulio, 14 dic 2026). */
+  simuladores: {
+    sello: "Nuevo · sin cuenta",
+    titulo: "Simula la postemporada",
+    texto: "Elige quién gana lo que falta y mira cómo queda la llave, con los desempates oficiales.",
+    accion: "Abrir los simuladores",
   },
   cierre: {
     titulo: "Tu jornada te espera",

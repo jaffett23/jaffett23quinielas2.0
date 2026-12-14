@@ -28,3 +28,28 @@ export const SIMULADOR = {
   nota: "Jaffett23 no está afiliado a la NFL ni a sus equipos. Los equipos se identifican por los colores de su casco.",
   imagen: { titulo: "Mi postemporada NFL", campeon: "campeón", enMiEscenario: "En mi escenario", entra: (n: number) => `entra ${n}.º`, fuera: "se queda fuera", hoy: (p: string) => `hoy ${p} según Fuerza 23`, url: "jaffett23.com/simulador" },
 };
+
+/** El índice /simulador: una tarjeta por liga. Las que no están listas salen apagadas, sin enlace. */
+export const SIMULADORES = {
+  meta: {
+    titulo: "Simuladores de postemporada · Jaffett23",
+    descripcion: "Elige quién gana cada partido que falta y mira cómo queda la clasificación y la llave. Sin cuenta y sin costo.",
+  },
+  sello: "Sin cuenta y sin costo",
+  titulo: { antes: "Simula lo que ", rosa: "falta" },
+  sub: "Elige ganadores, desempata con las reglas oficiales y comparte tu escenario con un enlace.",
+  abrir: "Abrir",
+  enPreparacion: "En preparación",
+  porJugar: (n: number) => (n === 1 ? "1 partido por jugar" : `${n} partidos por jugar`),
+  semana: (n: number) => `Semana ${n}`,
+  enLaPelea: "En la pelea · probabilidad de clasificar",
+  ligas: [
+    { clave: "nfl", nombre: "NFL", que: "Postemporada y Super Bowl", ruta: "/simulador/nfl" },
+    { clave: "liga-mx", nombre: "Liga MX", que: "Play-In y Liguilla" },
+    { clave: "champions", nombre: "Champions League", que: "Fase de liga y eliminatorias" },
+    { clave: "laliga", nombre: "LaLiga", que: "Título, Europa y descenso" },
+    { clave: "premier", nombre: "Premier League", que: "Título, Europa y descenso" },
+    { clave: "serie-a", nombre: "Serie A", que: "Título, Europa y descenso" },
+  ] as { clave: string; nombre: string; que: string; ruta?: string }[],
+  nota: "Jaffett23 no está afiliado a ninguna liga ni a sus equipos. Los equipos se identifican por sus colores.",
+};
