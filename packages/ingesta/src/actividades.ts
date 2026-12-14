@@ -25,6 +25,8 @@ export const BUNDLE = "com.jaffett23.app";
 /** Los nombres con que la app registra cada actividad (`createLiveActivity`). */
 export const NOMBRE_ACTIVIDAD: Record<Tipo, string> = { quiniela: "PartidoQuiniela", uep: "PartidoUep", fantasy: "FantasyJornada" };
 const MIN = 60;
+/** Pasa a `true` cuando la tarjeta con reloj corriendo esté en todos los iPhone (OTA production). */
+export const SOLO_ANDROID_CON_MINUTO = false;
 
 /** En Fantasy, `partido_id` es el id de la jornada (actividades_candidatas lo da así, 056). */
 type Actual = { partido_id: number; tipo: Tipo; token: string | null; huella: string | null; reloj_desde: string | null; iniciada_en: string; envios: number } | null;
@@ -50,7 +52,9 @@ export function planear(c: Candidato, ahora: number): Envio[] {
   // En iOS el reloj corre con segundos en el teléfono y se detiene en 45:00 o 90:00; el añadido
   // llega aparte («+4»). Braulio, 14 de diciembre de 2026 (artefacto 60), sobre lo del 8 de
   // diciembre (minuto quieto también en iOS, porque el reloj se pasaba de 90 y se cortaba).
-  const conMinuto = c.plataforma === "android";
+  // Mientras la tarjeta nueva no llegue a la 2.1.0 de TestFlight (OTA production pendiente de
+  // Braulio), iOS sigue recibiendo cada minuto: la vieja enseña el minuto quieto. Luego, solo Android.
+  const conMinuto = c.plataforma === "android" || SOLO_ANDROID_CON_MINUTO === false;
   const nota = (props: Props, terminar: string | null, inicio = false): Anotacion => ({
     instalacion: c.instalacion, partido_id: props.partido_id, tipo: props.tipo, huella: huella(props, conMinuto), reloj_desde: props.reloj.desde, terminar,
     ...(inicio ? { inicio } : {}),
