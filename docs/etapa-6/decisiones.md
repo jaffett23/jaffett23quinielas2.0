@@ -1026,7 +1026,8 @@ sección «La Champions» de `packages/reglas/src/fantasy.ts`, con sus pruebas:
   `fantasy_resultado`; lo ya cobrado con 2 se corrige con un asiento de ajuste: hoy solo la J16 de
   Braulio, 159 → 156, y su plantilla cuesta 150). Reglas puras, tarjeta de retos y Reglas oficiales
   (v4, cambio menor: «+3» y «+12 por jornada»). Ensayo local 55/55 y la migración dos veces limpia
-  (`/mnt/project-files/ensayos/073-mas25-vale-uno-ensayo.sql`).
+  (`/mnt/project-files/ensayos/073-mas25-vale-uno-ensayo.sql`). **Aplicada por Braulio el 14 dic 2026
+  (~16:54 CDMX)** y verificada: config 1, función parchada, J16 con total 2, ajuste −3, presupuesto 156.
 
 ## LFA · pitch a la liga (9 de diciembre de 2026)
 
