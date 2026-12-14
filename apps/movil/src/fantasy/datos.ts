@@ -1,23 +1,27 @@
 /**
- * Lo que lee y escribe Fantasy (migración 055). Postgres decide todo: precios, presupuesto,
+ * Lo que lee y escribe Fantasy (migraciones 055 y 066: la Champions con eliminatorias). Postgres decide todo: precios, presupuesto,
  * cierres por jugador, cambios y su cobro en Coin. La app enseña y pregunta.
  */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Posicion } from "@jaffett23/reglas";
 import { supabase } from "@/datos";
 
+/** En una eliminatoria (066): su equipo ya quedó fuera, o descansa en el Playoff. */
+export type Sello = "fuera" | "descansa";
 export type EquipoFantasy = { id: number; abrev: string; c1: string | null; c2: string | null; patron: string | null };
 export type JugadorMercado = {
   id: number; nombre: string; posicion: Posicion; dorsal: number | null; precio: number;
-  equipo: EquipoFantasy; puntos: number; cerrado: boolean;
+  equipo: EquipoFantasy; puntos: number; cerrado: boolean; estado?: Sello | null;
 };
-export type RetosFantasy = { seis_titulares: number; mas_de_25: number; muro_o_goleada: number; juego_limpio: number; total: number };
+export type RetosFantasy = { seis_titulares: number; mas_de_25: number; muro_o_goleada: number; juego_limpio: number; total: number; umbral?: number };
 export type MiFantasy = {
   activo: boolean;
-  jornada: { id: number; numero: number; nombre: string; abierta: boolean } | null;
+  jornada: { id: number; numero: number; nombre: string; abierta: boolean; tipo?: string } | null;
   presupuesto: number; presupuesto_tope: number; cambio_coin: number;
+  /** 066: tope por equipo de la ronda, umbral de «Más de N» y hasta cuándo son libres los cambios. */
+  tope?: number; umbral?: number; libres_hasta?: string | null;
   cambios: { primera: boolean; hechos: number; pagados: number; gratis: number; coin: number; antes: number[] | null };
-  plantilla: { titulares: number[]; banca: number[]; capitan: number; vice: number; cerrados: number[] } | null;
+  plantilla: { titulares: number[]; banca: number[]; capitan: number; vice: number; cerrados: number[]; estados?: Record<string, Sello> } | null;
   vivo: { puntos: number; once: number[]; entraron: { sale: number; entra: number }[]; capitan_dobla: number | null; retos: RetosFantasy; cerrada: boolean } | null;
   total: number;
 };

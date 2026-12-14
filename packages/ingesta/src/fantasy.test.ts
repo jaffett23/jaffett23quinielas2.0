@@ -108,3 +108,16 @@ test("ligasFantasy: solo las de temporada vigente con precios", () => {
   ]);
   assert.deepEqual([...r], ["laliga"]);
 });
+
+test("equipo por edición: el último con que se le vio jugar en ella (066)", async () => {
+  const { equiposVistos } = await import("./fantasy-carga.ts");
+  const m = equiposVistos([
+    { jugador_id: 1, equipo_id: 66, inicia_en: "2026-09-16T19:00:00Z" },
+    { jugador_id: 1, equipo_id: 66, inicia_en: "2026-12-09T20:00:00Z" },
+    { jugador_id: 2, equipo_id: 70, inicia_en: "2026-12-09T20:00:00Z" },
+    { jugador_id: 2, equipo_id: 71, inicia_en: "2026-10-01T20:00:00Z" },
+  ]);
+  assert.equal(m.get(1), 66);
+  assert.equal(m.get(2), 70);
+  assert.equal(m.get(3), undefined);
+});

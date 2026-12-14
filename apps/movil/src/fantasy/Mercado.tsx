@@ -3,11 +3,13 @@
  * barato. Arriba, quién sale y hasta cuánto alcanza. Lo que no se puede elegir (no alcanza, ya
  * tienes 3 de su equipo, su partido ya empezó) se queda a la vista, apagado, con su razón para
  * el lector de pantalla.
+ * La Champions (artefacto 64 · A, elegido el 14 dic 2026): cada equipo dice cuántos llevas de su
+ * tope de la ronda (3, 4, 5 u 8; en rojo si ya está lleno) y los eliminados no aparecen.
  */
 import { useMemo, useState } from "react";
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import Svg, { Circle, Path } from "react-native-svg";
-import { FANTASY, type Posicion } from "@jaffett23/reglas";
+import type { Posicion } from "@jaffett23/reglas";
 import { Hoja } from "@/grupos/Piezas";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
@@ -19,19 +21,21 @@ type Orden = "precio" | "puntos";
 type Props = {
   visible: boolean; alCerrar: () => void; pos: Posicion; sale: JugadorMercado | undefined; hasta: number;
   mercado: JugadorMercado[]; enPlantilla: Set<number>; porEquipo: Map<number, number>; alElegir: (j: JugadorMercado) => void;
+  /** Cuántos del mismo equipo caben en la ronda (066). */
+  tope: number;
 };
 
 const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 const sinAcentos = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-export function Mercado({ visible, alCerrar, pos, sale, hasta, mercado, enPlantilla, porEquipo, alElegir }: Props) {
+export function Mercado({ visible, alCerrar, pos, sale, hasta, mercado, enPlantilla, porEquipo, alElegir, tope }: Props) {
   const [busca, setBusca] = useState("");
   const [equipo, setEquipo] = useState<number | null>(null);
   const [orden, setOrden] = useState<Orden>("precio");
   // Los equipos que tienen jugadores de esta posición, por abreviatura.
   const equipos = useMemo(() => {
     const m = new Map<number, EquipoFantasy>();
-    for (const j of mercado) if (j.posicion === pos) m.set(j.equipo.id, j.equipo);
+    for (const j of mercado) if (j.posicion === pos && j.estado !== "fuera") m.set(j.equipo.id, j.equipo);
     return [...m.values()].sort((a, b) => a.abrev.localeCompare(b.abrev));
   }, [mercado, pos]);
   // De mayor a menor, por precio o por puntos de la edición (pedido de Braulio, 8 dic 2026).
@@ -39,21 +43,21 @@ export function Mercado({ visible, alCerrar, pos, sale, hasta, mercado, enPlanti
     const q = sinAcentos(busca.trim());
     const otro: Orden = orden === "precio" ? "puntos" : "precio";
     return mercado
-      .filter((j) => j.posicion === pos && !enPlantilla.has(j.id) && (equipo == null || j.equipo.id === equipo) && (!q || sinAcentos(`${j.nombre} ${j.equipo.abrev}`).includes(q)))
+      .filter((j) => j.posicion === pos && j.estado !== "fuera" && !enPlantilla.has(j.id) && (equipo == null || j.equipo.id === equipo) && (!q || sinAcentos(`${j.nombre} ${j.equipo.abrev}`).includes(q)))
       .sort((a, b) => b[orden] - a[orden] || b[otro] - a[otro] || a.nombre.localeCompare(b.nombre));
   }, [mercado, pos, enPlantilla, busca, equipo, orden]);
 
+  // El que sale libera su lugar del equipo.
+  const delEquipo = (eq: number) => (porEquipo.get(eq) ?? 0) - (sale && sale.equipo.id === eq ? 1 : 0);
   function razon(j: JugadorMercado) {
     if (j.cerrado) return t.fantasy.cerrado;
-    // El que sale libera su lugar del equipo.
-    const delEquipo = (porEquipo.get(j.equipo.id) ?? 0) - (sale && sale.equipo.id === j.equipo.id ? 1 : 0);
-    if (delEquipo >= FANTASY.porEquipo) return t.fantasy.lleno;
+    if (delEquipo(j.equipo.id) >= tope) return t.fantasy.lleno.replace("{n}", String(tope));
     if (j.precio > hasta + 1e-9) return t.fantasy.noAlcanza;
     return null;
   }
   const ordenada = useMemo(() => lista.map((j) => ({ j, no: razon(j) })),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [lista, hasta, porEquipo, sale]);
+    [lista, hasta, porEquipo, sale, tope]);
 
   return (
     <Hoja visible={visible} alCerrar={() => { setBusca(""); setEquipo(null); alCerrar(); }} testID="fantasy-mercado">
@@ -71,13 +75,17 @@ export function Mercado({ visible, alCerrar, pos, sale, hasta, mercado, enPlanti
         <Pressable onPress={() => setEquipo(null)} style={[e.equipo, equipo == null && e.equipoActivo]} accessibilityRole="button" accessibilityState={{ selected: equipo == null }} testID="fantasy-equipo-todos">
           <Text style={[e.equipoTexto, equipo == null && e.equipoTextoActivo]}>{t.fantasy.todos}</Text>
         </Pressable>
-        {equipos.map((q) => (
-          <Pressable key={q.id} onPress={() => setEquipo(equipo === q.id ? null : q.id)} style={[e.equipo, equipo === q.id && e.equipoActivo]}
-            accessibilityRole="button" accessibilityLabel={q.abrev} accessibilityState={{ selected: equipo === q.id }} testID={`fantasy-equipo-${q.abrev}`}>
-            <Prenda deporte="futbol" c1={q.c1} c2={q.c2} patron={q.patron} tamano={18} />
-            <Text style={[e.equipoTexto, equipo === q.id && e.equipoTextoActivo]}>{q.abrev}</Text>
-          </Pressable>
-        ))}
+        {equipos.map((q) => {
+          const n = delEquipo(q.id), lleno = n >= tope, activo = equipo === q.id;
+          return (
+            <Pressable key={q.id} onPress={() => setEquipo(activo ? null : q.id)} style={[e.equipo, lleno && e.equipoLleno, activo && e.equipoActivo]}
+              accessibilityRole="button" accessibilityLabel={n > 0 ? `${q.abrev}, ${n} ${t.fantasy.de} ${tope}` : q.abrev} accessibilityState={{ selected: activo }} testID={`fantasy-equipo-${q.abrev}`}>
+              <Prenda deporte="futbol" c1={q.c1} c2={q.c2} patron={q.patron} tamano={18} />
+              <Text style={[e.equipoTexto, lleno && e.equipoTextoLleno, activo && e.equipoTextoActivo]}>{q.abrev}</Text>
+              {n > 0 ? <Text style={[e.equipoCuenta, lleno && e.equipoTextoLleno, activo && e.equipoTextoActivo]}>{n}/{tope}</Text> : null}
+            </Pressable>
+          );
+        })}
       </ScrollView>
       <View style={e.orden} accessibilityRole="tablist">
         {(["precio", "puntos"] as const).map((o) => (
@@ -125,6 +133,9 @@ const e = StyleSheet.create({
   equipoActivo: { backgroundColor: color.tinta },
   equipoTexto: { fontFamily: fuente.textoNegro, fontSize: 12, color: color.tinta2 },
   equipoTextoActivo: { color: "#fff" },
+  equipoLleno: { backgroundColor: color.rojoVelo },
+  equipoTextoLleno: { color: color.rojoTinta },
+  equipoCuenta: { fontFamily: fuente.textoNegro, fontSize: 11, color: color.tinta2, opacity: 0.75, fontVariant: ["tabular-nums"] },
   orden: { flexDirection: "row", gap: 6 },
   ordenOpcion: { paddingHorizontal: 10, height: 26, borderRadius: radio.pildora, justifyContent: "center" },
   ordenActiva: { backgroundColor: color.lima },

@@ -8,6 +8,9 @@
  * de puntos sobre la cancha, con el recibo de lo que sumó (artefacto 56, elegido el 11 dic 2026).
  * En la tarjeta del presupuesto, los cuatro retos que lo suben, con su avance en vivo (artefacto 59 · B,
  * elegido el 12 dic 2026); la tarjeta se queda también con la jornada en juego.
+ * La Champions con eliminatorias (artefacto 64 · A, elegido el 14 dic 2026): sello «Fuera» o «Descansa»
+ * en la playera, la píldora «Libres» antes de cada ronda, el tope de la ronda en el mercado y «Más de 40»
+ * en ida y vuelta. Una ronda puede traer dos partidos por equipo: el jugador suma los dos.
  * Tabla: tu lugar con los tres primeros (Tabla C), de la edición o de la jornada.
  * Todo lo valida Postgres (fantasy_guardar); aquí solo se adelanta para no hacer esperar.
  */
@@ -17,11 +20,11 @@ import { ActivityIndicator, Platform, Pressable, RefreshControl, ScrollView, Sty
 import * as Haptics from "expo-haptics";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
-import { FANTASY, avanceRetos, reciboJugador, validarPlantilla, type JugadoVivo, type JugadorPlantilla } from "@jaffett23/reglas";
+import { FANTASY, avanceRetos, porteriaEnLaRonda, reciboJugador, validarPlantilla, type FilaRecibo, type JugadoVivo, type JugadorPlantilla } from "@jaffett23/reglas";
 import { aPlantilla, costo, desdeGuardada, gafetesPorOmision, ids, intercambiar, mismo, poner, porEquipo, vacio, type Borrador, type Lugar } from "@/fantasy/borrador";
 import { Cancha, type Vista } from "@/fantasy/Cancha";
 import { FichaPuntos, type Marcador } from "@/fantasy/FichaPuntos";
-import { codigoFantasy, useGuardarPlantilla, useJornadaVivo, useMercado, useMiFantasy, useTablaFantasy, useTemporada, type Ambito, type JugadorMercado } from "@/fantasy/datos";
+import { codigoFantasy, useGuardarPlantilla, useJornadaVivo, useMercado, useMiFantasy, useTablaFantasy, useTemporada, type Ambito, type CifraVivo, type JugadorMercado, type PartidoJornada } from "@/fantasy/datos";
 import { Mercado } from "@/fantasy/Mercado";
 import { Presupuesto } from "@/fantasy/Presupuesto";
 import { RetosPresupuesto } from "@/fantasy/RetosPresupuesto";
@@ -42,6 +45,11 @@ import { useJalar } from "@/ui/recarga";
 type Pestana = "plantilla" | "tabla";
 const SIN: Vista = { estado: "libre", puntos: null, hora: null };
 const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
+const aCifras = (c: CifraVivo) => ({
+  minutos: c.minutos, goles: c.goles, asistencias: c.asistencias, atajadas: c.atajadas, penalesAtajados: c.penales_atajados,
+  penalesFallados: c.penales_fallados, amarillas: c.amarillas, rojas: c.rojas, autogoles: c.autogoles, recibidosEnCancha: c.recibidos_en_cancha,
+});
+const queda = (p: PartidoJornada) => p.estatus === "en_curso" || p.estatus === "programado";
 
 export default function Fantasy() {
   const { clave } = useLocalSearchParams<{ clave: string }>();
@@ -72,6 +80,7 @@ function Pantalla({ clave }: { clave: string }) {
   const mercado = useMercado(tid);
   const guardar = useGuardarPlantilla(tid);
   const d = mia.data;
+  const umbral = d?.vivo?.cerrada ? d.vivo.retos.umbral ?? d.umbral ?? FANTASY.umbralReto : d?.umbral ?? FANTASY.umbralReto;
   const tabla = useTablaFantasy(tid, ambito, deJornada ? d?.jornada?.id ?? null : null, pestana === "tabla");
 
   const jugadores = useMemo(() => new Map((mercado.data ?? []).map((j) => [j.id, j])), [mercado.data]);
@@ -88,10 +97,19 @@ function Pantalla({ clave }: { clave: string }) {
     for (const j of mercado.data ?? []) if (j.cerrado) s.add(j.id);
     return s;
   }, [d?.plantilla?.cerrados, mercado.data]);
-  const partidoDe = (id: number) => {
+  // Sus partidos de la jornada (dos en una ronda de ida y vuelta). El que cuenta ahora: el que va, si no
+  // el próximo, si no el último que jugó.
+  const partidosDe = (id: number) => {
     const eq = jugadores.get(id)?.equipo.id;
-    return eq == null ? undefined : jornada.data?.partidos.find((p) => p.local_id === eq || p.visitante_id === eq);
+    if (eq == null) return [];
+    return (jornada.data?.partidos ?? []).filter((p) => p.local_id === eq || p.visitante_id === eq)
+      .sort((a, b) => a.inicia_en.localeCompare(b.inicia_en));
   };
+  const partidoDe = (id: number) => {
+    const ps = partidosDe(id);
+    return ps.find((p) => p.estatus === "en_curso") ?? ps.find((p) => p.estatus === "programado") ?? ps[ps.length - 1];
+  };
+  const sello = (id: number) => d?.plantilla?.estados?.[String(id)] ?? jugadores.get(id)?.estado ?? null;
   const empezo = (id: number) => {
     const p = partidoDe(id);
     return cerrados.has(id) || (!!p && (p.estatus === "en_curso" || p.estatus === "final" || (p.estatus === "programado" && new Date(p.inicia_en).getTime() <= ahora)));
@@ -101,13 +119,18 @@ function Pantalla({ clave }: { clave: string }) {
 
   const vista = (id: number | null): Vista => {
     if (id == null) return SIN;
+    const s = sello(id);
+    if (s) return { estado: "libre", puntos: enVivo ? 0 : null, hora: null, sello: s };
     const p = partidoDe(id);
     const hora = p && p.estatus === "programado" ? (llaveDia(p.inicia_en) === hoy ? textoHora(p.inicia_en) : textoDiaCorto(p.inicia_en)) : null;
     if (!empezo(id)) return { estado: "libre", puntos: null, hora };
     const c = jornada.data?.cifras.filter((x) => x.jugador_id === id) ?? [];
     const base = c.reduce((s, x) => s + x.puntos, 0);
     const doble = d?.vivo?.capitan_dobla === id ? 2 : 1;
-    return { estado: p?.estatus === "final" || !p ? "termino" : "jugando", puntos: base * doble, hora: null };
+    // Entre la ida y la vuelta, «espera»: ya cerró, pero aún le queda un partido.
+    const ps = partidosDe(id);
+    const estado = ps.some((x) => x.estatus === "en_curso") ? "jugando" : ps.some(queda) ? "espera" : "termino";
+    return { estado, puntos: base * doble, hora: null };
   };
 
   // Los retos se miden sobre la plantilla guardada (la que paga la base); sin guardar, sobre la que armas.
@@ -121,7 +144,6 @@ function Pantalla({ clave }: { clave: string }) {
     for (const id of [...p.titulares, ...p.banca]) {
       const j = jugadores.get(id);
       if (!j) return null;
-      const pa = partidoDe(id);
       const ya = empezo(id);
       alguno ||= ya;
       const c = jornada.data?.cifras.filter((x) => x.jugador_id === id) ?? [];
@@ -130,12 +152,12 @@ function Pantalla({ clave }: { clave: string }) {
       jugado.set(id, {
         posicion: j.posicion, titularEnSuPartido: c.some((x) => x.titular), puntos: c.reduce((s, x) => s + x.puntos, 0), minutos,
         goles: c.reduce((s, x) => s + x.goles, 0), tarjetas: c.reduce((s, x) => s + x.amarillas + x.rojas, 0),
-        porteriaEnCero: c.some((x) => x.minutos >= 60 && x.recibidos_en_cancha === 0), recibidos, empezo: ya,
-        termino: !pa || (pa.estatus !== "en_curso" && pa.estatus !== "programado"),
+        porteriaEnCero: porteriaEnLaRonda(c.map(aCifras)), recibidos, empezo: ya,
+        termino: !partidosDe(id).some(queda),
       });
     }
     if (!alguno) return { avance: null };
-    const a = avanceRetos(p, jugado);
+    const a = avanceRetos(p, jugado, umbral);
     // Cerrada la jornada manda la base: lo que pagó.
     const r = d?.vivo?.cerrada ? d.vivo.retos : null;
     if (r) {
@@ -146,10 +168,14 @@ function Pantalla({ clave }: { clave: string }) {
     }
     return { avance: a };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [guardada, b, mercado.data, jugadores, jornada.data, cerrados, d?.vivo, ahora]);
+  }, [guardada, b, mercado.data, jugadores, jornada.data, cerrados, d?.vivo, ahora, umbral]);
 
   const abierta = !!d?.jornada?.abierta;
-  const antes = d?.cambios.antes ? new Set(d.cambios.antes) : null;
+  // Antes de una ronda de eliminatoria, los cambios son libres hasta su primer partido (066).
+  const libres = d?.libres_hasta && new Date(d.libres_hasta).getTime() > ahora ? d.libres_hasta : null;
+  const libresTexto = libres ? (llaveDia(libres) === llaveDia(new Date(ahora).toISOString()) ? textoHora(libres) : `${textoDiaCorto(libres)} ${textoHora(libres)}`) : null;
+  const tope = d?.tope ?? FANTASY.porEquipo;
+  const antes = d?.cambios.antes && !libres ? new Set(d.cambios.antes) : null;
   const hechos = antes ? mios.filter((x) => !antes.has(x)).length : 0;
   const extra = Math.max(0, hechos - FANTASY.cambiosGratis);
   const pagar = Math.max(0, extra - (d?.cambios.pagados ?? 0));
@@ -203,13 +229,16 @@ function Pantalla({ clave }: { clave: string }) {
     const j = fichaId != null ? jugadores.get(fichaId) : undefined;
     if (!ficha || fichaId == null || !j) return null;
     const p = partidoDe(fichaId);
-    const c = jornada.data?.cifras.find((x) => x.jugador_id === fichaId && (!p || x.partido_id === p.id))
-      ?? jornada.data?.cifras.find((x) => x.jugador_id === fichaId);
     const capitan = d?.vivo?.capitan_dobla === fichaId;
-    const filas = c ? reciboJugador(j.posicion, {
-      minutos: c.minutos, goles: c.goles, asistencias: c.asistencias, atajadas: c.atajadas, penalesAtajados: c.penales_atajados,
-      penalesFallados: c.penales_fallados, amarillas: c.amarillas, rojas: c.rojas, autogoles: c.autogoles, recibidosEnCancha: c.recibidos_en_cancha,
-    }, { capitan, enJuego: p?.estatus === "en_curso" }) : [];
+    // Un recibo por partido (en ida y vuelta, los dos), juntados por concepto.
+    const filas: FilaRecibo[] = [];
+    for (const c of (jornada.data?.cifras ?? []).filter((x) => x.jugador_id === fichaId)) {
+      const pc = jornada.data?.partidos.find((x) => x.id === c.partido_id);
+      for (const f of reciboJugador(j.posicion, aCifras(c), { capitan, enJuego: pc?.estatus === "en_curso" })) {
+        const igual = filas.find((x) => x.concepto === f.concepto && x.estado === f.estado);
+        if (igual) { igual.valor += f.valor; igual.veces += f.veces; } else filas.push({ ...f });
+      }
+    }
     const marcador: Marcador | null = p && p.goles_local != null && p.goles_visitante != null && (p.estatus === "en_curso" || p.estatus === "final")
       ? { local: abrev.get(p.local_id) ?? "", visitante: abrev.get(p.visitante_id) ?? "", gl: p.goles_local, gv: p.goles_visitante, vivo: p.estatus === "en_curso", minuto: p.minuto }
       : null;
@@ -226,7 +255,7 @@ function Pantalla({ clave }: { clave: string }) {
   const alElegirDelMercado = (j: JugadorMercado) => {
     if (!elegido) return;
     const n = poner(b, elegido, j.id, j.posicion);
-    if (antes) {
+    if (antes && !libres) {
       const nuevos = ids(n).filter((x) => !antes.has(x)).length;
       const ex = Math.max(0, nuevos - FANTASY.cambiosGratis);
       if (ex > FANTASY.cambiosCoin) { setMercadoAbierto(false); setAviso(t.fantasy.err.sin_cambios!); return; }
@@ -247,13 +276,13 @@ function Pantalla({ clave }: { clave: string }) {
 
   const alGuardar = () => {
     const p = aPlantilla(b);
-    const errores = p ? validarPlantilla(p, reglas, presupuesto) : [b.titulares.concat(b.banca).some((h) => h.id == null) ? "tamano" : "capitan"];
-    if (errores.length) { setAviso(t.fantasy.err[errores[0]!] ?? t.aviso.algoFallo); return; }
+    const errores = p ? validarPlantilla(p, reglas, presupuesto, tope) : [b.titulares.concat(b.banca).some((h) => h.id == null) ? "tamano" : "capitan"];
+    if (errores.length) { setAviso((t.fantasy.err[errores[0]!] ?? t.aviso.algoFallo).replace("{n}", String(tope))); return; }
     guardar.mutate({ ...p!, precioCambio: pagar > 0 ? d!.cambio_coin : null }, {
       onSuccess: () => { setBorrador(null); setElegido(null); setAviso(null); },
       onError: (err) => {
         const c = Object.keys(t.fantasy.err).find((k) => codigoFantasy(err).includes(k));
-        setAviso(c ? t.fantasy.err[c]! : t.aviso.algoFallo);
+        setAviso(c ? t.fantasy.err[c]!.replace("{n}", String(tope)) : t.aviso.algoFallo);
       },
     });
   };
@@ -265,7 +294,8 @@ function Pantalla({ clave }: { clave: string }) {
 
   const once = d?.vivo?.once ?? b.titulares.map((h) => h.id).filter((x): x is number => x != null);
   const jugando = once.filter((x) => partidoDe(x)?.estatus === "en_curso").length;
-  const porJugar = once.filter((x) => !empezo(x)).length;
+  // Un eliminado (o el que descansa) no está por jugar: ya no tiene partido en la ronda.
+  const porJugar = once.filter((x) => !empezo(x) && !sello(x)).length;
   const panel = pestana === "plantilla" && abierta && (!!sel?.id || sucio);
 
   // Las reglas de Fantasy, ya abiertas en su juego (artefacto 57 · B).
@@ -326,11 +356,11 @@ function Pantalla({ clave }: { clave: string }) {
           ) : (
             <>
               <Presupuesto gastado={gastado} presupuesto={presupuesto} tope={d.presupuesto_tope}
-                cambios={antes ? { hechos, pagados: d.cambios.pagados } : null}
+                cambios={antes ? { hechos, pagados: d.cambios.pagados } : null} libres={libresTexto}
                 porSumar={retos?.avance && !d.vivo?.cerrada ? retos.avance.logrado : 0}>
                 {retos ? (
                   <RetosPresupuesto avance={retos.avance} restante={d.presupuesto_tope - presupuesto + (d.vivo?.cerrada ? retos.avance?.logrado ?? 0 : 0)} tope={d.presupuesto_tope}
-                    cerrada={!!d.vivo?.cerrada} />
+                    cerrada={!!d.vivo?.cerrada} umbral={umbral} />
                 ) : null}
               </Presupuesto>
               {aviso ? <Text style={e.aviso} accessibilityLiveRegion="polite" testID="fantasy-aviso">{aviso}</Text> : null}
@@ -382,7 +412,7 @@ function Pantalla({ clave }: { clave: string }) {
 
       {elegido ? (
         <Mercado visible={mercadoAbierto} alCerrar={() => setMercadoAbierto(false)} pos={b[elegido.lado][elegido.i]!.pos} sale={sale} hasta={hasta}
-          mercado={mercado.data ?? []} enPlantilla={new Set(mios)} porEquipo={delEquipo} alElegir={alElegirDelMercado} />
+          mercado={mercado.data ?? []} enPlantilla={new Set(mios)} porEquipo={delEquipo} alElegir={alElegirDelMercado} tope={tope} />
       ) : null}
     </View>
   );

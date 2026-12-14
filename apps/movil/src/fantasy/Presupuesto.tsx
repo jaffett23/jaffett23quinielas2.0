@@ -2,11 +2,12 @@
  * El presupuesto (artefacto 50 · Armar A): lo que te queda en grande, de cuánto, y la barra
  * contra el tope de 200 (lo gastado en degradado, lo libre en claro, lo que aún no ganas
  * rayado). Debajo, diez tramos lima: el camino de 150 a 200 que abren los retos. A la derecha,
- * los cambios de la jornada: dos gratis (negros) y dos con Coin (dorados).
+ * los cambios de la jornada: dos gratis (negros) y dos con Coin (dorados). Antes de una ronda de
+ * eliminatoria, en su lugar, la píldora lima «Libres · <cierre>» (artefacto 64 · A, 14 dic 2026).
  */
 import { useId, type ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import Svg, { Defs, G, Line, LinearGradient, Pattern, Rect, Stop } from "react-native-svg";
+import Svg, { Circle, Defs, G, Line, LinearGradient, Path, Pattern, Rect, Stop } from "react-native-svg";
 import { FANTASY } from "@jaffett23/reglas";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
@@ -16,13 +17,15 @@ type Props = {
   gastado: number; presupuesto: number; tope: number; cambios: { hechos: number; pagados: number } | null;
   /** Lo logrado en los retos que la base suma al cerrar la jornada: tramos punteados (artefacto 59 · B). */
   porSumar?: number;
+  /** Cambios libres hasta esta hora (ya en texto), o null. */
+  libres?: string | null;
   /** Los retos, dentro de la misma tarjeta. */
   children?: ReactNode;
 };
 
 const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 
-export function Presupuesto({ gastado, presupuesto, tope, cambios, porSumar = 0, children }: Props) {
+export function Presupuesto({ gastado, presupuesto, tope, cambios, porSumar = 0, libres = null, children }: Props) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const queda = presupuesto - gastado;
   const ancho = 300;
@@ -38,7 +41,7 @@ export function Presupuesto({ gastado, presupuesto, tope, cambios, porSumar = 0,
           <Text style={[e.queda, queda < 0 && e.pasado]}>{fmt(queda)}</Text>
           <Text style={e.de}> {t.fantasy.de} {presupuesto}</Text>
         </Text>
-        {cambios ? <Cambios hechos={cambios.hechos} pagados={cambios.pagados} /> : null}
+        {libres ? <Libres hasta={libres} /> : cambios ? <Cambios hechos={cambios.hechos} pagados={cambios.pagados} /> : null}
       </View>
       <Svg width="100%" height={12} viewBox={`0 0 ${ancho} 12`} preserveAspectRatio="none">
         <Defs>
@@ -63,6 +66,19 @@ export function Presupuesto({ gastado, presupuesto, tope, cambios, porSumar = 0,
       </View>
       {children}
     </Vidrio>
+  );
+}
+
+/** Cambios sin límite hasta el primer partido de la ronda. */
+function Libres({ hasta }: { hasta: string }) {
+  return (
+    <View style={e.libres} accessibilityLabel={`${t.fantasy.cambiosLibres} ${hasta}`} testID="fantasy-libres">
+      <Svg width={12} height={12} viewBox="0 0 12 12">
+        <Circle cx={6} cy={6} r={4.8} stroke={color.limaTinta} strokeWidth={1.5} fill="none" />
+        <Path d="M6 3.4V6l1.8 1.2" stroke={color.limaTinta} strokeWidth={1.5} strokeLinecap="round" fill="none" />
+      </Svg>
+      <Text style={e.libresTexto}>{t.fantasy.libres} · {hasta}</Text>
+    </View>
   );
 }
 
@@ -91,6 +107,8 @@ const e = StyleSheet.create({
   tramoViene: { backgroundColor: color.limaVelo, borderWidth: 1, borderColor: color.lima },
   tramoGanado: { backgroundColor: color.lima, borderWidth: 0.5, borderColor: "rgba(36, 51, 10, 0.25)" },
   cambios: { flexDirection: "row", gap: 5 },
+  libres: { flexDirection: "row", alignItems: "center", gap: 6, paddingVertical: 4, paddingLeft: 8, paddingRight: 10, borderRadius: radio.pildora, backgroundColor: color.lima },
+  libresTexto: { fontFamily: fuente.textoNegro, fontSize: 12, color: color.limaTinta, fontVariant: ["tabular-nums"] },
   punto: { width: 16, height: 16, borderRadius: 8, borderWidth: 1.5, borderColor: color.tinta },
   puntoUsado: { backgroundColor: color.tinta },
   puntoCoin: { borderColor: color.oro, borderStyle: "dashed" },

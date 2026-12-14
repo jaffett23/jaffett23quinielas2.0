@@ -86,13 +86,26 @@ export function preciosDe(filas: PuntosJugador[]): { jugador_id: number; precio:
   return filas.map((f) => ({ jugador_id: f.jugador_id, precio: precioJugador(f.puntos, mejor.get(f.posicion) ?? 0) }));
 }
 
+/**
+ * Puro: el equipo con que se vio jugar a cada uno por última vez en la edición (066, equipo por
+ * edición): el Real Madrid de la Champions, no el de LaLiga.
+ */
+export function equiposVistos(cifras: { jugador_id: number; equipo_id: number; inicia_en: string }[]): Map<number, number> {
+  const ultimo = new Map<number, { equipo: number; cuando: string }>();
+  for (const c of cifras) {
+    const u = ultimo.get(c.jugador_id);
+    if (!u || c.inicia_en > u.cuando) ultimo.set(c.jugador_id, { equipo: c.equipo_id, cuando: c.inicia_en });
+  }
+  return new Map([...ultimo].map(([j, u]) => [j, u.equipo]));
+}
+
 export async function preciosFantasy(base: Base, origen: number, destino: number, aplicar: boolean) {
   // Solo los jugadores de la liga de la temporada destino: con LaLiga cargada (9 dic 2026), la
   // tabla de jugadores ya no es de una sola liga.
   const [t] = await leer<{ liga_id: number }[]>(base, `temporadas?select=liga_id&id=eq.${destino}`);
   if (!t) throw new Error(`No existe la temporada ${destino}`);
-  const cifras = await leerTodo<{ jugador_id: number; puntos: number }>(base,
-    `fantasy_cifras?select=jugador_id,puntos,partidos!inner(jornadas!inner(temporada_id,tipo))&partidos.jornadas.temporada_id=eq.${origen}&partidos.jornadas.tipo=eq.regular`, "partido_id,jugador_id");
+  const cifras = await leerTodo<{ jugador_id: number; puntos: number; equipo_id: number; partidos: { inicia_en: string } }>(base,
+    `fantasy_cifras?select=jugador_id,puntos,equipo_id,partidos!inner(inicia_en,jornadas!inner(temporada_id,tipo))&partidos.jornadas.temporada_id=eq.${origen}&partidos.jornadas.tipo=eq.regular`, "partido_id,jugador_id");
   // Y los que jugaron la edición de origen aunque su alta sea de otra liga (14 dic 2026): en la
   // Champions casi todos vienen de una liga nacional.
   const delOrigen = new Set(cifras.map((c) => c.jugador_id));
@@ -100,7 +113,9 @@ export async function preciosFantasy(base: Base, origen: number, destino: number
   // Su equipo de hoy tiene que jugar la edición destino: quien se fue a otra liga no tendría partidos.
   const juegan = new Set((await leerTodo<{ id: number; local_id: number; visitante_id: number }>(base,
     `partidos?select=id,local_id,visitante_id,jornadas!inner(temporada_id)&jornadas.temporada_id=eq.${destino}`, "id")).flatMap((p) => [p.local_id, p.visitante_id]));
-  const jugadores = todos.filter((j) => juegan.has(j.equipo_id) && (j.liga_id === t.liga_id || (origen === destino && delOrigen.has(j.id))));
+  // Con la misma edición de origen y destino (la Champions), su equipo es el de esa edición (066).
+  const vistos = origen === destino ? equiposVistos(cifras.map((c) => ({ jugador_id: c.jugador_id, equipo_id: c.equipo_id, inicia_en: c.partidos.inicia_en }))) : new Map<number, number>();
+  const jugadores = todos.filter((j) => juegan.has(vistos.get(j.id) ?? j.equipo_id) && (j.liga_id === t.liga_id || (origen === destino && delOrigen.has(j.id))));
   const suma = new Map<number, number>();
   for (const c of cifras) suma.set(c.jugador_id, (suma.get(c.jugador_id) ?? 0) + c.puntos);
   const precios = preciosDe(jugadores.map((j) => ({ jugador_id: j.id, posicion: j.posicion, puntos: suma.get(j.id) ?? 0 })));

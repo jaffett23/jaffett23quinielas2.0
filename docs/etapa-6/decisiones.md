@@ -973,6 +973,29 @@ sección «La Champions» de `packages/reglas/src/fantasy.ts`, con sus pruebas:
   Serie A siguen con la misma jornada abierta, tope 3 y umbral 25. **Paso 3 validado por Braulio a
   las 13:52 de CDMX**, con las dos lecturas: el eliminado no se ficha y los ocho que descansan van por
   3/1/0, diferencia y goles a favor.
+- **La quiniela, arreglada en la 069** (Braulio eligió «Sí, en su propia migración» el 14 de diciembre
+  de 2026, 13:58 CDMX). `supabase/migrations/069_vuelta_no_va_aparte.sql` reescribe `marcar_ventanas`:
+  en una jornada de eliminatoria ningún partido va aparte; en las regulares, igual que antes. Desmarca
+  lo que ya estuviera marcado (hoy nada). Ensayo de 11 pruebas en Postgres local: 11/11 con la 069 y
+  5 fallas sin ella (`/mnt/project-files/ensayos/069-vuelta-no-va-aparte-ensayo.sql`). Lectura mía: un
+  partido de eliminatoria aplazado de verdad se queda en su ronda, que sigue en curso hasta que se
+  juegue. Sin aplicar: la corre Braulio. (Los números 067, 068 y 070 son de otros hilos.)
+- **Paso 4 · la app (14 de diciembre de 2026, variante A · El sello).** Sin pantalla nueva: piezas
+  dentro de la de Fantasy.
+  - Sello «Fuera» / «Descansa» sobre la prenda en gris (`fantasy/Cancha.tsx`); el eliminado no suma ni
+    cuenta en «por jugar».
+  - Ventana de cambios libres: la píldora lima «Libres · hora» sustituye a los puntos de cambios
+    (`Presupuesto.tsx`); en la ventana no hay tope de cambios ni aviso de Coin.
+  - Mercado: fichas por equipo con `n/tope` (en rojo al llenarse), el tope sale de `fantasy_mia.tope`;
+    los eliminados no salen.
+  - «Más de {n}»: los retos leen el umbral de la jornada (25 o 40).
+  - Ida y vuelta: cada jugador tiene dos partidos; el estado nuevo `espera` (jugó la ida, falta la
+    vuelta), la portería en cero se pide en los dos y la ficha suma el recibo de ambos.
+  - `fantasy-carga.ts`: los precios de la Champions usan el equipo de la edición (`equiposVistos`).
+    Ensayo en seco: 965 jugadores con precio; **sin cargar** hasta que Braulio lo diga (cargarlos
+    enciende la Champions en Inicio para la J7, 19–20 ene).
+  - Probado a 390 px con datos simulados (Cuartos, RMA 4/4, ARS/INT/PSG fuera): píldora, sellos,
+    espera y mercado bien. Pruebas: reglas 271, ingesta 80.
 
 ## LFA · pitch a la liga (9 de diciembre de 2026)
 

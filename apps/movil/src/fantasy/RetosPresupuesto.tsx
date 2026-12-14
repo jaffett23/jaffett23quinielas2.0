@@ -31,21 +31,25 @@ type Props = {
   tope: number;
   /** La jornada ya se cerró y la base pagó: «Sumado al presupuesto». */
   cerrada: boolean;
+  /** «Más de N»: 25, o 40 en una ronda de ida y vuelta (066). */
+  umbral?: number;
 };
 
 const R = t.fantasy.retos;
 const k = FANTASY.presupuestoPorPunto;
 const VALOR: Record<Clave, number> = { seis: k, mas25: 2 * k, muro: k, limpio: k };
 
-function filas(a: AvanceRetos | null): Fila[] {
-  if (!a) return ORDEN.map((clave) => ({ clave, estado: "va", valor: VALOR[clave], detalle: R.pide[clave], medidor: 0 }));
+const conN = (s: string, n: number) => s.replace("{n}", String(n));
+
+function filas(a: AvanceRetos | null, umbral: number): Fila[] {
+  if (!a) return ORDEN.map((clave) => ({ clave, estado: "va", valor: VALOR[clave], detalle: conN(R.pide[clave], umbral), medidor: 0 }));
   const s = a.seisTitulares, m = a.masDe25, g = a.muroOGoleada, l = a.juegoLimpio;
   const porteria = R.porteria[g.porteria];
   return [
     { clave: "seis", estado: s.estado, valor: s.valor, medidor: Math.min(1, s.titulares / FANTASY.titularesReto),
       detalle: `${s.titulares} ${R.titulares}${s.estado === "va" && s.porSaber > 0 ? ` · ${s.porSaber} ${R.porSaber}` : ""}` },
-    { clave: "mas25", estado: m.estado, valor: m.valor, medidor: Math.max(0, Math.min(1, m.puntos / 26)),
-      detalle: m.estado === "logrado" ? `${m.puntos} ${R.puntos}` : `${m.puntos} ${R.de25}` },
+    { clave: "mas25", estado: m.estado, valor: m.valor, medidor: Math.max(0, Math.min(1, m.puntos / (umbral + 1))),
+      detalle: m.estado === "logrado" ? `${m.puntos} ${R.puntos}` : `${m.puntos} ${conN(R.de25, umbral)}` },
     { clave: "muro", estado: g.estado, valor: g.valor, medidor: g.porteria === "cero" ? 1 : Math.min(1, g.goles / FANTASY.golesGoleada),
       detalle: `${g.goles} ${g.goles >= FANTASY.golesGoleada ? R.goles : R.deTres}${porteria ? ` · ${porteria}` : ""}` },
     { clave: "limpio", estado: l.estado, valor: l.valor, medidor: l.estado === "va" ? 0 : 1,
@@ -53,9 +57,9 @@ function filas(a: AvanceRetos | null): Fila[] {
   ];
 }
 
-export function RetosPresupuesto({ avance, restante, tope, cerrada }: Props) {
+export function RetosPresupuesto({ avance, restante, tope, cerrada, umbral = FANTASY.umbralReto }: Props) {
   const [abierta, setAbierta] = useState(false);
-  const lista = filas(avance);
+  const lista = filas(avance, umbral);
   const maximo = ORDEN.reduce((s, k) => s + VALOR[k], 0);
   const ganado = Math.min(Math.max(0, restante), avance?.logrado ?? 0);
   const lleno = restante <= 0 && !cerrada;
@@ -92,12 +96,12 @@ export function RetosPresupuesto({ avance, restante, tope, cerrada }: Props) {
         <Animated.View entering={FadeIn.duration(180)} exiting={FadeOut.duration(120)} style={e.lista} testID="fantasy-retos-lista">
           {lista.map((f, i) => (
             <View key={f.clave} style={[e.reto, i > 0 && e.retoLinea]}
-              accessible accessibilityLabel={`${R.nombre[f.clave]}, ${f.detalle}, +${f.valor}, ${R.estado[f.estado]}`}>
+              accessible accessibilityLabel={`${conN(R.nombre[f.clave], umbral)}, ${f.detalle}, +${f.valor}, ${R.estado[f.estado]}`}>
               <View style={[e.ico, f.estado === "logrado" && e.miniSi, f.estado === "perdido" && e.miniNo]}>
                 <Text style={e.icoTexto}>{ICONO[f.clave]}</Text>
               </View>
               <View style={e.medio}>
-                <Text style={e.nombre}>{R.nombre[f.clave]}</Text>
+                <Text style={e.nombre}>{conN(R.nombre[f.clave], umbral)}</Text>
                 <Text style={e.detalle} numberOfLines={1}>{f.detalle}</Text>
                 <View style={e.medidor}>
                   <View style={[e.lleno, { width: `${Math.round(f.medidor * 100)}%` },
