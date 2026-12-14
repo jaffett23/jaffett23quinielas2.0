@@ -1580,3 +1580,13 @@ corrida se saltó por la huella.
   app exportada a la web a 390 px con la simulación real y una quiniela simulada (Tablero, semana 15 con quiniela,
   empate y compartir). Sin probar: el teléfono de verdad (la hoja de compartir nativa).
 
+
+### Simulador · producción, índice web y siguientes ligas (14 dic 2026)
+
+- Pedido de Braulio (16:08 CDMX): índice de simuladores, enlace desde la portada, subir a
+  producción y preparar las siguientes ligas.
+- Web: `/simulador` (índice: la NFL viva con «En la pelea», las otras cinco «En preparación»),
+  «Simuladores» en la cabecera y una banda en la portada (main 9ecb79c). Probado a 390 y 1280 px.
+- OTA production 2.1.0 del simulador: grupo f4041c1c (iOS 01a2769d-…-7bb5, Android 01a2769d-…-7638).
+  La 2.0.0 de las tiendas no se tocó.
+- Paso 1 de las demás ligas: `65-simuladores-ligas-paso-1.md`, espera validación de D1–D12.

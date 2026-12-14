@@ -45,7 +45,7 @@ export const SIMULADORES = {
   enLaPelea: "En la pelea · probabilidad de clasificar",
   ligas: [
     { clave: "nfl", nombre: "NFL", que: "Postemporada y Super Bowl", ruta: "/simulador/nfl" },
-    { clave: "liga-mx", nombre: "Liga MX", que: "Play-In y Liguilla" },
+    { clave: "liga-mx", nombre: "Liga MX", que: "Liguilla" },
     { clave: "champions", nombre: "Champions League", que: "Fase de liga y eliminatorias" },
     { clave: "laliga", nombre: "LaLiga", que: "Título, Europa y descenso" },
     { clave: "premier", nombre: "Premier League", que: "Título, Europa y descenso" },
