@@ -992,8 +992,9 @@ sección «La Champions» de `packages/reglas/src/fantasy.ts`, con sus pruebas:
   - Ida y vuelta: cada jugador tiene dos partidos; el estado nuevo `espera` (jugó la ida, falta la
     vuelta), la portería en cero se pide en los dos y la ficha suma el recibo de ambos.
   - `fantasy-carga.ts`: los precios de la Champions usan el equipo de la edición (`equiposVistos`).
-    Ensayo en seco: 965 jugadores con precio; **sin cargar** hasta que Braulio lo diga (cargarlos
-    enciende la Champions en Inicio para la J7, 19–20 ene).
+    **Cargados el 14 de diciembre de 2026 (14:15 CDMX), a pedido de Braulio:** 965 jugadores de 36
+    equipos de la edición, ninguno sin equipo, de 5 a 23. La Champions sale en Inicio con la J7
+    (19–20 ene), tope 3 y «Más de 25».
   - Probado a 390 px con datos simulados (Cuartos, RMA 4/4, ARS/INT/PSG fuera): píldora, sellos,
     espera y mercado bien. Pruebas: reglas 271, ingesta 80.
 
