@@ -10,10 +10,11 @@ import type { Cual, Idioma, TextoLegal } from "./tipos.ts";
 
 export * from "./tipos.ts";
 
-export const VERSION = "2026-12-v4";
+export const VERSION = "2026-12-v5";
 /** v3 (cambio menor, 11 dic 2026): las reglas oficiales por juego y las de Fantasy (artefacto 57 · B).
- *  v4 (cambio menor, 14 dic 2026): «Más de 25» sube +3 y no +6 (pedido de Braulio); tope +12 por jornada. */
-export const VIGENTE_DESDE = "2026-12-14";
+ *  v4 (cambio menor, 14 dic 2026): «Más de 25» sube +3 y no +6 (pedido de Braulio); tope +12 por jornada.
+ *  v5 (cambio menor, 15 dic 2026): el aviso de privacidad dice que se anota el día en que abres la app (076, tablero del panel). */
+export const VIGENTE_DESDE = "2026-12-15";
 /** La fecha del último cambio material. La misma que `config.terminos_material_desde` en la base. */
 export const MATERIAL_DESDE = "2026-12-03";
 

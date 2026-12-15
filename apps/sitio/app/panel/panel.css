@@ -132,3 +132,19 @@ table.lista { width: 100%; border-collapse: collapse; }
 .areas > .area-lista { grid-area: lista; } .areas > .area-det { grid-area: det; } .areas > .area-lat { grid-area: lat; align-self: start; }
 .areas > .area-det { position: static; }
 @media (max-width: 900px) { .dos.areas { grid-template-areas: "det" "lista" "lat"; grid-template-rows: auto; } }
+/* Tablero (076, artefacto 67 · A): diez tarjetas, dos filas de cinco en escritorio. */
+.diez { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+@media (min-width: 1240px) { .diez { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.diez .tarjeta h2.rot { margin: 0; font: inherit; font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--tinta-2); font-weight: 700; }
+.fila-cifra { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.chip.sube { background: #DDF3E6; color: var(--verde); } .chip.baja { background: var(--rojo-fondo); color: var(--rojo); } .chip.igual { background: var(--velo); color: var(--tinta-2); }
+.diez .chip { font-variant-numeric: tabular-nums; }
+.barritas > span { position: relative; }
+.barritas > span::after { content: attr(data-t); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); background: var(--tinta); color: #fff; font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 8px; white-space: nowrap; pointer-events: none; display: none; z-index: 3; }
+.barritas > span:hover::after { display: block; }
+.barritas > span:hover { filter: brightness(0.8); }
+.barritas > span:nth-child(-n+8)::after { left: 0; transform: none; } .barritas > span:nth-last-child(-n+8)::after { left: auto; right: 0; transform: none; }
+.partes { display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; }
+.partes > span { display: block; height: 100%; flex-basis: 0; }
+.tono-azul { background: #1F86EA; } .tono-verde { background: var(--verde); } .tono-magenta { background: var(--magenta); } .tono-tinta { background: var(--tinta); } .tono-velo { background: var(--velo); }
+.pie-tablero { max-width: 90ch; }
