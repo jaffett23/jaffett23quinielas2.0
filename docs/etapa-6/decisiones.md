@@ -1611,6 +1611,14 @@ corrida se saltó por la huella.
 - Paso 1 de las demás ligas: `65-simuladores-ligas-paso-1.md`. Corrección de Braulio (16:30 CDMX):
   LaLiga, Premier y Serie A NO llevan simulador; quedan Champions y Liga MX, D1–D10 por validar.
   Lo que pedía era entrar a las páginas de quiniela por liga desde la portada: sección «Elige tu liga».
+- **D1–D10 del doc 65 VALIDADAS tal cual** (15 dic 2026, 14:00 CDMX): Champions → Liga MX; sorteo de
+  parejas con un toque; Liga MX ocho directo con re-siembra; goles del escenario = tu marcador o 1–0/1–1
+  «supuesto»; Fuerza 23 de futbol con empate; relleno tú → quiniela → proveedor → Fuerza 23; «por
+  confirmar» sin inventar; tarjeta de Inicio (Champions desde J7, Liga MX cuatro últimas); web por liga;
+  pantalla del Tablero con tres variantes de lo nuevo. Paso 2: artefacto 68
+  (`68-simuladores-futbol.html`, https://claude.ai/artifact/8XeeFuwQPjTwynfht2jj8T): fila A Mitades con centro
+  (rec.) / B Tres carriles / C Con marcador; Champions A Parejas con ⇄ (rec.) / B Llave partida / C El camino de
+  tu equipo; Liguilla A Llave que se reordena (rec.) / B Escalera / C Serie con global. Espera elección.
 
 ## 11. Páginas web de Último en pie y Fantasy por liga
 

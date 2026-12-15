@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simuladores de Champions y Liga MX · tres variantes</title>
+<meta name="claude:search" content="Tres variantes de cada pieza nueva de un simulador de futbol para una app de quinielas: la fila de partido con empate, la llave de la Champions League con el sorteo de parejas del playoff y la Liguilla de la Liga MX que se re-siembra. Con datos reales de la Champions 2026-27 tras la jornada 6 y de la Liguilla del Apertura 2026. Playeras de colores en lugar de escudos.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 68. Simuladores de Champions y Liga MX, paso 2. D1–D10 del doc 65 validadas por
+   Braulio el 15 de diciembre de 2026, 14:00 CDMX (decisiones.md §10). Mismo sistema que el
+   artefacto 62: valores de apps/movil/src/tema.ts, solo tema claro, playeras y nunca escudos. */
+:root{
+  --magenta:#EF3093;--magenta-t:#C81F78;--tinta:#0C0B12;--tinta2:#5F5C6B;--tinta3:#8E8B99;
+  --azul:#1F86EA;--hielo:#5CB0FF;--lima:#D8FF5E;--lima-t:#24330A;--verde:#18A058;--rojo:#E5484D;--ambar:#F5A524;
+  --linea:rgba(20,10,40,.10);--velo:rgba(20,10,40,.06);
+  --titulo:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --texto:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sale:cubic-bezier(.22,1,.36,1);
+  color-scheme:light;
+}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff}
+body{margin:0;background:#fff;color:var(--tinta);font:15px/1.5 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+svg{display:block;flex:none}
+.pagina{max-width:1260px;margin:0 auto;padding:40px 16px 90px}
+.luz{position:fixed;inset:-20vh -10vw auto;height:70vh;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 50% at 18% 30%,rgba(239,48,147,.10),transparent 70%),radial-gradient(40% 50% at 82% 20%,rgba(92,176,255,.14),transparent 70%)}
+.etapa{font-size:13px;color:var(--tinta2);margin:0 0 10px;font-weight:600}
+h1{font:800 clamp(32px,5vw,50px)/1.03 var(--titulo);letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance}
+h2{font:800 clamp(24px,3vw,32px)/1.08 var(--titulo);letter-spacing:-.02em;margin:0 0 6px}
+.entrada{color:var(--tinta2);max-width:78ch;margin:0 0 22px;font-size:16px}
+.secc{margin-top:64px}
+.secc>p{color:var(--tinta2);max-width:78ch;margin:0 0 20px}
+.indice{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.indice a{font-size:14px;font-weight:600;color:var(--tinta);text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--velo)}
+.indice a:hover{background:rgba(239,48,147,.12)}
+.hecho{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:18px 0 0}
+.hecho div{border:1px solid var(--linea);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--tinta2);background:rgba(255,255,255,.7)}
+.hecho b{display:block;color:var(--tinta);font-size:14px}
+
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+@media(max-width:1180px){.trio{grid-template-columns:repeat(3,390px);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}.trio>*{scroll-snap-align:start}}
+@media(max-width:430px){.trio{grid-template-columns:repeat(3,calc(100vw - 32px))}}
+.var h3{font:800 20px/1.1 var(--titulo);margin:0 0 4px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.var h3 .l{color:var(--magenta-t)}
+.var .rec{font:700 12px/1 var(--texto);background:var(--lima);color:var(--lima-t);padding:5px 9px;border-radius:999px}
+.var>p{margin:0 0 12px;color:var(--tinta2);font-size:14px;min-height:63px}
+
+.caja{border-radius:30px;padding:16px 14px 18px;background:linear-gradient(180deg,#FBF7FC,#F3F7FD);border:1px solid var(--linea);
+  box-shadow:0 30px 60px -36px rgba(40,10,60,.28);position:relative;overflow:hidden}
+.vidrio{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.66));border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 14px 34px -20px rgba(40,10,60,.24),inset 0 0 0 1px rgba(20,10,40,.04);border-radius:22px}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.cab b{font:800 22px/1 var(--titulo);letter-spacing:-.02em}
+.cab small{display:block;font-size:12.5px;color:var(--tinta2);font-weight:600;margin-top:4px}
+.pild{font:700 12px/1 var(--texto);padding:6px 10px;border-radius:999px;background:var(--velo);color:var(--tinta2);white-space:nowrap}
+.pild.lima{background:var(--lima);color:var(--lima-t)}
+.rot{font:700 11.5px/1.2 var(--texto);color:var(--tinta3);margin:14px 2px 6px;display:flex;justify-content:space-between;gap:8px}
+.nota{font-size:12px;color:var(--tinta3);margin:10px 2px 0}
+.limpiar{font:700 13px/1 var(--texto);color:var(--magenta-t);padding:8px 2px}
+
+/* ---- pieza 1: la fila ---- */
+.filas{display:grid;gap:7px}
+/* A: Mitades con centro */
+.fA{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:5px;user-select:none;-webkit-user-select:none}
+.fA button{display:flex;align-items:center;gap:8px;min-height:54px;padding:8px 10px;border-radius:15px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--linea);
+  font-weight:700;font-size:14px;text-align:left;transition:background-color .2s,color .2s,box-shadow .2s,transform .14s var(--sale)}
+.fA button:active{transform:scale(.97)}
+.fA button.v{flex-direction:row-reverse;text-align:right}
+.fA button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.fA button small{display:block;font-size:11px;font-weight:600;opacity:.65}
+.fA .e{justify-content:center;flex-direction:column;gap:0;padding:4px;font:800 13px/1 var(--titulo);color:var(--tinta3)}
+.fA .e small{font:600 10.5px/1.2 var(--texto)}
+.fA button.gana{background:var(--c);color:var(--k);box-shadow:none}
+.fA .e.gana{background:var(--tinta);color:#fff}
+.fA button.tuyo{box-shadow:0 0 0 2.5px var(--lima),0 0 0 3.5px var(--tinta)}
+.fA .p{display:block;font-size:11px;font-weight:600;opacity:.7}
+/* B: Tres carriles */
+.fB{border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--linea);padding:8px 8px 9px}
+.fB .n{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:13.5px;margin:0 2px 7px}
+.fB .n span{display:flex;align-items:center;gap:6px;min-width:0}
+.fB .n span:last-child{flex-direction:row-reverse}
+.fB .n i{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fB .carril{display:flex;gap:3px;height:34px}
+.fB .carril button{border-radius:10px;font:700 12px/1 var(--texto);color:var(--tinta2);background:var(--velo);display:flex;align-items:center;justify-content:center;
+  transition:flex-grow .35s var(--sale),background-color .2s,color .2s;overflow:hidden;white-space:nowrap;min-width:40px}
+.fB .carril button.gana{background:var(--c);color:var(--k)}
+.fB .carril button.gana.e{background:var(--tinta);color:#fff}
+/* C: Mitades + marcador */
+.fC{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;user-select:none;-webkit-user-select:none}
+.fC button.lado{display:flex;align-items:center;gap:7px;min-height:50px;padding:8px 10px;border-radius:15px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--linea);font-weight:700;font-size:13.5px;transition:background-color .2s,color .2s}
+.fC button.lado.v{flex-direction:row-reverse}
+.fC button.lado span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fC button.lado.gana{background:var(--c);color:var(--k);box-shadow:none}
+.fC button.lado.emp{background:var(--velo);box-shadow:none}
+.fC .mc{display:grid;justify-items:center;gap:2px;min-width:58px}
+.fC .mc b{font:800 19px/1 var(--titulo);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fC .mc em{font:700 9.5px/1 var(--texto);font-style:normal;padding:3px 6px;border-radius:99px;background:var(--velo);color:var(--tinta3)}
+.fC .mc em.q{background:var(--lima);color:var(--lima-t)}
+.fC .mc .st{display:flex;gap:2px}
+.fC .mc .st button{width:22px;height:22px;border-radius:7px;background:var(--velo);font:800 13px/1 var(--titulo);color:var(--tinta2)}
+
+/* la raya (mini tabla que se mueve) */
+.raya{margin-top:12px;padding:6px 10px}
+.raya li{display:grid;grid-template-columns:22px 22px minmax(0,1fr) 34px 34px;align-items:center;gap:8px;min-height:30px;font-size:13px;font-weight:700;
+  transition:background-color .3s;border-radius:9px;padding:0 4px}
+.raya li i{font:800 12px/1 var(--titulo);font-style:normal;color:var(--tinta3);text-align:right}
+.raya li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.raya li b,.raya li em{text-align:right;font-variant-numeric:tabular-nums}
+.raya li em{font-style:normal;color:var(--tinta3);font-weight:600}
+.raya li.sube{background:rgba(24,160,88,.12)} .raya li.baja{background:rgba(229,72,77,.10)}
+.raya li.corte{border-top:2px dashed var(--magenta);border-radius:0 0 9px 9px}
+.raya ol{list-style:none;margin:0;padding:0}
+.raya .cab2{display:grid;grid-template-columns:22px 22px minmax(0,1fr) 34px 34px;gap:8px;font:700 10.5px/1 var(--texto);color:var(--tinta3);padding:6px 4px 4px}
+.raya .cab2 :nth-child(4),.raya .cab2 :nth-child(5){text-align:right}
+.supuesto{font:700 10px/1 var(--texto);padding:2px 5px;border-radius:5px;background:rgba(245,165,36,.18);color:#8a5a00;margin-left:4px}
+
+/* ---- pieza 2: Champions ---- */
+.sorteo{display:grid;gap:8px}
+.par{padding:10px 10px 8px}
+.par .t{display:flex;justify-content:space-between;align-items:center;font:700 11.5px/1 var(--texto);color:var(--tinta3);margin:0 2px 8px}
+.par .t button{display:inline-flex;gap:5px;align-items:center;font:700 12px/1 var(--texto);color:var(--magenta-t);background:rgba(239,48,147,.10);padding:6px 10px;border-radius:99px;transition:transform .14s}
+.par .t button:active{transform:scale(.95)}
+.cruce{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);align-items:center;gap:4px;margin-top:5px}
+.eq{display:flex;align-items:center;gap:6px;min-height:36px;padding:4px 8px;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 1px var(--linea);font-weight:700;font-size:13px;transition:transform .35s var(--sale)}
+.eq i{font:800 11px/1 var(--titulo);font-style:normal;color:var(--tinta3);width:16px;text-align:center}
+.eq span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eq.der{flex-direction:row-reverse;text-align:right}
+.eq.tu{box-shadow:0 0 0 2px var(--lima),0 0 0 3px var(--tinta)}
+.cruce s{text-decoration:none;font:700 10px/1 var(--texto);color:var(--tinta3);text-align:center}
+.giro{animation:giro .45s var(--sale)}
+@keyframes giro{from{transform:translateY(-6px);opacity:.2}to{transform:none;opacity:1}}
+/* B: llave en columnas */
+.llaveB{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px;align-items:center}
+.llaveB h4{font:700 11px/1 var(--texto);color:var(--tinta3);margin:0 0 6px;text-align:center}
+.llaveB .col{display:grid;gap:6px}
+.slot{padding:5px;border-radius:13px;background:rgba(255,255,255,.92);box-shadow:0 0 0 1px var(--linea);display:grid;gap:3px}
+.dos{display:grid;grid-template-columns:1fr 1fr;border-radius:10px;overflow:hidden;min-height:34px;box-shadow:inset 0 0 0 1px var(--linea)}
+.dos button{display:flex;align-items:center;justify-content:center;gap:4px;font:700 12px/1 var(--texto);background:#fff;color:var(--tinta2);transition:background-color .2s,color .2s}
+.dos button+button{border-left:1px dashed var(--linea)}
+.dos button.ya{background:var(--c);color:var(--k)}
+.dos button.no{opacity:.35}
+/* C: tu equipo */
+.elige{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;margin:0 -2px}
+.elige button{flex:none;display:flex;align-items:center;gap:6px;padding:6px 10px 6px 7px;border-radius:99px;background:var(--velo);font:700 12.5px/1 var(--texto);min-height:36px}
+.elige button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.camino{padding:14px}
+.camino .h{display:flex;align-items:center;gap:10px}
+.camino .h b{font:800 21px/1.05 var(--titulo);letter-spacing:-.02em}
+.camino .h small{display:block;color:var(--tinta2);font-weight:600;font-size:12.5px;margin-top:2px}
+.paso{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:start;margin-top:12px}
+.paso>b{font:700 11px/1.2 var(--texto);color:var(--tinta3);padding-top:8px}
+.rivales{display:flex;flex-wrap:wrap;gap:6px}
+.riv{display:flex;align-items:center;gap:6px;padding:6px 9px 6px 6px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--linea);font:700 12.5px/1 var(--texto)}
+.riv em{font-style:normal;color:var(--tinta3);font-weight:600}
+.moneda{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ambar);color:#fff;font:800 10px/1 var(--titulo)}
+
+/* ---- pieza 3: Liguilla ---- */
+.lig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:center}
+.lig h4{font:700 11px/1 var(--texto);color:var(--tinta3);margin:0 0 6px;text-align:center}
+.lig .col{display:grid;gap:8px}
+.serie{padding:4px;border-radius:12px;background:rgba(255,255,255,.92);box-shadow:0 0 0 1px var(--linea);display:grid;gap:3px;position:relative}
+.serie button{display:flex;align-items:center;gap:5px;min-height:30px;padding:2px 6px;border-radius:9px;font:700 12px/1 var(--texto);text-align:left;transition:background-color .2s,color .2s,opacity .2s}
+.serie button i{font:800 10.5px/1 var(--titulo);font-style:normal;color:var(--tinta3);width:12px;text-align:center}
+.serie button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.serie button.gana{background:var(--c);color:var(--k)}
+.serie button.gana i{color:inherit;opacity:.7}
+.serie button.fuera{opacity:.4}
+.serie .gl{font:700 9.5px/1 var(--texto);color:var(--tinta3);text-align:center;padding:1px 0 2px}
+.serie .gl.mejor{color:var(--magenta-t)}
+.campeon{display:grid;justify-items:center;gap:5px;padding:14px 8px;border-radius:18px;background:var(--c);color:var(--k);text-align:center;margin-top:10px}
+.campeon b{font:800 18px/1 var(--titulo)}
+.campeon small{font-size:11px;font-weight:600;opacity:.8}
+.reorden{font:700 10.5px/1.25 var(--texto);color:var(--magenta-t);text-align:center;margin:6px 0 0}
+.mueve{animation:mueve .55s var(--sale)}
+@keyframes mueve{from{transform:translateX(-10px);opacity:0}to{transform:none;opacity:1}}
+/* B escalera */
+.esc{display:grid;gap:4px}
+.esc .r{display:grid;grid-template-columns:20px 24px minmax(0,1fr) repeat(3,30px);align-items:center;gap:6px;min-height:36px;padding:2px 6px;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 1px var(--linea);font:700 13px/1 var(--texto);transition:opacity .3s}
+.esc .r i{font:800 11px/1 var(--titulo);font-style:normal;color:var(--tinta3);text-align:center}
+.esc .r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.esc .r .k{height:20px;border-radius:6px;background:var(--velo);display:grid;place-items:center;font:800 10px/1 var(--titulo);color:var(--tinta3)}
+.esc .r .k.si{background:var(--c);color:var(--k)}
+.esc .r.out{opacity:.38}
+.esc .h{display:grid;grid-template-columns:20px 24px minmax(0,1fr) repeat(3,30px);gap:6px;font:700 10px/1 var(--texto);color:var(--tinta3);padding:0 6px 3px}
+.esc .h b{text-align:center;font-weight:700}
+.pares{margin-top:10px;display:grid;gap:5px}
+.pares button{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:center;gap:4px;font:700 12.5px/1 var(--texto)}
+.pares button>span{display:flex;align-items:center;gap:5px;padding:6px 7px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--linea);transition:background-color .2s,color .2s}
+.pares button>span:last-child{flex-direction:row-reverse}
+.pares button>span em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pares button>span.gana{background:var(--c);color:var(--k);box-shadow:none}
+.pares button>s{text-decoration:none;font:700 10px/1 var(--texto);color:var(--tinta3);text-align:center}
+/* C global */
+.glob{display:grid;gap:7px}
+.gS{padding:9px 10px}
+.gS .ro{display:flex;justify-content:space-between;font:700 11px/1 var(--texto);color:var(--tinta3);margin-bottom:7px}
+.gS .ln{display:grid;grid-template-columns:minmax(0,1fr) 26px 26px 34px;align-items:center;gap:6px;min-height:30px;font:700 13px/1 var(--texto)}
+.gS .ln span{display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap}
+.gS .ln em{font-style:normal;text-align:center;color:var(--tinta2);font-variant-numeric:tabular-nums}
+.gS .ln b{text-align:center;font:800 15px/1 var(--titulo);font-variant-numeric:tabular-nums}
+.gS .ln.pasa b{color:var(--verde)}
+.gS .ln.pasa span{color:var(--tinta)}
+.gS .ln.cae{color:var(--tinta3)}
+.gS .sello{margin-top:7px;font:700 11px/1.3 var(--texto);padding:6px 9px;border-radius:10px;background:rgba(239,48,147,.10);color:var(--magenta-t)}
+.gS .sello.pen{background:rgba(31,134,234,.10);color:#0f5fae}
+.gS .ln button{display:contents}
+
+.cuadro{margin-top:56px;padding:22px;border-radius:26px;background:var(--tinta);color:#fff;background-image:radial-gradient(60% 90% at 0% 0%,rgba(239,48,147,.32),transparent 70%),radial-gradient(50% 80% at 100% 100%,rgba(92,176,255,.24),transparent 70%)}
+.cuadro h2{color:#fff}
+.cuadro ol{margin:10px 0 0;padding-left:20px;display:grid;gap:6px;color:rgba(255,255,255,.86)}
+.cuadro b{color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="luz"></div>
+<main class="pagina">
+  <p class="etapa">Etapa 6 · 68 · Simuladores de Champions y Liga MX · paso 2</p>
+  <h1>Lo nuevo del futbol, en tres variantes</h1>
+  <p class="entrada">La pantalla es la del Tablero de la NFL (artefacto 62 A). Aquí solo va lo que el futbol cambia: la fila con empate, la llave de la Champions con su sorteo y la Liguilla que se re-siembra. Todo se toca. Los datos son reales: la Champions tras la jornada 6, sus partidos de la J7, y la Liguilla del Apertura 2026.</p>
+  <nav class="indice"><a href="#fila">1 · La fila con empate</a><a href="#champions">2 · La llave de la Champions</a><a href="#liguilla">3 · La Liguilla</a><a href="#elige">Elige</a></nav>
+  <div class="hecho">
+    <div><b>Ya decidido (D1–D10)</b>Champions primero, Liga MX después. Toque = gana, pulsación larga = empate.</div>
+    <div><b>Los goles</b>Tu marcador de la quiniela si coincide con lo que elegiste; si no, 1–0 o 1–1, con la marca «supuesto» cuando decide un lugar.</div>
+    <div><b>El relleno</b>Tú → tu quiniela → proveedor (rotulado) → Fuerza 23. Nunca la línea ni Pronos.</div>
+  </div>
+
+  <section class="secc" id="fila">
+    <h2>1 · La fila con empate</h2>
+    <p>En el futbol uno de cada cuatro partidos termina empatado, así que el empate no puede quedar escondido en una pulsación larga. Las tres conservan el gesto de la NFL y le dan al empate un lugar propio. Debajo, la raya del 8.º y del 24.º se mueve con lo que elijas (J7 real, goles supuestos).</p>
+    <div class="trio">
+      <div class="var"><h3><span class="l">A</span> Mitades con centro <span class="rec">Recomendada</span></h3><p>Las mitades de la NFL con un botón «E» en medio. Se aprende en un toque y el empate se ve tanto como los dos equipos.</p><div class="caja" id="filaA"></div></div>
+      <div class="var"><h3><span class="l">B</span> Tres carriles</h3><p>Una barra partida en local, empate y visita, con el ancho de su probabilidad. Tocas un carril y ese carril crece.</p><div class="caja" id="filaB"></div></div>
+      <div class="var"><h3><span class="l">C</span> Con marcador</h3><p>Las mitades de siempre y el marcador al centro: «tu quiniela» o «supuesto». Las flechas cambian los goles si quieres afinar un desempate.</p><div class="caja" id="filaC"></div></div>
+    </div>
+  </section>
+
+  <section class="secc" id="champions">
+    <h2>2 · La llave de la Champions</h2>
+    <p>La llave está fijada por la posición, salvo un detalle: dentro de cada pareja (9/10, 11/12…) el rival lo decide un sorteo. En las 10,000 vueltas se sortea; en tu escenario se ve una opción y la cambias. Aquí, la tabla tal como termina si la fase de liga acabara hoy (tras la J6).</p>
+    <div class="trio">
+      <div class="var"><h3><span class="l">A</span> Parejas con ⇄ <span class="rec">Recomendada</span></h3><p>Los cuatro bloques del playoff, cada uno con su botón de sorteo. Un toque y los dos cruces se intercambian.</p><div class="caja" id="chA"></div></div>
+      <div class="var"><h3><span class="l">B</span> Llave partida</h3><p>Playoff y octavos en columnas. Lo que aún depende del sorteo sale partido en dos; tocas la mitad que quieres y se fija.</p><div class="caja" id="chB"></div></div>
+      <div class="var"><h3><span class="l">C</span> El camino de tu equipo</h3><p>Eliges equipo y ves sus rivales posibles en cada ronda, con la probabilidad de cruzarse. La moneda marca lo que decide el sorteo.</p><div class="caja" id="chC"></div></div>
+    </div>
+  </section>
+
+  <section class="secc" id="liguilla">
+    <h2>3 · La Liguilla</h2>
+    <p>Ocho directo, 1 contra 8, y en semifinales el mejor que queda contra el peor. En cuartos y semis, el empate global lo gana el mejor de la tabla; la final va a prórroga y penales. Con la Liguilla real del Apertura 2026: Chivas pasó a la final por posición (1–1 global con Rayados) y Cruz Azul fue campeón en penales.</p>
+    <div class="trio">
+      <div class="var"><h3><span class="l">A</span> Llave que se reordena <span class="rec">Recomendada</span></h3><p>La llave de siempre; al elegir los cuatro de cuartos, las semis se acomodan solas y lo dice en una línea.</p><div class="caja" id="ligA"></div></div>
+      <div class="var"><h3><span class="l">B</span> Escalera</h3><p>Los ocho en orden de tabla y una columna por ronda. Se ve de un vistazo hasta dónde llega cada uno.</p><div class="caja" id="ligB"></div></div>
+      <div class="var"><h3><span class="l">C</span> Serie con global</h3><p>Cada serie con la ida, la vuelta y el global. Cuando el global empata, el sello dice quién pasa y por qué.</p><div class="caja" id="ligC"></div></div>
+    </div>
+  </section>
+
+  <section class="cuadro" id="elige">
+    <h2>Qué hace falta elegir</h2>
+    <ol>
+      <li><b>La fila:</b> A, B o C (recomiendo A).</li>
+      <li><b>La llave de la Champions:</b> A, B o C (recomiendo A; C cabe también como pestaña «Mi equipo»).</li>
+      <li><b>La Liguilla:</b> A, B o C (recomiendo A, con el sello de C en la serie que empata).</li>
+    </ol>
+  </section>
+</main>
+
+<script>
+/* ---------- datos reales (base jaffett23-v2, 15 dic 2026) ---------- */
+const CH = [
+ ["RMA","Real Madrid","#ffffff","#e6e6ec","liso",18,12,22],["BAR","Barcelona","#a50044","#004d98","rayas",15,12,20],["PSG","PSG","#0a1f44","#c8102e","liso",14,15,23],
+ ["COMO","Como","#4169e1","#ffffff","liso",13,14,20],["BET","Betis","#ffffff","#00954c","rayas",13,4,10],["DOR","Dortmund","#fde100","#111111","liso",13,3,10],
+ ["LIV","Liverpool","#c8102e","#a50d25","liso",12,6,18],["SCP","Sporting","#ffffff","#008057","aros",11,4,10],["ARS","Arsenal","#ef0107","#ffffff","liso",11,3,11],
+ ["AVL","Aston Villa","#670e36","#95bfe5","liso",10,5,13],["MNC","Man City","#6cabdd","#1c2c5b","liso",10,4,15],["GAL","Galatasaray","#a90432","#fdb912","mitades",10,0,12],
+ ["INT","Inter","#0068a8","#111111","rayas",9,3,11],["FCP","Porto","#ffffff","#00428c","rayas",9,1,9],["BRU","Brujas","#0081c6","#111111","rayas",9,0,12],
+ ["VIL","Villarreal","#ffe667","#005187","liso",9,-3,13],["FEN","Fenerbahçe","#ffed00","#003d86","rayas",9,-4,9],["MUN","Bayern","#dc052d","#ffffff","liso",8,4,16],
+ ["ATM","Atlético","#ffffff","#cb3524","rayas",8,1,7],["MAN","Man United","#da291c","#ffffff","liso",8,0,11],["SHK","Shakhtar","#ff5900","#1a1a1a","liso",7,2,7],
+ ["LAS","LASK","#ffffff","#000000","liso",7,0,12],["VFB","Stuttgart","#ffffff","#da0308","liso",7,0,7],["VFK","Viking","#000080","#ffffff","liso",7,-2,12],
+ ["NAP","Napoli","#12a0d7","#ffffff","liso",7,-4,10],["RBL","Leipzig","#ffffff","#740c14","liso",7,-4,9],["LILL","Lille","#c2051b","#e2d3d7","liso",7,-4,7],
+ ["BODO","Bodø/Glimt","#fcee33","#111111","liso",7,-8,5],["ROMA","Roma","#8e1f2f","#f0a500","liso",6,2,12],["RCL","Lens","#e91514","#fcd116","liso",6,-10,9],
+ ["PSV","PSV","#ffffff","#ed1c24","rayas",5,-5,5],["SLP","Slavia","#ffffff","#e2001a","mitades",4,-3,10],["AEK","AEK","#ffff00","#000000","liso",4,-7,8],
+ ["FEY","Feyenoord","#ffffff","#e3001b","mitades",3,-9,6],["SAB","Sabah","#000000","#ff1493","liso",3,-11,7],["SLB","Slovan","#81c0ff","#1a1a1a","liso",0,-21,1]
+].map(([a,n,c1,c2,p,pts,dif,gf])=>({a,n,c1,c2,p,pts,dif,gf}));
+const E = Object.fromEntries(CH.map(e=>[e.a,e]));
+/* J7 real (19–20 ene 2027) con una probabilidad de Fuerza 23 de muestra [local, empate, visita] */
+const J7 = [["BODO","ATM",.30,.27,.43],["GAL","FEY",.58,.23,.19],["AEK","ROMA",.34,.28,.38],["AVL","DOR",.44,.26,.30],["FCP","SLP",.57,.24,.19],["INT","LIV",.38,.27,.35],
+ ["LILL","SLB",.69,.19,.12],["RMA","LAS",.78,.14,.08],["VFB","BRU",.47,.26,.27],["FEN","VIL",.42,.27,.31],["SAB","NAP",.17,.22,.61],["BET","ARS",.33,.27,.40],
+ ["COMO","PSG",.31,.26,.43],["MAN","MUN",.37,.25,.38],["RBL","SHK",.52,.25,.23],["RCL","MNC",.27,.24,.49],["SCP","BAR",.27,.25,.48],["VFK","PSV",.35,.26,.39]];
+/* tu quiniela de muestra: dos partidos con marcador */
+const QUINIELA = {"INT-LIV":[2,1],"COMO-PSG":[1,1]};
+
+/* ---------- piezas ---------- */
+const luz = h=>{const n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))/255};
+const pint = e=>{const f = luz(e.c1)>.92 ? e.c2 : e.c1; return {f, k: luz(f)>.6?"#0C0B12":"#FFFFFF"}};
+const est = e=>{const p=pint(e);return `--c:${p.f};--k:${p.k}`};
+let uid=0;
+function playera(e,t=22){
+  const id="p"+(uid++), c1=e.c1, c2=e.c2;
+  let pat="";
+  if(e.p==="rayas") pat=`<g clip-path="url(#${id})" fill="${c2}"><rect x="9" y="0" width="3" height="32"/><rect x="15" y="0" width="3" height="32"/><rect x="21" y="0" width="3" height="32"/></g>`;
+  else if(e.p==="mitades") pat=`<g clip-path="url(#${id})" fill="${c2}"><rect x="16" y="0" width="16" height="32"/></g>`;
+  else if(e.p==="aros") pat=`<g clip-path="url(#${id})" fill="${c2}"><rect x="0" y="12" width="32" height="3.5"/><rect x="0" y="19" width="32" height="3.5"/></g>`;
+  const P="M10.5 4.5 6 6.5 2.5 12l4 2.6L8.6 12V28h14.8V12l2.1 2.6 4-2.6L26 6.5l-4.5-2c-.9 1.9-3 3.2-5.5 3.2s-4.6-1.3-5.5-3.2Z";
+  return `<svg width="${t}" height="${t}" viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="${id}"><path d="${P}"/></clipPath></defs><path d="${P}" fill="${c1}"/>${pat}<path d="${P}" fill="none" stroke="#000" stroke-opacity=".22"/><path d="M12.6 5.6c.8 1.1 2 1.7 3.4 1.7s2.6-.6 3.4-1.7" fill="none" stroke="${c2}" stroke-width="1.4"/></svg>`;
+}
+const pct = x=>Math.round(x*100)+" %";
+
+/* ---------- tabla: base + lo elegido en J7 ---------- */
+function tabla(res){ // res: {key:{r:'L'|'E'|'V', gl, gv, sup:bool}}
+  const t = CH.map(e=>({...e}));const T=Object.fromEntries(t.map(e=>[e.a,e]));
+  for(const [l,v] of J7){const r=res[l+"-"+v]; if(!r) continue;
+    const L=T[l],V=T[v]; L.gf+=r.gl; V.gf+=r.gv; L.dif+=r.gl-r.gv; V.dif+=r.gv-r.gl;
+    if(r.gl>r.gv) L.pts+=3; else if(r.gl<r.gv) V.pts+=3; else {L.pts++;V.pts++;}
+    if(r.sup){L.sup=V.sup=true}}
+  t.sort((x,y)=>y.pts-x.pts||y.dif-x.dif||y.gf-x.gf||x.a.localeCompare(y.a));
+  return t;
+}
+const goles = (k,r)=>{const q=QUINIELA[k]; const rq=q?(q[0]>q[1]?"L":q[0]<q[1]?"V":"E"):null;
+  if(q&&rq===r) return {gl:q[0],gv:q[1],sup:false,q:true};
+  return r==="L"?{gl:1,gv:0,sup:true}:r==="V"?{gl:0,gv:1,sup:true}:{gl:1,gv:1,sup:true}};
+const ANTES = Object.fromEntries(tabla({}).map((e,i)=>[e.a,i+1]));
+function raya(res,foco){
+  const t=tabla(res);const pos=Object.fromEntries(t.map((e,i)=>[e.a,i+1]));
+  const fila=(e,i)=>{const p=i+1, d=ANTES[e.a]-p;
+    return `<li class="${d>0?"sube":d<0?"baja":""} ${p===9||p===25?"corte":""}"><i>${p}</i>${playera(e,20)}<span>${e.n}${e.sup&&(p===8||p===9||p===24||p===25)?'<span class="supuesto">supuesto</span>':""}</span><b>${e.pts}</b><em>${e.dif>0?"+":""}${e.dif}</em></li>`};
+  const bloque=(a,b)=>t.slice(a,b).map((e,i)=>fila(e,a+i)).join("");
+  return `<div class="vidrio raya"><div class="cab2"><span>#</span><span></span><span>Equipo</span><span>Pts</span><span>Dif</span></div><ol>${bloque(5,11)}</ol><div class="rot" style="margin:6px 4px 2px"><span>· · ·</span><span>playoff hasta el 24</span></div><ol>${bloque(21,26)}</ol></div>`;
+}
+
+/* ---------- 1A · Mitades con centro ---------- */
+function montarFila(id, tipo){
+  const raiz=document.getElementById(id); const res={};
+  const vis=J7.slice(0,6);
+  function pinta(){
+    const n=Object.keys(res).length;
+    raiz.innerHTML=`<div class="cab"><div><b>Jornada 7</b><small>Fase de liga · 19 y 20 de enero</small></div><span class="pild ${n?"lima":""}">${n?n+(n===1?" tuyo":" tuyos"):"Fuerza 23"}</span></div>
+      <div class="filas">${vis.map(([l,v,pl,pe,pv])=>{const k=l+"-"+v, r=res[k]?.r, L=E[l],V=E[v];
+        if(tipo==="A") return `<div class="fA" data-k="${k}">
+          <button class="${r==="L"?"gana":""}" style="${est(L)}" data-r="L">${playera(L)}<span>${L.n}<small>${pct(pl)}</small></span></button>
+          <button class="e ${r==="E"?"gana":""}" data-r="E" aria-label="Empate">E<small>${pct(pe)}</small></button>
+          <button class="v ${r==="V"?"gana":""}" style="${est(V)}" data-r="V">${playera(V)}<span>${V.n}<small>${pct(pv)}</small></span></button></div>`;
+        if(tipo==="B"){const g=r?{L:r==="L"?3:.6,E:r==="E"?3:.6,V:r==="V"?3:.6}:{L:pl,E:pe,V:pv};
+          return `<div class="fB" data-k="${k}"><div class="n"><span>${playera(L,20)}<i>${L.n}</i></span><span>${playera(V,20)}<i>${V.n}</i></span></div>
+          <div class="carril"><button data-r="L" class="${r==="L"?"gana":""}" style="flex-grow:${g.L};${est(L)}">${r==="L"?"Gana "+L.a:pct(pl)}</button><button data-r="E" class="e ${r==="E"?"gana":""}" style="flex-grow:${g.E}">${r==="E"?"Empate":pct(pe)}</button><button data-r="V" class="${r==="V"?"gana":""}" style="flex-grow:${g.V};${est(V)}">${r==="V"?"Gana "+V.a:pct(pv)}</button></div></div>`;}
+        const m=res[k], q=QUINIELA[k];
+        const mc = m?`<b>${m.gl}–${m.gv}</b><em class="${m.q?"q":""}">${m.q?"tu quiniela":m.manual?"tuyo":"supuesto"}</em><span class="st"><button data-g="l" aria-label="Más goles del local">+</button><button data-g="v" aria-label="Más goles de la visita">+</button></span>`
+                    : q?`<b>${q[0]}–${q[1]}</b><em class="q">tu quiniela</em>`:`<b style="color:var(--tinta3)">–</b><em>Fuerza 23</em>`;
+        return `<div class="fC" data-k="${k}"><button class="lado ${r==="L"?"gana":r==="E"?"emp":""}" style="${est(L)}" data-r="L">${playera(L)}<span>${L.n}</span></button><div class="mc">${mc}</div><button class="lado v ${r==="V"?"gana":r==="E"?"emp":""}" style="${est(V)}" data-r="V">${playera(V)}<span>${V.n}</span></button></div>`;
+      }).join("")}</div>
+      ${raya(res)}
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><p class="nota" style="margin:0">${tipo==="C"?"Mantén presionado un equipo para el empate.":tipo==="A"?"También: mantén presionado para el empate.":"El ancho es la probabilidad de Fuerza 23."}</p>${n?'<button class="limpiar" data-limpiar>Limpiar</button>':""}</div>`;
+  }
+  function elegir(k,r){
+    if(res[k]?.r===r && !res[k].manual){delete res[k]} else res[k]={r,...goles(k,r)};
+    pinta();
+  }
+  let largo=null, hecho=false;
+  raiz.addEventListener("pointerdown",ev=>{const b=ev.target.closest("[data-r]");if(!b||tipo!=="C"&&tipo!=="A")return;hecho=false;
+    largo=setTimeout(()=>{hecho=true;elegir(b.closest("[data-k]").dataset.k,"E");navigator.vibrate?.(8)},420)});
+  ["pointerup","pointerleave","pointercancel"].forEach(t=>raiz.addEventListener(t,()=>clearTimeout(largo)));
+  raiz.addEventListener("click",ev=>{
+    if(ev.target.closest("[data-limpiar]")){for(const k in res) delete res[k];pinta();return}
+    const g=ev.target.closest("[data-g]"); if(g){const k=g.closest("[data-k]").dataset.k, m=res[k]; if(g.dataset.g==="l")m.gl++; else m.gv++;
+      m.r=m.gl>m.gv?"L":m.gl<m.gv?"V":"E"; m.q=false; m.sup=false; m.manual=true; pinta(); return}
+    const b=ev.target.closest("[data-r]"); if(!b) return; if(hecho){hecho=false;return}
+    elegir(b.closest("[data-k]").dataset.k,b.dataset.r);
+  });
+  pinta();
+}
+montarFila("filaA","A");montarFila("filaB","B");montarFila("filaC","C");
+
+/* ---------- 2 · Champions ---------- */
+const HOY = tabla({}); const S = i=>HOY[i-1]; // siembra i (1–36)
+/* Anexo B: bloques del playoff (cabezas vs no cabezas) y su lado en octavos */
+const BLOQUES=[{c:[9,10],n:[23,24],oct:[7,8]},{c:[11,12],n:[21,22],oct:[5,6]},{c:[13,14],n:[19,20],oct:[3,4]},{c:[15,16],n:[17,18],oct:[1,2]}];
+function eqHtml(e,seed,der,tu){return `<div class="eq ${der?"der":""} ${tu?"tu":""}"><i>${seed}</i>${playera(e,20)}<span>${e.n}</span></div>`}
+(function(){ // A
+  const raiz=document.getElementById("chA"); const giro=[0,0,0,0]; let ult=-1;
+  function pinta(){
+    raiz.innerHTML=`<div class="cab"><div><b>Playoff</b><small>16–17 y 23–24 de febrero · si terminara hoy</small></div><span class="pild">4 sorteos</span></div>
+    <div class="sorteo">${BLOQUES.map((b,i)=>{const [c1,c2]=b.c,[n1,n2]=giro[i]?[b.n[1],b.n[0]]:b.n;
+      return `<div class="vidrio par"><div class="t"><span>${c1}/${c2} contra ${b.n[0]}/${b.n[1]} · a octavos con ${b.oct[0]} o ${b.oct[1]}</span><button data-i="${i}" aria-label="Cambiar el sorteo">⇄ Sorteo</button></div>
+        <div class="cruce ${ult===i?"giro":""}">${eqHtml(S(c1),c1)}<s>vs</s>${eqHtml(S(n1),n1,true)}</div>
+        <div class="cruce ${ult===i?"giro":""}">${eqHtml(S(c2),c2)}<s>vs</s>${eqHtml(S(n2),n2,true)}</div></div>`}).join("")}</div>
+    <p class="nota">En las 10,000 vueltas, cada sorteo cae de un lado la mitad de las veces.</p>`;
+  }
+  raiz.addEventListener("click",ev=>{const b=ev.target.closest("[data-i]");if(!b)return;ult=+b.dataset.i;giro[ult]^=1;pinta()});
+  pinta();
+})();
+(function(){ // B
+  const raiz=document.getElementById("chB"); const fijo={}; // fijo[slot]=0|1
+  function pinta(){
+    const slots=BLOQUES.map((b,i)=>({b,i}));
+    raiz.innerHTML=`<div class="cab"><div><b>Rumbo a octavos</b><small>La mitad partida es sorteo: toca la que quieras</small></div></div>
+    <div class="llaveB"><div class="col"><h4>Playoff · ganador</h4>${slots.map(({b,i})=>{const f=fijo["p"+i];
+      const op=[b.c[0],b.c[1]].map((s,j)=>`<button data-s="p${i}" data-j="${j}" class="${f===j?"ya":f!=null?"no":""}" style="${est(S(s))}">${playera(S(s),18)}${S(s).a}</button>`).join("");
+      return `<div class="slot"><div class="dos">${op}</div><div style="font:700 10px/1 var(--texto);color:var(--tinta3);text-align:center">contra ${b.n[0]} o ${b.n[1]}</div></div>`}).join("")}</div>
+    <div class="col"><h4>Octavos · rival fijo</h4>${slots.map(({b,i})=>{const f=fijo["o"+i];
+      const op=b.oct.map((s,j)=>`<button data-s="o${i}" data-j="${j}" class="${f===j?"ya":f!=null?"no":""}" style="${est(S(s))}">${playera(S(s),18)}${S(s).a}</button>`).join("");
+      return `<div class="slot"><div class="dos">${op}</div></div>`}).join("")}</div></div>
+    <p class="nota">Del 1 al 8 esperan en octavos; quién de cada pareja va a cada lado también es sorteo.</p>`;
+  }
+  raiz.addEventListener("click",ev=>{const b=ev.target.closest("[data-s]");if(!b)return;const s=b.dataset.s,j=+b.dataset.j;fijo[s]=fijo[s]===j?undefined:j;pinta()});
+  pinta();
+})();
+(function(){ // C
+  const raiz=document.getElementById("chC"); let yo="ARS";
+  const opciones=["ARS","MUN","INT","BAR","LIV","MAN"];
+  function camino(a){
+    const s=HOY.findIndex(e=>e.a===a)+1;
+    if(s<=8){const b=BLOQUES.find(b=>b.oct.includes(s));return {s,zona:"Directo a octavos",pasos:[["Octavos",[...b.c,...b.n].map(x=>[x,x<=16?.25:.25])]]}}
+    if(s<=24){const b=BLOQUES.find(b=>b.c.includes(s)||b.n.includes(s));const cab=b.c.includes(s);
+      const riv=(cab?b.n:b.c).map(x=>[x,.5]);return {s,zona:cab?"Playoff como cabeza de serie":"Playoff sin cabeza de serie",pasos:[["Playoff",riv],["Octavos",b.oct.map(x=>[x,.5])]]}}
+    return {s,zona:"Fuera si terminara hoy",pasos:[]};
+  }
+  function pinta(){const e=E[yo],c=camino(yo);
+    raiz.innerHTML=`<div class="elige">${opciones.map(a=>`<button aria-pressed="${a===yo}" data-a="${a}">${playera(E[a],20)}${E[a].n}</button>`).join("")}</div>
+    <div class="vidrio camino"><div class="h">${playera(e,40)}<div><b>${e.n}</b><small>${c.s}.º hoy · ${c.zona}</small></div></div>
+    ${c.pasos.map(([r,lst])=>`<div class="paso"><b>${r}</b><div class="rivales">${lst.map(([x,p])=>`<span class="riv">${playera(S(x),18)}${S(x).a} <em>${x}.º · ${Math.round(p*100)} %</em></span>`).join("")}<span class="moneda" title="Sorteo">¤</span></div></div>`).join("")}
+    </div><p class="nota">Las probabilidades salen de las 10,000 vueltas; aquí, solo el sorteo con la tabla de hoy.</p>`;
+  }
+  raiz.addEventListener("click",ev=>{const b=ev.target.closest("[data-a]");if(!b)return;yo=b.dataset.a;pinta()});
+  pinta();
+})();
+
+/* ---------- 3 · Liguilla (Apertura 2026 real) ---------- */
+const MX=[["GDL","Chivas","#ffffff","#d3132a","rayas"],["CAZ","Cruz Azul","#0047ab","#ffffff","liso"],["AME","América","#ffe600","#0a2d6e","liso"],["ATS","Atlas","#d00e2c","#111111","mitades"],
+ ["TOL","Toluca","#d00e2c","#ffffff","liso"],["MTY","Rayados","#ffffff","#0b2240","rayas"],["LEO","León","#00704a","#ffffff","liso"],["PAC","Pachuca","#ffffff","#0b2c6e","rayas"]]
+ .map(([a,n,c1,c2,p],i)=>({a,n,c1,c2,p,s:i+1}));
+/* series reales: [ida mejor, ida peor, vuelta mejor, vuelta peor] desde el lado del mejor sembrado */
+const REAL={"1-8":[1,2,4,1],"2-7":[4,0,2,2],"3-6":[0,0,0,2],"4-5":[0,2,2,2],"1-6":[0,0,1,1],"2-5":[1,2,2,0],"F":[1,2,2,1]};
+function liguilla(elec){ // elec: {qf:{"1-8":seed}, sf:{...}, f: seed}
+  const qf=[[1,8],[2,7],[3,6],[4,5]];
+  const ganQ=qf.map(([a,b])=>elec.qf[a+"-"+b]);
+  const vivos=ganQ.filter(Boolean).sort((x,y)=>x-y);
+  const sf = vivos.length===4?[[vivos[0],vivos[3]],[vivos[1],vivos[2]]]:null;
+  const ganS = sf?sf.map(([a,b])=>elec.sf[a+"-"+b]):[];
+  const fin = sf&&ganS.every(Boolean)?[Math.min(...ganS),Math.max(...ganS)]:null;
+  return {qf,ganQ,sf,ganS,fin,camp:fin?elec.f:null};
+}
+const REAL_ELEC={qf:{"1-8":1,"2-7":2,"3-6":6,"4-5":5},sf:{"1-6":1,"2-5":2},f:2};
+const M=s=>MX[s-1];
+function botonSerie(par,gan,llave){return par.map(s=>`<button data-k="${llave}" data-s="${s}" class="${gan===s?"gana":gan?"fuera":""}" style="${est(M(s))}"><i>${s}</i>${playera(M(s),18)}<span>${M(s).n}</span></button>`).join("")}
+function montarLig(id,tipo){
+  const raiz=document.getElementById(id); const elec=JSON.parse(JSON.stringify(REAL_ELEC)); let reordena=false;
+  function pinta(){const L=liguilla(elec);
+    let html=`<div class="cab"><div><b>Liguilla</b><small>Apertura 2026 · como se jugó</small></div><button class="limpiar" data-reset>${tipo==="C"?"Real":"Empezar"}</button></div>`;
+    if(tipo==="A"){
+      html+=`<div class="lig"><div class="col"><h4>Cuartos</h4>${L.qf.map(([a,b])=>`<div class="serie">${botonSerie([a,b],elec.qf[a+"-"+b],"qf:"+a+"-"+b)}</div>`).join("")}</div>
+      <div class="col"><h4>Semis</h4>${L.sf?L.sf.map(([a,b])=>`<div class="serie ${reordena?"mueve":""}">${botonSerie([a,b],elec.sf[a+"-"+b],"sf:"+a+"-"+b)}${REAL[a+"-"+b]&&glob(REAL[a+"-"+b])[0]===glob(REAL[a+"-"+b])[1]&&elec.sf[a+"-"+b]===a?`<div class="gl mejor">global empatado · pasa el ${a}.º</div>`:""}</div>`).join(""):`<div class="serie" style="min-height:70px;display:grid;place-items:center;color:var(--tinta3);font-size:11px">elige cuartos</div>`.repeat(2)}</div>
+      <div class="col"><h4>Final</h4>${L.fin?`<div class="serie">${botonSerie(L.fin,elec.f,"f")}<div class="gl">prórroga y penales</div></div>`:`<div class="serie" style="min-height:70px;display:grid;place-items:center;color:var(--tinta3);font-size:11px">—</div>`}</div></div>
+      ${L.sf?`<p class="reorden">Se reordena: ${L.sf.map(([a,b])=>`${a}.º contra ${b}.º`).join(" · ")}</p>`:""}
+      ${L.camp?`<div class="campeon" style="${est(M(L.camp))}">${playera(M(L.camp),46)}<b>${M(L.camp).n}</b><small>campeón${L.camp===2&&elec.f===2?" · en penales":""}</small></div>`:""}`;
+    } else if(tipo==="B"){
+      const llega=s=>{let r=1; if(L.ganQ.includes(s)) r=2; if(L.ganS.includes(s)) r=3; if(L.camp===s) r=4; return r};
+      html+=`<div class="esc"><div class="h"><span>#</span><span></span><span>Equipo</span><b>SF</b><b>F</b><b>🏆</b></div>
+        ${MX.map(e=>{const r=llega(e.s);return `<div class="r ${r===1&&L.ganQ.filter(Boolean).length===4?"out":""}" style="${est(e)}"><i>${e.s}</i>${playera(e,20)}<span>${e.n}</span>
+        <span class="k ${r>=2?"si":""}">${r>=2?"✓":""}</span><span class="k ${r>=3?"si":""}">${r>=3?"✓":""}</span><span class="k ${r>=4?"si":""}">${r>=4?"✓":""}</span></div>`}).join("")}</div>
+        <div class="pares">${[...L.qf.map(p=>["qf",p]),...(L.sf||[]).map(p=>["sf",p]),...(L.fin?[["f",L.fin]]:[])].map(([r,[a,b]])=>{const k=r==="f"?"f":r+":"+a+"-"+b, g=r==="f"?elec.f:elec[r][a+"-"+b];
+          return `<button data-k="${k}" data-par="${a},${b}"><span class="${g===a?"gana":""}" style="${est(M(a))}">${playera(M(a),18)}<em>${M(a).n}</em></span><s>${r==="qf"?"4tos":r==="sf"?"semi":"final"}</s><span class="${g===b?"gana":""}" style="${est(M(b))}">${playera(M(b),18)}<em>${M(b).n}</em></span></button>`}).join("")}</div>`;
+    } else {
+      const series=[...L.qf.map(p=>["Cuartos",p]),...(L.sf||[]).map(p=>["Semifinal",p]),...(L.fin?[["Final",L.fin]]:[])];
+      html+=`<div class="glob">${series.map(([r,[a,b]])=>{const k=r==="Final"?"F":a+"-"+b, R=REAL[k]; const [ga,gb]=R?glob(R):[0,0];
+        const llave=r==="Final"?"f":(r==="Cuartos"?"qf:":"sf:")+a+"-"+b, gan=r==="Final"?elec.f:elec[r==="Cuartos"?"qf":"sf"][a+"-"+b];
+        const emp=R&&ga===gb;
+        return `<div class="vidrio gS"><div class="ro"><span>${r}</span><span>ida · vuelta · global</span></div>
+          ${[[a,R?R[0]:"–",R?R[2]:"–",ga],[b,R?R[1]:"–",R?R[3]:"–",gb]].map(([s,i,v,g])=>`<div class="ln ${gan===s?"pasa":gan?"cae":""}"><button data-k="${llave}" data-s="${s}"><span>${playera(M(s),20)}${M(s).n}</span></button><em>${i}</em><em>${v}</em><b>${g}</b></div>`).join("")}
+          ${emp&&r!=="Final"?`<div class="sello">Global ${ga}–${gb}: pasa ${M(a).n}, ${a}.º de la tabla</div>`:""}
+          ${emp&&r==="Final"?`<div class="sello pen">Global ${ga}–${gb}: prórroga y penales · ${M(gan||2).n}</div>`:""}</div>`}).join("")}</div>`;
+    }
+    raiz.innerHTML=html; reordena=false;
+  }
+  raiz.addEventListener("click",ev=>{
+    if(ev.target.closest("[data-reset]")){Object.assign(elec,JSON.parse(JSON.stringify(tipo==="C"?REAL_ELEC:{qf:{},sf:{},f:null})));pinta();return}
+    const b=ev.target.closest("[data-k]");if(!b)return; const k=b.dataset.k;
+    let s=+b.dataset.s; if(b.dataset.par){const [a,c]=b.dataset.par.split(",").map(Number); const cur=k==="f"?elec.f:elec[k.split(":")[0]][k.split(":")[1]]; s=cur===a?c:a}
+    if(k==="f") elec.f=elec.f===s&&!b.dataset.par?null:s;
+    else {const [r,p]=k.split(":"); const antes=JSON.stringify(liguilla(elec).sf);
+      elec[r][p]=elec[r][p]===s&&!b.dataset.par?undefined:s;
+      if(r==="qf"){elec.sf={};elec.f=null; reordena=JSON.stringify(liguilla(elec).sf)!==antes}
+      if(r==="sf") elec.f=null;}
+    pinta();
+  });
+  pinta();
+}
+function glob(R){return [R[0]+R[2],R[1]+R[3]]}
+montarLig("ligA","A");montarLig("ligB","B");montarLig("ligC","C");
+</script>
+</body>
+</html>
