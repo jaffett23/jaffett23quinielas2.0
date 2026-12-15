@@ -102,3 +102,15 @@ export type CoinCuenta = {
   compras: { id: number; tienda: "apple" | "google"; producto: string; coin: number; entorno: "produccion" | "pruebas"; estado: "acreditada" | "reembolsada"; comprada_en: string; reembolsada_en: string | null }[];
   movimientos: { id: number; monto: number; motivo: string; referencia: string; fecha: string; detalle: string | null }[];
 };
+
+// ── Tablero (076) ───────────────────────────────────────────────────────────
+/** Lo que contesta `admin_tablero()`. Las series son de 30 días de Ciudad de México, la última es hoy. */
+export type Tablero = {
+  ahora: string; hoy: string;
+  registradas: { total: number; antes: number; nuevas_7d: number; de_v1: number; paises: { codigo: string; nombre: string; n: number }[]; serie: number[] };
+  activas: { hoy: number; hoy_antes: number; semana: number; semana_antes: number; mes: number; dia_promedio: number; vuelven: number; serie: number[]; con_visitas_desde: string | null };
+  predicciones: { semana: number; semana_antes: number; llenaron: number; llenaron_antes: number; serie: number[] };
+  grupos: { total: number; nuevos_7d: number; miembros_promedio: number | null };
+  juegos: { uep: number; uep_vivas: number; fantasy: number };
+  avisos: { personas: number; ios: number; android: number };
+};
