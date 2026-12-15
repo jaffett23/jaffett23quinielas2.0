@@ -8,6 +8,7 @@ import { Ceremonia } from "@/campeones/Ceremonia";
 import { PersonaProvider } from "@/persona/Persona";
 import { useSesion } from "@/sesion/Sesion";
 import { TerminosNuevos } from "@/sesion/TerminosNuevos";
+import { useVisita } from "@/sesion/visita";
 import { color } from "@/tema";
 import { BarraInferior } from "@/ui/BarraInferior";
 import { BarraLateral } from "@/ui/BarraLateral";
@@ -18,6 +19,7 @@ export const unstable_settings = { initialRouteName: "index" };
 export default function Pestanas() {
   const { estado } = useSesion();
   const escritorio = useEscritorio();
+  useVisita(estado !== "cargando" && estado !== "sin_sesion" && estado !== "sin_perfil");
   if (estado === "cargando") return <View style={{ flex: 1, backgroundColor: color.fondo }} />;
   if (estado === "sin_sesion") return <Redirect href="/acceso" />;
   if (estado === "sin_perfil") return <Redirect href="/completar" />;

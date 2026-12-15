@@ -99,3 +99,37 @@ export const MOVIMIENTO_COIN: Record<string, string> = {
   retiro: "Retirado por un reembolso", deuda: "Cobro de lo pendiente", ajuste_admin: "Ajuste a mano",
 };
 export const TIENDA: Record<string, string> = { apple: "App Store", google: "Google Play" };
+
+// ── Tablero (076, artefacto 67 · A) ─────────────────────────────────────────
+const diaSemana = new Intl.DateTimeFormat("es-MX", { weekday: "long", timeZone: "UTC" });
+const diaMes = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short", timeZone: "UTC" });
+const diaLargo = new Intl.DateTimeFormat("es-MX", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+/** Las fechas del tablero son días (AAAA-MM-DD) de Ciudad de México: se leen como UTC para no moverlas. */
+const comoDia = (d: string) => new Date(`${d}T12:00:00Z`);
+export const enDia = (d: string) => diaMes.format(comoDia(d)).replace(".", "");
+const personas = (n: number) => (n === 1 ? "1 persona" : `${cifra.format(n)} personas`);
+export const TABLERO = {
+  titulo: "Tablero",
+  sub: (hoy: string, ahora: string) => `${diaLargo.format(comoDia(hoy)).replace(/^./, (c) => c.toUpperCase())} · ${cuando(ahora).split(" ").pop()} · comparado con los 7 días anteriores`,
+  igual: "igual",
+  registradas: "Registradas", activasHoy: "Activas hoy", activasSemana: "Activas · 7 días", activasMes: "Activas · 30 días", vuelven: "Vuelven",
+  predicciones: "Predicciones · 7 días", llenaron: "Llenaron la quiniela", grupos: "Grupos", juegos: "Juegos", avisos: "Con avisos",
+  pieRegistradas: (v1: number, nuevas: number) => `${cifra.format(v1)} vienen de la v1 · ${nuevas === 1 ? "1 nueva" : `${cifra.format(nuevas)} nuevas`} en 7 días`,
+  paises: (p: { nombre: string; n: number }[]) => p.slice(0, 4).map((x) => `${x.nombre} ${cifra.format(x.n)}`).join(" · "),
+  pieHoy: (hoy: string) => `contra el ${diaSemana.format(comoDia(hoy))} pasado`,
+  pieSemana: (pct: number) => `${pct} % de las registradas`,
+  pieMes: (adher: number, de30: number) => `Adherencia ${adher} %: una activa del mes viene ${de30} de cada 30 días`,
+  pieVuelven: (n: number, de: number) => (de ? `${n} de las ${de} activas de la semana pasada volvieron` : "La semana pasada no vino nadie"),
+  piePredicciones: "marcadores guardados, sin Pronos",
+  pieLlenaron: (pct: number) => `${pct} % de las activas de la semana`,
+  nuevosGrupos: (n: number) => `+${n} ${n === 1 ? "nuevo" : "nuevos"}`,
+  pieGrupos: (m: number | null) => (m == null ? "Ningún grupo abierto" : `${m.toLocaleString("es-MX")} personas por grupo en promedio`),
+  pieJuegos: (vivas: number, uep: number, fantasy: number) => `${vivas} de ${uep} siguen vivas en Último en pie · ${fantasy} en Fantasy`,
+  pieAvisos: (pct: number, ios: number, android: number) => `${pct} % de las registradas · iPhone ${ios} · Android ${android}`,
+  barra: (dia: string, texto: string) => `${enDia(dia)} · ${texto}`,
+  personas,
+  nPredicciones: (n: number) => `${cifra.format(n)} ${n === 1 ? "predicción" : "predicciones"}`,
+  nRegistradas: (n: number) => `${cifra.format(n)} registradas`,
+  pie: "Sin Pronos, sin cuentas internas ni de revisión y sin las que esperan su borrado. Activa: abrió la app o jugó ese día. Días de Ciudad de México.",
+  visitas: (desde: string | null) => (desde ? `Las aperturas de la app se cuentan desde el ${enDia(desde)}; antes, solo quien jugó o abrió con avisos.` : "Las aperturas de la app empiezan a contarse con la próxima actualización; hasta entonces, solo quien jugó o abrió con avisos."),
+};

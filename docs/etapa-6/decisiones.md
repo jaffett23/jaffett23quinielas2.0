@@ -1694,6 +1694,8 @@ de solo lectura, para anon. Ensayo de 13 pruebas en `supabase/ensayos/075-pagina
   de Champions sin Último en pie (404), la hoja de cambio de Fantasy, la elección en Último en pie,
   la fila de 5 medios de la Liga MX (se encogía mal: arreglado) y la barra de tiendas. 42 pruebas
   del sitio y `tsc` en verde. No probado: un teléfono real.
+- **VALIDADO** por Braulio el 15 de diciembre de 2026, 13:58 CDMX («Listo, todo bien»). Search
+  Console leyó el sitemap ese día: correcto, 24 páginas descubiertas.
 
 ## 12. Tablero del panel
 
@@ -1712,5 +1714,30 @@ solo lectura el 14 dic a las 23:45 UTC.
   contra qué se compara (7 días antes, en número), el día de Ciudad de México y una sola función
   `admin_tablero()` detrás de `admin_ok()`, calculada en vivo.
 - Sin código hasta que Braulio elija.
-- **VALIDADO** por Braulio el 15 de diciembre de 2026, 13:58 CDMX («Listo, todo bien»). Search
-  Console leyó el sitemap ese día: correcto, 24 páginas descubiertas.
+
+### Lo elegido (15 de diciembre de 2026, 13:56 CDMX)
+
+- **A · Diez tarjetas**, con D1–D6 como se recomendaron: activa = abrió la app o jugó ese día
+  (tabla de visitas nueva + las señales que ya había), sin Pronos, internas, revisión ni borrados,
+  «Tablero» primero en el menú en `/panel/tablero` (la entrada sigue en la Bandeja), cambio contra
+  los 7 días anteriores en número, días de Ciudad de México y una sola lectura en vivo.
+
+### Cómo quedó hecho
+
+- **Base, 076** (`supabase/migrations/076_tablero_panel.sql`): tabla `visitas` (una fila por
+  persona y día de CDMX, plataforma y hora de la primera apertura; RLS sin políticas, nadie la toca
+  directo; 90 días: cada quien borra las suyas viejas al anotar la nueva), `registrar_visita(p)`
+  para authenticated y `admin_tablero()` detrás de `admin_ok()`. Ensayo de 13 pruebas en
+  `supabase/ensayos/076-tablero-panel-ensayo.sql`: 13/13 en un Postgres 16 local con 001–076, y
+  la migración corre dos veces sin error. La consulta del tablero se probó en solo lectura contra
+  producción (28 registradas, 6 activas en la semana, 78 predicciones).
+- **App:** `src/sesion/visita.ts` anota la visita al abrir y al volver (como mucho una llamada por
+  hora; un fallo se calla). Viaja por OTA, sin compilación.
+- **Panel:** `app/panel/(dentro)/tablero/` (página + `Vista.tsx`), las cuentas en
+  `lib/panel-tablero.ts` con 6 pruebas y los textos en `lib/panel-textos.ts` (`TABLERO`). Probado
+  en el navegador a 390 px y a 1440 px con las cifras reales (sin desborde; el globo de cada
+  barrita se ancla al borde en las primeras y últimas).
+- **Aviso de privacidad v5** (cambio menor, sin reaceptar): una fila nueva, «Los días en que abres
+  la app», y su plazo de 90 días, en español y en inglés.
+- No probado: la página real con sesión de admin y segundo factor (necesita la 076 aplicada) ni la
+  visita desde un teléfono.
