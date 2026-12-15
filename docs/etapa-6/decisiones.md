@@ -1704,3 +1704,5 @@ solo lectura el 14 dic a las 23:45 UTC.
   contra qué se compara (7 días antes, en número), el día de Ciudad de México y una sola función
   `admin_tablero()` detrás de `admin_ok()`, calculada en vivo.
 - Sin código hasta que Braulio elija.
+- **VALIDADO** por Braulio el 15 de diciembre de 2026, 13:58 CDMX («Listo, todo bien»). Search
+  Console leyó el sitemap ese día: correcto, 24 páginas descubiertas.
