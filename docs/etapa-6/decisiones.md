@@ -1028,6 +1028,12 @@ sección «La Champions» de `packages/reglas/src/fantasy.ts`, con sus pruebas:
   (v4, cambio menor: «+3» y «+12 por jornada»). Ensayo local 55/55 y la migración dos veces limpia
   (`/mnt/project-files/ensayos/073-mas25-vale-uno-ensayo.sql`). **Aplicada por Braulio el 14 dic 2026
   (~16:54 CDMX)** y verificada: config 1, función parchada, J16 con total 2, ajuste −3, presupuesto 156.
+- **Primer cierre real del Fantasy, revisado el 15 de diciembre de 2026 (00:00 UTC).** LaLiga J16 cerró
+  y abrió la J17; Premier y Serie A pasaron a su J16 (sin plantillas, nada que cerrar). La plantilla de
+  Braulio: 32 puntos, igual al recálculo desde las cifras (31 de los once + 1 del capitán Pepelu, que
+  jugó 25 minutos). Tres titulares sin minutos y la banca tampoco jugó: nadie entró, bien. Retos:
+  Más de 25 y Muro (2 puntos, +6 tras la 073). La Live Activity de Fantasy salió en su iPhone
+  (TestFlight) y terminó con la tarjeta final al cerrar la jornada (14 dic 21:57 UTC).
 
 ## LFA · pitch a la liga (9 de diciembre de 2026)
 
