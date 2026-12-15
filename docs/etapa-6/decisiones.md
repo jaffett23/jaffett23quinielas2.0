@@ -91,6 +91,11 @@ de Braulio con su fecha, y entonces se construye.
   - **Probado por Braulio en el teléfono el 7 de diciembre de 2026: funciona.** Queda por
     comprobar en la base, después de la jornada 15 de la Premier (13 de diciembre), que el
     primer «De visita» se resuelva y pague.
+  - **Comprobado en la base el 15 de diciembre de 2026; tema cerrado.** Cuatro jornadas con
+    «De visita» (NFL Semana 14, Serie A J15, LaLiga J16, Premier J15): 14 elecciones de
+    personas resueltas, 8 logradas (todas visitantes que ganaron) y 8 pagos de 15 Chispas,
+    uno por logro; ningún local cobró y Pronos quedó fuera. De los 8 avisos de cobro, 2 se
+    enviaron, 5 los frenó el tope de 3 al día y 1 no tenía aparato: es la regla de avisos.
 
 ## 3. Coin, los corazones extra y los accesorios de pago
 
