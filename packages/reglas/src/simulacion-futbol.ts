@@ -29,12 +29,12 @@
  */
 import { tablaFutbol, type PartidoTabla, type Criterio } from "./tabla-futbol.ts";
 import { probabilidadesFutbol, type ParametrosFutbol } from "./fuerza-futbol.ts";
-import { llaveChampions, liguillaMx, ganaSerie, empateAlMejor, sorteoAlAzar, type Serie, type RondaFutbol, type SorteoChampions } from "./eliminatorias-futbol.ts";
+import { llaveChampions, liguillaMx, ganaSerie, empateAlMejor, sorteoAlAzar, sorteosCompatibles, type Serie, type RondaFutbol, type SorteoChampions } from "./eliminatorias-futbol.ts";
 import { azar } from "./simulacion-nfl.ts";
 
 export type PendienteFutbol = { local: string; visita: string; lambdaLocal: number; lambdaVisita: number };
 /** Un partido de la llave ya jugado. `penales`: id de quien ganó la tanda, si la hubo. */
-export type PartidoLlave = PartidoTabla & { penales?: string };
+export type PartidoLlave = { local: string; visita: string; gl: number | null; gv: number | null; penales?: string };
 
 export type EntradaFutbol = {
   formato: Criterio;
@@ -44,8 +44,12 @@ export type EntradaFutbol = {
   /** Fuerza 23 de cada equipo, para jugar la llave. */
   elo: Record<string, number>;
   parametros: ParametrosFutbol;
-  /** Lo que ya se sabe de la llave: el sorteo real (Champions) y los partidos jugados. */
-  llave?: { sorteo?: SorteoChampions; partidos?: PartidoLlave[] };
+  /**
+   * Lo que ya se sabe de la llave: sus partidos (jugados o solo publicados, con
+   * goles null). En la Champions, los cruces publicados fijan el sorteo
+   * (`sorteosCompatibles`); `sorteos` lo fuerza (tu escenario, el ⇄).
+   */
+  llave?: { sorteos?: SorteoChampions[]; partidos?: PartidoLlave[] };
   vueltas?: number;
   semilla?: string;
 };
@@ -112,13 +116,28 @@ export function simularFutbol(e: EntradaFutbol): SimulacionFutbol {
   const en8 = new Float64Array(G * 3 * n), en24 = new Float64Array(G * 3 * n);
   const res = new Uint8Array(G);
 
-  // La llave ya jugada, por pareja.
-  const reales = new Map<string, PartidoLlave[]>();
+  // La llave: lo jugado, por pareja, y todos los cruces publicados (para fijar el sorteo).
+  type Jugado = PartidoLlave & { gl: number; gv: number };
+  const reales = new Map<string, Jugado[]>();
+  const cruces = new Map<string, [string, string]>();
   for (const x of e.llave?.partidos ?? []) {
     const k = llavePar(x.local, x.visita);
-    if (!reales.has(k)) reales.set(k, []);
-    reales.get(k)!.push(x);
+    cruces.set(k, [x.local, x.visita]);
+    if (x.gl === null || x.gv === null) continue;
+    reales.set(k, [...(reales.get(k) ?? []), x as Jugado]);
   }
+  // Los sorteos posibles para una tabla final dada (normalmente es una sola: la real).
+  const sorteosPara = new Map<string, SorteoChampions[]>();
+  const elegirSorteo = (orden: string[]): SorteoChampions => {
+    const fijos = e.llave?.sorteos;
+    if (fijos?.length) return fijos[Math.floor(rnd() * fijos.length)]!;
+    if (cruces.size === 0) return sorteoAlAzar(rnd);
+    const k = orden.join(",");
+    let posibles = sorteosPara.get(k);
+    if (!posibles) { posibles = sorteosCompatibles(orden, [...cruces.values()]); sorteosPara.set(k, posibles); }
+    // Si los cruces no caben en esta tabla (otra tabla simulada), el sorteo es libre.
+    return posibles.length ? posibles[Math.floor(rnd() * posibles.length)]! : sorteoAlAzar(rnd);
+  };
   // Probabilidades de un partido de la llave, con caché.
   const cache = new Map<string, { lambdaLocal: number; lambdaVisita: number }>();
   const lambdas = (local: string, visita: string, neutral: boolean) => {
@@ -186,7 +205,7 @@ export function simularFutbol(e: EntradaFutbol): SimulacionFutbol {
     const orden = tabla.map((f) => f.id);
     if (champions) {
       if (n < 24) continue;
-      const L = llaveChampions(orden, e.llave?.sorteo ?? sorteoAlAzar(rnd), gana);
+      const L = llaveChampions(orden, elegirSorteo(orden), gana);
       for (const x of L.octavos) { llega.octavos[idx.get(x.alto)!]!++; llega.octavos[idx.get(x.bajo)!]!++; }
       for (const x of L.cuartos) { llega.cuartos[idx.get(x.alto)!]!++; llega.cuartos[idx.get(x.bajo)!]!++; }
       for (const x of L.semis) { llega.semis[idx.get(x.alto)!]!++; llega.semis[idx.get(x.bajo)!]!++; }

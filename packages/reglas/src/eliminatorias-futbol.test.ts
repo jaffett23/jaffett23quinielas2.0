@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { SORTEO_SIN_CAMBIOS, ganaSerie, liguillaMx, llaveChampions, sorteoAlAzar, type Serie, type SorteoChampions } from "./eliminatorias-futbol.ts";
+import { SORTEO_SIN_CAMBIOS, ganaSerie, sorteosCompatibles, liguillaMx, llaveChampions, sorteoAlAzar, type Serie, type SorteoChampions } from "./eliminatorias-futbol.ts";
 
 const F = JSON.parse(readFileSync(new URL("./datos-prueba/futbol-2023-2026.json", import.meta.url), "utf8"));
 type Pierna = [string, string, number, number, string | null];
@@ -98,3 +98,15 @@ test("Liguilla: re-siembra · si pasan el 8, el 7, el 3 y el 4, las semis son 3�
   assert.deepEqual(L.semis.map((s) => [s.alto, s.bajo]), [["3", "8"], ["4", "7"]]);
   assert.deepEqual([L.final.alto, L.final.bajo, L.campeon], ["3", "4", "3"]);
 });
+
+for (const c of F.champions) {
+  test(`Champions ${c.temporada}: los cruces publicados fijan el sorteo poco a poco (2,048 → 128 → 8 → 1)`, () => {
+    const cr = (ps: Pierna[]) => ps.map((x) => [x[0], x[1]] as [string, string]);
+    assert.equal(sorteosCompatibles(c.tabla, []).length, 2048);
+    assert.equal(sorteosCompatibles(c.tabla, cr(c.playoff)).length, 128, "el playoff fija sus 4 decisiones");
+    assert.equal(sorteosCompatibles(c.tabla, cr([...c.playoff, ...c.octavos])).length, 8, "octavos fija las suyas; faltan las mitades");
+    const todo = cr([...c.playoff, ...c.octavos, ...c.cuartos, ...c.semis, ...c.final]);
+    assert.equal(sorteosCompatibles(c.tabla, todo).length, 1);
+    assert.equal(sorteosCompatibles(c.tabla, [[c.tabla[0], c.tabla[1]]]).length, 0, "el 1 y el 2 no se cruzan en octavos");
+  });
+}

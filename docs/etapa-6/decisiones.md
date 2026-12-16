@@ -1639,6 +1639,24 @@ corrida se saltó por la huella.
     top 24, cada ronda, campeón y «qué necesita» por partido y resultado (solo los equipos a los que
     ese partido les mueve 2 puntos o más). Respeta el sorteo y los partidos de la llave ya jugados.
     `lambdasDesdeProbabilidades` convierte las tres probabilidades del proveedor en goles esperados (D6).
+- **Paso 3 VALIDADO** («Ok», 16 dic 2026, 14:38 CDMX).
+- **Paso 4 escrito (16 dic 2026):**
+  - `077_simuladores_futbol.sql` (sin aplicar): `simulacion_futbol_entrada(p_liga)` solo para el servidor
+    (equipos, jugados, pendientes con la predicción del proveedor, la llave publicada en orden de fecha,
+    la temporada anterior y la huella) y `simulador_futbol(p_liga)` para anon y authenticated. Probada
+    en solo lectura contra producción (Champions 36 equipos, 108 jugados, 36 pendientes; Liga MX 18,
+    153 pendientes, 153 del Apertura como anterior) y en una copia local (dos pasadas sin error).
+  - Ingesta `simulacion-futbol.ts`: corre cada liga solo si cambió su huella; en seco con la copia,
+    0.5 s y 44 KB la Champions, 0.25 s y 37 KB la Liga MX.
+  - El sorteo real se deduce de los cruces que publique el proveedor (`sorteosCompatibles`): con el
+    playoff quedan 128 posibles, con octavos 8 y con toda la llave 1; la simulación elige entre los que
+    queden.
+  - **Cambio frente a D5 («la Champions hereda la fuerza doméstica»), por corregir de más:** la mitad
+    de los 36 equipos juega ligas que no tenemos (Bundesliga, Ligue 1, Portugal…), las escalas de cada
+    liga no se comparan, y la previa de la edición anterior EMPEORÓ el pronóstico de la J7–J8 de 2025-26
+    (0.940 contra 0.918 arrancando en 1500). La Champions arranca en 1500 con sus seis jornadas; la
+    Liga MX sí arranca con el torneo anterior arrastrado (así se ajustó). Antes de cada partido manda
+    la predicción del proveedor, cuando la publica.
 
 ## 11. Páginas web de Último en pie y Fantasy por liga
 

@@ -265,7 +265,7 @@ packages/reglas/           las reglas puras · puntos, tablas, Último en pie, P
 packages/ingesta/          API-Sports → base · detalle, noticias, Pronos, avisos, incidencias
 packages/datos/            el cliente de Supabase y los tipos de la base
 packages/legal/            términos, privacidad y reglas · español e inglés, versionados
-supabase/migrations/       001 a 076, se aplican en orden
+supabase/migrations/       001 a 077, se aplican en orden
 supabase/functions/        revisar-imagen · el filtro de la imagen de grupo
 supabase/migracion-v1/     los seis pasos del relevo desde la v1 y su LEEME
 scripts/                   apple-secreto.mjs · tienda-apple.mjs
@@ -288,6 +288,7 @@ docs/proveedores/          qué se puede pedir a API-Sports y qué tiene ESPN
 | `postemporada-nfl.ts` | la siembra de la NFL con los desempates oficiales completos y la llave · simulador de postemporada |
 | `fuerza.ts` · `simulacion-nfl.ts` | Fuerza 23 (el Elo propio) y las 10,000 temporadas: probabilidad de clasificar y «qué necesita tu equipo» |
 | `simulador-nfl.ts` | el escenario del simulador (tú → tu quiniela → Fuerza 23), la siembra, la llave y el enlace `?e=` · lo usan la app y la web |
+| `tabla-futbol.ts` · `fuerza-futbol.ts` · `eliminatorias-futbol.ts` · `simulacion-futbol.ts` | los simuladores de la Champions y la Liga MX: la tabla con sus desempates (idéntica a las 8 tablas reales de prueba), Fuerza 23 con empate, la llave con sus sorteos y la Liguilla con re-siembra, y las 10,000 vueltas |
 | `campeones.ts` | quién corona (mínimos, Pronos en su lugar, desempate) y qué paso de la ceremonia toca · gemelo de la 063 |
 | `previa.ts` | el titular de la previa a partir de los tres porcentajes del proveedor |
 | `horas.ts` | «hora por confirmar» · tres o más partidos a la misma hora exacta |

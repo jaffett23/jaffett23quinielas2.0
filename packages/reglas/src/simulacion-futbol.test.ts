@@ -88,7 +88,7 @@ test("con todo jugado sale la realidad: tabla, llave real con su sorteo y el cam
     try { llaveChampions(c.tabla, s, real); sorteo = s; } catch { /* sigue buscando */ }
   }
   assert.ok(sorteo);
-  const s = simularFutbol({ formato: "champions", equipos: c.tabla, jugados: P(c.partidos), pendientes: [], elo: {}, parametros: FUERZA_CHAMPIONS, llave: { sorteo, partidos: llave(piernas) }, vueltas: 50 });
+  const s = simularFutbol({ formato: "champions", equipos: c.tabla, jugados: P(c.partidos), pendientes: [], elo: {}, parametros: FUERZA_CHAMPIONS, llave: { partidos: llave(piernas) }, vueltas: 50 });
   c.tabla.forEach((id: string, i: number) => assert.equal(s.equipos[id]!.lugares[i], 1));
   const [l, v, gl, gv] = c.final[0] as Pierna;
   assert.equal(s.equipos[gl > gv ? l : v]!.campeon, 1);

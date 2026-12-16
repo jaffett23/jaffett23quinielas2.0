@@ -60,6 +60,32 @@ export type LlaveChampions = {
 };
 
 /**
+ * El cuadro por lugares, sin ganadores: los ocho cruces del playoff
+ * ([cabeza, de abajo], en lugares 9–24) y los ocho de octavos en orden de
+ * llave ([lugar 1–8, cruce del playoff de donde sale su rival, 0–7]).
+ */
+export function cuadroChampions(sorteo: SorteoChampions): { playoff: [number, number][]; octavos: [number, number][] } {
+  // Playoff: bloque b = cabezas 9+2b/10+2b contra 24−2b/23−2b; el cruce 2b+k.
+  const playoff: [number, number][] = [];
+  for (let b = 0; b < 4; b++) {
+    const aba = sorteo.playoff[b] ? [23 - 2 * b, 24 - 2 * b] : [24 - 2 * b, 23 - 2 * b];
+    playoff.push([9 + 2 * b, aba[0]!], [10 + 2 * b, aba[1]!]);
+  }
+  // Octavos: la pareja de cabezas p (1/2, 3/4, 5/6, 7/8) recibe a los del bloque 3−p.
+  const cruceDe = new Map<number, number>();
+  for (let p = 0; p < 4; p++) {
+    const b = 3 - p, [x, y] = sorteo.octavos[p] ? [2 * b + 1, 2 * b] : [2 * b, 2 * b + 1];
+    cruceDe.set(2 * p + 1, x); cruceDe.set(2 * p + 2, y);
+  }
+  // Mitades: de cada pareja, uno arriba y otro abajo. Orden dentro de la mitad: (1/2), (7/8), (3/4), (5/6).
+  const arriba = (p: number) => (p === 0 ? 1 : sorteo.mitades[p - 1] ? 2 * p + 2 : 2 * p + 1);
+  const otro = (p: number, n: number) => (n === 2 * p + 1 ? 2 * p + 2 : 2 * p + 1);
+  const ordenPareja = [0, 3, 1, 2];
+  const cabezas = [...ordenPareja.map((p) => arriba(p)), ...ordenPareja.map((p) => otro(p, arriba(p)))];
+  return { playoff, octavos: cabezas.map((n) => [n, cruceDe.get(n)!]) };
+}
+
+/**
  * La llave completa desde la tabla final de la fase de liga (`orden`, 36 ids,
  * del 1 al 36). Las series salen en orden de llave: octavos[0] y octavos[1]
  * forman cuartos[0], y así hasta la final. Las semis[0] y los cuartos[0–1]
@@ -73,30 +99,10 @@ export function llaveChampions(orden: string[], sorteo: SorteoChampions, gana: G
   const pasan: Record<RondaFutbol, string[]> = { playoff: [], octavos: [], cuartos: [], semis: [], final: [] };
   const jugar = (x: Serie, r: RondaFutbol) => { const g = gana(x, r); pasan[r].push(g); return g; };
 
-  // Playoff: bloque b = cabezas 9+2b/10+2b contra 24−2b/23−2b.
-  const playoff: Serie[] = [];
-  const ganadoresBloque: string[][] = [];
-  for (let b = 0; b < 4; b++) {
-    const cab = [9 + 2 * b, 10 + 2 * b];
-    const aba = sorteo.playoff[b] ? [23 - 2 * b, 24 - 2 * b] : [24 - 2 * b, 23 - 2 * b];
-    const g: string[] = [];
-    for (let k = 0; k < 2; k++) { const x = serie(s(cab[k]!), s(aba[k]!)); playoff.push(x); g.push(jugar(x, "playoff")); }
-    ganadoresBloque.push(g);
-  }
-
-  // Octavos: la pareja de cabezas p (1/2, 3/4, 5/6, 7/8) recibe al bloque 3−p.
-  const rivalDe = new Map<number, string>(); // lugar del cabeza → ganador del playoff
-  for (let p = 0; p < 4; p++) {
-    const g = ganadoresBloque[3 - p]!;
-    const [a, b] = sorteo.octavos[p] ? [g[1]!, g[0]!] : [g[0]!, g[1]!];
-    rivalDe.set(2 * p + 1, a); rivalDe.set(2 * p + 2, b);
-  }
-  // Mitades: de cada pareja, uno arriba y otro abajo. Orden dentro de la mitad: (1/2), (7/8), (3/4), (5/6).
-  const arriba = (p: number) => (p === 0 ? 1 : sorteo.mitades[p - 1] ? 2 * p + 2 : 2 * p + 1);
-  const otro = (p: number, n: number) => (n === 2 * p + 1 ? 2 * p + 2 : 2 * p + 1);
-  const ordenPareja = [0, 3, 1, 2];
-  const cabezas = [...ordenPareja.map((p) => arriba(p)), ...ordenPareja.map((p) => otro(p, arriba(p)))];
-  const octavos = cabezas.map((n) => serie(s(n), rivalDe.get(n)!));
+  const cuadro = cuadroChampions(sorteo);
+  const playoff = cuadro.playoff.map(([a, b]) => serie(s(a), s(b)));
+  const ganadorPlayoff = playoff.map((x) => jugar(x, "playoff"));
+  const octavos = cuadro.octavos.map(([n, k]) => serie(s(n), ganadorPlayoff[k]!));
 
   const siguiente = (series: Serie[], r: RondaFutbol) => {
     const g = series.map((x) => jugar(x, r));
@@ -109,6 +115,58 @@ export function llaveChampions(orden: string[], sorteo: SorteoChampions, gana: G
   const [final] = siguiente(semis, "semis");
   const campeon = jugar(final!, "final");
   return { playoff, octavos, cuartos, semis, final: final!, pasan, campeon };
+}
+
+/** Los 2,048 sorteos posibles (4 decisiones del playoff, 4 de octavos y 3 de mitades). */
+export function todosLosSorteos(): SorteoChampions[] {
+  const out: SorteoChampions[] = [];
+  for (let m = 0; m < 2048; m++) {
+    const b = (i: number) => !!((m >> i) & 1);
+    out.push({ playoff: [b(0), b(1), b(2), b(3)], octavos: [b(4), b(5), b(6), b(7)], mitades: [b(8), b(9), b(10)] });
+  }
+  return out;
+}
+
+/**
+ * Los sorteos que no contradicen los cruces ya publicados (partidos de la
+ * llave jugados o por jugar), **en orden de fecha**. La ronda de cada cruce
+ * sale de cuántas series lleva cada equipo (los del 1 al 8 empiezan en
+ * octavos). Un cruce cabe si esos dos pueden encontrarse en esa ronda de ese
+ * cuadro. Sin cruces salen los 2,048; con todo el sorteo de la UEFA publicado,
+ * uno. Si quedan varios, la simulación elige entre ellos al azar.
+ */
+export function sorteosCompatibles(orden: string[], cruces: [string, string][]): SorteoChampions[] {
+  const todos = todosLosSorteos();
+  if (cruces.length === 0) return todos;
+  const lugar = new Map(orden.map((id, i) => [id, i + 1]));
+  const llevadas = new Map<string, number>();
+  const vistos = new Set<string>();
+  const pedidos: { a: number; b: number; ronda: number }[] = [];
+  for (const [x, y] of cruces) {
+    const k = x < y ? `${x}|${y}` : `${y}|${x}`;
+    if (vistos.has(k)) continue;
+    vistos.add(k);
+    const a = lugar.get(x), b = lugar.get(y);
+    if (a === undefined || b === undefined) return [];
+    const r = (id: string, n: number) => (llevadas.get(id) ?? 0) + (n <= 8 ? 1 : 0);
+    pedidos.push({ a, b, ronda: Math.max(r(x, a), r(y, b)) });
+    llevadas.set(x, (llevadas.get(x) ?? 0) + 1); llevadas.set(y, (llevadas.get(y) ?? 0) + 1);
+  }
+  return todos.filter((so) => {
+    const c = cuadroChampions(so);
+    // Por ronda (0 playoff … 4 final), los dos lados de cada serie: quiénes pueden llegar.
+    const rondas: [Set<number>, Set<number>][][] = [c.playoff.map(([a, b]) => [new Set([a]), new Set([b])])];
+    const oct: [Set<number>, Set<number>][] = c.octavos.map(([n, k]) => [new Set([n]), new Set(c.playoff[k]!)]);
+    rondas.push(oct);
+    let nivel = oct.map(([x, y]) => new Set([...x, ...y]));
+    while (nivel.length > 1) {
+      const series: [Set<number>, Set<number>][] = [], sig: Set<number>[] = [];
+      for (let i = 0; i < nivel.length; i += 2) { series.push([nivel[i]!, nivel[i + 1]!]); sig.push(new Set([...nivel[i]!, ...nivel[i + 1]!])); }
+      rondas.push(series);
+      nivel = sig;
+    }
+    return pedidos.every(({ a, b, ronda }) => (rondas[ronda] ?? []).some(([x, y]) => (x.has(a) && y.has(b)) || (x.has(b) && y.has(a))));
+  });
 }
 
 // ─── Liga MX ─────────────────────────────────────────────────────────────────

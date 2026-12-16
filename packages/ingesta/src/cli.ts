@@ -33,6 +33,10 @@ if (opcion("--fantasy-historia")) {
   for (const err of r.ligaDatos.errores) console.log(`  ERROR liga ${err}`);
   if (r.simulacion.corrida) console.log(`simulador NFL: ${r.simulacion.pendientes} pendientes, ${r.simulacion.ms} ms`);
   if (r.simulacion.error) console.log(`  ERROR simulador NFL: ${r.simulacion.error}`);
+  for (const [liga, x] of Object.entries(r.simulacionFutbol)) {
+    if (x.corrida) console.log(`simulador ${liga}: ${x.pendientes} pendientes, ${x.ms} ms`);
+    if (x.error) console.log(`  ERROR simulador ${liga}: ${x.error}`);
+  }
   for (const c of r.consumo) console.log(`${c.api.padEnd(10)} ${c.usadas} de ${c.limite} hoy (${Math.round((c.usadas / c.limite) * 100)}%) · plan ${c.plan}`);
   for (const err of r.detalles.errores) console.log(`  ERROR detalle ${err}`);
   if (r.ligas.some((l) => l.error) || r.detalles.errores.length) process.exitCode = 1;
