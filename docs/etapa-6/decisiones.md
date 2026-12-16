@@ -1761,3 +1761,7 @@ solo lectura el 14 dic a las 23:45 UTC.
   la app», y su plazo de 90 días, en español y en inglés.
 - No probado: la página real con sesión de admin y segundo factor (necesita la 076 aplicada) ni la
   visita desde un teléfono.
+- **076 aplicada** por Braulio el 16 de diciembre de 2026; ensayo en producción 13/13. Verificado:
+  `visitas` con RLS y sin permisos directos, anon no ejecuta ninguna de las dos funciones. OTA
+  `preview` 2.1.0 `3da07901` con la visita (el paquete lleva la dirección de la base y la
+  llamada). La app web de /app ya la lleva desde el despliegue del sitio.
