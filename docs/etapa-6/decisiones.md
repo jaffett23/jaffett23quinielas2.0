@@ -1618,7 +1618,27 @@ corrida se saltó por la huella.
   pantalla del Tablero con tres variantes de lo nuevo. Paso 2: artefacto 68
   (`68-simuladores-futbol.html`, https://claude.ai/artifact/8XeeFuwQPjTwynfht2jj8T): fila A Mitades con centro
   (rec.) / B Tres carriles / C Con marcador; Champions A Parejas con ⇄ (rec.) / B Llave partida / C El camino de
-  tu equipo; Liguilla A Llave que se reordena (rec.) / B Escalera / C Serie con global. Espera elección.
+  tu equipo; Liguilla A Llave que se reordena (rec.) / B Escalera / C Serie con global.
+- **ELEGIDO 16 dic 2026, 10:40 CDMX: fila A · Mitades con centro, Champions A · Parejas con ⇄, Liguilla A ·
+  Llave que se reordena.** Sigue el paso 3: las reglas puras con sus pruebas.
+- **Paso 3 escrito (16 dic 2026), espera validación.** Cuatro módulos en `packages/reglas/src/`, con 34
+  pruebas nuevas (340 de 340 pasan) contra los datos reales de API-Sports guardados en
+  `datos-prueba/futbol-2023-2026.json` (seis torneos de la Liga MX y dos fases de liga de la Champions):
+  - `tabla-futbol.ts`: desempates oficiales. **Las 8 tablas reales salen idénticas**, lugar por lugar.
+    Lo que no se puede calcular (coeficiente, juego limpio) queda «por confirmar» (D7).
+  - `fuerza-futbol.ts`: Fuerza 23 de futbol, Elo con goles de Poisson (el empate sale solo). Ajustada
+    con partidos pronosticados antes de jugarse: Liga MX 882 partidos, pérdida logarítmica 1.015 contra
+    1.064 sin modelo; Champions 252, 0.932 contra 1.013. Liga MX K 24, local 70, conserva 80 % entre
+    torneos; Champions K 50, local 50.
+  - `eliminatorias-futbol.ts`: la llave de la Champions (Anexo B, con los tres sorteos: playoff,
+    octavos y mitades) y la Liguilla con re-siembra. **De los 2,048 sorteos posibles, exactamente uno
+    explica la llave real** de 2024-25 y de 2025-26, y sale el campeón real; las Liguillas del Clausura
+    y el Apertura 2026 salen serie por serie. Hallazgo: en cuartos y semis de la Champions el orden de
+    los partidos lo da el sorteo, no la tabla (solo en playoff y octavos cierra en casa el mejor).
+  - `simulacion-futbol.ts`: 10,000 vueltas (~0.6 s la Champions, ~0.3 s la Liga MX): lugar 1–N, top 8,
+    top 24, cada ronda, campeón y «qué necesita» por partido y resultado (solo los equipos a los que
+    ese partido les mueve 2 puntos o más). Respeta el sorteo y los partidos de la llave ya jugados.
+    `lambdasDesdeProbabilidades` convierte las tres probabilidades del proveedor en goles esperados (D6).
 
 ## 11. Páginas web de Último en pie y Fantasy por liga
 

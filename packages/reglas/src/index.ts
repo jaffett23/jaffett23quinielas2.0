@@ -26,3 +26,7 @@ export * from "./postemporada-nfl.ts";
 export * from "./fuerza.ts";
 export * from "./simulacion-nfl.ts";
 export * from "./simulador-nfl.ts";
+export * from "./tabla-futbol.ts";
+export * from "./fuerza-futbol.ts";
+export * from "./eliminatorias-futbol.ts";
+export * from "./simulacion-futbol.ts";
