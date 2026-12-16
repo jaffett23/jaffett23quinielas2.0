@@ -1765,3 +1765,7 @@ solo lectura el 14 dic a las 23:45 UTC.
   `visitas` con RLS y sin permisos directos, anon no ejecuta ninguna de las dos funciones. OTA
   `preview` 2.1.0 `3da07901` con la visita (el paquete lleva la dirección de la base y la
   llamada). La app web de /app ya la lleva desde el despliegue del sitio.
+- **OTA a producción** el 16 de diciembre de 2026 (OK de Braulio, 12:44 CDMX): 2.1.0 `baa019b0` y
+  2.0.0 `ea2185f2` (con `VERSION_APP=2.0.0` en la línea de la orden). Los dos paquetes llevan la
+  dirección de la base y la llamada a `registrar_visita`. Desde ese día «Activas» cuenta también a
+  quien solo abre la app.
