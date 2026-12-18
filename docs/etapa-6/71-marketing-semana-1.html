@@ -80,9 +80,9 @@ button.ok{background:var(--verde)}
 
 <section class="band hero">
  <div class="in">
-  <h1>Semana 1: llenar la prueba de Android con gente que juega y presentar a Pronos en Navidad</h1>
-  <p class="lead">Del lunes 21 al domingo 27 de diciembre, más dos tareas urgentes de este fin de semana. Google rechazó la solicitud porque los verificadores jugaban poco; la NFL de Navidad es el pretexto perfecto para que jueguen ya, y para que el lunes 28 la nueva solicitud lleve actividad y comentarios reales.</p>
-  <div class="tags"><span class="tag m">Va con el plan del paso 1</span><span class="tag">Horas en hora de la Ciudad de México</span><span class="tag l">Partidos tomados de la base</span></div>
+  <h1>Semana 1: que los 16 verificadores de Android jueguen la NFL de Navidad, y presentar a Pronos</h1>
+  <p class="lead">Del lunes 21 al domingo 27 de diciembre, más lo urgente de este fin de semana. La prueba cerrada ya tiene la 2.1.0 (21) desde el 9 de diciembre y 16 instalados, pero Google la rechazó por poca actividad. La NFL de Navidad es el pretexto para que jueguen y opinen, y para que el lunes 28 la solicitud lleve uso y comentarios reales.</p>
+  <div class="tags"><span class="tag m">Versión 2 · con tus respuestas del 18 dic</span><span class="tag">Horas en hora de la Ciudad de México</span><span class="tag l">Partidos tomados de la base</span></div>
   <div class="prog"><span class="num" id="pct">0 %</span><div class="track"><div class="fill" id="fill"></div></div><button class="reset" id="reset" type="button">Desmarcar todo</button></div>
   <div class="scroll"><div class="days" id="days"></div></div>
  </div>
@@ -101,9 +101,9 @@ button.ok{background:var(--verde)}
 <section class="band alt" id="textos">
  <div class="in">
   <h2>Textos listos para copiar</h2>
-  <p>Escritos con las reglas de la v1: nada de palabras de apuestas, en TikTok tampoco «quiniela» ni «pronóstico», y el marcador de Pronos nunca antes del partido (variante A del plan; si eliges otra, los ajusto).</p>
+  <p>Con las reglas de la v1 y lo que decidiste: antes del partido Pronos reta y a lo mucho dice a quién le va; su marcador sale al silbatazo o en el remate. Los prompts llevan el ADN de cabina y la voz de la ficha de Claudini23, y piden adjuntar sus referencias.</p>
   <div class="grid2" id="copies"></div>
-  <p class="note"><b>Antes de mandar los mensajes de la prueba:</b> confirma que los dos enlaces son los tuyos. El de la prueba sigue el formato estándar de Google Play para el paquete com.jaffett23.app y el grupo es el que se nombró en la solicitud del 7 de diciembre; no los pude abrir desde aquí.</p>
+  <p class="note"><b>El nombre «PRONOS» lo pone CapCut, no Gemini:</b> los modelos deforman las letras (regla de la ficha). La pantalla-cara lleva o cara o número, nunca los dos.</p>
  </div>
 </section>
 
@@ -114,12 +114,12 @@ button.ok{background:var(--verde)}
    <div><ul>
     <li><b>Lunes 28 · solicitud de producción en Play</b> con los textos puestos al día: cuántos verificadores entraron, qué comentaron y qué cambió por ellos. Yo la redacto el domingo 27 con las cifras de la base.</li>
     <li><b>Lunes 28 · Día de los Inocentes:</b> el video de humor «Pronos puso un empate…», con su prompt.</li>
-    <li><b>La lista de 20 organizadores</b> de quinielas de tu red, para escribirles en la semana 2.</li>
+    <li><b>Los 8 a 10 grupos de aficionados</b> donde publicar en la semana 2, con sus reglas leídas, y los 5 microcreadores a quienes escribir.</li>
    </ul></div>
    <div><ul>
     <li><b>«Clausura 2027» anunciado en el panel</b> (Partidos › Anunciar una temporada), para que se puedan crear grupos de Último en pie del Clausura.</li>
     <li><b>Banco de clips de Pronos:</b> 5 escenas reutilizables generadas en la semana tranquila, antes de que la cuota de Gemini haga falta en enero.</li>
-    <li><b>Página /organiza y enlace de invitación:</b> su artefacto de tres variantes, si los apruebas en el plan.</li>
+    <li><b>Invitar con Chispas y /organiza:</b> su paso 1 y su artefacto de tres variantes.</li>
    </ul></div>
   </div>
  </div>
@@ -131,66 +131,70 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const who={b:"Tú",c:"Claude",p:"Producto"};
 
 const D=[
- {id:"fin",n:"Ya",d:"sáb 19 – dom 20",ctx:"Lo urgente: cada día sin verificadores activos es un día que Google no cuenta.",ev:[["s","NFL dom 12:00–19:20"]],t:[
-  ["b","Mandar el mensaje de la prueba de Android a 30 contactos con Android","Texto «Prueba cerrada». Meta: 20 dentro al lunes.","20 min"],
-  ["b","Revisar en Play Console qué compilación tiene la prueba cerrada","Si sigue la 20, subir la 2.1.0 (21) que ya tienes: Google no ve las OTA, solo compilaciones nuevas.","20 min"],
-  ["b","Contestar las preguntas que mueven el plan","Presupuesto, tu red por WhatsApp y Pronos antes del partido.","10 min"],
-  ["b","Pasarme la ficha de Claudini y el banco de clips de la v1","marca/claudini/FICHA.md y marca/videos/, o permiso para leer ese repositorio.","5 min"]
+ {id:"fin",n:"Ya",d:"sáb 19 – dom 20",ctx:"Lo urgente: Google cuenta actividad, no instalaciones. Hay 16 instalados con la 21 y 11 activos al mes.",ev:[["s","NFL dom 12:00–19:20"]],t:[
+  ["b","Escribir uno a uno a los 16 verificadores que ya tienen la app","Texto «Verificadores». Que jueguen la NFL del domingo y la de Navidad.","25 min"],
+  ["b","Crear el formulario de comentarios","Las 5 preguntas del texto «Formulario». Google Forms basta.","15 min"],
+  ["b","Ver si «Último en pie» y «Fantasy» funcionan en tu Android de prueba","Lo que falle se vuelve el «cambio a partir de los comentarios» de la solicitud.","20 min"]
  ]},
  {id:"lun",n:"Lun 21",d:"21 dic",ctx:"Monday Night 19:15 · LaLiga y Premier cierran su jornada a las 14:00.",ev:[["s","NFL 19:15"]],t:[
-  ["c","Corte cero: la línea base de la campaña","Cuentas, activos, grupos y visitas por plataforma, desde la base.","—"],
-  ["b","Renombrar Instagram, Facebook y TikTok a Pronos y cambiar la bio","Texto «Bio». Enlace: jaffett23.com.","25 min"],
-  ["b","Crear el formulario de comentarios de los verificadores","Las 5 preguntas del texto «Formulario». Google Forms basta.","15 min"],
-  ["p","Origen de la visita (?r=): propuesta corta para validar","Sin pantalla nueva: sitio, app y una columna en la base.","—"]
+  ["c","Corte cero: la línea base de la campaña","Cuentas, activos, grupos, visitas por plataforma y la prueba de Play.","—"],
+  ["b","Cambiar nombre y foto de @jaffett23.quinielas a Pronos, y la bio","Texto «Bio». La foto: 1-frente.jpg con el aro magenta.","25 min"],
+  ["b","Publicar y fijar «Buscamos aficionados con Android»","Facebook, Instagram y TikTok. Texto «Se buscan verificadores».","15 min"],
+  ["p","Origen de la visita (?r=) y banner de la prueba para Android: su paso 1","Te lo dejo para validar; el banner lleva artefacto de 3 variantes.","—"]
  ]},
  {id:"mar",n:"Mar 22",d:"22 dic",ctx:"Sin partidos: día de producción.",ev:[],t:[
-  ["b","Generar las 2 escenas del video «Claudini ahora es Pronos»","Prompts 1 y 2. Una escena por conversación, con la captura de la cabina primero.","60 min"],
-  ["b","Seguimiento uno a uno con quien no entró a la prueba","Texto «Seguimiento».","15 min"],
-  ["c","Guion, tarjeta y textos del video de Navidad","Con los tres juegos del 25 desde la base.","—"]
+  ["b","Generar las 2 escenas de «Claudini ahora es Pronos»","Prompts 1 y 2: conversación nueva para cada una, con 1-frente.jpg adjunta primero.","60 min"],
+  ["b","Seguimiento a quien no ha abierto la app","Texto «Seguimiento».","15 min"],
+  ["c","Guion, tarjetas y textos del video de Navidad","Con a quién le va Pronos en los tres juegos, en cuanto los llene (48 horas antes).","—"]
  ]},
  {id:"mie",n:"Mié 23",d:"23 dic",ctx:"Sin partidos. Se publica el relanzamiento.",ev:[],t:[
-  ["b","Montar y publicar «Claudini ahora es Pronos» a las 20:00","Las tres redes; en TikTok, el texto sin palabras filtradas. Etiqueta de IA en las tres.","60 min"],
+  ["b","Montar y publicar «Claudini ahora es Pronos» a las 20:00","Facebook primero (la que reparte a desconocidos), luego Instagram y TikTok con su texto. Etiqueta de IA en las tres.","60 min"],
   ["b","Historia con sticker de enlace justo después","Texto «Historia · relanzamiento».","5 min"],
   ["b","Generar la escena del video de Navidad","Prompt 3.","30 min"],
-  ["b","Programar en Meta Business Suite las historias del 24 y el 25","Para no trabajar en Navidad (verifica que tu cuenta permita programar historias).","20 min"]
+  ["b","Programar en Meta Business Suite las historias del 24 y el 25","Para no trabajar en Navidad (comprueba que tu cuenta deje programar historias).","20 min"]
  ]},
  {id:"jue",n:"Jue 24",d:"Nochebuena",ctx:"Texans en Filadelfia a las 19:15: el último partido antes de la cena.",ev:[["s","NFL 19:15"]],fest:1,t:[
-  ["b","11:00 · Publicar el video de Navidad","«Tres partidos en Navidad. Pronos ya llenó los tres. ¿Le ganas?» sin revelar marcadores.","40 min"],
-  ["b","Mensaje de Navidad a los verificadores","Texto «Navidad · verificadores». Uno solo, sin insistir.","10 min"],
+  ["b","11:00 · Publicar el video de Navidad","Concepto A: «Pronos ya llenó los tres. ¿Le ganas?», con a quién le va en cada uno y sin marcadores.","40 min"],
+  ["b","Mensaje de Navidad a los verificadores","Texto «Navidad · verificadores». Uno solo.","10 min"],
   ["b","18:00 · Historia «Cierra a las 19:15»","Programada.","—"]
  ]},
  {id:"vie",n:"Vie 25",d:"Navidad",ctx:"Packers en Chicago 12:00 · Bills en Denver 15:30 · Rams en Seattle 19:15.",ev:[["s","NFL 12:00 · 15:30 · 19:15"]],fest:1,t:[
   ["b","11:00 · Historia «Primer cierre a las 12:00»","Programada.","—"],
-  ["b","12:00 · Historia «Lo que puso Pronos»","Al silbatazo, con la captura de la app: ahí ya se puede ver su marcador.","5 min"],
-  ["b","Jugar los tres partidos y contestar a quien escriba","Es Navidad: lo demás puede esperar.","—"]
+  ["b","12:00 · Historia «Lo que puso Pronos»","Al silbatazo, con la captura de la app: ahí ya se ve su marcador.","5 min"],
+  ["b","Jugar los tres partidos","Es Navidad: lo demás puede esperar.","—"]
  ]},
  {id:"sab",n:"Sáb 26",d:"Boxing Day",ctx:"Premier J17 desde las 6:30 (7 partidos) · NFL 15:30 y 19:00.",ev:[["f","Premier desde 6:30"],["s","NFL 15:30 · 19:00"]],fest:1,t:[
-  ["c","Remate de Navidad: «Pronos vs ustedes»","Con los puntos reales de los tres juegos del 25.","—"],
-  ["b","Publicar el remate de Navidad","Tarjeta y texto que te dejo listos.","20 min"],
-  ["c","Resumen de lo que dijeron los verificadores","Para la solicitud del lunes 28.","—"]
+  ["c","Remate de Navidad: «Pronos vs ustedes»","Con sus marcadores y los puntos reales de los tres juegos del 25.","—"],
+  ["b","Publicar el remate","Tarjeta y texto que te dejo listos.","20 min"],
+  ["c","Resumen de lo que dijeron los verificadores y propuesta: ¿compilación 22 o no?","Google solo ve compilaciones; la 21 es del 9 de diciembre.","—"]
  ]},
  {id:"dom",n:"Dom 27",d:"27 dic",ctx:"NFL semana 16: 9 partidos desde las 12:00 · Premier 8:00–13:00.",ev:[["s","NFL 12:00–19:20"]],t:[
   ["b","11:00 · Historia «Cierra a las 12:00»","Texto «Historia · domingo».","5 min"],
-  ["b","Recordatorio a los verificadores que no han jugado","Uno a uno, solo a quien no ha abierto la app en la semana.","15 min"],
-  ["c","Solicitud de producción de Play, puesta al día","Lista para enviarla el lunes 28.","—"],
-  ["c","Guiones y prompts de la semana 2","Inocentes, propósitos de 2027 y el dato.","—"]
+  ["b","Recordatorio a los verificadores que no han jugado","Solo a quien no ha abierto la app en la semana.","15 min"],
+  ["c","Solicitud de producción de Play, puesta al día","Con las cifras de Play Console que me mandes el domingo.","—"],
+  ["c","Guiones y prompts de la semana 2","Inocentes, propósitos de 2027, el banco de Pronos y el simulador de la semana 17.","—"]
  ]}
 ];
 
+const ADN="Pronos (formerly Claudini23): a friendly retro-futuristic robot sports commentator. Rounded-rectangle head in matte deep navy (#0b1020) with a thin magenta-pink (#ef3093) rim around the face screen. The face is a dark glass screen showing two round pink dot eyes and a short horizontal pink line as a mouth. A thin antenna on top ending in a small glowing pink ball. Chunky broadcast headphones with pink ear rims on both sides of the head and a small boom microphone. Compact navy body with one pink accent stripe across the chest, jointed slim arms, articulated hands. Premium clean 3D render.";
+const VOZ="Voice: confident, slightly gruff male sports-announcer voice with a raspy, gravelly edge and a Mexican Spanish accent, a little lower pitch, punchy delivery, slightly synthetic, still friendly, clear diction.";
+const FIN="Vertical 9:16. Keep the robot exactly as in the attached reference images. No subtitles, no on-screen text, no logos or brand marks anywhere, no team uniforms, no real players, no real people.";
+
 const C=[
- ["Prueba cerrada","WhatsApp · contactos con Android",`¡Hola! Te pido un favor de cuates 🙏
+ ["Verificadores","WhatsApp · a los 16 que ya la tienen",`¡Hola! Gracias otra vez por instalar Jaffett23 en tu Android 🙌
 
-Estoy por lanzar Jaffett23 en Google Play: es una app gratis para predecir marcadores de la NFL, la Liga MX y el futbol europeo y competir contra tus amigos y contra Pronos, una IA. Sin apuestas y sin costo.
+Google todavía no nos deja salir a la tienda: dice que la prueba necesita más uso. Me ayudas muchísimo si esta semana la abres unos días y llenas los partidos de la NFL del domingo y los tres de Navidad (12:00, 15:30 y 19:15).
 
-Google me pide que la prueben antes de publicarla. Son 2 pasos:
-1. Entra al grupo: https://groups.google.com/g/probadores-jaffett23
-2. Acepta la prueba e instálala: https://play.google.com/apps/testing/com.jaffett23.app
-
-Lo que más me ayuda: que la abras unos días y llenes los partidos de Navidad de la NFL. Si algo no te gusta, dímelo tal cual.
+Y si algo no te gusta o no entiendes, dímelo tal cual en este formulario de un minuto: (pega aquí el enlace del formulario)
 
 ¡Gracias!`],
- ["Seguimiento","WhatsApp · a quien no ha entrado",`¿Pudiste entrar a la prueba de Jaffett23? A varios el enlace de Google les confunde: primero es el grupo y luego el enlace de la prueba, con la misma cuenta de Gmail que usas en Play. Si te atoraste, mándame captura y lo vemos.`],
- ["Navidad · verificadores","WhatsApp · un solo mensaje",`¡Feliz Navidad! 🎄 Mañana hay tres partidos de NFL (12:00, 15:30 y 19:15). Pronos ya llenó los suyos y su marcador se ve cuando empiece cada juego. ¿Le ganas? Cada partido cierra a la hora de inicio.`],
+ ["Se buscan verificadores","Publicación fijada · Facebook, Instagram y TikTok",`¿Tienes Android y te late la NFL o la Liga MX? 📱🏈⚽
+
+Buscamos aficionados que prueben Jaffett23 antes de que llegue a Google Play: predices el marcador, compites con tus amigos y contra Pronos, nuestra IA. Gratis y sin apuestas.
+
+Escríbenos por mensaje y te mandamos el enlace de la prueba.`],
+ ["Seguimiento","WhatsApp · a quien no ha abierto la app",`¿Cómo vas con Jaffett23? Si no te abre o algo se ve raro, mándame captura y lo arreglo. Este domingo hay 9 partidos de NFL: con que llenes unos ya me ayudas.`],
+ ["Navidad · verificadores","WhatsApp · un solo mensaje",`¡Feliz Navidad! 🎄 Mañana hay tres partidos de NFL (12:00, 15:30 y 19:15). Pronos ya llenó los suyos: su marcador se ve cuando empieza cada juego. ¿Le ganas?`],
  ["Bio","Instagram, Facebook y TikTok",`Pronos · la IA que predice marcadores
 Gánale en la NFL, la Liga MX y Europa. Gratis, sin apuestas.
 👇 Juega en jaffett23.com`],
@@ -199,12 +203,11 @@ Gánale en la NFL, la Liga MX y Europa. Gratis, sin apuestas.
 3. ¿Qué te costó trabajo o no entendiste?
 4. ¿Qué le falta para que la uses cada jornada?
 5. ¿Qué teléfono tienes? (marca y modelo)`],
- ["Video · Claudini ahora es Pronos","Guion de 12 segundos",`0.0 s  Primer cuadro: la pantalla-cara cambia de «CLAUDINI23» a «PRONOS» (sin presentación).
-0.8 s  Voz: «Nuevo nombre. Misma mala costumbre: ganarles.»
-4.0 s  Corte a la app: la tabla del duelo «Tú vs Pronos».
-7.0 s  Voz: «Llené mis partidos de Navidad. Los ves cuando empiecen.»
-10.0 s Cierre retador (banco 1): «¿Le atinas más que yo?»
-Texto en pantalla final: jaffett23.com`],
+ ["Video · Claudini ahora es Pronos","Guion de unos 11 segundos",`0.0 s  Primer cuadro, de cerca: la pantalla-cara con «CLAUDINI23» tachado y «PRONOS» encima (texto de CapCut sobre la escena A).
+0.6 s  Escena A · voz: «Nuevo nombre. Misma mala costumbre: ganarles.»
+3.5 s  Grabación de la app: «Tú vs Pronos», el duelo.
+6.0 s  Escena B · voz: «Ya llené Navidad. Mis marcadores los ves cuando empiece cada juego.»
+9.5 s  Texto final (CapCut): jaffett23.com`],
  ["Pie · Instagram y Facebook","Video de relanzamiento",`Claudini23 se cambió el nombre. Ahora es Pronos, y sigue igual de presumido 🤖
 
 Predice el marcador de la NFL, la Liga MX y el futbol europeo, compite con tus amigos y gánale a una IA. Gratis, sin apuestas y sin premios.
@@ -219,9 +222,9 @@ Ya llené Navidad.
  ["Historia · domingo","Con sticker de enlace",`Cierra a las 12:00 ⏰
 9 partidos de NFL hoy.
 Pronos ya llenó los suyos.`],
- ["Prompt 1 · Gemini","Escena A del relanzamiento",`Vertical 9:16. The same robot host from the attached image sits in its broadcast booth. Exactly two arms and exactly two hands; its left hand rests flat on the desk the whole time. Its screen-face shows the word "CLAUDINI23", glitches for half a second and switches to the word "PRONOS" in bold magenta letters. The robot looks at the camera, pleased, and says in Mexican Spanish: "Nuevo nombre. Misma mala costumbre: ganarles." Warm studio light, shallow depth of field, no logos, no team crests, no real people. Vertical 9:16.`],
- ["Prompt 2 · Gemini","Escena B del relanzamiento",`Vertical 9:16. The same robot host from the attached image, in its broadcast booth decorated with a few subtle Christmas lights. Exactly two arms and exactly two hands; its right hand rests flat on the desk the whole time. Its screen-face shows a closed padlock icon. It leans toward the camera and says in Mexican Spanish, with a playful tone: "Ya llené mis partidos de Navidad. Los ves cuando empiecen." No numbers near the eyes, no logos, no team crests, no real people. Vertical 9:16.`],
- ["Prompt 3 · Gemini","Escena del video de Navidad",`Vertical 9:16. The same robot host from the attached image, wearing a small Santa hat, in its broadcast booth. Exactly two arms and exactly two hands; one hand rests flat on the desk. Its screen-face shows the number "3". It says in Mexican Spanish: "Tres partidos en Navidad. Ya llené los tres. ¿Me ganas?" Then it crosses its arms, confident. No logos, no team crests, no jerseys with real designs, no real people. Vertical 9:16.`]
+ ["Prompt 1 · Escena A","Adjunta 1-frente.jpg y la captura de la cabina · conversación nueva",`Vertical 9:16 portrait video, taller than wide. From the very first frame the robot is already speaking, with no pause before the first word. ${ADN} It sits inside a glass-walled TV broadcast booth high up in a stadium at night, the lit pitch softly blurred behind it, a simple dark desk in front with no monitors showing text. Close-up on its face screen at the start, then a slow pull-back to chest height. Its left hand rests flat on the desk for the whole video and never leaves it; on the last word it raises its right hand in a small confident wave. It has exactly two arms and exactly two hands. It says, pronouncing every word once and clearly: "Nuevo nombre. Misma mala costumbre: ganarles." Its face screen shows two narrowed horizontal-line eyes and a confident half-smile, with no numbers and no letters on the screen. Its mouth line moves in exact sync with the speech and closes completely in every pause. ${FIN} ${VOZ}`],
+ ["Prompt 2 · Escena B","Adjunta 1-frente.jpg y la captura de la cabina · conversación nueva",`Vertical 9:16 portrait video, taller than wide. From the very first frame the robot is already speaking. ${ADN} Same glass-walled broadcast booth at night, with a few small warm Christmas lights along the window frame. Its right hand rests flat on the desk for the whole video; with its left hand it taps the side of its head as if keeping a secret. It has exactly two arms and exactly two hands. It leans toward the camera and says, playful and confident, pronouncing every word once: "Ya llené Navidad. Mis marcadores los ves cuando empiece cada juego." Its face screen shows two round pink dot eyes and a short sly smile, with no numbers and no letters on the screen. Its mouth line moves in exact sync with the speech. Slight low angle, slow push-in. ${FIN} ${VOZ}`],
+ ["Prompt 3 · Escena de Navidad","Adjunta 1-frente.jpg y 4-retador.jpg · conversación nueva",`Vertical 9:16 portrait video, taller than wide. From the very first frame the robot is already speaking. ${ADN} It wears a small red Santa hat that sits between its antenna and its headphones without covering them. Same glass-walled broadcast booth at night with warm Christmas lights. Its left hand rests flat on the desk the whole video; on the last sentence it points one finger of its right hand straight at the camera. It has exactly two arms and exactly two hands. It says: "Tres partidos en Navidad. Ya llené los tres. ¿Me ganas?" At the start its face screen shows ONLY a single large pink digital number 3 filling the screen, no eyes and no mouth; after the first sentence the number fades and the face shows two narrowed horizontal-line eyes and a confident half-smile. ${FIN} ${VOZ}`]
 ];
 
 document.getElementById('navlinks').innerHTML=D.map(d=>`<a href="#d-${d.id}">${esc(d.n)}</a>`).join('')+'<a href="#textos">Textos</a><a href="#siguiente">Semana 2</a>';
@@ -229,7 +232,7 @@ document.getElementById('days').innerHTML=D.map(d=>`<a class="day ${d.fest?'fest
 document.getElementById('list').innerHTML=D.map(d=>`<article class="dia ${d.fest?'fest':''}" id="d-${d.id}"><header><h3>${esc(d.n)} · ${esc(d.d)}</h3><span class="ctx">${esc(d.ctx)}</span></header>${d.t.map((t,i)=>`<div class="task"><input type="checkbox" id="t-${d.id}-${i}" aria-labelledby="l-${d.id}-${i}"><label for="t-${d.id}-${i}" id="l-${d.id}-${i}"><span class="who ${t[0]}">${who[t[0]]}</span><span class="t">${esc(t[1])}</span>${t[3]!=='—'?`<span class="hr">${esc(t[3])}</span>`:''}<span class="m">${esc(t[2])}</span></label></div>`).join('')}</article>`).join('');
 document.getElementById('copies').innerHTML=C.map((c,i)=>`<div class="copy"><header><div><h3>${esc(c[0])}</h3><span>${esc(c[1])}</span></div><button type="button" data-i="${i}">Copiar</button></header><pre id="p-${i}">${esc(c[2])}</pre></div>`).join('');
 
-const KEY='j23-semana1-v1';
+const KEY='j23-semana1-v2';
 let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const boxes=[...document.querySelectorAll('.task input')];
 const paint=()=>{let done=0;boxes.forEach(b=>{b.checked=!!st[b.id];b.closest('.task').classList.toggle('done',b.checked);if(b.checked)done++});

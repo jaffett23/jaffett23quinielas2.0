@@ -1856,3 +1856,25 @@ de marketing de la v1 (26 oct – 7 nov 2026, rama `claude/happy-newton-j7pv3i` 
   variantes si es pantalla): origen de la visita (`?r=`), enlace de invitación (la tabla
   `referidos` existe sin usar), `/organiza`, tarjeta «Mi jornada» y kit de fiesta del Super Bowl.
 - **Espera la validación de Braulio** (variantes y supuestos) antes del paso 2.
+
+### Respuestas de Braulio (18 de diciembre de 2026, 16:20 CDMX) · versión 2 del plan
+
+- **Concepto:** A da el tono y el remate semanal («Pronos vs ustedes»); los tres conceptos rotan
+  (A S1–S2, C S3, B S4, C S5, B S6) y el corte del lunes 25 de enero elige al ganador.
+- **Inversión:** 2,000 MXN en total hasta el 15 de febrero, **solo cuando Android esté en
+  producción** (1,000 Liga MX y 1,000 Super Bowl). Si no hay producción el 7 de febrero, se decide
+  si van solo a iPhone o se guardan.
+- **Pronos antes del partido:** combinación de A y B. Antes, reta y a lo mucho dice a quién le va;
+  su marcador sale al silbatazo o en el remate de los partidos ya jugados. La regla de la app no
+  cambia.
+- **Red directa:** cero. La captación sale de siete canales públicos (Página de Facebook, grupos de
+  aficionados, simuladores, páginas por liga, los que ya juegan, microcreadores por intercambio y la
+  pauta). La prueba cerrada ya tiene la 2.1.0 (21) desde el 9 de diciembre con 16 instalados y 11
+  activos al mes (capturas de Play Console del 18 dic): la semana 1 busca actividad y comentarios.
+- **Invitar con Chispas: sí.** Se construye con su paso (monto, candados, reglas y privacidad).
+- **A cuadro: no.** Pronos usa la ficha de Claudini23 de la v1 (`marca/claudini/FICHA.md`, leída
+  con permiso de Braulio): mismo ADN, misma voz, otro nombre puesto en CapCut. No hay banco de
+  clips: se genera en S2.
+- **Metas fijas por semana** con semáforo, corte cada lunes a las 10:00 y recalibración el 11 y 25
+  de enero y el 8 de febrero (sección «Metas» del 70). 31 → 250 cuentas y 4 → 80 activos.
+- Pendiente de Braulio: el sí a la tarea programada del corte de los lunes.
