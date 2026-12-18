@@ -49,6 +49,8 @@ const RUTA = /^[MmLlHhVvCcSsQqTtAaZz0-9eE.,\s+-]*$/;
 const PUNTOS = /^[0-9eE.,\s+-]*$/;
 const TRANSFORMA = /^(\s*(matrix|translate|scale|rotate|skewX|skewY)\s*\(\s*[-0-9eE.,\s]*\)\s*,?)*\s*$/;
 const ID = /^[A-Za-z][A-Za-z0-9_-]{0,40}$/;
+/** La capa de guía de la plantilla: se dibuja para orientarse y nunca entra en la pieza. */
+const REFERENCIA_PLANTILLA = /\sid\s*=\s*["']?referencia["'\s/>]|\sid\s*=\s*["']?referencia$/;
 const REFERENCIA = /^url\(\s*#([A-Za-z][A-Za-z0-9_-]{0,60})\s*\)$/;
 
 type Regla = "numero" | "color" | "pintura" | "ruta" | "puntos" | "transforma" | "palabra" | "id";
@@ -145,7 +147,8 @@ export function sanearSvg(texto: string, prefijo = "pz-"): Saneado {
       if (cierra) saltando--; else if (!solo) saltando++;
       continue;
     }
-    if (!PERMITIDOS.has(nombre)) { if (!cierra && !solo) saltando = 1; continue; }
+    // Lo que no está en la lista, y la capa «referencia» de la plantilla (el Blobatar de guía), se tira.
+    if (!PERMITIDOS.has(nombre) || (!cierra && REFERENCIA_PLANTILLA.test(resto ?? ""))) { if (!cierra && !solo) saltando = 1; continue; }
     if (cierra) {
       if (pila.includes(nombre)) while (pila.length) { const n = pila.pop()!; salida += `</${n}>`; if (n === nombre) break; }
       continue;

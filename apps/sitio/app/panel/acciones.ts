@@ -7,13 +7,14 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { baseDelEntorno, correr, traerFeed } from "@jaffett23/ingesta";
+import { claveDesde, resanear, sanearSvg, SVG_SUBIDA_MAXIMA } from "@jaffett23/reglas";
 import { deCampo } from "../../lib/panel-textos";
 import { ErrorPanel, llamar } from "../../lib/supabase-servidor";
 
 const texto = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 /** Vuelve a la página de donde vino, con el resultado en la URL: funciona sin JavaScript. */
 async function hacer(f: FormData, fn: string, args: Record<string, unknown>, hecho: string) {
-  const volver = texto(f, "volver") || "/panel";
+  const volver = texto(f, "volver") || "/panel/tablero";
   const une = volver.includes("?") ? "&" : "?";
   let destino: string;
   try { await llamar(fn, args); destino = `${volver}${une}hecho=${encodeURIComponent(hecho)}`; }
@@ -114,4 +115,84 @@ export async function guardarFuente(f: FormData) {
   const id = texto(f, "fuente");
   return hacer(f, "admin_fuente_guardar", { p_fuente: id ? Number(id) : null, p_liga: liga, p_nombre: nombre, p_url: url, p_motivo: texto(f, "motivo") },
     `Fuente guardada: se leyeron ${notas} notas en esa dirección.`);
+}
+
+// ── El taller de la tienda (078, artefacto 69 · 5 A, D6–D7) ─────────────────
+/** Los colores del formulario: «color_#RRGGBB» = «#RRGGBB». Solo los que cambiaron. */
+function coloresDelFormulario(f: FormData): Record<string, string> | null {
+  const mapa: Record<string, string> = {};
+  for (const [k, v] of f.entries()) {
+    if (!k.startsWith("color_#")) continue;
+    const de = k.slice(6).toUpperCase(), a = String(v).toUpperCase();
+    if (/^#[0-9A-F]{6}$/.test(de) && /^#[0-9A-F]{6}$/.test(a) && de !== a) mapa[de] = a;
+  }
+  return Object.keys(mapa).length ? mapa : null;
+}
+const CAPAS = ["del", "det", "fon"] as const, ANCLAS = ["cabeza", "mano_der", "mano_izq", "fijo"] as const;
+type Dibujo = { svg: string; capa: (typeof CAPAS)[number]; ancla: (typeof ANCLAS)[number] };
+
+/**
+ * El SVG subido es contenido de fuera: se lee aquí, en el servidor, con su tope de tamaño,
+ * y se sanea con la lista cerrada de reglas/piezas-extra.ts antes de mandarlo a la base
+ * (que lo vuelve a revisar con su candado). Devuelve el dibujo, o el código del error.
+ */
+async function dibujoDelFormulario(f: FormData, clave: string): Promise<Dibujo | { error: string } | null> {
+  const archivo = f.get("archivo");
+  const capa = CAPAS.find((c) => c === texto(f, "capa")) ?? "del", ancla = ANCLAS.find((a) => a === texto(f, "ancla")) ?? "fijo";
+  if (!(archivo instanceof File) || archivo.size === 0) return null;
+  if (archivo.size > SVG_SUBIDA_MAXIMA) return { error: "svg_muy_grande" };
+  const r = sanearSvg(await archivo.text(), `pz-${clave}-`);
+  return r.ok ? { svg: r.svg, capa, ancla } : { error: `svg_${r.error}` };
+}
+
+export async function crearPieza(f: FormData) {
+  const modo = texto(f, "modo") === "archivo" ? "archivo" : "recolor";
+  const volver = `/panel/tienda?nueva=${modo}`;
+  const nombre = texto(f, "nombre_es"), clave = claveDesde(nombre);
+  let destino: string;
+  try {
+    let dibujo: Dibujo | null = null, colores: Record<string, string> | null = null;
+    if (modo === "archivo") {
+      const d = await dibujoDelFormulario(f, clave);
+      if (!d) throw new ErrorPanel("falta_archivo");
+      if ("error" in d) throw new ErrorPanel(d.error);
+      dibujo = d;
+    } else {
+      colores = coloresDelFormulario(f);
+      if (!colores) throw new ErrorPanel("sin_colores");
+    }
+    const id = await llamar<number>("admin_pieza_crear", {
+      p_clave: clave, p_ranura: texto(f, "ranura"), p_rareza: texto(f, "rareza"), p_precio: Number(texto(f, "precio")),
+      p_nombre_es: nombre, p_nombre_en: texto(f, "nombre_en"), p_base: modo === "recolor" ? texto(f, "base") : null,
+      p_colores: colores, p_dibujo: dibujo, p_motivo: texto(f, "motivo"),
+    });
+    destino = `/panel/tienda?pieza=${id}&hecho=${encodeURIComponent("Pieza creada, apagada. Revísala y enciéndela cuando esté lista.")}`;
+  } catch (e) { destino = `${volver}&error=${encodeURIComponent(e instanceof ErrorPanel ? e.codigo : "fallo")}`; }
+  revalidatePath("/panel", "layout");
+  redirect(destino);
+}
+
+/** Nombre, rareza y orden de cualquier pieza; colores o dibujo de una del panel mientras nadie la tenga. */
+export async function editarPieza(f: FormData) {
+  const clave = texto(f, "clave"), volver = texto(f, "volver") || "/panel/tienda";
+  const une = volver.includes("?") ? "&" : "?";
+  const opcional = (k: string) => (texto(f, k) === texto(f, `${k}_antes`) || texto(f, k) === "" ? null : texto(f, k));
+  let dibujo: Dibujo | null = null;
+  if (texto(f, "propia") === "si") {
+    const d = await dibujoDelFormulario(f, clave);
+    if (d && "error" in d) redirect(`${volver}${une}error=${encodeURIComponent(d.error)}`);
+    if (d) dibujo = d as Dibujo;
+    else if (texto(f, "capa") !== texto(f, "capa_antes") || texto(f, "ancla") !== texto(f, "ancla_antes")) {
+      const capa = CAPAS.find((c) => c === texto(f, "capa")), ancla = ANCLAS.find((a) => a === texto(f, "ancla"));
+      // El dibujo de antes viaja en el formulario: se vuelve a sanear, no se le cree.
+      const svg = resanear(texto(f, "svg_antes"), `pz-${clave}-`);
+      if (capa && ancla && svg) dibujo = { svg, capa, ancla };
+    }
+  }
+  const orden = opcional("orden");
+  return hacer(f, "admin_pieza_editar", {
+    p_articulo: Number(texto(f, "articulo")), p_motivo: texto(f, "motivo"),
+    p_nombre_es: opcional("nombre_es"), p_nombre_en: opcional("nombre_en"), p_rareza: opcional("rareza"),
+    p_orden: orden === null ? null : Number(orden), p_colores: texto(f, "recolor") === "si" ? coloresDelFormulario(f) : null, p_dibujo: dibujo,
+  }, "Pieza guardada.");
 }

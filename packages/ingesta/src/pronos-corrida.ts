@@ -17,7 +17,27 @@ import { pedir } from "./apisports.ts";
 import { rpc, type Base } from "./base.ts";
 import { mercadoDe, type Casa } from "./mercado.ts";
 import type { BajaNfl } from "@jaffett23/reglas";
-import { escribirRazones, escribirResumen, MODELO_VOZ, type HechosJornada, type ParaRazon } from "./pronos-voz.ts";
+import { escribirRazones, escribirResumen, MODELO_VOZ, type Contador, type HechosJornada, type ParaRazon } from "./pronos-voz.ts";
+
+/**
+ * El contador de la voz contra la base (078): `pronos_presupuesto` y `pronos_anotar_consumo`.
+ * Si la base no los tiene (078 sin aplicar) o falla, deja escribir: callar a Pronos solo
+ * lo decide el tope.
+ */
+export function contadorDe(base: Base, avisar: (e: string) => void = () => {}): Contador {
+  return {
+    puede: async () => { try { return (await rpc<{ puede: boolean }>(base, "pronos_presupuesto")).puede !== false; } catch { return true; } },
+    anotar: async (uso, u, detalle) => {
+      try {
+        await rpc(base, "pronos_anotar_consumo", { p_uso: uso, p_modelo: MODELO_VOZ, p_entrada: u.input_tokens, p_salida: u.output_tokens,
+          p_cache_lectura: u.cache_read_input_tokens ?? 0, p_cache_escritura: u.cache_creation_input_tokens ?? 0, p_detalle: detalle });
+      } catch (e) {
+        const m = e instanceof Error ? e.message : String(e);
+        if (!/: 404 /.test(m)) avisar(`consumo: ${m.slice(0, 120)}`);  // 404: la 078 aún no está en la base
+      }
+    },
+  };
+}
 
 type Pendiente = {
   partido_id: number; externo: string; liga: string; deporte: string; marcador_max: number; inicia_en: string; local: string; visitante: string;
@@ -60,6 +80,7 @@ export const MODELO_MARCADOR = "estadistico-v1";
 export async function correrPronos(base: Base, ahora = Date.now()): Promise<ResultadoPronos> {
   const r: ResultadoPronos = { pendientes: 0, lineas: 0, llenados: 0, sinLinea: 0, razonesEscritas: 0, uep: resultadoUepVacio(), retos: null, logros: {}, resumenes: 0, errores: [] };
   const intento = async (que: string, f: () => Promise<void>) => { try { await f(); } catch (e) { r.errores.push(`${que}: ${e instanceof Error ? e.message : String(e)}`); } };
+  const contador = contadorDe(base, (e) => r.errores.push(e));
 
   await intento("llenar", async () => {
     const pendientes = await rpc<Pendiente[]>(base, "pronos_pendientes");
@@ -95,7 +116,7 @@ export async function correrPronos(base: Base, ahora = Date.now()): Promise<Resu
       });
     }
     if (!decididos.length) return;
-    const voz = await escribirRazones(decididos.map((d) => d.para));
+    const voz = await escribirRazones(decididos.map((d) => d.para), contador);
     r.razonesEscritas = voz.escritas;
     if (voz.error) r.errores.push(`razones: ${voz.error}`);
     r.llenados = await rpc<number>(base, "guardar_pronosticos", { p: decididos.map((d) => ({
@@ -114,7 +135,7 @@ export async function correrPronos(base: Base, ahora = Date.now()): Promise<Resu
     const jornadas = await rpc<HechosJornada[]>(base, "resumenes_pendientes");
     const listos = [];
     for (const j of jornadas.slice(0, 6)) {
-      const x = await escribirResumen(j);
+      const x = await escribirResumen(j, contador);
       if (x.error) r.errores.push(`resumen ${j.jornada_id}: ${x.error}`);
       listos.push({ ...x.resumen, idioma: "es", datos: { ...j.hechos, partidos: undefined, modelo: x.escrito ? MODELO_VOZ : "plantilla" } });
     }

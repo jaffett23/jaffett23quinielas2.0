@@ -1,46 +1,99 @@
-/** Cuentas: buscar por usuario o correo, ver lo básico y suspender o reactivar. Nunca marcadores ni contraseñas. */
+/**
+ * Cuentas (artefacto 69 · 2 B «Tarjetas», elegido el 18 dic 2026): se recorren, no solo se
+ * buscan. Cada persona es una tarjeta con su Blobatar; los filtros son los mismos cortes del
+ * tablero y cuentan igual (`admin_lista_cuentas`, 078). La ficha y sus acciones no cambian:
+ * suspender o reactivar. Nunca marcadores ni contraseñas.
+ */
 import Link from "next/link";
-import { cuando, elDia, hasta } from "../../../../lib/panel-textos";
+import { CUENTAS as C, FILTRO_CUENTAS, ORDEN_CUENTAS, cuando, elDia, hasta } from "../../../../lib/panel-textos";
+import { blobDe, extrasDe, paginas, urlCuentas } from "../../../../lib/panel-piezas";
 import { llamar } from "../../../../lib/supabase-servidor";
 import { Accion } from "../../Accion";
 import { reactivar, suspender } from "../../acciones";
-import type { Cuenta, FilaCuenta } from "../../tipos";
+import type { Cuenta, ListaCuentas, PiezaBase } from "../../tipos";
 import { Resultado } from "../Resultado";
 
-type Busqueda = { q?: string; cuenta?: string; hecho?: string; error?: string };
+type Busqueda = { q?: string; filtro?: string; orden?: string; pagina?: string; cuenta?: string; hecho?: string; error?: string };
 
 export default async function Cuentas({ searchParams }: { searchParams: Promise<Busqueda> }) {
   const q = await searchParams;
-  const buscar = (q.q ?? "").trim();
-  const filas = buscar.length >= 2 ? await llamar<FilaCuenta[]>("admin_cuentas", { p_buscar: buscar }) : [];
-  const c = q.cuenta ? await llamar<Cuenta | null>("admin_cuenta", { p_usuario: q.cuenta }) : null;
-  const base = `/panel/cuentas${buscar ? `?q=${encodeURIComponent(buscar)}` : ""}`;
-  const une = buscar ? "&" : "?";
-  const volver = c ? `${base}${une}cuenta=${c.id}` : base;
+  const buscar = (q.q ?? "").trim().slice(0, 60);
+  const filtro = FILTRO_CUENTAS.some(([k]) => k === q.filtro) ? q.filtro! : "todas";
+  const orden = ORDEN_CUENTAS.some(([k]) => k === q.orden) ? q.orden! : "ultima";
+  const pagina = Math.max(1, Math.min(500, Number(q.pagina) || 1));
+  const [lista, piezas, c] = await Promise.all([
+    llamar<ListaCuentas>("admin_lista_cuentas", { p_filtro: filtro, p_orden: orden, p_pagina: pagina, p_buscar: buscar || null }),
+    llamar<PiezaBase[]>("piezas_extra").catch(() => []),
+    q.cuenta ? llamar<Cuenta | null>("admin_cuenta", { p_usuario: q.cuenta }) : Promise.resolve(null),
+  ]);
+  const extras = extrasDe(piezas);
+  const aqui = { filtro, orden, pagina, q: buscar };
+  const volver = urlCuentas({ ...aqui, cuenta: c?.id });
+  const fila = c ? lista.filas.find((f) => f.id === c.id) : undefined;
+  const total = paginas(lista.total, lista.por_pagina);
   return (
     <>
-      <h1>Cuentas</h1>
-      <p className="sub">Busca por usuario o por correo.</p>
+      <h1>{C.titulo}</h1>
+      <p className="sub">{C.personas(lista.total)}</p>
       <Resultado hecho={q.hecho} error={q.error} />
-      <form className="busca" role="search"><input type="search" name="q" defaultValue={buscar} placeholder="Usuario o correo" aria-label="Buscar cuenta" minLength={2} /><button className="boton" type="submit">Buscar</button></form>
+      <form className="busca" role="search" action="/panel/cuentas">
+        {filtro !== "todas" ? <input type="hidden" name="filtro" value={filtro} /> : null}
+        {orden !== "ultima" ? <input type="hidden" name="orden" value={orden} /> : null}
+        <input type="search" name="q" defaultValue={buscar} placeholder={C.buscar} aria-label={C.buscar} maxLength={60} />
+        <button className="boton" type="submit">{C.buscarBoton}</button>
+      </form>
+      <div className="filtros-cuentas">
+        <nav className="filtros" aria-label="Filtros">
+          {FILTRO_CUENTAS.map(([k, v]) => (
+            <Link key={k} href={urlCuentas({ filtro: k, orden, q: buscar })} aria-current={filtro === k ? "page" : undefined}>{v} <b>{lista.conteos[k] ?? 0}</b></Link>
+          ))}
+        </nav>
+        <form className="orden" action="/panel/cuentas">
+          {filtro !== "todas" ? <input type="hidden" name="filtro" value={filtro} /> : null}
+          {buscar ? <input type="hidden" name="q" value={buscar} /> : null}
+          <label><span className="sr-only">{C.ordenar}</span>
+            <select name="orden" defaultValue={orden} aria-label={C.ordenar}>{ORDEN_CUENTAS.map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+          </label>
+          <button className="boton claro" type="submit">{C.ordenar}</button>
+        </form>
+      </div>
       <div className={c ? "dos" : undefined}>
-        <div className="caja">
-          {buscar.length < 2 ? <p className="vacio">Escribe al menos dos letras.</p> : filas.length === 0 ? <p className="vacio">Ninguna cuenta coincide.</p> : (
-            <table className="lista">
-              <thead><tr><th scope="col">Usuario</th><th scope="col">Correo</th><th scope="col" className="ocultable">País</th><th scope="col" className="ocultable">Alta</th></tr></thead>
-              <tbody>{filas.map((f) => (
-                <tr key={f.id} className={c?.id === f.id ? "elegida" : undefined}>
-                  <td><Link className="fila" href={`${base}${une}cuenta=${f.id}`}>{f.usuario}</Link>{f.es_ia ? <> <span className="chip reclamo">IA</span></> : null}{f.suspendida_hasta ? <><br /><span className="chip rojo">Suspendida</span></> : null}{f.borrado ? <><br /><span className="chip alerta">Pidió borrarse</span></> : null}</td>
-                  <td style={{ overflowWrap: "anywhere" }}>{f.correo ?? "—"}</td><td className="ocultable">{f.pais}</td><td className="ocultable tenue">{elDia(f.alta)}</td>
-                </tr>))}
-              </tbody>
-            </table>
+        <div>
+          {lista.filas.length === 0 ? <div className="caja"><p className="vacio">{C.nadie}</p></div> : (
+            <ul className="rejilla">
+              {lista.filas.map((f) => (
+                <li key={f.id}>
+                  <Link className={`tarj${c?.id === f.id ? " elegida" : ""}`} href={urlCuentas({ ...aqui, cuenta: f.id })} aria-current={c?.id === f.id ? "true" : undefined}>
+                    <span className="blob" dangerouslySetInnerHTML={{ __html: blobDe(f, extras) }} />
+                    <b>{f.usuario}</b>
+                    <span className="tenue">{f.pais} · {C.ultima(f.ultima)}</span>
+                    <span className="tenue">{C.predicciones(f.predicciones_30)}</span>
+                    {f.es_ia || f.interna || f.suspendida || f.borrado || !f.avisos ? (
+                      <span className="marcas">
+                        {f.es_ia ? <span className="chip reclamo">{C.ia}</span> : null}
+                        {f.interna ? <span className="chip">{C.interna}</span> : null}
+                        {f.suspendida ? <span className="chip rojo">{C.suspendida}</span> : null}
+                        {f.borrado ? <span className="chip alerta">{C.borrandose}</span> : null}
+                        {!f.avisos && !f.es_ia ? <span className="chip">{C.sinAvisos}</span> : null}
+                      </span>
+                    ) : null}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           )}
+          {total > 1 ? (
+            <nav className="paginas" aria-label={C.pagina(pagina, total)}>
+              {pagina > 1 ? <Link href={urlCuentas({ ...aqui, pagina: pagina - 1 })}>{C.anterior}</Link> : <span />}
+              <span className="tenue">{C.pagina(pagina, total)}</span>
+              {pagina < total ? <Link href={urlCuentas({ ...aqui, pagina: pagina + 1 })}>{C.siguiente}</Link> : <span />}
+            </nav>
+          ) : null}
         </div>
         {c ? (
           <aside className="detalle" aria-label="Detalle de la cuenta">
             <div className="caja relleno" style={{ display: "grid", gap: 10 }}>
-              <h2>{c.usuario}</h2>
+              <div className="cab-ficha">{fila ? <span className="blob" dangerouslySetInnerHTML={{ __html: blobDe(fila, extras, false) }} /> : null}<h2>{c.usuario}</h2></div>
               {c.suspendida_hasta ? <p className="choca" role="note" style={{ margin: 0 }}>Suspendida {hasta(c.suspendida_hasta)}. {c.suspension_motivo}</p> : null}
               <dl>
                 <dt>Correo</dt><dd>{c.correo ?? "—"}</dd>

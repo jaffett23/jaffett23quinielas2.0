@@ -16,6 +16,7 @@ import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { BlobatarGrande } from "@/ui/BlobatarGrande";
 import { Boton } from "@/ui/Boton";
+import { nombrePieza } from "@/ui/piezas";
 import { Coin } from "@/ui/Coin";
 import { Vidrio } from "@/ui/Vidrio";
 import { type Yo, useEquipar } from "@/yo/datos";
@@ -57,7 +58,7 @@ function rotulo(a: AsientoCoin): { que: string; donde: string | null } {
     return { que: `${t.coin.motivo.compra_tienda} ${producto.replace(/\D/g, "")}`, donde: t.coin.tiendas[tienda] ?? null };
   }
   if (a.motivo === "corazon") return { que: `${t.coin.motivo.corazon} · ${t.coin.ligas[a.detalle ?? ""] ?? a.detalle ?? ""}`, donde: null };
-  if (a.motivo === "articulo") return { que: t.yo.articulo[a.detalle as keyof typeof t.yo.articulo] ?? a.detalle ?? t.coin.motivo.articulo, donde: null };
+  if (a.motivo === "articulo") return { que: (a.detalle ? nombrePieza(a.detalle) : t.coin.motivo.articulo), donde: null };
   return { que: t.coin.motivo[a.motivo] ?? a.motivo, donde: null };
 }
 
@@ -120,7 +121,7 @@ export function Vitrina({ y, m }: { y: Yo; m: Monedero }) {
               <View style={e.piezaDentro} testID={`coin-articulo-${a.clave}`}>
                 <BlobatarGrande usuario={y.usuario} semilla={y.semilla} puestos={vistaCon(y.equipados, a)} tamano={84} quieto />
                 <Text style={e.rareza}>{a.puesto ? t.yo.puesto : a.tengo ? t.yo.loTienes : t.coin.nombre}</Text>
-                <Text style={e.nombre} numberOfLines={1}>{t.yo.articulo[a.clave as keyof typeof t.yo.articulo] ?? a.clave}</Text>
+                <Text style={e.nombre} numberOfLines={1}>{nombrePieza(a.clave)}</Text>
                 <View style={e.ancho}>
                   {a.tengo ? (
                     <Boton papel={a.puesto ? "claro" : "oscuro"} texto={a.puesto ? t.yo.quitarse : t.yo.ponerse} ocupado={ocupado}
