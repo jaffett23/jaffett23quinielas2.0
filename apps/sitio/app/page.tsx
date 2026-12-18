@@ -16,6 +16,7 @@ import "./portada.css";
 export const metadata: Metadata = {
   title: T.meta.titulo,
   description: T.meta.descripcion,
+  alternates: { canonical: "/" },
   openGraph: { title: T.meta.titulo, description: T.meta.descripcion, type: "website", locale: "es_MX" },
 };
 

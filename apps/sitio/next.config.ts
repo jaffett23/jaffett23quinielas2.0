@@ -1,10 +1,11 @@
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
-  // Dos direcciones de la v1 que ya circulan: la Champions corta, y la Ligue 1, que la v2 no trae.
+  // Dos direcciones de la v1 que ya circulan: la Champions corta, y la Ligue 1, que la v2 no trae
+  // (permanente desde el 18 dic 2026: Search Console la seguía tratando como página propia).
   redirects: async () => [
     { source: "/champions", destination: "/quiniela-champions-league", permanent: true },
-    { source: "/quiniela-ligue-1", destination: "/", permanent: false },
+    { source: "/quiniela-ligue-1", destination: "/", permanent: true },
     // Las pantallas de la v1: la 1.0.2 de las tiendas es un envoltorio web que carga estas rutas de
     // jaffett23.com. Al relevo irían a 404; van a la portada (no a /app, que en un teléfono manda a la
     // tienda). Temporales: se quitan cuando la 2.0.0 sea la que está instalada (docs/etapa-5/38).
