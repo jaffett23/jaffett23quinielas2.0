@@ -1855,7 +1855,25 @@ que al 100 % calla la voz (plantilla) hasta el día 1.
 Hallazgo: hoy no se guarda ningún token de Pronos (`pronos-voz.ts` descarta `usage`). En los 30 días al
 18 dic hubo ~98 llamadas de razones (167 razones) más resúmenes; estimación sin medir: 1 a 5 USD al mes.
 
-**Estado:** espera la elección de Braulio. Nada construido.
+### Lo elegido (18 dic 2026, 16:46 CDMX)
+
+| Pieza | Elegida |
+|---|---|
+| Campana | **B · El globo** |
+| Cuentas | **B · Las tarjetas**, con su Blobatar |
+| Tarjetas del tablero | **A · El cajón**, sin quitar las gráficas que ya tienen las tarjetas |
+| Correo de las 8:00 | **B · El tablero chico** |
+| Taller de la tienda | **A · Ficha con vista previa**, y que se pueda **subir un archivo** con el dibujo de la pieza |
+| Consumo de Pronos | **A · En Salud** |
+
+- D1 Las dos cosas en una campana. D2 Abrir en el Tablero. D3 Así. D4 Este mapa.
+- D5 **Solo a Braulio**, a `braulio.rl@jaffett23.com` (no a todas las cuentas con rol). La dirección vive en
+  `config`, no en el código.
+- D6 Recolor **y** cargar un archivo externo, los dos desde el principio.
+- D7 Así. D8 En una sola OTA con lo demás. D9 La tabla propia, en la siguiente migración libre (078).
+- D10 **20 dólares al mes**, y la voz se calla al llegar.
+
+**Estado:** en construcción.
 
 ## 14. Marketing de lanzamiento (T3)
 
@@ -1899,3 +1917,16 @@ de marketing de la v1 (26 oct – 7 nov 2026, rama `claude/happy-newton-j7pv3i` 
 - **Metas fijas por semana** con semáforo, corte cada lunes a las 10:00 y recalibración el 11 y 25
   de enero y el 8 de febrero (sección «Metas» del 70). 31 → 250 cuentas y 4 → 80 activos.
 - Pendiente de Braulio: el sí a la tarea programada del corte de los lunes.
+
+### Respuestas de Braulio (18 de diciembre de 2026, 16:35 CDMX)
+
+- **Corte semanal: sí.** Tarea programada «Corte semanal de marketing», cada lunes a las 9:33
+  CDMX desde el 21 de diciembre; deja `semana-NN.md` en `/mnt/project-files/marketing/cortes/` y
+  pide las capturas. Se propone borrarla después del 22 de febrero.
+- **Grupos de aficionados:** Braulio se une con su cuenta personal.
+- **Invitar con Chispas: 20 por invitado, tope de 200 al mes** (diez invitados pagados).
+- **WhatsApp Business** (ya existe, sin uso) entra como canal con estrategia propia, en tres capas:
+  Canal (sin datos personales, desde S1), cuenta con bienvenida y etiquetas, y difusión solo a
+  quien escribió. Las dos últimas esperan a que el aviso de privacidad nombre a WhatsApp (Meta).
+- **Pronos no sale en todos los videos:** la semana tipo lleva dos con él (remate del lunes y
+  concepto del viernes) y dos sin él (informativo del martes y tendencia del jueves).
