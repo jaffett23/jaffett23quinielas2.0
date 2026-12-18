@@ -1686,6 +1686,11 @@ corrida se saltó por la huella.
   Bowl, con las zonas que tapa Instagram. D1 historia primero; D2 imagen y «Compartir imagen» de la web por OTA
   ya (en la app, abrir la imagen en la hoja de Safari) y `expo-sharing` en la próxima compilación; D3 enlace
   escrito en la imagen; D4 Champions y Liga MX con el mismo diseño; D5 sin escudos, sin mercado, sin usuario.
+- **18 dic 2026, 16:48 CDMX, Braulio:** «La A y la B no se entienden fácilmente. La C me gusta más», y pidió otra con
+  el bracket tradicional (mandó la llave de la app como ejemplo). Agregada **D · La llave tradicional**: AFC por la
+  izquierda, NFC por la derecha, siete columnas (Comodín, Divisional, Final, Super Bowl…), casco en círculo blanco y
+  abreviatura, el 1 con «Descansa», ganador pintado con su color, campeón bajo el Super Bowl; en claro (como la
+  app) y oscuro (como la C). Espera elección.
 
 ## 11. Páginas web de Último en pie y Fantasy por liga
 
