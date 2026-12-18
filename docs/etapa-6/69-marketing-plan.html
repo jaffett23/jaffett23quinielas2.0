@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan de lanzamiento Jaffett23</title>
+<meta name="claude:search" content="Plan de marketing por fases semanales para lanzar una app gratuita de quinielas deportivas, del 21 de diciembre al 21 de febrero. Incluye una línea de tiempo con los partidos y las fechas festivas, tres variantes de concepto de campaña, tres niveles de inversión, el embudo con metas, las acciones de cada semana y los cambios de producto que pide el plan. Estilo de la marca: blanco, magenta y lima.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0C0B12;--ink2:#5F5C6B;--ink3:#8E8B99;--mag:#EF3093;--magT:#C81F78;--lima:#D8FF5E;--limaT:#24330A;--azul:#1F86EA;--hielo:#5CB0FF;--rojo:#E5484D;--verde:#18A058;--ambar:#F5A524;--linea:rgba(12,11,18,.10);--velo:rgba(12,11,18,.05)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.04;margin:0}
+h1{font-size:clamp(34px,5.4vw,52px)}
+h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:10px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:.4em 0;max-width:70ch}
+a{color:var(--magT)}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:radial-gradient(1200px 520px at 85% -10%,rgba(239,48,147,.20),transparent 60%),radial-gradient(900px 480px at -10% 110%,rgba(92,176,255,.22),transparent 60%),#fff}
+.lead{font-size:18px;color:var(--ink2);max-width:62ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.tag{border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;background:var(--velo)}
+.tag.l{background:var(--lima);color:var(--limaT)}
+.tag.m{background:var(--mag);color:#fff}
+.nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linea)}
+.nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);white-space:nowrap}
+.scroll{overflow-x:auto}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px;background:var(--velo)}
+.nav a:hover{background:var(--lima);color:var(--limaT)}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:22px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.66));border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 40px -18px rgba(12,11,18,.28),0 0 0 1px var(--linea) inset;border-radius:24px;padding:18px 20px}
+.card .num{font-size:40px}
+.card small{display:block;color:var(--ink2);font-size:14px}
+/* línea de tiempo */
+.tl{margin-top:26px;border-radius:24px;padding:18px 0 8px;background:#0C0B12;color:#fff;position:relative}
+.tl .scroll{padding:0 18px 14px}
+.weeks{display:grid;grid-template-columns:repeat(9,minmax(112px,1fr));gap:8px;min-width:1060px}
+.wk{border-radius:18px;padding:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10)}
+.wk b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:22px;letter-spacing:-.02em}
+.wk span.d{font-size:13px;color:rgba(255,255,255,.64)}
+.wk.peak{background:linear-gradient(160deg,rgba(239,48,147,.55),rgba(239,48,147,.18));border-color:rgba(239,48,147,.7)}
+.wk.mx{background:linear-gradient(160deg,rgba(216,255,94,.28),rgba(216,255,94,.06));border-color:rgba(216,255,94,.6)}
+.ev{margin-top:8px;display:grid;gap:5px}
+.ev i{font-style:normal;font-size:13px;line-height:1.3;padding:5px 8px;border-radius:10px;background:rgba(255,255,255,.08)}
+.ev i.f{background:var(--lima);color:var(--limaT);font-weight:600}
+.ev i.s{background:var(--mag);color:#fff;font-weight:600}
+.ev i.a{background:var(--hielo);color:#062440;font-weight:600}
+.phase{display:grid;grid-template-columns:repeat(9,minmax(112px,1fr));gap:8px;min-width:1060px;margin-bottom:8px}
+.phase div{border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;background:rgba(255,255,255,.12);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legend{display:flex;flex-wrap:wrap;gap:12px;padding:4px 18px 10px;font-size:13px;color:rgba(255,255,255,.7)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* secciones */
+.alt{background:#FAF7FB}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:18px}
+.var{position:relative}
+.var .k{font-family:"Bricolage Grotesque",sans-serif;font-size:56px;line-height:1;color:var(--mag)}
+.var.rec{box-shadow:0 0 0 2px var(--mag) inset,0 18px 40px -18px rgba(239,48,147,.45)}
+.badge{position:absolute;top:16px;right:16px;background:var(--lima);color:var(--limaT);border-radius:999px;font-size:13px;font-weight:700;padding:4px 10px}
+.var ul,.wkc ul,.plain{margin:8px 0 0;padding-left:20px}
+.var li,.wkc li,.plain li{margin:4px 0}
+.pro{color:var(--verde);font-weight:600}.con{color:#B42318;font-weight:600}
+.sup{border-left:4px solid var(--ambar);background:#FFF8EA;border-radius:0 16px 16px 0;padding:12px 16px;margin-top:14px}
+.sup b{color:#8a5600}
+.funnel{display:grid;gap:8px;margin-top:18px}
+.fr{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,110px);gap:12px;align-items:center}
+.bar{height:34px;border-radius:12px;background:linear-gradient(90deg,var(--mag),#ff7fbf);display:flex;align-items:center;padding-left:12px;color:#fff;font-weight:700;font-size:14px;white-space:nowrap}
+.fr .lbl{font-weight:600}
+.fr .goal{font-family:"Bricolage Grotesque",sans-serif;font-size:22px;text-align:right}
+@media(max-width:600px){.fr{grid-template-columns:minmax(0,1fr) minmax(0,80px)}.fr .barw{grid-column:1/-1;order:3}}
+/* semanas */
+.wkc{margin-top:18px;border-radius:24px;border:1px solid var(--linea);overflow:hidden;background:#fff}
+.wkc header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;padding:16px 20px;background:var(--velo)}
+.wkc header h3{margin:0;font-size:24px}
+.wkc header .d{color:var(--ink2);font-weight:600}
+.wkc header .goal{margin-left:auto;background:var(--lima);color:var(--limaT);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+.wkc .body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:4px 24px;padding:6px 20px 18px}
+.wkc h4{margin:12px 0 2px;font-size:14px;color:var(--magT);font-weight:700}
+.who{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:4px;vertical-align:1px}
+.who.b{background:#FFE3F1;color:var(--magT)}.who.c{background:#E3F1FF;color:#0b4f8a}.who.p{background:var(--lima);color:var(--limaT)}
+.ph{margin-top:34px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
+.ph .n{background:var(--ink);color:#fff;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+.ph h2{margin:0}
+table{border-collapse:collapse;width:100%;margin-top:14px;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--ink2);font-weight:700}
+.ok{color:var(--verde);font-weight:700}.no{color:#B42318;font-weight:700}
+.q{counter-reset:q;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.q li{counter-increment:q;background:#fff;border:1px solid var(--linea);border-radius:16px;padding:12px 16px 12px 54px;position:relative}
+.q li::before{content:counter(q);position:absolute;left:14px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--mag);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.foot{color:var(--ink2);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink2);font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.nav a{transition:background .15s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band hero">
+ <div class="in">
+  <h1>Lanzamos el 8 de enero con la Liga MX, sin esperar a Android, y llegamos al Super Bowl con grupos llenos</h1>
+  <p class="lead">Nueve semanas, del 21 de diciembre al 21 de febrero. Las dos primeras arreglan Google Play y preparan el terreno; el arranque del Clausura es el lanzamiento; los playoffs de la NFL empujan hacia el pico del 14 de febrero. Quien llega desde Android mientras Play no apruebe entra a la app web, que ya está completa.</p>
+  <div class="tags"><span class="tag m">Paso 1 · espera tu validación</span><span class="tag">Escrito el 18 dic 2026</span><span class="tag l">Calendario tomado de la base de la v2</span></div>
+
+  <div class="verdict">
+   <div class="card"><div class="num">31 → 600</div><small>Cuentas hoy y meta al 15 de febrero (supuesto, variante de inversión B)</small></div>
+   <div class="card"><div class="num">4 → 200</div><small>Personas que pronostican cada semana, hoy y a la semana del Super Bowl</small></div>
+   <div class="card"><div class="num">40</div><small>Grupos con 5 o más personas: el verdadero motor, porque cada organizador trae a su gente</small></div>
+   <div class="card"><div class="num">8 ene</div><small>Liga MX J1. Último en pie arranca esa jornada: quien entra después juega de espectador</small></div>
+  </div>
+
+  <div class="tl" aria-label="Línea de tiempo de las nueve semanas">
+   <div class="scroll">
+    <div class="phase" id="phases"></div>
+    <div class="weeks" id="weeks"></div>
+   </div>
+   <div class="legend"><span><i style="background:var(--lima)"></i>Liga MX</span><span><i style="background:var(--mag)"></i>NFL y Super Bowl</span><span><i style="background:var(--hielo)"></i>Champions</span><span><i style="background:rgba(255,255,255,.3)"></i>Fiestas y Europa</span></div>
+  </div>
+ </div>
+</section>
+
+<nav class="nav"><div class="scroll">
+ <a href="#supuestos">Supuestos</a><a href="#v1">Lo que retomamos de la v1</a><a href="#concepto">Concepto · 3 variantes</a><a href="#inversion">Inversión · 3 variantes</a><a href="#pronos">Pronos antes del partido</a><a href="#embudo">Embudo y metas</a><a href="#semanas">Semana a semana</a><a href="#produccion">Producción</a><a href="#producto">Cambios de producto</a><a href="#medicion">Medición</a><a href="#riesgos">Reglas y riesgos</a><a href="#preguntas">Preguntas abiertas</a>
+</div></nav>
+
+<section class="band" id="supuestos">
+ <div class="in">
+  <h2>Con qué supuestos está hecho</h2>
+  <p>Tus 14 preguntas siguen abiertas, así que el plan corre con estos supuestos. Cada uno se marca donde pesa; si alguno es falso, cambio la semana afectada y no el plan entero.</p>
+  <div class="grid2">
+   <div class="sup"><b>Supuesto · tiempo.</b> Unas 7 horas a la semana tuyas (lo mismo que dejó la semana tipo de la v1). Yo preparo guiones, prompts, tarjetas, textos y cortes; tú generas en Gemini, montas en CapCut, publicas y escribes a tu red.</div>
+   <div class="sup"><b>Supuesto · dinero.</b> Variante de inversión B: unos 8,000 MXN en total para pauta entre el 4 de enero y el 14 de febrero. Sin pauta (variante A) las metas bajan a la mitad o menos.</div>
+   <div class="sup"><b>Supuesto · público.</b> México primero, adultos de 18 a 45 años que ya hacen quinielas con amigos u oficina. La Liga MX es la puerta de entrada en enero; la NFL lo es en los playoffs.</div>
+   <div class="sup"><b>Supuesto · Android.</b> Pides producción de nuevo el lunes 28 de diciembre y Google contesta en unos 7 días (sin verificar: Google no da plazo fijo). Si no aprueba, el plan no se detiene: Android sigue entrando por la web.</div>
+   <div class="sup"><b>Supuesto · cuentas.</b> Siguen vivas las cuentas de la v1 en Instagram, Facebook y TikTok, y se renombran de Claudini23 a Pronos.</div>
+   <div class="sup"><b>Supuesto · tú a cuadro.</b> No sales a cuadro; la cara es Pronos y las pantallas de la app. Si te animas, el formato «el organizador» (variante B del concepto) gana mucho.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="v1">
+ <div class="in">
+  <h2>De la v1 se queda lo que ya probó que funciona</h2>
+  <p>El resumen del chat de marketing (26 oct – 7 nov) deja cifras pequeñas pero lecciones claras: el alcance orgánico de una cuenta nueva es bajo, Facebook reparte a desconocidos, TikTok filtra palabras y el enlace del perfil no se toca. Lo que más trajo fue lo directo.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>De la v1</th><th>Qué pasó</th><th>En la v2</th></tr></thead>
+   <tbody id="v1rows"></tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band" id="concepto">
+ <div class="in">
+  <h2>Concepto de la campaña: tres variantes</h2>
+  <p>El concepto decide el gancho de cada pieza. Recomiendo B como motor (trae grupos, y un grupo trae 5 a 20 personas) con la voz de A en el contenido, y C solo para la semana del arranque del Clausura. Puedes elegir una o mezclar.</p>
+  <div class="grid3" id="conceptos"></div>
+ </div>
+</section>
+
+<section class="band alt" id="inversion">
+ <div class="in">
+  <h2>Inversión: tres variantes</h2>
+  <p>Con 31 cuentas, lo orgánico solo no alcanza para salir de la red cercana. La pauta chica sirve sobre todo para medir qué mensaje convierte, y luego se mete dinero solo a ese.</p>
+  <div class="grid3" id="inversiones"></div>
+  <p class="foot">Las cifras de descargas son una estimación sin datos propios: cuántas cuentas sale cada peso se sabrá con el primer corte de pauta (lunes 11 de enero) y ahí se recalibran las metas.</p>
+ </div>
+</section>
+
+<section class="band" id="pronos">
+ <div class="in">
+  <h2>Pronos no puede enseñar su marcador antes del partido</h2>
+  <p>En la v1, el video estrella era «los marcadores de Claudini» publicados antes del juego. En la v2 la regla es otra: <b>el marcador de Pronos se ve cuando el partido empieza</b>, para que nadie lo copie y el duelo sea parejo. Si un video lo revela antes, rompe la regla fuera de la app. Hay que elegir cómo se cuenta.</p>
+  <div class="grid3" id="pronosvars"></div>
+ </div>
+</section>
+
+<section class="band alt" id="embudo">
+ <div class="in">
+  <h2>El embudo: lo que se mide cada lunes</h2>
+  <p>La meta no son vistas sino gente que regresa a la jornada 2. Cada fila es la meta acumulada al 15 de febrero con la variante B (supuesto).</p>
+  <div class="funnel" id="funnel"></div>
+  <p class="foot">Hoy: 31 cuentas y 4 personas que pronosticaron en los últimos 7 días (consulta a la base, 18 dic 2026).</p>
+ </div>
+</section>
+
+<section class="band" id="semanas">
+ <div class="in">
+  <h2>Semana a semana</h2>
+  <p>Cada semana tiene su objetivo, sus acciones con dueño y su meta. <span class="who b">Tú</span> lo haces tú, <span class="who c">Claude</span> lo preparo yo, <span class="who p">Producto</span> es un cambio de la app o el sitio que pasa por su propio artefacto antes de construirse.</p>
+  <div id="fases"></div>
+ </div>
+</section>
+
+<section class="band alt" id="produccion">
+ <div class="in">
+  <h2>Producción: cuatro videos por semana y una historia por día de juego</h2>
+  <div class="grid2">
+   <div class="card">
+    <h3>La semana tipo (de la v1, ajustada)</h3>
+    <ul class="plain">
+     <li><b>Lunes · humor.</b> Con Pronos una semana, sin él la siguiente.</li>
+     <li><b>Martes · el dato.</b> Una cifra real de la base (como «21 de 134 partidos terminaron 1-1»), sin Pronos y con voz de marca.</li>
+     <li><b>Jueves · la historia o el reto.</b> Con Pronos, del banco de clips.</li>
+     <li><b>Viernes · promoción.</b> El reto de la jornada: «¿Le ganas?», el organizador o el tutorial.</li>
+     <li><b>Cada día de juego · historia con sticker de enlace</b> y su origen (<code>?r=ig-historia</code>), una hora antes del primer cierre.</li>
+    </ul>
+    <p class="foot">Unas 7 horas tuyas. En las semanas del 4–10 de enero y del 8–14 de febrero se agrega un quinto video.</p>
+   </div>
+   <div class="card">
+    <h3>Las reglas de la v1 que siguen</h3>
+    <ul class="plain">
+     <li><b>Primer segundo:</b> el marcador o el gancho, de cerca. Pronos no se presenta.</li>
+     <li><b>TikTok:</b> sin «quiniela», «apuestas», «pronóstico» ni «+18» en texto o voz. Se usa «predice el marcador» y los controles de audiencia.</li>
+     <li><b>Etiqueta de IA</b> en las tres redes. En cuentas de empresa, solo música comercial.</li>
+     <li><b>Gemini:</b> una escena por conversación, con la captura de la cabina; «Vertical 9:16» al abrir y cerrar; dos brazos y dos manos; números solo en la pantalla-cara; lo que se arregla en CapCut no se regenera; banco de clips reutilizables.</li>
+     <li><b>Nombres como en México</b> y con plática. Nombres sí, caras no; nunca escudos ni logotipos.</li>
+     <li><b>Cifras de la base</b>, medidas el día que se publican; las horas, en hora de México desde la base.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="producto">
+ <div class="in">
+  <h2>Cinco cambios de producto que pide el plan</h2>
+  <p>Ninguno se construye sin pasar por su paso: los que son pantalla llevan artefacto con tres variantes. Todos viajan por OTA o por el sitio; ninguno pide compilación.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Cambio</th><th>Por qué</th><th>Cuándo hace falta</th><th>Cómo viaja</th></tr></thead>
+   <tbody id="prod"></tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band alt" id="medicion">
+ <div class="in">
+  <h2>Medición: un corte cada lunes a las 10:00</h2>
+  <div class="grid2">
+   <div class="card">
+    <h3>De la base</h3>
+    <ul class="plain">
+     <li>Cuentas nuevas, por origen (cuando exista el origen de la visita).</li>
+     <li>Primera quiniela en las 48 horas siguientes al alta.</li>
+     <li>Personas que pronostican en la semana y regreso a la segunda jornada.</li>
+     <li>Grupos nuevos y grupos con 5 o más.</li>
+     <li>Plataforma: iPhone, Android (web) y escritorio, de la tabla de visitas del Tablero.</li>
+    </ul>
+   </div>
+   <div class="card">
+    <h3>De las redes y las tiendas</h3>
+    <ul class="plain">
+     <li>Vistas, retención a los 2 segundos y toques en el sticker, por pieza (tus capturas).</li>
+     <li>Costo por cuenta creada en cada anuncio.</li>
+     <li>App Store Connect: impresiones de la ficha, conversión y descargas.</li>
+     <li>Play Console desde que esté en producción.</li>
+    </ul>
+   </div>
+  </div>
+  <p>El Tablero del panel ya da casi todo lo de la base. Yo armo el corte, tú me mandas las capturas, y cada lunes se decide qué pieza se repite y a cuál se le quita el dinero.</p>
+ </div>
+</section>
+
+<section class="band" id="riesgos">
+ <div class="in">
+  <h2>Reglas que no se cruzan y riesgos</h2>
+  <div class="grid2">
+   <div class="card">
+    <h3>No se cruza</h3>
+    <ul class="plain">
+     <li><b>Nada de sorteos ni regalos</b> en redes, aunque sea un jersey: es un sorteo con premio y pide permiso de SEGOB.</li>
+     <li><b>Nada de «el que pierda paga»</b> en las piezas, ni siquiera con tamales: eso es promover una apuesta entre usuarios.</li>
+     <li>Sin momios, casas ni lenguaje de apuestas. Sin escudos, logotipos, jugadores reales generados con IA ni caras sin permiso.</li>
+     <li>Si un creador recibe pago o intercambio, la pieza se rotula como publicidad.</li>
+    </ul>
+   </div>
+   <div class="card">
+    <h3>Riesgos</h3>
+    <ul class="plain">
+     <li><b>Play vuelve a rechazar.</b> Mitigación: la web cubre Android; se reintenta tras 14 días más de prueba activa.</li>
+     <li><b>La pauta de Meta o TikTok marca el anuncio como juego de azar.</b> Mitigación: «juego de predicciones gratis, sin apuestas ni premios» en el texto y una página de destino que lo dice.</li>
+     <li><b>Llega gente y no regresa.</b> Mitigación: el aviso de la última llamada y el grupo; se mide el regreso a la jornada 2 antes de subir la pauta.</li>
+     <li><b>La cuota de Gemini se agota en semana pico.</b> Mitigación: el banco de clips se genera en las semanas tranquilas (S1 y S2).</li>
+     <li><b>Horas de la Liga MX por confirmar.</b> La base marca «hora por confirmar»; ninguna pieza fija una hora sin consultarla ese día.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="preguntas">
+ <div class="in">
+  <h2>Lo que todavía cambia el plan</h2>
+  <p>De las 14 preguntas, estas son las que mueven metas o semanas. Las demás pueden esperar.</p>
+  <ol class="q">
+   <li><b>Presupuesto de pauta</b> y meta al 15 de febrero: elige la variante de inversión, o dame un monto.</li>
+   <li><b>Tu red directa:</b> cuántas personas y cuántos organizadores de quiniela alcanzas por WhatsApp. Es la palanca más barata del plan.</li>
+   <li><b>Pronos antes del partido:</b> elige una de las tres variantes de arriba.</li>
+   <li><b>La ficha de Pronos y el banco de clips</b> viven en el repositorio de la v1 (<code>marca/claudini/FICHA.md</code> y <code>marca/videos/</code>), que no puedo leer desde aquí. ¿Los copio a la v2 en <code>marca/pronos/</code> si me los pasas, o me autorizas a leer ese repositorio?</li>
+   <li><b>Recompensa por invitar:</b> ¿Chispas a quien invita cuando su invitado juega su primera jornada? Las Chispas no tienen valor, así que no es premio, pero cambia una regla del juego.</li>
+   <li><b>¿Sales a cuadro?</b> Si sí, el formato «el organizador» se vuelve tu voz y no la de Pronos.</li>
+  </ol>
+  <p class="foot">Fuentes externas: Super Bowl LXI el 14 de febrero de 2027 en el SoFi (<a href="https://www.nfl.com/news/sofi-stadium-approved-to-host-super-bowl-lxi-in-2027">NFL.com</a>); playoffs del 16 al 31 de enero (<a href="https://fbschedules.com/nfl-playoff-schedule/">FBSchedules</a>, sin confirmar por la NFL); juegos de Navidad (<a href="https://www.si.com/nfl/nfl-christmas-day-schedule-2026-teams-times-how-to-watch">SI</a>); Champions, play-offs 16/17 y 23/24 de febrero (<a href="https://www.mancity.com/news/mens/uefa-champions-league-2026-27-explainer-63919465">Man City</a>). Todo lo demás, de la base de la v2 y en hora de la Ciudad de México.</p>
+ </div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const phases=[["Fase 0 · Cimientos",2],["F1 · Calentar",1],["Fase 2 · Lanzamiento",3],["Fase 3 · Super Bowl",2],["F4 · Retener",1]];
+document.getElementById('phases').innerHTML=phases.map(([n,s])=>`<div style="grid-column:span ${s}">${esc(n)}</div>`).join('');
+
+const tl=[
+ {s:"S1",d:"21–27 dic",c:"",e:[["s","Nochebuena · NFL jue 19:15"],["s","Navidad · 3 juegos NFL"],["","Boxing Day · Premier J17"]]},
+ {s:"S2",d:"28 dic–3 ene",c:"",e:[["","Inocentes · lun 28"],["s","NFL semana 17"],["","Año Nuevo · Premier J19"],["","LaLiga y Serie A vuelven"]]},
+ {s:"S3",d:"4–10 ene",c:"mx",e:[["","Reyes · mié 6"],["f","Liga MX J1 · vie 8"],["s","NFL semana 18"],["f","Fantasy y Último en pie arrancan"]]},
+ {s:"S4",d:"11–17 ene",c:"",e:[["f","Liga MX J2"],["s","Wild Card · 16–18"],["a","Simulador Champions listo"]]},
+ {s:"S5",d:"18–24 ene",c:"",e:[["a","Champions J7 · 19–20"],["f","Liga MX J3"],["s","Divisional · 23–24"]]},
+ {s:"S6",d:"25–31 ene",c:"",e:[["a","Champions J8 · mié 27"],["f","Liga MX J4"],["s","Finales de conferencia · 31"]]},
+ {s:"S7",d:"1–7 feb",c:"",e:[["","Candelaria · mar 2"],["f","Liga MX J5"],["s","Semana sin NFL"]]},
+ {s:"S8",d:"8–14 feb",c:"peak",e:[["f","Liga MX J6 · jue 11"],["s","Super Bowl LXI · dom 14"],["","San Valentín · dom 14"]]},
+ {s:"S9",d:"15–21 feb",c:"",e:[["a","Champions play-offs · 16–17"],["f","Liga MX J7"],["","Corte y plan de marzo"]]}
+];
+document.getElementById('weeks').innerHTML=tl.map(w=>`<div class="wk ${w.c}"><b>${w.s}</b><span class="d">${esc(w.d)}</span><div class="ev">${w.e.map(([k,t])=>`<i class="${k}">${esc(t)}</i>`).join('')}</div></div>`).join('');
+
+const v1=[
+ ["Claudini23 como anfitrión","El personaje funcionó como gancho, pero el ① perdió al 55 % en el segundo 2","<span class='ok'>Se queda</span> como Pronos, con la regla del primer segundo"],
+ ["«Deja el Excel» (el organizador)","El mejor: sigue arriba en TikTok y Facebook lo repartió a desconocidos","<span class='ok'>Se queda</span> y se vuelve el motor (concepto B)"],
+ ["Marcadores de Claudini antes del partido","Era el formato principal","<span class='no'>Cambia</span>: en la v2 el marcador de Pronos se ve al empezar (ver variantes)"],
+ ["Las 4 líneas: promo, dato, historia, humor","Bajó el trabajo de 14 a unas 7 horas","<span class='ok'>Se queda</span> la semana tipo"],
+ ["Historias con sticker y origen","Las únicas que trajeron visitas a /app","<span class='ok'>Se queda</span>, una por día de juego. La v2 aún no guarda el origen: es el cambio de producto 1"],
+ ["Enlace del perfil","13 visitas al perfil, 0 toques","<span class='no'>No se confía</span> en él"],
+ ["TikTok","Video eliminado por «quiniela», «apuestas» y «+18»","<span class='ok'>Se queda</span> el vocabulario seguro"],
+ ["Banco de clips de Gemini","Una o dos escenas nuevas por semana bastan","<span class='ok'>Se queda</span>; se rehace con el nombre Pronos en S1–S2"],
+ ["Tarjetas dibujadas desde la base","Ningún marcador escrito a mano","<span class='ok'>Se queda</span>; los scripts viven en el repo de la v1 y hay que traerlos"],
+ ["Automatizar en tres niveles","Quedó sin dar de alta","<span class='no'>Se pospone</span> a marzo: primero encontrar qué pieza convierte"],
+ ["Pendientes: /organiza, «Mi jornada», 5 microcreadores, YouTube Shorts","Nunca se hicieron","<span class='ok'>Entran</span> en S2–S4; Shorts reutiliza los mismos videos"]
+];
+document.getElementById('v1rows').innerHTML=v1.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${r[2]}</td></tr>`).join('');
+
+const conceptos=[
+ {k:"A",t:"¿Le ganas a Pronos?",rec:false,txt:"El rival de IA es la estrella. Cada jornada, Pronos reta a la gente y luego presume o se burla de sí mismo con el resultado.",pz:["Gancho: «Una IA llenó su quiniela. Tú, ¿ya?»","Remate semanal: «Pronos vs ustedes, jornada 3»","Tono: retador y con humor, Pronos pierde con gracia"],pro:"Diferencia real: nadie más tiene un rival así. Da contenido cada jornada.",con:"Atrae curiosos, no grupos. En la v1 enganchó poco en el segundo 2."},
+ {k:"B",t:"La quiniela de tu banda",rec:true,txt:"El héroe es quien organiza la quiniela de la oficina, la familia o los cuates. La app le quita el Excel, los cobros y los pleitos; Pronos es el invitado incómodo de cada grupo.",pz:["Gancho: «Deja el Excel. Tu quiniela, en un enlace»","Pieza ancla: el organizador que manda el código del grupo","Tono: cotidiano, de oficina y de sobremesa"],pro:"Cada organizador trae de 5 a 20 personas. Fue lo que mejor funcionó en la v1.",con:"Pide mensajes uno a uno y una página para organizadores."},
+ {k:"C",t:"Tres juegos, una temporada",rec:false,txt:"El arranque del Clausura con todo: la quiniela, Último en pie (5 vidas, un equipo por jornada) y Fantasy de la Liga MX, gratis y en un solo lugar.",pz:["Gancho: «El Clausura empieza el viernes. Tienes 5 vidas»","Urgencia real: quien entra tarde a Último en pie juega de espectador","Tono: de arranque de torneo, con cuenta regresiva"],pro:"Urgencia honesta y amplía el público a quien no hace quinielas.",con:"Tres mensajes a la vez confunden si se usa todo el plan; sirve para una semana."}
+];
+document.getElementById('conceptos').innerHTML=conceptos.map(c=>`<div class="card var ${c.rec?'rec':''}">${c.rec?'<span class="badge">Recomendada</span>':''}<div class="k">${c.k}</div><h3>${esc(c.t)}</h3><p>${esc(c.txt)}</p><ul>${c.pz.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><span class="pro">A favor:</span> ${esc(c.pro)}</p><p><span class="con">En contra:</span> ${esc(c.con)}</p></div>`).join('');
+
+const inv=[
+ {k:"A",t:"Solo orgánico",rec:false,m:"0 MXN",meta:"150–250 cuentas al 15 feb",txt:["Tu red por WhatsApp, organizadores y grupos públicos","Redes con la semana tipo y Facebook como canal principal","Microcreadores solo por intercambio"],pro:"No cuesta.",con:"No sabremos qué mensaje convierte fuera de tu círculo."},
+ {k:"B",t:"Orgánico + pauta de prueba",rec:true,m:"≈ 8,000 MXN en 6 semanas",meta:"500–700 cuentas al 15 feb",txt:["4–10 ene: 1,500 MXN repartidos en 3 anuncios (uno por concepto) en Meta, para medir","11 ene–7 feb: 3,500 MXN solo al ganador","8–14 feb: 3,000 MXN para el Super Bowl","Apple Search Ads con lo que sobre, si la cuenta lo permite en México (sin verificar)"],pro:"Aprende rápido y barato; el dinero va solo a lo que funciona.",con:"Pide 30 minutos más a la semana para revisar anuncios."},
+ {k:"C",t:"Empuje fuerte",rec:false,m:"≈ 25,000 MXN",meta:"1,200–1,800 cuentas al 15 feb",txt:["Lo de B multiplicado por tres","2 o 3 microcreadores pagados de NFL y de Liga MX","Google App Campaigns cuando Play apruebe"],pro:"Alcance de verdad para el Super Bowl.",con:"Se gasta antes de saber si la gente regresa a la jornada 2."}
+];
+document.getElementById('inversiones').innerHTML=inv.map(c=>`<div class="card var ${c.rec?'rec':''}">${c.rec?'<span class="badge">Recomendada</span>':''}<div class="k">${c.k}</div><h3>${esc(c.t)}</h3><p><b>${esc(c.m)}</b> · ${esc(c.meta)}</p><ul>${c.txt.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><span class="pro">A favor:</span> ${esc(c.pro)}</p><p><span class="con">En contra:</span> ${esc(c.con)}</p></div>`).join('');
+
+const pv=[
+ {k:"A",t:"Reta sin revelar, revela al silbatazo",rec:true,txt:"El video previo dice «Ya llené la mía. ¿Le ganas?» con la previa del proveedor (rotulada) y sin marcador. Al empezar el partido sale una historia: «Lo que puso Pronos». Después del partido, el remate «Pronos vs ustedes».",pro:"Respeta la regla y crea dos momentos por partido.",con:"Pierde el formato que más se reconocía de la v1."},
+ {k:"B",t:"Solo el ganador, nunca el marcador",rec:false,txt:"El video previo dice a quién le va Pronos («Pronos va con los Bears») pero no el marcador exacto.",pro:"Conserva el tono de pronóstico de la v1.",con:"Revela parte de su quiniela: quien lo vea antes ya sabe el resultado que eligió."},
+ {k:"C",t:"Cambiar la regla para los partidos de vitrina",rec:false,txt:"Pronos publica su marcador antes en uno o dos partidos por semana elegidos para video. Cambia una regla del negocio: necesita tu decisión explícita y se escribe en docs.",pro:"Formato directo y fácil de entender.",con:"Rompe la igualdad del duelo en esos partidos."}
+];
+document.getElementById('pronosvars').innerHTML=pv.map(c=>`<div class="card var ${c.rec?'rec':''}">${c.rec?'<span class="badge">Recomendada</span>':''}<div class="k">${c.k}</div><h3>${esc(c.t)}</h3><p>${esc(c.txt)}</p><p><span class="pro">A favor:</span> ${esc(c.pro)}</p><p><span class="con">En contra:</span> ${esc(c.con)}</p></div>`).join('');
+
+const fun=[["Visitas a jaffett23.com y /app",4000],["Cuentas creadas",600],["Primera quiniela en 48 horas",420],["En un grupo",300],["Regresan a la segunda jornada",250],["Pronostican la semana del Super Bowl",200]];
+const max=fun[0][1];
+document.getElementById('funnel').innerHTML=fun.map(([l,n])=>`<div class="fr"><span class="lbl">${esc(l)}</span><span class="barw"><span class="bar" style="width:${Math.max(8,Math.sqrt(n/max)*100)}%">${Math.round(n/max*1000)/10} %</span></span><span class="goal">${n.toLocaleString('es-MX')}</span></div>`).join('');
+
+const W=[
+ {f:"Fase 0 · Cimientos",fn:"Arreglar Play, ordenar la casa y preparar el banco de piezas",w:[
+  {s:"S1",d:"21–27 de diciembre",o:"Reclutar",meta:"20 verificadores activos",ev:"Nochebuena (NFL jue 24, 19:15), Navidad con tres juegos de NFL (12:00, 15:30 y 19:15), Boxing Day de la Premier (sáb 26) y NFL semana 16 el domingo. LaLiga y la Serie A descansan.",ac:[["b","Reclutar 20 verificadores de Android con el mensaje listo del artefacto 2 y darlos de alta en el Google Group"],["b","Subir la 2.1.0 (21) a la prueba cerrada si no está, para que Google vea una versión nueva"],["c","Formulario corto de comentarios y guion para pedirlos uno a uno"],["b","Renombrar Instagram, Facebook y TikTok de Claudini23 a Pronos; bio con jaffett23.com"],["c","Guiones, prompts y textos de la semana; corte cero (línea base) el lunes 21"],["p","Origen de la visita (?r=) en el sitio y la app"]],pz:["«Claudini ahora es Pronos» (relanzamiento del personaje)","Navidad NFL: «Tres partidos y Pronos ya llenó los tres» (variante A de Pronos)","Historias con sticker jue 24, vie 25 y dom 27"]},
+  {s:"S2",d:"28 de diciembre – 3 de enero",o:"Pedir Play y calentar",meta:"Solicitud enviada y 10 organizadores",ev:"Día de los Inocentes (lun 28), Premier J18 y J19, NFL semana 17 (31 dic – 4 ene), Año Nuevo. LaLiga y Serie A vuelven el 2 y 3 de enero.",ac:[["b","Volver a pedir producción en Play el lunes 28 con el resumen de comentarios"],["b","Hacer la lista de 20 organizadores de quinielas de tu red y escribirles"],["b","Anunciar el «Clausura 2027» en el panel para que se puedan crear grupos de Último en pie"],["c","Revisar precios de Fantasy del Clausura: fichajes de invierno y bajas"],["c","Generar el banco de clips de Pronos (5 escenas) en la semana tranquila"],["p","Página /organiza y enlace de invitación personal"]],pz:["Inocentes: «Pronos puso un empate…» (humor)","«Los propósitos de Pronos para 2027» (humor)","El dato: algo de la temporada NFL en la base"]}
+ ]},
+ {f:"Fase 1 · Calentamiento",fn:"Todo listo para el arranque del Clausura",w:[
+  {s:"S3",d:"4–10 de enero",o:"Lanzar el Clausura",meta:"150 cuentas nuevas y 25 grupos",ev:"Reyes (mié 6), Premier J20 entre semana, NFL semana 18 (define los playoffs), Liga MX J1 del viernes 8 al domingo 10, LaLiga y Serie A J19.",ac:[["b","Mensaje del Clausura a tu red y a los organizadores, con su enlace personal"],["b","Arrancar los 3 anuncios de prueba (variante B de inversión) el lunes 4"],["c","Cuenta regresiva de Último en pie: «entra antes del viernes 19:00 o juegas de espectador»"],["c","Simulador NFL: «¿Tu equipo entra?» para la semana 18, con su imagen para compartir"],["b","Crear y difundir el grupo público «La de la oficina · Clausura 2027»"],["p","Tarjeta para compartir la jornada (Mi jornada)"]],pz:["Rosca de Reyes: «Al que le salga el muñeco arma el grupo»","Concepto C: «El Clausura empieza el viernes. Tienes 5 vidas»","Fantasy de la Liga MX: «Arma tu once antes del viernes», gratis","Historia diaria vie–dom"]}
+ ]},
+ {f:"Fase 2 · Lanzamiento",fn:"Convertir a los que llegaron en jugadores de cada jornada",w:[
+  {s:"S4",d:"11–17 de enero",o:"Que regresen a la J2",meta:"60 % de las cuentas de S3 juegan la J2",ev:"Liga MX J2, NFL Wild Card (16–18), Premier J21, LaLiga y Serie A J20. El simulador de Champions debe estar listo el 15.",ac:[["c","Primer corte de pauta el lunes 11: se apaga lo que no convierte"],["c","Remate «Pronos vs ustedes · J1» con cifras reales"],["b","Si Play ya aprobó: mensaje «Ya está en Google Play» a todos y cambio del enlace de Android"],["b","Escribir a 5 microcreadores de NFL y Liga MX"],["c","Llave del Wild Card desde el simulador, lista para compartir"]],pz:["Remate J1","Wild Card: la llave de Pronos (al silbatazo)","El dato de la J1","Historias de cierre"]},
+  {s:"S5",d:"18–24 de enero",o:"La Champions entra",meta:"350 cuentas acumuladas",ev:"Champions J7 (19–20), Liga MX J3, NFL Divisional (23–24).",ac:[["c","Simulador de Champions: «¿Tu equipo pasa directo?» antes de la J7"],["b","Grupo público de Champions"],["c","Segundo corte de pauta y ajuste de metas"]],pz:["Champions: «36 equipos, 8 pasan directo»","Divisional","Humor: Pronos y sus derrotas"]},
+  {s:"S6",d:"25 – 31 de enero",o:"La noche de los 18 partidos",meta:"120 personas pronostican en la semana",ev:"Champions J8 el miércoles 27, todos a la misma hora. Liga MX J4. Finales de conferencia el 31.",ac:[["c","Pieza para la J8: 18 partidos a la vez y la tabla en vivo"],["b","Abrir el grupo «Super Bowl» y mandarlo a tu red"],["c","Guiones de la Fase 3 y la tarjeta de la llave de conferencia"]],pz:["J8 de Champions","Finales de conferencia","El dato de la Liga MX"]}
+ ]},
+ {f:"Fase 3 · Super Bowl",fn:"El pico: llevar a todos a su quiniela y a su grupo del 14 de febrero",w:[
+  {s:"S7",d:"1–7 de febrero",o:"Preparar la fiesta",meta:"40 grupos con 5 o más",ev:"Candelaria (mar 2), Liga MX J5, semana sin NFL, Premier J24.",ac:[["c","Kit de fiesta del Super Bowl: tarjeta imprimible con el código del grupo"],["b","Repartir el kit a organizadores y a 3 bares o peñas conocidos"],["c","Cuenta regresiva de 7 días"]],pz:["Candelaria: «Ya sacaste el muñeco, ahora saca el grupo»","«Pronos ya tiene su marcador del Super Bowl» (sin revelarlo)","Tutorial: arma la quiniela de tu fiesta en un minuto"]},
+  {s:"S8",d:"8–14 de febrero",o:"Super Bowl y San Valentín",meta:"200 personas pronostican",ev:"Premier J25 (mié 10), Liga MX J6 (jue 11 – sáb 13), Super Bowl LXI el domingo 14, que cae en San Valentín.",ac:[["b","3,000 MXN de pauta solo al mensaje ganador"],["c","Historia cada hora del domingo hasta el cierre"],["c","Pieza al silbatazo con el marcador de Pronos y, al final, el remate"]],pz:["«Este 14, ¿tu pareja o el Super Bowl? Los dos: hagan su quiniela»","Recordatorio de cierre","Remate del Super Bowl"]}
+ ]},
+ {f:"Fase 4 · Que se queden",fn:"Pasar a la gente de la NFL a la Liga MX, Fantasy y la Champions",w:[
+  {s:"S9",d:"15–21 de febrero",o:"Retener",meta:"150 siguen activos sin NFL",ev:"Champions play-offs (16–17), Liga MX J7, LaLiga J25 y Serie A J25.",ac:[["c","Corte final y propuesta del plan de marzo (octavos de Champions, LFA desde el 27 de febrero)"],["c","Mensaje dentro de la app a quien solo jugó NFL: «La NFL se fue. Te quedan 5 ligas»"],["b","Decidir con el corte si se automatiza la producción"]],pz:["«Se acabó la NFL. ¿Ahora qué?»","El dato del Super Bowl en la app","Champions play-offs"]}
+ ]}
+];
+const who={b:"Tú",c:"Claude",p:"Producto"};
+document.getElementById('fases').innerHTML=W.map(p=>`<div class="ph"><span class="n">${esc(p.f)}</span><h2>${esc(p.fn)}</h2></div>`+p.w.map(w=>`<article class="wkc" id="${w.s.toLowerCase()}"><header><h3>${w.s} · ${esc(w.o)}</h3><span class="d">${esc(w.d)}</span><span class="goal">Meta: ${esc(w.meta)}</span></header><div class="body"><div><h4>El calendario</h4><p>${esc(w.ev)}</p><h4>Las piezas</h4><ul>${w.pz.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>Las acciones</h4><ul>${w.ac.map(([k,t])=>`<li><span class="who ${k}">${who[k]}</span>${esc(t)}</li>`).join('')}</ul></div></div></article>`).join('')).join('');
+
+const prod=[
+ ["1 · Origen de la visita","La v1 guardaba de qué red venía cada visita; la v2 no. Sin esto no sabemos qué pieza trae gente.","S1, antes de publicar","Sitio y OTA · sin pantalla nueva"],
+ ["2 · Enlace de invitación personal","La tabla de referidos existe en la base pero nadie la usa. Con «Te invitó Braulio» se mide quién trae a quién y se puede premiar con Chispas.","S2–S3","OTA · artefacto con 3 variantes"],
+ ["3 · Página /organiza","Para el organizador: crear el grupo, copiar el código y mandarlo. Destino de los anuncios del concepto B.","S2","Sitio · artefacto con 3 variantes"],
+ ["4 · Tarjeta «Mi jornada»","Imagen con los aciertos de la jornada y el duelo contra Pronos, como la del simulador: se comparte como enlace con vista previa, sin compilar.","S3","Sitio y OTA · artefacto con 3 variantes"],
+ ["5 · Kit de fiesta del Super Bowl","Tarjeta imprimible con el código del grupo y un QR, para la mesa o el bar.","S7","Sitio · artefacto con 3 variantes"]
+];
+document.getElementById('prod').innerHTML=prod.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
