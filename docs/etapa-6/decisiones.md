@@ -1893,7 +1893,23 @@ Hallazgo: hoy no se guarda ningún token de Pronos (`pronos-voz.ts` descarta `us
 - D7 Así. D8 En una sola OTA con lo demás. D9 La tabla propia, en la siguiente migración libre (078).
 - D10 **20 dólares al mes**, y la voz se calla al llegar.
 
-**Estado:** en construcción.
+**Estado:** construido el 18 de diciembre de 2026; espera que Braulio aplique la 078 y lo pruebe.
+
+### Cómo quedó hecho (18 dic 2026)
+
+| Pieza | Dónde |
+|---|---|
+| 1 · Campana (B, globo) | `app/panel/(dentro)/Campana.tsx` en el layout, lee `admin_campana()`; casos en magenta (vencen a las 48 h), Salud y Pronos ≥80 % en ámbar; Escape o tocar fuera la cierra. La Bandeja vive en `/panel/bandeja`; `/panel` abre el Tablero y `/panel?caso=…` sigue llegando a su caso (D2). Sale del menú. |
+| 2 · Cuentas (B, tarjetas) | `cuentas/page.tsx` con `admin_lista_cuentas` (48 por página, doce filtros con su conteo, orden, búsqueda por usuario o correo); el Blobatar con `blobatarSvg` y las piezas del panel; la ficha y suspender/reactivar sin cambio. |
+| 3 · Tarjetas (A, cajón) | Cada tarjeta del Tablero es un enlace `?cajon=clave` (mapa D4 en `CAJON`, Juegos con pestaña Fantasy, Grupos va a su página); el cajón lista a las personas y abre Cuentas con el mismo filtro. Las gráficas se quedan. |
+| 4 · Correo (B, tablero chico) | `lib/panel-correo.ts` (puro, con prueba) y `/api/cron/resumen`, cron `0 14 * * *` (8:00 CDMX). Solo a `config.resumen_correo` (braulio.rl@jaffett23.com), una vez al día (`resumen_marcar`), por Resend. `?probar=1` lo arma sin mandarlo. |
+| 5 · Tienda (A, ficha con vista previa) | `tienda/Taller.tsx`: crear (recolor de una pieza del código con sus colores, o SVG subido con capa y ancla) y editar (nombre es/en, rareza, orden; colores y dibujo solo mientras nadie la tenga). Vista previa en tres Blobatares y en tamaño de lista. Nace apagada. Plantilla descargable: su capa «referencia» se tira al subir. |
+| 6 · Pronos (A, en Salud) | Tarjeta con gasto/tope, 30 días, por uso y últimas llamadas (`admin_pronos_consumo`). La ingesta pregunta `pronos_presupuesto` antes de cada llamada y anota `r.usage` con `pronos_anotar_consumo`; al tope, plantilla. |
+| App (D8) | `ui/piezas.ts` pide `piezas_extra()` una vez (30 min) y el Blobatar las dibuja; la tienda y el monedero usan el nombre de la base. Va en una sola OTA. |
+
+**Seguridad del SVG subido:** se lee en el servidor con tope de 64 KB, se sanea con lista cerrada (`sanearSvg`: sin scripts, imágenes, enlaces, estilos ni `on*`), se vuelve a sanear al dibujar (app y panel) y la base lo frena con su propio candado (078).
+
+**Probado** a 390 px y 1280 px contra una copia local con 001–078 y 14 cuentas de prueba: sin desbordes ni errores de consola; crear un recolor y un SVG (con `<script>`, `onclick` e `<image>`, que se tiraron), editar nombre/ancla y una pieza del código, «nada que cambiar»; el correo armado con datos de la copia; la tienda de la app (exportada a web) con las dos piezas nuevas. **Sin probar:** el envío real por Resend y el iPhone.
 
 ## 14. Marketing de lanzamiento (T3)
 
@@ -1961,3 +1977,19 @@ de marketing de la v1 (26 oct – 7 nov 2026, rama `claude/happy-newton-j7pv3i` 
   28 cuentas reales, 0 nuevas, **4 activos** (3 sin Braulio), 117 predicciones nuevas, 2 grupos
   con 5 o más. Las tres semanas anteriores: 2 → 4 → 4 activos. La meta de 250 cuentas se mide
   sobre las 28 reales.
+
+### Semana 1 · paso 1 de los tres cambios de producto (18 de diciembre de 2026)
+
+Escritos y en espera de validación; nada construido:
+
+- **Cambio 1 · origen de las visitas:** `73-origen-visitas-paso-1.md`, D1–D9. Contar sin identificar
+  (como la 065 de la v1), `?r=` en todas las páginas públicas, una visita por origen y día, alta
+  una vez por cuenta, campaña en la App Store (`pt`/`ct`, falta el número de proveedor) y en Play
+  (UTM). Migración 079.
+- **Cambio 2 · aviso de la prueba de Android:** artefacto `74-aviso-android.html`
+  (https://claude.ai/artifact/Nxk5kFc6JrcJYMczNKdFDc), A franja en Inicio (recomendada) / B hoja al
+  abrir / C pastilla en la cabecera, una hoja de tres pasos común, D1–D7. Requisito de Braulio: un
+  Grupo de Google como lista de verificadores de la pista «alpha».
+- **Cambio 6 · WhatsApp en el aviso de privacidad:** `75-whatsapp-aviso-paso-1.md`, D1–D6, texto en
+  español e inglés; incluye la cookie `jf_origen` del cambio 1 en la sección 7. Recomendado como
+  cambio menor (v6).

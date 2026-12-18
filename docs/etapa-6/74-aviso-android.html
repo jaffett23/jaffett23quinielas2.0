@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El aviso de la prueba de Android · tres variantes</title>
+<meta name="claude:search" content="Tres variantes del aviso que invita a quien juega desde la app web en Android a unirse a la prueba cerrada de Google Play de una app de quinielas, con sus pasos, reglas y decisiones.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 74. El aviso de la prueba de Android en la app web (cambio 2 del plan de marketing, artefacto 70).
+   Valores de apps/movil/src/tema.ts. Los teléfonos se dibujan a 360 px de ancho, el de un Android común. */
+:root{--magenta:#EF3093;--magenta-t:#C81F78;--tinta:#0C0B12;--tinta2:#5F5C6B;--tinta3:#8E8B99;--lima:#D8FF5E;--lima-t:#24330A;--verde:#18A058;
+  --linea:rgba(20,10,40,.10);--velo:rgba(20,10,40,.06);
+  --titulo:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--texto:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff}
+body{margin:0;background:#fff;color:var(--tinta);font:15px/1.5 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+svg{display:block;flex:none}
+.pagina{max-width:1240px;margin:0 auto;padding:40px 16px 90px}
+.luz{position:fixed;inset:-20vh -10vw auto;height:70vh;z-index:-1;pointer-events:none;background:radial-gradient(40% 50% at 18% 30%,rgba(239,48,147,.10),transparent 70%),radial-gradient(40% 50% at 82% 20%,rgba(216,255,94,.28),transparent 70%)}
+.etapa{font-size:13px;color:var(--tinta2);margin:0 0 10px;font-weight:600}
+h1{font:800 clamp(32px,5vw,50px)/1.03 var(--titulo);letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance}
+h2{font:800 clamp(24px,3vw,32px)/1.08 var(--titulo);letter-spacing:-.02em;margin:0 0 6px}
+.entrada{color:var(--tinta2);max-width:78ch;margin:0 0 26px;font-size:16px}
+.secc{margin-top:64px}.secc>p{color:var(--tinta2);max-width:78ch;margin:0 0 20px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}
+@media(max-width:1160px){.trio{grid-template-columns:repeat(3,360px);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px}.trio>*{scroll-snap-align:start}}
+.var h3{font:800 21px/1.1 var(--titulo);margin:0 0 4px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.var h3 .l{color:var(--magenta-t)}
+.rec{font:700 12px/1 var(--texto);background:var(--lima);color:var(--lima-t);padding:5px 9px;border-radius:999px}
+.var>p{margin:0 0 14px;color:var(--tinta2);font-size:14px;min-height:88px}
+.pros{list-style:none;margin:12px 0 0;padding:0;font-size:13.5px;color:var(--tinta2)}
+.pros li{display:flex;gap:8px;margin:0 0 6px}
+.pros li::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:7px;flex:none;background:var(--verde)}
+.pros li.con::before{background:var(--magenta)}
+
+/* El teléfono */
+.tel{width:360px;height:720px;margin:0 auto;border-radius:34px;position:relative;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(40,10,60,.45),0 0 0 1px var(--linea),0 0 0 9px #f3f2f6}
+.estado{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:600 12px/1 var(--texto)}
+.url{margin:0 12px 6px;height:34px;border-radius:999px;background:var(--velo);display:flex;align-items:center;padding:0 14px;font-size:13px;color:var(--tinta2);gap:8px}
+.pant{position:absolute;inset:70px 0 0;overflow:hidden;padding:6px 16px 0}
+.cab{display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px}
+.cab h4{font:800 30px/1 var(--titulo);letter-spacing:-.03em;margin:0}
+.yo{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8cc6,#EF3093)}
+.cabder{display:flex;gap:8px;align-items:center}
+.liga{border-radius:22px;padding:14px;margin:0 0 10px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(250,249,252,.9));box-shadow:0 0 0 1px var(--linea);display:flex;gap:12px;align-items:center}
+.band{width:40px;height:40px;border-radius:12px;flex:none}
+.liga b{display:block;font:700 15px/1.2 var(--texto)}
+.liga span{font-size:12.5px;color:var(--tinta2)}
+.liga .cierre{margin-left:auto;font:700 12px/1 var(--texto);padding:6px 9px;border-radius:999px;background:var(--velo)}
+.barra{position:absolute;left:0;right:0;bottom:0;height:64px;border-top:1px solid var(--linea);background:rgba(255,255,255,.96);display:flex;justify-content:space-around;align-items:center}
+.barra i{width:22px;height:22px;border-radius:7px;background:var(--velo);display:block}
+.barra i.on{background:var(--magenta)}
+
+/* A · franja */
+.franja{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:22px;margin:0 0 12px;background:var(--tinta);color:#fff}
+.franja .ic{width:38px;height:38px;border-radius:12px;background:var(--lima);display:grid;place-items:center}
+.franja b{display:block;font:800 16px/1.15 var(--titulo)}
+.franja span{font-size:12.5px;color:rgba(255,255,255,.72)}
+.franja .ir{margin-left:auto;font:700 13px/1 var(--texto);background:var(--magenta);color:#fff;padding:10px 13px;border-radius:14px;white-space:nowrap}
+.franja .x{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:rgba(255,255,255,.6)}
+
+/* C · pastilla */
+.pastilla{display:flex;align-items:center;gap:6px;font:700 12.5px/1 var(--texto);background:var(--lima);color:var(--lima-t);padding:8px 11px 8px 9px;border-radius:999px}
+.pastilla .pt{width:7px;height:7px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 3px rgba(24,160,88,.18)}
+
+/* La hoja de pasos (compartida) */
+.cortina{position:absolute;inset:0;background:rgba(12,11,18,.38);opacity:0;pointer-events:none;transition:opacity .22s ease}
+.hoja{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:30px 30px 0 0;padding:10px 20px 22px;transform:translateY(102%);transition:transform .34s cubic-bezier(.2,.9,.25,1)}
+.abierta .cortina{opacity:1;pointer-events:auto}
+.abierta .hoja{transform:none}
+.asa{width:38px;height:5px;border-radius:999px;background:var(--linea);margin:0 auto 16px}
+.hoja h5{font:800 25px/1.05 var(--titulo);letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+.pasos{list-style:none;margin:0 0 18px;padding:0;counter-reset:p}
+.pasos li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--linea);font:600 14.5px/1.3 var(--texto)}
+.pasos li:first-child{border-top:0}
+.pasos li::before{content:counter(p);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;font:800 15px/1 var(--titulo);background:var(--velo)}
+.pasos li.hecho::before{content:"";background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/16px no-repeat}
+.pasos li small{display:block;font:400 12.5px/1.35 var(--texto);color:var(--tinta2);margin-top:2px}
+.pasos li .mini{margin-left:auto;font:700 12.5px/1 var(--texto);padding:8px 11px;border-radius:12px;background:var(--tinta);color:#fff;white-space:nowrap}
+.pasos li.hecho .mini{background:var(--velo);color:var(--tinta2)}
+.boton{display:block;width:100%;text-align:center;font:700 16px/1 var(--texto);padding:16px;border-radius:14px;background:var(--magenta);color:#fff}
+.boton.sec{background:none;color:var(--tinta2);padding:12px;font-weight:600;font-size:14.5px}
+
+/* B · hoja de bienvenida */
+.hojaB h5{margin-bottom:6px}
+.hojaB .sub{font-size:14px;color:var(--tinta2);margin:0 0 14px}
+.ilus{height:118px;border-radius:22px;margin:0 0 16px;background:linear-gradient(135deg,var(--tinta),#2a1838);position:relative;overflow:hidden}
+.ilus .m{position:absolute;width:74px;height:136px;border-radius:16px;left:50%;top:18px;transform:translateX(-50%) rotate(-8deg);background:#fff;box-shadow:0 0 0 4px #000}
+.ilus .m::after{content:"23";position:absolute;inset:0;display:grid;place-items:center;font:800 30px/1 var(--titulo);color:var(--magenta)}
+.ilus .c{position:absolute;border-radius:50%;filter:blur(2px)}
+
+.pie{font-size:13px;color:var(--tinta2);margin:12px 4px 0;text-align:center}
+.prueba{display:flex;gap:8px;justify-content:center;margin:12px 0 0;flex-wrap:wrap}
+.chip{font-size:13.5px;font-weight:600;padding:8px 13px;border-radius:999px;background:var(--velo)}
+
+/* Tablas y flujo */
+.tabla{width:100%;border-collapse:collapse;font-size:14.5px}
+.tabla th,.tabla td{text-align:left;vertical-align:top;padding:12px 10px;border-top:1px solid var(--linea)}
+.tabla th{font:700 12px/1.2 var(--texto);color:var(--tinta3);text-transform:uppercase;letter-spacing:.06em;border-top:0}
+.tabla td:first-child{font-weight:800;color:var(--magenta-t);white-space:nowrap}
+.tabla td b{color:var(--tinta)}
+@media(max-width:640px){.tabla,.tabla tbody,.tabla tr,.tabla td{display:block}.tabla thead{display:none}.tabla tr{border-top:1px solid var(--linea);padding:10px 0}.tabla td{border:0;padding:3px 0}}
+.flujo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px}
+@media(max-width:860px){.flujo{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.flujo{grid-template-columns:1fr}}
+.paso{border:1px solid var(--linea);border-radius:18px;padding:14px;background:rgba(255,255,255,.85)}
+.paso b{display:block;font:800 16px/1.15 var(--titulo);margin:0 0 4px}
+.paso span{font-size:13.5px;color:var(--tinta2)}
+.paso.tuyo{background:linear-gradient(180deg,#FFF3F9,#fff);border-color:rgba(200,31,120,.2)}
+.etq{display:inline-block;font:700 11px/1 var(--texto);padding:4px 8px;border-radius:999px;margin-bottom:8px;background:var(--lima);color:var(--lima-t)}
+.paso.tuyo .etq{background:rgba(239,48,147,.14);color:var(--magenta-t)}
+.estados{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.estados{grid-template-columns:1fr}}
+.est{border-radius:20px;padding:16px;box-shadow:0 0 0 1px var(--linea)}
+.est code{font:700 13px/1 ui-monospace,monospace;background:var(--velo);padding:4px 7px;border-radius:8px}
+.est p{margin:8px 0 0;font-size:14px;color:var(--tinta2)}
+@media (prefers-reduced-motion:reduce){.hoja,.cortina{transition:none}}
+</style>
+</head>
+<body>
+<div class="luz" aria-hidden="true"></div>
+<main class="pagina">
+<p class="etapa">Etapa 6 · 74 · Marketing · cambio 2 · 18 de diciembre de 2026</p>
+<h1>El aviso de la prueba de Android</h1>
+<p class="entrada">Quien abre <b>jaffett23.com/app</b> desde un Android juega en la app web, porque la de Google Play sigue en prueba cerrada. Esa persona ya juega y es la mejor candidata para la prueba: tiene cuenta, conoce la app y es justo lo que Google echó de menos al rechazarnos. Son tres formas de invitarla y una sola hoja de pasos, que comparten las tres. Toca los teléfonos.</p>
+
+<div class="trio">
+  <section class="var">
+    <h3><span class="l">A</span> Franja en Inicio <span class="rec">Recomendada</span></h3>
+    <p>Una tarjeta oscura arriba de tus ligas, el mismo lugar que ya usa la tira de lo urgente. Se ve en cada visita hasta que la cierras o te unes. Si la cierras, vuelve a los 7 días.</p>
+    <div class="tel" id="telA">
+      <div class="estado"><span>9:41</span><span>●●● 82%</span></div>
+      <div class="url">🔒 jaffett23.com/app</div>
+      <div class="pant">
+        <div class="cab"><h4>Inicio</h4><span class="yo"></span></div>
+        <div class="franja">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24330A" stroke-width="2.2" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
+          <div><b>Jaffett23 en tu Android</b><span>Entra a la prueba de Google Play</span></div>
+          <button class="ir" data-abre>Unirme</button>
+          <button class="x" aria-label="Cerrar">✕</button>
+        </div>
+        <div class="liga"><span class="band" style="background:linear-gradient(135deg,#0B2A5B 50%,#D50A0A 50%)"></span><div><b>NFL</b><span>Semana 16 · 3 de 16</span></div><span class="cierre">Jue 19:15</span></div>
+        <div class="liga"><span class="band" style="background:linear-gradient(135deg,#3D195B 50%,#00FF85 50%)"></span><div><b>Premier League</b><span>Jornada 17 · 0 de 10</span></div><span class="cierre">Sáb 6:30</span></div>
+        <div class="liga"><span class="band" style="background:linear-gradient(135deg,#006847 33%,#fff 33% 66%,#CE1126 66%)"></span><div><b>Liga MX</b><span>Clausura · J1</span></div><span class="cierre">8 ene</span></div>
+      </div>
+      <div class="barra"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      <div class="cortina" data-cierra></div>
+      <div class="hoja" data-hoja></div>
+    </div>
+    <ul class="pros">
+      <li>Se ve siempre que entras, sin interrumpir: quien llega a llenar su quiniela la llena.</li>
+      <li>Un toque abre los pasos; la franja dice poco y la hoja dice lo demás.</li>
+      <li class="con">Empuja las ligas 70 px hacia abajo mientras esté.</li>
+    </ul>
+  </section>
+
+  <section class="var">
+    <h3><span class="l">B</span> Hoja al abrir</h3>
+    <p>La primera vez que abres la app web en un Android sube una hoja con los pasos. «Ahora no» la cierra y no vuelve hasta dentro de 7 días; después de tres «Ahora no», ya no sale.</p>
+    <div class="tel abierta" id="telB">
+      <div class="estado"><span>9:41</span><span>●●● 82%</span></div>
+      <div class="url">🔒 jaffett23.com/app</div>
+      <div class="pant">
+        <div class="cab"><h4>Inicio</h4><span class="yo"></span></div>
+        <div class="liga"><span class="band" style="background:linear-gradient(135deg,#0B2A5B 50%,#D50A0A 50%)"></span><div><b>NFL</b><span>Semana 16 · 3 de 16</span></div><span class="cierre">Jue 19:15</span></div>
+        <div class="liga"><span class="band" style="background:linear-gradient(135deg,#3D195B 50%,#00FF85 50%)"></span><div><b>Premier League</b><span>Jornada 17 · 0 de 10</span></div><span class="cierre">Sáb 6:30</span></div>
+      </div>
+      <div class="barra"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      <div class="cortina" data-cierra></div>
+      <div class="hoja hojaB" data-hoja data-con-ilus></div>
+    </div>
+    <ul class="pros">
+      <li>Imposible no verla: es la que más gente lleva a la prueba en la primera semana.</li>
+      <li class="con">Se pone entre la persona y su quiniela, a veces minutos antes de un cierre.</li>
+      <li class="con">Después de cerrarla no queda dónde volver a encontrarla.</li>
+    </ul>
+  </section>
+
+  <section class="var">
+    <h3><span class="l">C</span> Pastilla en la cabecera</h3>
+    <p>Una pastilla lima al lado de tu avatar, con un punto verde vivo, que se queda mientras la prueba siga abierta. No estorba nada; quien la toca abre la hoja de pasos.</p>
+    <div class="tel" id="telC">
+      <div class="estado"><span>9:41</span><span>●●● 82%</span></div>
+      <div class="url">🔒 jaffett23.com/app</div>
+      <div class="pant">
+        <div class="cab"><h4>Inicio</h4><div class="cabder"><button class="pastilla" data-abre><span class="pt"></span>Android</button><span class="yo"></span></div></div>
+        <div class="liga"><span class="band" style="background:linear-gradient(135deg,#0B2A5B 50%,#D50A0A 50%)"></span><div><b>NFL</b><span>Semana 16 · 3 de 16</span></div><span class="cierre">Jue 19:15</span></div>
+        <div class="liga"><span class="band" style="background:linear-gradient(135deg,#3D195B 50%,#00FF85 50%)"></span><div><b>Premier League</b><span>Jornada 17 · 0 de 10</span></div><span class="cierre">Sáb 6:30</span></div>
+        <div class="liga"><span class="band" style="background:linear-gradient(135deg,#006847 33%,#fff 33% 66%,#CE1126 66%)"></span><div><b>Liga MX</b><span>Clausura · J1</span></div><span class="cierre">8 ene</span></div>
+      </div>
+      <div class="barra"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      <div class="cortina" data-cierra></div>
+      <div class="hoja" data-hoja></div>
+    </div>
+    <ul class="pros">
+      <li>Cero interrupción y siempre a mano.</li>
+      <li class="con">Una pastilla de una palabra no explica nada: la tocará solo quien ya sospeche qué es.</li>
+      <li class="con">Es la que menos gente lleva a la prueba.</li>
+    </ul>
+  </section>
+</div>
+
+<section class="secc">
+<h2>La hoja de pasos, la misma en las tres</h2>
+<p>Tres pasos, porque Google no deja saltarse ninguno. Cada uno abre su página en el navegador y, al volver, la hoja marca el paso como hecho (lo recuerda el navegador, no la base). Con los tres hechos, la franja o la pastilla desaparecen.</p>
+<div class="flujo">
+  <div class="paso"><span class="etq">Paso 1</span><b>Únete al grupo</b><span>Abre el Grupo de Google de la prueba y toca «Unirse». Google solo deja entrar a la prueba a quien está en la lista.</span></div>
+  <div class="paso"><span class="etq">Paso 2</span><b>Acepta la prueba</b><span>Abre la página de la prueba en Google Play y toca «Convertirse en verificador».</span></div>
+  <div class="paso"><span class="etq">Paso 3</span><b>Instala y entra</b><span>Abre la ficha de Play, instala y entra con tu misma cuenta: tus quinielas ya están ahí.</span></div>
+  <div class="paso tuyo"><span class="etq">Antes, Braulio</span><b>La lista de la prueba</b><span>Si la prueba cerrada «alpha» solo tiene una lista de correos, nadie puede entrar solo: hay que agregarle un Grupo de Google (D2).</span></div>
+</div>
+</section>
+
+<section class="secc">
+<h2>Lo que cambia cuando Google apruebe</h2>
+<p>El aviso tiene tres estados y se cambian con una fila de <code>config</code>, sin publicar nada (la regla de la casa: encender o apagar una mecánica es cambiar una fila).</p>
+<div class="estados">
+  <div class="est"><code>prueba</code><p>Desde que se construya hasta que Play publique la 2.x. Lo que ves arriba.</p></div>
+  <div class="est"><code>tienda</code><p>Con la app en producción: la misma pieza dice «Ya está en Google Play», con un solo paso, «Instalar». Y <code>/app</code> vuelve a mandar los Android a Play (<code>ANDROID_A_PLAY</code>).</p></div>
+  <div class="est"><code>apagado</code><p>Nada. Para cuando pase la novedad o si algo sale mal.</p></div>
+</div>
+</section>
+
+<section class="secc">
+<h2>Decisiones para validar</h2>
+<table class="tabla">
+<thead><tr><th>#</th><th>Pregunta</th><th>Recomiendo</th></tr></thead>
+<tbody>
+<tr><td>D1</td><td>Cuál de las tres</td><td><b>A · Franja en Inicio</b>, con la hoja de pasos. Es la que más gente lleva a la prueba sin ponerse entre nadie y su quiniela. Se pueden mezclar: la franja de A y, al cerrarla, la pastilla de C como camino de vuelta.</td></tr>
+<tr><td>D2</td><td>Cómo entra alguien a la prueba solo</td><td><b>Un Grupo de Google</b> («Jaffett23 · prueba de Android») como lista de verificadores de la pista «alpha», además de la lista que ya tenga. Lo creas en groups.google.com con tu cuenta y lo agregas en Play Console → Prueba cerrada → Verificadores. No hace falta compilar. Los correos de quien se une los ve Google y quien administra el grupo, nunca la app.</td></tr>
+<tr><td>D3</td><td>A quién se le enseña</td><td>Solo en la <b>app web abierta desde un teléfono Android</b> (el mismo criterio de <code>app-destino.ts</code>: «Android» y «Mobile»). Nunca en la app instalada, ni en un iPhone, ni en la computadora.</td></tr>
+<tr><td>D4</td><td>Cuándo vuelve a salir</td><td>Cerrada: vuelve a los <b>7 días</b>. Con los tres pasos hechos: no vuelve. Lo recuerda el navegador (almacenamiento local), así que no guarda nada en la base ni toca el aviso de privacidad.</td></tr>
+<tr><td>D5</td><td>Qué dice</td><td>«Jaffett23 en tu Android» y «Entra a la prueba de Google Play», con el botón «Unirme». Sin «Ayúdanos» ni explicaciones: la hoja ya dice qué hacer. En inglés: «Jaffett23 on your Android» / «Join the Google Play test» / «Join».</td></tr>
+<tr><td>D6</td><td>Cómo se mide</td><td>Los verificadores los cuenta <b>Play Console</b> (instalados, activos y comentarios), que es justo lo que mira Google. La app no suma nada; el corte del lunes lee esa captura.</td></tr>
+<tr><td>D7</td><td>Cómo viaja</td><td>Por el <b>build del sitio</b> (la app web se exporta con él): llega en minutos y sin OTA, porque la app instalada nunca lo enseña. Un componente en <code>apps/movil/src/home/</code>, sus textos en <code>es.ts</code> y <code>en.ts</code>, la regla de «a quién y cuándo» en <code>packages/reglas</code> con su prueba, y la fila <code>config.aviso_android</code> (migración 079, junto con el origen de las visitas).</td></tr>
+</tbody></table>
+</section>
+</main>
+
+<script>
+const HOJA = `
+  <div class="asa"></div>
+  <div class="ilus" data-ilus hidden><span class="c" style="width:120px;height:120px;left:-20px;top:-30px;background:rgba(239,48,147,.55)"></span><span class="c" style="width:110px;height:110px;right:-10px;bottom:-40px;background:rgba(216,255,94,.5)"></span><span class="m"></span></div>
+  <h5>Jaffett23 en tu Android</h5>
+  <p class="sub" data-sub hidden>Juega desde la app, con avisos y tarjetas en vivo.</p>
+  <ol class="pasos">
+    <li><div>Únete al grupo<small>Grupo de Google de la prueba</small></div><button class="mini" data-paso>Abrir</button></li>
+    <li><div>Acepta la prueba<small>En Google Play</small></div><button class="mini" data-paso>Abrir</button></li>
+    <li><div>Instala y entra<small>Con tu misma cuenta</small></div><button class="mini" data-paso>Instalar</button></li>
+  </ol>
+  <button class="boton sec" data-cierra>Ahora no</button>`;
+document.querySelectorAll('.tel').forEach(tel=>{
+  const hoja = tel.querySelector('[data-hoja]');
+  hoja.innerHTML = HOJA;
+  if (hoja.hasAttribute('data-con-ilus')) { hoja.querySelector('[data-ilus]').hidden=false; hoja.querySelector('[data-sub]').hidden=false; }
+  tel.querySelectorAll('[data-abre]').forEach(b=>b.addEventListener('click',()=>tel.classList.add('abierta')));
+  tel.querySelectorAll('[data-cierra]').forEach(b=>b.addEventListener('click',()=>tel.classList.remove('abierta')));
+  tel.querySelectorAll('[data-paso]').forEach(b=>b.addEventListener('click',()=>{const li=b.closest('li');li.classList.add('hecho');b.textContent='Hecho';}));
+  const x = tel.querySelector('.franja .x');
+  if (x) x.addEventListener('click',()=>{const f=tel.querySelector('.franja');f.style.display=f.style.display==='none'?'':'none';});
+});
+</script>
+</body>
+</html>
