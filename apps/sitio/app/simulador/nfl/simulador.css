@@ -18,6 +18,7 @@
 .sm-btn.prim { background: var(--magenta) !important; color: #fff !important; }
 .sm-btn.sec { background: rgba(255,255,255,.86) !important; box-shadow: 0 0 0 1px var(--linea) inset; }
 .sm-btn.osc { background: var(--tinta) !important; color: #fff !important; }
+.sm-btn.sm-historia { background: #D8FF5E !important; color: #24330A !important; }
 .sm-panel { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; padding: 14px; max-width: 640px; margin: 0 auto; width: 100%; }
 .sm-mio { display: flex; gap: 8px; flex: 1 1 280px; }
 .sm-mio select { flex: 1; min-width: 0; height: 46px; border-radius: 14px; border: 1px solid var(--linea); background: #fff; padding: 0 12px; font: 600 15px var(--f-texto); color: var(--tinta); }
@@ -85,3 +86,11 @@
 .sm-app h2 { font-size: 24px; }
 .sm-app p { color: var(--tinta-2); max-width: 52ch; margin-top: 6px; }
 @media (prefers-reduced-motion: reduce) { .sm * { transition: none !important; } }
+
+/* La historia de Instagram (artefacto 72, D oscuro, 18 dic 2026) */
+.sh { min-height: 100dvh; background: #0C0B12; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); }
+.sh-img { width: min(100%, 420px); height: auto; border-radius: 22px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); }
+.sh-acciones { width: min(100%, 420px); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.sh-acciones p { margin: 0; font-size: 13px; color: rgba(255,255,255,.6); }
+.sh-prim { width: 100%; height: 54px; background: #D8FF5E !important; color: #24330A !important; font-size: 17px; }
+.sh-volver { color: rgba(255,255,255,.75); font-weight: 700; font-size: 14px; text-decoration: none; }

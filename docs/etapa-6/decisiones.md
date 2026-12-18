@@ -1691,6 +1691,16 @@ corrida se saltó por la huella.
   izquierda, NFC por la derecha, siete columnas (Comodín, Divisional, Final, Super Bowl…), casco en círculo blanco y
   abreviatura, el 1 con «Descansa», ganador pintado con su color, campeón bajo el Super Bowl; en claro (como la
   app) y oscuro (como la C). Espera elección.
+- **ELEGIDO 18 dic 2026, 17:23 CDMX: D oscuro**, con D1 historia 1080 × 1920 y D2–D5 tal cual. **Construido:**
+  `apps/sitio/app/simulador/nfl/Historia.tsx` (Satori) servida en `/simulador/nfl/imagen?e=…&f=historia` (~3 s la
+  primera vez, 356 KB, caché de 10 min); en la web, «Historia para Instagram» en el panel de Compartir
+  (`CompartirHistoria.tsx`: baja el PNG y lo da a la hoja del teléfono como archivo; sin esa opción, abre la imagen);
+  página `/simulador/nfl/historia?e=…` (sin indexar) con la imagen y «Compartir imagen»; en la app, el botón
+  «Historia para Instagram» sobre «La llave» y «Mi equipo» abre esa página en la hoja de Safari (`abrirHistoria`,
+  expo-web-browser, ya en la compilación). Probado a 390 px en el navegador: la imagen, la página y el panel; el
+  Chromium sin pantalla no tiene hoja de compartir, así que ahí abrió la imagen (lo esperado). Sin probar: la hoja de
+  compartir de un teléfono de verdad con Instagram, y la pantalla de la app (solo revisión de tipos). Pendiente:
+  `expo-sharing` en la próxima compilación de tiendas para mandar el PNG directo desde la app.
 
 ## 11. Páginas web de Último en pie y Fantasy por liga
 

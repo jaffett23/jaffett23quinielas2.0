@@ -26,6 +26,12 @@ export const SIMULADOR = {
   vacio: "El simulador vuelve con la próxima temporada.",
   app: { titulo: "Con tu quiniela, en la app", texto: "En la app, el simulador se llena solo con tus marcadores y te dice qué necesita tu equipo." },
   nota: "Jaffett23 no está afiliado a la NFL ni a sus equipos. Los equipos se identifican por los colores de su casco.",
+  historia: {
+    titulo: "Mi llave", comodin: "Comodín", divisional: "Divisional", final: (conf: string) => `Final ${conf}`,
+    liga: (temporada: string) => `NFL · ${temporada}`, arma: (temporada: string) => `Arma la tuya · NFL ${temporada}`,
+    boton: "Historia para Instagram", preparando: "Preparando…", guardar: "Mantén presionada la imagen para guardarla.",
+    compartir: "Compartir imagen", archivo: "mi-llave-nfl.png", meta: "Mi llave de la NFL · Jaffett23",
+  },
   imagen: { titulo: "Mi postemporada NFL", campeon: "campeón", enMiEscenario: "En mi escenario", entra: (n: number) => `entra ${n}.º`, fuera: "se queda fuera", hoy: (p: string) => `hoy ${p} según Fuerza 23`, url: "jaffett23.com/simulador" },
 };
 

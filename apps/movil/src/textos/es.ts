@@ -444,7 +444,7 @@ export const es = {
     descansa: "Descansa", local: "Local", visita: "Visita", empate: "Empate", horaPorConfirmar: "por confirmar",
     tu: "Tú", quiniela: (l: number, v: number) => `Tu quiniela ${l}-${v}`, fuerza: (p: number) => `Fuerza 23 · ${p} %`,
     gana: (n: string) => `Gana ${n}`, empatan: "Mantén presionado para el empate",
-    limpiar: "Limpiar", compartir: "Compartir", laLlave: "La llave", miEquipo: "Mi equipo", cerrar: "Cerrar",
+    limpiar: "Limpiar", compartir: "Compartir", historia: "Historia para Instagram", laLlave: "La llave", miEquipo: "Mi equipo", cerrar: "Cerrar",
     mensaje: "Mi postemporada de la NFL", mensajeEquipo: (n: string) => `${n} en mi postemporada de la NFL`,
     arriba: (otros: string, motivo: string) => `Arriba de ${otros} por ${motivo}`,
     motivos: {
