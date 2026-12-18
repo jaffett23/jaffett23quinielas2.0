@@ -1803,21 +1803,54 @@ solo lectura el 14 dic a las 23:45 UTC.
 - **VALIDADO** por Braulio el 18 de diciembre de 2026, 14:47 CDMX («Se ve todo muy bien»), con
   su sesión real en /panel/tablero. Las visitas se cuentan desde el 17 de diciembre. Tema cerrado.
 
-## 13. Marketing de lanzamiento (T3)
+## 13. Seis mejoras del panel (pedido 18 dic 2026)
+
+Pedido de Braulio el 18 de diciembre de 2026 a las 14:52 de Ciudad de México: de mi lista de tres, aplicar
+el **resumen diario por correo** y las **tarjetas del tablero que llevan al detalle**; más las suyas: la
+**Bandeja como campana**, **Cuentas que se puedan recorrer** (no solo buscar), **editar y agregar piezas en
+la Tienda con vista previa** y **calcular lo que gasta Pronos en tokens**.
+
+Artefacto: `docs/etapa-6/69-panel-seis-mejoras.html` (https://claude.ai/artifact/4GQmRriJspvT27eFeJVpNd).
+Tres variantes por pieza, con la recomendada marcada:
+
+| Pieza | A | B | C | Recomiendo |
+|---|---|---|---|---|
+| Campana | El cajón | El globo | La franja | B |
+| Cuentas | La tabla | Las tarjetas | A a la Z | A |
+| Tarjetas del tablero | El cajón | Su página | Cuentas filtrada | C |
+| Correo de las 8:00 | La carta | El tablero chico | Solo si hay algo | A |
+| Taller de la tienda | Ficha con vista previa | El taller | La vitrina | A |
+| Consumo de Pronos | En Salud | En el tablero | Sección propia | A |
+
+Diez decisiones propuestas (D1–D10, detalle en el artefacto): la campana junta Bandeja e incidencias; el
+panel abre en el Tablero y la Bandeja pasa a `/panel/bandeja`; «última vez» = visitas (076) y antes la señal
+más reciente; mapa de qué lista abre cada tarjeta; correo diario 8:00 CDMX a las cuentas con rol de
+administración, solo cifras y el usuario de un caso; pieza nueva por **recolor** ahora y **dibujo propio**
+(SVG saneado con ancla) después, siempre naciendo apagada; editables nombre es/en, rareza, precio, orden y
+venta (no ranura ni clave); una OTA para que la app lea piezas de la base; Pronos guarda `usage` por llamada
+en tabla propia (siguiente migración libre, hoy 078) con precios en `config`; presupuesto de 10 USD al mes
+que al 100 % calla la voz (plantilla) hasta el día 1.
+
+Hallazgo: hoy no se guarda ningún token de Pronos (`pronos-voz.ts` descarta `usage`). En los 30 días al
+18 dic hubo ~98 llamadas de razones (167 razones) más resúmenes; estimación sin medir: 1 a 5 USD al mes.
+
+**Estado:** espera la elección de Braulio. Nada construido.
+
+## 14. Marketing de lanzamiento (T3)
 
 Pedido por Braulio el 18 de diciembre de 2026: una estrategia por fases semanales para el mayor
 número de descargas, sin esperar a que Android salga a producción pero sin perder el arranque de
 la Liga MX (J1, viernes 8 de enero) ni el Super Bowl LXI (domingo 14 de febrero). Retoma el chat
 de marketing de la v1 (26 oct – 7 nov 2026, rama `claude/happy-newton-j7pv3i` del repo de la v1).
 
-- **Paso 1 · plan:** `69-marketing-plan.html` (https://claude.ai/artifact/ERuuE6kJatsQbzLsfNYPwf).
+- **Paso 1 · plan:** `70-marketing-plan.html` (https://claude.ai/artifact/ERuuE6kJatsQbzLsfNYPwf).
   Nueve semanas (21 dic – 21 feb) en cinco fases. Tres variantes de concepto (A «¿Le ganas a
   Pronos?», **B «La quiniela de tu banda»** recomendada, C «Tres juegos, una temporada» solo para
   la semana del Clausura), tres de inversión (A orgánico, **B ≈ 8,000 MXN de pauta de prueba**
   recomendada, C ≈ 25,000) y tres de cómo enseña Pronos su marcador sin romper la regla de que
   se ve al empezar el partido (**A: reta sin revelar y revela al silbatazo**, recomendada).
   Corre con supuestos marcados porque las 14 preguntas del brief siguen abiertas.
-- **Semana 1:** `70-marketing-semana-1.html` (https://claude.ai/artifact/6nAkRBW1DDUx4qM6LLcmHh):
+- **Semana 1:** `71-marketing-semana-1.html` (https://claude.ai/artifact/6nAkRBW1DDUx4qM6LLcmHh):
   tareas por día con dueño y tiempo, y los textos, guiones y prompts listos para copiar.
 - Cinco cambios de producto que pide el plan, cada uno con su paso (y artefacto de tres
   variantes si es pantalla): origen de la visita (`?r=`), enlace de invitación (la tabla
