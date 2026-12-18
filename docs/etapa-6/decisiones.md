@@ -1850,7 +1850,25 @@ que al 100 % calla la voz (plantilla) hasta el día 1.
 Hallazgo: hoy no se guarda ningún token de Pronos (`pronos-voz.ts` descarta `usage`). En los 30 días al
 18 dic hubo ~98 llamadas de razones (167 razones) más resúmenes; estimación sin medir: 1 a 5 USD al mes.
 
-**Estado:** espera la elección de Braulio. Nada construido.
+### Lo elegido (18 dic 2026, 16:46 CDMX)
+
+| Pieza | Elegida |
+|---|---|
+| Campana | **B · El globo** |
+| Cuentas | **B · Las tarjetas**, con su Blobatar |
+| Tarjetas del tablero | **A · El cajón**, sin quitar las gráficas que ya tienen las tarjetas |
+| Correo de las 8:00 | **B · El tablero chico** |
+| Taller de la tienda | **A · Ficha con vista previa**, y que se pueda **subir un archivo** con el dibujo de la pieza |
+| Consumo de Pronos | **A · En Salud** |
+
+- D1 Las dos cosas en una campana. D2 Abrir en el Tablero. D3 Así. D4 Este mapa.
+- D5 **Solo a Braulio**, a `braulio.rl@jaffett23.com` (no a todas las cuentas con rol). La dirección vive en
+  `config`, no en el código.
+- D6 Recolor **y** cargar un archivo externo, los dos desde el principio.
+- D7 Así. D8 En una sola OTA con lo demás. D9 La tabla propia, en la siguiente migración libre (078).
+- D10 **20 dólares al mes**, y la voz se calla al llegar.
+
+**Estado:** en construcción.
 
 ## 14. Marketing de lanzamiento (T3)
 
