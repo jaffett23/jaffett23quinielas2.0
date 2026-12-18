@@ -10,7 +10,8 @@
  * se queda quieto.
  *
  * Los accesorios de los demás los trae `usePuestos`; los míos puede pasarlos la
- * pantalla con `puestos`. Su dibujo es el catálogo de packages/reglas/src/accesorios.ts.
+ * pantalla con `puestos`. Su dibujo es el catálogo de packages/reglas/src/accesorios.ts,
+ * más las piezas que nacen en el panel (ui/piezas.ts, 078).
  */
 import { adn, CAJA_CHICA, CAJA_ENTERA, capasDeAccesorios, mezclar, silueta, TINTA_BLOB as T, type Adn } from "@jaffett23/reglas";
 import type { ReactNode } from "react";
@@ -19,6 +20,7 @@ import Animated, { useReducedMotion } from "react-native-reanimated";
 import { useMemo } from "react";
 import Svg, { Circle, Defs, Ellipse, Path, RadialGradient, Rect, Stop, SvgXml } from "react-native-svg";
 import { color } from "@/tema";
+import { useExtras } from "./piezas";
 import { usePuestos } from "./puestos";
 
 /** Un número estable a partir del usuario, para quien aún no tiene semilla guardada. */
@@ -87,7 +89,10 @@ function Figura({ usuario, semilla, puestos, tamano, entero, quieto }: { usuario
   // Los accesorios son texto SVG del catálogo (packages/reglas/src/accesorios.ts): una capa detrás del cuerpo y otra delante.
   const llave = puestos.join(",");
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const capas = useMemo(() => capasDeAccesorios(f, puestos, !entero), [n, llave, entero]);
+  // Las piezas del panel (078) llegan aparte: cuando llegan, se vuelve a dibujar.
+  const extras = useExtras();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const capas = useMemo(() => capasDeAccesorios(f, puestos, !entero, extras), [n, llave, entero, extras]);
   const caja = entero ? ENTERO : RECORTE, trazo = entero ? 3 : 4;
   // El grande parpadea: los ojos van en su propia capa, debajo de lo que se lleva en la cara.
   const parpadea = entero && !quieto;

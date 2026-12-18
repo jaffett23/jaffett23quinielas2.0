@@ -13,12 +13,13 @@ import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { BlobatarGrande } from "@/ui/BlobatarGrande";
 import { Boton } from "@/ui/Boton";
+import { nombrePieza } from "@/ui/piezas";
 import { Vidrio } from "@/ui/Vidrio";
 import { type Articulo, codigoDe, useComprar, useEquipar, useTienda, type Yo } from "./datos";
 import type { Monedero } from "@/coin/datos";
 import { Vitrina } from "@/coin/Monedero";
 
-const nombreDe = (a: Articulo) => t.yo.articulo[a.clave as keyof typeof t.yo.articulo] ?? a.clave;
+const nombreDe = (a: Articulo) => nombrePieza(a.clave, a.nombre);
 const comoDe = (a: Articulo) => t.yo.como[a.clave as keyof typeof t.yo.como] ?? "";
 /** Cómo se vería: lo que llevas, más este en su ranura (lo que la ocupaba se quita). */
 const vistaCon = (puestos: string[], a: Articulo) => [...puestos.filter((c) => PIEZA[c]?.ranura !== a.ranura), a.clave];

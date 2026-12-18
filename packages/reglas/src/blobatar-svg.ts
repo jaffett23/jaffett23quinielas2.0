@@ -50,3 +50,17 @@ export function blobatarSvg(semilla: number, puestos: readonly string[], o: { ch
   const titulo = o.titulo ? `<title>${o.titulo.replace(/[<&>]/g, "")}</title>` : "";
   return `<svg viewBox="${chico ? CAJA_CHICA : CAJA_ENTERA}" xmlns="http://www.w3.org/2000/svg"${o.titulo ? ' role="img"' : ' aria-hidden="true"'}>${titulo}${propio(interior(c.detras))}${cuerpo}${propio(interior(c.delante))}</svg>`;
 }
+
+/** El Blobatar de referencia: el más cercano a la mediana de las siluetas (tope 29, manos 26 y 94). */
+export const SEMILLA_REFERENCIA = 8236;
+
+/**
+ * La plantilla para dibujar una pieza: un lienzo de 120×120 con el Blobatar de referencia
+ * en la capa «referencia», que el saneador tira al subirla. Se dibuja encima y se sube igual.
+ */
+export function plantillaSvg(): string {
+  const guia = blobatarSvg(SEMILLA_REFERENCIA, [], { id: "ref" }).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="480" height="480">`
+    + `<g id="referencia" opacity=".35">${guia}<path d="M0 29H120M26 0V120M94 0V120" stroke="#EF3093" stroke-width=".4" stroke-dasharray="2 2" fill="none"/></g>`
+    + `<g id="pieza"></g></svg>`;
+}

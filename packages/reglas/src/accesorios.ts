@@ -13,7 +13,7 @@
  * dibujar, por si llegara una lista vieja.
  */
 import type { Silueta } from "./blobatar.ts";
-import { anclar, CAPA_POR_RANURA, recolorear, resanear, type PiezaExtra } from "./piezas-extra.ts";
+import { anclar, CAPA_POR_RANURA, coloresDe, recolorear, resanear, type PiezaExtra } from "./piezas-extra.ts";
 
 export type Ranura = "cabeza" | "cara" | "cuello" | "mano" | "marco" | "efecto" | "fondo";
 export type Rareza = "comun" | "raro" | "epico" | "logro";
@@ -150,4 +150,10 @@ function dibujoExtra(p: PiezaExtra | undefined, a: Anclas): Capas | null {
     return { [capa]: anclar(limpio, p.dibujo.ancla ?? "fijo", a) };
   }
   return null;
+}
+
+/** Los colores que un recolor puede cambiar en una pieza del código (los de su dibujo, no los degradados compartidos). */
+export function coloresRecoloreables(clave: string): string[] {
+  const r = DIBUJO[clave]?.({ t: 29, f: 92, i: 26, d: 94 });
+  return r ? coloresDe(`${r.fon ?? ""}${r.det ?? ""}${r.del ?? ""}`).slice(0, 8) : [];
 }

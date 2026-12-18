@@ -148,3 +148,104 @@ table.lista { width: 100%; border-collapse: collapse; }
 .partes > span { display: block; height: 100%; flex-basis: 0; }
 .tono-azul { background: #1F86EA; } .tono-verde { background: var(--verde); } .tono-magenta { background: var(--magenta); } .tono-tinta { background: var(--tinta); } .tono-velo { background: var(--velo); }
 .pie-tablero { max-width: 90ch; }
+/* Seis mejoras (078, artefacto 69) · la campana (1 · B) */
+.cuerpo { position: relative; }
+.cabecera { position: relative; z-index: 20; display: flex; justify-content: flex-end; height: 0; }
+.cabecera + h1 { padding-right: 56px; }
+.campana-caja { position: relative; }
+.campana { position: relative; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: #fff; border: 1px solid var(--linea); color: var(--tinta); cursor: pointer; }
+.campana:hover { border-color: rgba(20, 10, 40, 0.3); }
+.campana.abierta { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.campana svg { width: 20px; height: 20px; }
+.campana .punto { position: absolute; top: -6px; right: -7px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--magenta); color: #fff; font: 700 11.5px/20px "DM Sans", system-ui, sans-serif; text-align: center; box-shadow: 0 0 0 2px var(--fondo); }
+.campana .punto.ambar { right: auto; left: -7px; background: #E8A100; color: #1F1500; }
+.globo { position: absolute; top: 52px; right: 0; width: min(370px, calc(100vw - 28px)); max-height: min(70vh, 560px); overflow: auto; background: #fff; border-radius: 16px; box-shadow: 0 24px 50px -16px rgba(30, 10, 60, 0.4), 0 0 0 1px var(--linea); padding: 8px; transform-origin: top right; animation: globo-entra 160ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes globo-entra { from { opacity: 0; transform: translateY(-4px) scale(0.97); } }
+@media (prefers-reduced-motion: reduce) { .globo { animation: none; } }
+.caso { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px; border-radius: 12px; text-decoration: none; }
+.caso:hover, .caso:focus-visible { background: var(--velo); }
+.caso > i { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; background: var(--magenta); }
+.caso > i.am { background: #E8A100; }
+.caso b { display: block; font-size: 14px; line-height: 1.3; }
+.caso small { display: block; color: var(--tinta-2); font-size: 12.5px; overflow-wrap: anywhere; }
+.caso .vence { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--rojo-fondo); color: var(--rojo); white-space: nowrap; }
+.caso .vence.ok { background: var(--velo); color: var(--tinta-2); }
+.pie-globo { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--linea); padding: 10px 10px 6px; margin: 2px 0 6px; font-size: 13.5px; font-weight: 700; }
+.pie-globo a { color: var(--magenta-tinta); text-decoration: none; }
+.pie-globo a:hover { text-decoration: underline; }
+.nada { display: grid; place-items: center; gap: 6px; padding: 26px 10px; color: var(--tinta-2); text-align: center; }
+.nada .ok { width: 40px; height: 40px; border-radius: 50%; background: #DDF3E6; color: var(--verde); display: grid; place-items: center; font-size: 20px; font-weight: 800; }
+/* · el cajón de las tarjetas (3 · A) */
+.diez .tarjeta.clic { position: relative; transition: box-shadow 150ms, border-color 150ms; }
+.diez .tarjeta.clic:hover { border-color: rgba(20, 10, 40, 0.28); box-shadow: 0 10px 24px -14px rgba(30, 10, 60, 0.35); }
+.diez .tarjeta.abierta { border-color: var(--tinta); }
+.diez .tarjeta .estira { text-decoration: none; color: inherit; }
+.diez .tarjeta .estira::before { content: ""; position: absolute; inset: 0; border-radius: 16px; z-index: 1; }
+.diez .tarjeta .estira:focus-visible { outline: none; }
+.diez .tarjeta .estira:focus-visible::before { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.diez .tarjeta .barritas { position: relative; z-index: 2; }
+.velo-cajon { position: fixed; inset: 0; background: rgba(12, 11, 18, 0.28); z-index: 30; animation: velo-entra 180ms ease-out; }
+.cajon { position: fixed; top: 0; right: 0; bottom: 0; width: min(400px, 100vw); background: #fff; box-shadow: -24px 0 50px -20px rgba(30, 10, 60, 0.35); border-left: 1px solid var(--linea); padding: 18px 14px 12px; display: flex; flex-direction: column; gap: 12px; z-index: 31; animation: cajon-entra 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.cajon header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 0 4px; }
+.cajon h2 { margin: 0 0 2px; }
+.cajon .pestanas { margin: 0; padding: 0 4px; }
+.cajon .x { width: 36px; height: 36px; flex: none; border-radius: 10px; background: var(--velo); display: grid; place-items: center; font-size: 15px; text-decoration: none; }
+.cajon .pie-globo { margin: auto 0 0; }
+@keyframes cajon-entra { from { transform: translateX(24px); opacity: 0; } }
+@keyframes velo-entra { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cajon, .velo-cajon { animation: none; } }
+.gente { list-style: none; margin: 0; padding: 0; overflow: auto; flex: 1; min-height: 0; }
+.gente a { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px; border-radius: 12px; text-decoration: none; }
+.gente a:hover, .gente a:focus-visible { background: var(--velo); }
+.gente b { font-size: 14px; }
+.gente small { display: block; color: var(--tinta-2); font-size: 12.5px; }
+.mini { width: 34px; height: 34px; display: block; flex: none; }
+.mini svg, .blob svg { display: block; width: 100%; height: 100%; }
+/* · Cuentas en tarjetas (2 · B) */
+.filtros-cuentas { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; margin-bottom: 14px; }
+.filtros { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; min-width: 0; }
+.filtros a { min-height: 36px; padding: 6px 12px; border-radius: 99px; background: #fff; border: 1px solid var(--linea); font-weight: 600; font-size: 13px; display: inline-flex; gap: 6px; align-items: center; text-decoration: none; white-space: nowrap; }
+.filtros a b { font-variant-numeric: tabular-nums; color: var(--tinta-2); font-weight: 700; }
+.filtros a[aria-current="page"] { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+.filtros a[aria-current="page"] b { color: rgba(255, 255, 255, 0.75); }
+.orden { display: flex; gap: 6px; align-items: center; }
+.orden select { width: auto; }
+.rejilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.tarj { height: 100%; background: #fff; border: 1px solid var(--linea); border-radius: 16px; padding: 14px 10px; display: grid; justify-items: center; align-content: start; gap: 3px; text-align: center; text-decoration: none; transition: border-color 150ms, box-shadow 150ms; }
+.tarj:hover { border-color: rgba(20, 10, 40, 0.28); box-shadow: 0 10px 24px -14px rgba(30, 10, 60, 0.35); }
+.tarj.elegida { border-color: var(--magenta); background: #FDEAF4; }
+.tarj .blob { width: 64px; height: 64px; display: block; margin-bottom: 4px; }
+.tarj b { font-size: 14.5px; overflow-wrap: anywhere; }
+.tarj .marcas { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 4px; }
+.paginas { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-weight: 700; }
+.paginas a { text-decoration: none; padding: 8px 12px; border-radius: 10px; background: var(--velo); min-height: 40px; display: inline-flex; align-items: center; }
+@media (max-width: 900px) { .rejilla { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } .orden { width: 100%; } .orden label { flex: 1; } .orden select { width: 100%; } }
+.cab-ficha { display: flex; align-items: center; gap: 12px; } .cab-ficha .blob { width: 72px; height: 72px; flex: none; } .cab-ficha h2 { margin: 0; overflow-wrap: anywhere; }
+/* · el taller de la tienda (5 · A) */
+.barra-tienda { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.barra-tienda .boton { text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; color: #fff; }
+.barra-tienda .boton[aria-current="page"] { background: var(--magenta); }
+.con-muestra { display: flex; gap: 10px; align-items: flex-start; }
+.con-muestra .mini { width: 38px; height: 38px; border-radius: 10px; background: var(--velo); }
+.blob.grande { width: 120px; height: 120px; display: block; margin: 0 auto; }
+.taller { display: grid; gap: 12px; padding: 0 14px 14px; }
+.detalle .caja .taller { padding: 0; }
+.vista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 0.6fr; gap: 6px; align-items: end; background: linear-gradient(180deg, #FBFAFD, #F1EEF6); border: 1px solid var(--linea); border-radius: 14px; padding: 10px; }
+.vista .blob { display: block; width: 100%; aspect-ratio: 1; }
+.vista .blob.chico { border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--linea); align-self: center; }
+.colores { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.color { display: flex !important; flex-direction: row; align-items: center; gap: 6px !important; padding: 6px 8px; border: 1px solid var(--linea); border-radius: 10px; background: #fff; }
+.color .muestra { width: 22px; height: 22px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); flex: none; }
+.color input[type="color"] { width: 34px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; }
+.color code { font-size: 11.5px; color: var(--tinta-2); }
+.taller .clave { margin: -6px 0 0; font-family: ui-monospace, monospace; }
+.taller .archivo { align-items: end; }
+.taller .archivo .boton { text-decoration: none; display: inline-flex; align-items: center; }
+.panel input[type="file"] { font: inherit; font-size: 13px; padding: 8px; border: 1px dashed rgba(20, 10, 40, 0.3); border-radius: 10px; background: #fff; width: 100%; min-height: 44px; }
+.taller .nota { margin: 0; color: var(--tinta-2); font-size: 12.5px; }
+/* · lo que gasta Pronos (6 · A) */
+.tarjeta.consumo { grid-column: span 2; }
+.tarjeta.consumo .rot { align-items: center; flex-wrap: wrap; }
+.ultimas > summary { cursor: pointer; font-weight: 700; font-size: 13px; min-height: 32px; display: flex; align-items: center; }
+.ultimas .lista-simple { margin-top: 6px; }
+@media (max-width: 900px) { .tarjeta.consumo { grid-column: auto; } }

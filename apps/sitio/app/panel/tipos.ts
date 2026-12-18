@@ -69,8 +69,8 @@ export type Libro = {
 export type FilaArticulo = {
   id: number; clave: string; tipo: string; ranura: string | null; rareza: string; precio: number | null; obtencion: string; activo: boolean;
   tienen: number; regaladas: number; puestos: number; compras_30: number;
-};
-export type Articulo = Omit<FilaArticulo, "tienen" | "regaladas" | "puestos" | "compras_30"> & {
+} & Partial<CamposPieza>;
+export type Articulo = Omit<FilaArticulo, "regaladas" | "puestos" | "compras_30"> & { creada_en?: string | null; creada_por?: string | null;
   quienes: { usuario: string; desde: string; regalada_por: string | null; puesta: boolean; comprada: boolean }[];
   historial: { accion: string; fecha: string; por: string | null; motivo: string | null; usuario: string | null; precio_antes: number | null; precio: number | null }[];
 };
@@ -113,4 +113,42 @@ export type Tablero = {
   grupos: { total: number; nuevos_7d: number; miembros_promedio: number | null };
   juegos: { uep: number; uep_vivas: number; fantasy: number };
   avisos: { personas: number; ios: number; android: number };
+};
+
+// ── Seis mejoras del panel (078) ────────────────────────────────────────────
+export type Presupuesto = { gastado: number; tope: number; puede: boolean; pct: number };
+/** Lo que contesta `admin_campana()`: lo más viejo primero, seis de cada cosa como mucho. */
+export type Campana = {
+  casos_total: number;
+  casos: { id: number; tipo: "reclamo" | "reporte"; motivo: string; creado_en: string; vence_en: string; de: string | null; contra: string | null; grupo: string | null }[];
+  incidencias_total: number;
+  incidencias: { clave: string; tipo: string; titulo: string; detalle: string | null; desde: string }[];
+  pronos: Presupuesto | null;
+};
+export type FilaLista = {
+  id: string; usuario: string; pais: string; alta: string; ultima: string | null; predicciones_30: number; grupos: number;
+  avisos: boolean; es_ia: boolean; interna: boolean; suspendida: boolean; borrado: boolean; semilla: number | null; puestos: string[];
+};
+/** Lo que contesta `admin_lista_cuentas()`: 48 por página, con los conteos de cada filtro. */
+export type ListaCuentas = {
+  filtro: string; orden: string; pagina: number; por_pagina: number; buscar: string | null; total: number;
+  conteos: Record<string, number>; filas: FilaLista[];
+};
+export type ConsumoPronos = Presupuesto & {
+  mes: { llamadas: number; entrada: number; salida: number; cache_lectura: number; cache_escritura: number };
+  por_uso: Record<string, { llamadas: number; costo: number }>;
+  serie: { dia: string; costo: number }[];
+  ultimas: { fecha: string; uso: string; modelo: string; entrada: number; salida: number; cache: number; costo: number; detalle: string | null }[];
+  precios: Record<string, { entrada: number; salida: number; cache_lectura: number; cache_escritura: number }> | null;
+  desde: string | null;
+};
+/** Una pieza del panel en la base (`piezas_extra()`, 078). */
+export type PiezaBase = {
+  clave: string; ranura: "cabeza" | "cara" | "cuello" | "mano" | "marco" | "efecto" | "fondo"; base: string | null; colores: Record<string, string> | null;
+  dibujo: { svg: string; capa: "del" | "det" | "fon"; ancla: "cabeza" | "mano_der" | "mano_izq" | "fijo" } | null; nombre: { es: string; en: string };
+};
+/** Los campos que la 078 agregó a cada pieza del catálogo. */
+export type CamposPieza = {
+  nombre_es: string | null; nombre_en: string | null; base: string | null; colores: Record<string, string> | null;
+  dibujo: PiezaBase["dibujo"]; orden: number | null; nueva: boolean;
 };

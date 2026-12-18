@@ -68,13 +68,23 @@ function cliente(): Anthropic | null {
   return process.env.ANTHROPIC_API_KEY ? new Anthropic({ maxRetries: 1, timeout: 60_000 }) : null;
 }
 
+/**
+ * El presupuesto de la voz (078, D10: 20 dólares al mes). Antes de cada llamada se pregunta
+ * si queda; después se anota lo que costó (Postgres pone el precio). Si la base todavía no
+ * sabe de presupuestos, se escribe como siempre: el contador nunca deja a Pronos sin voz por
+ * una falla suya, solo por llegar al tope.
+ */
+export type Contador = { puede: () => Promise<boolean>; anotar: (uso: "razones" | "resumen", u: Uso, detalle: string) => Promise<void> };
+export type Uso = { input_tokens: number; output_tokens: number; cache_read_input_tokens?: number | null; cache_creation_input_tokens?: number | null };
+
 const Razones = z.object({ razones: z.array(z.object({ partido_id: z.number(), razon: z.string() })) });
 
 /** Una razón por marcador. Lo que el modelo no devuelva, o devuelva mal, sale de la plantilla. */
-export async function escribirRazones(partidos: ParaRazon[]): Promise<{ razones: Map<number, string>; escritas: number; error?: string }> {
+export async function escribirRazones(partidos: ParaRazon[], contador?: Contador): Promise<{ razones: Map<number, string>; escritas: number; error?: string }> {
   const razones = new Map(partidos.map((p) => [p.partido_id, razonDePlantilla(p)]));
   const c = cliente();
   if (!c || !partidos.length) return { razones, escritas: 0 };
+  if (contador && !(await contador.puede())) return { razones, escritas: 0, error: "presupuesto" };
   try {
     const r = await c.messages.parse({
       model: MODELO_VOZ,
@@ -85,6 +95,7 @@ export async function escribirRazones(partidos: ParaRazon[]): Promise<{ razones:
         `Ya decidí estos marcadores para la quiniela. Escribe la razón de cada uno: UNA frase de máximo 110 caracteres, que explique por qué ese marcador con el dato que más pese (favorito claro, partido parejo, pocos o muchos goles o puntos, forma, bajas). Que no se repitan las fórmulas entre partidos.\n\n`
         + `Datos (probabilidades en %, «previa» compara local contra visitante en %, «bajas» es cuántos jugadores no están y, si viene «quienes», cuáles; nombra a un jugador solo si viene ahí):\n${JSON.stringify(partidos)}` }],
     });
+    await contador?.anotar("razones", r.usage, `${partidos.length} ${partidos.length === 1 ? "marcador" : "marcadores"}`);
     if (r.stop_reason === "refusal" || !r.parsed_output) return { razones, escritas: 0, error: `sin_respuesta:${r.stop_reason}` };
     let escritas = 0;
     for (const x of r.parsed_output.razones) {
@@ -101,10 +112,11 @@ export async function escribirRazones(partidos: ParaRazon[]): Promise<{ razones:
 const Texto = z.object({ titulo: z.string(), cuerpo: z.string() });
 
 /** El resumen de una jornada: igual para todos. Uno por llamada: son pocos y cada uno lleva sus hechos. */
-export async function escribirResumen(j: HechosJornada): Promise<{ resumen: Resumen; escrito: boolean; error?: string }> {
+export async function escribirResumen(j: HechosJornada, contador?: Contador): Promise<{ resumen: Resumen; escrito: boolean; error?: string }> {
   const plantilla = resumenDePlantilla(j);
   const c = cliente();
   if (!c) return { resumen: plantilla, escrito: false };
+  if (contador && !(await contador.puede())) return { resumen: plantilla, escrito: false, error: "presupuesto" };
   try {
     const r = await c.messages.parse({
       model: MODELO_VOZ,
@@ -116,6 +128,7 @@ export async function escribirResumen(j: HechosJornada): Promise<{ resumen: Resu
         + `Cuenta cómo te fue, tu mejor acierto y tu peor fallo, y cuánta gente te ganó. Si te ganaron, reconócelo; si no, presume con medida.\n\n`
         + `Hechos («puso» es mi marcador, «real» el resultado, «puntos» los que saqué de 3; «le_ganaron» son los jugadores con más puntos que yo, de «jugadores»):\n${JSON.stringify(j.hechos)}` }],
     });
+    await contador?.anotar("resumen", r.usage, `${j.liga} · ${j.jornada}`);
     const t = r.parsed_output;
     if (r.stop_reason === "refusal" || !t) return { resumen: plantilla, escrito: false, error: `sin_respuesta:${r.stop_reason}` };
     const titulo = t.titulo.replace(/\s+/g, " ").trim(), cuerpo = t.cuerpo.replace(/\s+/g, " ").trim();
