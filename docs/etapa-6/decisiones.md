@@ -1052,6 +1052,12 @@ sección «La Champions» de `packages/reglas/src/fantasy.ts`, con sus pruebas:
   jugó 25 minutos). Tres titulares sin minutos y la banca tampoco jugó: nadie entró, bien. Retos:
   Más de 25 y Muro (2 puntos, +6 tras la 073). La Live Activity de Fantasy salió en su iPhone
   (TestFlight) y terminó con la tarjeta final al cerrar la jornada (14 dic 21:57 UTC).
+- **Goles y asistencias en vivo desde la lista de goles** (pedido de Braulio el 18 de diciembre de
+  2026, 14:39 CDMX). La 2.ª asistencia de Lautaro (43') tardó ~6 min en la hoja del jugador. Ahora,
+  mientras se juega, goles y asistencias son lo mayor entre la hoja y la lista de goles; al terminar
+  manda la hoja (`packages/ingesta/src/fantasy.ts`, main 9205af9, prueba nueva). Comprobado en el
+  Lecce–Inter: el gol de Geubbels (55') y la asistencia de N'Dri entraron en la primera pasada tras
+  el gol (21:05:52 UTC). Lo que queda de espera es el ciclo de la ingesta de cifras (cada 5 min).
 
 ## LFA · pitch a la liga (9 de diciembre de 2026)
 
