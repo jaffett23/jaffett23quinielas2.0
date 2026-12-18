@@ -16,7 +16,7 @@ import {
   EMPATE, codificarEscenario, equiposConConferencia, horasPorConfirmar, indicesDeSemana, leerEscenario, numeroSemana,
   resolverSimulador, semanaActual, tocar, type Conferencia, type Escenario,
 } from "@jaffett23/reglas";
-import { compartirSimulador, enlaceSimulador, type Imagen } from "@/simulador/compartir";
+import { abrirHistoria, compartirSimulador, enlaceSimulador, type Imagen } from "@/simulador/compartir";
 import { useQuinielaSimulador, useSimulador, useTuEquipo } from "@/simulador/datos";
 import { Medidor } from "@/simulador/Medidor";
 import { FilaMitades, LlaveConferencia, TablaSimulador, type Equipos } from "@/simulador/Piezas";
@@ -73,6 +73,12 @@ function Tablero({ datos, enlace }: { datos: NonNullable<ReturnType<typeof useSi
     const mensaje = imagen === "equipo" && mio ? t.simulador.mensajeEquipo(equipos[mio]?.nombre ?? "") : t.simulador.mensaje;
     const salida = await compartirSimulador(url, mensaje).catch(() => "nada" as const);
     setAviso(salida === "copiado" ? url : null);
+  };
+  // La historia de Instagram (artefacto 72, D oscuro, 18 dic 2026): se abre en la hoja de Safari
+  // con su «Compartir imagen» mientras llega expo-sharing con la próxima compilación.
+  const historia = async () => {
+    setCompartiendo(false);
+    await abrirHistoria(codificarEscenario(sim.pendientes, r)).catch(() => {});
   };
 
   return (
@@ -134,6 +140,9 @@ function Tablero({ datos, enlace }: { datos: NonNullable<ReturnType<typeof useSi
       <View style={[e.pie, { paddingBottom: margen.bottom + 92 }]} pointerEvents="box-none">
         <Vidrio style={e.pieCaja}>
           {aviso ? <Text style={e.aviso} numberOfLines={1} selectable>{aviso}</Text> : null}
+          {compartiendo ? (
+            <Boton texto={t.simulador.historia} alPulsar={() => void historia()} />
+          ) : null}
           {compartiendo ? (
             <View style={e.pieFila}>
               <View style={{ flex: 1 }}><Boton texto={t.simulador.laLlave} papel="oscuro" alPulsar={() => void compartir("llave")} /></View>

@@ -17,6 +17,7 @@ export const ACCION: Record<string, string> = {
   grupo_imagen_quitada: "Quitó la imagen de un grupo",
   temporada_anunciada: "Anunció una temporada para los grupos de Último en pie",
   temporada_coronada: "Coronó una temporada",
+  pieza_creada: "Creó una pieza de la tienda", pieza_editada: "Editó una pieza de la tienda",
 };
 export const ERROR: Record<string, string> = {
   falta_motivo: "Escribe el motivo: al menos 10 caracteres.", dias_invalidos: "El veto va de 1 a 90 días.", ya_atendido: "Ese caso ya estaba atendido.", sin_veto: "Ese veto ya estaba levantado.",
@@ -38,6 +39,14 @@ export const ERROR: Record<string, string> = {
   noticia_no_encontrada: "Esa noticia ya no está guardada.", palabra_invalida: "La palabra va de 3 a 40 letras.", url_invalida: "La dirección empieza con https://.",
   fuente_repetida: "Esa dirección ya es otra fuente.", fuente_no_encontrada: "Esa fuente ya no existe.", feed_vacio: "En esa dirección no salió ninguna nota que se pueda leer: no se guardó.",
   no_admin: "Tu cuenta no administra.", falta_segundo_factor: "Falta el código de tu app de autenticación. Vuelve a entrar.",
+  // 078 · la tienda
+  clave_invalida: "La clave va de 3 a 30 letras minúsculas, números o guion bajo, y empieza con letra.", clave_repetida: "Ya hay una pieza con esa clave: cambia el nombre.",
+  ranura_invalida: "Esa ranura no existe.", rareza_invalida: "La rareza es común, rara o épica (las de logro no cambian).", base_o_dibujo: "Una pieza nueva sale de un recolor o de un archivo, no de los dos.",
+  base_invalida: "Solo se recolorea una pieza original de la tienda.", ranura_de_la_base: "El recolor va en la misma ranura que su pieza original.",
+  colores_invalidos: "Cambia al menos un color (y como mucho ocho).", colores_sin_base: "Esa pieza no es un recolor.", ya_la_tienen: "Alguien ya la tiene: su dibujo y sus colores ya no cambian.",
+  sin_dibujo: "Esa pieza no tiene dibujo propio.", orden_invalido: "El orden va de 0 a 999.", filtro_invalido: "Ese filtro no existe.",
+  svg_no_es_svg: "El archivo no es un SVG.", svg_vacio: "El SVG no trae ninguna forma que se pueda dibujar.", svg_muy_grande: "El SVG pesa demasiado: debe quedar en 8 KB ya limpio.",
+  svg_demasiadas_formas: "El SVG trae más de 300 formas: simplifícalo.", falta_archivo: "Elige el archivo SVG de la pieza.", sin_colores: "Cambia al menos un color.",
 };
 export const errorDe = (codigo: string) => Object.entries(ERROR).find(([k]) => codigo.includes(k))?.[1] ?? "No se pudo. Inténtalo de nuevo.";
 
@@ -132,4 +141,95 @@ export const TABLERO = {
   nRegistradas: (n: number) => `${cifra.format(n)} registradas`,
   pie: "Sin Pronos, sin cuentas internas ni de revisión y sin las que esperan su borrado. Activa: abrió la app o jugó ese día. Días de Ciudad de México.",
   visitas: (desde: string | null) => (desde ? `Las aperturas de la app se cuentan desde el ${enDia(desde)}; antes, solo quien jugó o abrió con avisos.` : "Las aperturas de la app empiezan a contarse con la próxima actualización; hasta entonces, solo quien jugó o abrió con avisos."),
+};
+
+// ── Seis mejoras del panel (078, artefacto 69, elegido el 18 dic 2026) ──────
+const plural = (n: number, uno: string, varios: string) => `${cifra.format(n)} ${n === 1 ? uno : varios}`;
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+export const dolares = (n: number) => usd.format(n);
+export const tokens = (n: number) => (n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1)} M` : n >= 1_000 ? `${Math.round(n / 1_000)} k` : cifra.format(n));
+
+/** La campana (1 · B «El globo»): reportes y reclamos en magenta, Salud en ámbar. */
+export const CAMPANA = {
+  boton: (casos: number, salud: number) => (casos + salud === 0 ? "Pendientes: nada" : `Pendientes: ${plural(casos, "caso", "casos")} y ${plural(salud, "aviso", "avisos")} de Salud`),
+  nada: "Nada pendiente",
+  bandeja: "Abrir la bandeja",
+  salud: "Abrir Salud",
+  vence: (iso: string, ahora = Date.now()) => {
+    const h = Math.round((Date.parse(iso) - ahora) / 3_600_000);
+    return h <= 0 ? "Vencido" : h < 24 ? `Vence en ${h} h` : `Vence en ${Math.round(h / 24)} d`;
+  },
+  caso: (motivo: string, de: string | null, contra: string | null, grupo: string | null) => ({
+    titulo: MOTIVO[motivo] ?? motivo,
+    detalle: `${de ?? "Alguien"} → ${contra ?? (grupo ? `el grupo ${grupo}` : "—")}`,
+  }),
+  pronos: (gastado: number, tope: number) => `Pronos lleva ${dolares(gastado)} de ${dolares(tope)} este mes`,
+  pronosPie: "Al llegar al tope, su voz se calla hasta el día 1.",
+  mas: (n: number, de: number) => `${n} de ${de}`,
+  desde: (iso: string, ahora = Date.now()) => haceMin(iso, ahora).replace(/^hace /, ""),
+};
+
+/** Cuentas (2 · B «Tarjetas»): los filtros son los mismos cortes del tablero. */
+export const FILTRO_CUENTAS: [string, string][] = [
+  ["todas", "Todas"], ["nuevas_7", "Nuevas · 7 días"], ["activas_hoy", "Activas hoy"], ["activas_7", "Activas · 7 días"], ["activas_30", "Activas · 30 días"],
+  ["no_volvieron", "No volvieron"], ["sin_llenar", "Activas sin llenar"], ["uep", "Último en pie"], ["fantasy", "Fantasy"], ["sin_avisos", "Sin avisos"],
+  ["suspendidas", "Suspendidas"], ["borrandose", "Borrándose"],
+];
+export const ORDEN_CUENTAS: [string, string][] = [["ultima", "Última vez"], ["alta", "Alta"], ["predicciones", "Predicciones · 30 días"], ["usuario", "Usuario"]];
+
+/** De cada tarjeta del tablero a su lista (3 · A «El cajón», D4). Grupos va directo a su página. */
+export const CAJON: Record<string, { filtro: string; titulo: string; otro?: { filtro: string; titulo: string } }> = {
+  registradas: { filtro: "todas", titulo: "Registradas" },
+  hoy: { filtro: "activas_hoy", titulo: "Activas hoy" },
+  semana: { filtro: "activas_7", titulo: "Activas · 7 días" },
+  mes: { filtro: "activas_30", titulo: "Activas · 30 días" },
+  vuelven: { filtro: "no_volvieron", titulo: "No volvieron esta semana" },
+  predicciones: { filtro: "sin_llenar", titulo: "Activas que no llenaron" },
+  llenaron: { filtro: "sin_llenar", titulo: "Activas que no llenaron" },
+  juegos: { filtro: "uep", titulo: "Último en pie", otro: { filtro: "fantasy", titulo: "Fantasy" } },
+  avisos: { filtro: "sin_avisos", titulo: "Sin avisos" },
+};
+
+export const CUENTAS = {
+  titulo: "Cuentas",
+  buscar: "Usuario o correo", buscarBoton: "Buscar", ordenar: "Ordenar",
+  cerrar: "Cerrar", enCuentas: "Abrir en Cuentas", nadie: "Nadie en esta lista.",
+  personas: (n: number) => plural(n, "persona", "personas"),
+  ultima: (iso: string | null) => haceMin(iso),
+  predicciones: (n: number) => plural(n, "predicción", "predicciones"),
+  grupos: (n: number) => plural(n, "grupo", "grupos"),
+  pagina: (p: number, de: number) => `Página ${p} de ${de}`,
+  anterior: "← Anterior", siguiente: "Siguiente →",
+  ia: "IA", interna: "Interna", sinAvisos: "Sin avisos", suspendida: "Suspendida", borrandose: "Borrándose",
+};
+
+/** Lo que gasta Pronos (6 · A, en Salud). Precios por millón de tokens, en dólares. */
+export const PRONOS_CONSUMO = {
+  titulo: "Voz de Pronos · este mes",
+  de: (gastado: number, tope: number) => `${dolares(gastado)} de ${dolares(tope)}`,
+  llamadas: (n: number) => plural(n, "llamada", "llamadas"),
+  entrada: "Entrada", salida: "Salida", cache: "Caché",
+  callada: "Llegó al tope: hasta el día 1 escribe con su plantilla.",
+  sinDatos: "Aún no hay llamadas anotadas: se cuentan desde la próxima corrida de Pronos.",
+  dia: (d: string, costo: number) => `${enDia(d)} · ${dolares(costo)}`,
+  usos: { razones: "Razones", resumen: "Resúmenes" } as Record<string, string>,
+  ultimas: "Últimas llamadas",
+  precio: (p: { entrada: number; salida: number }) => `${dolares(p.entrada)} / ${dolares(p.salida)} por millón`,
+};
+
+/** El taller de la tienda (5 · A «Ficha con vista previa», D6–D7). */
+export const TALLER = {
+  nueva: "Pieza nueva", recolor: "Recolor de una pieza", archivo: "Desde un archivo SVG",
+  hechaDe: "Pieza original", color: (i: number) => `Color ${i + 1}`, original: "Original",
+  nombre: "Nombre", nombreEn: "Nombre en inglés", rareza: "Rareza", precio: "Precio en Chispas", orden: "Orden en su ranura (0–999)",
+  ranura: "Ranura", capa: "Capa", ancla: "Se mueve con", archivoCampo: "Archivo SVG (120 × 120)",
+  crear: "Crear apagada", guardar: "Guardar cambios", plantilla: "Descargar la plantilla",
+  capas: { del: "Delante", det: "Detrás", fon: "Fondo" } as Record<string, string>,
+  anclas: { cabeza: "La cabeza", mano_der: "La mano derecha", mano_izq: "La mano izquierda", fijo: "Nada (fija)" } as Record<string, string>,
+  bloqueada: "Alguien ya la tiene: el dibujo y los colores quedan fijos.",
+  nueva_hecha: "Pieza creada, apagada. Revísala y enciéndela cuando esté lista.",
+  editada: "Pieza guardada.",
+  editar: "Editar la pieza",
+  delPanel: "Del panel",
+  elementos: (n: number) => plural(n, "forma", "formas"),
 };

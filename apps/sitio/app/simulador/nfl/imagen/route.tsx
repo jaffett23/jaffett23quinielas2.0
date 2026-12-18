@@ -2,6 +2,7 @@
  * La imagen para compartir (elegida el 14 de diciembre de 2026: dos opciones al compartir).
  *   ?e=…            la llave: las dos conferencias a los lados y el campeón al centro;
  *   ?e=…&v=equipo&t=<id>   «Mi equipo» (pieza C): dónde queda tu equipo en tu escenario.
+ *   ?e=…&f=historia  la historia de Instagram, 1080 × 1920 (artefacto 72, D oscuro, 18 dic 2026).
  * Es la vista previa (opengraph) del enlace que comparte la app o la web. Sin escudos: cascos.
  */
 import { readFile } from "node:fs/promises";
@@ -11,6 +12,7 @@ import { equiposConConferencia, leerEscenario, marcaTexto, porcentajeTexto, reso
 import { leerSimulador } from "../../../../lib/simulador-datos";
 import { SIMULADOR as T } from "../../../../lib/simulador-textos";
 import { Casco, pintura } from "../Casco";
+import { HISTORIA, Historia } from "../Historia";
 
 const ANCHO = 1200, ALTO = 630;
 // Las fuentes de la marca (OFL), de assets/fuentes: Bricolage para los títulos y DM Sans para lo demás.
@@ -42,6 +44,14 @@ export async function GET(peticion: Request) {
   const equipos: Record<string, EquipoSimulador> = Object.fromEntries(datos.equipos.map((x) => [x.id, x]));
   const r = resolverSimulador(equiposConConferencia(datos.equipos), datos.simulacion, leerEscenario(q.get("e")?.slice(0, 400), datos.simulacion.pendientes));
   const cabecera = { headers: { "Cache-Control": "public, max-age=600, s-maxage=600" }, fonts: await fuentes };
+
+  if (q.get("f") === "historia") {
+    const cruces = Object.fromEntries(r.llave.cruces.map((c) => [c.clave, c]));
+    return new ImageResponse(
+      <Historia equipos={equipos} siembra={{ AFC: r.siembra.AFC.sembrados, NFC: r.siembra.NFC.sembrados }} cruces={cruces} campeon={r.llave.campeon} temporada={datos.temporada} />,
+      { width: HISTORIA.ancho, height: HISTORIA.alto, ...cabecera },
+    );
+  }
 
   const t = q.get("t");
   if (q.get("v") === "equipo" && t && equipos[t]) {

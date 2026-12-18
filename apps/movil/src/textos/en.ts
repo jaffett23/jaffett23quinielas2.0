@@ -444,7 +444,7 @@ export const en: Textos = {
     descansa: "Bye", local: "Home", visita: "Away", empate: "Tie", horaPorConfirmar: "TBD",
     tu: "You", quiniela: (l: number, v: number) => `Your pick ${l}-${v}`, fuerza: (p: number) => `Fuerza 23 · ${p}%`,
     gana: (n: string) => `${n} wins`, empatan: "Long press for a tie",
-    limpiar: "Clear", compartir: "Share", laLlave: "The bracket", miEquipo: "My team", cerrar: "Close",
+    limpiar: "Clear", compartir: "Share", historia: "Instagram story", laLlave: "The bracket", miEquipo: "My team", cerrar: "Close",
     mensaje: "My NFL playoffs", mensajeEquipo: (n: string) => `${n} in my NFL playoffs`,
     arriba: (otros: string, motivo: string) => `Ahead of ${otros} on ${motivo}`,
     motivos: {

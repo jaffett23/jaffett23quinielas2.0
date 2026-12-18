@@ -5,11 +5,11 @@
  */
 import { medir, type Medida } from "@jaffett23/reglas";
 import Link from "next/link";
-import { cuando, elDia, haceMin, INCIDENCIA } from "../../../../lib/panel-textos";
+import { cuando, dolares, elDia, haceMin, INCIDENCIA, PRONOS_CONSUMO as P, tokens } from "../../../../lib/panel-textos";
 import { llamar } from "../../../../lib/supabase-servidor";
 import { Accion } from "../../Accion";
 import { correrIngesta } from "../../acciones";
-import type { Incidencia, Salud as DatosSalud } from "../../tipos";
+import type { ConsumoPronos, Incidencia, Salud as DatosSalud } from "../../tipos";
 import { Resultado } from "../Resultado";
 
 const cifra = new Intl.NumberFormat("es-MX", { useGrouping: "always" } as Intl.NumberFormatOptions);
@@ -38,9 +38,34 @@ function arreglo(i: Incidencia): { href: string; texto: string } | null {
   return null;
 }
 
+/** Lo que gasta la voz de Pronos (078 · 6 A, D10): tope al mes; al llegar, se calla hasta el día 1. */
+function Consumo({ c }: { c: ConsumoPronos }) {
+  const nivel = !c.puede || c.pct >= 100 ? "alto" : c.pct >= 80 ? "atento" : "bien";
+  const max = Math.max(0.0001, ...c.serie.map((d) => d.costo));
+  const usos = Object.entries(c.por_uso);
+  return (
+    <section id="pronos" className="tarjeta consumo" aria-label={P.titulo}>
+      <span className="rot">{P.titulo}{!c.puede ? <span className="chip alto">{P.callada}</span> : null}</span>
+      <div className="fila-cifra"><span className="cifra">{dolares(c.gastado)}<span className="tenue" style={{ fontSize: 13, fontWeight: 600 }}> de {dolares(c.tope)}</span></span><span className={`chip ${nivel}`}>{Math.round(c.pct)} %</span></div>
+      <div className="barra" role="presentation"><span className={`nivel-${nivel}`} style={{ width: `${Math.min(100, c.pct)}%` }} /></div>
+      {c.mes.llamadas === 0 ? <span className="tenue">{P.sinDatos}</span> : (
+        <>
+          <div className="historia barritas" aria-hidden="true">{c.serie.map((d, i) => <span key={d.dia} className={i === c.serie.length - 1 ? "hoy" : undefined} style={{ height: `${d.costo ? Math.max(6, (d.costo / max) * 100) : 0}%` }} data-t={P.dia(d.dia, d.costo)} />)}</div>
+          <span className="tenue">{P.llamadas(c.mes.llamadas)} · {P.entrada} {tokens(c.mes.entrada)} · {P.salida} {tokens(c.mes.salida)} · {P.cache} {tokens(c.mes.cache_lectura + c.mes.cache_escritura)}</span>
+          {usos.length ? <span className="tenue">{usos.map(([u, x]) => `${P.usos[u] ?? u}: ${dolares(x.costo)} en ${P.llamadas(x.llamadas)}`).join(" · ")}</span> : null}
+          <details className="ultimas"><summary>{P.ultimas}</summary>
+            <ul className="lista-simple">{c.ultimas.map((u, i) => <li key={i}><span><b>{P.usos[u.uso] ?? u.uso}</b>{u.detalle ? ` · ${u.detalle}` : ""} · {dolares(u.costo)}</span><span className="tenue">{cuando(u.fecha)} · {tokens(u.entrada)} → {tokens(u.salida)}{u.cache ? ` · ${P.cache} ${tokens(u.cache)}` : ""}</span></li>)}</ul>
+          </details>
+        </>
+      )}
+      {c.precios ? <span className="tenue">{Object.entries(c.precios).map(([m, p]) => `${m}: ${P.precio(p)}`).join(" · ")}</span> : null}
+    </section>
+  );
+}
+
 export default async function Salud({ searchParams }: { searchParams: Promise<{ hecho?: string; error?: string }> }) {
   const q = await searchParams;
-  const s = await llamar<DatosSalud>("admin_salud");
+  const [s, consumo] = await Promise.all([llamar<DatosSalud>("admin_salud"), llamar<ConsumoPronos>("admin_pronos_consumo").catch(() => null)]);
   const futbol = medir(s.consumo, "futbol"), nfl = medir(s.consumo, "americano");
   return (
     <>
@@ -63,6 +88,7 @@ export default async function Salud({ searchParams }: { searchParams: Promise<{ 
         <Cupo m={nfl} nombre="NFL" />
         <div className="tarjeta"><span className="rot">Pronos</span><span className="cifra">{s.pronos.llenados_24h}</span><span className="tenue">marcadores en 24 h · {s.pronos.con_voz_24h} con la razón escrita por el modelo</span><span className="tenue">{s.pronos.por_llenar_48h} por llenar en 48 h{s.pronos.sin_linea_48h ? ` · ${s.pronos.sin_linea_48h} aún sin línea` : ""}</span></div>
         <div className="tarjeta"><span className="rot">Noticias</span><span className="cifra">{s.noticias.en_24h}</span><span className="tenue">nuevas en 24 h · la última {haceMin(s.noticias.ultima)}</span></div>
+        {consumo ? <Consumo c={consumo} /> : null}
         <div className="tarjeta"><span className="rot">Lo demás</span><span className="tenue">{s.otros.retos_pagados_24h} retos pagados y {s.otros.logros_24h} logros entregados en 24 h</span><span className="tenue">{s.otros.cuentas_por_borrar} cuentas esperando su borrado</span></div>
       </div>
       <h2>Ligas</h2>

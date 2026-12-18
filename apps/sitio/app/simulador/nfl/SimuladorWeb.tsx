@@ -14,6 +14,7 @@ import {
 import type { SimuladorWeb as Datos } from "../../../lib/simulador-datos";
 import { SIMULADOR as T } from "../../../lib/simulador-textos";
 import { Casco, pintura } from "./Casco";
+import { CompartirHistoria } from "./CompartirHistoria";
 
 type Equipos = Record<string, EquipoSimulador>;
 const tinte = (e: EquipoSimulador | undefined) => { const p = pintura(e); return { "--c": p.fondo, "--k": p.tinta } as CSSProperties; };
@@ -107,6 +108,7 @@ export function SimuladorWeb({ datos, inicial }: { datos: Datos; inicial: string
       {panel ? (
         <div className="sm-panel pt-vidrio">
           <button type="button" className="sm-btn osc" onClick={() => void compartir("llave")}>{T.laLlave}</button>
+          <CompartirHistoria codigo={codigo} clase="sm-btn sm-historia" />
           <div className="sm-mio">
             <select value={mio} onChange={(ev) => setMio(ev.target.value)} aria-label={T.elige}>
               <option value="">{T.elige}</option>

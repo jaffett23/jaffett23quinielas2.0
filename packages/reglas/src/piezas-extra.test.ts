@@ -94,3 +94,22 @@ test("el Blobatar como texto: mismo ADN, ids propios y la semilla del usuario", 
 test("la clave de una pieza nueva sale de su nombre", () => {
   assert.equal(claveDesde("Gorra lima ñoña #2"), "gorra_lima_nona_2");
 });
+
+test("la capa «referencia» de la plantilla nunca entra en la pieza", async () => {
+  const { plantillaSvg } = await import("./blobatar-svg.ts");
+  const p = plantillaSvg();
+  assert.deepEqual(sanearSvg(p), { ok: false, error: "vacio" });
+  const conPieza = p.replace('<g id="pieza"></g>', '<g id="pieza"><circle cx="60" cy="20" r="8" fill="#FFCC00"/></g>');
+  const r = sanearSvg(conPieza);
+  assert.ok(r.ok);
+  assert.ok(r.ok && !r.svg.includes("stroke-dasharray") && r.svg.includes("#FFCC00"));
+  const sola = sanearSvg('<svg viewBox="0 0 120 120"><rect id="referencia" x="0" y="0" width="5" height="5"/><circle cx="1" cy="1" r="1"/></svg>');
+  assert.ok(sola.ok && !sola.svg.includes("<rect"));
+});
+
+test("los colores recoloreables salen del dibujo de la pieza", async () => {
+  const { coloresRecoloreables } = await import("./accesorios.ts");
+  const c = coloresRecoloreables("gorra");
+  assert.ok(c.length >= 1 && c.length <= 8 && c.every((x) => /^#[0-9A-F]{6}$/.test(x)));
+  assert.deepEqual(coloresRecoloreables("no_existe"), []);
+});

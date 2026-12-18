@@ -6,6 +6,7 @@
  * expo-sharing, que entra con la próxima compilación.
  */
 import { Platform, Share } from "react-native";
+import * as WebBrowser from "expo-web-browser";
 import { t } from "@/textos";
 
 export const SITIO = "https://jaffett23.com";
@@ -25,4 +26,18 @@ export async function compartirSimulador(url: string, mensaje: string): Promise<
   }
   const r = await Share.share(Platform.OS === "ios" ? { message: mensaje, url } : { message: `${mensaje}\n${url}`, title: t.simulador.mensaje });
   return r.action === Share.sharedAction ? "compartido" : "nada";
+}
+
+/**
+ * La historia de Instagram (1080 × 1920, artefacto 72, D oscuro): la dibuja el sitio y su página
+ * la entrega a la hoja de compartir como archivo, que es lo que Instagram acepta. Sin compilar.
+ */
+export function enlaceHistoria(codigo: string): string {
+  return `${SITIO}/simulador/nfl/historia?${new URLSearchParams({ e: codigo }).toString()}`;
+}
+
+export async function abrirHistoria(codigo: string): Promise<void> {
+  const url = enlaceHistoria(codigo);
+  if (Platform.OS === "web") { globalThis.open?.(url, "_blank", "noopener"); return; }
+  await WebBrowser.openBrowserAsync(url, { presentationStyle: WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET, controlsColor: "#EF3093" });
 }
