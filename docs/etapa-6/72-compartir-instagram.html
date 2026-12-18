@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compartir tu llave en Instagram · tres variantes</title>
+<meta name="claude:search" content="Tres variantes de la imagen vertical para compartir en historias de Instagram la llave del simulador de postemporada de una app de quinielas, con datos reales de la NFL 2026 y las decisiones técnicas para mandarla a Instagram.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 72. Compartir la llave del simulador en Instagram (pedido de Braulio, 18 dic 2026).
+   Mismo sistema que los artefactos 62 y 68: valores de apps/movil/src/tema.ts, cascos y nunca escudos.
+   Cada historia se diseña a 1080 × 1920 (el tamaño real) y se ve aquí a un tercio. Solo flex,
+   para que pase tal cual a next/og (Satori), que ya dibuja la imagen del enlace. */
+:root{--magenta:#EF3093;--magenta-t:#C81F78;--tinta:#0C0B12;--tinta2:#5F5C6B;--tinta3:#8E8B99;--lima:#D8FF5E;--lima-t:#24330A;
+  --linea:rgba(20,10,40,.10);--velo:rgba(20,10,40,.06);
+  --titulo:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--texto:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff}
+body{margin:0;background:#fff;color:var(--tinta);font:15px/1.5 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+svg{display:block;flex:none}
+.pagina{max-width:1260px;margin:0 auto;padding:40px 16px 90px}
+.luz{position:fixed;inset:-20vh -10vw auto;height:70vh;z-index:-1;pointer-events:none;background:radial-gradient(40% 50% at 18% 30%,rgba(239,48,147,.10),transparent 70%),radial-gradient(40% 50% at 82% 20%,rgba(92,176,255,.14),transparent 70%)}
+.etapa{font-size:13px;color:var(--tinta2);margin:0 0 10px;font-weight:600}
+h1{font:800 clamp(32px,5vw,50px)/1.03 var(--titulo);letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance}
+h2{font:800 clamp(24px,3vw,32px)/1.08 var(--titulo);letter-spacing:-.02em;margin:0 0 6px}
+.entrada{color:var(--tinta2);max-width:78ch;margin:0 0 22px;font-size:16px}
+.secc{margin-top:60px}.secc>p{color:var(--tinta2);max-width:78ch;margin:0 0 20px}
+.barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 22px}
+.chip{font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;background:var(--velo)}
+.chip[aria-pressed=true]{background:var(--tinta);color:#fff}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:start}
+@media(max-width:1180px){.trio{grid-template-columns:repeat(3,360px);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}.trio>*{scroll-snap-align:start}}
+.var h3{font:800 20px/1.1 var(--titulo);margin:0 0 4px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.var h3 .l{color:var(--magenta-t)}
+.var .rec{font:700 12px/1 var(--texto);background:var(--lima);color:var(--lima-t);padding:5px 9px;border-radius:999px}
+.var>p{margin:0 0 14px;color:var(--tinta2);font-size:14px;min-height:84px}
+/* El marco: 1080×1920 a un tercio = 360×640 */
+.marco{width:360px;height:640px;border-radius:26px;overflow:hidden;position:relative;box-shadow:0 30px 60px -30px rgba(40,10,60,.45),0 0 0 1px var(--linea);margin:0 auto}
+.marco.post{height:450px}
+.lienzo{width:1080px;height:1920px;transform:scale(.3333333);transform-origin:0 0;position:absolute;left:0;top:0;display:flex;flex-direction:column}
+.marco.post .lienzo{top:-235px}
+.zona{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,rgba(239,48,147,.22) 0 10px,rgba(239,48,147,.08) 10px 20px);display:none;align-items:center;justify-content:center;font:700 11px/1.2 var(--texto);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);text-align:center;padding:4px}
+.zonas .zona{display:flex}
+.zona.arr{top:0;height:83px}.zona.aba{bottom:0;height:113px}
+.marco.post .zona{display:none}
+.pie{font-size:13px;color:var(--tinta2);margin:10px 4px 0;text-align:center}
+/* Decisiones */
+.tabla{width:100%;border-collapse:collapse;font-size:14.5px}
+.tabla th,.tabla td{text-align:left;vertical-align:top;padding:12px 10px;border-top:1px solid var(--linea)}
+.tabla th{font:700 12px/1.2 var(--texto);color:var(--tinta3);text-transform:uppercase;letter-spacing:.06em;border-top:0}
+.tabla td:first-child{font-weight:800;color:var(--magenta-t);white-space:nowrap}
+.tabla td b{color:var(--tinta)}
+.flujo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px}
+@media(max-width:760px){.flujo{grid-template-columns:1fr 1fr}}
+.paso{border:1px solid var(--linea);border-radius:18px;padding:14px;background:rgba(255,255,255,.8)}
+.paso b{display:block;font:800 16px/1.15 var(--titulo);margin:0 0 4px}
+.paso span{font-size:13.5px;color:var(--tinta2)}
+.paso.hoy{background:linear-gradient(180deg,#FBFFE9,#fff);border-color:rgba(36,51,10,.18)}
+.etq{display:inline-block;font:700 11px/1 var(--texto);padding:4px 8px;border-radius:999px;margin-bottom:8px}
+.etq.ota{background:var(--lima);color:var(--lima-t)}.etq.nat{background:rgba(239,48,147,.14);color:var(--magenta-t)}
+</style>
+</head>
+<body>
+<div class="luz" aria-hidden="true"></div>
+<main class="pagina">
+<p class="etapa">Etapa 6 · 72 · Simulador · compartir en redes · 18 de diciembre de 2026</p>
+<h1>Tu llave, como historia de Instagram</h1>
+<p class="entrada">Tres formas de la imagen vertical (1080 × 1920, el tamaño de una historia) con tu escenario real de hoy: la simulación de la NFL guardada en la base, sin tocar nada. Se dibuja en el servidor, igual que la vista previa del enlace, y sirve igual para la Champions y la Liga MX. Abajo, cómo llega la imagen a Instagram sin esperar a una compilación.</p>
+<div class="barra">
+  <button class="chip" id="bZonas" aria-pressed="false">Ver lo que tapa Instagram</button>
+  <span style="font-size:13px;color:var(--tinta2)">Arriba, tu nombre y la barra de avance; abajo, «Enviar mensaje». Nada importante va ahí.</span>
+</div>
+<div class="trio" id="trio">
+  <section class="var">
+    <h3><span class="l">A</span> La llave <span class="rec">Recomendada</span></h3>
+    <p>Tu campeón grande arriba y tus 14 abajo, AFC y NFC lado a lado, con hasta dónde llegó cada uno. Se entiende de un vistazo y quien la ve encuentra a su equipo.</p>
+    <div class="marco"><div class="lienzo" id="lA"></div><div class="zona arr">Perfil y barra de avance</div><div class="zona aba">Enviar mensaje</div></div>
+    <p class="pie">Fondo blanco · se lee bien sobre cualquier historia</p>
+  </section>
+  <section class="var">
+    <h3><span class="l">B</span> Mi campeón</h3>
+    <p>Todo del color de tu campeón: el casco enorme, su nombre y el camino que le diste, ronda por ronda. La más llamativa; no enseña la llave completa.</p>
+    <div class="marco"><div class="lienzo" id="lB"></div><div class="zona arr">Perfil y barra de avance</div><div class="zona aba">Enviar mensaje</div></div>
+    <p class="pie">El color cambia con cada campeón</p>
+  </section>
+  <section class="var">
+    <h3><span class="l">C</span> Noche de Super Bowl</h3>
+    <p>Fondo oscuro, tu Super Bowl como duelo al centro, las dos finales de conferencia debajo y tus 14 en miniatura. La más «de evento».</p>
+    <div class="marco"><div class="lienzo" id="lC"></div><div class="zona arr">Perfil y barra de avance</div><div class="zona aba">Enviar mensaje</div></div>
+    <p class="pie">Oscura · contrasta con las historias claras</p>
+  </section>
+</div>
+
+<section class="secc">
+<h2>Cómo llega a Instagram</h2>
+<p>Instagram solo acepta una imagen (un archivo), no un enlace: hay que entregarle el PNG. Hoy la app comparte el enlace y su vista previa (1200 × 630). Esto es lo que se puede hacer y cuándo.</p>
+<div class="flujo">
+  <div class="paso hoy"><span class="etq ota">Por OTA · ya</span><b>1. La imagen</b><span>Una ruta nueva en el sitio dibuja la historia de tu escenario (<code>?f=historia</code>), con la misma letra y los mismos cascos.</span></div>
+  <div class="paso hoy"><span class="etq ota">Por OTA · ya</span><b>2. En la web</b><span>«Compartir imagen» en /simulador manda el PNG con la hoja del teléfono (Safari y Chrome lo permiten): aparecen Instagram, WhatsApp y Fotos.</span></div>
+  <div class="paso hoy"><span class="etq ota">Por OTA · ya</span><b>3. En la app, mientras</b><span>El botón abre tu imagen dentro de la app, en la hoja de Safari, con ese mismo «Compartir imagen». Un paso más, sin compilar.</span></div>
+  <div class="paso"><span class="etq nat">Próxima compilación</span><b>4. En la app, directo</b><span>Con <code>expo-sharing</code> la app baja el PNG y abre la hoja con la imagen. Va en la siguiente compilación de tiendas, junto con lo nativo pendiente.</span></div>
+</div>
+<table class="tabla">
+<thead><tr><th>#</th><th>Pregunta</th><th>Recomiendo</th></tr></thead>
+<tbody>
+<tr><td>D1</td><td>Formato</td><td><b>Historia 1080 × 1920</b> primero. La publicación 4:5 (1080 × 1350) después, si la piden: es otro acomodo, no un recorte.</td></tr>
+<tr><td>D2</td><td>Cómo sale de la app hoy</td><td><b>Pasos 1–3 por OTA ya</b> (web + hoja de Safari dentro de la app) y el paso 4 en la próxima compilación. Sin verificar: que la hoja de Safari dentro de la app deje compartir archivos; si no, abre Safari normal.</td></tr>
+<tr><td>D3</td><td>El enlace a la app</td><td>Instagram no deja enlaces dentro de la imagen: va <b>escrito</b> (jaffett23.com/simulador) y, al compartir, el texto del mensaje lleva el enlace de tu escenario para WhatsApp. En la historia, el sticker de enlace lo pone cada quien.</td></tr>
+<tr><td>D4</td><td>Ligas</td><td>La NFL ya; la <b>Champions y la Liga MX</b> salen con el mismo diseño en su paso 5 (llave con sorteo y Liguilla).</td></tr>
+<tr><td>D5</td><td>Qué no lleva</td><td>Sin escudos ni logotipos (cascos y playeras), sin porcentajes del mercado, sin nombre de usuario: tu escenario, no tus datos.</td></tr>
+</tbody></table>
+</section>
+</main>
+<script id="datos" type="application/json">{"campeon": "92", "siembra": {"AFC": ["98", "80", "106", "88", "95", "100", "87"], "NFC": ["92", "94", "82", "97", "110", "85", "101"]}, "cruces": [{"clave": "AFC-c1", "local": "80", "visita": "87", "ganador": "80"}, {"clave": "AFC-c2", "local": "106", "visita": "100", "ganador": "106"}, {"clave": "AFC-c3", "local": "88", "visita": "95", "ganador": "88"}, {"clave": "AFC-d1", "local": "98", "visita": "88", "ganador": "98"}, {"clave": "AFC-d2", "local": "80", "visita": "106", "ganador": "80"}, {"clave": "AFC-f", "local": "98", "visita": "80", "ganador": "98"}, {"clave": "NFC-c1", "local": "94", "visita": "101", "ganador": "94"}, {"clave": "NFC-c2", "local": "82", "visita": "85", "ganador": "85"}, {"clave": "NFC-c3", "local": "97", "visita": "110", "ganador": "110"}, {"clave": "NFC-d1", "local": "92", "visita": "85", "ganador": "92"}, {"clave": "NFC-d2", "local": "94", "visita": "110", "ganador": "94"}, {"clave": "NFC-f", "local": "92", "visita": "94", "ganador": "92"}, {"clave": "sb", "local": "98", "visita": "92", "ganador": "92"}], "registros": {"110": "13-4", "88": "13-4", "101": "11-6", "95": "12-5", "87": "10-7", "94": "14-3", "82": "9-7-1", "80": "13-4", "98": "15-2", "106": "13-4", "100": "12-5", "85": "12-5", "97": "8-9", "92": "16-1"}, "equipos": {"110": {"nombre": "Minnesota Vikings", "corto": "Vikings", "abrev": "MIN", "c1": "#4f2683", "c2": "#ffc62f"}, "88": {"nombre": "Cincinnati Bengals", "corto": "Bengals", "abrev": "CIN", "c1": "#fb4f14", "c2": "#000000"}, "101": {"nombre": "Seattle Seahawks", "corto": "Seahawks", "abrev": "SEA", "c1": "#002244", "c2": "#69be28"}, "95": {"nombre": "Kansas City Chiefs", "corto": "Chiefs", "abrev": "KC", "c1": "#e31837", "c2": "#ffffff"}, "87": {"nombre": "Cleveland Browns", "corto": "Browns", "abrev": "CLE", "c1": "#ff3c00", "c2": "#311d00"}, "94": {"nombre": "Chicago Bears", "corto": "Bears", "abrev": "CHI", "c1": "#0b162a", "c2": "#c83803"}, "82": {"nombre": "New York Giants", "corto": "Giants", "abrev": "NYG", "c1": "#0b2265", "c2": "#a71930"}, "80": {"nombre": "Jacksonville Jaguars", "corto": "Jaguars", "abrev": "JAX", "c1": "#101820", "c2": "#d7a22a"}, "98": {"nombre": "Buffalo Bills", "corto": "Bills", "abrev": "BUF", "c1": "#ffffff", "c2": "#c60c30"}, "106": {"nombre": "Denver Broncos", "corto": "Broncos", "abrev": "DEN", "c1": "#0a2343", "c2": "#fb4f14"}, "100": {"nombre": "Pittsburgh Steelers", "corto": "Steelers", "abrev": "PIT", "c1": "#101820", "c2": "#ffb612"}, "85": {"nombre": "Detroit Lions", "corto": "Lions", "abrev": "DET", "c1": "#b0b7bc", "c2": "#0076b6"}, "97": {"nombre": "Carolina Panthers", "corto": "Panthers", "abrev": "CAR", "c1": "#a5acaf", "c2": "#0085ca"}, "92": {"nombre": "San Francisco 49ers", "corto": "49ers", "abrev": "SF", "c1": "#b3995d", "c2": "#aa0000"}}}</script>
+<script>
+const D=JSON.parse(document.getElementById('datos').textContent), E=D.equipos;
+const TINTA='#0C0B12',MAG='#EF3093',LIMA='#D8FF5E';
+const CASCO="M4.2 19.6L3.4 15.2C3.1 12.2 4.6 9 7.8 7.1 10 5.8 12.6 5.4 15.2 5.6c4 .3 6.9 2.4 8.4 5.8.3.6-.1 1.3-.8 1.4l-3.4.5c-.7.1-1.2.7-1.2 1.4L18 17.5c0 .7.5 1.3 1.2 1.5l3.2.8c.7.2 1.1.8.9 1.5l-.9 3.1c-.4 1.2-1.5 1.9-2.8 1.9h-5c-1.4 0-2.6-.7-3.3-1.9L9.8 21.9c-.4-.7-1.1-1.1-1.9-1.1l-2.5-.1c-.7 0-1.1-.5-1.2-1.1z";
+const RAYA="M4.2 19.6L3.4 15.2C3.1 12.2 4.6 9 7.8 7.1 10 5.8 12.6 5.4 15.2 5.6c4 .3 6.9 2.4 8.4 5.8.3.6-.1 1.3-.8 1.4l-1.8.3c-1.2-3.2-3.4-4.8-6.1-5-3.7-.2-7.1 1.5-8.5 4.9-.6 1.5-.6 3-.3 4.7l.6 3h-1.3c-.7 0-1.1-.5-1.2-1.1z";
+const MASC="M18.8 15.3h8c.9 0 1.4.7 1.2 1.6l-1.2 6.4c-.2.7-.8 1.2-1.6 1.2h-4.6M21.4 19.9h6";
+const casco=(id,t,volt)=>{const e=E[id]||{};const c1=e.c1||'#B9B3C2',c2=e.c2||'#fff';return `<svg width="${t}" height="${t}" viewBox="0 0 32 32" style="${volt?'transform:scaleX(-1)':''}" aria-hidden="true"><path d="${CASCO}" fill="${c1}"/><path d="${RAYA}" fill="${c2}"/><circle cx="14.2" cy="20.2" r="1.35" fill="${c2}"/><path d="${CASCO}" fill="none" stroke="#000" stroke-opacity=".2"/><path d="${MASC}" fill="none" stroke="#6B6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
+const luz=h=>{const n=parseInt((h||'#B9B3C2').slice(1),16);return(.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255))/255};
+const pintura=id=>{const e=E[id]||{};const f=(luz(e.c1)>.92?e.c2:e.c1)||'#8E8B99';return{fondo:f,tinta:luz(f)>.6?TINTA:'#fff'}};
+const C=D.campeon, sb=D.cruces.find(c=>c.clave==='sb'), sub=sb.local===C?sb.visita:sb.local;
+const RONDA={c:'Comodín',d:'Divisional',f:'Final de conferencia',sb:'Super Bowl'};
+const rondaDe=c=>c.clave==='sb'?'sb':c.clave.split('-')[1][0];
+// Hasta dónde llegó cada uno: 0 comodín, 1 divisional, 2 final de conferencia, 3 Super Bowl, 4 campeón.
+const llego={};for(const conf of['AFC','NFC'])D.siembra[conf].forEach((id,k)=>llego[id]=k===0?1:0);
+for(const c of D.cruces){const r={c:1,d:2,f:3,sb:4}[rondaDe(c)];llego[c.ganador]=Math.max(llego[c.ganador]||0,r)}
+const camino=D.cruces.filter(c=>c.ganador===C).map(c=>({r:rondaDe(c),rival:c.local===C?c.visita:c.local}));
+const marca=(claro)=>`<div style="display:flex;align-items:center;justify-content:space-between;font:700 34px/1 var(--texto);color:${claro?'rgba(255,255,255,.75)':'var(--tinta2)'}"><div style="display:flex;font:800 52px/1 var(--titulo);color:${claro?'#fff':TINTA};letter-spacing:-1px">Jaffett<span style="color:${MAG}">23</span></div><div style="display:flex">NFL · Postemporada 2026</div></div>`;
+const url=(fondo,tinta)=>`<div style="display:flex;flex-direction:column;gap:20px;width:100%"><div style="display:flex;justify-content:center;font:800 46px/1 var(--titulo);padding:28px 38px;border-radius:999px;background:${fondo};color:${fondo===LIMA?'#24330A':'#fff'};letter-spacing:-.5px">jaffett23.com/simulador</div><div style="display:flex;align-items:center;justify-content:space-between;padding:0 12px"><div style="display:flex;font:800 44px/1 var(--titulo);color:${tinta};letter-spacing:-1px">Jaffett<span style="color:${MAG}">23</span></div><div style="display:flex;font:600 32px/1 var(--texto);color:${tinta};opacity:.75">Arma la tuya · NFL 2026</div></div></div>`;
+// A · La llave
+(()=>{const p=pintura(C);
+ const barras=id=>{let s='';for(let i=1;i<=4;i++)s+=`<div style="display:flex;width:26px;height:12px;border-radius:6px;background:${llego[id]>=i?(id===C?MAG:TINTA):'rgba(20,10,40,.12)'}"></div>`;return `<div style="display:flex;gap:6px;margin-left:auto">${s}</div>`};
+ const col=conf=>`<div style="display:flex;flex-direction:column;gap:6px;width:456px"><div style="display:flex;font:800 40px/1 var(--titulo);color:var(--tinta3);margin:0 0 14px 4px">${conf}</div>${D.siembra[conf].map((id,k)=>`<div style="display:flex;align-items:center;gap:16px;height:64px;padding:0 18px;border-radius:24px;background:${id===C?'rgba(239,48,147,.10)':'transparent'}"><div style="display:flex;width:30px;font:800 32px/1 var(--texto);color:var(--tinta3)">${k+1}</div>${casco(id,56,conf==='NFC')}<div style="display:flex;font:700 36px/1 var(--texto);color:${TINTA};opacity:${llego[id]>=2||id===C?1:.62}">${E[id].corto}</div>${barras(id)}</div>`).join('')}</div>`;
+ document.getElementById('lA').innerHTML=`<div style="display:flex;flex-direction:column;width:100%;height:100%;background:#fff;padding:290px 64px 0">
+ <div style="display:flex;font:800 104px/1 var(--titulo);letter-spacing:-3.5px;color:${TINTA};margin:0 0 36px">Mi postemporada</div>
+ <div style="display:flex;align-items:center;gap:40px;padding:44px 48px;border-radius:56px;background:${p.fondo};color:${p.tinta}">${casco(C,210)}<div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;font:700 34px/1 var(--texto);opacity:.8">Campeón del Super Bowl</div><div style="display:flex;font:800 84px/1 var(--titulo);letter-spacing:-2px">${E[C].nombre}</div><div style="display:flex;font:600 34px/1 var(--texto);opacity:.8">${D.registros[C]} · le ganó a ${E[sub].corto}</div></div></div>
+ <div style="display:flex;justify-content:space-between;margin-top:40px">${col('AFC')}${col('NFC')}</div>
+ <div style="display:flex;margin-top:auto;margin-bottom:370px">${url(MAG,TINTA)}</div></div>`})();
+// B · Mi campeón
+(()=>{const p=pintura(C);
+ document.getElementById('lB').innerHTML=`<div style="display:flex;flex-direction:column;width:100%;height:100%;background:${p.fondo};color:${p.tinta};padding:290px 72px 0;position:relative;overflow:hidden">
+ <div style="display:flex;position:absolute;right:-330px;top:120px;opacity:.12">${casco(C,900,true)}</div>
+ <div style="display:flex">${casco(C,360)}</div>
+ <div style="display:flex;font:700 44px/1 var(--texto);opacity:.85;margin-top:24px">Mi campeón</div>
+ <div style="display:flex;font:800 124px/.95 var(--titulo);letter-spacing:-4px;margin-top:14px">${E[C].nombre}</div>
+ <div style="display:flex;font:600 40px/1 var(--texto);opacity:.85;margin-top:22px">${D.registros[C]} en la temporada</div>
+ <div style="display:flex;flex-direction:column;gap:14px;margin-top:44px">${camino.map(x=>`<div style="display:flex;align-items:center;gap:22px;padding:14px 26px;border-radius:30px;background:${p.tinta==='#fff'?'rgba(255,255,255,.14)':'rgba(12,11,18,.08)'}"><div style="display:flex;width:330px;font:700 34px/1 var(--texto);opacity:.85">${RONDA[x.r]}</div>${casco(x.rival,60)}<div style="display:flex;font:800 40px/1 var(--titulo)">${E[x.rival].corto}</div><div style="display:flex;margin-left:auto;font:800 34px/1 var(--texto);padding:12px 20px;border-radius:999px;background:${LIMA};color:#24330A">Pasa</div></div>`).join('')}</div>
+ <div style="display:flex;margin-top:auto;margin-bottom:370px">${url(TINTA,p.tinta)}</div></div>`})();
+// C · Noche de Super Bowl
+(()=>{const finales=D.cruces.filter(c=>rondaDe(c)==='f');
+ const lado=(id,gana)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:18px;width:400px"><div style="display:flex;padding:22px;border-radius:999px;background:${gana?'rgba(216,255,94,.14)':'rgba(255,255,255,.05)'};box-shadow:${gana?'0 0 0 6px '+LIMA:'none'}">${casco(id,230,id===sb.visita)}</div><div style="display:flex;font:800 58px/1 var(--titulo);letter-spacing:-1.5px;color:#fff;opacity:${gana?1:.55}">${E[id].corto}</div><div style="display:flex;font:800 30px/1 var(--texto);padding:12px 22px;border-radius:999px;background:${gana?LIMA:'transparent'};color:#24330A">${gana?'Campeón':'&nbsp;'}</div></div>`;
+ const fila=c=>`<div style="display:flex;align-items:center;gap:20px;padding:22px 28px;border-radius:30px;background:rgba(255,255,255,.06)"><div style="display:flex;width:120px;font:800 32px/1 var(--titulo);color:rgba(255,255,255,.5)">${c.clave.slice(0,3)}</div>${casco(c.local,64)}<div style="display:flex;font:700 36px/1 var(--texto);color:#fff;opacity:${c.ganador===c.local?1:.5}">${E[c.local].corto}</div><div style="display:flex;font:600 30px/1 var(--texto);color:rgba(255,255,255,.4);margin:0 10px">vs</div>${casco(c.visita,64)}<div style="display:flex;font:700 36px/1 var(--texto);color:#fff;opacity:${c.ganador===c.visita?1:.5}">${E[c.visita].corto}</div></div>`;
+ const mini=[...D.siembra.AFC,...D.siembra.NFC].map(id=>`<div style="display:flex;padding:10px;border-radius:22px;background:rgba(255,255,255,${id===C?.16:.05});opacity:${llego[id]>=2||id===C?1:.42}">${casco(id,62)}</div>`).join('');
+ document.getElementById('lC').innerHTML=`<div style="display:flex;flex-direction:column;width:100%;height:100%;background:radial-gradient(60% 40% at 20% 30%,rgba(239,48,147,.35),transparent 70%),radial-gradient(60% 40% at 85% 45%,rgba(92,176,255,.28),transparent 70%),${TINTA};padding:290px 64px 0">
+ <div style="display:flex;font:800 112px/1 var(--titulo);letter-spacing:-3.5px;color:#fff;margin:0 0 44px">Mi Super Bowl</div>
+ <div style="display:flex;align-items:flex-start;justify-content:space-between">${lado(sb.local,sb.ganador===sb.local)}<div style="display:flex;font:800 64px/1 var(--titulo);color:rgba(255,255,255,.35);margin-top:120px">vs</div>${lado(sb.visita,sb.ganador===sb.visita)}</div>
+ <div style="display:flex;flex-direction:column;gap:14px;margin-top:44px">${finales.map(fila).join('')}</div>
+ <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:40px">${mini}</div>
+ <div style="display:flex;margin-top:auto;margin-bottom:370px">${url(LIMA,'#fff')}</div></div>`})();
+const b=document.getElementById('bZonas');b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);document.getElementById('trio').classList.toggle('zonas',on)};
+</script>
+</body>
+</html>

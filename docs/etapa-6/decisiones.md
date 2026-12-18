@@ -1676,6 +1676,16 @@ corrida se saltó por la huella.
     (0.940 contra 0.918 arrancando en 1500). La Champions arranca en 1500 con sus seis jornadas; la
     Liga MX sí arranca con el torneo anterior arrastrado (así se ajustó). Antes de cada partido manda
     la predicción del proveedor, cuando la publica.
+- **077 APLICADA por Braulio (18 dic 2026, ~22:27 UTC)**: ensayo en producción con todo `true` (108 jugados y 36
+  pendientes en la Champions) y la tabla de comprobaciones en `true`. Primeras simulaciones guardadas por la
+  ingesta a las 22:30 UTC: Champions (36 pendientes; campeón: Real Madrid 28 %, Barcelona 20 %, PSG 19 %) y
+  Liga MX (153 pendientes; Chivas 14 %, América 13 %, Cruz Azul 13 %). Ninguna con predicción del proveedor todavía.
+- **Pedido del 18 dic 2026 (16:27 CDMX): compartir tu llave en redes**, p. ej. una imagen en Instagram que lleve a
+  la app. Artefacto 72 (`72-compartir-instagram.html`, https://claude.ai/artifact/2BtPHhkbMEHoHSvzmXGWWh) con la
+  simulación real de la NFL: historia 1080 × 1920, A La llave (recomendada) / B Mi campeón / C Noche de Super
+  Bowl, con las zonas que tapa Instagram. D1 historia primero; D2 imagen y «Compartir imagen» de la web por OTA
+  ya (en la app, abrir la imagen en la hoja de Safari) y `expo-sharing` en la próxima compilación; D3 enlace
+  escrito en la imagen; D4 Champions y Liga MX con el mismo diseño; D5 sin escudos, sin mercado, sin usuario.
 
 ## 11. Páginas web de Último en pie y Fantasy por liga
 
