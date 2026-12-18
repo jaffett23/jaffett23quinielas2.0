@@ -29,6 +29,19 @@
 /* la llave: siete columnas, el Super Bowl al centro; en un teléfono se desliza, empezando al centro */
 .sm-llave { display: grid; grid-template-columns: repeat(7, minmax(150px, 1fr)); gap: 12px; align-items: center; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px 6px 10px; scrollbar-width: thin; }
 @media (min-width: 1100px) { .sm-llave { grid-template-columns: repeat(7, minmax(0, 1fr)); overflow: visible; } }
+/* en un teléfono (18 dic 2026): sin deslizar; AFC y NFC lado a lado, ronda por ronda, y el Super Bowl abajo */
+@media (max-width: 759px) {
+  .sm-llave { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "ac nc" "ad nd" "af nf" "sb sb"; align-items: start; gap: 14px 8px; overflow: visible; scroll-snap-type: none; padding: 0; }
+  .sm-afc-c { grid-area: ac; } .sm-afc-d { grid-area: ad; } .sm-afc-f { grid-area: af; }
+  .sm-nfc-c { grid-area: nc; } .sm-nfc-d { grid-area: nd; } .sm-nfc-f { grid-area: nf; }
+  .sm-sb { grid-area: sb; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 8px; }
+  .sm-sb h3 { grid-column: 1 / -1; }
+  .sm-col { gap: 6px; }
+  .sm-eq { gap: 6px; padding: 4px 6px; font-size: 13px !important; }
+  .sm-campeon { padding: 12px 8px; }
+  .sm-campeon svg { width: 52px; height: 52px; }
+  .sm-campeon b { font-size: 17px; }
+}
 .sm-col { display: grid; gap: 10px; scroll-snap-align: center; }
 .sm-col h3 { font: 700 12px/1.2 var(--f-texto); letter-spacing: 0; color: var(--tinta-3); text-align: center; }
 .sm-cruce { display: grid; gap: 4px; padding: 6px; border-radius: 16px; background: rgba(255,255,255,.9); box-shadow: 0 0 0 1px var(--linea); }

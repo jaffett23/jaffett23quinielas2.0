@@ -1702,6 +1702,16 @@ corrida se saltó por la huella.
   compartir de un teléfono de verdad con Instagram, y la pantalla de la app (solo revisión de tipos). Pendiente:
   `expo-sharing` en la próxima compilación de tiendas para mandar el PNG directo desde la app.
 
+- **18 dic 2026, 17:39 CDMX · dos arreglos que pidió Braulio.** (1) En la web en un teléfono la llave
+  se deslizaba de lado y se veía cortada: debajo de 760 px ya no se desliza; AFC y NFC van lado a
+  lado, ronda por ronda (Comodines, Divisional, Campeonato) y el Super Bowl con el campeón abajo.
+  (2) La app solo enseñaba la siembra de una conferencia y no dejaba elegir la llave: ahora lleva
+  `LlaveCompleta` (Piezas.tsx) con el mismo acomodo que la web en el teléfono; tocar un equipo lo
+  hace avanzar y tocarlo otra vez regresa al favorito (`tocarCruce`, lo mismo que la web y el
+  enlace). El selector AFC/NFC bajó a la tabla. No pasó por artefacto: es la misma llave de la web
+  (variante B, ya elegida) acomodada al ancho del teléfono. Probado a 390 px en el navegador (web y
+  app con datos reales del simulador); sin probar en el teléfono.
+
 ## 11. Páginas web de Último en pie y Fantasy por liga
 
 Pedido por Braulio el 14 de diciembre de 2026: páginas en jaffett23.com para Último en pie y para

@@ -14,12 +14,12 @@ import Svg, { Path } from "react-native-svg";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   EMPATE, codificarEscenario, equiposConConferencia, horasPorConfirmar, indicesDeSemana, leerEscenario, numeroSemana,
-  resolverSimulador, semanaActual, tocar, type Conferencia, type Escenario,
+  resolverSimulador, semanaActual, tocar, tocarCruce, type Conferencia, type Escenario,
 } from "@jaffett23/reglas";
 import { abrirHistoria, compartirSimulador, enlaceSimulador, type Imagen } from "@/simulador/compartir";
 import { useQuinielaSimulador, useSimulador, useTuEquipo } from "@/simulador/datos";
 import { Medidor } from "@/simulador/Medidor";
-import { FilaMitades, LlaveConferencia, TablaSimulador, type Equipos } from "@/simulador/Piezas";
+import { FilaMitades, LlaveCompleta, TablaSimulador, type Equipos } from "@/simulador/Piezas";
 import { color, fuente, radio } from "@/tema";
 import { idioma, t } from "@/textos";
 import { Boton } from "@/ui/Boton";
@@ -96,8 +96,10 @@ function Tablero({ datos, enlace }: { datos: NonNullable<ReturnType<typeof useSi
             </Pressable>
           </View>
 
-          <Segmento<Conferencia> opciones={[["AFC", "AFC"], ["NFC", "NFC"]]} valor={conf} alCambiar={setConf} />
-          <Vidrio style={e.llave}><LlaveConferencia sembrados={r.siembra[conf].sembrados} equipos={equipos} registros={r.siembra.registros} mio={mio} /></Vidrio>
+          <Vidrio style={e.llave}>
+            <LlaveCompleta llave={r.llave} siembra={r.siembra} equipos={equipos} elegidos={escenario.llave}
+              alTocar={(clave, lado) => setEscenario((x) => tocarCruce(x, clave, lado))} />
+          </Vidrio>
 
           {mio && semanaMedidor != null ? <Medidor datos={sim} equipos={equipos} equipo={mio} semana={semanaMedidor} /> : null}
 
@@ -131,6 +133,7 @@ function Tablero({ datos, enlace }: { datos: NonNullable<ReturnType<typeof useSi
           ) : null}
 
           <View style={e.rotulo}><Text style={e.rotuloFuerte}>{t.simulador.tabla}</Text></View>
+          <Segmento<Conferencia> opciones={[["AFC", "AFC"], ["NFC", "NFC"]]} valor={conf} alCambiar={setConf} />
           <Segmento<"division" | "conferencia"> opciones={[["division", t.simulador.division], ["conferencia", t.simulador.conferencia]]} valor={vista} alCambiar={setVista} />
           <TablaSimulador conf={conf} vista={vista} siembra={r.siembra} equipos={equipos} probabilidades={sim.equipos} mio={mio} alElegirEquipo={fijarMio} />
           <Text style={e.nota}>{t.simulador.notaClasifica(vueltas)}</Text>
@@ -172,7 +175,7 @@ const e = StyleSheet.create({
   titulo: { fontFamily: fuente.titulo, fontSize: 26, color: color.tinta, letterSpacing: -0.5 },
   subtitulo: { fontFamily: fuente.textoFuerte, fontSize: 13, color: color.tinta2, marginTop: 2 },
   equis: { width: 30, height: 30, borderRadius: 15, backgroundColor: color.velo, alignItems: "center", justifyContent: "center" },
-  llave: { borderRadius: radio.tarjeta, padding: 14 },
+  llave: { borderRadius: radio.tarjeta, padding: 10 },
   rotulo: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", marginTop: 10, marginHorizontal: 4 },
   rotuloFuerte: { fontFamily: fuente.textoNegro, fontSize: 14, color: color.tinta },
   rotuloTexto: { fontFamily: fuente.textoFuerte, fontSize: 13, color: color.tinta2 },

@@ -86,7 +86,7 @@ export function SimuladorWeb({ datos, inicial }: { datos: Datos; inicial: string
     const claves = ronda === "c" ? [1, 2, 3].map((i) => `${conf}-c${i}`) : ronda === "d" ? [`${conf}-d1`, `${conf}-d2`] : [`${conf}-f`];
     const uno = r.siembra[conf].sembrados[0];
     return (
-      <div className={`sm-col sm-${ronda}`}>
+      <div className={`sm-col sm-${ronda} sm-${conf.toLowerCase()}-${ronda}`}>
         <h3>{conf} · {ronda === "c" ? T.rondas.comodines : ronda === "d" ? T.rondas.divisional : T.rondas.conferencia}</h3>
         {ronda === "c" && uno ? <div className="sm-bye"><i>1</i><Casco e={equipos[uno]} tamano={22} /><span>{equipos[uno]?.corto}</span><em>{T.descansa}</em></div> : null}
         {claves.map((k) => caja(cruces[k], conf, k))}
