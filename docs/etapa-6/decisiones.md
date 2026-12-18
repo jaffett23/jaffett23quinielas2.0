@@ -1941,3 +1941,19 @@ de marketing de la v1 (26 oct – 7 nov 2026, rama `claude/happy-newton-j7pv3i` 
   28 cuentas reales, 0 nuevas, **4 activos** (3 sin Braulio), 117 predicciones nuevas, 2 grupos
   con 5 o más. Las tres semanas anteriores: 2 → 4 → 4 activos. La meta de 250 cuentas se mide
   sobre las 28 reales.
+
+### Semana 1 · paso 1 de los tres cambios de producto (18 de diciembre de 2026)
+
+Escritos y en espera de validación; nada construido:
+
+- **Cambio 1 · origen de las visitas:** `73-origen-visitas-paso-1.md`, D1–D9. Contar sin identificar
+  (como la 065 de la v1), `?r=` en todas las páginas públicas, una visita por origen y día, alta
+  una vez por cuenta, campaña en la App Store (`pt`/`ct`, falta el número de proveedor) y en Play
+  (UTM). Migración 079.
+- **Cambio 2 · aviso de la prueba de Android:** artefacto `74-aviso-android.html`
+  (https://claude.ai/artifact/Nxk5kFc6JrcJYMczNKdFDc), A franja en Inicio (recomendada) / B hoja al
+  abrir / C pastilla en la cabecera, una hoja de tres pasos común, D1–D7. Requisito de Braulio: un
+  Grupo de Google como lista de verificadores de la pista «alpha».
+- **Cambio 6 · WhatsApp en el aviso de privacidad:** `75-whatsapp-aviso-paso-1.md`, D1–D6, texto en
+  español e inglés; incluye la cookie `jf_origen` del cambio 1 en la sección 7. Recomendado como
+  cambio menor (v6).
