@@ -1940,3 +1940,14 @@ de marketing de la v1 (26 oct – 7 nov 2026, rama `claude/happy-newton-j7pv3i` 
   quien escribió. Las dos últimas esperan a que el aviso de privacidad nombre a WhatsApp (Meta).
 - **Pronos no sale en todos los videos:** la semana tipo lleva dos con él (remate del lunes y
   concepto del viernes) y dos sin él (informativo del martes y tendencia del jueves).
+
+### Plan VALIDADO (18 de diciembre de 2026, 17:25 CDMX)
+
+- Braulio valida el plan (artefacto 70) y la semana 1 (artefacto 71), y pide el corte y arrancar
+  la semana 1.
+- Confirma que **Último en pie y Fantasy funcionan en su Android** (la tarea «Ya» de la semana 1).
+- **Corte cero** hecho el mismo día (`/mnt/project-files/marketing/cortes/semana-00.md`), semana
+  sáb 12 – vie 18 dic, sin Pronos ni las cuentas `revision_tiendas` y `brauliorobles23prueb`:
+  28 cuentas reales, 0 nuevas, **4 activos** (3 sin Braulio), 117 predicciones nuevas, 2 grupos
+  con 5 o más. Las tres semanas anteriores: 2 → 4 → 4 activos. La meta de 250 cuentas se mide
+  sobre las 28 reales.
