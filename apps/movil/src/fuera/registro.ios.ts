@@ -64,11 +64,27 @@ const arrancaElServidor = () => versionIos() >= 17.2;
 const LLAVE_VISTAS = "fuera:vistas";
 const leerVistas = async (): Promise<string[]> => JSON.parse((await AsyncStorage.getItem(LLAVE_VISTAS)) ?? "[]") as string[];
 
-async function entregarToken(inst: string, tipo: Tipo, id: string, token: string, nueva: boolean) {
+const dormir = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
+
+/**
+ * Si el servidor no tiene abierta ninguna de ese tipo, la tarjeta quedó huérfana: ya le soltó el
+ * turno y su final no tiene a dónde llegar (18 dic 2026: Frosinone–Lazio congelada en 0–0 y 45:00
+ * con el partido 0–2). Antes de quitarla se pregunta dos veces más, porque el servidor anota la
+ * tarjeta después de mandarla y el token puede llegar unos segundos antes que la fila.
+ */
+const REINTENTOS_MS = [15_000, 45_000];
+
+async function entregarToken(inst: string, tipo: Tipo, a: { getId(): string; end(p: "immediate"): Promise<void> }, token: string, nueva: boolean) {
   const locales = await leerLocales();
-  const local = locales[id];
-  if (local) await tokenDeActividad(inst, local.partido_id, local.tipo, token);
-  else if (nueva) await tokenDeLaActual(inst, tipo, token);
+  const local = locales[a.getId()];
+  if (local) { await tokenDeActividad(inst, local.partido_id, local.tipo, token); return; }
+  if (!nueva) return;
+  if (await tokenDeLaActual(inst, tipo, token)) return;
+  for (const ms of REINTENTOS_MS) {
+    await dormir(ms);
+    if (await tokenDeLaActual(inst, tipo, token)) return;
+  }
+  await a.end("immediate").catch(anotar("terminar huérfana"));
 }
 
 const TIPOS: Tipo[] = ["quiniela", "uep", "fantasy"];
@@ -98,9 +114,9 @@ async function engancharTarjetas(inst: string, suscripciones: { remove(): void }
       const nueva = nuevas.length === 1 && nuevas[0] === a;
       if (enganchadas.has(id)) continue;
       enganchadas.add(id);
-      suscripciones.push(a.addPushTokenListener((e) => { void entregarToken(inst, tipo, id, e.pushToken, nueva).catch(() => {}); }));
+      suscripciones.push(a.addPushTokenListener((e) => { void entregarToken(inst, tipo, a, e.pushToken, nueva).catch(() => {}); }));
       const token = await a.getPushToken().catch(() => null);
-      if (token) await entregarToken(inst, tipo, id, token, nueva).catch(() => {});
+      if (token) void entregarToken(inst, tipo, a, token, nueva).catch(() => {});
     }
   }
   await AsyncStorage.setItem(LLAVE_VISTAS, JSON.stringify([...vivas]));

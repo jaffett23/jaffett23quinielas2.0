@@ -428,6 +428,19 @@ Cómo quedó hecho (14 dic):
   del minuto del proveedor y sin brincos. El retraso del propio proveedor no se puede medir desde
   aquí (sin verificar). Confirmado antes en su iPhone (captura Juventus–Monza, 14:13 CDMX): la
   tarjeta nueva, una por persona.
+- **Tarjeta huérfana, 18 dic 2026** (captura de Braulio: Frosinone–Lazio en 0–0 y 45:00 con el
+  partido 0–2 al medio tiempo). La quiniela arrancó a las 17:33 UTC; a las 17:36 Fantasy de la
+  Serie A tomó el turno (es la regla elegida el 8 dic) y el servidor la soltó, pero el teléfono aún
+  no mandaba el token de esa tarjeta: el «termina» no tuvo a dónde ir. Cuando el token llegó, ya
+  no había quiniela abierta y se tiró. Desde entonces nada la actualizaba: el reloj llegó a su tope
+  (45:00) y el marcador se quedó en 0–0. El +1 era correcto para el 0–0 que enseñaba (tus goles
+  del local); con el 0–2 real son +2. Fantasy estaba bien: Calvani lleva 0 (+1 por jugar, −1 por
+  el segundo gol recibido) y el «−1» es su último movimiento. Arreglo en dos lados:
+  · Servidor (`ESPERA_TOKEN_MS`, 10 min): en iOS no se suelta el turno de una tarjeta que aún no
+    manda su token; pasado el plazo se suelta como antes.
+  · App (OTA): si el token llega y el servidor no tiene abierta ninguna de ese tipo, se pregunta
+    otra vez a los 15 y a los 45 s (la fila se anota después del envío) y, si sigue sin haber, la
+    tarjeta se quita en el teléfono.
 - **Tarjeta chica de Fantasy** (pedida en la misma captura): centrada, «Fantasy · J16», el total
   grande con «pts» y cuántos juegan.
 - **Probado:** 255 + 79 + 14 pruebas; las tres tarjetas se evaluaron con el `ExpoWidgets.bundle`

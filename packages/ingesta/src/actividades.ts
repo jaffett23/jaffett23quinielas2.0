@@ -28,6 +28,9 @@ const MIN = 60;
 /** Pasa a `true` cuando la tarjeta con reloj corriendo esté en todos los iPhone (OTA production). */
 export const SOLO_ANDROID_CON_MINUTO = false;
 
+/** Cuánto se espera el token de una tarjeta de iOS antes de soltarle el turno a otra. */
+export const ESPERA_TOKEN_MS = 10 * 60_000;
+
 /** En Fantasy, `partido_id` es el id de la jornada (actividades_candidatas lo da así, 056). */
 type Actual = { partido_id: number; tipo: Tipo; token: string | null; huella: string | null; reloj_desde: string | null; iniciada_en: string; envios: number } | null;
 export type Candidato = {
@@ -92,6 +95,12 @@ export function planear(c: Candidato, ahora: number): Envio[] {
     const v = vistaDe(actual);
     // Fantasy esperando el cierre de su jornada sigue siendo suya mientras nadie más pida el turno.
     const sigue = (turno && turno.partido_id === actual.partido_id && turno.tipo === actual.tipo) || (!turno && actual.tipo === "fantasy" && !!v?.vivo);
+    // En iOS, soltar una tarjeta que aún no manda su token es dejarla huérfana: el final o el
+    // «termina» no tienen a dónde ir y se queda congelada (18 dic 2026: Frosinone–Lazio en 0–0 y
+    // 45:00 con el partido 0–2, porque Fantasy tomó el turno a los 3 minutos). Se le dan unos
+    // minutos para que el teléfono lo mande; luego se suelta como siempre.
+    const sinToken = c.plataforma === "ios" && !actual.token && ahora - Date.parse(actual.iniciada_en) < ESPERA_TOKEN_MS;
+    if (!sigue && sinToken) return envios;
     if (!sigue) {
       // Terminó lo que seguía: se manda el final, que se queda unos minutos. Si no, perdió el turno.
       if (v && !v.vivo) {

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createPublicKey, generateKeyPairSync, verify } from "node:crypto";
 import { test } from "node:test";
 import type { PartidoActividad } from "@jaffett23/reglas";
-import { cuerpoApns, jwtApns, planear, SOLO_ANDROID_CON_MINUTO, tokenMuerto, type Candidato } from "./actividades.ts";
+import { cuerpoApns, ESPERA_TOKEN_MS, jwtApns, planear, SOLO_ANDROID_CON_MINUTO, tokenMuerto, type Candidato } from "./actividades.ts";
 
 const AHORA = Date.parse("2026-12-12T15:40:00Z");
 const eq = (abrev: string) => ({ abrev, c1: "#E0202B", c2: "#FFFFFF", patron: null });
@@ -130,4 +130,16 @@ test("Fantasy no le cede el turno a un partido de su liga, sí al de otra", () =
   assert.equal(planear(cand({ partidos: [partido({ liga: "liga-mx" })], actual, fantasy: fantasia() }), AHORA)[0]?.evento, "update");
   const otra = planear(cand({ partidos: [partido()], actual, fantasy: fantasia() }), AHORA);
   assert.deepEqual(otra.map((e) => [e.evento, e.props.tipo]), [["end", "fantasy"], ["start", "quiniela"]]);
+});
+
+test("iOS: una tarjeta sin token no suelta el turno en sus primeros minutos (se quedaría huérfana)", () => {
+  const actual = { partido_id: 7, tipo: "quiniela" as const, token: null, huella: "{}", reloj_desde: null, iniciada_en: new Date(AHORA - 3 * 60_000).toISOString(), envios: 1 };
+  const otro = [partido(), partido({ partido_id: 8, uep: "local", vidas: 4, mi_local: null, mi_visitante: null })];
+  assert.equal(planear(cand({ actual, partidos: otro }), AHORA).length, 0);
+  // Pasado el plazo se suelta como siempre.
+  const tarde = { ...actual, iniciada_en: new Date(AHORA - ESPERA_TOKEN_MS - 1).toISOString() };
+  assert.deepEqual(planear(cand({ actual: tarde, partidos: otro }), AHORA).map((e) => e.evento), ["end", "start"]);
+  // Con token, al momento; y en Android no aplica (no hay token por tarjeta).
+  assert.deepEqual(planear(cand({ actual: { ...actual, token: "act" }, partidos: otro }), AHORA).map((e) => e.evento), ["end", "start"]);
+  assert.deepEqual(planear(cand({ plataforma: "android", token: "fcm", actual, partidos: otro }), AHORA).map((e) => e.evento), ["end", "start"]);
 });
