@@ -11,6 +11,11 @@
  *   · en un autogol, `team` es el equipo que se BENEFICIA, y `player` quien lo metió en contra;
  *   · una roja (o la segunda amarilla) es una salida.
  * Los penales de una tanda no cuentan.
+ *
+ * En vivo, la hoja de cada jugador (`players`) llega minutos después que la lista de goles
+ * (medido el 18 de diciembre de 2026: la 2.ª asistencia de Lautaro, al 43', apareció en la hoja a
+ * los ~6 min). Decidido por Braulio ese día: mientras se juega, goles y asistencias son lo mayor
+ * entre la hoja y la lista de goles; al terminar (FT, AET, PEN) manda la hoja y corrige lo que haya.
  */
 import type { FixtureDetalle } from "./detalle.ts";
 
@@ -52,6 +57,9 @@ export function cifrasFantasy(fixture: FixtureDetalle): CifraJugador[] {
   const entra = new Map<number, number>(), sale = new Map<number, number>(), autogoles = new Map<number, number>();
   // Los goles que recibió cada equipo, con su minuto (un autogol lo recibe quien lo metió).
   const recibidos = new Map<number, number[]>();
+  // Goles y asistencias según la lista de goles (sin autogoles ni penales fallados).
+  const golesEv = new Map<number, number>(), asistEv = new Map<number, number>();
+  const terminado = ["FT", "AET", "PEN"].includes(f.fixture?.status?.short ?? "");
   for (const e of eventos) {
     const m = minuto(e);
     if (e.type.toLowerCase() === "subst") {
@@ -63,6 +71,10 @@ export function cifrasFantasy(fixture: FixtureDetalle): CifraJugador[] {
       const contra = e.team.id === f.teams.home.id ? f.teams.away.id : f.teams.home.id;
       recibidos.set(contra, [...(recibidos.get(contra) ?? []), m]);
       if (/own/i.test(e.detail) && e.player.id != null) autogoles.set(e.player.id, (autogoles.get(e.player.id) ?? 0) + 1);
+      else {
+        if (e.player.id != null) golesEv.set(e.player.id, (golesEv.get(e.player.id) ?? 0) + 1);
+        if (e.assist.id != null) asistEv.set(e.assist.id, (asistEv.get(e.assist.id) ?? 0) + 1);
+      }
     }
   }
   const fin = Math.max(90, ...eventos.map(minuto));
@@ -80,7 +92,8 @@ export function cifrasFantasy(fixture: FixtureDetalle): CifraJugador[] {
       salida.push({
         externo: `futbol:${id}`, nombre: j.player.name, nombre_corto: nombreCorto(j.player.name), posicion, dorsal: s.games.number ?? null,
         lado, titular, minutos,
-        goles: s.goals.total ?? 0, asistencias: s.goals.assists ?? 0, atajadas: posicion === "POR" ? s.goals.saves ?? 0 : 0,
+        goles: terminado ? s.goals.total ?? 0 : Math.max(s.goals.total ?? 0, golesEv.get(id) ?? 0),
+        asistencias: terminado ? s.goals.assists ?? 0 : Math.max(s.goals.assists ?? 0, asistEv.get(id) ?? 0), atajadas: posicion === "POR" ? s.goals.saves ?? 0 : 0,
         penales_atajados: s.penalty?.saved ?? 0, penales_fallados: s.penalty?.missed ?? 0,
         amarillas: Math.min(2, s.cards?.yellow ?? 0), rojas: Math.min(1, s.cards?.red ?? 0), autogoles: autogoles.get(id) ?? 0,
         recibidos_en_cancha: minutos > 0 ? (recibidos.get(equipo.team.id) ?? []).filter((m) => m >= desde && m <= hasta).length : 0,

@@ -121,3 +121,19 @@ test("equipo por edición: el último con que se le vio jugar en ella (066)", as
   assert.equal(m.get(2), 70);
   assert.equal(m.get(3), undefined);
 });
+
+test("en vivo, goles y asistencias de la lista de goles si la hoja va atrasada; al final manda la hoja", () => {
+  const vivo = partido() as never as { fixture: { status: { short: string } }; events: unknown[] };
+  vivo.fixture.status.short = "2H";
+  // Gol del 11 al 85 con asistencia del 10, que la hoja todavía no trae (el 11 lleva 2 en la hoja).
+  vivo.events.push(ev(85, VISITA, "Goal", "Normal Goal", 11, 10));
+  const c = new Map(cifrasFantasy(vivo as never).map((x) => [x.externo, x]));
+  assert.equal(c.get("futbol:10")!.asistencias, 1, "la asistencia llega por la lista de goles");
+  assert.equal(c.get("futbol:11")!.goles, 3, "la lista dice 3 (20, 85 y 90+3); la hoja aún 2");
+  assert.equal(c.get("futbol:10")!.goles, 0, "un autogol no es gol");
+  assert.equal(c.get("futbol:4")!.asistencias, 1, "si la hoja va adelante, se queda la hoja");
+  const fin = partido() as never as { events: unknown[] };
+  fin.events.push(ev(85, VISITA, "Goal", "Normal Goal", 11, 10));
+  const f = new Map(cifrasFantasy(fin as never).map((x) => [x.externo, x]));
+  assert.deepEqual([f.get("futbol:10")!.asistencias, f.get("futbol:11")!.goles], [0, 2], "terminado: la hoja");
+});
