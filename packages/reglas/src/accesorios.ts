@@ -13,6 +13,7 @@
  * dibujar, por si llegara una lista vieja.
  */
 import type { Silueta } from "./blobatar.ts";
+import { anclar, CAPA_POR_RANURA, recolorear, resanear, type PiezaExtra } from "./piezas-extra.ts";
 
 export type Ranura = "cabeza" | "cara" | "cuello" | "mano" | "marco" | "efecto" | "fondo";
 export type Rareza = "comun" | "raro" | "epico" | "logro";
@@ -39,9 +40,10 @@ export const CATALOGO: Pieza[] = [
 export const PIEZA: Record<string, Pieza> = Object.fromEntries(CATALOGO.map((p) => [p.clave, p]));
 
 /** De una lista de puestos, una por ranura: gana la última. Lo desconocido se ignora. */
-export function unaPorRanura(puestos: readonly string[]): string[] {
+export type Extras = Readonly<Record<string, PiezaExtra>>;
+export function unaPorRanura(puestos: readonly string[], extras?: Extras): string[] {
   const por = new Map<Ranura, string>();
-  for (const c of puestos) { const p = PIEZA[c]; if (p) por.set(p.ranura, c); }
+  for (const c of puestos) { const r = PIEZA[c]?.ranura ?? extras?.[c]?.ranura; if (r) por.set(r, c); }
   return [...por.values()];
 }
 
@@ -115,14 +117,14 @@ const DEFS = `<defs><linearGradient id="aro" x1="0" y1="0" x2="1" y2="1"><stop o
  * (fondo, marcos, efectos) y lo que se lleva en la mano se acerca al cuerpo para
  * que quepa en el recorte. Una capa vacía es "".
  */
-export function capasDeAccesorios(f: Silueta, puestos: readonly string[], chico = false): { detras: string; delante: string } {
+export function capasDeAccesorios(f: Silueta, puestos: readonly string[], chico = false, extras?: Extras): { detras: string; delante: string } {
   const a: Anclas = { t: f.tope, f: f.fondo, i: f.izq, d: f.der };
   let fon = "", det = "", del = "", mano = "";
-  for (const c of unaPorRanura(puestos)) {
-    const r = DIBUJO[c]?.(a);
+  for (const c of unaPorRanura(puestos, extras)) {
+    const r = DIBUJO[c]?.(a) ?? dibujoExtra(extras?.[c], a);
     if (!r) continue;
     fon += r.fon ?? ""; det += r.det ?? "";
-    if (PIEZA[c]!.ranura === "mano") mano += r.del ?? ""; else del += r.del ?? "";
+    if ((PIEZA[c]?.ranura ?? extras?.[c]?.ranura) === "mano") mano += r.del ?? ""; else del += r.del ?? "";
   }
   const cerca = (s: string) => (chico && s ? `<g transform="translate(60 56) scale(0.8) translate(-60 -62)">${s}</g>` : s);
   const envolver = (s: string, defs = false) => (s ? `<svg viewBox="${chico ? CAJA_CHICA : CAJA_ENTERA}" xmlns="http://www.w3.org/2000/svg">${defs ? DEFS : ""}${s}</svg>` : "");
@@ -132,4 +134,20 @@ export function capasDeAccesorios(f: Silueta, puestos: readonly string[], chico 
 /** El lienzo del Blobatar de cuerpo entero y el recorte del de las listas. */
 export const CAJA_ENTERA = "0 0 120 120";
 export const CAJA_CHICA = "10 2 100 100";
-export const tieneDibujo = (clave: string) => clave in DIBUJO;
+export const tieneDibujo = (clave: string, extras?: Extras) => clave in DIBUJO || dibujoExtra(extras?.[clave], { t: 29, f: 92, i: 26, d: 94 }) !== null;
+
+/** Lo que pinta una pieza del panel (078): el dibujo de su base con otros colores, o su SVG saneado y anclado. */
+function dibujoExtra(p: PiezaExtra | undefined, a: Anclas): Capas | null {
+  if (!p) return null;
+  if (p.base && DIBUJO[p.base] && !PIEZA[p.clave]) {
+    const r = DIBUJO[p.base]!(a);
+    return { fon: r.fon && recolorear(r.fon, p.colores), det: r.det && recolorear(r.det, p.colores), del: r.del && recolorear(r.del, p.colores) };
+  }
+  if (p.dibujo?.svg) {
+    const limpio = resanear(p.dibujo.svg, `pz-${p.clave}-`);
+    if (!limpio) return null;
+    const capa = p.dibujo.capa ?? CAPA_POR_RANURA[p.ranura];
+    return { [capa]: anclar(limpio, p.dibujo.ancla ?? "fijo", a) };
+  }
+  return null;
+}

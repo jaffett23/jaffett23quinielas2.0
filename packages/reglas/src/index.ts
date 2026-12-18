@@ -9,6 +9,8 @@ export * from "./pronos.ts";
 export * from "./duelo.ts";
 export * from "./blobatar.ts";
 export * from "./accesorios.ts";
+export * from "./piezas-extra.ts";
+export * from "./blobatar-svg.ts";
 export * from "./horas.ts";
 export * from "./pozo.ts";
 export * from "./orden-cierre.ts";
