@@ -1800,3 +1800,5 @@ solo lectura el 14 dic a las 23:45 UTC.
   2.0.0 `ea2185f2` (con `VERSION_APP=2.0.0` en la línea de la orden). Los dos paquetes llevan la
   dirección de la base y la llamada a `registrar_visita`. Desde ese día «Activas» cuenta también a
   quien solo abre la app.
+- **VALIDADO** por Braulio el 18 de diciembre de 2026, 14:47 CDMX («Se ve todo muy bien»), con
+  su sesión real en /panel/tablero. Las visitas se cuentan desde el 17 de diciembre. Tema cerrado.
