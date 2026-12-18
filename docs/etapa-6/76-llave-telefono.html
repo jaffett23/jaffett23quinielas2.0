@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La llave en el teléfono · tres variantes</title>
+<meta name="claude:search" content="Tres variantes para que la llave de postemporada de la NFL se entienda en un teléfono dentro del simulador de una app de quinielas: paso a paso por rondas, árbol por conferencia y árbol vertical completo, con datos reales de la NFL 2026.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap">
+<style>
+/* Etapa 6 · 76. La llave del simulador en un teléfono (pedido de Braulio, 18 dic 2026, 17:47 CDMX:
+   «Ya cabe pero no se entiende»). Mismo sistema que los artefactos 62, 68 y 72: valores de
+   apps/movil/src/tema.ts, cascos con dos colores y nunca escudos. Las tres llaves comparten el
+   mismo escenario: lo que tocas en una se mueve en las otras dos. */
+:root{--magenta:#EF3093;--magenta-t:#C81F78;--tinta:#0C0B12;--tinta2:#5F5C6B;--tinta3:#8E8B99;--lima:#D8FF5E;--lima-t:#24330A;
+  --linea:rgba(20,10,40,.10);--velo:rgba(20,10,40,.06);--fondo:#FBFAFD;
+  --titulo:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--texto:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff}
+body{margin:0;background:#fff;color:var(--tinta);font:15px/1.5 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+svg{display:block;flex:none}
+.pagina{max-width:1320px;margin:0 auto;padding:40px 16px 90px}
+.luz{position:fixed;inset:-20vh -10vw auto;height:70vh;z-index:-1;pointer-events:none;background:radial-gradient(40% 50% at 18% 30%,rgba(239,48,147,.10),transparent 70%),radial-gradient(40% 50% at 82% 20%,rgba(92,176,255,.14),transparent 70%)}
+.etapa{font-size:13px;color:var(--tinta2);margin:0 0 10px;font-weight:600}
+h1{font:800 clamp(32px,5vw,50px)/1.03 var(--titulo);letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance}
+h2{font:800 clamp(24px,3vw,32px)/1.08 var(--titulo);letter-spacing:-.02em;margin:0 0 6px}
+.entrada{color:var(--tinta2);max-width:80ch;margin:0 0 18px;font-size:16px}
+.barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 26px}
+.chip{font-size:14px;font-weight:700;padding:9px 14px;border-radius:999px;background:var(--velo)}
+.chip.osc{background:var(--tinta);color:#fff}
+.nota{font-size:13px;color:var(--tinta2)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:start}
+@media(max-width:1260px){.trio{grid-template-columns:repeat(3,398px);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}.trio>*{scroll-snap-align:start}}
+.var h3{font:800 21px/1.1 var(--titulo);margin:0 0 4px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.var h3 .l{color:var(--magenta-t)}
+.var .rec{font:700 12px/1 var(--texto);background:var(--lima);color:var(--lima-t);padding:5px 9px;border-radius:999px}
+.var>p{margin:0 0 12px;color:var(--tinta2);font-size:14px;min-height:66px}
+.pc{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:13.5px}
+.pc li{display:flex;gap:8px;align-items:flex-start}
+.pc b{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:12px;margin-top:2px}
+.pc .mas b{background:var(--lima);color:var(--lima-t)}.pc .menos b{background:#FFE1EF;color:var(--magenta-t)}
+
+/* el teléfono: 390 px de ancho, como el iPhone de Braulio */
+.tel{width:398px;height:800px;border-radius:44px;padding:4px;background:#0C0B12;box-shadow:0 30px 60px -30px rgba(40,20,70,.45)}
+.pant{width:390px;height:792px;border-radius:40px;overflow:hidden;position:relative;background:var(--fondo)}
+.pant::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 30% at 0% 0%,rgba(239,48,147,.16),transparent 70%),radial-gradient(60% 30% at 100% 6%,rgba(92,176,255,.18),transparent 70%)}
+.scroll{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding:54px 14px 40px}
+.scroll::-webkit-scrollbar{display:none}
+.cab{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.cab div{flex:1}
+.cab b{display:block;font:800 26px/1.05 var(--titulo);letter-spacing:-.02em}
+.cab small{font-weight:600;font-size:13px;color:var(--tinta2)}
+.equis{width:30px;height:30px;border-radius:50%;background:var(--velo);display:grid;place-items:center}
+.lienzo{position:relative}
+.lineas{position:absolute;inset:0;pointer-events:none;overflow:visible}
+
+/* piezas comunes */
+.cruce{position:relative;z-index:1;display:grid;gap:3px;padding:4px;border-radius:14px;background:rgba(255,255,255,.95);box-shadow:0 0 0 1px var(--linea)}
+.cruce.tuyo{box-shadow:0 0 0 2.5px var(--lima),0 0 0 3.5px rgba(12,11,18,.55)}
+.eq{display:flex;align-items:center;gap:6px;min-height:34px;padding:3px 7px;border-radius:10px;font-weight:800;font-size:13px;text-align:left;transition:background-color .18s,color .18s,opacity .18s}
+.eq i{font:800 11.5px/1 var(--titulo);font-style:normal;color:var(--tinta3);width:10px;text-align:center;flex:none}
+.eq span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eq.gana{background:var(--c);color:var(--k)}
+.eq.gana i{color:inherit;opacity:.7}
+.eq.gana .cs{background:#fff;border-radius:50%;padding:2px}
+.eq.pierde{opacity:.45}
+.eq:active{transform:scale(.97)}
+.bye{position:relative;z-index:1;display:flex;align-items:center;gap:6px;min-height:40px;padding:4px 9px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--linea);font-weight:800;font-size:13px}
+.bye i{font:800 11.5px/1 var(--titulo);font-style:normal;color:var(--tinta3);width:10px;text-align:center}
+.bye em{margin-left:auto;font-style:normal;font-size:10.5px;font-weight:800;background:var(--lima);color:var(--lima-t);padding:3px 7px;border-radius:99px}
+.rot{font:700 11.5px/1.2 var(--texto);color:var(--tinta3);text-transform:none}
+.campeon{display:grid;justify-items:center;gap:4px;padding:14px 10px;border-radius:20px;background:var(--c);color:var(--k);text-align:center;box-shadow:0 16px 30px -18px rgba(40,20,70,.6)}
+.campeon .cs{background:#fff;border-radius:50%;padding:4px}
+.campeon b{font:800 18px/1.05 var(--titulo);letter-spacing:-.02em}
+.campeon small{font-weight:700;font-size:11.5px;opacity:.8}
+
+/* A · Paso a paso */
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:16px;background:var(--velo);margin-bottom:14px;position:sticky;top:-40px;z-index:3}
+.pasos button{padding:7px 2px 6px;border-radius:12px;font-weight:800;font-size:11.5px;line-height:1.1;color:var(--tinta2);display:grid;justify-items:center;gap:3px}
+.pasos button small{display:flex;gap:3px}
+.pasos button small u{width:5px;height:5px;border-radius:50%;background:rgba(20,10,40,.18)}
+.pasos button small u.t{background:var(--magenta)}
+.pasos button[aria-selected=true]{background:#fff;color:var(--tinta);box-shadow:0 2px 8px -4px rgba(40,20,70,.4)}
+.ac-conf{display:flex;align-items:baseline;justify-content:space-between;margin:14px 4px 8px}
+.ac-conf b{font:800 17px/1 var(--titulo)}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:relative;margin-bottom:8px}
+.fila .ld{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:16px;box-shadow:0 0 0 1.5px var(--linea) inset;min-height:58px;text-align:left;background:#fff;transition:background-color .18s,box-shadow .18s}
+.fila .ld+.ld{flex-direction:row-reverse;text-align:right}
+.fila .ld b{display:block;font-size:14px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fila .ld small{display:block;font-size:11.5px;color:var(--tinta3);font-weight:600}
+.fila .ld.gana{background:var(--c);color:var(--k);box-shadow:none}
+.fila .ld.gana small{color:inherit;opacity:.75}
+.fila .ld.gana .cs{background:#fff;border-radius:50%;padding:2px}
+.fila.tuyo .ld.gana{box-shadow:0 0 0 2.5px var(--lima) inset}
+.fila .vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 11px/1 var(--texto);background:#fff;box-shadow:0 0 0 1px var(--linea);border-radius:99px;padding:4px 8px;color:var(--tinta2);pointer-events:none}
+.fila .ld .sem{font:800 12px/1 var(--titulo);color:var(--tinta3);margin:0 -2px}
+.fila .ld.gana .sem{color:inherit;opacity:.7}
+.sigue{margin-top:10px;width:100%;height:50px;border-radius:15px;background:var(--magenta);color:#fff;font-weight:800;font-size:15px}
+.camino{display:flex;align-items:center;gap:8px;margin-top:14px;padding:10px 12px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--linea);font-size:12.5px;font-weight:700;color:var(--tinta2)}
+.camino b{color:var(--tinta)}
+
+/* B · Árbol por conferencia */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--velo);margin-bottom:12px}
+.seg button{height:36px;border-radius:11px;font-weight:800;font-size:14px;color:var(--tinta2)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--tinta);box-shadow:0 2px 8px -4px rgba(40,20,70,.4)}
+.arbol{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:16px}
+.arbol .col{display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.rots{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:16px;margin-bottom:6px;text-align:center}
+.arbol .eq{padding:3px 5px;gap:4px;font-size:12.5px;min-height:32px}
+.arbol .bye{padding:4px 6px;gap:4px;font-size:12.5px;flex-wrap:wrap}
+.arbol .bye em{margin-left:0}
+.sbb{margin-top:18px;display:grid;gap:8px}
+.sbb .rot{text-align:center}
+
+/* C · Árbol vertical */
+.vert{display:grid;gap:22px}
+.vrow{display:flex;justify-content:center;gap:8px}
+.vrow>*{flex:0 1 86px}
+.vrow.d>*{flex-basis:110px}
+.vrow.f>*{flex-basis:130px}
+.vrot{display:flex;align-items:center;gap:8px;margin-bottom:-14px;position:relative;z-index:1}
+.vrot b{font:800 13px/1 var(--titulo);background:rgba(251,250,253,.9);border-radius:6px;padding:3px 8px 3px 0}
+.vrot::after{content:"";flex:1;height:1px;background:transparent}
+.vert .eq{flex-direction:row;padding:3px 5px;gap:4px;font-size:12px;min-height:30px}
+.vert .bye{flex-direction:column;justify-content:center;gap:2px;padding:6px 4px;font-size:12px;text-align:center}
+.vert .bye em{margin:0}
+.vert .bye i{display:none}
+.vsb{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch;padding:10px;border-radius:22px;background:#0C0B12;position:relative;z-index:1}
+.vsb .rot{grid-column:1/-1;color:#B9B3C2;text-align:center;margin-bottom:-2px}
+.vsb .cruce{background:rgba(255,255,255,.96)}
+.vsb .campeon{padding:10px 6px}
+.vsb .campeon b{font-size:15px}
+
+/* decisiones */
+.secc{margin-top:56px}.secc>p{color:var(--tinta2);max-width:80ch;margin:0 0 18px}
+.dec{display:grid;gap:10px;max-width:900px}
+.dec div{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px 16px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--linea)}
+.dec b.n{font:800 15px/1 var(--titulo);color:var(--magenta-t);padding-top:3px}
+.dec p{margin:0;font-size:14.5px}
+.dec p strong{display:block;margin-bottom:2px}
+.pie{margin-top:40px;font-size:13px;color:var(--tinta3)}
+</style>
+</head>
+<body>
+<div class="luz"></div>
+<main class="pagina">
+  <p class="etapa">Etapa 6 · Simulador de postemporada · artefacto 76 · 18 de diciembre de 2026</p>
+  <h1>La llave en el teléfono, que se entienda a la primera</h1>
+  <p class="entrada">La versión de dos columnas ya cabe, pero no dice <em>de dónde viene cada equipo</em>: los cruces se ven sueltos y no se lee quién pasa a dónde. Aquí van tres formas de arreglarlo, con la siembra real de hoy (NFL 2026). Las tres están vivas y comparten el escenario: toca un equipo en cualquiera y verás cómo se mueve en las otras dos.</p>
+  <div class="barra">
+    <button class="chip osc" id="limpiar" type="button">Limpiar</button>
+    <span class="nota">Un toque hace avanzar al equipo · otro toque lo regresa al favorito de Fuerza 23 · el cruce que eliges queda con borde lima</span>
+  </div>
+
+  <section class="trio">
+    <article class="var">
+      <h3><span class="l">A</span> Paso a paso</h3>
+      <p>Una ronda a la vez, con la misma fila de «Partidos» que ya conoces: visita a la izquierda, local a la derecha. Al terminar una ronda, «Siguiente» te lleva a la que sigue.</p>
+      <div class="tel"><div class="pant"><div class="scroll" id="vA"></div></div></div>
+      <ul class="pc">
+        <li class="mas"><b>+</b>Lo más fácil de tocar: botones grandes y la fila que ya se usa arriba.</li>
+        <li class="mas"><b>+</b>Cada ronda dice qué falta con sus puntitos.</li>
+        <li class="menos"><b>−</b>No ves la llave entera de un vistazo; el camino vive en una línea de resumen.</li>
+      </ul>
+    </article>
+
+    <article class="var">
+      <h3><span class="l">B</span> Árbol por conferencia</h3>
+      <p>La llave clásica, de izquierda a derecha, una conferencia a la vez (AFC o NFC). Las líneas llevan el color del equipo que avanza. Abajo, el Super Bowl siempre a la vista.</p>
+      <div class="tel"><div class="pant"><div class="scroll" id="vB"></div></div></div>
+      <ul class="pc">
+        <li class="mas"><b>+</b>Es «el bracket» de siempre: se lee solo.</li>
+        <li class="mas"><b>+</b>Cabe sin deslizar de lado; nombres cortos completos.</li>
+        <li class="menos"><b>−</b>Para ver la otra conferencia hay que cambiar de pestaña.</li>
+      </ul>
+    </article>
+
+    <article class="var">
+      <h3><span class="l">C</span> Árbol vertical <span class="rec">Recomendada</span></h3>
+      <p>Toda la llave en una sola tira que se baja con el dedo: la AFC cae hacia el Super Bowl, al centro, y la NFC sube hacia él. Es la misma llave de tu historia de Instagram, girada.</p>
+      <div class="tel"><div class="pant"><div class="scroll" id="vC"></div></div></div>
+      <ul class="pc">
+        <li class="mas"><b>+</b>Las dos conferencias y el campeón en una sola pantalla que baja.</li>
+        <li class="mas"><b>+</b>Las líneas de color dicen exactamente de dónde viene cada equipo.</li>
+        <li class="menos"><b>−</b>Celdas más chicas: abreviatura de 3 letras en Comodines.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="secc">
+    <h2>Lo que se queda igual en las tres</h2>
+    <p>Para que la elección sea solo de forma.</p>
+    <div class="dec">
+      <div><b class="n">D1</b><p><strong>Va igual en la app y en la web en el teléfono.</strong> En la computadora (más de 760 px) se quedan las siete columnas con el Super Bowl al centro, que ya funcionan.</p></div>
+      <div><b class="n">D2</b><p><strong>Las reglas de tocar no cambian.</strong> Un toque hace avanzar; otro toque regresa al favorito de Fuerza 23; lo elegido entra al enlace y a la historia de Instagram.</p></div>
+      <div><b class="n">D3</b><p><strong>La llave va arriba de «Partidos»</strong>, como ahora, y el selector AFC/NFC de la tabla se queda abajo (en B, la llave usa su propio selector).</p></div>
+      <div><b class="n">D4</b><p><strong>Viaja por actualización (OTA).</strong> Nada nativo: no hace falta compilación.</p></div>
+    </div>
+  </section>
+  <p class="pie">Datos: simulación de la base del 18 de diciembre de 2026 (siembra y Fuerza 23). Cascos con los dos colores de cada equipo; ningún escudo.</p>
+</main>
+
+<script id="datos" type="application/json">{"eq": {"80": {"n": "Jaguars", "a": "JAX", "c1": "#101820", "c2": "#d7a22a", "nom": "Jacksonville Jaguars"}, "82": {"n": "Giants", "a": "NYG", "c1": "#0b2265", "c2": "#a71930", "nom": "New York Giants"}, "85": {"n": "Lions", "a": "DET", "c1": "#b0b7bc", "c2": "#0076b6", "nom": "Detroit Lions"}, "87": {"n": "Browns", "a": "CLE", "c1": "#ff3c00", "c2": "#311d00", "nom": "Cleveland Browns"}, "88": {"n": "Bengals", "a": "CIN", "c1": "#fb4f14", "c2": "#000000", "nom": "Cincinnati Bengals"}, "92": {"n": "49ers", "a": "SF", "c1": "#b3995d", "c2": "#aa0000", "nom": "San Francisco 49ers"}, "94": {"n": "Bears", "a": "CHI", "c1": "#0b162a", "c2": "#c83803", "nom": "Chicago Bears"}, "95": {"n": "Chiefs", "a": "KC", "c1": "#e31837", "c2": "#ffffff", "nom": "Kansas City Chiefs"}, "97": {"n": "Panthers", "a": "CAR", "c1": "#a5acaf", "c2": "#0085ca", "nom": "Carolina Panthers"}, "98": {"n": "Bills", "a": "BUF", "c1": "#ffffff", "c2": "#c60c30", "nom": "Buffalo Bills"}, "100": {"n": "Steelers", "a": "PIT", "c1": "#101820", "c2": "#ffb612", "nom": "Pittsburgh Steelers"}, "101": {"n": "Seahawks", "a": "SEA", "c1": "#002244", "c2": "#69be28", "nom": "Seattle Seahawks"}, "106": {"n": "Broncos", "a": "DEN", "c1": "#0a2343", "c2": "#fb4f14", "nom": "Denver Broncos"}, "110": {"n": "Vikings", "a": "MIN", "c1": "#4f2683", "c2": "#ffc62f", "nom": "Minnesota Vikings"}}, "elo": {"80": 1598.5, "82": 1497.7, "85": 1607.3, "87": 1537.4, "88": 1602.8, "92": 1688.4, "94": 1658.4, "95": 1589.3, "97": 1512.8, "98": 1649.8, "100": 1550.1, "101": 1593.5, "106": 1578, "110": 1600.2}, "reg": {"80": {"g": 13, "p": 4, "e": 0}, "82": {"g": 9, "p": 7, "e": 1}, "85": {"g": 12, "p": 5, "e": 0}, "87": {"g": 10, "p": 7, "e": 0}, "88": {"g": 13, "p": 4, "e": 0}, "92": {"g": 16, "p": 1, "e": 0}, "94": {"g": 14, "p": 3, "e": 0}, "95": {"g": 12, "p": 5, "e": 0}, "97": {"g": 8, "p": 9, "e": 0}, "98": {"g": 15, "p": 2, "e": 0}, "100": {"g": 12, "p": 5, "e": 0}, "101": {"g": 11, "p": 6, "e": 0}, "106": {"g": 13, "p": 4, "e": 0}, "110": {"g": 13, "p": 4, "e": 0}}, "AFC": ["98", "80", "106", "88", "95", "100", "87"], "NFC": ["92", "94", "82", "97", "110", "85", "101"], "real": {"AFC-c1": "80", "AFC-c2": "106", "AFC-c3": "88", "AFC-d1": "98", "AFC-d2": "80", "AFC-f": "98", "NFC-c1": "94", "NFC-c2": "85", "NFC-c3": "110", "NFC-d1": "92", "NFC-d2": "94", "NFC-f": "92", "sb": "92"}}</script>
+<script>
+const D = JSON.parse(document.getElementById("datos").textContent);
+const E = D.eq;
+let elig = {};           // clave → "local" | "visita"
+let paso = 0;            // A: ronda a la vista
+let confB = "AFC";       // B: conferencia a la vista
+
+const CASCO="M4.2 19.6L3.4 15.2C3.1 12.2 4.6 9 7.8 7.1 10 5.8 12.6 5.4 15.2 5.6c4 .3 6.9 2.4 8.4 5.8.3.6-.1 1.3-.8 1.4l-3.4.5c-.7.1-1.2.7-1.2 1.4L18 17.5c0 .7.5 1.3 1.2 1.5l3.2.8c.7.2 1.1.8.9 1.5l-.9 3.1c-.4 1.2-1.5 1.9-2.8 1.9h-5c-1.4 0-2.6-.7-3.3-1.9L9.8 21.9c-.4-.7-1.1-1.1-1.9-1.1l-2.5-.1c-.7 0-1.1-.5-1.2-1.1z";
+const RAYA="M4.2 19.6L3.4 15.2C3.1 12.2 4.6 9 7.8 7.1 10 5.8 12.6 5.4 15.2 5.6c4 .3 6.9 2.4 8.4 5.8.3.6-.1 1.3-.8 1.4l-1.8.3c-1.2-3.2-3.4-4.8-6.1-5-3.7-.2-7.1 1.5-8.5 4.9-.6 1.5-.6 3-.3 4.7l.6 3h-1.3c-.7 0-1.1-.5-1.2-1.1z";
+const MASC="M18.8 15.3h8c.9 0 1.4.7 1.2 1.6l-1.2 6.4c-.2.7-.8 1.2-1.6 1.2h-4.6M21.4 19.9h6";
+const casco=(id,t=20,volt=false)=>{const e=E[id]||{};const c1=e.c1||"#B9B3C2",c2=e.c2||"#fff";
+  return `<svg class="cs" width="${t}" height="${t}" viewBox="0 0 32 32" aria-hidden="true"${volt?' style="transform:scaleX(-1)"':''}><path d="${CASCO}" fill="${c1}"/><path d="${RAYA}" fill="${c2}"/><circle cx="14.2" cy="20.2" r="1.35" fill="${c2}"/><path d="${CASCO}" fill="none" stroke="#000" stroke-opacity=".2"/><path d="${MASC}" fill="none" stroke="#6B6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;};
+const luz=h=>{const n=parseInt((h||"#B9B3C2").slice(1),16);return(.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255))/255;};
+const pint=id=>{const e=E[id]||{};const f=(luz(e.c1)>.92?e.c2:e.c1)||"#8E8B99";return{f,k:luz(f)>.6?"#0C0B12":"#FFFFFF"};};
+const tinte=id=>{const p=pint(id);return `--c:${p.f};--k:${p.k}`;};
+const reg=id=>{const r=D.reg[id];return r?`${r.g}–${r.p}${r.e?"–"+r.e:""}`:"";};
+
+/* la llave: re-siembra de la NFL; el favorito es el de Fuerza 23 con ventaja de local (neutral en el Super Bowl) */
+function resolver(){
+  const C={};
+  const fav=(l,v,neutral)=>((D.elo[l]||1500)+(neutral?0:48)>=(D.elo[v]||1500)?l:v);
+  const conf=(cf)=>{
+    const s=D[cf], sem=id=>s.indexOf(id)+1;
+    const mk=(clave,ronda,a,b,fa,fb)=>{
+      const [l,v]=sem(a)<sem(b)?[a,b]:[b,a];
+      const from={[a]:fa,[b]:fb};
+      const real=D.real[clave];
+      const g=elig[clave]?(elig[clave]==="local"?l:v):(real===l||real===v)&&!Object.keys(elig).length?real:fav(l,v,false);
+      C[clave]={clave,ronda,cf,local:l,visita:v,ganador:g,from:{[l]:from[l],[v]:from[v]},sem};
+      return g;
+    };
+    const w=[[mk(cf+"-c1","c",s[1],s[6],null,null),cf+"-c1"],[mk(cf+"-c2","c",s[2],s[5],null,null),cf+"-c2"],[mk(cf+"-c3","c",s[3],s[4],null,null),cf+"-c3"]].sort((x,y)=>sem(x[0])-sem(y[0]));
+    const a=mk(cf+"-d1","d",s[0],w[2][0],cf+"-bye",w[2][1]);
+    const b=mk(cf+"-d2","d",w[0][0],w[1][0],w[0][1],w[1][1]);
+    return mk(cf+"-f","f",a,b,cf+"-d1",cf+"-d2");
+  };
+  const ga=conf("AFC"), gn=conf("NFC");
+  const real=D.real.sb;
+  const g=elig.sb?(elig.sb==="local"?ga:gn):(real===ga||real===gn)&&!Object.keys(elig).length?real:fav(ga,gn,true);
+  C.sb={clave:"sb",ronda:"sb",cf:null,local:ga,visita:gn,ganador:g,from:{[ga]:"AFC-f",[gn]:"NFC-f"},sem:()=>0};
+  return C;
+}
+const tocar=(clave,lado)=>{ if(elig[clave]===lado) delete elig[clave]; else elig[clave]=lado; pintar(); };
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-c]");if(b){tocar(b.dataset.c,b.dataset.l);}});
+
+/* celda de un equipo dentro de un cruce de la llave */
+const eqb=(c,id,lado,{abrev=false,sem=true,volt=false}={})=>{
+  const g=c.ganador===id, e=E[id]||{};
+  return `<button type="button" class="eq ${g?"gana":"pierde"}" style="${g?tinte(id):""}" data-c="${c.clave}" data-l="${lado}" data-t="${id}" aria-pressed="${g}" aria-label="Gana ${e.nom||id}">${sem&&c.cf?`<i>${c.sem(id)}</i>`:""}${casco(id,abrev?18:20,volt)}<span>${abrev?e.a:e.n}</span></button>`;
+};
+const caja=(c,o)=>`<div class="cruce${elig[c.clave]?" tuyo":""}" data-k="${c.clave}">${eqb(c,c.local,"local",o)}${eqb(c,c.visita,"visita",o)}</div>`;
+const bye=(cf,o={})=>{const id=D[cf][0];return `<div class="bye" data-k="${cf}-bye" data-t="${id}"><i>1</i>${casco(id,o.abrev?18:20)}<span>${o.abrev?E[id].a:E[id].n}</span><em>Descansa</em></div>`;};
+const campeon=(C,t=48)=>{const id=C.sb.ganador;return `<div class="campeon" style="${tinte(id)}">${casco(id,t)}<b>${E[id].nom}</b><small>Campeón</small></div>`;};
+const cabeza=`<div class="cab"><div><b>Simulador</b><small>NFL 2026 · tu escenario</small></div><span class="equis"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1L1 9" stroke="#5F5C6B" stroke-width="2" stroke-linecap="round"/></svg></span></div>`;
+
+/* líneas: del cruce de donde viene cada equipo a su renglón en el cruce siguiente, con su color */
+function lineas(raiz,C,modo){
+  const lz=raiz.querySelector(".lienzo"); if(!lz) return;
+  const svg=lz.querySelector(".lineas"); const r0=lz.getBoundingClientRect(); let p="";
+  for(const c of Object.values(C)){
+    for(const id of [c.local,c.visita]){
+      const fk=c.from[id]; if(!fk) continue;
+      const src=lz.querySelector(`[data-k="${fk}"]`), dst=lz.querySelector(`[data-k="${c.clave}"] [data-t="${id}"]`);
+      if(!src||!dst) continue;
+      const a=src.getBoundingClientRect(), b=dst.getBoundingClientRect(); const col=pint(id).f;
+      if(modo==="h"){
+        const x1=a.right-r0.left, y1=a.top+a.height/2-r0.top, x2=b.left-r0.left, y2=b.top+b.height/2-r0.top, xm=(x1+x2)/2;
+        p+=`<path d="M${x1} ${y1}H${xm}V${y2}H${x2}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>`;
+      } else {
+        const abajo=b.top>a.top; // AFC cae, NFC sube
+        const x1=a.left+a.width/2-r0.left, y1=(abajo?a.bottom:a.top)-r0.top, x2=b.left+b.width/2-r0.left, y2=(abajo?b.top:b.bottom)-r0.top, ym=(y1+y2)/2;
+        p+=`<path d="M${x1} ${y1}V${ym}H${x2}V${y2}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>`;
+      }
+    }
+  }
+  svg.setAttribute("width",lz.scrollWidth); svg.setAttribute("height",lz.scrollHeight); svg.innerHTML=p;
+}
+
+/* A · Paso a paso */
+const RONDAS=[["c","Comodines"],["d","Divisional"],["f","Campeonato"],["sb","Super Bowl"]];
+function vA(C){
+  const claves=r=>r==="sb"?["sb"]:["AFC","NFC"].flatMap(cf=>(r==="c"?[1,2,3].map(i=>`${cf}-c${i}`):r==="d"?[`${cf}-d1`,`${cf}-d2`]:[`${cf}-f`]));
+  const pasos=RONDAS.map(([r,n],i)=>{const k=claves(r);return `<button type="button" role="tab" aria-selected="${i===paso}" data-paso="${i}">${n}<small>${k.map(x=>`<u class="${elig[x]?"t":""}"></u>`).join("")}</small></button>`;}).join("");
+  const fila=(c)=>{
+    const sb=c.ronda==="sb";
+    const lado=(id,l,der)=>{const g=c.ganador===id;const et=sb?(l==="local"?"AFC":"NFC"):(l==="local"?"Local":"Visita");
+      return `<button type="button" class="ld ${g?"gana":""}" style="${g?tinte(id):""}" data-c="${c.clave}" data-l="${l}">${c.cf?`<span class="sem">${c.sem(id)}</span>`:""}${casco(id,30,der)}<span><b>${E[id].n}</b><small>${et} · ${reg(id)}</small></span></button>`;};
+    const izq=sb?[c.local,"local"]:[c.visita,"visita"], der=sb?[c.visita,"visita"]:[c.local,"local"];
+    return `<div class="fila${elig[c.clave]?" tuyo":""}">${lado(izq[0],izq[1],false)}${lado(der[0],der[1],true)}<span class="vs">${sb?"vs":"@"}</span></div>`;};
+  const [r]=RONDAS[paso];
+  let cuerpo="";
+  if(r==="sb"){ cuerpo=`<div class="ac-conf"><b>Super Bowl</b><span class="rot">campo neutral</span></div>${fila(C.sb)}<div style="margin-top:12px">${campeon(C,56)}</div>`; }
+  else for(const cf of ["AFC","NFC"]){
+    cuerpo+=`<div class="ac-conf"><b>${cf}</b><span class="rot">${RONDAS[paso][1]}</span></div>`;
+    if(r==="c") cuerpo+=`<div class="bye" style="margin-bottom:8px"><i>1</i>${casco(D[cf][0],24)}<span>${E[D[cf][0]].n}</span><em>Descansa</em></div>`;
+    cuerpo+=claves(r).filter(k=>k.startsWith(cf)).map(k=>fila(C[k])).join("");
+  }
+  const sig=paso<3?`<button type="button" class="sigue" data-paso="${paso+1}">Siguiente: ${RONDAS[paso+1][1]}</button>`:"";
+  const cam=`<div class="camino">${casco(C["AFC-f"].ganador,22)}<span><b>${E[C["AFC-f"].ganador].n}</b> vs <b>${E[C["NFC-f"].ganador].n}</b></span>${casco(C["NFC-f"].ganador,22,true)}<span style="margin-left:auto">Campeón: <b>${E[C.sb.ganador].a}</b></span></div>`;
+  return cabeza+`<div class="pasos" role="tablist">${pasos}</div>${cuerpo}${sig}${cam}`;
+}
+
+/* B · Árbol por conferencia */
+function vB(C){
+  const cf=confB;
+  const o={};
+  const col1=`<div class="col">${bye(cf)}${[1,2,3].map(i=>caja(C[`${cf}-c${i}`],o)).join("")}</div>`;
+  const col2=`<div class="col">${caja(C[`${cf}-d1`],o)}${caja(C[`${cf}-d2`],o)}</div>`;
+  const col3=`<div class="col">${caja(C[`${cf}-f`],o)}</div>`;
+  const sb=C.sb;
+  const sbl=`<div class="sbb"><span class="rot">Super Bowl</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch"><div class="cruce${elig.sb?" tuyo":""}" data-k="sb" style="align-content:center">${eqb(sb,sb.local,"local",{sem:false})}${eqb(sb,sb.visita,"visita",{sem:false})}</div>${campeon(C,40)}</div></div>`;
+  return cabeza+`<div class="seg"><button type="button" data-conf="AFC" aria-pressed="${cf==="AFC"}">AFC</button><button type="button" data-conf="NFC" aria-pressed="${cf==="NFC"}">NFC</button></div>
+    <div class="rots"><span class="rot">Comodines</span><span class="rot">Divisional</span><span class="rot">Campeonato</span></div>
+    <div class="lienzo"><svg class="lineas"></svg><div class="arbol" style="min-height:430px">${col1}${col2}${col3}</div></div>${sbl}`;
+}
+
+/* C · Árbol vertical */
+function vC(C){
+  const o={abrev:true};
+  const rot=(t)=>`<div class="vrot"><b>${t}</b></div>`;
+  const afc=`${rot("AFC · Comodines")}<div class="vrow c">${bye("AFC",o)}${[1,2,3].map(i=>caja(C[`AFC-c${i}`],o)).join("")}</div>
+    ${rot("AFC · Divisional")}<div class="vrow d">${caja(C["AFC-d1"],{})}${caja(C["AFC-d2"],{})}</div>
+    ${rot("AFC · Campeonato")}<div class="vrow f">${caja(C["AFC-f"],{})}</div>`;
+  const sb=C.sb;
+  const mid=`<div class="vsb"><span class="rot">Super Bowl</span><div class="cruce${elig.sb?" tuyo":""}" data-k="sb" style="align-content:center">${eqb(sb,sb.local,"local",{sem:false})}${eqb(sb,sb.visita,"visita",{sem:false})}</div>${campeon(C,40)}</div>`;
+  const nfc=`${rot("NFC · Campeonato")}<div class="vrow f">${caja(C["NFC-f"],{})}</div>
+    ${rot("NFC · Divisional")}<div class="vrow d">${caja(C["NFC-d1"],{})}${caja(C["NFC-d2"],{})}</div>
+    ${rot("NFC · Comodines")}<div class="vrow c">${bye("NFC",o)}${[1,2,3].map(i=>caja(C[`NFC-c${i}`],o)).join("")}</div>`;
+  return cabeza+`<div class="lienzo"><svg class="lineas"></svg><div class="vert">${afc}${mid}${nfc}</div></div>`;
+}
+
+function pintar(){
+  const C=resolver();
+  const pos={};
+  for(const v of ["vA","vB","vC"]) pos[v]=document.getElementById(v).scrollTop;
+  document.getElementById("vA").innerHTML=vA(C);
+  document.getElementById("vB").innerHTML=vB(C);
+  document.getElementById("vC").innerHTML=vC(C);
+  for(const v of ["vA","vB","vC"]) document.getElementById(v).scrollTop=pos[v];
+  lineas(document.getElementById("vB"),C,"h");
+  lineas(document.getElementById("vC"),C,"v");
+}
+document.addEventListener("click",ev=>{
+  const p=ev.target.closest("[data-paso]"); if(p){paso=+p.dataset.paso;pintar();document.getElementById("vA").scrollTop=0;}
+  const c=ev.target.closest("[data-conf]"); if(c){confB=c.dataset.conf;pintar();}
+});
+document.getElementById("limpiar").addEventListener("click",()=>{elig={};pintar();});
+(document.fonts?document.fonts.ready:Promise.resolve()).then(pintar);
+pintar();
+addEventListener("resize",pintar);
+</script>
+</body>
+</html>
