@@ -1,0 +1,73 @@
+/* El simulador de la Champions (paso 5, 18 dic 2026). Cuelga de .sm (nfl/simulador.css): mismos
+   valores que la app. Una columna centrada: partidos → tabla → playoff → llave. */
+.uc { max-width: 680px; margin-left: auto; margin-right: auto; }
+.uc-bloque { display: grid; gap: 10px; }
+.uc-bloque > h2 { font-size: 20px; margin: 0 2px 2px; }
+
+/* la fila: local · E · visita (artefacto 68 A) */
+.uc-filas { display: grid; gap: 8px; margin-top: 4px; }
+.uc-fila { display: grid; grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr); gap: 6px; position: relative; padding-bottom: 14px; user-select: none; -webkit-user-select: none; }
+.uc-ld { display: flex; align-items: center; gap: 8px; min-height: 58px; padding: 8px 10px; border-radius: 16px; background: #fff !important; box-shadow: 0 0 0 1.5px var(--linea) inset; text-align: left; transition: background-color .18s, box-shadow .18s, color .18s; touch-action: manipulation; }
+.uc-ld + .uc-e + .uc-ld { flex-direction: row-reverse; text-align: right; }
+.uc-ld span { min-width: 0; }
+.uc-ld b { display: block; font-size: 14px; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.uc-ld small { display: block; font-size: 12px; color: var(--tinta-3); font-weight: 600; font-variant-numeric: tabular-nums; }
+.uc-ld.gana { background: var(--c) !important; color: var(--k) !important; box-shadow: none; }
+.uc-ld.gana small { color: inherit; opacity: .75; }
+.uc-ld.gana svg { background: #fff; border-radius: 50%; padding: 2px; box-sizing: content-box; }
+.uc-ld.tuyo, .uc-e.tuyo { box-shadow: 0 0 0 2.5px var(--lima) inset !important; }
+.uc-e { display: grid; place-content: center; justify-items: center; gap: 1px; border-radius: 16px; background: #fff !important; box-shadow: 0 0 0 1.5px var(--linea) inset; transition: background-color .18s, color .18s; touch-action: manipulation; }
+.uc-e b { font: 800 15px/1 var(--f-titulo); }
+.uc-e small { font-size: 11px; color: var(--tinta-3); font-weight: 600; font-variant-numeric: tabular-nums; }
+.uc-e.gana { background: var(--tinta) !important; color: #fff !important; box-shadow: none; }
+.uc-e.gana small { color: #fff; opacity: .7; }
+.uc-ld:active, .uc-e:active { transform: scale(.98); }
+.uc-fuente { position: absolute; left: 6px; bottom: -2px; font-size: 11px; font-weight: 600; color: var(--tinta-3); }
+
+/* la tabla: dos rayas, la del 8.º y la del 24.º */
+.uc-tabla { padding: 14px 12px; }
+.uc-cab, .uc-tabla li { display: grid; grid-template-columns: 24px 22px minmax(0, 1fr) 34px 38px; align-items: center; gap: 8px; }
+.uc-cab { font-size: 11.5px; font-weight: 700; color: var(--tinta-3); padding: 0 4px; }
+.uc-cab span:nth-child(2) { grid-column: 2 / 4; }
+.uc-cab span:nth-last-child(-n+2) { text-align: right; }
+.uc-tabla ol { list-style: none; margin: 0; padding: 0; }
+.uc-tabla li { min-height: 32px; padding: 0 4px; font-weight: 700; font-size: 14px; border-radius: 8px; }
+.uc-tabla li i { font: 800 12px/1 var(--f-titulo); font-style: normal; color: var(--tinta-3); text-align: right; }
+.uc-tabla li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.uc-tabla li em { font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--tinta-3); margin-left: 6px; }
+.uc-tabla li b { text-align: right; font-variant-numeric: tabular-nums; }
+.uc-tabla li small { text-align: right; color: var(--tinta-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+.uc-tabla li.raya { border-bottom: 2px dashed var(--magenta); border-radius: 0; padding-bottom: 2px; margin-bottom: 3px; }
+.uc-tabla li.uc-fuera { opacity: .55; }
+
+/* el playoff: Parejas con ⇄ */
+.uc-playoff { padding: 14px 12px; gap: 12px; }
+.uc-par { display: grid; gap: 6px; padding: 10px; border-radius: 18px; background: rgba(255,255,255,.7); box-shadow: 0 0 0 1px var(--linea); }
+.uc-par-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.uc-par-cab small { font-size: 12.5px; line-height: 1.3; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--tinta-2); }
+.uc-sorteo { flex: none; min-height: 32px; padding: 0 12px; border-radius: 99px; font-weight: 800 !important; font-size: 12.5px !important; background: #FFE1EF !important; color: var(--magenta-tinta) !important; transition: background-color .18s, color .18s; }
+.uc-sorteo.cambiado { background: var(--magenta) !important; color: #fff !important; }
+.uc-fijo { font-size: 11.5px; font-weight: 700; color: var(--tinta-3); }
+.uc-serie { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; padding: 3px; border-radius: 14px; }
+.uc-serie.tuyo { box-shadow: 0 0 0 2.5px var(--lima); }
+.uc-sl { display: flex; align-items: center; gap: 7px; min-height: 42px; padding: 4px 10px; border-radius: 12px; background: #fff !important; box-shadow: 0 0 0 1.5px var(--linea) inset; font-weight: 700 !important; font-size: 13.5px !important; text-align: left; transition: background-color .18s, color .18s; }
+.uc-sl.bajo { flex-direction: row-reverse; text-align: right; }
+.uc-sl i { font: 800 11.5px/1 var(--f-titulo); font-style: normal; color: var(--tinta-3); width: 16px; text-align: center; flex: none; }
+.uc-sl span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.uc-sl.gana { background: var(--c) !important; color: var(--k) !important; box-shadow: none; }
+.uc-sl.gana i { color: inherit; opacity: .7; }
+.uc-sl.gana svg { background: #fff; border-radius: 50%; padding: 2px; box-sizing: content-box; }
+.uc-sl:not(.gana) { opacity: .6; }
+.uc-sl:active { transform: scale(.98); }
+
+/* la llave: el árbol vertical también en la computadora */
+.lv.uc-lv { display: grid; }
+.uc-lv .lv-fila > * { min-width: 0; }
+.uc-lv .lv-fila.c { gap: 5px; }
+.uc-lv .lv-fila.c > * { flex-basis: 82px; }
+.uc-lv .lv-fila.c .lv-eq { padding: 3px 4px; gap: 4px; }
+@media (min-width: 760px) { .uc-lv .lv-fila.c > * { flex-basis: 120px; } .uc-lv .lv-fila.d > * { flex-basis: 180px; } .uc-lv .lv-fila.f > * { flex-basis: 200px; } .uc-lv .lv-eq { font-size: 13.5px !important; } }
+
+/* la barra: Limpiar · Compartir y, abajo en el teléfono, la historia para Instagram */
+.uc .sm-barra { flex-wrap: wrap; }
+@media (max-width: 559px) { .uc .sm-barra .sm-historia { flex-basis: 100%; } }

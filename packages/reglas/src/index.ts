@@ -32,4 +32,5 @@ export * from "./tabla-futbol.ts";
 export * from "./fuerza-futbol.ts";
 export * from "./eliminatorias-futbol.ts";
 export * from "./simulacion-futbol.ts";
+export * from "./simulador-futbol.ts";
 export * from "./enlace-grupo.ts";

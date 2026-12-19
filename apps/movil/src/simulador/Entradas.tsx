@@ -13,6 +13,9 @@ import { t } from "@/textos";
 import { useFuncion } from "@/ui/funciones";
 import { Vidrio } from "@/ui/Vidrio";
 import { useSimulador, useTuEquipo, type Simulador } from "./datos";
+import { useSimuladorFutbol } from "./datosFutbol";
+import { useEquipos } from "@/vivo/datos";
+import { Jersey } from "./PiezasFutbol";
 import { Casco, Raya } from "./Piezas";
 
 const Flecha = () => <Svg width={8} height={14} viewBox="0 0 8 14"><Path d="M1 1l6 6-6 6" stroke={color.tinta3} strokeWidth={2} fill="none" strokeLinecap="round" strokeLinejoin="round" /></Svg>;
@@ -30,6 +33,32 @@ export function EntradaSimulador() {
       <Vidrio style={e.entrada}>
         <Text style={e.entradaTexto}>{t.simulador.entrada}</Text>
         {eq ? <View style={e.entradaEquipo}><Casco e={eq} tamano={22} /><Text style={e.entradaCifra}>{porcentajeTexto(sim.data.simulacion.equipos[eq.id]?.playoffs)}</Text></View> : null}
+        <Flecha />
+      </Vidrio>
+    </Pressable>
+  );
+}
+
+/**
+ * La fila de la pestaña «Liga» de la Champions (paso 5, 18 de diciembre de 2026): tu equipo
+ * favorito de la Champions con su probabilidad de ser campeón o, si no tienes, el favorito.
+ */
+export function EntradaChampions() {
+  const router = useRouter();
+  const { activa } = useFuncion("simulador");
+  const sim = useSimuladorFutbol("champions");
+  const favoritos = useEquipos();
+  if (!activa || !sim.data) return null;
+  const d = sim.data;
+  const ids = new Set(d.equipos.map((x) => x.id));
+  const mio = favoritos.data?.equipos.find((x) => x.favorito && x.liga_clave === "champions" && ids.has(String(x.id)));
+  const id = mio ? String(mio.id) : Object.entries(d.simulacion.equipos).sort((a, b) => b[1].campeon - a[1].campeon)[0]?.[0];
+  const eq = d.equipos.find((x) => x.id === id);
+  return (
+    <Pressable onPress={() => router.navigate("/simulador/champions")} accessibilityRole="button" accessibilityLabel={t.simuladorUcl.entrada} testID="entrada-champions">
+      <Vidrio style={e.entrada}>
+        <Text style={e.entradaTexto}>{t.simuladorUcl.entrada}</Text>
+        {eq ? <View style={e.entradaEquipo}><Jersey e={eq} tamano={22} /><Text style={e.entradaCifra}>{porcentajeTexto(d.simulacion.equipos[eq.id]?.campeon)}</Text></View> : null}
         <Flecha />
       </Vidrio>
     </Pressable>
