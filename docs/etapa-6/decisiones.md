@@ -1075,6 +1075,10 @@ sección «La Champions» de `packages/reglas/src/fantasy.ts`, con sus pruebas:
   manda la hoja (`packages/ingesta/src/fantasy.ts`, main 9205af9, prueba nueva). Comprobado en el
   Lecce–Inter: el gol de Geubbels (55') y la asistencia de N'Dri entraron en la primera pasada tras
   el gol (21:05:52 UTC). Lo que queda de espera es el ciclo de la ingesta de cifras (cada 5 min).
+- **LaLiga J16 de Braulio en cero** (pedido suyo el 19 de diciembre de 2026, 12:17 CDMX, «para estar en
+  igualdad con Benjamin»; eligió «Puntos y presupuesto» a las 12:21). Su J16 queda cerrada con 0 puntos
+  y retos en 0; el libro recibe un ajuste de −6 (`igualdad_benjamin:jornada:75`): presupuesto 150, igual
+  que Benjamin. Su plantilla de la J17 cuesta 154: se conserva, y el siguiente cambio la debe dejar en 150.
 
 ## LFA · pitch a la liga (9 de diciembre de 2026)
 
