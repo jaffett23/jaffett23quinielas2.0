@@ -1,4 +1,4 @@
-/** Los textos de la página del enlace de un grupo (jaffett23.com/g/<código>, docs/etapa-6/76). */
+/** Los textos de la página del enlace de un grupo (jaffett23.com/g/<código>, docs/etapa-6/77). */
 export const GRUPO_ENLACE = {
   teInvitaron: "Te invitaron a",
   quiniela: "Quiniela",

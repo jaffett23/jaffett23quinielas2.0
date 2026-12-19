@@ -5,7 +5,7 @@
  *   useOfrecerPush → tras guardar un marcador: si la base dice que toca y el
  *                    sistema no ha preguntado, sube la hoja propia.
  *   Al abrir       → la primera vez que se entra en ESTE teléfono (decidido por Braulio el
- *                    18 de diciembre de 2026, docs/etapa-6/76), la misma hoja sale sola en Inicio.
+ *                    18 de diciembre de 2026, docs/etapa-6/77), la misma hoja sale sola en Inicio.
  *                    Una vez por teléfono; con «Ahora no» todo sigue como antes.
  *   Campana        → el número de avisos sin leer y la bandeja de 30 días.
  */

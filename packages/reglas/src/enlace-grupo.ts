@@ -1,5 +1,5 @@
 /**
- * El enlace de un grupo (pedido de Braulio, 18 de diciembre de 2026 · docs/etapa-6/76): compartir
+ * El enlace de un grupo (pedido de Braulio, 18 de diciembre de 2026 · docs/etapa-6/77): compartir
  * un grupo manda jaffett23.com/g/<código>. Lo usan la app (el texto de compartir, la ruta
  * g/[codigo] y el código que espera mientras alguien entra) y el sitio (la página /g/[codigo]).
  *

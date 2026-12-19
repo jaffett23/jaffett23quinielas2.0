@@ -1,6 +1,6 @@
 /**
  * La tarjeta del enlace de un grupo al compartirlo (opengraph, 1200 × 630) · variante B «Boleto»
- * (docs/etapa-6/76, 18 dic 2026): el magenta de la casa, el nombre en grande y el código en su
+ * (docs/etapa-6/77, 18 dic 2026): el magenta de la casa, el nombre en grande y el código en su
  * talón. Sin personas, sin escudos. Si el grupo no existe, 404 (WhatsApp enseña solo el texto).
  */
 import { readFile } from "node:fs/promises";

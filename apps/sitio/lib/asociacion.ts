@@ -1,5 +1,5 @@
 /**
- * Los archivos de asociación del dominio con la app (docs/etapa-6/76, 18 de diciembre de 2026):
+ * Los archivos de asociación del dominio con la app (docs/etapa-6/77, 18 de diciembre de 2026):
  * con ellos, y con `associatedDomains` / `intentFilters` en apps/movil/app.json (entran en la
  * próxima compilación de tiendas), tocar jaffett23.com/g/<código> abre la app directo en el grupo.
  * Solo /g/*: el resto del sitio, /app incluida, sigue en el navegador.

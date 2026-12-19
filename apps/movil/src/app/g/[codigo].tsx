@@ -1,5 +1,5 @@
 /**
- * Adonde caen el enlace de un grupo y el esquema (docs/etapa-6/76). No pinta nada: con sesión va
+ * Adonde caen el enlace de un grupo y el esquema (docs/etapa-6/77). No pinta nada: con sesión va
  * a Grupos con la hoja de entrar ya llena; sin ella guarda el código y manda a entrar. El layout
  * de las pestañas lo recoge al volver (grupos/enlace.ts).
  */

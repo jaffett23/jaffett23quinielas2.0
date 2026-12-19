@@ -22,7 +22,7 @@ export function destinoDeApp(agente: string | null | undefined, androidAPlay = A
 }
 
 /**
- * Los botones de la página del enlace de un grupo (jaffett23.com/g/<código>, docs/etapa-6/76,
+ * Los botones de la página del enlace de un grupo (jaffett23.com/g/<código>, docs/etapa-6/77,
  * variante B «Boleto», elegida el 18 de diciembre de 2026). Misma lectura del aparato que /app:
  *   · iPhone: abrir la app por su esquema y, si no la tiene, la App Store;
  *   · teléfono Android: con Play encendido, igual que el iPhone con Google Play; apagado, la app

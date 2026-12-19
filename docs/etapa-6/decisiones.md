@@ -2013,7 +2013,7 @@ Pedido de Braulio (17:47 CDMX): «compartir un grupo con un enlace que los lleve
 (o a descargarla) y al grupo». Es el «enlace de invitación» que `docs/ESTADO.md` tenía como
 decisión abierta y uno de los cambios del plan de marketing (§14).
 
-- **Artefacto 76** (`76-enlace-de-grupo.html`, https://claude.ai/artifact/PH339GSBRzpEgV9Zqcjsov):
+- **Artefacto 77** (`77-enlace-de-grupo.html`, numerado 76 al principio y renumerado porque el simulador ya usaba el 76, https://claude.ai/artifact/PH339GSBRzpEgV9Zqcjsov):
   A tarjeta de vidrio, **B boleto** y C directo con QR. **Braulio eligió B** (17:56 CDMX).
 - **El enlace:** `jaffett23.com/g/<código>`. Va por código y no por id: en un grupo privado el
   código ya es la llave. `packages/reglas/src/enlace-grupo.ts` (con prueba) limpia el código,

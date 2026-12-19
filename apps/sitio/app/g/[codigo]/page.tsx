@@ -1,6 +1,6 @@
 /**
  * La página del enlace de un grupo, jaffett23.com/g/<código> · variante B «Boleto» (elegida por
- * Braulio el 18 de diciembre de 2026, docs/etapa-6/76-enlace-de-grupo.html). Un cartel magenta
+ * Braulio el 18 de diciembre de 2026, docs/etapa-6/77-enlace-de-grupo.html). Un cartel magenta
  * con el nombre y un boleto con el código en su talón: si el enlace no abre la app (iOS no lo
  * conserva al instalar), el código se teclea. Los botones dependen del aparato
  * (lib/app-destino.ts › botonesDeGrupo). Sin cuenta y sin personas: lee `grupo_por_enlace` (079).

@@ -1,5 +1,5 @@
 /**
- * El enlace de un grupo en la app (docs/etapa-6/76, 18 de diciembre de 2026).
+ * El enlace de un grupo en la app (docs/etapa-6/77, 18 de diciembre de 2026).
  *   · jaffett23.com/g/<código> (enlace universal, desde la próxima compilación), jaffett23://g/<código>
  *     (el esquema, desde la página) y /app/g/<código> (la web) caen en la ruta g/[codigo].
  *   · Sin sesión, el código espera aquí hasta 24 horas y la hoja de entrar sale al terminar de
