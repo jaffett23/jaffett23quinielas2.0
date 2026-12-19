@@ -20,3 +20,22 @@ export function destinoDeApp(agente: string | null | undefined, androidAPlay = A
   if (androidAPlay && /Android/.test(a) && /Mobile/.test(a)) return { tipo: "tienda", tienda: "google" };
   return { tipo: "web" };
 }
+
+/**
+ * Los botones de la página del enlace de un grupo (jaffett23.com/g/<código>, docs/etapa-6/76,
+ * variante B «Boleto», elegida el 18 de diciembre de 2026). Misma lectura del aparato que /app:
+ *   · iPhone: abrir la app por su esquema y, si no la tiene, la App Store;
+ *   · teléfono Android: con Play encendido, igual que el iPhone con Google Play; apagado, la app
+ *     web directo al grupo y, aparte, abrir la app (quien está en la prueba cerrada ya la tiene);
+ *   · lo demás (computadora, tableta Android, rastreador): la app web directo al grupo.
+ */
+export type BotonesGrupo = { principal: "app" | "web"; tienda: "apple" | "google" | null; abrirAparte: boolean };
+
+export function botonesDeGrupo(agente: string | null | undefined, androidAPlay = ANDROID_A_PLAY): BotonesGrupo {
+  const a = agente ?? "";
+  if (/iPhone|iPod/.test(a)) return { principal: "app", tienda: "apple", abrirAparte: false };
+  if (/Android/.test(a) && /Mobile/.test(a)) {
+    return androidAPlay ? { principal: "app", tienda: "google", abrirAparte: false } : { principal: "web", tienda: null, abrirAparte: true };
+  }
+  return { principal: "web", tienda: null, abrirAparte: false };
+}

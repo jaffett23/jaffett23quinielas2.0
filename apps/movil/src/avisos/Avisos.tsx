@@ -4,10 +4,14 @@
  *                    lleva a su pantalla al tocar una notificación.
  *   useOfrecerPush → tras guardar un marcador: si la base dice que toca y el
  *                    sistema no ha preguntado, sube la hoja propia.
+ *   Al abrir       → la primera vez que se entra en ESTE teléfono (decidido por Braulio el
+ *                    18 de diciembre de 2026, docs/etapa-6/76), la misma hoja sale sola en Inicio.
+ *                    Una vez por teléfono; con «Ahora no» todo sigue como antes.
  *   Campana        → el número de avisos sin leer y la bandeja de 30 días.
  */
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Notifications from "expo-notifications";
-import { useRouter } from "expo-router";
+import { usePathname, useRouter } from "expo-router";
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useState } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
@@ -20,6 +24,7 @@ import { Vidrio } from "@/ui/Vidrio";
 import { type Aviso, pushOfrecer, pushPosponer, useLeerAvisos, useMisAvisos } from "./datos";
 import { engancharSiHayPermiso, errorDeAlta, pedirPermiso, permiso } from "./push";
 
+const LLAVE_AL_ABRIR = "avisos-ofrecidos-al-abrir";
 const OfrecerCtx = createContext<() => void>(() => {});
 export const useOfrecerPush = () => useContext(OfrecerCtx);
 
@@ -34,6 +39,24 @@ export function AvisosProvider({ children }: { children: ReactNode }) {
   const ultima = Platform.OS === "web" ? null : Notifications.useLastNotificationResponse();
 
   useEffect(() => { void engancharSiHayPermiso().catch(() => {}); }, []);
+  // La primera vez en este teléfono, en Inicio y sin otra hoja encima (el enlace de un grupo
+  // abre Grupos con la suya): espera a que se vaya el arranque y pregunta con la hoja propia.
+  const ruta = usePathname();
+  const enInicio = ruta === "/";
+  useEffect(() => {
+    if (!enInicio) return;
+    let vivo = true;
+    const reloj = setTimeout(() => {
+      void (async () => {
+        if ((await AsyncStorage.getItem(LLAVE_AL_ABRIR).catch(() => "1")) || !vivo) return;
+        if ((await permiso()) !== "sin_preguntar") { await AsyncStorage.setItem(LLAVE_AL_ABRIR, "1").catch(() => {}); return; }
+        if (!vivo) return;
+        await AsyncStorage.setItem(LLAVE_AL_ABRIR, "1").catch(() => {});
+        setHoja(true);
+      })();
+    }, 1600);
+    return () => { vivo = false; clearTimeout(reloj); };
+  }, [enInicio]);
   // Tocar una notificación abre su pantalla, también con la app cerrada.
   useEffect(() => {
     const destino = ultima?.notification.request.content.data?.destino;

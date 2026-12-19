@@ -1993,3 +1993,39 @@ Escritos y en espera de validación; nada construido:
 - **Cambio 6 · WhatsApp en el aviso de privacidad:** `75-whatsapp-aviso-paso-1.md`, D1–D6, texto en
   español e inglés; incluye la cookie `jf_origen` del cambio 1 en la sección 7. Recomendado como
   cambio menor (v6).
+
+## 15. El enlace de un grupo y los avisos al abrir (18 de diciembre de 2026)
+
+Pedido de Braulio (17:47 CDMX): «compartir un grupo con un enlace que los lleve directo a la app
+(o a descargarla) y al grupo». Es el «enlace de invitación» que `docs/ESTADO.md` tenía como
+decisión abierta y uno de los cambios del plan de marketing (§14).
+
+- **Artefacto 76** (`76-enlace-de-grupo.html`, https://claude.ai/artifact/PH339GSBRzpEgV9Zqcjsov):
+  A tarjeta de vidrio, **B boleto** y C directo con QR. **Braulio eligió B** (17:56 CDMX).
+- **El enlace:** `jaffett23.com/g/<código>`. Va por código y no por id: en un grupo privado el
+  código ya es la llave. `packages/reglas/src/enlace-grupo.ts` (con prueba) limpia el código,
+  arma el enlace y el esquema, y da la sigla (que ya no parte un emoji a la mitad).
+- **La página** (`apps/sitio/app/g/[codigo]/`): cartel magenta con el nombre, boleto con el código
+  y «Copiar». Botones por aparato (`botonesDeGrupo` en `lib/app-destino.ts`): iPhone, «Abrir en la
+  app» (`jaffett23://g/<código>`) y la App Store; Android sin Play, la app web al grupo y abrir la
+  app aparte; computadora, la app web al grupo. Tarjeta de WhatsApp en `/g/<código>/imagen`.
+  No se indexa. Grupo archivado o código malo: «Ese grupo ya no existe».
+- **La base (079, `grupo_por_enlace`)**, anon: nombre, liga, juego, temporada, cuántos, lleno,
+  vidas de UeP, imagen aprobada y portada. Nunca personas ni el id. Ensayo en producción 8/8
+  (deshecho); aplicada por Claude el 19 dic ~00:05 UTC.
+- **La app** (OTA): la ruta `g/[codigo]` abre Grupos con la hoja «Entrar con código» ya llena;
+  sin sesión guarda el código 24 h y la hoja sale al entrar o registrarse. Compartir manda el
+  enlace («Entra a mi grupo de Jaffett23 X: https://jaffett23.com/g/…»).
+- **Para la próxima compilación** (ya en `app.json`): `associatedDomains`
+  (`applinks:jaffett23.com`) e `intentFilters` con `autoVerify` para `/g/`. El sitio ya sirve
+  `/.well-known/apple-app-site-association` (Team ID 7Q4P7USD7V, solo `/g/*`) y
+  `/.well-known/assetlinks.json` (vacío hasta poner en `lib/asociacion.ts` la huella SHA-256 de
+  la firma de apps de Play Console). EAS sincroniza la capacidad Associated Domains al compilar.
+- **Avisos al abrir:** Braulio pidió pedir las notificaciones desde la primera vez que se abre la
+  app. No necesita compilación, así que va por OTA (Braulio, 17:56 CDMX). La hoja propia sale
+  sola en Inicio la primera vez en cada teléfono, con sesión (antes no hay a quién dar de alta);
+  una sola vez. Con «Ahora no» sigue la regla de antes (se ofrece al guardar una quiniela).
+- **Probado:** la página a 390 px en iPhone, Android y computadora, el grupo que no existe y la
+  tarjeta de WhatsApp contra la base real; la app web a 390 px con sesión (hoja llena) y sin
+  sesión (guarda, manda a entrar, y al volver la hoja sale sola). **Sin probar en teléfono:** el
+  esquema desde Safari y desde el navegador de WhatsApp, y la hoja de avisos al abrir.

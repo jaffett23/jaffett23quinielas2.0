@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El enlace de un grupo · tres variantes</title>
+<meta name="claude:search" content="Tres variantes de la página que abre el enlace de invitación a un grupo de una app de quinielas, con la tarjeta que se ve al compartirlo por WhatsApp, el recorrido hasta la app y la hoja del permiso de notificaciones al abrir por primera vez.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 76. El enlace de invitación a un grupo: jaffett23.com/g/<código>.
+   Valores de apps/movil/src/tema.ts. Los teléfonos se dibujan a 360 px. */
+:root{--magenta:#EF3093;--magenta-t:#C81F78;--tinta:#0C0B12;--tinta2:#5F5C6B;--tinta3:#8E8B99;--lima:#D8FF5E;--lima-t:#24330A;--verde:#18A058;--azul:#1F86EA;
+  --linea:rgba(20,10,40,.10);--velo:rgba(20,10,40,.07);
+  --titulo:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--texto:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff}
+body{margin:0;background:#fff;color:var(--tinta);font:15px/1.5 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+svg{display:block;flex:none}
+.pagina{max-width:1240px;margin:0 auto;padding:40px 16px 90px}
+.luz{position:fixed;inset:-20vh -10vw auto;height:70vh;z-index:-1;pointer-events:none;background:radial-gradient(40% 50% at 18% 30%,rgba(239,48,147,.10),transparent 70%),radial-gradient(40% 50% at 82% 20%,rgba(92,176,255,.16),transparent 70%)}
+.etapa{font-size:13px;color:var(--tinta2);margin:0 0 10px;font-weight:600}
+h1{font:800 clamp(32px,5vw,50px)/1.03 var(--titulo);letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance}
+h2{font:800 clamp(24px,3vw,32px)/1.08 var(--titulo);letter-spacing:-.02em;margin:0 0 6px}
+.entrada{color:var(--tinta2);max-width:78ch;margin:0 0 26px;font-size:16px}
+.secc{margin-top:64px}.secc>p{color:var(--tinta2);max-width:78ch;margin:0 0 20px}
+.muestra{font-size:12.5px;color:var(--tinta3);margin:-14px 0 22px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}
+@media(max-width:1160px){.trio{grid-template-columns:repeat(3,360px);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px}.trio>*{scroll-snap-align:start}}
+.var h3{font:800 21px/1.1 var(--titulo);margin:0 0 4px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.var h3 .l{color:var(--magenta-t)}
+.rec{font:700 12px/1 var(--texto);background:var(--lima);color:var(--lima-t);padding:5px 9px;border-radius:999px}
+.var>p{margin:0 0 14px;color:var(--tinta2);font-size:14px;min-height:110px}
+.pros{list-style:none;margin:14px 0 0;padding:0;font-size:13.5px;color:var(--tinta2)}
+.pros li{display:flex;gap:8px;margin:0 0 6px}
+.pros li::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:7px;flex:none;background:var(--verde)}
+.pros li.con::before{background:var(--magenta)}
+
+/* La burbuja de WhatsApp con la tarjeta (og:image a 1200×630) */
+.chat{background:#EFE7DE;border-radius:22px;padding:12px;margin:0 auto 16px;width:360px}
+.burbuja{background:#D9FDD3;border-radius:12px 4px 12px 12px;padding:4px;margin-left:34px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.og{aspect-ratio:1200/630;border-radius:9px;overflow:hidden;position:relative}
+.ogpie{background:#CFF5C8;border-radius:0 0 9px 9px;padding:6px 8px 7px;font-size:12px;line-height:1.3}
+.ogpie b{display:block;font-weight:700}
+.ogpie span{color:#55624f}
+.burbuja p{margin:6px 6px 2px;font-size:13.5px;line-height:1.35}
+.burbuja p a{color:#027EB5;word-break:break-all}
+.burbuja small{display:block;text-align:right;font-size:11px;color:#667;margin:0 6px 2px}
+
+/* El teléfono */
+.tel{width:360px;height:700px;margin:0 auto;border-radius:34px;position:relative;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(40,10,60,.45),0 0 0 1px var(--linea),0 0 0 9px #f3f2f6}
+.estado{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:600 12px/1 var(--texto)}
+.url{margin:0 12px 6px;height:34px;border-radius:999px;background:var(--velo);display:flex;align-items:center;padding:0 14px;font-size:13px;color:var(--tinta2);gap:8px}
+.pant{position:absolute;inset:70px 0 0;overflow:hidden}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--velo);width:max-content;margin:14px auto 0}
+.seg button{font:600 13px/1 var(--texto);padding:10px 13px;border-radius:999px;color:var(--tinta2);min-height:36px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--tinta);box-shadow:0 1px 3px rgba(20,10,40,.14)}
+
+/* Piezas comunes */
+.sigla{border-radius:50%;display:grid;place-items:center;color:#fff;font:800 32px/1 var(--titulo);letter-spacing:-.02em;flex:none}
+.prendas{display:flex;gap:6px;justify-content:center}
+.boton{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font:700 16px/1 var(--texto);height:52px;border-radius:14px;background:var(--magenta);color:#fff}
+.boton.negro{background:var(--tinta)}
+.boton.claro{background:var(--velo);color:var(--tinta)}
+.enlace{display:block;text-align:center;font:600 14px/1 var(--texto);color:var(--tinta2);padding:14px 0 0}
+.meta{font-size:13.5px;color:var(--tinta2)}
+.marca23{width:44px}
+[data-solo]{display:none}
+.tel[data-modo=iphone] [data-solo~=iphone],.tel[data-modo=android] [data-solo~=android],.tel[data-modo=compu] [data-solo~=compu]{display:flex}
+.tel[data-modo=compu] .solo-tel{display:none}
+
+/* A · tarjeta de vidrio */
+.a-pant{padding:26px 18px 0;display:flex;flex-direction:column;align-items:center;background:radial-gradient(60% 40% at 20% 10%,rgba(239,48,147,.14),transparent 70%),radial-gradient(60% 40% at 90% 30%,rgba(92,176,255,.18),transparent 70%)}
+.a-tarjeta{width:100%;border-radius:30px;padding:26px 20px 20px;background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.6));backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(255,255,255,.95),0 24px 50px -24px rgba(40,10,60,.35);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:22px}
+.a-tarjeta h4{font:800 30px/1.04 var(--titulo);letter-spacing:-.03em;margin:10px 0 0;text-wrap:balance}
+.a-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0 16px}
+.a-chips span{font:600 12.5px/1 var(--texto);padding:7px 10px;border-radius:999px;background:var(--velo)}
+.a-tarjeta .boton+.boton{margin-top:8px}
+
+/* B · boleto */
+.b-cielo{height:300px;background:var(--magenta);color:#fff;padding:22px 22px 0;position:relative;overflow:hidden}
+.b-cielo .fondo23{position:absolute;right:-40px;bottom:-30px;width:300px;opacity:.16}
+.b-cielo small{font:600 13px/1 var(--texto);opacity:.85}
+.b-cielo h4{font:800 44px/.98 var(--titulo);letter-spacing:-.035em;margin:12px 0 10px;max-width:280px;text-wrap:balance}
+.b-cielo .meta{color:rgba(255,255,255,.85)}
+.b-boleto{position:absolute;left:14px;right:14px;top:256px;background:#fff;border-radius:24px;box-shadow:0 22px 40px -22px rgba(40,10,60,.45),0 0 0 1px var(--linea);padding:18px 18px 20px}
+.b-talon{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 16px;margin:0 0 16px;border-bottom:2px dashed var(--linea);position:relative}
+.b-talon::before,.b-talon::after{content:"";position:absolute;bottom:-10px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px var(--linea)}
+.b-talon::before{left:-28px}.b-talon::after{right:-28px}
+.b-codigo{font:800 30px/1 var(--titulo);letter-spacing:.14em}
+.b-copiar{font:700 13px/1 var(--texto);padding:10px 12px;border-radius:12px;background:var(--velo);min-height:40px}
+.b-boleto .boton+.boton{margin-top:8px}
+
+/* C · directo */
+.c-pant{padding:0 18px;display:flex;flex-direction:column;height:100%}
+.c-abriendo{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+.anillo{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--magenta) var(--p,0%),var(--velo) 0);transition:--p .1s}
+.anillo>div{width:80px;height:80px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.c-abriendo b{font:800 22px/1.1 var(--titulo);letter-spacing:-.02em}
+.c-fila{display:flex;gap:12px;align-items:center;padding:14px;border-radius:22px;box-shadow:0 0 0 1px var(--linea);margin:0 0 10px;text-align:left;width:100%}
+.c-fila b{display:block;font:800 18px/1.1 var(--titulo);letter-spacing:-.02em}
+.c-abajo{padding:0 0 24px}
+.c-abajo .boton+.boton{margin-top:8px}
+.qr{width:168px;height:168px;padding:10px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--linea)}
+.c-compu{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.tel[data-modo=compu] .c-compu{display:flex}
+.tel[data-modo=compu] .c-abriendo,.tel[data-modo=compu] .c-abajo{display:none}
+
+/* Recorrido */
+.flujo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+@media(max-width:860px){.flujo{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.flujo{grid-template-columns:1fr}}
+.paso{border:1px solid var(--linea);border-radius:18px;padding:14px;background:rgba(255,255,255,.85)}
+.paso b{display:block;font:800 16px/1.15 var(--titulo);margin:0 0 4px}
+.paso span{font-size:13.5px;color:var(--tinta2)}
+.etq{display:inline-block;font:700 11px/1 var(--texto);padding:4px 8px;border-radius:999px;margin-bottom:8px;background:var(--lima);color:var(--lima-t)}
+.etq.nat{background:rgba(31,134,234,.12);color:#0F5FAE}
+.duo{display:grid;grid-template-columns:360px minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:860px){.duo{grid-template-columns:1fr}}
+.notas{margin:0;padding:0;list-style:none}
+.notas li{padding:12px 0;border-top:1px solid var(--linea);font-size:14.5px;color:var(--tinta2)}
+.notas li:first-child{border-top:0}
+.notas b{color:var(--tinta)}
+
+/* Hoja (la de la app) */
+.hojaapp{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:30px 30px 0 0;padding:10px 20px 26px;box-shadow:0 -20px 40px -20px rgba(40,10,60,.3)}
+.cortina{position:absolute;inset:0;background:rgba(12,11,18,.32)}
+.asa{width:38px;height:5px;border-radius:999px;background:var(--linea);margin:0 auto 16px}
+.hojaapp h5{font:800 24px/1.05 var(--titulo);letter-spacing:-.02em;margin:0 0 12px}
+.campo{height:56px;border-radius:14px;background:var(--velo);display:grid;place-items:center;font:800 26px/1 var(--titulo);letter-spacing:.2em;margin:0 0 12px}
+.vista{display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;background:var(--velo);margin:0 0 12px}
+.vista b{display:block;font:700 15px/1.2 var(--texto)}
+.puntos{list-style:none;margin:0 0 12px;padding:0}
+.puntos li{display:flex;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.puntos li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--magenta);flex:none}
+.renglon{display:flex;gap:8px}.renglon>*{flex:1}
+.fondoapp{position:absolute;inset:0;padding:20px 16px}
+.fondoapp h4{font:800 28px/1 var(--titulo);letter-spacing:-.03em;margin:8px 0 14px}
+.fantasma{height:64px;border-radius:22px;background:var(--velo);margin:0 0 10px}
+
+/* Decisiones */
+.dec{display:grid;gap:12px}
+.dec article{border-radius:20px;padding:16px 18px;box-shadow:0 0 0 1px var(--linea)}
+.dec h4{font:800 18px/1.2 var(--titulo);margin:0 0 6px}
+.dec p{margin:0;font-size:14.5px;color:var(--tinta2)}
+.dec .yo{display:inline-block;margin-top:8px;font:700 12.5px/1 var(--texto);padding:6px 10px;border-radius:999px;background:var(--lima);color:var(--lima-t)}
+@media (prefers-reduced-motion:reduce){.anillo{transition:none}}
+</style>
+</head>
+<body>
+<div class="luz" aria-hidden="true"></div>
+<main class="pagina">
+<p class="etapa">Etapa 6 · 76 · Grupos · 18 de diciembre de 2026</p>
+<h1>El enlace de un grupo</h1>
+<p class="entrada">Compartir un grupo hoy manda ocho letras que hay que teclear. A partir de ahora manda <b>jaffett23.com/g/AB12CD34</b>: en WhatsApp se ve la tarjeta del grupo, y al tocarla se abre la app en la hoja de entrar con el grupo ya cargado. Sin la app, lleva a la tienda; en una computadora, a la app web. Lo único nuevo que se ve es esa página y su tarjeta. Aquí van tres maneras de hacerla; cambia el aparato bajo cada teléfono.</p>
+
+<div class="trio" id="trio"></div>
+<p class="muestra" style="margin-top:12px">Los grupos, cifras y códigos son de muestra. El QR de C es un dibujo.</p>
+
+<section class="secc">
+  <h2>El recorrido</h2>
+  <p>Lo que está en verde viaja por OTA y en el sitio, sin compilar. Lo azul queda listo en el código y entra en la siguiente compilación de tiendas.</p>
+  <div class="flujo">
+    <div class="paso"><span class="etq">Hoy</span><b>Compartir</b><span>El botón del grupo manda «Entra a mi grupo de Jaffett23 Los Compas: jaffett23.com/g/AB12CD34».</span></div>
+    <div class="paso"><span class="etq">Hoy</span><b>La página</b><span>Con la app instalada, «Abrir en la app» la abre por su esquema (jaffett23://g/AB12CD34). iOS pregunta «¿Abrir en Jaffett23?» una vez.</span></div>
+    <div class="paso"><span class="etq">Hoy</span><b>La hoja con el grupo</b><span>La de «Entrar con código», ya llena. Sin sesión, el código se guarda y la hoja sale al terminar de entrar o registrarse.</span></div>
+    <div class="paso"><span class="etq nat">Compilación</span><b>Directo, sin página</b><span>Con enlaces universales (iOS) y App Links (Android), tocar el enlace abre la app sin pasar por la página.</span></div>
+  </div>
+  <ul class="notas" style="max-width:86ch">
+    <li><b>Si no tiene la app:</b> después de instalar, iOS no conserva el enlace. Al volver a tocarlo (o al pulsar «Abrir en la app» en la misma página) entra al grupo. Por eso B deja el código a la vista: si todo falla, se teclea.</li>
+    <li><b>Android, mientras Play no publique la 2.0.0:</b> la página manda a la app web, directo al grupo, igual que hoy hace <b>/app</b>. El día que Play la publique, el mismo interruptor (<b>ANDROID_A_PLAY</b>) cambia los dos.</li>
+    <li><b>Qué se ve sin cuenta:</b> nombre, liga, juego, imagen aprobada y cuántos son. Nunca quién está ni quién administra. Un grupo archivado o de alguien vetado no tiene página: sale «Ese grupo ya no existe».</li>
+  </ul>
+</section>
+
+<section class="secc">
+  <h2>Avisos desde la primera vez</h2>
+  <div class="duo">
+    <div class="tel" style="height:640px">
+      <div class="estado"><span>9:41</span><span>●●● 82%</span></div>
+      <div class="pant" style="inset:30px 0 0">
+        <div class="fondoapp"><h4>Inicio</h4><div class="fantasma"></div><div class="fantasma"></div><div class="fantasma"></div></div>
+        <div class="cortina"></div>
+        <div class="hojaapp">
+          <div class="asa"></div>
+          <h5>¿Te avisamos?</h5>
+          <p class="meta" style="margin:0 0 8px">Solo lo que importa para jugar:</p>
+          <ul class="puntos"><li>Cuando te faltan marcadores y está por cerrar</li><li>Tus puntos al terminar cada jornada</li><li>Retos de Pronos y Último en pie</li><li>Solicitudes de amistad e invitaciones a grupos</li></ul>
+          <p class="meta" style="font-size:12.5px;margin:0 0 12px">Como mucho 3 al día, de 8:00 a 22:00. Lo cambias cuando quieras en Yo › Ajustes.</p>
+          <div class="renglon"><button class="boton claro">Ahora no</button><button class="boton">Activar avisos</button></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p style="color:var(--tinta2);margin:0 0 14px;max-width:70ch">La hoja es la que ya existe; solo cambia cuándo sale. Hoy espera a la primera quiniela guardada. Ahora sale la primera vez que se entra a la app en ese teléfono, con la sesión ya abierta: antes de entrar no hay a quién dar de alta el teléfono.</p>
+      <ul class="notas">
+        <li><b>No necesita compilación.</b> El permiso y el registro del teléfono ya vienen en la 2.0.0; el cambio es de cuándo se pregunta. Por eso propongo mandarlo en la misma OTA del enlace y no esperar a la compilación.</li>
+        <li><b>Una sola vez por teléfono.</b> Quien ya tiene la app y nunca contestó la verá una vez al actualizar. Si dice «Ahora no», todo sigue como hoy: se vuelve a ofrecer al guardar una quiniela, con la pausa que ya pone la base.</li>
+        <li><b>El diálogo del sistema sale solo después de «Activar»</b>, porque iOS deja preguntar una vez. Pedirlo en frío, sin la hoja, quema esa única pregunta.</li>
+        <li>Cambia una regla de CLAUDE.md («El permiso se pide al guardar la primera quiniela»). Se reescribe con la fecha de hoy.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="secc">
+  <h2>Lo que hay que decidir</h2>
+  <div class="dec">
+    <article><h4>1 · La página</h4><p>A, B o C, o una mezcla (por ejemplo, el boleto de B con el QR de C en la computadora).</p><span class="yo">Recomiendo B con el QR de C</span></article>
+    <article><h4>2 · El permiso de avisos</h4><p>En la OTA del enlace (ya mismo) o esperar a la siguiente compilación como pediste.</p><span class="yo">Recomiendo la OTA</span></article>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const T23="M569 0L41 0L41-160L304-325Q320-335 337-348Q354-361 368.5-378Q383-395 392-415.5Q401-436 401-461Q401-487 389.5-505Q378-523 356.5-532.5Q335-542 304-542Q269-542 247.5-531Q226-520 214.5-500.5Q203-481 199-456Q195-431 195-404L40-437Q38-512 70-565.5Q102-619 162.5-648Q223-677 307-677Q381-677 438.5-654Q496-631 528.5-585.5Q561-540 561-472Q561-422 544-381.5Q527-341 500-310Q473-279 440.5-255.5Q408-232 378-215L231-133L231-124L569-130M847 14Q780 14 730.5 1Q681-12 648-36.5Q615-61 596.5-97Q578-133 573-178L718-224Q720-197 729.5-175.5Q739-154 756-139Q773-124 797-116.5Q821-109 851-109Q886-109 912.5-119.5Q939-130 953.5-151.5Q968-173 968-205Q968-245 939.5-271.5Q911-298 852-308Q793-318 702-308L702-397L921-526L921-535L608-532L608-661L1084-661L1084-514L878-385L878-375Q973-382 1027.5-358Q1082-334 1105.5-291Q1129-248 1129-199Q1129-133 1098.5-85.5Q1068-38 1005.5-12Q943 14 847 14";
+const m23=(c,cls="marca23")=>`<svg class="${cls}" viewBox="39 -677 1090 691"><path d="${T23}" fill="${c}"/></svg>`;
+const sigla=(n,t)=>`<div class="sigla" style="width:${n}px;height:${n}px;background:#1F86EA;font-size:${n*.36}px">${t}</div>`;
+const apple=`<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>`;
+const meta="Liga MX · Quiniela · 14 de 100";
+const msg=`<p>Entra a mi grupo de Jaffett23 Los Compas: <a>jaffett23.com/g/AB12CD34</a></p><small>17:42</small>`;
+const og={
+ A:`<div class="og" style="background:radial-gradient(60% 70% at 15% 10%,rgba(239,48,147,.22),transparent 70%),radial-gradient(60% 70% at 95% 40%,rgba(92,176,255,.28),transparent 70%),#fff;display:grid;place-items:center"><div style="display:flex;gap:12px;align-items:center;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.8);box-shadow:0 0 0 1px #fff,0 10px 24px -14px rgba(40,10,60,.4)">${sigla(46,"LC")}<div><b style="font:800 20px/1 var(--titulo);letter-spacing:-.02em">Los Compas</b><div style="font-size:11px;color:var(--tinta2);margin-top:4px">${meta}</div></div></div></div>`,
+ B:`<div class="og" style="background:var(--magenta);color:#fff;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font:600 11px/1 var(--texto);opacity:.85">Te invitaron a</span>${m23("#fff","").replace('class=""','style="width:30px"')}</div><div><b style="font:800 32px/.95 var(--titulo);letter-spacing:-.035em;display:block">Los Compas</b><span style="display:inline-block;margin-top:8px;font:800 13px/1 var(--titulo);letter-spacing:.14em;background:#fff;color:var(--tinta);padding:6px 9px;border-radius:8px">AB12 CD34</span></div></div>`,
+ C:`<div class="og" style="background:#fff;display:flex;align-items:center;gap:16px;padding:0 20px">${sigla(84,"LC")}<div><b style="font:800 26px/1 var(--titulo);letter-spacing:-.03em;display:block">Los Compas</b><span style="font-size:11.5px;color:var(--tinta2)">${meta}</span><div style="margin-top:8px">${m23("#EF3093","").replace('class=""','style="width:34px"')}</div></div></div>`
+};
+const tel=(id,cuerpo)=>`<div class="tel" id="${id}" data-modo="iphone"><div class="estado"><span>9:41</span><span>●●● 82%</span></div><div class="url">🔒 jaffett23.com/g/AB12CD34</div><div class="pant">${cuerpo}</div></div>
+<div class="seg" role="group" aria-label="Aparato" data-tel="${id}"><button aria-pressed="true" data-m="iphone">iPhone</button><button aria-pressed="false" data-m="android">Android</button><button aria-pressed="false" data-m="compu">Computadora</button></div>`;
+const botones=`<button class="boton" data-solo="iphone">Abrir en la app</button><button class="boton negro" data-solo="iphone">${apple} App Store</button>
+<button class="boton" data-solo="android compu">Entrar al grupo</button>`;
+const V=[
+ {l:"A",n:"Tarjeta de vidrio",p:"El grupo en una tarjeta de vidrio sobre la luz de la casa, como las hojas de la app. Es la más callada: la imagen del grupo, su nombre y dos botones.",
+  pros:["Se siente parte de la app desde el primer segundo","La tarjeta de WhatsApp repite la misma tarjeta"],cons:["Sin la app ni el código a la vista, si el enlace falla no queda de dónde agarrarse"],
+  cuerpo:`<div class="a-pant">${m23("#EF3093")}<div class="a-tarjeta">${sigla(96,"LC")}<h4>Los Compas</h4><div class="a-chips"><span>Liga MX</span><span>Quiniela</span><span>14 de 100</span></div>${botones}</div><a class="enlace" data-solo="iphone" style="justify-content:center">Jugar en la web</a></div>`},
+ {l:"B",n:"Boleto",rec:1,p:"Un cartel magenta con el nombre en grande y un boleto encima, con el código en su talón. Se lee como una invitación, y el código queda a la mano por si el enlace no abre la app.",
+  pros:["El código a la vista cubre el hueco de iOS al instalar","La tarjeta de WhatsApp es la más llamativa de las tres"],cons:["El magenta a todo lo ancho pesa más que el resto del sitio"],
+  cuerpo:`<div class="b-cielo">${m23("#fff","fondo23")}<small>Te invitaron a</small><h4>Los Compas</h4><div class="meta">${meta}</div></div>
+  <div class="b-boleto"><div class="b-talon"><div><div class="meta" style="font-size:12px">Código</div><div class="b-codigo">AB12 CD34</div></div><button class="b-copiar">Copiar</button></div>${botones}</div>`},
+ {l:"C",n:"Directo",p:"La página intenta abrir la app sola en cuanto carga, con un aro que se llena; si en un segundo y medio no abrió, deja la fila del grupo y los botones. En la computadora, un QR para pasarlo al teléfono.",
+  pros:["Con la app instalada casi no se ve la página","El QR resuelve a quien lo abre en la compu"],cons:["Los navegadores dentro de WhatsApp e Instagram a veces bloquean abrir la app sola: sin verificar en cuáles"],
+  cuerpo:`<div class="c-pant"><div class="c-abriendo"><div class="anillo" data-anillo><div>${m23("#EF3093")}</div></div><b>Abriendo Jaffett23</b></div>
+  <div class="c-compu"><div class="qr">${qr()}</div><b style="font:800 22px/1.1 var(--titulo)">Los Compas</b><span class="meta">${meta}</span><button class="boton" style="width:auto;padding:0 22px">Entrar desde aquí</button></div>
+  <div class="c-abajo"><div class="c-fila">${sigla(52,"LC")}<div><b>Los Compas</b><span class="meta">${meta}</span></div></div>${botones}</div></div>`}
+];
+function qr(){let s="";const n=25;let x=7;for(let i=0;i<n;i++)for(let j=0;j<n;j++){x=(x*73+11)%101;const ojo=(a,b)=>i>=a&&i<a+7&&j>=b&&j<b+7;const e=ojo(0,0)||ojo(0,18)||ojo(18,0);let on=x%2===0;if(e){const ii=i%18,jj=j%18;on=ii===0||ii===6||jj===0||jj===6||(ii>=2&&ii<=4&&jj>=2&&jj<=4)}if(on)s+=`<rect x="${j}" y="${i}" width="1" height="1"/>`}return`<svg viewBox="0 0 25 25" fill="#0C0B12" width="148" height="148">${s}</svg>`}
+document.getElementById("trio").innerHTML=V.map(v=>`<section class="var"><h3><span class="l">${v.l}</span> ${v.n}${v.rec?' <span class="rec">Recomendada</span>':""}</h3><p>${v.p}</p>
+<div class="chat"><div class="burbuja"><div>${og[v.l]}<div class="ogpie"><b>Los Compas · Jaffett23</b><span>${meta}</span></div></div>${msg}</div></div>
+${tel("tel"+v.l,v.cuerpo)}<ul class="pros">${v.pros.map(x=>`<li>${x}</li>`).join("")}${v.cons.map(x=>`<li class="con">${x}</li>`).join("")}</ul></section>`).join("");
+document.querySelectorAll(".seg").forEach(s=>s.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;s.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.getElementById(s.dataset.tel).dataset.modo=b.dataset.m;if(s.dataset.tel==="telC")girar()}));
+const an=document.querySelector("[data-anillo]"),abajo=document.querySelector("#telC .c-abajo"),abr=document.querySelector("#telC .c-abriendo");
+function girar(){const quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;abajo.style.display="none";abr.style.flex="1";let p=0;const t0=performance.now();const paso=t=>{p=Math.min(100,(t-t0)/15);an.style.background=`conic-gradient(var(--magenta) ${p}%,var(--velo) 0)`;if(p<100&&!quieto)requestAnimationFrame(paso);else{abajo.style.display="";abr.style.flex="1"}};requestAnimationFrame(paso)}
+girar();
+}
+</script>
+</body>
+</html>

@@ -5,8 +5,8 @@
  * grupos en filas (los favoritos primero). Sin grupos, los públicos de tus
  * ligas para entrar con un toque.
  */
-import { useRouter } from "expo-router";
-import { useState } from "react";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useEffect, useState } from "react";
 import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Invitaciones } from "@/amigos/EnGrupos";
@@ -25,6 +25,14 @@ export default function Grupos() {
   const grupos = useMisGrupos();
   const favorito = useFavorito();
   const [hoja, setHoja] = useState<"crear" | "codigo" | "explorar" | null>(null);
+  // El enlace de un grupo (app/g/[codigo].tsx) llega aquí con su código: la hoja sale ya llena.
+  const { codigo: delEnlace } = useLocalSearchParams<{ codigo?: string }>();
+  const [codigoInicial, setCodigoInicial] = useState<string | null>(null);
+  useEffect(() => {
+    if (!delEnlace) return;
+    setCodigoInicial(delEnlace); setHoja("codigo");
+    router.setParams({ codigo: undefined });
+  }, [delEnlace, router]);
   const lista = grupos.data ?? [];
   const vacio = !grupos.isPending && lista.length === 0;
   const abrir = (id: string) => router.navigate(`/grupo/${id}`);
@@ -53,7 +61,7 @@ export default function Grupos() {
         </View>
       </ScrollView>
       <CrearGrupo visible={hoja === "crear"} alCerrar={() => setHoja(null)} alAbrirGrupo={abrir} />
-      <EntrarConCodigo visible={hoja === "codigo"} alCerrar={() => setHoja(null)} alAbrirGrupo={abrir} />
+      <EntrarConCodigo visible={hoja === "codigo"} codigoInicial={codigoInicial} alCerrar={() => { setHoja(null); setCodigoInicial(null); }} alAbrirGrupo={abrir} />
       <Explorar visible={hoja === "explorar"} alCerrar={() => setHoja(null)} alAbrirGrupo={abrir} />
     </View>
   );

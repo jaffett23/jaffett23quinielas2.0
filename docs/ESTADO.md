@@ -196,7 +196,7 @@ compila la 21 solo por el icono sin marco: recomendación, esperar a otra razón
 
 ## Decisiones abiertas
 
-- El enlace de invitación (hoy se comparte el usuario).
+- ~~El enlace de invitación~~: hecho el 18 de diciembre de 2026 (`jaffett23.com/g/<código>`, `docs/etapa-6/decisiones.md` §15). Falta la huella de Play en `apps/sitio/lib/asociacion.ts` para los App Links.
 - La revisión del nombre de un grupo público antes de salir en el catálogo: hoy sale directo
   y se revisa si alguien lo reporta.
 - El reinicio de equipos en un Último en pie de grupo que dure más jornadas que equipos hay.

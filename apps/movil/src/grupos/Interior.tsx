@@ -23,6 +23,7 @@ import { ContadorVidas } from "./CrearUep";
 import { compartir, type Grupo, type JornadaGrupo, type Miembro, type PartidoGrupo, type TablaGrupo, useEditarGrupo, useSalir } from "./datos";
 import { type FilaMatriz, Matriz, Podio } from "./Matriz";
 import { HojaSacar, Movimientos } from "./Sacar";
+import { textoInvitacion } from "./enlace";
 
 const corta = (nombre: string) => nombre.match(/^(\S)\S*\s+(\d+)$/)?.slice(1).join("") ?? nombre.slice(0, 3);
 /** Puesto con empates: quien iguala la cifra comparte lugar. */
@@ -155,7 +156,7 @@ export function Miembros({ g, alSalir }: { g: Grupo; alSalir: () => void }) {
       <Movimientos g={g} />
       <HojaSacar g={g} miembro={aSacar} alCerrar={() => setASacar(null)} />
       {g.soy_miembro ? <InvitarAmigos grupo={g.id} /> : null}
-      {g.codigo ? <Boton texto={copiado ? t.grupos.copiado : `${t.grupos.invitarCon} ${g.codigo}`} alPulsar={() => void compartir(`${t.grupos.mensajeInvita} ${g.nombre}: ${g.codigo}`).then(setCopiado)} testID="grupo-invitar" /> : null}
+      {g.codigo ? <Boton texto={copiado ? t.grupos.copiado : `${t.grupos.invitarCon} ${g.codigo}`} alPulsar={() => void compartir(textoInvitacion(g.nombre, g.codigo!)).then(setCopiado)} testID="grupo-invitar" /> : null}
 
       {g.soy_admin ? (
         <>

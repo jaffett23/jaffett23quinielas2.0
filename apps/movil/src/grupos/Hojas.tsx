@@ -3,7 +3,7 @@
  * quién entra; el código para compartir), entrar con código y explorar los
  * grupos públicos.
  */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
@@ -14,6 +14,7 @@ import { ComoSeJuega, ContadorVidas, estiloCrearUep, nombreEdicion, PastillasUep
 import { CaraGrupo, FondoGrupo } from "./Cara";
 import { Hoja } from "./Piezas";
 import { useFuncion } from "@/ui/funciones";
+import { textoInvitacion } from "./enlace";
 
 const juegoTexto = (j: Juego) => (j === "ultimo_en_pie" ? t.home.ultimoEnPie : t.grupos.quiniela);
 const falla = (err: unknown, mapa: Record<string, string>) => {
@@ -160,7 +161,7 @@ export function CrearGrupo({ visible, alCerrar, alAbrirGrupo }: { visible: boole
           <Text style={e.nota}>{resumen.filter(Boolean).join(" · ")} · {publico === "publico" ? t.grupos.publico.toLowerCase() : t.grupos.privado.toLowerCase()}</Text>
           {esUep && (como.eleccion === "propia" || como.dificultad === "dificil" || vidas !== 5) ? <View style={e.contexto}><PastillasUep eleccion={como.eleccion} dificultad={como.dificultad} vidas={vidas} /></View> : null}
           <View style={e.codigoCaja}><Text style={e.codigoRotulo}>{t.grupos.codigoDelGrupo}</Text><Text style={e.codigo} selectable testID="crear-codigo">{creado.codigo}</Text></View>
-          <Boton texto={copiado ? t.grupos.copiado : t.grupos.compartirCodigo} alPulsar={() => void compartir(`${t.grupos.mensajeInvita} ${nombre.trim()}: ${creado.codigo}`).then(setCopiado)} testID="crear-compartir" />
+          <Boton texto={copiado ? t.grupos.copiado : t.grupos.compartirCodigo} alPulsar={() => void compartir(textoInvitacion(nombre.trim(), creado.codigo)).then(setCopiado)} testID="crear-compartir" />
           <Boton papel="claro" texto={t.grupos.irAlGrupo} alPulsar={() => { const id = creado.id; cerrar(); alAbrirGrupo(id); }} testID="crear-ir" />
         </>
       ) : null}
@@ -170,7 +171,7 @@ export function CrearGrupo({ visible, alCerrar, alAbrirGrupo }: { visible: boole
 
 // ── Entrar con código ──────────────────────────────────────────────────────
 
-export function EntrarConCodigo({ visible, alCerrar, alAbrirGrupo }: { visible: boolean; alCerrar: () => void; alAbrirGrupo: (id: string) => void }) {
+export function EntrarConCodigo({ visible, alCerrar, alAbrirGrupo, codigoInicial = null }: { visible: boolean; alCerrar: () => void; alAbrirGrupo: (id: string) => void; codigoInicial?: string | null }) {
   const [codigo, setCodigo] = useState("");
   const [vista, setVista] = useState<VistaGrupo | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
@@ -187,6 +188,11 @@ export function EntrarConCodigo({ visible, alCerrar, alAbrirGrupo }: { visible: 
     catch { setAviso(t.aviso.sinConexion); }
     finally { setBuscando(false); }
   };
+  // Desde el enlace de un grupo: la hoja abre con el código puesto y el grupo ya buscado.
+  useEffect(() => {
+    if (!visible || !codigoInicial) return;
+    setCodigo(codigoInicial); void buscar(codigoInicial);
+  }, [visible, codigoInicial]);
   const entrar = () => unirse.mutate({ codigo }, {
     onSuccess: (id) => { cerrar(); alAbrirGrupo(id); },
     onError: (err) => setAviso(falla(err, { grupo_lleno: t.grupos.errLleno, grupo_no_encontrado: t.grupos.errCodigo, vetado: t.grupos.errVetado })),

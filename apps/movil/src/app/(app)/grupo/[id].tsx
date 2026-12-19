@@ -31,6 +31,7 @@ import { Luces } from "@/ui/Luces";
 import { Segmento } from "@/ui/Segmento";
 import { Vidrio } from "@/ui/Vidrio";
 import { useJalar } from "@/ui/recarga";
+import { textoInvitacion } from "@/grupos/enlace";
 
 type Pestana = "tabla" | "jornada" | "miembros";
 
@@ -100,7 +101,7 @@ function Pantalla({ id }: { id: string }) {
           {g.codigo || g.soy_miembro ? (
             <Vidrio style={e.cabeza}>
               {g.codigo ? (
-                <Pressable style={e.codigo} onPress={() => void compartir(`${t.grupos.mensajeInvita} ${g.nombre}: ${g.codigo}`).then(setCopiado)} accessibilityRole="button" accessibilityLabel={`${t.grupos.compartirCodigo} ${g.codigo}`} testID="grupo-codigo">
+                <Pressable style={e.codigo} onPress={() => void compartir(textoInvitacion(g.nombre, g.codigo!)).then(setCopiado)} accessibilityRole="button" accessibilityLabel={`${t.grupos.compartirCodigo} ${g.codigo}`} testID="grupo-codigo">
                   <Text style={e.codigoTexto}>{g.codigo}</Text>
                   <Svg width={13} height={13} viewBox="0 0 24 24" fill="none"><Path d="M9 9h10v11H9zM5 15V4h10" stroke={color.tinta2} strokeWidth={1.9} strokeLinejoin="round" strokeLinecap="round" /></Svg>
                 </Pressable>

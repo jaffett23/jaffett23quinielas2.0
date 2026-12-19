@@ -178,7 +178,7 @@ export const en: Textos = {
     arrancaEn: "Starts in", laSiguiente: "next", arrancaNota: "Everyone starts there with 5 lives. Anyone joining later plays as a spectator.", sinArranques: "No rounds left to start this season.",
     pasoNombre: "Name it", nombre: "Name", nombreAyuda: "3 to 40 characters", quienEntra: "Who can join",
     privadoNota: "Only with the code, up to 100.", publicoNota: "Listed in the catalog; anyone can join, up to 100.",
-    crearGrupo: "Create group", codigoDelGrupo: "Group code", compartirCodigo: "Share the code", copiado: "Code copied", irAlGrupo: "Go to group",
+    crearGrupo: "Create group", codigoDelGrupo: "Group code", compartirCodigo: "Share the invite", copiado: "Invite copied", irAlGrupo: "Go to group",
     mensajeInvita: "Join my Jaffett23 group", errNombre: "The name must be 3 to 40 characters.", errArranque: "That round already started. Pick another.", errJuego: "That league doesn't have that game.",
     entrarConCodigo: "Join with a code", codigoAyuda: "8-character code", errCodigo: "No group has that code. Check all eight characters.",
     errLleno: "The group is full: it already has 100 members.", administra: "admin", yaEres: "You're already in this group.", agregaLiga: "Joining adds", aTusLigas: "to your leagues.", entrarAlGrupo: "Join group",

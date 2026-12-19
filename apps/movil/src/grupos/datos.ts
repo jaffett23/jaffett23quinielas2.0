@@ -142,11 +142,5 @@ export async function compartir(texto: string): Promise<boolean> {
   return false;
 }
 
-/** El color de la sigla de un grupo sale de su nombre: siempre el mismo. */
-const TONOS = ["#EF3093", "#1F86EA", "#18A058", "#E5484D", "#8E7CFF", "#E8A100", "#0C0B12", "#3ED6A6"];
-export function siglaDe(nombre: string): { letras: string; tono: string } {
-  const palabras = nombre.trim().split(/\s+/).filter(Boolean);
-  const letras = ((palabras[0]?.[0] ?? "") + (palabras.length > 1 ? palabras[palabras.length - 1]![0] : palabras[0]?.[1] ?? "")).toUpperCase();
-  let h = 0; for (const c of nombre) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return { letras, tono: TONOS[h % TONOS.length]! };
-}
+/** El color de la sigla de un grupo sale de su nombre: vive en reglas porque la página del enlace la usa igual. */
+export { siglaDeGrupo as siglaDe } from "@jaffett23/reglas";

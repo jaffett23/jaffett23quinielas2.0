@@ -203,8 +203,9 @@ se lleva a mano** (`appVersionSource: local`): antes de cada compilación de tie
 - Tope de **3 al día**; la última llamada y elegir en Último en pie salen aunque se haya
   llegado. Horario de **8:00 a 22:00** en la zona de cada quien. Siete interruptores, todos
   encendidos. En la notificación van solo cifras: la voz de Pronos se queda dentro de la app.
-- El permiso se pide al guardar la primera quiniela, con una hoja propia antes del diálogo del
-  sistema.
+- El permiso se pide **la primera vez que se entra a la app en cada teléfono** (decidido el 18
+  de diciembre de 2026, `docs/etapa-6/decisiones.md` §15), con una hoja propia antes del diálogo
+  del sistema. Con «Ahora no», se vuelve a ofrecer al guardar una quiniela.
 
 **Legal**
 
@@ -256,6 +257,8 @@ apps/sitio/                Next.js · portada, páginas por liga, legales, panel
   app/page.tsx             la portada
   app/[liga]/              /quiniela-nfl … /quiniela-champions-league · se juega de práctica
   app/terminos · privacidad · reglas · borrar-cuenta
+  app/g/[codigo]/          el enlace de un grupo · la invitación y su tarjeta de WhatsApp (079)
+  app/.well-known/         los archivos de asociación (enlaces universales y App Links, solo /g/*)
   app/panel/               el panel de administración · (dentro)/ exige rol y segundo factor
   app/api/cron/ingesta/    la única tarea programada · vivo cada 5 min, completo cada 6 h
   lib/                     textos, lecturas y las reglas puras del sitio, con pruebas
@@ -265,7 +268,7 @@ packages/reglas/           las reglas puras · puntos, tablas, Último en pie, P
 packages/ingesta/          API-Sports → base · detalle, noticias, Pronos, avisos, incidencias
 packages/datos/            el cliente de Supabase y los tipos de la base
 packages/legal/            términos, privacidad y reglas · español e inglés, versionados
-supabase/migrations/       001 a 078, se aplican en orden
+supabase/migrations/       001 a 079, se aplican en orden
 supabase/functions/        revisar-imagen · el filtro de la imagen de grupo
 supabase/migracion-v1/     los seis pasos del relevo desde la v1 y su LEEME
 scripts/                   apple-secreto.mjs · tienda-apple.mjs
@@ -294,6 +297,7 @@ docs/proveedores/          qué se puede pedir a API-Sports y qué tiene ESPN
 | `previa.ts` | el titular de la previa a partir de los tres porcentajes del proveedor |
 | `horas.ts` | «hora por confirmar» · tres o más partidos a la misma hora exacta |
 | `orden-cierre.ts` | el orden de las ligas en Inicio |
+| `enlace-grupo.ts` | el enlace de un grupo (`jaffett23.com/g/<código>`), su esquema, el código que espera y la sigla |
 | `favoritos.ts` | tus equipos en En vivo · el buscador con apodos, el tope por liga y qué partidos suben |
 | `registro.ts` | las validaciones del registro |
 | `blobatar.ts` · `accesorios.ts` | el ADN del Blobatar y el dibujo de las 42 piezas |

@@ -177,7 +177,7 @@ export const es = {
     arrancaEn: "Arranca en", laSiguiente: "la siguiente", arrancaNota: "Todos empiezan ahí con 5 vidas. Quien entre después juega como espectador.", sinArranques: "Ya no quedan jornadas para arrancar esta temporada.",
     pasoNombre: "Ponle nombre", nombre: "Nombre", nombreAyuda: "De 3 a 40 letras", quienEntra: "Quién entra",
     privadoNota: "Solo con el código, hasta 100.", publicoNota: "Aparece en el catálogo y entra quien quiera, hasta 100.",
-    crearGrupo: "Crear grupo", codigoDelGrupo: "Código del grupo", compartirCodigo: "Compartir el código", copiado: "Código copiado", irAlGrupo: "Ir al grupo",
+    crearGrupo: "Crear grupo", codigoDelGrupo: "Código del grupo", compartirCodigo: "Compartir la invitación", copiado: "Invitación copiada", irAlGrupo: "Ir al grupo",
     mensajeInvita: "Entra a mi grupo de Jaffett23", errNombre: "El nombre va de 3 a 40 letras.", errArranque: "Esa jornada ya empezó. Elige otra.", errJuego: "Esa liga no tiene ese juego.",
     entrarConCodigo: "Entrar con código", codigoAyuda: "Código de 8 letras o números", errCodigo: "Ningún grupo tiene ese código. Revisa las ocho letras y números.",
     errLleno: "El grupo está lleno: ya tiene 100 miembros.", administra: "administra", yaEres: "Ya eres parte de este grupo.", agregaLiga: "Al entrar se agrega", aTusLigas: "a tus ligas.", entrarAlGrupo: "Entrar al grupo",

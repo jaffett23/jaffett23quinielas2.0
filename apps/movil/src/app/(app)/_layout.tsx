@@ -1,10 +1,12 @@
 /** Las cinco pestañas. Solo entra quien tiene sesión y perfil. En la pantalla grande de la web
  *  la barra de abajo se vuelve un riel a la izquierda (ui/pantalla.ts). */
-import { Redirect, Tabs } from "expo-router";
+import { Redirect, Tabs, useRouter } from "expo-router";
+import { useEffect } from "react";
 import { View } from "react-native";
 import { AvisosProvider } from "@/avisos/Avisos";
 import { Fuera } from "@/fuera/Fuera";
 import { Ceremonia } from "@/campeones/Ceremonia";
+import { tomarPendiente } from "@/grupos/enlace";
 import { PersonaProvider } from "@/persona/Persona";
 import { useSesion } from "@/sesion/Sesion";
 import { TerminosNuevos } from "@/sesion/TerminosNuevos";
@@ -44,8 +46,18 @@ export default function Pestanas() {
     </Tabs>
     <Ceremonia />
     <TerminosNuevos />
+    <GrupoPendiente />
     <Fuera />
     </PersonaProvider>
     </AvisosProvider>
   );
+}
+
+/** El enlace de un grupo que llegó sin sesión (app/g/[codigo].tsx): al entrar, la hoja ya llena. */
+function GrupoPendiente() {
+  const router = useRouter();
+  useEffect(() => {
+    void tomarPendiente().then((codigo) => { if (codigo) router.navigate({ pathname: "/grupos", params: { codigo } }); });
+  }, [router]);
+  return null;
 }
