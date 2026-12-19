@@ -34,8 +34,10 @@ test("al terminar se manda el final, que se queda 15 minutos", () => {
   const fin = planear(cand({ actual, partidos: [partido({ estatus: "final", goles_local: 2, goles_visitante: 1, minuto: null })] }), AHORA)[0]!;
   assert.equal(fin.terminar, "final");
   const aps = (cuerpoApns({ ...fin, idioma: "es" }, AHORA) as { aps: Record<string, unknown> }).aps;
-  assert.equal(aps.event, "update");
+  // Un «end» con el marcador final: iOS solo retira a su hora (dismissal-date) en un «end».
+  assert.equal(aps.event, "end");
   assert.equal(aps["dismissal-date"], Math.floor(AHORA / 1000) + 900);
+  assert.equal(JSON.parse((aps["content-state"] as { props: string }).props).final, true);
 });
 test("Último en pie le quita el turno a la quiniela: termina una y arranca la otra", () => {
   const actual = { partido_id: 7, tipo: "quiniela" as const, token: "act", huella: "{}", reloj_desde: null, iniciada_en: "", envios: 3 };

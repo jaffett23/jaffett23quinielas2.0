@@ -441,6 +441,12 @@ Cómo quedó hecho (14 dic):
   · App (OTA): si el token llega y el servidor no tiene abierta ninguna de ese tipo, se pregunta
     otra vez a los 15 y a los 45 s (la fila se anota después del envío) y, si sigue sin haber, la
     tarjeta se quita en el teléfono.
+- **El final no se retiraba, 18 dic 2026** (captura de Braulio a las 18:58 CDMX: Lecce 1–5 Inter
+  en «Final», con el partido acabado a las 15:39). El final se mandaba como `update` con
+  `dismissal-date` a 15 minutos, pero iOS solo respeta esa hora en un `end`: la tarjeta seguía
+  activa hasta el límite de 8 horas de iOS. Era también lo de «se tardan mucho en quitarse» del 14
+  dic. Ahora el final va como `end`, con su marcador y la misma hora de retiro (15 min). Android
+  ya trataba `end` + «final» como final que se queda, sin cambio en la app. Solo servidor.
 - **Tarjeta chica de Fantasy** (pedida en la misma captura): centrada, «Fantasy · J16», el total
   grande con «pts» y cuántos juegan.
 - **Probado:** 255 + 79 + 14 pruebas; las tres tarjetas se evaluaron con el `ExpoWidgets.bundle`

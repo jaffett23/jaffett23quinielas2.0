@@ -103,8 +103,11 @@ export function planear(c: Candidato, ahora: number): Envio[] {
     if (!sigue && sinToken) return envios;
     if (!sigue) {
       // Terminó lo que seguía: se manda el final, que se queda unos minutos. Si no, perdió el turno.
+      // El final va como «end» con su marcador: iOS solo respeta la hora de retiro (dismissal-date)
+      // en un «end». Como «update» se quedaba horas en la pantalla de bloqueo (18 dic 2026, Lecce
+      // 1–5 Inter con «Final» tres horas después).
       if (v && !v.vivo) {
-        envios.push({ candidato: c, evento: "update", props: v.props, prioridad: 10, terminar: "final", anotar: nota(v.props, v.motivo) });
+        envios.push({ candidato: c, evento: "end", props: v.props, prioridad: 10, terminar: "final", anotar: nota(v.props, v.motivo) });
       } else {
         envios.push({ candidato: c, evento: "end", props: v?.props ?? propsVacias(actual), prioridad: 5, terminar: v ? "turno" : "final",
           anotar: { instalacion: c.instalacion, partido_id: actual.partido_id, tipo: actual.tipo, terminar: v ? "turno" : "final" } });
