@@ -17,9 +17,13 @@ export const RUTAS_DE_LA_APP = ["/g/*"] as const;
  * de Google Play** (Play Console › Integridad de la app › Firma de apps) es la que cuenta en las
  * instalaciones desde Play; la de la llave de EAS, en las compilaciones internas. Son públicas
  * (no son secretos). Sin huellas, Android abre el enlace en el navegador, como hoy.
- * PENDIENTE: Braulio la copia de Play Console (18 dic 2026).
+ * La de firma de apps la copió Braulio de Play Console › Protegido con Play › Protección de Play
+ * Store («Clave clásica») el 18 de diciembre de 2026. No es la de subida (esa empieza CB:50:E6:43,
+ * docs/etapa-5/decisiones.md): las compilaciones internas de EAS no abren el enlace hasta agregarla.
  */
-export const HUELLAS_ANDROID: readonly string[] = [];
+export const HUELLAS_ANDROID: readonly string[] = [
+  "68:99:AC:3B:95:7D:DD:00:51:D8:CB:40:6F:90:E8:C7:59:BA:CE:65:FF:47:56:18:66:F5:E4:9B:32:23:75:97",
+];
 
 export function aasa(equipo = APPLE_EQUIPO, id = IDENTIFICADOR) {
   return {

@@ -18,3 +18,10 @@ test("Android: la huella se normaliza a mayúsculas", () => {
   assert.deepEqual(r[0]!.target.sha256_cert_fingerprints, [h.toUpperCase()]);
   assert.equal(r[0]!.target.package_name, "com.jaffett23.app");
 });
+
+import { HUELLAS_ANDROID } from "./asociacion.ts";
+test("la huella de firma de apps de Play es válida y sale en el archivo", () => {
+  const r = assetlinks();
+  assert.equal(r.length, 1);
+  assert.deepEqual(r[0]!.target.sha256_cert_fingerprints, [...HUELLAS_ANDROID]);
+});
