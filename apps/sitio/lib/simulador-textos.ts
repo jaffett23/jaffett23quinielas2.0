@@ -62,6 +62,11 @@ export const SIMULADOR_UCL = {
   clasifica: (vueltas: string) => `Probabilidades: ${vueltas} vueltas simuladas con el proveedor y Fuerza 23, el índice propio de Jaffett23. No cambian con lo que elijas.`,
   app: { titulo: "Con tu quiniela, en la app", texto: "En la app, el simulador se llena solo con tus marcadores de la quiniela." },
   nota: "Jaffett23 no está afiliado a la UEFA ni a sus clubes. Los equipos se identifican por los colores de su jersey.",
+  historia: {
+    titulo: "Mi Champions", liga: (temporada: string) => temporada, arma: (temporada: string) => `Arma la tuya · Champions ${temporada}`,
+    archivo: "mi-champions.png", meta: "Mi Champions · Jaffett23",
+  },
+  imagen: { titulo: "Mi Champions", campeon: "campeón", url: "jaffett23.com/simulador", final: (a: string, b: string) => `Final: ${a} vs ${b}`, alt: "Mi camino a la final de la Champions" },
 };
 
 /** El índice /simulador: una tarjeta por liga. Las que no están listas salen apagadas, sin enlace. */

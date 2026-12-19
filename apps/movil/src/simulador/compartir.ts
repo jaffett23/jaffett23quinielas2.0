@@ -37,12 +37,13 @@ export async function compartirSimulador(url: string, mensaje: string): Promise<
  * La historia de Instagram (1080 × 1920, artefacto 72, D oscuro): la dibuja el sitio y su página
  * la entrega a la hoja de compartir como archivo, que es lo que Instagram acepta. Sin compilar.
  */
-export function enlaceHistoria(codigo: string): string {
-  return `${SITIO}/simulador/nfl/historia?${new URLSearchParams({ e: codigo }).toString()}`;
+export function enlaceHistoria(codigo: string, liga: "nfl" | "champions" = "nfl"): string {
+  const q = codigo ? `?${new URLSearchParams({ e: codigo }).toString()}` : "";
+  return `${SITIO}/simulador/${liga}/historia${q}`;
 }
 
-export async function abrirHistoria(codigo: string): Promise<void> {
-  const url = enlaceHistoria(codigo);
+export async function abrirHistoria(codigo: string, liga: "nfl" | "champions" = "nfl"): Promise<void> {
+  const url = enlaceHistoria(codigo, liga);
   if (Platform.OS === "web") { globalThis.open?.(url, "_blank", "noopener"); return; }
   await WebBrowser.openBrowserAsync(url, { presentationStyle: WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET, controlsColor: "#EF3093" });
 }

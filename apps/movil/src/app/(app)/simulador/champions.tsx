@@ -14,7 +14,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   codificarFutbol, escenarioFutbolVacio, leerFutbol, resolverChampions, tocarFutbol, tocarSerie, tocarSorteo, type EscenarioFutbol,
 } from "@jaffett23/reglas";
-import { compartirSimulador, enlaceChampions } from "@/simulador/compartir";
+import { abrirHistoria, compartirSimulador, enlaceChampions } from "@/simulador/compartir";
 import { useQuinielaFutbol, useSimuladorFutbol, type SimuladorFutbol } from "@/simulador/datosFutbol";
 import { FilaFutbol, LlaveChampions, PlayoffChampions, TablaChampions, type EquiposFutbol } from "@/simulador/PiezasFutbol";
 import { color, fuente, radio } from "@/tema";
@@ -45,15 +45,23 @@ function Tablero({ datos, enlace }: { datos: SimuladorFutbol; enlace: string | n
   const jornadas = useMemo(() => [...new Set(sim.pendientes.map((p) => p.jornada))].sort((a, b) => a - b), [sim.pendientes]);
   const [jornada, setJornada] = useState<number | null>(jornadas[0] ?? null);
   const [aviso, setAviso] = useState<string | null>(null);
+  const [compartiendo, setCompartiendo] = useState(false);
   const lugar = (id: string) => r.orden.indexOf(id) + 1;
   const tocados = Object.keys(esc.partidos).length + Object.keys(esc.llave).length + esc.sorteo.filter(Boolean).length;
   const vueltas = sim.vueltas.toLocaleString(idioma === "en" ? "en-US" : "es-MX");
   const cambiar = (f: (x: EscenarioFutbol) => EscenarioFutbol) => { setAviso(null); setEsc(f); };
 
   const compartir = async () => {
+    setCompartiendo(false);
     const url = enlaceChampions(codificarFutbol(sim.pendientes, esc));
     const salida = await compartirSimulador(url, t.simuladorUcl.mensaje).catch(() => "nada" as const);
     setAviso(salida === "copiado" ? url : null);
+  };
+  // La historia de Instagram (D oscuro, como la de la NFL): la dibuja el sitio y se abre en la hoja
+  // de Safari con su «Compartir imagen» mientras llega expo-sharing con la próxima compilación.
+  const historia = async () => {
+    setCompartiendo(false);
+    await abrirHistoria(codificarFutbol(sim.pendientes, esc), "champions").catch(() => {});
   };
 
   return (
@@ -112,10 +120,22 @@ function Tablero({ datos, enlace }: { datos: SimuladorFutbol; enlace: string | n
       <View style={[e.pie, { paddingBottom: margen.bottom + 92 }]} pointerEvents="box-none">
         <Vidrio style={e.pieCaja}>
           {aviso ? <Text style={e.aviso} numberOfLines={1} selectable>{aviso}</Text> : null}
-          <View style={e.pieFila}>
-            <View style={{ flex: 1 }}><Boton texto={t.simulador.limpiar} papel="claro" deshabilitado={tocados === 0} alPulsar={() => cambiar(() => escenarioFutbolVacio())} /></View>
-            <View style={{ flex: 1 }}><Boton texto={t.simulador.compartir} alPulsar={() => void compartir()} /></View>
-          </View>
+          {compartiendo ? (
+            <>
+              <Boton texto={t.simulador.historia} alPulsar={() => void historia()} />
+              <View style={e.pieFila}>
+                <View style={{ flex: 1 }}><Boton texto={t.simulador.laLlave} papel="oscuro" alPulsar={() => void compartir()} /></View>
+                <Pressable onPress={() => setCompartiendo(false)} hitSlop={10} style={e.equisPie} accessibilityRole="button" accessibilityLabel={t.simulador.cerrar}>
+                  <Svg width={10} height={10} viewBox="0 0 10 10"><Path d="M1 1l8 8M9 1L1 9" stroke={color.tinta2} strokeWidth={2} strokeLinecap="round" /></Svg>
+                </Pressable>
+              </View>
+            </>
+          ) : (
+            <View style={e.pieFila}>
+              <View style={{ flex: 1 }}><Boton texto={t.simulador.limpiar} papel="claro" deshabilitado={tocados === 0} alPulsar={() => cambiar(() => escenarioFutbolVacio())} /></View>
+              <View style={{ flex: 1 }}><Boton texto={t.simulador.compartir} alPulsar={() => setCompartiendo(true)} /></View>
+            </View>
+          )}
         </Vidrio>
       </View>
     </View>
@@ -145,5 +165,6 @@ const e = StyleSheet.create({
   pie: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 14, alignItems: "center" },
   pieCaja: { width: "100%", maxWidth: 520, borderRadius: 22, padding: 8, gap: 6, backgroundColor: "rgba(255,255,255,0.9)" },
   pieFila: { flexDirection: "row", alignItems: "center", gap: 8 },
+  equisPie: { width: 34, height: 34, borderRadius: 17, backgroundColor: color.velo, alignItems: "center", justifyContent: "center" },
   aviso: { fontFamily: fuente.textoFuerte, fontSize: 12, color: color.tinta2, textAlign: "center", paddingHorizontal: 6 },
 });

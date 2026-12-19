@@ -14,6 +14,8 @@ import type { EquipoFutbolWeb, SimuladorFutbolWeb } from "../../../lib/simulador
 import { SIMULADOR_UCL as T } from "../../../lib/simulador-textos";
 import { Prenda } from "../../_sitio/Prenda";
 import { pintura } from "../nfl/Casco";
+import { CompartirHistoria } from "../nfl/CompartirHistoria";
+import { SIMULADOR as N } from "../../../lib/simulador-textos";
 
 type Equipos = Record<string, EquipoFutbolWeb>;
 const tinte = (e: EquipoFutbolWeb | undefined) => { const p = pintura(e); return { "--c": p.fondo, "--k": p.tinta } as CSSProperties; };
@@ -57,6 +59,7 @@ export function SimuladorChampions({ datos, inicial }: { datos: SimuladorFutbolW
       <div className="sm-barra">
         <button type="button" className="sm-btn sec" onClick={() => cambiar(() => escenarioFutbolVacio())} disabled={!elegidos}>{T.limpiar}</button>
         <button type="button" className="sm-btn prim" onClick={() => void compartir()}>{copiado ? T.copiado : T.compartir}</button>
+        <CompartirHistoria codigo={codigo || null} liga="champions" archivo={T.historia.archivo} titulo={T.historia.meta} clase="sm-btn sm-historia" texto={N.historia.boton} />
       </div>
 
       {/* La fase de liga: la fila «Mitades con centro» */}

@@ -9,17 +9,17 @@ import { useState } from "react";
 import { rutaHistoria } from "../../../lib/simulador-historia";
 import { SIMULADOR as T } from "../../../lib/simulador-textos";
 
-export function CompartirHistoria({ codigo, clase = "sm-btn osc", texto = T.historia.boton }: { codigo: string | null; clase?: string; texto?: string }) {
+export function CompartirHistoria({ codigo, clase = "sm-btn osc", texto = T.historia.boton, liga = "nfl", archivo: nombre = T.historia.archivo, titulo = T.historia.meta }: { codigo: string | null; clase?: string; texto?: string; liga?: "nfl" | "champions"; archivo?: string; titulo?: string }) {
   const [ocupado, setOcupado] = useState(false);
-  const ruta = rutaHistoria(codigo);
+  const ruta = rutaHistoria(codigo, liga);
   const compartir = async () => {
     setOcupado(true);
     try {
       const r = await fetch(ruta);
       if (!r.ok) throw new Error(String(r.status));
-      const archivo = new File([await r.blob()], T.historia.archivo, { type: "image/png" });
+      const archivo = new File([await r.blob()], nombre, { type: "image/png" });
       if (navigator.canShare?.({ files: [archivo] })) {
-        try { await navigator.share({ files: [archivo], title: T.historia.meta }); } catch { /* cancelado */ }
+        try { await navigator.share({ files: [archivo], title: titulo }); } catch { /* cancelado */ }
         return;
       }
       window.open(ruta, "_blank", "noopener");

@@ -17,9 +17,11 @@ const uno = (v: string | string[] | undefined) => (typeof v === "string" ? v.sli
 export async function generateMetadata({ searchParams }: { searchParams: Busqueda }): Promise<Metadata> {
   const e = uno((await searchParams).e);
   const title = e ? T.meta.tituloEscenario : T.meta.titulo;
+  const ruta = `/simulador/champions/imagen${e ? `?e=${encodeURIComponent(e)}` : ""}`;
   return {
     title, description: T.meta.descripcion, alternates: { canonical: "/simulador/champions" },
-    openGraph: { title, description: T.meta.descripcion, type: "website", locale: "es_MX" },
+    openGraph: { title, description: T.meta.descripcion, type: "website", locale: "es_MX", images: [{ url: ruta, width: 1200, height: 630, alt: T.imagen.alt }] },
+    twitter: { card: "summary_large_image", title, description: T.meta.descripcion, images: [ruta] },
   };
 }
 

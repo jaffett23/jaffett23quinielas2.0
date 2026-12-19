@@ -67,3 +67,7 @@
 .uc-lv .lv-fila.c > * { flex-basis: 82px; }
 .uc-lv .lv-fila.c .lv-eq { padding: 3px 4px; gap: 4px; }
 @media (min-width: 760px) { .uc-lv .lv-fila.c > * { flex-basis: 120px; } .uc-lv .lv-fila.d > * { flex-basis: 180px; } .uc-lv .lv-fila.f > * { flex-basis: 200px; } .uc-lv .lv-eq { font-size: 13.5px !important; } }
+
+/* la barra: Limpiar · Compartir y, abajo en el teléfono, la historia para Instagram */
+.uc .sm-barra { flex-wrap: wrap; }
+@media (max-width: 559px) { .uc .sm-barra .sm-historia { flex-basis: 100%; } }
