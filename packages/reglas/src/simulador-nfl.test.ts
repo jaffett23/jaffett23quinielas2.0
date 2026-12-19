@@ -6,7 +6,7 @@ import { sembrarNfl, type EquipoNfl } from "./postemporada-nfl.ts";
 import { azar } from "./simulacion-nfl.ts";
 import {
   CRUCES, EMPATE, codificarEscenario, decidir, escenarioVacio, favoritoCruce, indicesDeSemana, leerEscenario, marcaTexto,
-  numeroSemana, porcentajeTexto, resolverSimulador, semanaActual, tocar, tocarCruce, type DatosSimulador, type PendienteSimulador,
+  numeroSemana, origenesLlave, porcentajeTexto, resolverSimulador, semanaActual, tocar, tocarCruce, type DatosSimulador, type PendienteSimulador,
 } from "./simulador-nfl.ts";
 
 // La temporada 2025 real cortada como estaba la 2026 el 14 de diciembre: 207 jugados y 65 pendientes.
@@ -136,4 +136,21 @@ test("textos: marca y porcentaje", () => {
   assert.equal(porcentajeTexto(0.999), ">99 %");
   assert.equal(porcentajeTexto(0.001), "<1 %");
   assert.equal(porcentajeTexto(0.444), "44 %");
+});
+
+test("origenesLlave: cada equipo llega del cruce que ganó; el 1 viene de su descanso", () => {
+  let esc = escenarioVacio();
+  // Que el 7 de la AFC dé la sorpresa: la re-siembra lo manda contra el 1.
+  esc = tocarCruce(esc, "AFC-c1", "visita");
+  const r = resolverSimulador(EQ, datos, esc);
+  const o = origenesLlave(r.llave);
+  const c = Object.fromEntries(r.llave.cruces.map((x) => [x.clave, x]));
+  assert.equal(o["AFC-c1"], undefined);
+  const siete = r.siembra.AFC.sembrados[6]!, uno = r.siembra.AFC.sembrados[0]!;
+  assert.equal(c["AFC-d1"]!.local, uno);
+  assert.equal(o["AFC-d1"]![uno], "AFC-bye");
+  assert.equal(o["AFC-d1"]![siete], "AFC-c1");
+  for (const k of ["AFC-d2", "NFC-d1", "NFC-d2"]) for (const id of [c[k]!.local, c[k]!.visita]) assert.match(o[k]![id]!, /-(c\d|bye)$/);
+  assert.deepEqual(Object.values(o.sb!).sort(), ["AFC-f", "NFC-f"]);
+  assert.equal(o["NFC-f"]![c["NFC-d1"]!.ganador], "NFC-d1");
 });

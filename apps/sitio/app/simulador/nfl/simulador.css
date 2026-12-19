@@ -29,19 +29,36 @@
 /* la llave: siete columnas, el Super Bowl al centro; en un teléfono se desliza, empezando al centro */
 .sm-llave { display: grid; grid-template-columns: repeat(7, minmax(150px, 1fr)); gap: 12px; align-items: center; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px 6px 10px; scrollbar-width: thin; }
 @media (min-width: 1100px) { .sm-llave { grid-template-columns: repeat(7, minmax(0, 1fr)); overflow: visible; } }
-/* en un teléfono (18 dic 2026): sin deslizar; AFC y NFC lado a lado, ronda por ronda, y el Super Bowl abajo */
+/* en un teléfono: la llave vertical (artefacto 76 C, 18 dic 2026); las siete columnas, desde 760 px */
+.lv { display: none; }
 @media (max-width: 759px) {
-  .sm-llave { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "ac nc" "ad nd" "af nf" "sb sb"; align-items: start; gap: 14px 8px; overflow: visible; scroll-snap-type: none; padding: 0; }
-  .sm-afc-c { grid-area: ac; } .sm-afc-d { grid-area: ad; } .sm-afc-f { grid-area: af; }
-  .sm-nfc-c { grid-area: nc; } .sm-nfc-d { grid-area: nd; } .sm-nfc-f { grid-area: nf; }
-  .sm-sb { grid-area: sb; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 8px; }
-  .sm-sb h3 { grid-column: 1 / -1; }
-  .sm-col { gap: 6px; }
-  .sm-eq { gap: 6px; padding: 4px 6px; font-size: 13px !important; }
-  .sm-campeon { padding: 12px 8px; }
-  .sm-campeon svg { width: 52px; height: 52px; }
-  .sm-campeon b { font-size: 17px; }
+  .sm-llave { display: none; }
+  .lv { display: grid; gap: 10px; position: relative; padding: 2px 0 4px; }
 }
+.lv-lineas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.lv-lineas path { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+.lv-rot { margin: 10px 0 2px; position: relative; z-index: 1; }
+.lv-rot b { font: 800 13px/1 var(--f-titulo); background: rgba(251,250,253,.9); border-radius: 6px; padding: 3px 8px 3px 0; }
+.lv-fila { display: flex; justify-content: center; gap: 8px; }
+.lv-fila > * { flex: 0 1 86px; }
+.lv-fila.d > * { flex-basis: 140px; }
+.lv-fila.f > * { flex-basis: 160px; }
+.lv-cruce { position: relative; z-index: 1; display: grid; gap: 3px; padding: 4px; border-radius: 14px; background: rgba(255,255,255,.96); box-shadow: 0 0 0 1px var(--linea); }
+.lv-cruce.tuyo { box-shadow: 0 0 0 2.5px var(--lima), 0 0 0 3.5px rgba(12,11,18,.55); }
+.lv-eq { display: flex; align-items: center; gap: 5px; min-height: 32px; padding: 3px 6px; border-radius: 10px; font-weight: 800 !important; font-size: 12.5px !important; text-align: left; opacity: .5; transition: background-color .18s, color .18s, opacity .18s; touch-action: manipulation; }
+.lv-eq.gana { opacity: 1; background: var(--c) !important; color: var(--k) !important; }
+.lv-eq.gana svg { background: #fff; border-radius: 50%; padding: 2px; box-sizing: content-box; }
+.lv-eq i { font: 800 11px/1 var(--f-titulo); font-style: normal; color: inherit; opacity: .7; width: 10px; text-align: center; flex: none; }
+.lv-eq span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lv-eq:active { transform: scale(.97); }
+.lv-bye { position: relative; z-index: 1; display: grid; justify-items: center; align-content: center; gap: 3px; padding: 6px 4px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--linea); font-weight: 800; font-size: 12.5px; }
+.lv-bye em { font-style: normal; font-size: 10.5px; background: var(--lima); color: var(--lima-tinta); padding: 3px 7px; border-radius: 99px; }
+.lv-sb { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; align-items: stretch; padding: 10px; margin-top: 10px; border-radius: 22px; background: var(--tinta); }
+.lv-sb > p { grid-column: 1 / -1; margin: 0 0 -2px; text-align: center; font: 700 11.5px/1.2 var(--f-texto); color: #B9B3C2; }
+.lv-sb .lv-cruce { align-content: center; }
+.lv-sb .lv-eq { font-size: 13.5px !important; min-height: 38px; }
+.lv-campeon { padding: 10px 6px; }
+.lv-campeon b { font-size: 15px; }
 .sm-col { display: grid; gap: 10px; scroll-snap-align: center; }
 .sm-col h3 { font: 700 12px/1.2 var(--f-texto); letter-spacing: 0; color: var(--tinta-3); text-align: center; }
 .sm-cruce { display: grid; gap: 4px; padding: 6px; border-radius: 16px; background: rgba(255,255,255,.9); box-shadow: 0 0 0 1px var(--linea); }

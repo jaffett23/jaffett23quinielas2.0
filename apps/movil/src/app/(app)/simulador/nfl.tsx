@@ -19,7 +19,8 @@ import {
 import { abrirHistoria, compartirSimulador, enlaceSimulador, type Imagen } from "@/simulador/compartir";
 import { useQuinielaSimulador, useSimulador, useTuEquipo } from "@/simulador/datos";
 import { Medidor } from "@/simulador/Medidor";
-import { FilaMitades, LlaveCompleta, TablaSimulador, type Equipos } from "@/simulador/Piezas";
+import { LlaveVertical } from "@/simulador/LlaveVertical";
+import { FilaMitades, TablaSimulador, type Equipos } from "@/simulador/Piezas";
 import { color, fuente, radio } from "@/tema";
 import { idioma, t } from "@/textos";
 import { Boton } from "@/ui/Boton";
@@ -97,7 +98,7 @@ function Tablero({ datos, enlace }: { datos: NonNullable<ReturnType<typeof useSi
           </View>
 
           <Vidrio style={e.llave}>
-            <LlaveCompleta llave={r.llave} siembra={r.siembra} equipos={equipos} elegidos={escenario.llave}
+            <LlaveVertical llave={r.llave} siembra={r.siembra} equipos={equipos} elegidos={escenario.llave}
               alTocar={(clave, lado) => setEscenario((x) => tocarCruce(x, clave, lado))} />
           </Vidrio>
 

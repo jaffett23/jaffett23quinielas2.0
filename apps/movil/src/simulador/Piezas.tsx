@@ -6,7 +6,7 @@
  */
 import * as Haptics from "expo-haptics";
 import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
-import { marcaTexto, porcentajeTexto, type Cruce, type LadoCruce, type LlaveNfl, type Decision, type EquipoSimulador, type Marca, type Motivo, type PendienteSimulador, type SiembraNfl, type SimulacionEquipo } from "@jaffett23/reglas";
+import { marcaTexto, porcentajeTexto, type Decision, type EquipoSimulador, type Marca, type Motivo, type PendienteSimulador, type SiembraNfl, type SimulacionEquipo } from "@jaffett23/reglas";
 import { textoDiaCorto, textoHora } from "@/liga/fechas";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
@@ -126,81 +126,6 @@ export function LlaveConferencia({ sembrados, equipos, registros, mio }: { sembr
   );
 }
 
-type LlaveProps = {
-  llave: LlaveNfl; siembra: SiembraNfl; equipos: Equipos; elegidos: Record<string, LadoCruce>;
-  alTocar: (clave: string, lado: LadoCruce) => void;
-};
-
-/**
- * La llave completa para elegir (18 dic 2026): las dos conferencias lado a lado y el
- * Super Bowl abajo, igual que la web en un teléfono. Tocar un equipo lo hace avanzar;
- * tocarlo otra vez regresa al favorito.
- */
-export function LlaveCompleta({ llave, siembra, equipos, elegidos, alTocar }: LlaveProps) {
-  const cruces: Record<string, Cruce> = Object.fromEntries(llave.cruces.map((c) => [c.clave, c]));
-  const lugar = (conf: "AFC" | "NFC", id: string) => siembra[conf].sembrados.indexOf(id) + 1;
-  const caja = (c: Cruce | undefined, conf: "AFC" | "NFC" | null) => {
-    if (!c) return null;
-    const lado = (id: string, l: LadoCruce) => {
-      const eq = equipos[id];
-      const gana = c.ganador === id;
-      const pin = pintura(eq);
-      return (
-        <Pressable
-          onPress={() => { vibrar(); alTocar(c.clave, l); }}
-          accessibilityRole="button" accessibilityState={{ selected: gana }} accessibilityLabel={t.simulador.gana(eq?.nombre ?? id)}
-          style={({ pressed }) => [e.ll, gana && { backgroundColor: pin.fondo }, pressed && { transform: [{ scale: 0.97 }] }]}
-        >
-          {conf ? <Text style={[e.llN, gana && { color: pin.tinta, opacity: 0.7 }]}>{lugar(conf, id)}</Text> : null}
-          <View style={gana ? e.llCasco : undefined}><Casco e={eq} tamano={20} /></View>
-          <Text style={[e.llNombre, gana && { color: pin.tinta }]} numberOfLines={1}>{eq?.corto ?? id}</Text>
-        </Pressable>
-      );
-    };
-    return <View key={c.clave} style={[e.llCruce, elegidos[c.clave] && e.llTuyo]}>{lado(c.local, "local")}{lado(c.visita, "visita")}</View>;
-  };
-  const conferencia = (conf: "AFC" | "NFC") => {
-    const uno = siembra[conf].sembrados[0];
-    return (
-      <View style={e.llConf}>
-        <Text style={e.llConfNombre}>{conf}</Text>
-        <Text style={e.llRonda}>{t.simulador.rondas.comodines}</Text>
-        {uno ? (
-          <View style={e.llBye}>
-            <Text style={e.llN}>1</Text><Casco e={equipos[uno]} tamano={20} />
-            <Text style={[e.llNombre, { flexShrink: 1 }]} numberOfLines={1}>{equipos[uno]?.corto}</Text>
-          </View>
-        ) : null}
-        {[1, 2, 3].map((i) => caja(cruces[`${conf}-c${i}`], conf))}
-        <Text style={e.llRonda}>{t.simulador.rondas.divisional}</Text>
-        {[1, 2].map((i) => caja(cruces[`${conf}-d${i}`], conf))}
-        <Text style={e.llRonda}>{t.simulador.rondas.conferencia}</Text>
-        {caja(cruces[`${conf}-f`], conf)}
-      </View>
-    );
-  };
-  const campeon = equipos[llave.campeon];
-  const pc = pintura(campeon);
-  return (
-    <View style={{ gap: 12 }}>
-      <View style={e.llDos}>{conferencia("AFC")}{conferencia("NFC")}</View>
-      <View style={e.llSb}>
-        <View style={{ flex: 1, gap: 6 }}>
-          <Text style={e.llRonda}>{t.simulador.rondas.super_bowl}</Text>
-          {caja(cruces.sb, null)}
-        </View>
-        {campeon ? (
-          <View style={[e.llCampeon, { backgroundColor: pc.fondo }]}>
-            <View style={e.llCasco}><Casco e={campeon} tamano={40} /></View>
-            <Text style={[e.llCampeonNombre, { color: pc.tinta }]} numberOfLines={2}>{campeon.nombre}</Text>
-            <Text style={[e.llCampeonSub, { color: pc.tinta }]}>{t.simulador.campeon}</Text>
-          </View>
-        ) : null}
-      </View>
-    </View>
-  );
-}
-
 type TablaProps = {
   conf: "AFC" | "NFC"; vista: "division" | "conferencia"; siembra: SiembraNfl; equipos: Equipos;
   probabilidades: Record<string, SimulacionEquipo>; mio: string | null; alElegirEquipo: (id: string) => void;
@@ -269,21 +194,6 @@ export function Raya({ texto = t.simulador.fuera }: { texto?: string }) {
 }
 
 const e = StyleSheet.create({
-  llDos: { flexDirection: "row", gap: 8 },
-  llConf: { flex: 1, minWidth: 0, gap: 6 },
-  llConfNombre: { fontFamily: fuente.titulo, fontSize: 16, color: color.tinta, textAlign: "center" },
-  llRonda: { fontFamily: fuente.textoFuerte, fontSize: 11, color: color.tinta3, textAlign: "center", marginTop: 4 },
-  llCruce: { gap: 3, padding: 4, borderRadius: 14, backgroundColor: "rgba(255,255,255,0.92)", borderWidth: 1, borderColor: color.linea },
-  llTuyo: { borderWidth: 2.5, borderColor: color.lima },
-  ll: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 36, paddingHorizontal: 6, borderRadius: 10 },
-  llN: { width: 11, textAlign: "center", fontFamily: fuente.titulo, fontSize: 12, color: color.tinta3 },
-  llNombre: { flexShrink: 1, fontFamily: fuente.textoNegro, fontSize: 13, color: color.tinta },
-  llCasco: { backgroundColor: "#fff", borderRadius: 99, padding: 2 },
-  llBye: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 36, paddingHorizontal: 10, borderRadius: 14, backgroundColor: color.velo },
-  llSb: { flexDirection: "row", alignItems: "flex-end", gap: 8 },
-  llCampeon: { flex: 1, alignItems: "center", gap: 4, paddingVertical: 12, paddingHorizontal: 8, borderRadius: 18 },
-  llCampeonNombre: { fontFamily: fuente.titulo, fontSize: 16, textAlign: "center", letterSpacing: -0.3 },
-  llCampeonSub: { fontFamily: fuente.textoFuerte, fontSize: 11, opacity: 0.8 },
   fila: { flexDirection: "row", gap: 6, marginBottom: 6 },
   mitad: { flex: 1, minHeight: 58, flexDirection: "row", alignItems: "center", gap: 8, padding: 10, borderRadius: 16, borderWidth: 1.5, borderColor: color.linea, backgroundColor: "#fff" },
   mitadDer: { flexDirection: "row-reverse" },
