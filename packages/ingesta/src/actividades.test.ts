@@ -118,13 +118,13 @@ test("Fantasy arranca con la jornada en juego y abre su pantalla", () => {
 test("Fantasy: entre partidos se despide con el día; al cerrar la jornada, con el final", () => {
   const actual = { partido_id: 900, tipo: "fantasy" as const, token: "act", huella: "x", reloj_desde: null, iniciada_en: "", envios: 3 };
   const pausa = planear(cand({ partidos: [], actual, fantasy: fantasia({ en_juego: false, jugando: 0 }) }), AHORA)[0]!;
-  assert.deepEqual([pausa.evento, pausa.terminar, pausa.anotar.terminar], ["update", "final", "turno"]);
+  assert.deepEqual([pausa.evento, pausa.terminar, pausa.anotar.terminar], ["end", "final", "turno"]);
   // Ya no queda nadie por jugar, pero la jornada aún no se cierra: espera los retos, sin despedirse.
   const espera = planear(cand({ partidos: [], actual, fantasy: fantasia({ en_juego: false, jugando: 0, por_jugar: 0 }) }), AHORA);
   assert.deepEqual(espera.map((e) => [e.evento, e.terminar]), [["update", null]]);
   const fin = planear(cand({ partidos: [], actual, fantasy: fantasia({ en_juego: false, jugando: 0, por_jugar: 0, cerrada: true,
     retos: { seis_titulares: 1, mas_de_25: 2, muro_o_goleada: 0, juego_limpio: 1, total: 4 }, sube: 12 }) }), AHORA)[0]!;
-  assert.deepEqual([fin.evento, fin.terminar, fin.anotar.terminar], ["update", "final", "final"]);
+  assert.deepEqual([fin.evento, fin.terminar, fin.anotar.terminar], ["end", "final", "final"]);
   assert.deepEqual(fin.props.tipo === "fantasy" && [fin.props.retos, fin.props.sube], [["seis_titulares", "mas_de_25", "juego_limpio"], 12]);
 });
 test("Fantasy no le cede el turno a un partido de su liga, sí al de otra", () => {
