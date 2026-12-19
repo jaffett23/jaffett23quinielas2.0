@@ -18,6 +18,11 @@ export function enlaceSimulador(codigo: string, imagen: Imagen = "llave", equipo
   return `${SITIO}/simulador/nfl?${q.toString()}`;
 }
 
+/** El enlace del simulador de la Champions: la web abre el mismo escenario sin cuenta. */
+export function enlaceChampions(codigo: string): string {
+  return codigo ? `${SITIO}/simulador/champions?${new URLSearchParams({ e: codigo }).toString()}` : `${SITIO}/simulador/champions`;
+}
+
 export async function compartirSimulador(url: string, mensaje: string): Promise<"compartido" | "copiado" | "nada"> {
   if (Platform.OS === "web") {
     const nav = globalThis.navigator as Navigator | undefined;

@@ -460,6 +460,17 @@ export const es = {
     rondas: { comodines: "Comodines", divisional: "Divisional", conferencia: "Campeonato", super_bowl: "Super Bowl" },
     campeon: "campeón", sinDatos: "El simulador vuelve con la próxima temporada.",
   },
+  simuladorUcl: {
+    entrada: "Simulador de la Champions", subtitulo: (t: string) => `Champions ${t} · tu escenario`,
+    jornada: (n: number) => `J${n}`, empate: "E", empateLargo: (a: string, b: string) => `Empatan ${a} y ${b}`,
+    fuente: { proveedor: "Proveedor", fuerza: "Fuerza 23" }, quiniela: (l: number, v: number) => `Tu quiniela ${l}-${v}`,
+    tabla: "Fase de liga", pts: "Pts", dif: "Dif", porConfirmar: "por confirmar", octavos: "Octavos", playoffRaya: "Playoff", fuera: "Fuera",
+    playoff: "Playoff", sorteo: "Sorteo", fijo: "Sorteo de la UEFA", bloque: (a: string, b: string, oct: string) => `${a} vs ${b} → ${oct}`,
+    rondas: { octavos: "Octavos", cuartos: "Cuartos", semis: "Semifinal", final: "Final" },
+    campeon: "Campeón", mensaje: "Mi Champions",
+    nota: (vueltas: string) => `Probabilidades: ${vueltas} vueltas simuladas con el proveedor y Fuerza 23. No cambian con lo que elijas.`,
+    sinDatos: "El simulador de la Champions vuelve con la próxima edición.",
+  },
   nav: { vivo: "En vivo", grupos: "Grupos", home: "Inicio", pronos: "Pronos", yo: "Yo" },
   web: { llevala: "Llévala contigo", llevalaNota: "Avisos antes del cierre, solo en la app.", appStore: "App Store", googlePlay: "Google Play" },
   aviso: {

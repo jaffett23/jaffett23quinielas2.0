@@ -460,6 +460,17 @@ export const en: Textos = {
     rondas: { comodines: "Wild Card", divisional: "Divisional", conferencia: "Championship", super_bowl: "Super Bowl" },
     campeon: "champion", sinDatos: "The simulator returns next season.",
   },
+  simuladorUcl: {
+    entrada: "Champions simulator", subtitulo: (t: string) => `Champions ${t} · your scenario`,
+    jornada: (n: number) => `MD${n}`, empate: "D", empateLargo: (a: string, b: string) => `${a} and ${b} draw`,
+    fuente: { proveedor: "Data provider", fuerza: "Fuerza 23" }, quiniela: (l: number, v: number) => `Your pick ${l}-${v}`,
+    tabla: "League phase", pts: "Pts", dif: "GD", porConfirmar: "to be confirmed", octavos: "Round of 16", playoffRaya: "Playoff", fuera: "Out",
+    playoff: "Playoff", sorteo: "Draw", fijo: "UEFA draw", bloque: (a: string, b: string, oct: string) => `${a} vs ${b} → ${oct}`,
+    rondas: { octavos: "Round of 16", cuartos: "Quarterfinals", semis: "Semifinal", final: "Final" },
+    campeon: "Champion", mensaje: "My Champions League",
+    nota: (vueltas: string) => `Probabilities: ${vueltas} simulated runs with the data provider and Fuerza 23. They don't change with your picks.`,
+    sinDatos: "The Champions simulator returns with the next edition.",
+  },
   nav: { vivo: "Live", grupos: "Groups", home: "Home", pronos: "Pronos", yo: "Me" },
   web: { llevala: "Take it with you", llevalaNota: "Alerts before the deadline, only in the app.", appStore: "App Store", googlePlay: "Google Play" },
   aviso: {

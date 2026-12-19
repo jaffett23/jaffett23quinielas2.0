@@ -19,7 +19,7 @@ const luz = (hex: string | null | undefined) => {
   return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
 };
 /** El color con que se pinta al ganador: el primario, salvo que sea casi blanco. */
-export function pintura(e: EquipoSimulador | undefined): { fondo: string; tinta: string } {
+export function pintura(e: Pick<EquipoSimulador, "c1" | "c2"> | undefined): { fondo: string; tinta: string } {
   const fondo = (luz(e?.c1) > 0.92 ? e?.c2 : e?.c1) ?? color.tinta3;
   return { fondo, tinta: luz(fondo) > 0.6 ? color.tinta : "#FFFFFF" };
 }
