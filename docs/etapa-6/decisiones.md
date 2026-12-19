@@ -1731,6 +1731,30 @@ corrida se saltó por la huella.
   tocando Browns: la re-siembra lo manda contra Bills y la línea naranja lo sigue. Sin probar en el
   teléfono.
 
+### Simulador de la Champions · paso 5, construido (18–19 dic 2026)
+
+- **18 dic 2026: Braulio da por válido el paso 4 y pide empezar el paso 5** («Da por válido el paso
+  cuatro, y empieza por el paso cinco»), la Champions primero.
+- **Reglas** (`packages/reglas/src/simulador-futbol.ts`, 7 pruebas con la Champions 2025-26 cortada
+  tras 108 partidos): cada partido que falta se decide tú → tu quiniela → favorito del proveedor
+  (o Fuerza 23); los goles de la quiniela solo si cuadran con el resultado, si no 1-0 / 1-1 / 0-1
+  marcados como supuestos. Tabla con `tablaFutbol`, llave con `llaveChampions`. ⇄ invierte el
+  sorteo del bloque del playoff; si la UEFA ya publicó cruces, manda su sorteo y el ⇄ se apaga.
+  La serie la gana quien elijas o, si no, el de más Fuerza 23. Enlace `?e=<partidos>.<sorteo>.<llave>`.
+- **Web** `/simulador/champions` (main 839b9ba): partidos por jornada (fila A con la E al centro), la
+  tabla de 36 con las rayas del 8.º y del 24.º, el playoff A «Parejas con ⇄» y la llave en árbol
+  vertical (76 C) también en la computadora. La portada `/simulador` enseña a los seis favoritos.
+- **App** (main 7a2ea2f): `simulador/champions` con las mismas piezas en RN (`PiezasFutbol.tsx`),
+  llena con tu quiniela (un enlace ajeno manda sobre ella) y entrada en la pestaña Liga de la
+  Champions con tu favorito (o el del torneo) y su probabilidad de ser campeón. Textos en es/en.
+- **Historia de Instagram y vista previa** (main 21afe4a): misma variante D oscuro que la NFL, llave
+  tradicional (mitad de arriba a la izquierda, de abajo a la derecha, final y campeón al centro);
+  tarjeta de 1200 × 630 con el campeón para el enlace. Botón en la web y en la app
+  (Compartir → Historia para Instagram · La llave).
+- **Probado** a 390 px: web con datos reales (sin desborde, 14 líneas de la llave, `?e=E.1` tras
+  tocar E y ⇄) y app en el arnés (pantalla, tabla, playoff y llave). OTA preview 01a28c36.
+  **Sin probar en el teléfono**; production solo con el OK de Braulio.
+
 ## 11. Páginas web de Último en pie y Fantasy por liga
 
 Pedido por Braulio el 14 de diciembre de 2026: páginas en jaffett23.com para Último en pie y para
