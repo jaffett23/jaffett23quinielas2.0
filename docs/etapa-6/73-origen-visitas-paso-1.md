@@ -38,8 +38,7 @@ mensajes. El vocabulario fijo para el trimestre:
 | `ig` | bio y publicaciones de Instagram |
 | `igh` | sticker de enlace en historias de Instagram |
 | `igh-personal` | sticker de enlace en historias de la cuenta personal de Braulio (pedido el 18 dic 2026, 20:18 CDMX) |
-| `igp` | historias y publicaciones de la cuenta **personal** de Braulio en Instagram (pedido 19 dic 2026) |
-| `fbp` | publicaciones de la cuenta personal de Braulio en Facebook (fuera de los grupos) |
+| `fb-personal` | publicaciones de la cuenta personal de Braulio en Facebook, fuera de los grupos (misma forma que `igh-personal`) |
 | `fb` | página de Facebook (publicaciones y Reels) |
 | `fbg` | grupos de aficionados de Facebook (los comentarios de Braulio) |
 | `tt` | TikTok (bio) |
