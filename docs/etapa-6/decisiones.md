@@ -447,6 +447,17 @@ Cómo quedó hecho (14 dic):
   activa hasta el límite de 8 horas de iOS. Era también lo de «se tardan mucho en quitarse» del 14
   dic. Ahora el final va como `end`, con su marcador y la misma hora de retiro (15 min). Android
   ya trataba `end` + «final» como final que se queda, sin cambio en la app. Solo servidor.
+- **Tarjetas apiladas, 19 dic 2026** (captura de Braulio: cuatro de Fantasy a la vez, dos J16
+  idénticas). En la base: desde ayer ninguna tarjeta de Fantasy de su iPhone tenía token. La app
+  solo entregaba el token si había **una sola** tarjeta desconocida de ese tipo; con dos (por
+  ejemplo, una huérfana de ayer más la nueva), ninguna lo entregaba. Sin token, el servidor no
+  podía mandar ni el final ni el «termina», y cada vez que Fantasy volvía (entre partidos, o al
+  pasar de LaLiga a la Serie A o la Premier) se apilaba otra. Arreglo en la app (OTA): de cada
+  tipo se queda **una** tarjeta y las demás se quitan; la que queda entrega su token a la que el
+  servidor tiene abierta de ese tipo (sirve cualquiera: cada envío reemplaza todo lo que enseña),
+  y si el servidor no tiene ninguna de ese tipo, se quita también. Se vuelve a entregar en cada
+  vuelta a la app. Lo único que puede quedar de otra tarjeta es el enlace al tocarla (otra liga
+  de Fantasy), hasta el siguiente arranque.
 - **Tarjeta chica de Fantasy** (pedida en la misma captura): centrada, «Fantasy · J16», el total
   grande con «pts» y cuántos juegan.
 - **Probado:** 255 + 79 + 14 pruebas; las tres tarjetas se evaluaron con el `ExpoWidgets.bundle`

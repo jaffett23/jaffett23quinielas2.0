@@ -54,16 +54,6 @@ const versionIos = (): number => {
 /** Arranque desde el servidor: iOS 17.2 o más. */
 const arrancaElServidor = () => versionIos() >= 17.2;
 
-/**
- * Las tarjetas que ya vimos (id de ActivityKit). La app no puede leer de qué partido es una tarjeta
- * que arrancó el servidor; `actividad_token_actual` anota el token en la más nueva de ese tipo. Si
- * se lo diera también una tarjeta vieja que sigue viva (el final aún no llega), el servidor
- * mandaría lo del partido nuevo a la tarjeta vieja: se vio el 8 de diciembre de 2026, dos
- * Roma–Sporting, una congelada en «100:…». Solo la tarjeta que aparece por primera vez entrega.
- */
-const LLAVE_VISTAS = "fuera:vistas";
-const leerVistas = async (): Promise<string[]> => JSON.parse((await AsyncStorage.getItem(LLAVE_VISTAS)) ?? "[]") as string[];
-
 const dormir = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
 
 /**
@@ -74,54 +64,62 @@ const dormir = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
  */
 const REINTENTOS_MS = [15_000, 45_000];
 
-async function entregarToken(inst: string, tipo: Tipo, a: { getId(): string; end(p: "immediate"): Promise<void> }, token: string, nueva: boolean) {
-  const locales = await leerLocales();
-  const local = locales[a.getId()];
-  if (local) { await tokenDeActividad(inst, local.partido_id, local.tipo, token); return; }
-  if (!nueva) return;
-  if (await tokenDeLaActual(inst, tipo, token)) return;
-  for (const ms of REINTENTOS_MS) {
-    await dormir(ms);
+type Tarjeta = { getId(): string; end(p: "immediate"): Promise<void> };
+/** Una entrega a la vez por tarjeta y token: el escucha y cada vuelta a la app no se enciman. */
+const entregando = new Set<string>();
+
+async function entregarToken(inst: string, tipo: Tipo, a: Tarjeta, token: string) {
+  const llave = `${a.getId()}:${token}`;
+  if (entregando.has(llave)) return;
+  entregando.add(llave);
+  try {
+    const local = (await leerLocales())[a.getId()];
+    if (local) { await tokenDeActividad(inst, local.partido_id, local.tipo, token); return; }
     if (await tokenDeLaActual(inst, tipo, token)) return;
-  }
-  await a.end("immediate").catch(anotar("terminar huérfana"));
+    for (const ms of REINTENTOS_MS) {
+      await dormir(ms);
+      if (await tokenDeLaActual(inst, tipo, token)) return;
+    }
+    await a.end("immediate").catch(anotar("terminar huérfana"));
+  } finally { entregando.delete(llave); }
 }
 
 const TIPOS: Tipo[] = ["quiniela", "uep", "fantasy"];
 
-/** A cada tarjeta se le escucha una sola vez por arranque de la app. */
+/** A cada tarjeta se le pone escucha una sola vez por arranque de la app. */
 const enganchadas = new Set<string>();
 
+/**
+ * Una sola tarjeta de cada tipo. El servidor lleva una abierta por teléfono, pero la app no puede
+ * leer de qué partido o jornada es una tarjeta que arrancó él. Antes, con dos desconocidas del
+ * mismo tipo, ninguna entregaba su token; sin token no llegaba ni el final ni el «termina», y cada
+ * arranque nuevo se apilaba (19 dic 2026: cuatro de Fantasy a la vez, dos J16 idénticas). Ahora,
+ * de cada tipo se queda una y las demás se quitan; la que queda entrega su token a la que el
+ * servidor tiene abierta de ese tipo. Cualquiera sirve: cada envío reemplaza todo lo que enseña.
+ * Si el servidor no tiene ninguna abierta de ese tipo, también se quita (entregarToken).
+ */
 async function engancharTarjetas(inst: string, suscripciones: { remove(): void }[]) {
   if (!fabricas) return;
+  const locales = await leerLocales();
   const vivas = new Set<string>();
-  const vistas = new Set(await leerVistas());
-  // El servidor lleva una sola tarjeta por teléfono: si apareció una nueva, las que ya habíamos
-  // visto quedaron atrás. Si su final no llegó (sin token, 14 dic 2026: se quedaban horas), se
-  // quitan aquí. Con la app de 16.4–17.1 las locales ya se cierran solas al abrir otra.
-  const quitadas = new Set<string>();
-  const todas = TIPOS.flatMap((tipo) => fabricas![tipo].getInstances());
-  if (todas.some((a) => !vistas.has(a.getId()))) {
-    for (const a of todas) if (vistas.has(a.getId())) { quitadas.add(a.getId()); await a.end("immediate").catch(anotar("terminar vieja")); }
-  }
   for (const tipo of TIPOS) {
-    const instancias = fabricas[tipo].getInstances().filter((a) => !quitadas.has(a.getId()));
-    // Con más de una desconocida a la vez no se sabe cuál es la del servidor: ninguna entrega.
-    const nuevas = instancias.filter((a) => !vistas.has(a.getId()));
-    for (const a of instancias) {
-      const id = a.getId();
-      vivas.add(id);
-      const nueva = nuevas.length === 1 && nuevas[0] === a;
-      if (enganchadas.has(id)) continue;
-      enganchadas.add(id);
-      suscripciones.push(a.addPushTokenListener((e) => { void entregarToken(inst, tipo, a, e.pushToken, nueva).catch(() => {}); }));
+    const todas = fabricas[tipo].getInstances();
+    const remotas = todas.filter((a) => !locales[a.getId()]);
+    const queda = remotas[remotas.length - 1];
+    for (const a of remotas) if (a !== queda) await a.end("immediate").catch(anotar("terminar repetida"));
+    for (const a of todas) {
+      if (!locales[a.getId()] && a !== queda) continue;
+      vivas.add(a.getId());
+      if (!enganchadas.has(a.getId())) {
+        enganchadas.add(a.getId());
+        suscripciones.push(a.addPushTokenListener((e) => { void entregarToken(inst, tipo, a, e.pushToken).catch(() => {}); }));
+      }
+      // En cada vuelta a la app: la fila abierta pudo cambiar (Fantasy vuelve entre partidos).
       const token = await a.getPushToken().catch(() => null);
-      if (token) void entregarToken(inst, tipo, a, token, nueva).catch(() => {});
+      if (token) void entregarToken(inst, tipo, a, token).catch(() => {});
     }
   }
-  await AsyncStorage.setItem(LLAVE_VISTAS, JSON.stringify([...vivas]));
   // Lo local de tarjetas que ya no existen se olvida.
-  const locales = await leerLocales();
   const quedan = Object.fromEntries(Object.entries(locales).filter(([id]) => vivas.has(id)));
   if (Object.keys(quedan).length !== Object.keys(locales).length) await guardarLocales(quedan);
 }
