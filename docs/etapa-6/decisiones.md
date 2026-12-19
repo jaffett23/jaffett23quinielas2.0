@@ -2048,3 +2048,8 @@ decisión abierta y uno de los cambios del plan de marketing (§14).
   tarjeta de WhatsApp contra la base real; la app web a 390 px con sesión (hoja llena) y sin
   sesión (guarda, manda a entrar, y al volver la hoja sale sola). **Sin probar en teléfono:** el
   esquema desde Safari y desde el navegador de WhatsApp, y la hoja de avisos al abrir.
+- **Producción (19 dic 2026, pedido de Braulio a las 19:00 CDMX del 18):** OTA `production` 2.1.0
+  `0a3f6d35` y 2.0.0 `3e5916f5` (`VERSION_APP=2.0.0` en la línea de la orden). Cada una se armó
+  **solo con el enlace y los avisos** encima de lo que ya tenía producción (2.1.0 sobre 55b7fe6,
+  2.0.0 sobre b0e4405, en un árbol aparte), para no soltar lo del simulador que sigue esperando
+  su visto bueno en `preview`. La siguiente OTA de producción desde `main` lo llevará todo.
