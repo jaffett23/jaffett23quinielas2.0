@@ -15,6 +15,7 @@ import type { SimuladorWeb as Datos } from "../../../lib/simulador-datos";
 import { SIMULADOR as T } from "../../../lib/simulador-textos";
 import { Casco, pintura } from "./Casco";
 import { CompartirHistoria } from "./CompartirHistoria";
+import { LlaveVertical } from "./LlaveVertical";
 
 type Equipos = Record<string, EquipoSimulador>;
 const tinte = (e: EquipoSimulador | undefined) => { const p = pintura(e); return { "--c": p.fondo, "--k": p.tinta } as CSSProperties; };
@@ -86,7 +87,7 @@ export function SimuladorWeb({ datos, inicial }: { datos: Datos; inicial: string
     const claves = ronda === "c" ? [1, 2, 3].map((i) => `${conf}-c${i}`) : ronda === "d" ? [`${conf}-d1`, `${conf}-d2`] : [`${conf}-f`];
     const uno = r.siembra[conf].sembrados[0];
     return (
-      <div className={`sm-col sm-${ronda} sm-${conf.toLowerCase()}-${ronda}`}>
+      <div className={`sm-col sm-${ronda}`}>
         <h3>{conf} · {ronda === "c" ? T.rondas.comodines : ronda === "d" ? T.rondas.divisional : T.rondas.conferencia}</h3>
         {ronda === "c" && uno ? <div className="sm-bye"><i>1</i><Casco e={equipos[uno]} tamano={22} /><span>{equipos[uno]?.corto}</span><em>{T.descansa}</em></div> : null}
         {claves.map((k) => caja(cruces[k], conf, k))}
@@ -135,6 +136,8 @@ export function SimuladorWeb({ datos, inicial }: { datos: Datos; inicial: string
         </div>
         {columna("NFC", "f")}{columna("NFC", "d")}{columna("NFC", "c")}
       </div>
+
+      <LlaveVertical llave={r.llave} siembra={r.siembra} equipos={equipos} elegidos={esc.llave} alTocar={(clave, lado) => cambiar((x) => tocarCruce(x, clave, lado))} />
 
       {semanas.length ? (
         <section className="sm-semana">

@@ -101,6 +101,27 @@ export function resolverSimulador(equipos: EquipoNfl[], datos: Pick<DatosSimulad
   return { siembra, llave, decisiones, ladoDe };
 }
 
+/**
+ * De dónde llega cada equipo a su cruce (la llave vertical, artefacto 76, 18 dic 2026): la clave
+ * del cruce que ganó en la ronda anterior, o `<conf>-bye` para el 1 que descansó. Los Comodines no
+ * tienen origen. Con eso se dibujan las líneas, aun cuando la re-siembra cruza los caminos.
+ */
+export function origenesLlave(llave: Pick<LlaveNfl, "cruces">): Record<string, Record<string, string>> {
+  const previa: Record<string, Cruce["ronda"]> = { divisional: "comodines", conferencia: "divisional", super_bowl: "conferencia" };
+  const salida: Record<string, Record<string, string>> = {};
+  for (const c of llave.cruces) {
+    const antes = previa[c.ronda];
+    if (!antes) continue;
+    const o: Record<string, string> = {};
+    for (const id of [c.local, c.visita]) {
+      const de = llave.cruces.find((x) => x.ronda === antes && x.ganador === id);
+      o[id] = de ? de.clave : `${c.clave.slice(0, 3)}-bye`;
+    }
+    salida[c.clave] = o;
+  }
+  return salida;
+}
+
 /** El favorito de Fuerza 23 en un cruce de postemporada (el Super Bowl, sin local). */
 export function favoritoCruce(c: Pick<Cruce, "ronda" | "local" | "visita">, elo: (id: string) => number): string {
   const p = c.ronda === "super_bowl" ? probabilidadLocal(elo(c.local), elo(c.visita), { ...FUERZA_NFL, local: 0 }) : probabilidadLocal(elo(c.local), elo(c.visita));

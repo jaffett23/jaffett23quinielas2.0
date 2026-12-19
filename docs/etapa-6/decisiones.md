@@ -1711,6 +1711,19 @@ corrida se saltó por la huella.
   enlace). El selector AFC/NFC bajó a la tabla. No pasó por artefacto: es la misma llave de la web
   (variante B, ya elegida) acomodada al ancho del teléfono. Probado a 390 px en el navegador (web y
   app con datos reales del simulador); sin probar en el teléfono.
+- **18 dic 2026, 17:47 CDMX · «Ya cabe pero no se entiende».** Artefacto 76
+  (`docs/etapa-6/76-llave-telefono.html`, https://claude.ai/artifact/7EpnHwJzgREGjP9QxFFRbT): A Paso
+  a paso (una ronda a la vez con la fila de Partidos) / B Árbol por conferencia (AFC o NFC, líneas
+  del color del equipo, Super Bowl abajo) / C Árbol vertical (recomendada: AFC cae al Super Bowl al
+  centro y la NFC sube; la historia de Instagram girada). D1–D4: igual en app y web en el teléfono,
+  la computadora se queda con 7 columnas, tocar no cambia, viaja por OTA.
+- **ELEGIDA 18 dic 2026, 17:58 CDMX: C · Árbol vertical** («La C está bien»). **Construida:**
+  `origenesLlave` en reglas/simulador-nfl.ts (de qué cruce llega cada equipo, con su prueba);
+  web `LlaveVertical.tsx` (debajo de 760 px sustituye a las 7 columnas; líneas medidas en el
+  navegador) y app `src/simulador/LlaveVertical.tsx` (líneas con onLayout en fila → cruce →
+  equipo), que sustituye a la llave de dos columnas de la tarde. Probadas a 390 px con datos reales,
+  tocando Browns: la re-siembra lo manda contra Bills y la línea naranja lo sigue. Sin probar en el
+  teléfono.
 
 ## 11. Páginas web de Último en pie y Fantasy por liga
 
