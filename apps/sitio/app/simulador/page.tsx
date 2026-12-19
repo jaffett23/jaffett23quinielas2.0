@@ -8,10 +8,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { semanaActual } from "@jaffett23/reglas";
-import { leerSimulador } from "../../lib/simulador-datos";
+import { leerSimulador, leerSimuladorFutbol } from "../../lib/simulador-datos";
 import { SIMULADORES as T } from "../../lib/simulador-textos";
 import { Cabecera, FUENTES, Pie } from "../_sitio/Piezas";
 import { Casco } from "./nfl/Casco";
+import { Prenda } from "../_sitio/Prenda";
 import "../portada.css";
 import "./simulador.css";
 
@@ -26,7 +27,12 @@ export const metadata: Metadata = {
 const PELEA = 6;
 
 export default async function Simuladores() {
-  const datos = await leerSimulador();
+  const [datos, ucl] = await Promise.all([leerSimulador(), leerSimuladorFutbol("champions")]);
+  // La Champions: los seis con más probabilidad de ser campeón.
+  const favoritos = ucl
+    ? ucl.equipos.map((e) => ({ e, p: ucl.simulacion.equipos[e.id]?.campeon ?? 0 })).sort((a, b) => b.p - a.p).slice(0, PELEA)
+    : [];
+  const jornadaUcl = ucl?.simulacion.pendientes[0]?.jornada ?? null;
   const sim = datos?.simulacion;
   const pendientes = sim?.pendientes.length ?? 0;
   const semana = sim ? semanaActual(sim.pendientes) : null;
@@ -52,6 +58,33 @@ export default async function Simuladores() {
 
           <ul className="sx-rejilla">
             {T.ligas.map((l) => {
+              if (l.clave === "champions" && ucl && ucl.simulacion.pendientes.length > 0) {
+                return (
+                  <li key={l.clave} className="sx-liga viva">
+                    <Link href={l.ruta!} className="sx-enlace">
+                      <div className="sx-cab">
+                        <h2>{l.nombre}</h2>
+                        <span className="pt-sello">{jornadaUcl ? T.jornada(jornadaUcl) : ucl.temporada}</span>
+                      </div>
+                      <p>{l.que} · {T.porJugar(ucl.simulacion.pendientes.length)}</p>
+                      <div className="sx-pelea">
+                        <small>{T.favoritos}</small>
+                        <ol>
+                          {favoritos.map(({ e, p }) => (
+                            <li key={e.id} style={{ "--p": `${Math.round(p * 100)}%` } as CSSProperties}>
+                              <Prenda e={e} tamano={26} />
+                              <span>{e.corto}</span>
+                              <i aria-hidden="true" className="sin-raya" />
+                              <b>{Math.round(p * 100)} %</b>
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                      <span className="sx-abrir">{T.abrir}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+                    </Link>
+                  </li>
+                );
+              }
               const viva = l.ruta && l.clave === "nfl" && datos && pendientes > 0;
               if (!viva) {
                 return (

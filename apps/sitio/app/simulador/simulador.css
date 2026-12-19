@@ -8,6 +8,7 @@
 @media (min-width: 760px) { .sx-rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sx-liga.viva { grid-column: 1 / -1; } }
 .sx-liga { border-radius: 24px; min-width: 0; }
 .sx-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sx-cab .pt-sello, .sx-cab .sx-pronto { flex: none; white-space: nowrap; }
 .sx-liga h2 { font-size: 22px; }
 .sx-liga p { color: var(--tinta-2); font-size: 15px; margin-top: 6px; }
 
@@ -34,3 +35,4 @@
 .sx-abrir { justify-self: start; display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 14px; background: var(--magenta); color: #fff; font-weight: 700; }
 .sx-abrir svg { width: 18px; height: 18px; transition: transform .2s var(--sale); }
 @media (hover: hover) { .sx-enlace:hover .sx-abrir svg { transform: translateX(3px); } }
+.sx-pelea li i.sin-raya::after { display: none; }

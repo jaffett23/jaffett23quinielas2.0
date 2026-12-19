@@ -35,6 +35,35 @@ export const SIMULADOR = {
   imagen: { titulo: "Mi postemporada NFL", campeon: "campeón", enMiEscenario: "En mi escenario", entra: (n: number) => `entra ${n}.º`, fuera: "se queda fuera", hoy: (p: string) => `hoy ${p} según Fuerza 23`, url: "jaffett23.com/simulador" },
 };
 
+/** El simulador de la Champions (paso 5, 18 dic 2026; artefacto 68: fila A, llave A «Parejas con ⇄»; la llave en árbol vertical del 76). */
+export const SIMULADOR_UCL = {
+  meta: {
+    titulo: "Simulador de la Champions League · Jaffett23",
+    descripcion: "Elige los resultados que faltan de la fase de liga, mueve el sorteo del playoff y arma tu camino a la final, con los desempates oficiales. Sin cuenta y sin costo.",
+    tituloEscenario: "Mi Champions · Jaffett23",
+  },
+  sello: (temporada: string) => `Champions ${temporada}`,
+  titulo: { antes: "Tu camino a la ", rosa: "final" },
+  sub: "Toca quién gana cada partido o la E del empate. En el playoff, ⇄ cambia el sorteo; en la llave, toca un equipo para hacerlo avanzar.",
+  jornada: (n: number) => `Jornada ${n}`,
+  tuyos: (n: number) => (n === 1 ? "1 tuyo" : `${n} tuyos`),
+  empate: "E",
+  empateLargo: "Empate",
+  fuente: { proveedor: "Proveedor", fuerza: "Fuerza 23" },
+  tu: "Tú", quiniela: "Tu quiniela", supuesto: "supuesto",
+  gana: (n: string) => `Gana ${n}`,
+  empatan: (a: string, b: string) => `Empatan ${a} y ${b}`,
+  tabla: { titulo: "Fase de liga", lugar: "#", equipo: "Equipo", pts: "Pts", dif: "Dif", directo: "Octavos directo", playoff: "Playoff", fuera: "Fuera", porConfirmar: "por confirmar" },
+  playoff: { titulo: "Playoff", sorteo: "Sorteo", fijo: "Sorteo de la UEFA", bloque: (a: string, b: string, oct: string) => `${a} vs ${b} → ${oct}`, vs: "vs" },
+  rondas: { octavos: "Octavos", cuartos: "Cuartos", semis: "Semifinal", final: "Final" },
+  campeon: "Campeón",
+  limpiar: "Limpiar", compartir: "Compartir", laLlave: "Copiar enlace", copiado: "Copiado",
+  vacio: "El simulador de la Champions vuelve con la próxima edición.",
+  clasifica: (vueltas: string) => `Probabilidades: ${vueltas} vueltas simuladas con el proveedor y Fuerza 23, el índice propio de Jaffett23. No cambian con lo que elijas.`,
+  app: { titulo: "Con tu quiniela, en la app", texto: "En la app, el simulador se llena solo con tus marcadores de la quiniela." },
+  nota: "Jaffett23 no está afiliado a la UEFA ni a sus clubes. Los equipos se identifican por los colores de su jersey.",
+};
+
 /** El índice /simulador: una tarjeta por liga. Las que no están listas salen apagadas, sin enlace. */
 export const SIMULADORES = {
   meta: {
@@ -49,10 +78,12 @@ export const SIMULADORES = {
   porJugar: (n: number) => (n === 1 ? "1 partido por jugar" : `${n} partidos por jugar`),
   semana: (n: number) => `Semana ${n}`,
   enLaPelea: "En la pelea · probabilidad de clasificar",
+  favoritos: "Favoritos · probabilidad de ser campeón",
+  jornada: (n: number) => `Jornada ${n}`,
   ligas: [
     { clave: "nfl", nombre: "NFL", que: "Postemporada y Super Bowl", ruta: "/simulador/nfl" },
     { clave: "liga-mx", nombre: "Liga MX", que: "Liguilla" },
-    { clave: "champions", nombre: "Champions League", que: "Fase de liga y eliminatorias" },
+    { clave: "champions", nombre: "Champions League", que: "Fase de liga y eliminatorias", ruta: "/simulador/champions" },
   ] as { clave: string; nombre: string; que: string; ruta?: string }[],
   nota: "Jaffett23 no está afiliado a ninguna liga ni a sus equipos. Los equipos se identifican por sus colores.",
 };
