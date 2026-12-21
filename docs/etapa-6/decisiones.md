@@ -463,6 +463,16 @@ Cómo quedó hecho (14 dic):
 - **Probado:** 255 + 79 + 14 pruebas; las tres tarjetas se evaluaron con el `ExpoWidgets.bundle`
   de la 2.1.0 (todas las partes salen, con reloj, degradado y contorno). **Sin probar:** cómo
   se ve en el teléfono (el banderín con el triángulo del sistema y el degradado son lecturas mías).
+- **Tarjeta «Final 0–0» vacía, 21 dic 2026** (captura de Braulio: una de quiniela sin equipos
+  ni liga, «Final 0–0», encima de Chelsea–Aston Villa). A las 20:00 UTC empezaron a la vez
+  Athletic–Betis (LaLiga J17) y Chelsea–Villa (Premier J16), y Braulio juega Fantasy en las dos.
+  `fantasy_actividad` elegía la jornada en curso calculada más reciente, pero las dos se calculan
+  en la misma pasada: el empate lo rompía Postgres. A los 3 minutos trajo la de LaLiga, la ingesta
+  dio por desaparecida la de la Premier que estaba en pantalla y la retiró con props vacías **de
+  quiniela** y 15 minutos de retiro; como el diseño viaja con las props, la tarjeta de Fantasy se
+  volvió una de quiniela vacía. Arreglo: (1) la ingesta retira **al momento** lo que desaparece de
+  los datos (prueba nueva); (2) 083: a igualdad, gana la jornada que ya está en pantalla, luego la
+  calculada más reciente y luego el id. Sin cambio en la app.
 
 ## 5. Fantasy
 
