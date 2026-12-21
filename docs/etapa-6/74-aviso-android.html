@@ -205,12 +205,12 @@ h2{font:800 clamp(24px,3vw,32px)/1.08 var(--titulo);letter-spacing:-.02em;margin
 
 <section class="secc">
 <h2>La hoja de pasos, la misma en las tres</h2>
-<p>Tres pasos, porque Google no deja saltarse ninguno. Cada uno abre su página en el navegador y, al volver, la hoja marca el paso como hecho (lo recuerda el navegador, no la base). Con los tres hechos, la franja o la pastilla desaparecen.</p>
+<p>Tres pasos. La prueba «alpha» usa listas de correo y Play no deja entrar solo a nadie que no esté en una (decidido el 21 de diciembre de 2026: se pide el Gmail y Braulio lo agrega a mano). El paso 1 deja tu Gmail; cuando Braulio te agrega, el paso 2 se enciende solo. Con los tres hechos, la franja o la pastilla desaparecen.</p>
 <div class="flujo">
-  <div class="paso"><span class="etq">Paso 1</span><b>Únete al grupo</b><span>Abre el Grupo de Google de la prueba y toca «Unirse». Google solo deja entrar a la prueba a quien está en la lista.</span></div>
-  <div class="paso"><span class="etq">Paso 2</span><b>Acepta la prueba</b><span>Abre la página de la prueba en Google Play y toca «Convertirse en verificador».</span></div>
+  <div class="paso"><span class="etq">Paso 1</span><b>Deja tu Gmail</b><span>El correo de la cuenta de Google con la que usas Play. Si tu cuenta de Jaffett23 ya es de Gmail, viene escrito: solo se confirma.</span></div>
+  <div class="paso"><span class="etq">Paso 2</span><b>Acepta la prueba</b><span>Se enciende cuando Braulio te agrega (la hoja dice «En lista» mientras tanto). Abre la página de la prueba en Play y toca «Convertirse en verificador».</span></div>
   <div class="paso"><span class="etq">Paso 3</span><b>Instala y entra</b><span>Abre la ficha de Play, instala y entra con tu misma cuenta: tus quinielas ya están ahí.</span></div>
-  <div class="paso tuyo"><span class="etq">Antes, Braulio</span><b>La lista de la prueba</b><span>Si la prueba cerrada «alpha» solo tiene una lista de correos, nadie puede entrar solo: hay que agregarle un Grupo de Google (D2).</span></div>
+  <div class="paso tuyo"><span class="etq">Braulio, cada día</span><b>Agregar los correos</b><span>En el panel, una lista de correos por agregar con un botón «Copiar todos»; se pegan en la lista «Braulio» de Play y se marcan como agregados.</span></div>
 </div>
 </section>
 
@@ -230,12 +230,12 @@ h2{font:800 clamp(24px,3vw,32px)/1.08 var(--titulo);letter-spacing:-.02em;margin
 <thead><tr><th>#</th><th>Pregunta</th><th>Recomiendo</th></tr></thead>
 <tbody>
 <tr><td>D1</td><td>Cuál de las tres</td><td><b>A · Franja en Inicio</b>, con la hoja de pasos. Es la que más gente lleva a la prueba sin ponerse entre nadie y su quiniela. Se pueden mezclar: la franja de A y, al cerrarla, la pastilla de C como camino de vuelta.</td></tr>
-<tr><td>D2</td><td>Cómo entra alguien a la prueba solo</td><td><b>Un Grupo de Google</b> («Jaffett23 · prueba de Android») como lista de verificadores de la pista «alpha», además de la lista que ya tenga. Lo creas en groups.google.com con tu cuenta y lo agregas en Play Console → Prueba cerrada → Verificadores. No hace falta compilar. Los correos de quien se une los ve Google y quien administra el grupo, nunca la app.</td></tr>
+<tr><td>D2</td><td>Cómo entra alguien a la prueba</td><td><b>Elegido el 21 dic 2026: pedir el Gmail y agregarlo a mano.</b> La lista «Braulio» (36) no se toca antes de la solicitud del 28. La app guarda la petición con una función de la base (<code>pedir_prueba_android</code>: tu cuenta, el correo y cuándo; una por cuenta, correo con forma de dirección, tope de 3 cambios), el panel enseña las pendientes con «Copiar todos» y «Marcar agregados», y al marcarlas la hoja de esa persona enciende el paso 2. Las filas se borran cuando la app salga a producción en Play.</td></tr>
 <tr><td>D3</td><td>A quién se le enseña</td><td>Solo en la <b>app web abierta desde un teléfono Android</b> (el mismo criterio de <code>app-destino.ts</code>: «Android» y «Mobile»). Nunca en la app instalada, ni en un iPhone, ni en la computadora.</td></tr>
-<tr><td>D4</td><td>Cuándo vuelve a salir</td><td>Cerrada: vuelve a los <b>7 días</b>. Con los tres pasos hechos: no vuelve. Lo recuerda el navegador (almacenamiento local), así que no guarda nada en la base ni toca el aviso de privacidad.</td></tr>
+<tr><td>D4</td><td>Cuándo vuelve a salir</td><td>Cerrada: vuelve a los <b>7 días</b> (lo recuerda el navegador). Con el Gmail dejado, la franja dice «En lista» hasta que Braulio te agregue; con los tres pasos hechos, no vuelve.</td></tr>
 <tr><td>D5</td><td>Qué dice</td><td>«Jaffett23 en tu Android» y «Entra a la prueba de Google Play», con el botón «Unirme». Sin «Ayúdanos» ni explicaciones: la hoja ya dice qué hacer. En inglés: «Jaffett23 on your Android» / «Join the Google Play test» / «Join».</td></tr>
-<tr><td>D6</td><td>Cómo se mide</td><td>Los verificadores los cuenta <b>Play Console</b> (instalados, activos y comentarios), que es justo lo que mira Google. La app no suma nada; el corte del lunes lee esa captura.</td></tr>
-<tr><td>D7</td><td>Cómo viaja</td><td>Por el <b>build del sitio</b> (la app web se exporta con él): llega en minutos y sin OTA, porque la app instalada nunca lo enseña. Un componente en <code>apps/movil/src/home/</code>, sus textos en <code>es.ts</code> y <code>en.ts</code>, la regla de «a quién y cuándo» en <code>packages/reglas</code> con su prueba, y la fila <code>config.aviso_android</code> (migración 080 o la siguiente libre, junto con el origen de las visitas).</td></tr>
+<tr><td>D6</td><td>Cómo se mide</td><td>Las peticiones las cuenta la base (cuántas, cuántas agregadas); instalados, activos y comentarios, <b>Play Console</b>. El corte del lunes lee las dos.</td></tr>
+<tr><td>D7</td><td>Cómo viaja</td><td>Por el <b>build del sitio</b> (la app web se exporta con él): llega en minutos y sin OTA, porque la app instalada nunca lo enseña. Un componente en <code>apps/movil/src/home/</code>, sus textos en <code>es.ts</code> y <code>en.ts</code>, la regla de «a quién y cuándo» en <code>packages/reglas</code> con su prueba, la fila <code>config.aviso_android</code> y la tabla de peticiones (migración 080 o la siguiente libre, junto con el origen de las visitas). <b>El correo es un dato nuevo:</b> entra en el aviso de privacidad (documento 75) antes de encenderlo.</td></tr>
 </tbody></table>
 </section>
 </main>
@@ -247,7 +247,7 @@ const HOJA = `
   <h5>Jaffett23 en tu Android</h5>
   <p class="sub" data-sub hidden>Juega desde la app, con avisos y tarjetas en vivo.</p>
   <ol class="pasos">
-    <li><div>Únete al grupo<small>Grupo de Google de la prueba</small></div><button class="mini" data-paso>Abrir</button></li>
+    <li><div>Deja tu Gmail<small>tu.correo@gmail.com</small></div><button class="mini" data-paso>Pedir</button></li>
     <li><div>Acepta la prueba<small>En Google Play</small></div><button class="mini" data-paso>Abrir</button></li>
     <li><div>Instala y entra<small>Con tu misma cuenta</small></div><button class="mini" data-paso>Instalar</button></li>
   </ol>
@@ -258,7 +258,7 @@ document.querySelectorAll('.tel').forEach(tel=>{
   if (hoja.hasAttribute('data-con-ilus')) { hoja.querySelector('[data-ilus]').hidden=false; hoja.querySelector('[data-sub]').hidden=false; }
   tel.querySelectorAll('[data-abre]').forEach(b=>b.addEventListener('click',()=>tel.classList.add('abierta')));
   tel.querySelectorAll('[data-cierra]').forEach(b=>b.addEventListener('click',()=>tel.classList.remove('abierta')));
-  tel.querySelectorAll('[data-paso]').forEach(b=>b.addEventListener('click',()=>{const li=b.closest('li');li.classList.add('hecho');b.textContent='Hecho';}));
+  tel.querySelectorAll('[data-paso]').forEach(b=>b.addEventListener('click',()=>{const li=b.closest('li');li.classList.add('hecho');b.textContent=b.textContent==='Pedir'?'En lista':'Hecho';}));
   const x = tel.querySelector('.franja .x');
   if (x) x.addEventListener('click',()=>{const f=tel.querySelector('.franja');f.style.display=f.style.display==='none'?'':'none';});
 });

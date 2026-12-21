@@ -12,6 +12,7 @@ listas de difusión) esperan a que el aviso de privacidad lo diga. **Este paso n
 | **Canal** «Pronos · Jaffett23» | Ninguno: quien lo sigue no nos enseña su número ni su nombre (así funcionan los Canales de WhatsApp) | **No.** Arranca en la semana 1 |
 | **Cuenta de WhatsApp Business** (contestar a quien escribe) | Número, nombre del perfil de WhatsApp y los mensajes | **Sí** |
 | **Listas de difusión** (avisos a quien pidió recibirlos) | Lo mismo, más que pediste recibirlos | **Sí**, y es una finalidad nueva |
+| **Gmail para la prueba de Android** (cambio 2, elegido 21 dic 2026) | El correo de Google que alguien deja para entrar a la prueba cerrada, ligado a su cuenta hasta que la app salga a producción | **Sí**: dato nuevo, solo de quien lo pide |
 | **Cookie `jf_origen`** (cambio 1, origen de las visitas) | Solo el código de la red (`tt`, `ig`…) y el día, en tu navegador | Una línea en «Cookies» (hoy dice que solo hay una) |
 
 ## Las decisiones
@@ -63,6 +64,18 @@ WhatsApp**, que recibe el aviso en el mensaje de bienvenida antes de que se trat
 |---|---|
 | Meta (WhatsApp) | Solo si nos escribes por WhatsApp: entregar los mensajes entre tú y Jaffett23. Recibe tu número, tu nombre de perfil de WhatsApp y los mensajes |
 
+### Sección 2 · una fila nueva en la tabla de datos
+
+| Dato | De dónde sale |
+|---|---|
+| Correo de Google para la prueba de Android | Solo si pides entrar a la prueba desde la app web en Android. Sirve para agregarte a la lista de verificadores de Google Play y se borra cuando la app salga en la tienda |
+
+### Sección 5 · una fila nueva en la tabla de plazos
+
+| Dato | Plazo |
+|---|---|
+| Correo para la prueba de Android | Hasta que la app salga a producción en Google Play, o hasta que borres tu cuenta |
+
 ### Sección 7 · Cookies (se reescribe)
 
 > La app no usa cookies. El sitio jaffett23.com usa dos, propias y necesarias: la de tu sesión, para
@@ -113,5 +126,5 @@ WhatsApp**, que recibe el aviso en el mensaje de bienvenida antes de que se trat
 
 ## Lo que necesito de Braulio
 
-1. Validar D1 a D6, en especial **menor o material** (D6).
+1. Validar D1 a D6, en especial **menor o material** (D6). El Gmail de la prueba de Android (elegido el 21 dic) cuenta igual: lo da solo quien lo pide, en ese momento, y caduca solo.
 2. Confirmar el tope de **tres mensajes a la semana** por difusión (es una promesa del aviso).

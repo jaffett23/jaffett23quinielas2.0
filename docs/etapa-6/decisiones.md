@@ -2112,3 +2112,15 @@ decisión abierta y uno de los cambios del plan de marketing (§14).
   **solo con el enlace y los avisos** encima de lo que ya tenía producción (2.1.0 sobre 55b7fe6,
   2.0.0 sobre b0e4405, en un árbol aparte), para no soltar lo del simulador que sigue esperando
   su visto bueno en `preview`. La siguiente OTA de producción desde `main` lo llevará todo.
+
+### Aviso de Android: cómo se entra a la prueba (21 de diciembre de 2026, 10:57 CDMX)
+
+- La pista «alpha» usa **listas de correo** (lista «Braulio», 36; «Amigus» 12 y «Prueba Braulio» 1 sin
+  marcar) y Play no deja mezclarlas con un Grupo de Google. Braulio eligió **pedir el Gmail y
+  agregarlo a mano** (tarjeta de decisión). La lista no se toca antes de la solicitud del 28.
+- Artefacto 74 ajustado: paso 1 «Deja tu Gmail», paso 2 se enciende cuando Braulio marca la
+  petición como agregada en el panel; D2, D4, D6 y D7 reescritas. El correo es dato nuevo: entra en
+  el texto del documento 75 (secciones 2 y 5).
+- Corte del lunes 21 (`/mnt/project-files/marketing/cortes/semana-00-lunes.md`): IG 7 seguidores,
+  FB 1, TikTok 1, todo en cero; App Store ~8 impresiones/día, ~1 primera descarga por semana,
+  referencia de web 0; Play 16 instalados, 0 adquisiciones; Search Console 1 clic en 3 meses.
