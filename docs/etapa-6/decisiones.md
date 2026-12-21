@@ -2188,6 +2188,12 @@ decisión abierta y uno de los cambios del plan de marketing (§14).
   (la pantalla bloqueada en vivo), C «Tres juegos, una app». Los tres sin escenas de Gemini y sin
   voz. Por decidir: D1 cuál va el miércoles 23, D2 sin voz, D3 el cambio de nombre solo en historia y
   bio, D4 nombres inventados en el chat de A.
+- **ELEGIDO 21 dic, 13:35 CDMX: C «Tres juegos»**, en el orden Fantasy, Último en pie y quiniela, y
+  abriendo con Pronos en la cancha que enseña el celular mientras la cámara se mete a la pantalla
+  (clave de croma en CapCut, o corte con zoom). Mandó sus tres grabaciones. Recomendado para la voz:
+  Pronos habla solo en sus dos escenas de Gemini, que se generan con voz y boca juntas; en medio van
+  música y textos. Nunca dice «quiniela» ni «apuestas», para que el audio sirva en TikTok. Guion final
+  en el artefacto 78 (#final); clips, maqueta y referencias en /mnt/project-files/marketing/video-c/.
 
 ## 16. Fantasy de la NFL (pedido 21 dic 2026)
 
