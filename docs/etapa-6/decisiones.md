@@ -2284,3 +2284,5 @@ contador (§18), desde main 41365da: OTA production 2.1.0 `01a29a41` y 2.0.0 `01
   peticiones nuevas salvo lesiones opcionales), la medición contra la historia (J6–J16: un Pronos
   sencillo con 2 cambios saca 10–18 por jornada, el azar 12–15, la gente 27–49 en pocas plantillas)
   y D1–D10. Espera validación; sin código hasta entonces.
+- 21 dic 2026, 17:37 CDMX, Braulio: **D1 LaLiga, Premier y Serie A** (Liga MX y Champions no entran
+  por ahora), **D2–D7 tal cual**. D8 quedó en blanco; D9 y D10 sin respuesta: se le preguntaron.
