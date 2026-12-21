@@ -260,3 +260,101 @@ oficiales: una sección de la NFL dentro de Fantasy, cambio menor (v5). La pági
 fuerza. Los Comodines (16 de enero) son el límite.
 
 **Lo que te toca a ti fuera del código:** renovar API-Sports americano antes del 28 de diciembre.
+
+---
+
+## 8. Lo que decidió Braulio (21 de diciembre de 2026, 17:56 de CDMX)
+
+Con siete capturas de su liga de ESPN como referencia (`79-fantasy-nfl/`, solo como referencia de
+reglas: nada de su diseño se copia).
+
+**Dos formatos** (D5):
+
+1. **Presupuesto**, el de futbol: una plantilla por persona y edición, con cambios por jornada,
+   tablas de país, amigos y grupos como consultas sobre esa fila.
+2. **Tradicional con draft**, solo en grupos: una plantilla **por grupo**, grupos de **4 o más**
+   (Pronos cuenta), los jugadores se reparten en un draft.
+
+| # | Decisión |
+|---|---|
+| D1 | Una edición, «NFL 2026», de la semana 17 al Super Bowl |
+| D2 | Los dos formatos de arriba |
+| D3 | 9 titulares, como se propuso. **Banca de 7 libres + 1 lugar de IR** (captura 1). *Por confirmar a qué formato aplica* (§9) |
+| D4 | **La tabla de puntos de la liga de ESPN de Braulio** (capturas 3–7), abajo. Con decimales |
+| D5–D10 | Formato 1: sí, como se recomendó (capitán, precios, presupuesto y retos, cambios, banca automática, tope por equipo). Formato 2: **no** (reglas tradicionales) |
+| D11 | Bajas a la vista: sí |
+| D12 | **Pronos sí juega**, en los dos formatos: «encuentra la forma» (§10) |
+| D13 | Tablas: de acuerdo |
+| D14 | Estreno: de acuerdo |
+
+### La tabla de puntos (D4, sustituye a la de §6)
+
+| Acción | Puntos |
+|---|---|
+| Yarda de pase | 0.04 (1 cada 25) |
+| TD de pase · intercepción lanzada · dos puntos de pase | 4 · −2 · 2 |
+| Yarda de carrera · yarda de recepción | 0.1 · 0.1 |
+| Recepción | 1 |
+| TD de carrera o de recepción · dos puntos de carrera o de recepción | 6 · 2 |
+| TD de regreso de patada o de despeje · TD recuperando un balón suelto | 6 · 6 |
+| Balón suelto perdido | −2 |
+| **K:** extra punto · gol de campo fallado | 1 · −1 |
+| **K:** gol de campo 0–39 · 40–49 · 50–59 · 60 o más | 3 · 4 · 5 · 6 |
+| **Defensa:** captura · intercepción · balón recuperado · safety | 1 · 2 · 2 · 2 |
+| **Defensa:** patada bloqueada (despeje, extra punto o gol de campo) | 2 |
+| **Defensa:** TD de intercepción, de balón suelto, de regreso o de patada bloqueada | 6 |
+| **Defensa:** regreso de dos puntos · safety de un punto | 2 · 1 |
+| **Defensa, puntos permitidos:** 0 · 1–6 · 7–13 · 14–17 · 18–27 · 28–34 · 35–45 · 46 o más | 5 · 4 · 3 · 1 · 0 · −1 · −3 · −5 |
+| **Defensa, yardas permitidas:** <100 · 100–199 · 200–299 · 300–349 · 350–399 · 400–449 · 450–499 · 500–549 · 550 o más | 5 · 3 · 2 · 0 · −1 · −3 · −5 · −6 · −7 |
+
+Lecturas mías: los tramos que no salen en las capturas (18–27 puntos y 300–349 yardas) valen 0, y el
+extra punto fallado no resta (no aparece). Los puntos se guardan con dos decimales y se enseñan con
+uno, como en la captura 1 (21.4): en la base, `puntos` pasa de entero a `numeric` para las tablas
+de Fantasy (el futbol sigue dando enteros). **Sin verificar en el proveedor:** el regreso de dos
+puntos y la safety de un punto (casi nunca pasan); si no vienen, valen 0. Las yardas permitidas son
+las `yards.total` del rival en `/games/statistics/teams`; las patadas bloqueadas, la suma de
+`blocked kicks` de los defensivos.
+
+## 9. Por confirmar: la banca en el formato 1
+
+La banca de 7 + IR es la del formato tradicional (en tu captura cada semana eliges a los titulares a
+mano). En el de presupuesto la banca entra sola y cuesta: con 17 jugadores, 150 no alcanza y la
+plantilla de futbol (14) quedaría más chica que la de la NFL. **Recomiendo: formato 1 con 9 + 3,
+formato 2 con 9 + 7 + IR.**
+
+## 10. Pronos en los dos formatos (D12)
+
+No hay proyecciones por jugador en el proveedor de la NFL (las de futbol tampoco existen aún). La
+forma:
+
+- **Proyección propia** por jugador y jornada, en `packages/reglas/src/proyeccion-nfl.ts`, pura y con
+  prueba contra la temporada: sus puntos por partido de las últimas semanas (más peso a las
+  recientes), ajustados por lo que el rival permite a esa posición, y en 0 si su baja es «fuera» o
+  IR. Para la defensa y el K, lo mismo con su equipo y el ataque rival. **Sin dinero y sin la línea
+  del mercado**, como siempre.
+- **Formato 1:** arma la plantilla que maximiza los puntos proyectados con 150 (una mochila con
+  topes por posición y por equipo), capitán al de mayor proyección, y usa sus 2 cambios cuando la
+  proyección mejora. No sube su presupuesto (como en futbol).
+- **Formato 2:** en el draft elige al de mayor «valor sobre el reemplazo» que le falte en su
+  plantilla; cada semana pone de titulares a los 9 de mayor proyección, y pide agentes libres
+  cuando uno disponible proyecta más que su peor jugador.
+- La voz de Pronos (Claude) solo escribe la razón, con los hechos que se le pasan.
+
+## 11. Formato 2 · tradicional con draft: lo que falta decidir
+
+| # | Decisión | Recomiendo |
+|---|---|---|
+| F1 | ¿Cuándo? | **Playoffs de esta edición**: inscripción hasta el domingo 10 de enero, draft del 11 al 15, y juega de Comodines al Super Bowl. Si no llega, la temporada 2027 (draft en agosto) |
+| F2 | Tamaño | De 4 a 8 (en playoffs solo hay 14 equipos: con más de 8, los titulares no alcanzan). En temporada regular, hasta 12 |
+| F3 | El draft | **Serpiente**, orden sorteado por la base, en vivo a la hora que fije quien administra, 90 s por turno; quien no está, elige el automático con la proyección |
+| F4 | Cómo se gana | En playoffs, **puntos acumulados** (el cara a cara pierde sentido cuando tus jugadores quedan eliminados). En temporada regular, cara a cara semanal |
+| F5 | Alineación | 9 titulares elegidos a mano; cada uno cierra a la hora de su partido (captura 2). Sin banca automática |
+| F6 | Agentes libres | Waivers de 1 día, orden inverso a la tabla que se reinicia cada semana, sin límite (captura 2); un jugador es de un solo equipo dentro del grupo |
+| F7 | IR | Solo para un jugador con baja «fuera» o IR del proveedor; si se recupera, vuelve a la banca o se suelta |
+| F8 | Intercambios entre miembros | **No** en la primera versión: no hay chat y un intercambio pide negociar |
+| F9 | Capitán, presupuesto, retos, Coin | No (D5–D10, formato 2) |
+| F10 | Pronos | Entra si el grupo lo deja (quien administra lo puede quitar, como hoy) y cuenta para el mínimo de 4 |
+
+**El aviso honesto:** el formato 2 es casi otro juego (sala de draft en vivo, alineación por grupo,
+waivers e IR). Con el formato 1 el 31 de diciembre, el Clausura el 8 de enero y la Champions el 19,
+el draft antes de Comodines es apretado. El formato 1 no lo espera.

@@ -2195,4 +2195,9 @@ Braulio lo puso entre los simuladores y el Fantasy de la Champions, y pidió sub
 cuanto esté listo. Paso 1 en `79-fantasy-nfl-paso-1.md` (21 de diciembre de 2026): una edición de la
 semana 17 al Super Bowl, playoffs con la mecánica de eliminatorias de la Champions (066), plantilla
 de 9 + 3 con defensa por equipo, tabla de puntos PPR en enteros, las mismas tablas de Fantasy
-generalizadas por deporte en la 081. **Espera que Braulio valide D1–D14.**
+generalizadas por deporte en la 081.
+
+**Validado el 21 de diciembre de 2026 (17:56 CDMX), con cambios** (`79-fantasy-nfl-paso-1.md` §8): dos formatos (1 presupuesto,
+el de futbol; 2 tradicional con draft en grupos de 4 o más, Pronos incluido), tabla de puntos de su
+liga de ESPN (con decimales), banca de 7 + IR, Pronos juega en los dos. Por confirmar: la banca del
+formato 1 (§9) y las reglas del formato 2, F1–F10 (§11).
