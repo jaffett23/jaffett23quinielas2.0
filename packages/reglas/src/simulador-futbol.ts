@@ -17,7 +17,7 @@
  * Decidido el 15 de diciembre de 2026 (doc 65) y elegido el 16 (artefacto 68).
  * Paso 5, 18 de diciembre de 2026.
  */
-import { llaveChampions, sorteosCompatibles, SORTEO_SIN_CAMBIOS, cuadroChampions, type RondaFutbol, type SorteoChampions } from "./eliminatorias-futbol.ts";
+import { liguillaMx, llaveChampions, sorteosCompatibles, SORTEO_SIN_CAMBIOS, cuadroChampions, type RondaFutbol, type SorteoChampions } from "./eliminatorias-futbol.ts";
 import type { SimEquipoFutbol, SimPartidoFutbol } from "./simulacion-futbol.ts";
 import { tablaFutbol, type Criterio, type FilaFutbol, type PartidoTabla } from "./tabla-futbol.ts";
 
@@ -158,28 +158,79 @@ export function resolverChampions(ids: string[], datos: Pick<DatosSimFutbol, "ju
   return { tabla, orden, decisiones, sorteo, sorteoFijo, series, campeon: llave.campeon };
 }
 
+// ─── La Liga MX: tabla de 18 y Liguilla con re-siembra ──────────────────────
+// Paso 5 de la Liga MX (21 de diciembre de 2026; artefacto 68: fila A y Liguilla A «Se reordena»).
+// Los ocho primeros van directo a cuartos (1–8, 2–7, 3–6, 4–5); en semis el mejor que queda contra
+// el peor. Sin sorteo. Cada serie la decides tú o, si no, el de más Fuerza 23; en cuartos y semis
+// el empate global pasa al mejor de la tabla, así que con Fuerza 23 igualada gana el de arriba.
+
+export const CLAVES_LIGUILLA: string[] = ["cuartos-0", "cuartos-1", "cuartos-2", "cuartos-3", "semis-0", "semis-1", "final"];
+
+export type ResueltoLigaMx = {
+  tabla: FilaFutbol[];
+  orden: string[];
+  decisiones: Record<number, DecisionFutbol>;
+  series: SerieResuelta[];
+  /** Las semifinales tras la re-siembra, en lugares de la tabla: [[mejor, peor], [2.º mejor, 3.º]]. */
+  reorden: [number, number][];
+  campeon: string;
+};
+
+export function resolverLigaMx(ids: string[], datos: Pick<DatosSimFutbol, "jugados" | "pendientes" | "fuerza">, esc: EscenarioFutbol, quiniela: QuinielaFutbol = {}): ResueltoLigaMx {
+  const decisiones: Record<number, DecisionFutbol> = {};
+  const partidos: PartidoTabla[] = datos.jugados.map(([local, visita, gl, gv]) => ({ local, visita, gl, gv }));
+  for (const p of datos.pendientes) {
+    const d = decidirFutbol(p, esc, quiniela);
+    decisiones[p.partido] = d;
+    partidos.push({ local: p.local, visita: p.visita, gl: d.gl, gv: d.gv });
+  }
+  const tabla = tablaFutbol(ids, partidos, "liga-mx");
+  const orden = tabla.map((f) => f.id);
+  const elo = (id: string) => datos.fuerza[id] ?? 1500;
+  const cuenta: Record<RondaFutbol, number> = { playoff: 0, octavos: 0, cuartos: 0, semis: 0, final: 0 };
+  const series: SerieResuelta[] = [];
+  const L = liguillaMx(orden, (x, r) => {
+    const clave = r === "final" ? "final" : `${r}-${cuenta[r]++}`;
+    const elegido = esc.llave[clave];
+    const ganador = elegido ? x[elegido] : elo(x.bajo) > elo(x.alto) ? x.bajo : x.alto;
+    series.push({ clave, ronda: r, alto: x.alto, bajo: x.bajo, ganador, elegida: !!elegido, de: {} });
+    return ganador;
+  });
+  for (const x of series) {
+    if (x.ronda === "cuartos") continue;
+    const antes: RondaFutbol = x.ronda === "semis" ? "cuartos" : "semis";
+    for (const id of [x.alto, x.bajo]) {
+      const de = series.find((y) => y.ronda === antes && y.ganador === id);
+      if (de) x.de[id] = de.clave;
+    }
+  }
+  const lugar = (id: string) => orden.indexOf(id) + 1;
+  const reorden = L.semis.map((x) => [lugar(x.alto), lugar(x.bajo)] as [number, number]);
+  return { tabla, orden, decisiones, series, reorden, campeon: L.campeon };
+}
+
 // ─── El enlace ───────────────────────────────────────────────────────────────
 // `<partidos>.<sorteo>.<llave>`: un carácter por pendiente en el orden guardado
 // (0 nada, L, E, V), un dígito hexadecimal con los cuatro ⇄ del playoff y un
 // carácter por serie en CLAVES_CHAMPIONS (0 nada, a alto, b bajo). Los ceros
 // del final se recortan. Lo que no se entiende se ignora.
 
-export function codificarFutbol(pendientes: Pick<PendienteSimFutbol, "partido">[], esc: EscenarioFutbol): string {
+export function codificarFutbol(pendientes: Pick<PendienteSimFutbol, "partido">[], esc: EscenarioFutbol, claves: string[] = CLAVES_CHAMPIONS): string {
   const recorta = (s: string) => s.replace(/0+$/, "");
   const p = recorta(pendientes.map((x) => esc.partidos[x.partido] ?? "0").join(""));
   const s = esc.sorteo.reduce((n, b, i) => n | (b ? 1 << i : 0), 0).toString(16);
-  const l = recorta(CLAVES_CHAMPIONS.map((k) => (esc.llave[k] === "alto" ? "a" : esc.llave[k] === "bajo" ? "b" : "0")).join(""));
+  const l = recorta(claves.map((k) => (esc.llave[k] === "alto" ? "a" : esc.llave[k] === "bajo" ? "b" : "0")).join(""));
   return `${p}.${s === "0" ? "" : s}.${l}`.replace(/\.+$/, "");
 }
 
-export function leerFutbol(texto: string | null | undefined, pendientes: Pick<PendienteSimFutbol, "partido">[]): EscenarioFutbol {
+export function leerFutbol(texto: string | null | undefined, pendientes: Pick<PendienteSimFutbol, "partido">[], claves: string[] = CLAVES_CHAMPIONS): EscenarioFutbol {
   const esc = escenarioFutbolVacio();
-  if (!texto || texto.length > 200) return esc;
+  if (!texto || texto.length > 400) return esc;
   const [p = "", s = "", l = ""] = texto.split(".");
   [...p].forEach((c, i) => { const x = pendientes[i]; if (x && (c === "L" || c === "E" || c === "V")) esc.partidos[x.partido] = c; });
   const n = /^[0-9a-f]$/.test(s) ? parseInt(s, 16) : 0;
   esc.sorteo = [0, 1, 2, 3].map((i) => !!((n >> i) & 1));
-  [...l].forEach((c, i) => { const k = CLAVES_CHAMPIONS[i]; if (k && (c === "a" || c === "b")) esc.llave[k] = c === "a" ? "alto" : "bajo"; });
+  [...l].forEach((c, i) => { const k = claves[i]; if (k && (c === "a" || c === "b")) esc.llave[k] = c === "a" ? "alto" : "bajo"; });
   return esc;
 }
 

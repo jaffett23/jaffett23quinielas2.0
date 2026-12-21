@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { FUERZA_CHAMPIONS, fuerzaFutbol, probabilidadesFutbol } from "./fuerza-futbol.ts";
+import { FUERZA_CHAMPIONS, FUERZA_LIGA_MX, fuerzaFutbol, probabilidadesFutbol } from "./fuerza-futbol.ts";
 import { tablaFutbol } from "./tabla-futbol.ts";
 import {
-  CLAVES_CHAMPIONS, codificarFutbol, decidirFutbol, escenarioFutbolVacio, favoritoFutbol, leerFutbol, resolverChampions,
+  CLAVES_CHAMPIONS, CLAVES_LIGUILLA, codificarFutbol, resolverLigaMx, decidirFutbol, escenarioFutbolVacio, favoritoFutbol, leerFutbol, resolverChampions,
   tocarFutbol, tocarSerie, tocarSorteo, type DatosSimFutbol, type PendienteSimFutbol,
 } from "./simulador-futbol.ts";
 
@@ -107,4 +107,54 @@ test("el enlace ida y vuelta", () => {
   assert.equal(codificarFutbol(pendientes, escenarioFutbolVacio()), "");
   assert.deepEqual(leerFutbol("", pendientes), escenarioFutbolVacio());
   assert.deepEqual(leerFutbol("xyz.zz.qq", pendientes), escenarioFutbolVacio());
+});
+
+// ─── Liga MX: el Clausura/Apertura real más reciente, cortado tras la jornada 9 (81 jugados) ──
+
+const M = F.ligamx[5] as { tabla: string[]; partidos: [string, string, number, number][] };
+const IDS_MX = M.tabla;
+const jugMx = M.partidos.slice(0, 81);
+const eloMx = fuerzaFutbol(jugMx.map(([local, visita, gl, gv]) => ({ local, visita, gl, gv })), FUERZA_LIGA_MX);
+const pendMx: PendienteSimFutbol[] = M.partidos.slice(81).map(([local, visita], i) => {
+  const q = probabilidadesFutbol(eloMx.get(local) ?? 1500, eloMx.get(visita) ?? 1500, FUERZA_LIGA_MX);
+  return { partido: 5000 + i, local, visita, inicia_en: "2027-03-10T02:00:00Z", jornada: 10 + Math.floor(i / 9), nombre: `Jornada ${10 + Math.floor(i / 9)}`,
+    fuente: "fuerza", prob: { local: q.local, empate: q.empate, visita: q.visita }, lambda: [q.lambdaLocal, q.lambdaVisita] };
+});
+const datosMx = { jugados: jugMx, pendientes: pendMx, fuerza: Object.fromEntries(eloMx) };
+
+test("Liga MX: con los resultados reales (y sus goles) sale la tabla final real", () => {
+  const quiniela: Record<number, [number, number]> = {};
+  M.partidos.slice(81).forEach(([, , gl, gv], i) => { quiniela[5000 + i] = [gl, gv]; });
+  const r = resolverLigaMx(IDS_MX, datosMx, escenarioFutbolVacio(), quiniela);
+  assert.deepEqual(r.orden, M.tabla);
+});
+
+test("Liga MX: Liguilla 1–8 · 2–7 · 3–6 · 4–5, re-siembra y orígenes", () => {
+  const r = resolverLigaMx(IDS_MX, datosMx, escenarioFutbolVacio());
+  assert.deepEqual(r.series.map((s) => s.clave), CLAVES_LIGUILLA);
+  const lugar = (id: string) => r.orden.indexOf(id) + 1;
+  assert.deepEqual(r.series.slice(0, 4).map((s) => [lugar(s.alto), lugar(s.bajo)]), [[1, 8], [2, 7], [3, 6], [4, 5]]);
+  // La re-siembra: el mejor que queda contra el peor.
+  const vivos = r.series.slice(0, 4).map((s) => lugar(s.ganador)).sort((a, b) => a - b);
+  assert.deepEqual(r.reorden, [[vivos[0], vivos[3]], [vivos[1], vivos[2]]]);
+  for (const s of r.series.slice(4)) for (const id of [s.alto, s.bajo]) assert.equal(r.series.find((x) => x.clave === s.de[id])?.ganador, id);
+  assert.equal(r.series.at(-1)!.ganador, r.campeon);
+});
+
+test("Liga MX: si el 8 elimina al 1, las semis se reordenan (el 2 contra el 8)", () => {
+  let esc = escenarioFutbolVacio();
+  esc = tocarSerie(esc, "cuartos-0", "bajo");
+  for (const k of ["cuartos-1", "cuartos-2", "cuartos-3"]) esc = tocarSerie(esc, k, "alto");
+  const r = resolverLigaMx(IDS_MX, datosMx, esc);
+  assert.deepEqual(r.reorden, [[2, 8], [3, 4]]);
+});
+
+test("Liga MX: el enlace guarda partidos y series, sin sorteo", () => {
+  let esc = tocarFutbol(escenarioFutbolVacio(), 5000, "E");
+  esc = tocarFutbol(esc, 5071, "V");
+  esc = tocarSerie(esc, "semis-1", "bajo");
+  const t = codificarFutbol(pendMx, esc, CLAVES_LIGUILLA);
+  assert.ok(t.startsWith("E"));
+  assert.match(t, /\.\.00000b$/);
+  assert.deepEqual(leerFutbol(t, pendMx, CLAVES_LIGUILLA), esc);
 });
