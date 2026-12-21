@@ -1770,6 +1770,26 @@ corrida se saltó por la huella.
   tocar E y ⇄) y app en el arnés (pantalla, tabla, playoff y llave). OTA preview 01a28c36.
   **Sin probar en el teléfono**; production solo con el OK de Braulio.
 
+### Simulador de la Liga MX · paso 5, construido (21 dic 2026)
+
+- **21 dic 2026, 10:30 CDMX: «Listo, empecemos con el simulador de liguilla».** Mismo diseño elegido
+  el 16 dic (artefacto 68: fila A, Liguilla A «Se reordena»), sin artefacto nuevo.
+- **Reglas** (`resolverLigaMx` en simulador-futbol.ts, 4 pruebas con el torneo real más reciente
+  cortado tras la J9): tabla de 18 con los desempates de la Liga MX; cuartos 1–8, 2–7, 3–6, 4–5;
+  semis con re-siembra (`reorden` dice cómo quedaron); cada serie la eliges tú o, si no, el de más
+  Fuerza 23. Sin sorteo. Enlace con claves por liga (`CLAVES_LIGUILLA`); el `?e=` acepta hasta 400
+  caracteres porque la Liga MX trae 153 pendientes.
+- **Web** `/simulador/liga-mx` (main f8f858e): 17 jornadas en chips, tabla general con la raya del
+  8.º, Liguilla A (cuartos, «Se reordena: 1.º contra 5.º · 2.º contra 3.º», semis, final con
+  «Prórroga y penales» y campeón), historia de Instagram D oscuro por rondas (la Liguilla no es una
+  llave fija) y vista previa del enlace. Tarjeta viva en `/simulador` y las tres rutas en el sitemap.
+- **App** (main 7f8c56b): `simulador/liga-mx` con las mismas piezas y tu quiniela; entrada en la
+  pestaña Liga de la Liga MX. OTA preview 01a2997a.
+- **Probado** a 390 px con datos reales (web: sin desborde; tocar al 8.º en cuartos y una E cambia
+  el enlace a `?e=E..b` y la frase a «2.º contra 8.º · 3.º contra 5.º»; app en el arnés). **Sin
+  probar en el teléfono.** Desempates de la Liga MX 2027 y que siga sin Play-In: sin verificar con
+  un comunicado de la liga.
+
 ## 11. Páginas web de Último en pie y Fantasy por liga
 
 Pedido por Braulio el 14 de diciembre de 2026: páginas en jaffett23.com para Último en pie y para
