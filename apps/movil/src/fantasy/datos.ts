@@ -27,6 +27,12 @@ export type MiFantasy = {
 };
 export type FilaTablaFantasy = { usuario_id: string; usuario: string; puntos: number; lugar: number; blobatar?: { semilla: number | null; equipados: { puestos?: string[] } | null } };
 export type TablaFantasy = { total: number; podio: FilaTablaFantasy[]; yo: { puntos: number; lugar: number } | null; cerca: FilaTablaFantasy[] };
+/** Una ficha de la Mini cancha (082): su posición, sus puntos y su estado. Nunca quién es. */
+export type FichaAjena = { pos: Posicion; puntos: number | null; estado: "jugo" | "juega" | "falta" | "sin"; capitan?: boolean };
+export type JornadaAjena = {
+  jornada: { id: number; numero: number; nombre: string; tipo: string }; puntos: number; cerrada: boolean;
+  once: FichaAjena[]; banca: FichaAjena[];
+};
 export type PartidoJornada = {
   id: number; inicia_en: string; estatus: string; minuto: string | null; local_id: number; visitante_id: number;
   goles_local: number | null; goles_visitante: number | null;
@@ -60,19 +66,46 @@ export function useTemporada(liga: string) {
 }
 
 /** Las ligas con Fantasy: temporada vigente con precios cargados (9 dic 2026: LaLiga de prueba). */
-export type LigaFantasy = { clave: string; liga: string; temporada: number; nombre: string };
+export type LigaFantasy = { clave: string; liga: string; liga_id: number; orden: number; temporada: number; nombre: string };
 export function useLigasFantasy(activo: boolean) {
   return useQuery({
     queryKey: ["fantasy", "ligas"], staleTime: 30 * 60_000, enabled: activo,
     queryFn: async (): Promise<LigaFantasy[]> => {
       const { data, error } = await supabase.from("temporadas")
-        .select("id, nombre, ligas!inner(clave, nombre, orden), fantasy_precios(temporada_id)")
+        .select("id, nombre, ligas!inner(id, clave, nombre, orden), fantasy_precios(temporada_id)")
         .eq("vigente", true).limit(1, { foreignTable: "fantasy_precios" });
       if (error) throw error;
-      type Fila = { id: number; nombre: string; ligas: { clave: string; nombre: string; orden: number }; fantasy_precios: unknown[] };
+      type Fila = { id: number; nombre: string; ligas: { id: number; clave: string; nombre: string; orden: number }; fantasy_precios: unknown[] };
       return ((data ?? []) as unknown as Fila[]).filter((f) => f.fantasy_precios.length > 0)
         .sort((a, b) => a.ligas.orden - b.ligas.orden)
-        .map((f) => ({ clave: f.ligas.clave, liga: f.ligas.nombre, temporada: f.id, nombre: f.nombre }));
+        .map((f) => ({ clave: f.ligas.clave, liga: f.ligas.nombre, liga_id: f.ligas.id, orden: f.ligas.orden, temporada: f.id, nombre: f.nombre }));
+    },
+  });
+}
+
+/**
+ * Qué liga de Fantasy está jugando y cuándo empieza su próximo partido (pedido el 21 dic 2026): el
+ * orden de Inicio y su contador, como en las quinielas. Una sola lectura para todas.
+ */
+export type CalendarioFantasy = Record<number, { vivo: boolean; proximo: string | null }>;
+export function useCalendarioFantasy(ligas: number[]) {
+  const clave = ligas.slice().sort((a, b) => a - b).join(",");
+  return useQuery({
+    queryKey: ["fantasy", "calendario", clave], enabled: ligas.length > 0, refetchInterval: 60_000,
+    queryFn: async (): Promise<CalendarioFantasy> => {
+      const { data, error } = await supabase.from("partidos").select("liga_id, inicia_en, estatus")
+        .in("liga_id", ligas).in("estatus", ["en_curso", "programado"])
+        .gte("inicia_en", new Date(Date.now() - 6 * 3_600_000).toISOString())
+        .order("inicia_en").limit(400);
+      if (error) throw error;
+      const r: CalendarioFantasy = Object.fromEntries(ligas.map((l) => [l, { vivo: false, proximo: null }]));
+      const ahora = Date.now();
+      for (const p of (data ?? []) as { liga_id: number; inicia_en: string; estatus: string }[]) {
+        const c = r[p.liga_id]; if (!c) continue;
+        if (p.estatus === "en_curso") c.vivo = true;
+        else if (!c.proximo && Date.parse(p.inicia_en) > ahora) c.proximo = p.inicia_en;
+      }
+      return r;
     },
   });
 }
@@ -98,6 +131,15 @@ export function useTablaFantasy(temporada: number | undefined, ambito: Ambito, j
   return useQuery({
     queryKey: ["fantasy", temporada, "tabla", ambito, jornada], enabled: !!temporada && activa, refetchInterval: 60_000,
     queryFn: () => llamar<TablaFantasy>("fantasy_tabla", { p_temporada: temporada, p_ambito: ambito, p_jornada: jornada }),
+  });
+}
+
+/** La jornada en curso de otra persona, para la Mini cancha de la tabla (artefacto 81 · A, 082). */
+export function useJornadaAjena(temporada: number | undefined, usuario: string | null) {
+  return useQuery({
+    queryKey: ["fantasy", temporada, "ajena", usuario], enabled: !!temporada && !!usuario,
+    refetchInterval: (q) => ((q.state.data as JornadaAjena | null | undefined)?.once.some((f) => f.estado === "juega") ? 30_000 : false),
+    queryFn: () => llamar<JornadaAjena | null>("fantasy_jornada_de", { p_usuario: usuario, p_temporada: temporada, p_jornada: null }),
   });
 }
 

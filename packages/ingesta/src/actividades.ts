@@ -109,7 +109,11 @@ export function planear(c: Candidato, ahora: number): Envio[] {
       if (v && !v.vivo) {
         envios.push({ candidato: c, evento: "end", props: v.props, prioridad: 10, terminar: "final", anotar: nota(v.props, v.motivo) });
       } else {
-        envios.push({ candidato: c, evento: "end", props: v?.props ?? propsVacias(actual), prioridad: 5, terminar: v ? "turno" : "final",
+        // Sin vista (lo que seguía ya no está en los datos) se retira al momento: unas props vacías
+        // con 15 minutos dejaban una tarjeta «Final 0–0» sin equipos, y en una de Fantasy cambiaban
+        // hasta el diseño, porque el nombre viaja con las props (21 dic 2026, dos jornadas de
+        // Fantasy en juego a la vez: la otra le ganó el turno a la que estaba en pantalla).
+        envios.push({ candidato: c, evento: "end", props: v?.props ?? propsVacias(actual), prioridad: 5, terminar: "turno",
           anotar: { instalacion: c.instalacion, partido_id: actual.partido_id, tipo: actual.tipo, terminar: v ? "turno" : "final" } });
       }
     } else if (v) {

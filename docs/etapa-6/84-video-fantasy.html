@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video · cómo se juega Fantasy</title>
+<meta name="claude:search" content="Guion de un video vertical de 18 segundos que explica cómo se juega el Fantasy de una app de quinielas, con un robot presentador: tabla por segundos, las grabaciones de pantalla que hay que hacer, los dos textos para generar las escenas y los textos para publicar en Facebook, Instagram y TikTok.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 78. El video 1 de la semana 1, otra vez (21 dic 2026): Braulio lo cambia porque casi
+   nadie vio a Claudini y el cambio de nombre pasaría desapercibido. Tres videos de utilidad.
+   Valores de apps/movil/src/tema.ts. */
+:root{--magenta:#EF3093;--magenta-t:#C81F78;--tinta:#0C0B12;--tinta2:#5F5C6B;--tinta3:#8E8B99;--lima:#D8FF5E;--lima-t:#24330A;--verde:#18A058;--ambar:#F2A900;
+  --linea:rgba(20,10,40,.10);--velo:rgba(20,10,40,.06);--papel:#fff;--suave:#F7F6FA;
+  --titulo:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--texto:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--tinta);font:16px/1.55 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+a{color:var(--magenta-t)}
+.pag{max-width:1240px;margin:0 auto;padding:40px 16px 90px}
+.etapa{font-size:13px;color:var(--tinta2);margin:0 0 10px;font-weight:600}
+h1{font:800 clamp(32px,5vw,50px)/1.04 var(--titulo);letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance;max-width:20ch}
+h2{font:800 clamp(24px,3vw,32px)/1.08 var(--titulo);letter-spacing:-.02em;margin:0 0 8px}
+h3{font:800 22px/1.1 var(--titulo);margin:0 0 6px}
+.entrada{color:var(--tinta2);max-width:74ch;margin:0 0 22px;font-size:17px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 30px}
+.nav a{flex:none;text-decoration:none;color:var(--tinta);font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px;background:var(--velo)}
+.nav a:hover{background:rgba(239,48,147,.12)}
+.secc{margin-top:70px}
+.secc>p.l{color:var(--tinta2);max-width:74ch;margin:0 0 20px}
+
+/* La decisión, arriba */
+.decide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 8px}
+.op{border-radius:22px;padding:18px;background:var(--suave);box-shadow:0 0 0 1px var(--linea);display:flex;flex-direction:column;gap:6px}
+.op.rec{background:var(--tinta);color:#fff;box-shadow:none}
+.op .let{font:800 15px/1 var(--titulo);color:var(--magenta-t)}
+.op.rec .let{color:var(--lima)}
+.op b{font:800 20px/1.15 var(--titulo)}
+.op p{margin:0;font-size:14.5px;color:var(--tinta2)}
+.op.rec p{color:rgba(255,255,255,.78)}
+.chip{align-self:flex-start;font:700 12px/1 var(--texto);background:var(--lima);color:var(--lima-t);padding:6px 10px;border-radius:999px;margin-top:4px}
+@media(max-width:820px){.decide{grid-template-columns:minmax(0,1fr)}}
+
+/* Los cuadros del video */
+.video{margin-top:56px;padding-top:30px;border-top:1px solid var(--linea)}
+.cabv{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin:0 0 6px}
+.cabv .let{font:800 clamp(30px,4vw,44px)/1 var(--titulo);color:var(--magenta)}
+.cabv h2{margin:0}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.meta span{font:600 13px/1 var(--texto);padding:7px 10px;border-radius:999px;background:var(--velo);color:var(--tinta2)}
+.meta span.rec{background:var(--lima);color:var(--lima-t)}
+.idea{font-size:17px;max-width:74ch;margin:0 0 20px}
+.tira{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px}
+.cuadro{flex:none;width:176px;scroll-snap-align:start}
+.cuadro .t{font:700 13px/1 var(--texto);color:var(--tinta2);margin:0 0 8px;display:flex;justify-content:space-between}
+.cuadro .t i{font-style:normal;color:var(--magenta-t)}
+.cuadro .pie{font-size:13px;color:var(--tinta2);margin:8px 0 0;line-height:1.4}
+.tel{width:176px;height:313px;border-radius:24px;position:relative;overflow:hidden;background:#fff;box-shadow:0 18px 40px -22px rgba(40,10,60,.5),0 0 0 1px var(--linea),0 0 0 5px #f1f0f5}
+.tel.osc{background:linear-gradient(170deg,#1b1430,#0c0b12 60%)}
+.rotulo{position:absolute;left:10px;right:10px;z-index:3;font:800 15px/1.12 var(--titulo);color:#fff;text-align:center;text-wrap:balance;
+  text-shadow:0 0 1px #000,0 1.5px 0 #000,0 -1.5px 0 #000,1.5px 0 0 #000,-1.5px 0 0 #000,0 3px 10px rgba(0,0,0,.45)}
+.rotulo.arr{top:30px}.rotulo.med{top:44%}.rotulo.aba{bottom:26px}
+/* chat */
+.chat{position:absolute;inset:0;background:#EFE7DD;padding:34px 8px 8px;display:flex;flex-direction:column;gap:5px}
+.chat .cb{position:absolute;top:0;left:0;right:0;height:28px;background:#1f2c34;color:#fff;font:700 10px/28px var(--texto);padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bur{max-width:82%;font-size:9.5px;line-height:1.3;padding:5px 7px;border-radius:8px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.bur.yo{align-self:flex-end;background:#D9FDD3}
+.bur s{display:block;font:700 8.5px/1.2 var(--texto);text-decoration:none;margin-bottom:1px}
+.bur.foto{height:48px;width:70%;background:repeating-linear-gradient(0deg,#fff 0 7px,#dfe3ea 7px 8px);position:relative}
+.bur.foto::after{content:"";position:absolute;inset:6px 30% 6px 8px;background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(30,40,80,.3) 10px 11px)}
+/* app */
+.app{position:absolute;inset:0;padding:30px 10px 10px;display:flex;flex-direction:column;gap:7px}
+.app h5{font:800 18px/1 var(--titulo);margin:0 0 3px;letter-spacing:-.02em}
+.fila{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:12px;background:var(--suave);box-shadow:0 0 0 1px var(--linea);font-size:10px}
+.fila b{font-size:10.5px}.fila .der{margin-left:auto;font-weight:800;font-size:11px}
+.fila.yo{background:rgba(239,48,147,.10);box-shadow:0 0 0 1.5px var(--magenta)}
+.pos{width:16px;text-align:center;font-weight:800;color:var(--tinta2)}
+.blob{width:18px;height:18px;border-radius:50%;flex:none}
+.campo{height:30px;border-radius:10px;background:var(--suave);box-shadow:0 0 0 1px var(--linea);font-size:10px;display:flex;align-items:center;padding:0 9px;color:var(--tinta2)}
+.campo.on{box-shadow:0 0 0 1.5px var(--magenta);color:var(--tinta);font-weight:700}
+.bot{height:32px;border-radius:999px;background:var(--magenta);color:#fff;font:800 11px/32px var(--texto);text-align:center;margin-top:auto}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chips i{font-style:normal;font:700 9px/1 var(--texto);padding:5px 7px;border-radius:999px;background:var(--velo)}
+.chips i.on{background:var(--magenta);color:#fff}
+.partido{border-radius:14px;background:var(--suave);box-shadow:0 0 0 1px var(--linea);padding:9px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px;font-size:9.5px;text-align:center}
+.casco{width:26px;height:22px;border-radius:12px 12px 5px 10px;margin:0 auto 3px;position:relative}
+.casco::after{content:"";position:absolute;left:30%;right:14%;top:42%;height:3px;background:rgba(255,255,255,.85);border-radius:2px}
+.marc{display:flex;gap:4px;align-items:center}
+.marc span{width:28px;height:30px;border-radius:9px;background:#fff;box-shadow:0 0 0 1.5px var(--magenta);display:grid;place-items:center;font:800 15px/1 var(--titulo)}
+/* boleto de WhatsApp */
+.prev{background:#fff;border-radius:9px;overflow:hidden;align-self:flex-end;width:86%;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.prev .img{height:62px;background:linear-gradient(135deg,var(--magenta),#7a1c8c);position:relative}
+.prev .img::before{content:"23";position:absolute;left:8px;top:6px;font:800 22px/1 var(--titulo);color:#fff}
+.prev .img::after{content:"FAMILIA";position:absolute;right:8px;bottom:7px;font:800 12px/1 var(--titulo);color:var(--lima);letter-spacing:.02em}
+.prev p{margin:0;padding:5px 7px;font-size:8.5px;line-height:1.3;color:#333}
+/* pantalla bloqueada */
+.bloq{position:absolute;inset:0;color:#fff;text-align:center;padding-top:30px;background:radial-gradient(120% 70% at 50% 0%,#3b2160,#0d0a17 70%)}
+.bloq .h{font:300 44px/1 var(--texto);letter-spacing:-.02em}
+.bloq .d{font-size:10px;opacity:.8;margin-bottom:14px}
+.not{margin:0 8px 6px;text-align:left;border-radius:14px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);padding:8px 9px;font-size:9.5px;line-height:1.3;display:flex;gap:7px}
+.not .ic{width:20px;height:20px;border-radius:6px;background:#fff;flex:none;display:grid;place-items:center;font:800 9px/1 var(--titulo);color:var(--magenta)}
+.not b{display:block;font-size:10px}
+.la{margin:0 8px;border-radius:16px;background:rgba(10,8,18,.82);padding:9px;text-align:left;font-size:9px}
+.la .fila2{display:flex;align-items:center;justify-content:space-between}
+.la .sc{font:800 20px/1 var(--titulo)}
+.la .mom{opacity:.7;font-size:8.5px;text-align:center;margin-top:3px}
+.la .yo{margin-top:7px;padding-top:6px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center}
+.anillo{width:24px;height:24px;border-radius:50%;background:conic-gradient(var(--verde) 0 120deg,#0c0b12 120deg 124deg,var(--verde) 124deg 236deg,#0c0b12 236deg 240deg,var(--ambar) 240deg 356deg,#0c0b12 356deg);display:grid;place-items:center}
+.anillo::after{content:"";width:16px;height:16px;border-radius:50%;background:rgba(10,8,18,1)}
+.isla{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:120px;height:26px;border-radius:999px;background:#000;color:#fff;font:800 10px/26px var(--texto);display:flex;justify-content:space-between;padding:0 10px;z-index:2}
+/* UeP */
+.vidas{display:flex;gap:3px}.vidas i{width:11px;height:10px;background:var(--magenta);clip-path:path("M5.5 10 0.8 5.3A2.7 2.7 0 0 1 5.5 1.8 2.7 2.7 0 0 1 10.2 5.3Z")}
+.vidas i.off{background:#d9d6e0}
+.rej{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.eq{border-radius:10px;background:var(--suave);box-shadow:0 0 0 1px var(--linea);padding:6px 2px;text-align:center;font:700 8.5px/1.1 var(--texto)}
+.eq.on{background:rgba(216,255,94,.5);box-shadow:0 0 0 1.5px var(--lima-t)}
+.eq.no{opacity:.35}
+.jersey{width:22px;height:20px;margin:0 auto 3px;clip-path:polygon(25% 0,75% 0,100% 22%,88% 40%,80% 32%,80% 100%,20% 100%,20% 32%,12% 40%,0 22%)}
+/* Fantasy */
+.cancha{flex:1;border-radius:14px;background:repeating-linear-gradient(0deg,#2f9e55 0 18px,#2a9150 18px 36px);position:relative;overflow:hidden}
+.cancha::before{content:"";position:absolute;left:50%;top:-24px;width:70px;height:48px;transform:translateX(-50%);border:1.5px solid rgba(255,255,255,.5);border-radius:50%}
+.jug{position:absolute;width:22px;transform:translateX(-50%);text-align:center;font:700 7px/1.1 var(--texto);color:#fff}
+.jug i{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 2px;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.15)}
+.jug b{display:block;background:var(--lima);color:var(--lima-t);border-radius:5px;font-size:7px;padding:1px 0;margin-top:1px}
+.pres{display:flex;justify-content:space-between;font:700 10px/1 var(--texto);padding:2px 2px 0}
+.pres b{color:var(--magenta-t)}
+/* cierre */
+.fin{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px}
+.fin .v{font:800 64px/.9 var(--titulo);color:var(--magenta);letter-spacing:-.04em}
+.fin .u{font:800 14px/1 var(--titulo)}
+.fin .s{font-size:10px;color:var(--tinta2)}
+.fin .ligas{font-size:8.5px;color:var(--tinta3);line-height:1.4}
+.portada{position:absolute;inset:0;background:var(--tinta);color:#fff;padding:30px 12px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.portada .n{font:800 70px/.85 var(--titulo);color:var(--lima)}
+.portada .q{font:800 19px/1.05 var(--titulo)}
+.tres{display:flex;gap:5px;margin-top:6px}.tres i{flex:1;height:44px;border-radius:10px;font-style:normal;font:800 8.5px/1.1 var(--titulo);display:grid;place-items:center;text-align:center;padding:3px}
+/* Guion */
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-top:18px}
+@media(max-width:980px){.cols{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:980px){.cols3{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;font:700 12.5px/1.2 var(--texto);color:var(--tinta2);padding:8px 10px;border-bottom:1px solid var(--linea)}
+td{padding:10px;border-bottom:1px solid var(--linea);vertical-align:top}
+td:first-child{font-weight:700;white-space:nowrap;color:var(--magenta-t)}
+td em{font-style:normal;font-weight:700}
+.caja{border-radius:20px;background:var(--suave);padding:16px 18px;box-shadow:0 0 0 1px var(--linea);margin:0 0 14px}
+.caja h4{font:800 16px/1.2 var(--titulo);margin:0 0 8px}
+.caja ul{margin:0;padding-left:18px;font-size:14.5px}
+.caja li{margin:0 0 5px}
+.pros{list-style:none;padding:0!important}
+.pros li{display:flex;gap:8px}
+.pros li::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:8px;flex:none;background:var(--verde)}
+.pros li.con::before{background:var(--magenta)}
+.txt{position:relative;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--linea);padding:12px 14px 12px;margin:0 0 10px}
+.txt .r{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;font:700 12.5px/1 var(--texto);color:var(--tinta2)}
+.txt p{margin:0;font-size:14.5px;white-space:pre-line}
+.copiar{font:700 12.5px/1 var(--texto);padding:8px 12px;border-radius:999px;background:var(--velo);min-height:32px}
+.copiar.ok{background:var(--lima);color:var(--lima-t)}
+/* Reglas y semana */
+.reglas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.reglas{grid-template-columns:minmax(0,1fr)}}
+.reglas div{border-radius:20px;padding:16px;background:var(--suave);box-shadow:0 0 0 1px var(--linea)}
+.reglas b{display:block;font:800 16px/1.2 var(--titulo);margin:0 0 4px}
+.reglas p{margin:0;font-size:14.5px;color:var(--tinta2)}
+.dias{display:flex;flex-direction:column;gap:8px}
+.dia{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:12px 14px;border-radius:16px;background:var(--suave);box-shadow:0 0 0 1px var(--linea);font-size:15px}
+.dia b{font:800 15px/1.3 var(--titulo)}
+.dia .camb{color:var(--magenta-t);font-weight:700}
+@media(max-width:560px){.dia{grid-template-columns:minmax(0,1fr);gap:2px}}
+.ds{counter-reset:d;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.ds li{border-radius:18px;padding:14px 16px;background:#fff;box-shadow:0 0 0 1px var(--linea)}
+.ds li b{font:800 16px/1.25 var(--titulo)}
+.ds li p{margin:4px 0 0;color:var(--tinta2);font-size:14.5px}
+.ds li .yo{display:inline-block;margin-top:8px;font:700 12.5px/1 var(--texto);background:var(--lima);color:var(--lima-t);padding:6px 9px;border-radius:999px}
+.nota{font-size:13px;color:var(--tinta3);margin:8px 0 0}
+@media(prefers-reduced-motion:no-preference){.copiar{transition:background .2s}}
+</style></head><body><main class="pag">
+<p class="etapa">Etapa 6 · Marketing · artefacto 84 · 21 de diciembre de 2026</p>
+<h1>Cómo se juega Fantasy, en 18 segundos</h1>
+<p class="entrada">El primero de la serie «cómo se juega», con LaLiga de ejemplo y lo que funcionó en el video C: Pronos abre a cuadro y narra todo en off sobre tus grabaciones; sin huecos sin voz. Dos escenas de Gemini y cuatro grabaciones tuyas; el «¿Le entras?» sale del video C, sin gastar cuota.</p>
+<div class="caja" style="background:var(--tinta);color:#fff;box-shadow:none"><h4 style="color:var(--lima)">Por confirmar en la tarjeta del hilo</h4><p style="margin:0;color:rgba(255,255,255,.82)">Pronos todavía no juega Fantasy, así que el gancho dice «contra todo tu país y contra tus amigos». Si eliges que primero juegue, la escena 1 cambia a «…contra tu país y contra mí, Pronos» y el video espera a que se construya.</p></div>
+<section class="secc"><h2>El guion</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Segundos</th><th>Imagen</th><th>Voz</th><th>Texto</th></tr></thead><tbody>
+<tr><td>0–3.5 s</td><td>Pronos a cuadro (escena 1)</td><td>«Arma tu equipo y gana puntos. Mídete contra todo tu país y contra tus amigos.»</td><td><em>Fantasy · LaLiga / Arma tu equipo y gana puntos</em></td></tr><tr><td>3.5–6.5 s</td><td>Tu grabación 1: el mercado</td><td>«Eliges a tus once del mercado.» (escena 2, en off)</td><td><em>Elige a tus 11</em></td></tr><tr><td>6.5–10 s</td><td>Tu grabación 2: el presupuesto que se abre con los retos</td><td>«Tienes ciento cincuenta de presupuesto, y crece con retos.»</td><td><em>150 de presupuesto / Sube con cada reto</em></td></tr><tr><td>10–13.5 s</td><td>Tu grabación 3: el recibo de puntos de un jugador</td><td>«Y sumas con lo que hagan tus jugadores en la cancha.»</td><td><em>Goles, asistencias, porterías en cero</em></td></tr><tr><td>13.5–15.5 s</td><td>Tu grabación 4: la tabla del país</td><td>(música y whoosh)</td><td><em>Contra todo México</em></td></tr><tr><td>15.5–17 s</td><td>Pronos «¿Le entras?» (el del video C, reutilizado)</td><td>«¿Le entras?»</td><td><em>Gratis · Sin apuestas</em></td></tr><tr><td>17–18.5 s</td><td>Cierre blanco</td><td>—</td><td><em>jaffett23.com/app · Liga MX desde el 8 de enero</em></td></tr>
+</tbody></table></div>
+<p class="nota">Versión de TikTok: igual, con «Gratis · con tus amigos» al final. Pronos no dice ninguna palabra prohibida.</p></section>
+<section class="secc"><h2>Lo que grabas tú (iPhone, LaLiga)</h2>
+<div class="reglas"><div><b>1 · El mercado (12 s)</b><p>Fantasy › LaLiga › Plantilla. Toca a un jugador › Cambiar. En el mercado filtra un equipo, ordena por precio y elige a uno. Despacio: yo lo acelero.</p></div><div><b>2 · El presupuesto y sus retos (8 s)</b><p>En la misma pantalla, toca la tarjeta del presupuesto para que se abra con los cuatro retos y su estado. Déjala abierta 3 segundos.</p></div><div><b>3 · Los puntos de un jugador (8 s)</b><p>Jornada 17 de LaLiga: toca al jugador con más puntos para abrir su ficha con el recibo (goles, minutos, tarjetas). Si tu capitán sumó, mejor.</p></div><div><b>4 · La tabla (6 s)</b><p>Pestaña Tabla, ámbito país. Baja un poco despacio.</p></div></div>
+<p class="nota">Graba con calma: yo corto y acelero. Mándamelas como las de la C.</p></section>
+<section class="secc"><h2>Las dos escenas en Gemini</h2>
+<p class="l">Cada una en una conversación NUEVA. Adjunta primero <b>pronos-cuerpo-entero-sin-microfono.jpg</b> y luego <b>cancha-referencia.png</b> (en <code>marketing/video-c/referencias/</code>). Esta vez Pronos tiene las manos vacías: el celular que aparecía y desaparecía en la escena 2 de la C fue por pedirle que lo sostuviera. De la escena 2 solo uso la voz; si sale bien a cuadro, también sirve de respaldo.</p>
+<div class="txt"><div class="r"><span>Escena 1 · el gancho</span><button class="copiar" data-p="p1">Copiar</button></div><pre id="p1" style="white-space:pre-wrap;font:13.5px/1.5 var(--texto);margin:0">Vertical 9:16 portrait video, taller than wide. Pronos: a friendly retro-futuristic robot sports host. Rounded-rectangle head in matte deep navy (#0b1020) with a thin magenta-pink (#ef3093) rim around the face screen. The face is a dark glass screen showing two round pink dot eyes and a short horizontal pink line as a mouth. A thin antenna on top ending in a small glowing pink ball. Chunky broadcast headphones with pink ear rims on both sides of the head, with NO microphone of any kind. Compact navy body with one pink accent stripe across the chest, jointed slim arms, articulated hands, exactly two arms and two hands. Premium clean 3D render.
+
+Scene: Pronos stands on the grass of a big empty stadium at night, under the floodlights, with pink LED boards around the stands, exactly like the attached stadium image. Medium shot from the waist up, static camera, Pronos centered. Both hands are empty. From the very first frame Pronos is already speaking to the camera, with no pause before the first word and no pauses between sentences. On &quot;gana puntos&quot; it makes one short, confident fist pump with one hand. On the last sentence it points at the camera with one finger of the same hand; the other arm stays relaxed at its side.
+Pronos says, in Mexican Spanish, fast and punchy: &quot;Arma tu equipo y gana puntos. Mídete contra todo tu país y contra tus amigos.&quot;
+Voice: confident, slightly gruff male sports-announcer voice with a raspy, gravelly edge and a Mexican Spanish accent, a little lower pitch, punchy delivery, slightly synthetic, still friendly, clear diction.
+No other people. No text, logos or letters anywhere in the image. No music.</pre></div>
+<div class="txt"><div class="r"><span>Escena 2 · la explicación (voz en off)</span><button class="copiar" data-p="p2">Copiar</button></div><pre id="p2" style="white-space:pre-wrap;font:13.5px/1.5 var(--texto);margin:0">Vertical 9:16 portrait video, taller than wide. Pronos: a friendly retro-futuristic robot sports host. Rounded-rectangle head in matte deep navy (#0b1020) with a thin magenta-pink (#ef3093) rim around the face screen. The face is a dark glass screen showing two round pink dot eyes and a short horizontal pink line as a mouth. A thin antenna on top ending in a small glowing pink ball. Chunky broadcast headphones with pink ear rims on both sides of the head, with NO microphone of any kind. Compact navy body with one pink accent stripe across the chest, jointed slim arms, articulated hands, exactly two arms and two hands. Premium clean 3D render.
+
+Scene: Pronos stands on the grass of a big empty stadium at night, under the floodlights, with pink LED boards around the stands, exactly like the attached stadium image. Medium shot from the waist up, static camera, Pronos centered. Both hands are empty. From the very first frame Pronos is already speaking to the camera, with no pause before the first word. It speaks quickly and without long pauses, like a sports announcer explaining a play, with small open hand gestures and both arms always visible.
+Pronos says, in Mexican Spanish: &quot;Eliges a tus once del mercado. Tienes ciento cincuenta de presupuesto, y crece con retos. Y sumas con lo que hagan tus jugadores en la cancha.&quot;
+Voice: confident, slightly gruff male sports-announcer voice with a raspy, gravelly edge and a Mexican Spanish accent, a little lower pitch, punchy delivery, slightly synthetic, still friendly, clear diction.
+No other people. No text, logos or letters anywhere in the image. No music.</pre></div>
+<div class="caja" style="margin-top:14px"><h4>Qué reviso en cada toma</h4><ul><li>Que diga las frases completas y sin pausas largas (las cortas las quito yo).</li><li>Dos brazos, dos manos, sin micrófono y sin objetos que aparezcan.</li><li>«Ciento cincuenta» dicho con todas sus letras, no «uno cincuenta».</li></ul></div></section>
+<section class="secc"><h2>Los textos para publicar</h2>
+<div class="txt"><div class="r"><span>Facebook</span><button class="copiar" data-p="t1">Copiar</button></div><pre id="t1" style="white-space:pre-wrap;font:14.5px/1.5 var(--texto);margin:0">Así se juega Fantasy en Jaffett23 ⚽
+Eliges a tus 11 del mercado con 150 de presupuesto, que sube con cada reto, y sumas con lo que hagan tus jugadores en la vida real. LaLiga, Premier, Serie A y Champions; la Liga MX llega el 8 de enero.
+Gratis y sin apuestas 👉 jaffett23.com/app?r=fb</pre></div>
+<div class="txt"><div class="r"><span>Instagram</span><button class="copiar" data-p="t2">Copiar</button></div><pre id="t2" style="white-space:pre-wrap;font:14.5px/1.5 var(--texto);margin:0">Así se juega Fantasy ⚽ Tus 11 del mercado, 150 de presupuesto que sube con retos y puntos con lo que hacen tus jugadores de verdad. Contra todo México y tus amigos. Gratis y sin apuestas. Link en la bio.</pre></div>
+<div class="txt"><div class="r"><span>TikTok</span><button class="copiar" data-p="t3">Copiar</button></div><pre id="t3" style="white-space:pre-wrap;font:14.5px/1.5 var(--texto);margin:0">Así se juega Fantasy ⚽ Arma tu 11 con 150, sube tu presupuesto con retos y suma con lo que hacen tus jugadores en la cancha. Gratis. Link en el perfil.</pre></div></section>
+</main>
+<script>{document.addEventListener("click",async e=>{const b=e.target.closest("[data-p]");if(!b)return;try{await navigator.clipboard.writeText(document.getElementById(b.dataset.p).textContent);b.textContent="Copiado";b.classList.add("ok");setTimeout(()=>{b.textContent="Copiar";b.classList.remove("ok")},1600)}catch(_){b.textContent="Selecciónalo a mano"}});}</script></body></html>

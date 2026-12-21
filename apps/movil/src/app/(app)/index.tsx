@@ -17,8 +17,8 @@ import { AvisoSuspension } from "@/yo/Cuenta";
 import { useYo } from "@/yo/datos";
 import { useCierranPronto, useResumenHome } from "@/home/datos";
 import { FilaFantasy, FilaQuiniela, FilaUltimoEnPie } from "@/home/FilaLiga";
-import { useLigasFantasy, useMiFantasy, type LigaFantasy } from "@/fantasy/datos";
-import { ordenarPorCierre } from "@jaffett23/reglas";
+import { useCalendarioFantasy, useLigasFantasy, useMiFantasy, type LigaFantasy } from "@/fantasy/datos";
+import { ordenarFantasy, ordenarPorCierre } from "@jaffett23/reglas";
 import { type Juego, SelectorJuego } from "@/home/SelectorJuego";
 import { TiraUrgente } from "@/home/TiraUrgente";
 import { TarjetaRaya } from "@/simulador/Entradas";
@@ -50,7 +50,7 @@ export default function Home() {
   // Fantasy (055): las ligas con precios en su temporada vigente, con el interruptor encendido.
   const fantasyAbierto = useFuncion("fantasy").activa;
   const ligasFantasy = useLigasFantasy(fantasyAbierto);
-  const conFantasy = ligasFantasy.data ?? [];
+  const calendario = useCalendarioFantasy((ligasFantasy.data ?? []).map((l) => l.liga_id));
   const resumen = useResumenHome();
   const pronto = useCierranPronto();
 
@@ -59,6 +59,9 @@ export default function Home() {
   // más rápido que eso y así la lista no se recalcula con cada tic del reloj.
   const minuto = Math.floor(ahora / 60_000) * 60_000;
   const porCierre = useMemo(() => ordenarPorCierre(ligas, minuto, (l) => [l.cierra_en, l.aparte_cierra_en]), [ligas, minuto]);
+  // Fantasy: primero las que juegan, luego la que empieza antes (21 dic 2026).
+  const conFantasy = useMemo(() => ordenarFantasy(ligasFantasy.data ?? [], minuto, (l) => !!calendario.data?.[l.liga_id]?.vivo,
+    (l) => calendario.data?.[l.liga_id]?.proximo), [ligasFantasy.data, calendario.data, minuto]);
   const conUep = useMemo(() => ordenarPorCierre(ligas.filter((l) => l.modalidades.includes("ultimo_en_pie")), minuto, (l) => [l.uep_cierra_en]), [ligas, minuto]);
   const urgentes = (pronto.data ?? []).filter((p) => new Date(p.inicia_en).getTime() > ahora);
   const uepUrgentes = conUep.filter((l) => !l.uep_equipo && (l.uep_vidas ?? 5) > 0 && l.uep_cierra_en && new Date(l.uep_cierra_en).getTime() - ahora < MEDIA_HORA).length;
@@ -106,7 +109,7 @@ export default function Home() {
               </Vidrio>
             )}
             {juego === "uep" && uepAbierto && conUep.map((l) => <FilaUltimoEnPie key={l.liga_id} liga={l} alTocar={() => router.navigate(`/uep/${l.clave}`)} />)}
-            {juego === "fantasy" && fantasyAbierto && conFantasy.map((l) => <FantasyDeLiga key={l.clave} l={l} />)}
+            {juego === "fantasy" && fantasyAbierto && conFantasy.map((l) => <FantasyDeLiga key={l.clave} l={l} vivo={!!calendario.data?.[l.liga_id]?.vivo} proximo={calendario.data?.[l.liga_id]?.proximo ?? null} />)}
             {juego === "fantasy" && (!fantasyAbierto || (ligasFantasy.isSuccess && conFantasy.length === 0)) && (
               <Vidrio style={e.fantasy}>
                 <Text style={e.fantasyTitulo}>{t.home.fantasy}</Text>
@@ -122,11 +125,11 @@ export default function Home() {
 }
 
 /** Una fila de Fantasy por liga: su edición, la jornada y tus puntos. */
-function FantasyDeLiga({ l }: { l: LigaFantasy }) {
+function FantasyDeLiga({ l, vivo, proximo }: { l: LigaFantasy; vivo: boolean; proximo: string | null }) {
   const mia = useMiFantasy(l.temporada);
   const router = useRouter();
   return <FilaFantasy clave={l.clave} liga={l.liga} edicion={l.nombre} jornada={mia.data?.jornada?.nombre ?? null} puntos={mia.data?.total ?? 0}
-    alTocar={() => router.navigate(`/fantasy/${l.clave}`)} />;
+    vivo={vivo} proximo={proximo} alTocar={() => router.navigate(`/fantasy/${l.clave}`)} />;
 }
 
 const e = StyleSheet.create({

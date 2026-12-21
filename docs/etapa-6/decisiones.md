@@ -463,6 +463,16 @@ Cómo quedó hecho (14 dic):
 - **Probado:** 255 + 79 + 14 pruebas; las tres tarjetas se evaluaron con el `ExpoWidgets.bundle`
   de la 2.1.0 (todas las partes salen, con reloj, degradado y contorno). **Sin probar:** cómo
   se ve en el teléfono (el banderín con el triángulo del sistema y el degradado son lecturas mías).
+- **Tarjeta «Final 0–0» vacía, 21 dic 2026** (captura de Braulio: una de quiniela sin equipos
+  ni liga, «Final 0–0», encima de Chelsea–Aston Villa). A las 20:00 UTC empezaron a la vez
+  Athletic–Betis (LaLiga J17) y Chelsea–Villa (Premier J16), y Braulio juega Fantasy en las dos.
+  `fantasy_actividad` elegía la jornada en curso calculada más reciente, pero las dos se calculan
+  en la misma pasada: el empate lo rompía Postgres. A los 3 minutos trajo la de LaLiga, la ingesta
+  dio por desaparecida la de la Premier que estaba en pantalla y la retiró con props vacías **de
+  quiniela** y 15 minutos de retiro; como el diseño viaja con las props, la tarjeta de Fantasy se
+  volvió una de quiniela vacía. Arreglo: (1) la ingesta retira **al momento** lo que desaparece de
+  los datos (prueba nueva); (2) 083: a igualdad, gana la jornada que ya está en pantalla, luego la
+  calculada más reciente y luego el id. Sin cambio en la app.
 
 ## 5. Fantasy
 
@@ -2188,6 +2198,12 @@ decisión abierta y uno de los cambios del plan de marketing (§14).
   (la pantalla bloqueada en vivo), C «Tres juegos, una app». Los tres sin escenas de Gemini y sin
   voz. Por decidir: D1 cuál va el miércoles 23, D2 sin voz, D3 el cambio de nombre solo en historia y
   bio, D4 nombres inventados en el chat de A.
+- **ELEGIDO 21 dic, 13:35 CDMX: C «Tres juegos»**, en el orden Fantasy, Último en pie y quiniela, y
+  abriendo con Pronos en la cancha que enseña el celular mientras la cámara se mete a la pantalla
+  (clave de croma en CapCut, o corte con zoom). Mandó sus tres grabaciones. Recomendado para la voz:
+  Pronos habla solo en sus dos escenas de Gemini, que se generan con voz y boca juntas; en medio van
+  música y textos. Nunca dice «quiniela» ni «apuestas», para que el audio sirva en TikTok. Guion final
+  en el artefacto 78 (#final); clips, maqueta y referencias en /mnt/project-files/marketing/video-c/.
 
 ## 16. Fantasy de la NFL (pedido 21 dic 2026)
 
@@ -2201,3 +2217,83 @@ generalizadas por deporte en la 081.
 el de futbol; 2 tradicional con draft en grupos de 4 o más, Pronos incluido), tabla de puntos de su
 liga de ESPN (con decimales), banca de 7 + IR, Pronos juega en los dos. Por confirmar: la banca del
 formato 1 (§9) y las reglas del formato 2, F1–F10 (§11).
+
+## 17. Fantasy · tocar a alguien en la tabla (pedido 21 dic 2026)
+
+Braulio (21 dic 2026, 13:40 CDMX): en Fantasy › una liga › Tabla, tocar a un usuario y que salga un
+cuadro flotante con lo que lleva en puntos y su plantilla, **sin decir el jugador ni su equipo**:
+solo los puntos de cada posición y cuáles le faltan. Artefacto `81-fantasy-plantilla-ajena.html`:
+**A · Mini cancha** pegada a la fila (recomendada), **B · Por líneas** al centro con subtotales,
+**C · Cara a cara** contra ti desde abajo. Decisiones propuestas D1–D9 en el artefacto (qué jornada,
+lo que nunca sale, el capitán solo ya cerrado, en juego sin partido ni minuto, banca apagada, orden
+por puntos dentro de la línea, tocarte a ti lleva a tu cancha, quién se toca, cómo se cierra).
+Necesita una función de solo lectura nueva que **no devuelve ids de jugador** (migración propia,
+número libre al construir; la 081 la toma el Fantasy de la NFL). **Espera elección de Braulio.**
+
+### Lo elegido (21 de diciembre de 2026, 13:58 y 14:00 CDMX)
+
+**A · Mini cancha.** D1–D9 de Braulio: **D1 la jornada en curso** (no depende del chip: entre
+jornadas, la última que se jugó); D2, D4, D6 tal cual; D3 sí (la «C» con quien dobla, solo ya
+cerrado); D5 sí (banca apagada; quien entra por un titular sin minutos sube al once con su posición);
+D7 sí (tocarte a ti te lleva a Plantilla); **D8 todo el que salga en la tabla, en País y en Amigos**;
+**D9 los tres cierres: la ✕, tocar fuera y deslizar hacia abajo.**
+
+### Cómo quedó hecho (21 de diciembre de 2026)
+
+- **082** `fantasy_jornada_de(p_usuario, p_temporada, p_jornada)`: solo `authenticated`, solo lectura.
+  Por ficha devuelve `pos`, `puntos`, `estado` (`jugo`, `juega`, `falta`, `sin`) y `capitan`; **nunca
+  ids, nombres, equipos, horas ni precios**. Lo que falta va sin puntos. Ensayo de 17 pruebas en
+  Postgres local, dos pasadas de la migración (`supabase/ensayos/082-…`). **APLICADA por Braulio el
+  21 dic 2026 (~20:14 UTC)**: en producción 16 de 17; la 16 falló por el ensayo (vaciaba solo
+  `request.jwt.claim.sub` y en Supabase `auth.uid()` también lee `request.jwt.claims`). Comprobado
+  aparte: sin sesión da `sin_sesion`, anon no la ejecuta, sin restos del ensayo. Ensayo corregido.
+- App: `fantasy/CuadroJornada.tsx` (la cancha chica en un `Modal`, pegada a la fila medida con
+  `measureInWindow`, arriba si cabe; pico hacia la fila; arrastre con `PanResponder`), el podio y
+  las filas de `Tabla.tsx` tocables; `color.canchaChica`, `color.punteado` y `color.sombra` en `tema.ts`.
+- Probado a 390 px con datos simulados: abrir desde el podio y desde una fila de abajo, la ✕, tocar
+  fuera, deslizar, tocarte a ti (va a Plantilla), jornada en juego y cerrada. Sin probar en teléfono.
+
+## 18. Ligas de Fantasy en Inicio: orden y contador (pedido 21 dic 2026, 14:02 CDMX)
+
+Braulio: «Acomoda las ligas del fantasy por las que están jugando, a las que falta más para que
+empiecen. Como en quinielas, ponle el contador de cuándo empieza el próximo partido.» No es pantalla
+nueva (un chip más en la fila que ya existe, igual que «Cierra en» de las quinielas).
+
+- Orden: `ordenarFantasy` en `packages/reglas/src/orden-cierre.ts` (con prueba): primero las que
+  tienen un partido en juego, luego por su próximo partido, al final las que no tienen ninguno;
+  empates en el orden del catálogo.
+- Fila: «En juego» (el mismo punto que late de En vivo) y el contador en lima, «Empieza en …» o,
+  con otro partido ya en juego, «Siguiente en …». Una sola lectura de `partidos` para todas las ligas
+  (`useCalendarioFantasy`, cada minuto). Sin migración.
+
+**En producción (21 dic 2026, ~14:20 CDMX, OK de Braulio):** la Mini cancha (§17) y el orden con
+contador (§18), desde main 41365da: OTA production 2.1.0 `01a29a41` y 2.0.0 `01a29a43`
+(`VERSION_APP=2.0.0`). Preview antes: `01a29a3b`.
+
+### Video C publicado y la serie «cómo se juega» (21 de diciembre de 2026)
+
+- 14:20 CDMX: Braulio pidió cortar los segundos 4–9, que dure la mitad y sin huecos sin voz. Versión
+  final de 15.9 s: frases de la escena 1 sin silencios (golpes de zoom), acercamiento a 4×, y las tres
+  frases de la escena 2 como voz en off sobre cada juego. 14:36: «se queda, lo publico de una vez».
+- Siguiente: un video por juego que explique cómo se juega. Primero Fantasy con LaLiga (artefacto 84,
+  `84-video-fantasy.html`, https://claude.ai/artifact/1p7J8Zo5han7jfeN3g38Aw). Su gancho pedía
+  «contra la IA, o sea, yo, Pronos», pero Pronos no juega Fantasy (sin plantilla en ninguna liga):
+  tarjeta de decisión entre «contra tu país y tus amigos» (recomendado) y construir antes a Pronos en
+  Fantasy.
+
+## 19. Pronos juega Fantasy · paso 1 (pedido 21 dic 2026)
+
+- Braulio preguntó por qué Pronos no juega Fantasy y pidió empezar su paso 1 (LaLiga, Premier y
+  Serie A primero, luego el resto). Paso 1 en `85-pronos-fantasy-paso-1.md`: por qué no juega hoy
+  (`fantasy_guardar` rechaza `es_ia` y no hay modelo), los datos que hay (todo en la base, sin
+  peticiones nuevas salvo lesiones opcionales), la medición contra la historia (J6–J16: un Pronos
+  sencillo con 2 cambios saca 10–18 por jornada, el azar 12–15, la gente 27–49 en pocas plantillas)
+  y D1–D10. Espera validación; sin código hasta entonces.
+- 21 dic 2026, 17:37 CDMX, Braulio: **D1 LaLiga, Premier y Serie A** (Liga MX y Champions no entran
+  por ahora), **D2–D7 tal cual**. D8 quedó en blanco; D9 y D10 sin respuesta: se le preguntaron.
+- 21 dic 2026, 17:37 CDMX: D8 OK, D9 sí, D10 OK → paso 1 validado completo. **Paso 2 hecho**
+  (doc 85 «Paso 2»): `reglas/src/pronos-fantasy.ts` + 15 pruebas. Medido J6–J16 con el conteo
+  real: Pronos 32.5 · 19.9 · 17.9 (LaLiga · Premier · Serie A) contra 17.9 · 18.3 · 16.3 del azar:
+  **no llega a la meta de D10** (2×). El azar del paso 1 contaba sin banca ni capitán (corregido).
+  Las bajas del proveedor se guardan sin id de jugador: arreglarlo es lo que más puede subirlo.
+  Se le preguntó a Braulio cómo seguir.
