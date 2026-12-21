@@ -38,7 +38,7 @@ export const es = {
   legal: { cerrar: "Cerrar", terminos: "Términos y condiciones", privacidad: "Aviso de privacidad", reglas: "Reglas oficiales", titulo: "Legal" },
   terminosNuevos: { titulo: "Actualizamos los términos", entrada: "Jaffett23 estrena versión y cambiaron algunas reglas. Lo principal:", acepto: "Acepto los términos, el aviso y las reglas", cambios: ["Las Chispas son la moneda del juego: se ganan jugando, no tienen valor y no se compran ni se canjean.", "Cada partido cierra a la hora de su inicio, y un partido adelantado o aplazado cuenta en su jornada oficial.", "Último en pie y Pronos, el rival que llena sus quinielas con un modelo estadístico.", "Las imágenes de grupo pasan por un filtro automático antes de publicarse.", "Nuevos encargados de tus datos: Expo para las notificaciones y OpenAI para revisar imágenes."] },
   home: {
-    cierraEn: "Cierra en", adelantado: "adelantado", adelantados: "adelantados", aplazado: "aplazado", aplazados: "aplazados", 
+    empiezaEn: "Empieza en", siguienteEn: "Siguiente en", cierraEn: "Cierra en", adelantado: "adelantado", adelantados: "adelantados", aplazado: "aplazado", aplazados: "aplazados", 
     quinielas: "Quinielas",
     ultimoEnPie: "Último en pie",
     fantasy: "Fantasy",
@@ -376,6 +376,12 @@ export const es = {
     pos: { POR: "Portero", DEF: "Defensa", MED: "Medio", DEL: "Delantero" } as Record<string, string>,
     elegir: { POR: "Elegir portero", DEF: "Elegir defensa", MED: "Elegir medio", DEL: "Elegir delantero" } as Record<string, string>,
     sinJornada: "Sin jornada por jugar.", sinMercado: "Los precios llegan antes de la jornada 1.", sinTabla: "La tabla arranca con la primera jornada.",
+    cuadro: {
+      cerrar: "Cerrar", faltan: "Faltan", enJuego: "en juego", completo: "11 de 11", lugar: "{n}.º",
+      jornada: "J{n}", leFalta: "le falta", juega: "en juego", sinPartido: "no juega",
+      lineas: { POR: "Portero", DEF: "Defensas", MED: "Medios", DEL: "Delanteros" } as Record<string, string>,
+      vozLinea: "{linea}: {n} puntos, faltan {f}",
+    },
     recibo: {
       concepto: {
         minutos: "Minutos", minutos60: "Minutos", gol: "Gol", asistencia: "Asistencia", porteria_cero: "Portería en cero",

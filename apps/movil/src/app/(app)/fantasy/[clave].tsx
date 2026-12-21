@@ -348,7 +348,8 @@ function Pantalla({ clave }: { clave: string }) {
 
           {pestana === "tabla" ? (
             <Tabla tabla={tabla.data} cargando={tabla.isPending} ambito={ambito} alAmbito={setAmbito}
-              jornada={d?.jornada ? { id: d.jornada.id, nombre: d.jornada.nombre } : null} deJornada={deJornada} alDeJornada={setDeJornada} />
+              jornada={d?.jornada ? { id: d.jornada.id, nombre: d.jornada.nombre } : null} deJornada={deJornada} alDeJornada={setDeJornada}
+              temporada={tid} alTuPlantilla={() => setPestana("plantilla")} />
           ) : !mercado.data?.length ? (
             <Text style={e.vacio}>{t.fantasy.sinMercado}</Text>
           ) : !d?.jornada ? (

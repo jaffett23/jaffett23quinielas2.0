@@ -2214,3 +2214,37 @@ lo que nunca sale, el capitán solo ya cerrado, en juego sin partido ni minuto, 
 por puntos dentro de la línea, tocarte a ti lleva a tu cancha, quién se toca, cómo se cierra).
 Necesita una función de solo lectura nueva que **no devuelve ids de jugador** (migración propia,
 número libre al construir; la 081 la toma el Fantasy de la NFL). **Espera elección de Braulio.**
+
+### Lo elegido (21 de diciembre de 2026, 13:58 y 14:00 CDMX)
+
+**A · Mini cancha.** D1–D9 de Braulio: **D1 la jornada en curso** (no depende del chip: entre
+jornadas, la última que se jugó); D2, D4, D6 tal cual; D3 sí (la «C» con quien dobla, solo ya
+cerrado); D5 sí (banca apagada; quien entra por un titular sin minutos sube al once con su posición);
+D7 sí (tocarte a ti te lleva a Plantilla); **D8 todo el que salga en la tabla, en País y en Amigos**;
+**D9 los tres cierres: la ✕, tocar fuera y deslizar hacia abajo.**
+
+### Cómo quedó hecho (21 de diciembre de 2026)
+
+- **082** `fantasy_jornada_de(p_usuario, p_temporada, p_jornada)`: solo `authenticated`, solo lectura.
+  Por ficha devuelve `pos`, `puntos`, `estado` (`jugo`, `juega`, `falta`, `sin`) y `capitan`; **nunca
+  ids, nombres, equipos, horas ni precios**. Lo que falta va sin puntos. Ensayo de 17 pruebas en
+  Postgres local, dos pasadas de la migración (`supabase/ensayos/082-…`). **Sin aplicar**: la corre
+  Braulio en el SQL Editor con su ensayo.
+- App: `fantasy/CuadroJornada.tsx` (la cancha chica en un `Modal`, pegada a la fila medida con
+  `measureInWindow`, arriba si cabe; pico hacia la fila; arrastre con `PanResponder`), el podio y
+  las filas de `Tabla.tsx` tocables; `color.canchaChica`, `color.punteado` y `color.sombra` en `tema.ts`.
+- Probado a 390 px con datos simulados: abrir desde el podio y desde una fila de abajo, la ✕, tocar
+  fuera, deslizar, tocarte a ti (va a Plantilla), jornada en juego y cerrada. Sin probar en teléfono.
+
+## 18. Ligas de Fantasy en Inicio: orden y contador (pedido 21 dic 2026, 14:02 CDMX)
+
+Braulio: «Acomoda las ligas del fantasy por las que están jugando, a las que falta más para que
+empiecen. Como en quinielas, ponle el contador de cuándo empieza el próximo partido.» No es pantalla
+nueva (un chip más en la fila que ya existe, igual que «Cierra en» de las quinielas).
+
+- Orden: `ordenarFantasy` en `packages/reglas/src/orden-cierre.ts` (con prueba): primero las que
+  tienen un partido en juego, luego por su próximo partido, al final las que no tienen ninguno;
+  empates en el orden del catálogo.
+- Fila: «En juego» (el mismo punto que late de En vivo) y el contador en lima, «Empieza en …» o,
+  con otro partido ya en juego, «Siguiente en …». Una sola lectura de `partidos` para todas las ligas
+  (`useCalendarioFantasy`, cada minuto). Sin migración.

@@ -8,6 +8,7 @@ import { Corazones } from "@/ui/Corazones";
 import { Prenda } from "@/ui/Prenda";
 import { restante, useAhora } from "@/ui/reloj";
 import { Vidrio } from "@/ui/Vidrio";
+import { EnVivo } from "@/liga/EnVivo";
 import type { LigaHome } from "./datos";
 
 const ordinal = (n: number | null) => (n ? `${n}.º` : "—");
@@ -84,19 +85,36 @@ const e = StyleSheet.create({
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 5, marginTop: 5 },
   chip: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: radio.pildora, backgroundColor: color.lima },
   chipAparte: { backgroundColor: "#EEF9C8" },
+  chipVivo: { backgroundColor: "rgba(239, 48, 147, 0.12)" },
   chipTexto: { fontFamily: fuente.textoNegro, fontSize: 11, color: color.limaTinta, fontVariant: ["tabular-nums"] },
   elegido: { flexDirection: "row", alignItems: "center", gap: 6, paddingVertical: 4, paddingLeft: 5, paddingRight: 10, borderRadius: radio.pildora, backgroundColor: "rgba(255,255,255,0.85)", borderWidth: 1, borderColor: color.linea },
   elegidoTexto: { fontFamily: fuente.textoNegro, fontSize: 12.5, color: color.tinta },
 });
 
 /** Fantasy en Home: la liga, la edición y la jornada, con tus puntos de la edición. */
-export function FilaFantasy({ clave, liga, edicion, jornada, puntos, alTocar }: { clave: string; liga: string; edicion: string | null; jornada: string | null; puntos: number; alTocar: () => void }) {
+/**
+ * Una liga de Fantasy en Inicio. Como en las quinielas (21 dic 2026): si está jugando, «En juego»;
+ * y el contador de su próximo partido, «Empieza en» o, con otro ya en juego, «Siguiente en».
+ */
+export function FilaFantasy({ clave, liga, edicion, jornada, puntos, vivo, proximo, alTocar }: {
+  clave: string; liga: string; edicion: string | null; jornada: string | null; puntos: number;
+  vivo: boolean; proximo: string | null; alTocar: () => void;
+}) {
+  const ahora = useAhora();
+  const falta = proximo ? Date.parse(proximo) - ahora : 0;
+  const cuenta = falta > 0 ? restante(falta) : null;
   return (
     <Pressable onPress={alTocar} accessibilityRole="button" testID={`fantasy-${clave}`}>
       <Vidrio style={[e.fila, e.filaFantasy]}>
         <View style={e.medio}>
           <Text style={e.nombre} numberOfLines={1}>{liga}</Text>
           <Text style={e.detalle} numberOfLines={1}>{[edicion, jornada ?? t.home.sinJornada].filter(Boolean).join(" · ")}</Text>
+          {vivo || cuenta ? (
+            <View style={e.chips}>
+              {vivo ? <View style={[e.chip, e.chipVivo]} testID={`fantasy-vivo-${clave}`}><EnVivo minuto={null} /></View> : null}
+              {cuenta ? <View style={e.chip}><Text style={e.chipTexto} numberOfLines={1}>{vivo ? t.home.siguienteEn : t.home.empiezaEn} {cuenta}</Text></View> : null}
+            </View>
+          ) : null}
         </View>
         <View style={e.derecha}>
           <Text style={e.puntos}>{puntos}</Text>

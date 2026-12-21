@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ordenarPorCierre, proximoCierre } from "./orden-cierre.ts";
+import { ordenarFantasy, ordenarPorCierre, proximoCierre } from "./orden-cierre.ts";
 
 const AHORA = Date.parse("2026-12-04T00:54:00Z");
 const en = (horas: number) => new Date(AHORA + horas * 3_600_000).toISOString();
@@ -35,4 +35,18 @@ test("no cambia la lista que recibe", () => {
   const ligas: L[] = [{ nombre: "A", orden: 1, cierra_en: null }, { nombre: "B", orden: 2, cierra_en: en(1) }];
   ordenarPorCierre(ligas, AHORA, cierres);
   assert.equal(ligas[0]!.nombre, "A");
+});
+
+test("Fantasy: primero las que juegan, luego la que empieza antes, al final sin partido", () => {
+  const A = Date.parse("2026-12-21T20:00:00Z");
+  const ls = [
+    { clave: "nfl", orden: 1, vivo: false, prox: null },
+    { clave: "liga-mx", orden: 2, vivo: false, prox: "2027-01-09T03:00:00Z" },
+    { clave: "laliga", orden: 3, vivo: true, prox: "2026-12-21T21:00:00Z" },
+    { clave: "premier", orden: 4, vivo: false, prox: "2026-12-22T20:00:00Z" },
+    { clave: "serie-a", orden: 5, vivo: true, prox: null },
+    { clave: "champions", orden: 6, vivo: false, prox: "2026-12-21T19:00:00Z" }, // ya pasó: cuenta como sin partido
+  ];
+  const r = ordenarFantasy(ls, A, (l) => l.vivo, (l) => l.prox).map((l) => l.clave);
+  assert.deepEqual(r, ["laliga", "serie-a", "premier", "liga-mx", "nfl", "champions"]);
 });

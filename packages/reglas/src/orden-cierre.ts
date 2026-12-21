@@ -30,3 +30,16 @@ export function ordenarPorCierre<L extends ConCierre>(ligas: readonly L[], ahora
     })
     .map((x) => x.l);
 }
+
+/**
+ * El orden de las ligas de Fantasy en Inicio (pedido por Braulio el 21 dic 2026): primero las que
+ * están jugando, luego la que empieza antes su próximo partido y al final las que no tienen
+ * ninguno por delante. Empates, en el orden del catálogo.
+ */
+export function ordenarFantasy<L extends ConCierre>(ligas: readonly L[], ahora: number, enJuego: (l: L) => boolean, proximoDe: (l: L) => string | null | undefined): L[] {
+  const grupo = (x: { vivo: boolean; prox: number | null }) => (x.vivo ? 0 : x.prox !== null ? 1 : 2);
+  return ligas
+    .map((l) => ({ l, vivo: enJuego(l), prox: proximoCierre([proximoDe(l)], ahora) }))
+    .sort((a, b) => grupo(a) - grupo(b) || (grupo(a) === 1 && a.prox !== b.prox ? a.prox! - b.prox! : 0) || a.l.orden - b.l.orden)
+    .map((x) => x.l);
+}
