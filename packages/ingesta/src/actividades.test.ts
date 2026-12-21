@@ -134,6 +134,15 @@ test("Fantasy no le cede el turno a un partido de su liga, sí al de otra", () =
   assert.deepEqual(otra.map((e) => [e.evento, e.props.tipo]), [["end", "fantasy"], ["start", "quiniela"]]);
 });
 
+test("lo que desaparece de los datos se retira al momento, nunca como «Final» vacío (21 dic 2026)", () => {
+  // Dos jornadas de Fantasy en juego: los datos traen la otra y la de la pantalla queda sin vista.
+  const actual = { partido_id: 900, tipo: "fantasy" as const, token: "act", huella: "x", reloj_desde: null, iniciada_en: "", envios: 3 };
+  const fin = planear(cand({ partidos: [], actual, fantasy: fantasia({ jornada_id: 901 }) }), AHORA)[0]!;
+  assert.deepEqual([fin.evento, fin.terminar], ["end", "turno"]);
+  const aps = (cuerpoApns({ ...fin, idioma: "es" }, AHORA) as { aps: Record<string, unknown> }).aps;
+  assert.equal(aps["dismissal-date"], Math.floor(AHORA / 1000));
+});
+
 test("iOS: una tarjeta sin token no suelta el turno en sus primeros minutos (se quedaría huérfana)", () => {
   const actual = { partido_id: 7, tipo: "quiniela" as const, token: null, huella: "{}", reloj_desde: null, iniciada_en: new Date(AHORA - 3 * 60_000).toISOString(), envios: 1 };
   const otro = [partido(), partido({ partido_id: 8, uep: "local", vidas: 4, mi_local: null, mi_visitante: null })];
