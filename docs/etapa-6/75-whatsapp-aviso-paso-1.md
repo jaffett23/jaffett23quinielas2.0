@@ -124,6 +124,16 @@ WhatsApp**, que recibe el aviso en el mensaje de bienvenida antes de que se trat
 - La ficha de datos de las tiendas **no cambia**: lo de WhatsApp no lo recoge la app.
 - El mensaje de bienvenida de WhatsApp Business enlaza a `jaffett23.com/privacidad#whatsapp`.
 
+## Ajuste del 21 de diciembre de 2026: también Messenger e Instagram
+
+El post fijado de Facebook («Buscamos aficionados con Android», 21 dic) pide escribir **por mensaje**
+para recibir el enlace de la prueba. Eso es una conversación por Messenger (y lo mismo por mensaje
+directo de Instagram), con el mismo tipo de datos que WhatsApp: nombre de perfil, mensajes y el Gmail
+que la persona mande. Propuesta: la sección 11 se llama **«Si nos escribes por WhatsApp, Messenger
+o Instagram»**, con el mismo texto para los tres, y Meta queda como encargado una sola vez. El Gmail
+que llegue así sigue la regla de la prueba de Android: solo para agregarlo a la lista y se borra al
+salir a producción.
+
 ## Lo que necesito de Braulio
 
 1. Validar D1 a D6, en especial **menor o material** (D6). El Gmail de la prueba de Android (elegido el 21 dic) cuenta igual: lo da solo quien lo pide, en ese momento, y caduca solo.
