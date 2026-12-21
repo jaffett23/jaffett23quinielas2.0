@@ -2286,3 +2286,9 @@ contador (§18), desde main 41365da: OTA production 2.1.0 `01a29a41` y 2.0.0 `01
   y D1–D10. Espera validación; sin código hasta entonces.
 - 21 dic 2026, 17:37 CDMX, Braulio: **D1 LaLiga, Premier y Serie A** (Liga MX y Champions no entran
   por ahora), **D2–D7 tal cual**. D8 quedó en blanco; D9 y D10 sin respuesta: se le preguntaron.
+- 21 dic 2026, 17:37 CDMX: D8 OK, D9 sí, D10 OK → paso 1 validado completo. **Paso 2 hecho**
+  (doc 85 «Paso 2»): `reglas/src/pronos-fantasy.ts` + 15 pruebas. Medido J6–J16 con el conteo
+  real: Pronos 32.5 · 19.9 · 17.9 (LaLiga · Premier · Serie A) contra 17.9 · 18.3 · 16.3 del azar:
+  **no llega a la meta de D10** (2×). El azar del paso 1 contaba sin banca ni capitán (corregido).
+  Las bajas del proveedor se guardan sin id de jugador: arreglarlo es lo que más puede subirlo.
+  Se le preguntó a Braulio cómo seguir.

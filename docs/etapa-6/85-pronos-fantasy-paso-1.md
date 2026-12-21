@@ -99,3 +99,58 @@ repite la medición con el modelo bueno y la meta de D10.
 ## 6. Lo que necesito de ti
 
 Validar o corregir D1–D10. Con eso arranco el paso 2.
+
+---
+
+## Paso 2 · el modelo y la medición (21 de diciembre de 2026)
+
+D1–D10 validadas por Braulio el 21 de diciembre a las 17:37 CDMX (D1: solo LaLiga, Premier y
+Serie A por ahora). El modelo quedó en `packages/reglas/src/pronos-fantasy.ts`, puro y con 15
+pruebas (`pronos-fantasy.test.ts`).
+
+### Qué hace
+
+- **Probabilidad de que juegue:** los minutos de los últimos 8 partidos de su equipo, con peso
+  0.6 por partido hacia atrás (lo reciente manda), y × 0.25 si no jugó el último. Una baja
+  confirmada lo deja en 0 para la jornada que viene.
+- **Puntos por partido jugado:** encogidos hacia la media de su posición con 3 partidos
+  «virtuales», para no enamorarse de un debut.
+- **Ajuste del partido:** con la probabilidad del proveedor (gana − pierde), ±50 % para porteros y
+  defensas y ±35 % para medios y delanteros; sin proveedor, ±6 % por la localía. Nunca la línea.
+- **El valor de una plantilla:** los mejores once posibles de sus 14, el capitán otra vez, y la
+  banca por las ausencias que se esperan (la primera de la banca cubre la primera ausencia…), en
+  las próximas 3 jornadas con pesos 1 · 0.6 · 0.35.
+- **Armar:** parte de la plantilla más barata y sube con el mejor cambio de uno mientras mejore.
+  **Cambiar:** primero sale quien dejó la liga; luego hasta 2 cambios, cada uno solo si sube el
+  valor al menos 0.5, y se prueba si un par hecho junto da más. Nadie con su partido empezado
+  sale. Todo determinista y en ~0.1 s por jornada.
+
+### La medición (sin ver el futuro, con el conteo real: banca que entra, capitán y vice)
+
+Promedio por jornada arrancando en la J6, J7, J8 y J9 y jugando hasta la J16, para quitar ruido:
+
+| | LaLiga | Premier | Serie A | Las tres |
+|---|---|---|---|---|
+| Un once al azar dentro de 150, **con el mismo conteo** | 17.9 | 18.3 | 16.3 | 17.5 |
+| Pronos con 2 cambios por jornada | **32.5** | **19.9** | **17.9** | **23.4** |
+| El mismo Pronos rehaciendo la plantilla cada jornada (referencia) | 35.3 | 22.8 | 20.5 | 26.2 |
+| Las plantillas reales de la gente (pocas) | 28–49 | 28–32 | 27–34 | |
+
+**Corrección del paso 1:** el «once al azar» de la sección 3 (12–15) contaba sin banca y sin
+capitán. Con el conteo real da 16–18. La meta de D10 («al menos el doble del azar») queda en ~35.
+
+### Lo que encontré
+
+1. **No llega a la meta de D10.** En LaLiga sí está en el rango de la gente (1.8× el azar); en
+   Premier y Serie A apenas le gana al azar (1.1×). En conjunto, 1.3×.
+2. **Lo que más le cuesta sigue siendo quien no juega.** Revisé jornada por jornada: los ceros
+   son jugadores lesionados o rotados que Pronos no podía saber por los minutos pasados.
+3. **Las bajas del proveedor ya llegan a la base, pero no sirven todavía.** `partido_detalle`
+   trae ~8 bajas por partido (1,027 en estas tres ligas), pero se guardan solo con el nombre, y el
+   nombre no casa con `fantasy_jugadores` (33 de 1,027). Guardar también el id del jugador es un
+   cambio de la ingesta, **sin peticiones nuevas**, y es lo que más puede subirlo. No se puede medir
+   contra la historia: las bajas solo existen para las últimas ~4 jornadas.
+4. Afiné con la historia (cuánta memoria, cuánto castigo por faltar, cuánta banca); más perillas ya
+   no mueven el promedio y solo persiguen ruido.
+
+Los scripts de la medición están en `/mnt/project-files/etapa-6/pronos-fantasy/`.
