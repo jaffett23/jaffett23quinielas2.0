@@ -1789,6 +1789,9 @@ corrida se saltó por la huella.
   el enlace a `?e=E..b` y la frase a «2.º contra 8.º · 3.º contra 5.º»; app en el arnés). **Sin
   probar en el teléfono.** Desempates de la Liga MX 2027 y que siga sin Play-In: sin verificar con
   un comunicado de la liga.
+- **21 dic 2026, 13:20 CDMX: Braulio validó («Listo») y eligió «Sí, a producción».** OTA production
+  2.1.0 01a29a0e y 2.0.0 01a29a10, armadas sobre e8f1314 SOLO con los cambios de los simuladores
+  (no llevan marketing 683e859 ni Live Activities 05246fa, que esperan su propio OK).
 
 ## 11. Páginas web de Último en pie y Fantasy por liga
 
