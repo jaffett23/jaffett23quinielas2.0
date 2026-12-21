@@ -90,7 +90,7 @@ begin
   if (r2->'jornada'->>'id')::int = v_j then oks := oks + 1; else fallas := fallas || '09 sin jornada: la en curso (ya empezó)'::text; end if;
   begin
     perform public.fantasy_jornada_de(u1, v_otra, v_j);
-    fallas := fallas || '10 una jornada de otra temporada: pasó sin error';
+    fallas := fallas || '10 una jornada de otra temporada: pasó sin error'::text;
   exception when others then
     if sqlerrm = 'jornada_invalida' then oks := oks + 1; else fallas := fallas || ('10 otra temporada: ' || sqlerrm); end if;
   end;
@@ -130,11 +130,12 @@ begin
   if public.fantasy_jornada_en_curso(v_t) = v_j0 and (public.fantasy_jornada_de(u1, v_t, null)->'jornada'->>'id')::int = v_j
     then oks := oks + 1; else fallas := fallas || '17 entre jornadas: la última que se jugó'::text; end if;
 
-  -- Sin sesión, nada.
+  -- Sin sesión, nada. (En Supabase auth.uid() también lee request.jwt.claims: se vacían las dos.)
   perform set_config('request.jwt.claim.sub', '', true);
+  perform set_config('request.jwt.claims', '', true);
   begin
     perform public.fantasy_jornada_de(u1, v_t, v_j);
-    fallas := fallas || '16 sin sesión: pasó sin error';
+    fallas := fallas || '16 sin sesión: pasó sin error'::text;
   exception when others then
     if sqlerrm = 'sin_sesion' then oks := oks + 1; else fallas := fallas || ('16 sin sesión: ' || sqlerrm); end if;
   end;

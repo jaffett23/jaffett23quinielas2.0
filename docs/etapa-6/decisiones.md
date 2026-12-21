@@ -2228,8 +2228,10 @@ D7 sí (tocarte a ti te lleva a Plantilla); **D8 todo el que salga en la tabla, 
 - **082** `fantasy_jornada_de(p_usuario, p_temporada, p_jornada)`: solo `authenticated`, solo lectura.
   Por ficha devuelve `pos`, `puntos`, `estado` (`jugo`, `juega`, `falta`, `sin`) y `capitan`; **nunca
   ids, nombres, equipos, horas ni precios**. Lo que falta va sin puntos. Ensayo de 17 pruebas en
-  Postgres local, dos pasadas de la migración (`supabase/ensayos/082-…`). **Sin aplicar**: la corre
-  Braulio en el SQL Editor con su ensayo.
+  Postgres local, dos pasadas de la migración (`supabase/ensayos/082-…`). **APLICADA por Braulio el
+  21 dic 2026 (~20:14 UTC)**: en producción 16 de 17; la 16 falló por el ensayo (vaciaba solo
+  `request.jwt.claim.sub` y en Supabase `auth.uid()` también lee `request.jwt.claims`). Comprobado
+  aparte: sin sesión da `sin_sesion`, anon no la ejecuta, sin restos del ensayo. Ensayo corregido.
 - App: `fantasy/CuadroJornada.tsx` (la cancha chica en un `Modal`, pegada a la fila medida con
   `measureInWindow`, arriba si cabe; pico hacia la fila; arrastre con `PanResponder`), el podio y
   las filas de `Tabla.tsx` tocables; `color.canchaChica`, `color.punteado` y `color.sombra` en `tema.ts`.
