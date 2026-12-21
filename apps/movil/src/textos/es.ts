@@ -460,6 +460,13 @@ export const es = {
     rondas: { comodines: "Comodines", divisional: "Divisional", conferencia: "Campeonato", super_bowl: "Super Bowl" },
     campeon: "campeón", sinDatos: "El simulador vuelve con la próxima temporada.",
   },
+  simuladorMx: {
+    entrada: "Simulador de la Liguilla", subtitulo: (t: string) => `Liga MX ${t} · tu escenario`, tabla: "Tabla general", liguilla: "Liguilla",
+    cuartos: "Cuartos", semis: "Semifinal", final: "Final", global: "Global empatado: pasa el mejor de la tabla", penales: "Prórroga y penales",
+    reorden: (a: [number, number], b: [number, number]) => `Se reordena: ${a[0]}.º contra ${a[1]}.º · ${b[0]}.º contra ${b[1]}.º`,
+    mensaje: "Mi Liguilla", sinDatos: "El simulador de la Liga MX vuelve con el próximo torneo.",
+    nota: (vueltas: string) => `Probabilidades: ${vueltas} torneos simulados con el proveedor y Fuerza 23. No cambian con lo que elijas.`,
+  },
   simuladorUcl: {
     entrada: "Simulador de la Champions", subtitulo: (t: string) => `Champions ${t} · tu escenario`,
     jornada: (n: number) => `J${n}`, empate: "E", empateLargo: (a: string, b: string) => `Empatan ${a} y ${b}`,

@@ -40,24 +40,25 @@ export function EntradaSimulador() {
 }
 
 /**
- * La fila de la pestaña «Liga» de la Champions (paso 5, 18 de diciembre de 2026): tu equipo
- * favorito de la Champions con su probabilidad de ser campeón o, si no tienes, el favorito.
+ * La fila de la pestaña «Liga» de la Champions y de la Liga MX (paso 5, 18 y 21 de diciembre de 2026): tu equipo
+ * favorito de esa liga con su probabilidad de ser campeón o, si no tienes, el favorito.
  */
-export function EntradaChampions() {
+export function EntradaChampions({ liga = "champions" }: { liga?: "champions" | "liga-mx" }) {
   const router = useRouter();
   const { activa } = useFuncion("simulador");
-  const sim = useSimuladorFutbol("champions");
+  const sim = useSimuladorFutbol(liga);
   const favoritos = useEquipos();
   if (!activa || !sim.data) return null;
   const d = sim.data;
   const ids = new Set(d.equipos.map((x) => x.id));
-  const mio = favoritos.data?.equipos.find((x) => x.favorito && x.liga_clave === "champions" && ids.has(String(x.id)));
+  const mio = favoritos.data?.equipos.find((x) => x.favorito && x.liga_clave === liga && ids.has(String(x.id)));
   const id = mio ? String(mio.id) : Object.entries(d.simulacion.equipos).sort((a, b) => b[1].campeon - a[1].campeon)[0]?.[0];
   const eq = d.equipos.find((x) => x.id === id);
+  const texto = liga === "liga-mx" ? t.simuladorMx.entrada : t.simuladorUcl.entrada;
   return (
-    <Pressable onPress={() => router.navigate("/simulador/champions")} accessibilityRole="button" accessibilityLabel={t.simuladorUcl.entrada} testID="entrada-champions">
+    <Pressable onPress={() => router.navigate(liga === "liga-mx" ? "/simulador/liga-mx" : "/simulador/champions")} accessibilityRole="button" accessibilityLabel={texto} testID={`entrada-${liga}`}>
       <Vidrio style={e.entrada}>
-        <Text style={e.entradaTexto}>{t.simuladorUcl.entrada}</Text>
+        <Text style={e.entradaTexto}>{texto}</Text>
         {eq ? <View style={e.entradaEquipo}><Jersey e={eq} tamano={22} /><Text style={e.entradaCifra}>{porcentajeTexto(d.simulacion.equipos[eq.id]?.campeon)}</Text></View> : null}
         <Flecha />
       </Vidrio>

@@ -77,7 +77,8 @@ export function FilaFutbol({ p, d, equipos, elegido, quiniela, alElegir }: FilaP
 }
 
 /** La tabla de 36 con sus dos rayas: la del 8.º (octavos directo) y la del 24.º (playoff). */
-export function TablaChampions({ tabla, equipos }: { tabla: FilaFutbol[]; equipos: EquiposFutbol }) {
+export function TablaChampions({ tabla, equipos, liga = "champions" }: { tabla: FilaFutbol[]; equipos: EquiposFutbol; liga?: "champions" | "liga-mx" }) {
+  const mx = liga === "liga-mx";
   return (
     <View>
       <View style={s.cabTabla}>
@@ -91,8 +92,9 @@ export function TablaChampions({ tabla, equipos }: { tabla: FilaFutbol[]; equipo
         const eq = equipos[f.id];
         return (
           <View key={f.id}>
-            {n === 9 ? <Raya texto={t.simuladorUcl.octavos} /> : n === 25 ? <Raya texto={t.simuladorUcl.fuera} /> : null}
-            <View style={[s.filaTabla, zonaChampions(n) === "fuera" && { opacity: 0.55 }]}>
+            {mx ? (n === 9 ? <Raya texto={t.simuladorUcl.fuera} /> : null)
+              : n === 9 ? <Raya texto={t.simuladorUcl.octavos} /> : n === 25 ? <Raya texto={t.simuladorUcl.fuera} /> : null}
+            <View style={[s.filaTabla, (mx ? n > 8 : zonaChampions(n) === "fuera") && { opacity: 0.55 }]}>
               <Text style={s.lugar}>{n}</Text>
               <View style={s.filaEquipo}>
                 <Jersey e={eq} tamano={20} />
@@ -159,6 +161,53 @@ export function PlayoffChampions({ series, equipos, lugar, sorteo, sorteoFijo, a
           </View>
         );
       })}
+    </View>
+  );
+}
+
+/** Liguilla A · Se reordena (artefacto 68): cuartos, la frase de la re-siembra, semis, final y campeón. */
+export function LiguillaMx({ series, reorden, campeon, equipos, lugar, alTocar }: {
+  series: SerieResuelta[]; reorden: [number, number][]; campeon: string; equipos: EquiposFutbol; lugar: (id: string) => number; alTocar: (clave: string, l: LadoSerie) => void;
+}) {
+  const porClave = Object.fromEntries(series.map((x) => [x.clave, x]));
+  const serie = (clave: string) => {
+    const x = porClave[clave];
+    if (!x) return null;
+    return (
+      <View key={clave} style={[s.serie, x.elegida && s.serieTuya]}>
+        {(["alto", "bajo"] as LadoSerie[]).map((l) => {
+          const id = x[l], eq = equipos[id], gana = x.ganador === id, pin = pintura(eq);
+          return (
+            <Pressable key={l} onPress={() => { vibrar(); alTocar(clave, l); }}
+              accessibilityRole="button" accessibilityState={{ selected: gana }} accessibilityLabel={t.simulador.gana(eq?.nombre ?? id)}
+              style={({ pressed }) => [s.sl, l === "bajo" && s.mitadDer, gana ? { backgroundColor: pin.fondo, borderColor: "transparent" } : s.pierde, pressed && s.apretado]}>
+              <Text style={[s.n, gana && { color: pin.tinta }]}>{lugar(id)}</Text>
+              <Jersey e={eq} tamano={20} aro={gana} />
+              <Text style={[s.slNombre, gana && { color: pin.tinta }, l === "bajo" && { textAlign: "right" }]} numberOfLines={1}>{eq?.corto ?? id}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+    );
+  };
+  const M = t.simuladorMx;
+  const c = equipos[campeon], pc = pintura(c);
+  return (
+    <View style={{ gap: 8 }}>
+      <View style={s.mxRot}><Text style={s.mxRotTexto}>{M.cuartos}</Text><Text style={s.mxRotSub}>{M.global}</Text></View>
+      {[0, 1, 2, 3].map((i) => serie(`cuartos-${i}`))}
+      {reorden.length === 2 ? <Text style={s.mxReorden}>{M.reorden(reorden[0]!, reorden[1]!)}</Text> : null}
+      <View style={s.mxRot}><Text style={s.mxRotTexto}>{M.semis}</Text></View>
+      {serie("semis-0")}{serie("semis-1")}
+      <View style={s.mxRot}><Text style={s.mxRotTexto}>{M.final}</Text><Text style={s.mxRotSub}>{M.penales}</Text></View>
+      {serie("final")}
+      {c ? (
+        <View style={[s.mxCampeon, { backgroundColor: pc.fondo }]}>
+          <Jersey e={c} tamano={40} aro />
+          <Text style={[s.campeonNombre, { color: pc.tinta, fontSize: 18 }]} numberOfLines={2}>{c.nombre}</Text>
+          <Text style={[s.campeonSub, { color: pc.tinta }]}>{t.simuladorUcl.campeon}</Text>
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -304,6 +353,11 @@ const s = StyleSheet.create({
   pierde: { opacity: 0.55 },
   n: { width: 16, textAlign: "center", fontFamily: fuente.titulo, fontSize: 11.5, color: color.tinta3 },
   lineas: { position: "absolute", left: 0, top: 0 },
+  mxRot: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", gap: 10, marginTop: 6, marginHorizontal: 2 },
+  mxRotTexto: { fontFamily: fuente.titulo, fontSize: 14, color: color.tinta },
+  mxRotSub: { flexShrink: 1, textAlign: "right", fontFamily: fuente.textoFuerte, fontSize: 11.5, color: color.tinta3 },
+  mxReorden: { marginTop: 4, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 14, backgroundColor: "#FFE1EF", color: color.magentaTinta, fontFamily: fuente.textoNegro, fontSize: 13, textAlign: "center", overflow: "hidden" },
+  mxCampeon: { marginTop: 6, alignItems: "center", gap: 4, paddingVertical: 18, paddingHorizontal: 12, borderRadius: 22 },
   rotulo: { fontFamily: fuente.titulo, fontSize: 13, color: color.tinta, marginTop: 14, marginBottom: 8, alignSelf: "flex-start", backgroundColor: "rgba(255,255,255,0.85)", borderRadius: 6, paddingRight: 8, paddingVertical: 2, overflow: "hidden" },
   rotuloFinal: { alignSelf: "center", paddingHorizontal: 8, marginTop: 18 },
   filaLlave: { flexDirection: "row", justifyContent: "center", gap: 4 },

@@ -120,7 +120,7 @@ function Pantalla({ clave }: { clave: string }) {
             ))
           ) : pestana === "equipos" ? (
             <>
-            {clave === "nfl" ? <EntradaSimulador /> : clave === "champions" ? <EntradaChampions /> : null}
+            {clave === "nfl" ? <EntradaSimulador /> : clave === "champions" ? <EntradaChampions /> : clave === "liga-mx" ? <EntradaChampions liga="liga-mx" /> : null}
             <LigaEquipos datos={equipos.data} cargando={equipos.isPending} deporte={liga.data.deporte} />
             </>
           ) : (

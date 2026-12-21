@@ -19,8 +19,8 @@ export function enlaceSimulador(codigo: string, imagen: Imagen = "llave", equipo
 }
 
 /** El enlace del simulador de la Champions: la web abre el mismo escenario sin cuenta. */
-export function enlaceChampions(codigo: string): string {
-  return codigo ? `${SITIO}/simulador/champions?${new URLSearchParams({ e: codigo }).toString()}` : `${SITIO}/simulador/champions`;
+export function enlaceChampions(codigo: string, liga: "champions" | "liga-mx" = "champions"): string {
+  return codigo ? `${SITIO}/simulador/${liga}?${new URLSearchParams({ e: codigo }).toString()}` : `${SITIO}/simulador/${liga}`;
 }
 
 export async function compartirSimulador(url: string, mensaje: string): Promise<"compartido" | "copiado" | "nada"> {
@@ -37,12 +37,12 @@ export async function compartirSimulador(url: string, mensaje: string): Promise<
  * La historia de Instagram (1080 × 1920, artefacto 72, D oscuro): la dibuja el sitio y su página
  * la entrega a la hoja de compartir como archivo, que es lo que Instagram acepta. Sin compilar.
  */
-export function enlaceHistoria(codigo: string, liga: "nfl" | "champions" = "nfl"): string {
+export function enlaceHistoria(codigo: string, liga: "nfl" | "champions" | "liga-mx" = "nfl"): string {
   const q = codigo ? `?${new URLSearchParams({ e: codigo }).toString()}` : "";
   return `${SITIO}/simulador/${liga}/historia${q}`;
 }
 
-export async function abrirHistoria(codigo: string, liga: "nfl" | "champions" = "nfl"): Promise<void> {
+export async function abrirHistoria(codigo: string, liga: "nfl" | "champions" | "liga-mx" = "nfl"): Promise<void> {
   const url = enlaceHistoria(codigo, liga);
   if (Platform.OS === "web") { globalThis.open?.(url, "_blank", "noopener"); return; }
   await WebBrowser.openBrowserAsync(url, { presentationStyle: WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET, controlsColor: "#EF3093" });

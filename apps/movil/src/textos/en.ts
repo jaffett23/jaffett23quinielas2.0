@@ -460,6 +460,13 @@ export const en: Textos = {
     rondas: { comodines: "Wild Card", divisional: "Divisional", conferencia: "Championship", super_bowl: "Super Bowl" },
     campeon: "champion", sinDatos: "The simulator returns next season.",
   },
+  simuladorMx: {
+    entrada: "Liguilla simulator", subtitulo: (t: string) => `Liga MX ${t} · your scenario`, tabla: "Standings", liguilla: "Liguilla",
+    cuartos: "Quarterfinals", semis: "Semifinal", final: "Final", global: "Tied on aggregate: higher seed advances", penales: "Extra time and penalties",
+    reorden: (a: [number, number], b: [number, number]) => `Reseeded: ${a[0]} vs ${a[1]} · ${b[0]} vs ${b[1]}`,
+    mensaje: "My Liguilla", sinDatos: "The Liga MX simulator returns with the next tournament.",
+    nota: (vueltas: string) => `Probabilities: ${vueltas} simulated tournaments with the data provider and Fuerza 23. They don't change with your picks.`,
+  },
   simuladorUcl: {
     entrada: "Champions simulator", subtitulo: (t: string) => `Champions ${t} · your scenario`,
     jornada: (n: number) => `MD${n}`, empate: "D", empateLargo: (a: string, b: string) => `${a} and ${b} draw`,

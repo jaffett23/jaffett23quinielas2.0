@@ -43,6 +43,7 @@ export default function Pestanas() {
       <Tabs.Screen name="fantasy/[clave]" />
       <Tabs.Screen name="simulador/nfl" />
       <Tabs.Screen name="simulador/champions" />
+      <Tabs.Screen name="simulador/liga-mx" />
       <Tabs.Screen name="grupo/[id]" />
     </Tabs>
     <Ceremonia />
