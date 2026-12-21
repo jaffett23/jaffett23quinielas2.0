@@ -339,6 +339,9 @@ forma:
   plantilla; cada semana pone de titulares a los 9 de mayor proyección, y pide agentes libres
   cuando uno disponible proyecta más que su peor jugador.
 - La voz de Pronos (Claude) solo escribe la razón, con los hechos que se le pasan.
+- **Se apoya en el hilo «Pronos juega Fantasy»** (`85-pronos-fantasy-paso-1.md`, futbol): la vía para
+  guardar la plantilla de una cuenta `es_ia` y el horario en que arma se reutilizan; lo propio de la
+  NFL es la proyección y la mochila de 9 + 3.
 
 ## 11. Formato 2 · tradicional con draft: lo que falta decidir
 
