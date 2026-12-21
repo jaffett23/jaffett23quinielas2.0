@@ -2186,3 +2186,11 @@ decisión abierta y uno de los cambios del plan de marketing (§14).
   (la pantalla bloqueada en vivo), C «Tres juegos, una app». Los tres sin escenas de Gemini y sin
   voz. Por decidir: D1 cuál va el miércoles 23, D2 sin voz, D3 el cambio de nombre solo en historia y
   bio, D4 nombres inventados en el chat de A.
+
+## 16. Fantasy de la NFL (pedido 21 dic 2026)
+
+Braulio lo puso entre los simuladores y el Fantasy de la Champions, y pidió subirlo a producción en
+cuanto esté listo. Paso 1 en `79-fantasy-nfl-paso-1.md` (21 de diciembre de 2026): una edición de la
+semana 17 al Super Bowl, playoffs con la mecánica de eliminatorias de la Champions (066), plantilla
+de 9 + 3 con defensa por equipo, tabla de puntos PPR en enteros, las mismas tablas de Fantasy
+generalizadas por deporte en la 081. **Espera que Braulio valide D1–D14.**
