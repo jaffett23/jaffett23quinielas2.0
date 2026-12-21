@@ -36,6 +36,10 @@ export const color = {
   azulTinta: "#0F5FAE",
   linea: "rgba(20, 10, 40, 0.10)",
   velo: "rgba(20, 10, 40, 0.07)",
+  /** La cancha chica de la tabla de Fantasy (artefacto 81) y el borde de una ficha que aún falta. */
+  canchaChica: "#F7F5F8",
+  punteado: "#C9C5D0",
+  sombra: "#140A28",
 } as const;
 
 export const radio = { casilla: 10, boton: 14, campo: 14, tarjeta: 24, hoja: 30, pildora: 999 } as const;

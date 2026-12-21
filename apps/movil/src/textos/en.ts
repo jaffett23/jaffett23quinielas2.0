@@ -39,7 +39,7 @@ export const en: Textos = {
   legal: { cerrar: "Close", terminos: "Terms and conditions", privacidad: "Privacy notice", reglas: "Official rules", titulo: "Legal" },
   terminosNuevos: { titulo: "We updated our terms", entrada: "Jaffett23 has a new version and some rules changed. The main points:", acepto: "I accept the terms, the notice and the rules", cambios: ["Chispas are the game currency: earned by playing, with no value, and they cannot be bought or redeemed.", "Each match closes at kickoff, and a match moved up or postponed counts in its official round.", "Last One Standing and Pronos, the rival that fills its picks with a statistical model.", "Group images go through an automatic filter before they are published.", "New processors of your data: Expo for notifications and OpenAI to check images."] },
   home: {
-    cierraEn: "Closes in", adelantado: "moved up", adelantados: "moved up", aplazado: "postponed", aplazados: "postponed", 
+    empiezaEn: "Starts in", siguienteEn: "Next in", cierraEn: "Closes in", adelantado: "moved up", adelantados: "moved up", aplazado: "postponed", aplazados: "postponed", 
     quinielas: "Pick'em",
     ultimoEnPie: "Survivor",
     fantasy: "Fantasy",
@@ -377,6 +377,12 @@ export const en: Textos = {
     pos: { POR: "Goalkeeper", DEF: "Defender", MED: "Midfielder", DEL: "Forward" } as Record<string, string>,
     elegir: { POR: "Pick a goalkeeper", DEF: "Pick a defender", MED: "Pick a midfielder", DEL: "Pick a forward" } as Record<string, string>,
     sinJornada: "No matchday to play.", sinMercado: "Prices arrive before matchday 1.", sinTabla: "The table starts with the first matchday.",
+    cuadro: {
+      cerrar: "Close", faltan: "To play", enJuego: "playing", completo: "11 of 11", lugar: "#{n}",
+      jornada: "MD{n}", leFalta: "still to play", juega: "playing", sinPartido: "no match",
+      lineas: { POR: "Goalkeeper", DEF: "Defenders", MED: "Midfielders", DEL: "Forwards" } as Record<string, string>,
+      vozLinea: "{linea}: {n} points, {f} to play",
+    },
     recibo: {
       concepto: {
         minutos: "Minutes", minutos60: "Minutes", gol: "Goal", asistencia: "Assist", porteria_cero: "Clean sheet",
