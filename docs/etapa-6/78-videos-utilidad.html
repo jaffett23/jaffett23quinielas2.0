@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video 1 · tres propuestas</title>
+<meta name="claude:search" content="Tres propuestas de video vertical corto que enseñan para qué sirve una app gratuita de quinielas deportivas: el organizador del grupo, un partido vivido desde el teléfono y tres juegos en una app. Cada una trae su guion por segundos, cuadros dibujados de cada escena, lo que hay que grabar, los textos para Facebook, Instagram y TikTok, y las decisiones por validar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 78. El video 1 de la semana 1, otra vez (21 dic 2026): Braulio lo cambia porque casi
+   nadie vio a Claudini y el cambio de nombre pasaría desapercibido. Tres videos de utilidad.
+   Valores de apps/movil/src/tema.ts. */
+:root{--magenta:#EF3093;--magenta-t:#C81F78;--tinta:#0C0B12;--tinta2:#5F5C6B;--tinta3:#8E8B99;--lima:#D8FF5E;--lima-t:#24330A;--verde:#18A058;--ambar:#F2A900;
+  --linea:rgba(20,10,40,.10);--velo:rgba(20,10,40,.06);--papel:#fff;--suave:#F7F6FA;
+  --titulo:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--texto:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--tinta);font:16px/1.55 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+a{color:var(--magenta-t)}
+.pag{max-width:1240px;margin:0 auto;padding:40px 16px 90px}
+.etapa{font-size:13px;color:var(--tinta2);margin:0 0 10px;font-weight:600}
+h1{font:800 clamp(32px,5vw,50px)/1.04 var(--titulo);letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance;max-width:20ch}
+h2{font:800 clamp(24px,3vw,32px)/1.08 var(--titulo);letter-spacing:-.02em;margin:0 0 8px}
+h3{font:800 22px/1.1 var(--titulo);margin:0 0 6px}
+.entrada{color:var(--tinta2);max-width:74ch;margin:0 0 22px;font-size:17px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 30px}
+.nav a{flex:none;text-decoration:none;color:var(--tinta);font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px;background:var(--velo)}
+.nav a:hover{background:rgba(239,48,147,.12)}
+.secc{margin-top:70px}
+.secc>p.l{color:var(--tinta2);max-width:74ch;margin:0 0 20px}
+
+/* La decisión, arriba */
+.decide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 8px}
+.op{border-radius:22px;padding:18px;background:var(--suave);box-shadow:0 0 0 1px var(--linea);display:flex;flex-direction:column;gap:6px}
+.op.rec{background:var(--tinta);color:#fff;box-shadow:none}
+.op .let{font:800 15px/1 var(--titulo);color:var(--magenta-t)}
+.op.rec .let{color:var(--lima)}
+.op b{font:800 20px/1.15 var(--titulo)}
+.op p{margin:0;font-size:14.5px;color:var(--tinta2)}
+.op.rec p{color:rgba(255,255,255,.78)}
+.chip{align-self:flex-start;font:700 12px/1 var(--texto);background:var(--lima);color:var(--lima-t);padding:6px 10px;border-radius:999px;margin-top:4px}
+@media(max-width:820px){.decide{grid-template-columns:minmax(0,1fr)}}
+
+/* Los cuadros del video */
+.video{margin-top:56px;padding-top:30px;border-top:1px solid var(--linea)}
+.cabv{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin:0 0 6px}
+.cabv .let{font:800 clamp(30px,4vw,44px)/1 var(--titulo);color:var(--magenta)}
+.cabv h2{margin:0}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.meta span{font:600 13px/1 var(--texto);padding:7px 10px;border-radius:999px;background:var(--velo);color:var(--tinta2)}
+.meta span.rec{background:var(--lima);color:var(--lima-t)}
+.idea{font-size:17px;max-width:74ch;margin:0 0 20px}
+.tira{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px}
+.cuadro{flex:none;width:176px;scroll-snap-align:start}
+.cuadro .t{font:700 13px/1 var(--texto);color:var(--tinta2);margin:0 0 8px;display:flex;justify-content:space-between}
+.cuadro .t i{font-style:normal;color:var(--magenta-t)}
+.cuadro .pie{font-size:13px;color:var(--tinta2);margin:8px 0 0;line-height:1.4}
+.tel{width:176px;height:313px;border-radius:24px;position:relative;overflow:hidden;background:#fff;box-shadow:0 18px 40px -22px rgba(40,10,60,.5),0 0 0 1px var(--linea),0 0 0 5px #f1f0f5}
+.tel.osc{background:linear-gradient(170deg,#1b1430,#0c0b12 60%)}
+.rotulo{position:absolute;left:10px;right:10px;z-index:3;font:800 15px/1.12 var(--titulo);color:#fff;text-align:center;text-wrap:balance;
+  text-shadow:0 0 1px #000,0 1.5px 0 #000,0 -1.5px 0 #000,1.5px 0 0 #000,-1.5px 0 0 #000,0 3px 10px rgba(0,0,0,.45)}
+.rotulo.arr{top:30px}.rotulo.med{top:44%}.rotulo.aba{bottom:26px}
+/* chat */
+.chat{position:absolute;inset:0;background:#EFE7DD;padding:34px 8px 8px;display:flex;flex-direction:column;gap:5px}
+.chat .cb{position:absolute;top:0;left:0;right:0;height:28px;background:#1f2c34;color:#fff;font:700 10px/28px var(--texto);padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bur{max-width:82%;font-size:9.5px;line-height:1.3;padding:5px 7px;border-radius:8px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.bur.yo{align-self:flex-end;background:#D9FDD3}
+.bur s{display:block;font:700 8.5px/1.2 var(--texto);text-decoration:none;margin-bottom:1px}
+.bur.foto{height:48px;width:70%;background:repeating-linear-gradient(0deg,#fff 0 7px,#dfe3ea 7px 8px);position:relative}
+.bur.foto::after{content:"";position:absolute;inset:6px 30% 6px 8px;background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(30,40,80,.3) 10px 11px)}
+/* app */
+.app{position:absolute;inset:0;padding:30px 10px 10px;display:flex;flex-direction:column;gap:7px}
+.app h5{font:800 18px/1 var(--titulo);margin:0 0 3px;letter-spacing:-.02em}
+.fila{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:12px;background:var(--suave);box-shadow:0 0 0 1px var(--linea);font-size:10px}
+.fila b{font-size:10.5px}.fila .der{margin-left:auto;font-weight:800;font-size:11px}
+.fila.yo{background:rgba(239,48,147,.10);box-shadow:0 0 0 1.5px var(--magenta)}
+.pos{width:16px;text-align:center;font-weight:800;color:var(--tinta2)}
+.blob{width:18px;height:18px;border-radius:50%;flex:none}
+.campo{height:30px;border-radius:10px;background:var(--suave);box-shadow:0 0 0 1px var(--linea);font-size:10px;display:flex;align-items:center;padding:0 9px;color:var(--tinta2)}
+.campo.on{box-shadow:0 0 0 1.5px var(--magenta);color:var(--tinta);font-weight:700}
+.bot{height:32px;border-radius:999px;background:var(--magenta);color:#fff;font:800 11px/32px var(--texto);text-align:center;margin-top:auto}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chips i{font-style:normal;font:700 9px/1 var(--texto);padding:5px 7px;border-radius:999px;background:var(--velo)}
+.chips i.on{background:var(--magenta);color:#fff}
+.partido{border-radius:14px;background:var(--suave);box-shadow:0 0 0 1px var(--linea);padding:9px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px;font-size:9.5px;text-align:center}
+.casco{width:26px;height:22px;border-radius:12px 12px 5px 10px;margin:0 auto 3px;position:relative}
+.casco::after{content:"";position:absolute;left:30%;right:14%;top:42%;height:3px;background:rgba(255,255,255,.85);border-radius:2px}
+.marc{display:flex;gap:4px;align-items:center}
+.marc span{width:28px;height:30px;border-radius:9px;background:#fff;box-shadow:0 0 0 1.5px var(--magenta);display:grid;place-items:center;font:800 15px/1 var(--titulo)}
+/* boleto de WhatsApp */
+.prev{background:#fff;border-radius:9px;overflow:hidden;align-self:flex-end;width:86%;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.prev .img{height:62px;background:linear-gradient(135deg,var(--magenta),#7a1c8c);position:relative}
+.prev .img::before{content:"23";position:absolute;left:8px;top:6px;font:800 22px/1 var(--titulo);color:#fff}
+.prev .img::after{content:"FAMILIA";position:absolute;right:8px;bottom:7px;font:800 12px/1 var(--titulo);color:var(--lima);letter-spacing:.02em}
+.prev p{margin:0;padding:5px 7px;font-size:8.5px;line-height:1.3;color:#333}
+/* pantalla bloqueada */
+.bloq{position:absolute;inset:0;color:#fff;text-align:center;padding-top:30px;background:radial-gradient(120% 70% at 50% 0%,#3b2160,#0d0a17 70%)}
+.bloq .h{font:300 44px/1 var(--texto);letter-spacing:-.02em}
+.bloq .d{font-size:10px;opacity:.8;margin-bottom:14px}
+.not{margin:0 8px 6px;text-align:left;border-radius:14px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);padding:8px 9px;font-size:9.5px;line-height:1.3;display:flex;gap:7px}
+.not .ic{width:20px;height:20px;border-radius:6px;background:#fff;flex:none;display:grid;place-items:center;font:800 9px/1 var(--titulo);color:var(--magenta)}
+.not b{display:block;font-size:10px}
+.la{margin:0 8px;border-radius:16px;background:rgba(10,8,18,.82);padding:9px;text-align:left;font-size:9px}
+.la .fila2{display:flex;align-items:center;justify-content:space-between}
+.la .sc{font:800 20px/1 var(--titulo)}
+.la .mom{opacity:.7;font-size:8.5px;text-align:center;margin-top:3px}
+.la .yo{margin-top:7px;padding-top:6px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center}
+.anillo{width:24px;height:24px;border-radius:50%;background:conic-gradient(var(--verde) 0 120deg,#0c0b12 120deg 124deg,var(--verde) 124deg 236deg,#0c0b12 236deg 240deg,var(--ambar) 240deg 356deg,#0c0b12 356deg);display:grid;place-items:center}
+.anillo::after{content:"";width:16px;height:16px;border-radius:50%;background:rgba(10,8,18,1)}
+.isla{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:120px;height:26px;border-radius:999px;background:#000;color:#fff;font:800 10px/26px var(--texto);display:flex;justify-content:space-between;padding:0 10px;z-index:2}
+/* UeP */
+.vidas{display:flex;gap:3px}.vidas i{width:11px;height:10px;background:var(--magenta);clip-path:path("M5.5 10 0.8 5.3A2.7 2.7 0 0 1 5.5 1.8 2.7 2.7 0 0 1 10.2 5.3Z")}
+.vidas i.off{background:#d9d6e0}
+.rej{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.eq{border-radius:10px;background:var(--suave);box-shadow:0 0 0 1px var(--linea);padding:6px 2px;text-align:center;font:700 8.5px/1.1 var(--texto)}
+.eq.on{background:rgba(216,255,94,.5);box-shadow:0 0 0 1.5px var(--lima-t)}
+.eq.no{opacity:.35}
+.jersey{width:22px;height:20px;margin:0 auto 3px;clip-path:polygon(25% 0,75% 0,100% 22%,88% 40%,80% 32%,80% 100%,20% 100%,20% 32%,12% 40%,0 22%)}
+/* Fantasy */
+.cancha{flex:1;border-radius:14px;background:repeating-linear-gradient(0deg,#2f9e55 0 18px,#2a9150 18px 36px);position:relative;overflow:hidden}
+.cancha::before{content:"";position:absolute;left:50%;top:-24px;width:70px;height:48px;transform:translateX(-50%);border:1.5px solid rgba(255,255,255,.5);border-radius:50%}
+.jug{position:absolute;width:22px;transform:translateX(-50%);text-align:center;font:700 7px/1.1 var(--texto);color:#fff}
+.jug i{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 2px;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.15)}
+.jug b{display:block;background:var(--lima);color:var(--lima-t);border-radius:5px;font-size:7px;padding:1px 0;margin-top:1px}
+.pres{display:flex;justify-content:space-between;font:700 10px/1 var(--texto);padding:2px 2px 0}
+.pres b{color:var(--magenta-t)}
+/* cierre */
+.fin{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px}
+.fin .v{font:800 64px/.9 var(--titulo);color:var(--magenta);letter-spacing:-.04em}
+.fin .u{font:800 14px/1 var(--titulo)}
+.fin .s{font-size:10px;color:var(--tinta2)}
+.fin .ligas{font-size:8.5px;color:var(--tinta3);line-height:1.4}
+.portada{position:absolute;inset:0;background:var(--tinta);color:#fff;padding:30px 12px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.portada .n{font:800 70px/.85 var(--titulo);color:var(--lima)}
+.portada .q{font:800 19px/1.05 var(--titulo)}
+.tres{display:flex;gap:5px;margin-top:6px}.tres i{flex:1;height:44px;border-radius:10px;font-style:normal;font:800 8.5px/1.1 var(--titulo);display:grid;place-items:center;text-align:center;padding:3px}
+/* Guion */
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-top:18px}
+@media(max-width:980px){.cols{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:980px){.cols3{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;font:700 12.5px/1.2 var(--texto);color:var(--tinta2);padding:8px 10px;border-bottom:1px solid var(--linea)}
+td{padding:10px;border-bottom:1px solid var(--linea);vertical-align:top}
+td:first-child{font-weight:700;white-space:nowrap;color:var(--magenta-t)}
+td em{font-style:normal;font-weight:700}
+.caja{border-radius:20px;background:var(--suave);padding:16px 18px;box-shadow:0 0 0 1px var(--linea);margin:0 0 14px}
+.caja h4{font:800 16px/1.2 var(--titulo);margin:0 0 8px}
+.caja ul{margin:0;padding-left:18px;font-size:14.5px}
+.caja li{margin:0 0 5px}
+.pros{list-style:none;padding:0!important}
+.pros li{display:flex;gap:8px}
+.pros li::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:8px;flex:none;background:var(--verde)}
+.pros li.con::before{background:var(--magenta)}
+.txt{position:relative;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--linea);padding:12px 14px 12px;margin:0 0 10px}
+.txt .r{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;font:700 12.5px/1 var(--texto);color:var(--tinta2)}
+.txt p{margin:0;font-size:14.5px;white-space:pre-line}
+.copiar{font:700 12.5px/1 var(--texto);padding:8px 12px;border-radius:999px;background:var(--velo);min-height:32px}
+.copiar.ok{background:var(--lima);color:var(--lima-t)}
+/* Reglas y semana */
+.reglas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.reglas{grid-template-columns:minmax(0,1fr)}}
+.reglas div{border-radius:20px;padding:16px;background:var(--suave);box-shadow:0 0 0 1px var(--linea)}
+.reglas b{display:block;font:800 16px/1.2 var(--titulo);margin:0 0 4px}
+.reglas p{margin:0;font-size:14.5px;color:var(--tinta2)}
+.dias{display:flex;flex-direction:column;gap:8px}
+.dia{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:12px 14px;border-radius:16px;background:var(--suave);box-shadow:0 0 0 1px var(--linea);font-size:15px}
+.dia b{font:800 15px/1.3 var(--titulo)}
+.dia .camb{color:var(--magenta-t);font-weight:700}
+@media(max-width:560px){.dia{grid-template-columns:minmax(0,1fr);gap:2px}}
+.ds{counter-reset:d;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.ds li{border-radius:18px;padding:14px 16px;background:#fff;box-shadow:0 0 0 1px var(--linea)}
+.ds li b{font:800 16px/1.25 var(--titulo)}
+.ds li p{margin:4px 0 0;color:var(--tinta2);font-size:14.5px}
+.ds li .yo{display:inline-block;margin-top:8px;font:700 12.5px/1 var(--texto);background:var(--lima);color:var(--lima-t);padding:6px 9px;border-radius:999px}
+.nota{font-size:13px;color:var(--tinta3);margin:8px 0 0}
+@media(prefers-reduced-motion:no-preference){.copiar{transition:background .2s}}
+</style>
+</head>
+<body>
+<main class="pag">
+<p class="etapa">Etapa 6 · Marketing · semana 1 · artefacto 78 · 21 de diciembre de 2026</p>
+<h1>Video 1, otra vez: que se entienda para qué sirve la app</h1>
+<p class="entrada">«Claudini ahora es Pronos» solo le habla a quien vio a Claudini, y casi nadie lo vio: el cambio de nombre pasaría sin que nadie lo note. Este primer video tiene que explicarle la app a un desconocido en veinte segundos. Aquí van tres videos distintos de verdad, uno para cada tipo de persona, todos sin ti a cuadro y sin escenas de Gemini: con tus grabaciones de la app, imágenes que yo dibujo y el texto de CapCut.</p>
+
+<nav class="nav scroll" aria-label="Secciones">
+ <a href="#elige">Elige</a><a href="#a">A · El organizador</a><a href="#b">B · Un partido</a><a href="#c">C · Tres juegos</a><a href="#reglas">Reglas comunes</a><a href="#semana">Qué cambia en la semana</a><a href="#decisiones">Decisiones</a>
+</nav>
+
+<section id="elige">
+ <div class="decide">
+  <div class="op rec"><span class="let">A</span><b>¿Tú llevas la quiniela?</b><p>Para el que organiza a la familia o a la oficina: el caos del chat contra la app que cierra, califica y avisa sola. Es «Deja el Excel» de la v1, que fue lo mejor que publicamos, puesto al día con el enlace de grupo.</p><span class="chip">Recomendado para el miércoles 23</span></div>
+  <div class="op"><span class="let">B</span><b>Así se vive un partido</b><p>Para el aficionado que juega solo: la pantalla bloqueada con tus puntos en vivo, el aviso antes del cierre y la tabla del lunes. Es lo que nadie más tiene, pero hay que grabarlo durante un partido.</p></div>
+  <div class="op"><span class="let">C</span><b>Tres juegos, una app</b><p>Para el que no sabe qué es: quiniela, Último en pie y Fantasy en cinco segundos cada uno. Va con la portada C que elegiste y le abre la puerta al Fantasy de la Liga MX del 8 de enero.</p></div>
+ </div>
+ <p class="nota">Los tres sirven y se pueden usar en orden: A el miércoles 23, B grabado en Navidad para el fin de semana, y C en la semana 2, antes del Clausura. Lo que eliges aquí es cuál va primero.</p>
+</section>
+
+<section class="video" id="a">
+ <div class="cabv"><span class="let">A</span><h2>¿Tú llevas la quiniela de la familia?</h2></div>
+ <div class="meta"><span class="rec">Recomendado</span><span>19 segundos</span><span>0 escenas de Gemini</span><span>Tu parte: unos 25 min de grabación</span><span>Para el organizador</span></div>
+ <p class="idea">El problema que todo organizador conoce, en un chat de WhatsApp que se ve real y se cae a pedazos, y después la app que lo resuelve en tres toques. El organizador es el que más vale: uno trae a su grupo entero. En Navidad, con la NFL del 25 y la familia junta, el chat de «la quiniela de la familia» existe en miles de casas.</p>
+ <div class="tira" id="tiraA"></div>
+ <div class="cols">
+  <div>
+   <h3>Guion</h3>
+   <div class="scroll"><table class="stack"><thead><tr><th>Segundos</th><th>Imagen</th><th>Texto encima (CapCut)</th></tr></thead><tbody>
+    <tr><td>0–3</td><td>El chat «Quiniela Navidad» a pantalla completa, subiendo rápido: «¿ya mandaron?», la foto de una hoja a mano, «Toño no ha llenado». Te lo dejo dibujado.</td><td><em>¿Tú llevas la quiniela de la familia?</em></td></tr>
+    <tr><td>3–6</td><td>El mismo chat, más mensajes encima: «¿cuánto quedó el de los Packers?», «¿quién calificó?», «yo puse 24-17 te lo juro».</td><td><em>¿Calificar a mano? ¿Perseguir al que no llenó?</em></td></tr>
+    <tr><td>6–10</td><td>Corte con barrido. Tu grabación: Grupos › Crear › «Familia» › NFL › Compartir. Al doble de velocidad.</td><td><em>Creas el grupo y mandas el enlace</em></td></tr>
+    <tr><td>10–12</td><td>El boleto del grupo pegado en WhatsApp: la tarjeta de jaffett23.com/g/… que ya existe.</td><td><em>Entran con un toque</em></td></tr>
+    <tr><td>12–16</td><td>Tu grabación: la tabla del grupo con puntos, después de un partido calificado.</td><td><em>Cierra sola a la hora del partido. Califica sola.</em></td></tr>
+    <tr><td>16–19</td><td>Cierre blanco: el 23 rosa, la dirección y las seis ligas en chico.</td><td><em>Gratis · Sin apuestas</em> · jaffett23.com/app</td></tr>
+   </tbody></table></div>
+   <p class="nota">Audio: una pista de la biblioteca comercial con golpe en el segundo 6, que es donde entra la app. Sin voz: Facebook e Instagram se ven sin sonido casi siempre, y así no gastamos una voz que nadie conoce.</p>
+  </div>
+  <div>
+   <div class="caja"><h4>Qué grabas tú</h4><ul>
+    <li>Crear un grupo «Familia» de la NFL y tocar Compartir (pantalla del iPhone, 30 s). Lo borras al terminar.</li>
+    <li>Pegar su enlace en un chat tuyo para que salga el boleto (10 s).</li>
+    <li>La tabla de un grupo tuyo con puntos (10 s). Yo te digo cuál tiene mejores números.</li>
+   </ul></div>
+   <div class="caja"><h4>Qué hago yo</h4><ul>
+    <li>El chat dibujado, en dos cuadros (como la hoja de «Deja el Excel»), con nombres inventados y sin dinero.</li>
+    <li>El cierre blanco en 1080 × 1920.</li>
+    <li>El orden de montaje en CapCut, segundo a segundo, y los textos de las tres redes.</li>
+   </ul></div>
+   <div class="caja"><h4>A favor y en contra</h4><ul class="pros">
+    <li>Es la fórmula que ya funcionó: «Deja el Excel» fue lo que más se vio en la v1.</li>
+    <li>Le habla al que trae a diez o quince personas de una vez.</li>
+    <li>Se puede grabar hoy mismo; no depende de que haya partido.</li>
+    <li class="con">No enseña Último en pie ni Fantasy: solo la quiniela.</li>
+    <li class="con">En TikTok pierde la palabra que lo explica todo («quiniela»).</li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="video" id="b">
+ <div class="cabv"><span class="let">B</span><h2>Así se vive un partido</h2></div>
+ <div class="meta"><span>21 segundos</span><span>0 escenas de Gemini</span><span>Tu parte: grabar durante un partido</span><span>Para el que juega solo</span></div>
+ <p class="idea">Un partido contado desde el teléfono, en orden: el aviso antes del cierre, el marcador puesto en tres toques, la pantalla bloqueada con el marcador real y tus puntos moviéndose, y el resumen del lunes. Empieza por el final, la pantalla bloqueada, porque es lo que nadie ha visto en otra app de quinielas.</p>
+ <div class="tira" id="tiraB"></div>
+ <div class="cols">
+  <div>
+   <h3>Guion</h3>
+   <div class="scroll"><table class="stack"><thead><tr><th>Segundos</th><th>Imagen</th><th>Texto encima (CapCut)</th></tr></thead><tbody>
+    <tr><td>0–3</td><td>La pantalla bloqueada con la tarjeta en vivo: marcador, minuto y tu anillo de puntos.</td><td><em>Mis puntos, en vivo, sin abrir nada</em></td></tr>
+    <tr><td>3–6</td><td>Rebobinado rápido. La notificación «Cierra en 1 h · te faltan 3».</td><td><em>Una hora antes, me avisa</em></td></tr>
+    <tr><td>6–10</td><td>Tu grabación: abres la notificación y pones 24–20 en el partido.</td><td><em>Pongo mi marcador</em></td></tr>
+    <tr><td>10–14</td><td>La Isla Dinámica durante el partido, con un touchdown: el anillo pasa de ámbar a verde.</td><td><em>Atinas el marcador: 3 puntos</em></td></tr>
+    <tr><td>14–18</td><td>La pestaña En vivo: la tabla de tus amigos moviéndose.</td><td><em>Y ves cómo vas contra tus amigos</em></td></tr>
+    <tr><td>18–21</td><td>Cierre blanco con la dirección.</td><td><em>Gratis · Sin apuestas</em> · jaffett23.com/app</td></tr>
+   </tbody></table></div>
+   <p class="nota">La tarjeta en vivo y la Isla son del iPhone (la 2.1.0 está en la App Store desde el 12 de diciembre). En Android todavía no hay producción: el texto de la publicación lo dice sin prometerla.</p>
+  </div>
+  <div>
+   <div class="caja"><h4>Qué grabas tú</h4><ul>
+    <li>Durante un partido (el de hoy a las 19:15 o los de Navidad): la pantalla bloqueada con la tarjeta, 15 s, y la Isla con otra app abierta, 15 s.</li>
+    <li>Una hora antes: la notificación del cierre, y poner el marcador al abrirla.</li>
+    <li>La pestaña En vivo con el partido corriendo, 15 s.</li>
+   </ul></div>
+   <div class="caja"><h4>Qué hago yo</h4><ul>
+    <li>La lista de tomas con la hora exacta de cada una.</li>
+    <li>El cierre, el montaje y los textos.</li>
+    <li>Si falla una toma en vivo, la tarjeta del lunes «Tu jornada» como cuadro de reserva.</li>
+   </ul></div>
+   <div class="caja"><h4>A favor y en contra</h4><ul class="pros">
+    <li>Enseña lo único que ninguna otra app de quinielas tiene en México.</li>
+    <li>Se ve como producto terminado, no como anuncio.</li>
+    <li class="con">Depende de un partido en vivo y de grabar en el momento justo.</li>
+    <li class="con">Lo mejor es de iPhone, y la mitad del público es de Android.</li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="video" id="c">
+ <div class="cabv"><span class="let">C</span><h2>Tres juegos, una app</h2></div>
+ <div class="meta"><span>20 segundos</span><span>0 escenas de Gemini</span><span>Tu parte: unos 20 min de grabación</span><span>Para el que no sabe qué es</span></div>
+ <p class="idea">Un menú en movimiento: tres juegos, una regla de una línea cada uno y su pantalla. Es la misma idea de la portada C de Facebook que elegiste, así que quien llega del video al perfil ve lo mismo. Además deja anunciado el Fantasy de la Liga MX, que arranca el 8 de enero.</p>
+ <div class="tira" id="tiraC"></div>
+ <div class="cols">
+  <div>
+   <h3>Guion</h3>
+   <div class="scroll"><table class="stack"><thead><tr><th>Segundos</th><th>Imagen</th><th>Texto encima (CapCut)</th></tr></thead><tbody>
+    <tr><td>0–2</td><td>Fondo tinta, un 3 enorme en lima y tres fichas de color.</td><td><em>3 juegos gratis para el futbol y la NFL</em></td></tr>
+    <tr><td>2–7</td><td>Tu grabación: pones un marcador en la quiniela.</td><td><em>Quiniela: atina el marcador. Hasta 3 puntos por partido</em></td></tr>
+    <tr><td>7–12</td><td>Tu grabación: Último en pie, eliges un equipo y se ven las vidas.</td><td><em>Último en pie: elige uno que gane. Sin repetir. 5 vidas</em></td></tr>
+    <tr><td>12–17</td><td>Tu grabación: la cancha del Fantasy con el presupuesto.</td><td><em>Fantasy: arma tu once con 150. Liga MX desde el 8 de enero</em></td></tr>
+    <tr><td>17–20</td><td>Cierre blanco.</td><td><em>Con tu grupo o contra todo México · Gratis · Sin apuestas</em></td></tr>
+   </tbody></table></div>
+   <p class="nota">Si eliges C, sustituye al informativo del martes «Cómo se juega en 15 segundos»: dirían casi lo mismo.</p>
+  </div>
+  <div>
+   <div class="caja"><h4>Qué grabas tú</h4><ul>
+    <li>Poner un marcador en un partido de la NFL (10 s).</li>
+    <li>Último en pie de la NFL: la elección de la jornada y tus corazones (10 s).</li>
+    <li>Fantasy de LaLiga o la Premier: la cancha y el presupuesto (10 s).</li>
+   </ul></div>
+   <div class="caja"><h4>Qué hago yo</h4><ul>
+    <li>El cuadro del 3 y el cierre, en 1080 × 1920.</li>
+    <li>El montaje y los textos, con la versión de TikTok aparte.</li>
+   </ul></div>
+   <div class="caja"><h4>A favor y en contra</h4><ul class="pros">
+    <li>Es el que mejor responde «¿qué es esto?».</li>
+    <li>Hace juego con la portada y con el concepto C del plan.</li>
+    <li class="con">Tres ideas en 20 segundos: se recuerda menos cada una.</li>
+    <li class="con">No tiene un problema que duela; es un catálogo.</li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="secc" id="textos">
+ <h2>Los textos para publicar</h2>
+ <p class="l">Uno por video y por red. En TikTok no van «quiniela», «apuestas», «pronóstico» ni «+18»: ahí nos borraron videos en la v1.</p>
+ <div class="cols3" id="textosCols"></div>
+</section>
+
+<section class="secc" id="reglas">
+ <h2>Lo que comparten los tres</h2>
+ <div class="reglas">
+  <div><b>El primer segundo es la pregunta</b><p>El texto de arriba está desde el cuadro 1, y el cuadro 1 ya se mueve. Nada de logo al principio.</p></div>
+  <div><b>Se entiende sin sonido</b><p>Todo lo que importa va escrito. La música acompaña, no explica.</p></div>
+  <div><b>Una sola dirección</b><p>jaffett23.com/app con el código de cada red (fb, ig, tt) en el enlace del texto y de la historia. El de la bio no se toca.</p></div>
+  <div><b>Gratis y sin apuestas, dicho una vez</b><p>Al cierre. Nunca premios, dinero ni «el que pierda paga».</p></div>
+  <div><b>Sin escudos ni logotipos</b><p>Los equipos son cascos y jerseys de colores, como en la app. Los nombres del chat, inventados.</p></div>
+  <div><b>Pronos se queda para después</b><p>Sale el jueves 24 en el video de Navidad, como rival. Primero la gente tiene que saber qué es la app.</p></div>
+ </div>
+</section>
+
+<section class="secc" id="semana">
+ <h2>Qué cambia en la semana 1</h2>
+ <p class="l">Solo se mueve lo que dependía del relanzamiento. Lo demás del artefacto 71 sigue igual.</p>
+ <div class="dias">
+  <div class="dia"><b>Lun 21</b><span><span class="camb">Nuevo:</span> si eliges B, la primera toma puede ser el partido de hoy a las 19:15.</span></div>
+  <div class="dia"><b>Mar 22</b><span><span class="camb">Cambia:</span> en vez de las dos escenas de Gemini de «Claudini ahora es Pronos», grabas las tomas del video elegido (20 a 30 min). Yo te dejo el chat dibujado, el cierre y el montaje en la mañana. El informativo sigue, salvo si eliges C.</span></div>
+  <div class="dia"><b>Mié 23</b><span><span class="camb">Cambia:</span> a las 20:00 se publica el video elegido, Facebook primero. El cambio de nombre se queda en una historia y en la bio, sin video.</span></div>
+  <div class="dia"><b>Jue 24</b><span>Igual: el video de Navidad presenta a Pronos como rival («ya llenó los tres, ¿le ganas?»). Ahí se conoce por primera vez, sin pasado que explicar.</span></div>
+  <div class="dia"><b>Sáb 26</b><span>Igual: el remate «Pronos vs ustedes».</span></div>
+ </div>
+</section>
+
+<section class="secc" id="decisiones">
+ <h2>Lo que necesito que decidas</h2>
+ <ol class="ds">
+  <li><b>D1 · Cuál va el miércoles 23</b><p>A, B o C. Los otros dos quedan para las semanas 1 y 2.</p><span class="yo">Recomiendo A</span></li>
+  <li><b>D2 · Sin voz, solo texto y música</b><p>La otra opción es la voz de Pronos de Gemini, pero cuesta escenas y es una voz que nadie conoce todavía.</p><span class="yo">Recomiendo sin voz</span></li>
+  <li><b>D3 · El cambio de nombre se queda en historia y bio</b><p>No gasta video. Si un día Pronos ya tiene público, el «antes se llamaba Claudini» se puede contar como broma.</p><span class="yo">Recomiendo que sí</span></li>
+  <li><b>D4 · Los nombres del chat de A, inventados</b><p>«Toño», «Tía Lupe», «Primo Beto»: ningún familiar real, sin dinero en ningún mensaje.</p><span class="yo">Recomiendo que sí</span></li>
+ </ol>
+</section>
+</main>
+
+<script>
+{
+const C={gb:["#203731","#FFB612"],chi:["#0B162A","#C83803"],kc:["#E31837","#FFB81C"],buf:["#00338D","#C60C30"],den:["#FB4F14","#002244"],la:["#003594","#FFA300"],sea:["#002244","#69BE28"],phi:["#004C54","#A5ACAF"]};
+const casco=(k)=>`<div class="casco" style="background:${C[k][0]};box-shadow:inset -4px 0 0 ${C[k][1]}"></div>`;
+const rot=(t,p)=>t?`<div class="rotulo ${p||"arr"}">${t}</div>`:"";
+const bur=(q,t,yo)=>`<div class="bur${yo?" yo":""}">${q?`<s style="color:${q[1]}">${q[0]}</s>`:""}${t}</div>`;
+const T="Quiniela Navidad 🎄";
+const P={
+ chat1:o=>`<div class="chat"><div class="cb">${T}</div>${bur(["Tía Lupe","#c2185b"],"¿ya mandaron los del jueves?")}${bur(["Primo Beto","#1565c0"],"yo ya")}<div class="bur foto"></div>${bur(["Tía Lupe","#c2185b"],"Toño no ha llenado")}${bur(null,"¿alguien tiene la hoja?",1)}</div>${rot(o,"aba")}`,
+ chat2:o=>`<div class="chat"><div class="cb">${T}</div>${bur(["Toño","#2e7d32"],"¿cuánto quedó el de los Packers?")}${bur(["Primo Beto","#1565c0"],"¿quién calificó?")}${bur(["Toño","#2e7d32"],"yo puse 24-17 te lo juro")}${bur(["Tía Lupe","#c2185b"],"la foto no se ve")}${bur(null,"😩",1)}</div>${rot(o,"med")}`,
+ crear:o=>`<div class="app"><h5>Nuevo grupo</h5><div class="campo on">Familia</div><div class="chips"><i class="on">NFL</i><i>Liga MX</i><i>Champions</i><i>LaLiga</i></div><div class="chips"><i class="on">Quiniela</i><i>Último en pie</i></div><div class="bot">Compartir</div></div>${rot(o,"med")}`,
+ boleto:o=>`<div class="chat"><div class="cb">${T}</div>${bur(["Tía Lupe","#c2185b"],"¿y ahora?")}<div class="prev"><div class="img"></div><p><b>Familia · NFL</b><br>jaffett23.com/g/K7Q2</p></div>${bur(["Primo Beto","#1565c0"],"ya entré 🙌")}</div>${rot(o,"aba")}`,
+ tabla:o=>`<div class="app"><h5>Familia</h5>${[["1","Primo Beto","#1565c0",14],["2","Tú","#EF3093",12,1],["3","Tía Lupe","#c2185b",9],["4","Toño","#2e7d32",7],["5","Pronos","#0C0B12",6]].map(r=>`<div class="fila${r[4]?" yo":""}"><span class="pos">${r[0]}</span><span class="blob" style="background:${r[2]}"></span><b>${r[1]}</b><span class="der">${r[3]}</span></div>`).join("")}</div>${rot(o,"aba")}`,
+ fin:o=>`<div class="fin"><div class="v">23</div><div class="u">jaffett23.com/app</div><div class="s">${o||"Gratis · Sin apuestas"}</div><div class="ligas">NFL · Liga MX · Champions<br>LaLiga · Premier · Serie A</div></div>`,
+ vivo:o=>`<div class="bloq"><div class="h">19:52</div><div class="d">lunes 21 de diciembre</div><div class="la"><div class="fila2">${casco("buf")}<span class="sc">17</span><span>–</span><span class="sc">14</span>${casco("den")}</div><div class="mom">3Q 4:12</div><div class="yo"><span>Tu marcador 24–20</span><span class="anillo"></span></div></div></div>${rot(o,"aba")}`,
+ aviso:o=>`<div class="bloq"><div class="h">18:15</div><div class="d">lunes 21 de diciembre</div><div class="not"><span class="ic">23</span><span><b>Cierra en 1 h</b>Te faltan 3 marcadores de la NFL</span></div></div>${rot(o,"aba")}`,
+ poner:o=>`<div class="app"><h5>NFL · Semana 16</h5><div class="partido"><div>${casco("buf")}BUF</div><div class="marc"><span>24</span><span>20</span></div><div>${casco("den")}DEN</div></div><div class="partido"><div>${casco("gb")}GB</div><div class="marc"><span style="box-shadow:0 0 0 1px var(--linea)"> </span><span style="box-shadow:0 0 0 1px var(--linea)"> </span></div><div>${casco("chi")}CHI</div></div></div>${rot(o,"aba")}`,
+ isla:o=>`<div class="tel-in" style="position:absolute;inset:0;background:linear-gradient(180deg,#e8eef8,#fff)"><div class="isla"><span>BUF 24</span><span class="anillo" style="width:18px;height:18px;margin-top:4px;background:conic-gradient(var(--verde) 0 356deg,#000 356deg)"></span><span>14 DEN</span></div><div style="position:absolute;top:44px;left:10px;right:10px;display:flex;flex-direction:column;gap:6px">${[1,2,3,4].map(()=>`<div style="height:34px;border-radius:10px;background:rgba(0,0,0,.05)"></div>`).join("")}</div></div>${rot(o,"aba")}`,
+ amigos:o=>`<div class="app"><h5>En vivo</h5><div class="chips"><i class="on">Amigos</i><i>México</i></div>${[["1","Tú","#EF3093","+5",1],["2","Ana","#7b1fa2","+3"],["3","Pronos","#0C0B12","+2"],["4","Luis","#00838f","+1"]].map(r=>`<div class="fila${r[4]?" yo":""}"><span class="pos">${r[0]}</span><span class="blob" style="background:${r[2]}"></span><b>${r[1]}</b><span class="der" style="color:var(--verde)">${r[3]}</span></div>`).join("")}</div>${rot(o,"aba")}`,
+ tres:o=>`<div class="portada"><div class="n">3</div><div class="q">juegos gratis para el futbol y la NFL</div><div class="tres"><i style="background:var(--magenta)">Quiniela</i><i style="background:var(--lima);color:var(--lima-t)">Último en pie</i><i style="background:#fff;color:var(--tinta)">Fantasy</i></div></div>`,
+ uep:o=>`<div class="app"><h5>Último en pie</h5><div class="vidas"><i></i><i></i><i></i><i></i><i class="off"></i></div><div class="rej">${[["gb",""],["kc","no"],["buf","on"],["den",""],["la",""],["sea","no"]].map(e=>`<div class="eq ${e[1]}"><div class="jersey" style="background:linear-gradient(90deg,${C[e[0]][0]} 0 70%,${C[e[0]][1]} 70%)"></div>${e[0].toUpperCase()}</div>`).join("")}</div></div>${rot(o,"aba")}`,
+ fan:o=>`<div class="app"><div class="pres"><span>Fantasy · LaLiga</span><b>144 / 150</b></div><div class="cancha">${[[50,14,"9"],[24,30,"7"],[76,30,"11"],[34,52,""],[66,52,"6"],[50,46,"3"],[16,72,""],[40,74,"2"],[60,74,""],[84,72,"1"],[50,90,""]].map(j=>`<div class="jug" style="left:${j[0]}%;top:${j[1]}%"><i></i>${j[2]?`<b>${j[2]}</b>`:""}</div>`).join("")}</div></div>${rot(o,"aba")}`,
+};
+const V={
+ A:[["0–3","chat1","¿Tú llevas la quiniela de la familia?","El chat que se cae a pedazos"],["3–6","chat2","¿Calificar a mano? ¿Perseguir al que no llenó?","Más caos, más rápido"],["6–10","crear","Creas el grupo y mandas el enlace","Tu grabación, al doble"],["10–12","boleto","Entran con un toque","El boleto del enlace en el chat"],["12–16","tabla","Cierra sola y califica sola","La tabla del grupo"],["16–19","fin","","Cierre"]],
+ B:[["0–3","vivo","Mis puntos, en vivo, sin abrir nada","Pantalla bloqueada"],["3–6","aviso","Una hora antes, me avisa","El aviso del cierre"],["6–10","poner","Pongo mi marcador","Tu grabación"],["10–14","isla","Atinas el marcador: 3 puntos","La Isla con el anillo verde"],["14–18","amigos","Y ves cómo vas contra tus amigos","En vivo"],["18–21","fin","","Cierre"]],
+ C:[["0–2","tres","","La portada del video"],["2–7","poner","Quiniela: atina el marcador","Hasta 3 puntos por partido"],["7–12","uep","Último en pie: elige uno que gane","Sin repetir · 5 vidas"],["12–17","fan","Fantasy: arma tu once con 150","Liga MX desde el 8 de enero"],["17–20","fin","Con tu grupo o contra todo México","Cierre"]],
+};
+for(const k in V){document.getElementById("tira"+k).innerHTML=V[k].map(f=>`<div class="cuadro"><div class="t"><span>${f[0]} s</span><i>${k}</i></div><div class="tel">${P[f[1]](f[2])}</div><p class="pie">${f[3]}</p></div>`).join("");}
+
+const X=[
+ ["A · Facebook e Instagram","¿Tú eres el que lleva la quiniela de la familia? 🎄\nCrea el grupo, manda el enlace y Jaffett23 cierra, califica y avisa solo. NFL de Navidad, Liga MX, Champions y las ligas de Europa.\nGratis y sin apuestas 👉 jaffett23.com/app?r=fb"],
+ ["A · TikTok","¿Tú llevas los marcadores de la familia? 🎄 Crea el grupo, manda el enlace y la app cierra, califica y avisa sola. Gratis. Link en el perfil."],
+ ["B · Facebook e Instagram","Tus puntos en la pantalla bloqueada, en vivo, mientras corre el partido 🏈\nTe avisa antes del cierre, pones tu marcador y ves cómo vas contra tus amigos. En iPhone; Android, muy pronto en Google Play.\nGratis y sin apuestas 👉 jaffett23.com/app?r=fb"],
+ ["B · TikTok","Mis puntos en vivo en la pantalla bloqueada 🏈 Pones el marcador, la app te avisa y te dice cómo vas contra tus amigos. Gratis. Link en el perfil."],
+ ["C · Facebook e Instagram","Tres juegos gratis en una app ⚽🏈\nQuiniela: atina el marcador. Último en pie: elige uno que gane. Fantasy: arma tu once con 150, y la Liga MX llega el 8 de enero.\nCon tu grupo o contra todo México, sin apuestas 👉 jaffett23.com/app?r=fb"],
+ ["C · TikTok","3 juegos gratis para el futbol y la NFL ⚽🏈 Atina el marcador, elige uno que gane o arma tu once. Con tu grupo o contra todo México. Link en el perfil."],
+];
+document.getElementById("textosCols").innerHTML=["A","B","C"].map(l=>`<div>${X.filter(x=>x[0][0]===l).map((x,i)=>`<div class="txt"><div class="r"><span>${x[0]}</span><button class="copiar" data-i="${X.indexOf(x)}">Copiar</button></div><p>${x[1]}</p></div>`).join("")}</div>`).join("");
+document.getElementById("textosCols").addEventListener("click",async e=>{const b=e.target.closest(".copiar");if(!b)return;try{await navigator.clipboard.writeText(X[+b.dataset.i][1]);b.textContent="Copiado";b.classList.add("ok");setTimeout(()=>{b.textContent="Copiar";b.classList.remove("ok")},1600)}catch(_){b.textContent="Selecciónalo a mano"}});
+addEventListener("claude:export",e=>e.detail.setRows("#textosCols",X.map(x=>({Texto:x[0],Contenido:x[1]}))));
+}
+</script>
+</body>
+</html>

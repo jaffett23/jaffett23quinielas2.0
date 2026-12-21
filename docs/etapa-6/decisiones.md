@@ -2163,3 +2163,26 @@ decisión abierta y uno de los cambios del plan de marketing (§14).
   Android web, portada, cookie del mismo día, rastreador, origen sin forma, sin `?r=`); la franja y la
   hoja a 390 px con RPC simuladas (scrollWidth 390, sin errores); Panel › Android con datos simulados.
   Sin probar: el registro real con la cookie (necesita la 080 aplicada) y el navegador de Android.
+
+### Producción, campaña de la App Store y lo elegido para las redes (21 de diciembre de 2026)
+
+- **080 APLICADA** por Braulio (~18:15 UTC): verificación toda en `true`, ensayo 14 de 14.
+- **OTA production** («Actualiza producción», 12:00 CDMX), selectiva: la base de producción (e8f1314)
+  más solo los cambios de la app de 683e859, sin los simuladores de la Champions y la Liga MX ni el
+  cambio de Live Activities (05246fa), que no tienen su OK. 2.1.0 grupo cad7a2b6, 2.0.0 grupo
+  b487d02b. Producción ya no es igual a main.
+- **Campaña de la App Store**: el proveedor (`pt`) está en Análisis › Adquisición › Campañas › +, no
+  en Fuentes. `APP_STORE_PROVEEDOR` puesto en Vercel; comprobado: `/app` en un iPhone con origen
+  manda a la ficha con `pt=…&ct=<origen>&mt=8`.
+- **Foto de perfil**: la original (el 23 rosa sobre blanco), ninguna de las tres variantes.
+  **Portada de Facebook**: C · Tres juegos.
+
+### El video 1 cambia (21 de diciembre de 2026, 13:18 CDMX)
+
+- Braulio: «no sirve que presentemos el cambio si casi nadie vio a Claudini; el cambio pasa
+  desapercibido». Pide tres videos que presenten la utilidad de la app y sus beneficios.
+- Artefacto 78 (`78-videos-utilidad.html`, https://claude.ai/artifact/AgVXNFfKupyLPgqc2x16zg):
+  A «¿Tú llevas la quiniela de la familia?» (el organizador, recomendado), B «Así se vive un partido»
+  (la pantalla bloqueada en vivo), C «Tres juegos, una app». Los tres sin escenas de Gemini y sin
+  voz. Por decidir: D1 cuál va el miércoles 23, D2 sin voz, D3 el cambio de nombre solo en historia y
+  bio, D4 nombres inventados en el chat de A.
