@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fantasy · la jornada de otro usuario desde la tabla · tres variantes</title>
+<meta name="claude:search" content="Tres variantes de un cuadro flotante que se abre al tocar a un usuario en la tabla de un fantasy de futbol: sus puntos por posición y cuáles le faltan, sin nombres de jugadores ni equipos. Mini cancha anclada a la fila, cuadro por líneas al centro, y cara a cara contra ti.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 81. Pedido por Braulio el 21 de diciembre de 2026 (13:40 de CDMX): en Fantasy › una liga › Tabla,
+   tocar a un usuario y que salga un cuadro flotando con lo que lleva en puntos, con su plantilla, sin decir
+   el jugador ni su equipo: solo los puntos de cada posición y cuáles le faltan.
+   Mismo lenguaje que 50 (Tabla C, la cancha A, lima para lo que suma) y 56 (la ficha que brota).
+   Colores de apps/movil/src/tema.ts. */
+:root {
+  --magenta: #EF3093; --magenta-tinta: #C81F78; --tinta: #0C0B12; --tinta-2: #5F5C6B; --tinta-3: #8E8B99;
+  --lima: #D8FF5E; --lima-tinta: #24330A; --lima-velo: rgba(216,255,94,.32); --verde: #18A058; --rojo-tinta: #B42318;
+  --azul: #1F86EA; --azul-velo: rgba(31,134,234,.10); --azul-tinta: #0F5FAE;
+  --linea: rgba(20,10,40,.10); --velo: rgba(20,10,40,.07);
+  --titulo: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #fff; color: var(--tinta); font: 15px/1.5 var(--texto); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, .fila:focus-visible, .podio-caja:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+.pagina { max-width: 1180px; margin: 0 auto; padding: 40px 16px 80px; }
+.etapa { font-size: 13px; color: var(--tinta-2); margin: 0 0 10px; font-weight: 600; }
+h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
+.entrada { color: var(--tinta-2); max-width: 80ch; margin: 0 0 10px; }
+.entrada b { color: var(--tinta); }
+.estados { position: sticky; top: 0; z-index: 30; padding: 12px 0; margin: 22px 0 18px; background: color-mix(in srgb, #fff 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: grid; gap: 6px; }
+.conmutador { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--velo); max-width: 100%; overflow-x: auto; scrollbar-width: none; justify-self: start; }
+.conmutador button { border: 0; background: none; padding: 8px 14px; min-height: 40px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--tinta-2); white-space: nowrap; }
+.conmutador button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+.leyenda { margin: 0; font-size: 13.5px; color: var(--tinta-2); }
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 1060px) { .tres { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+.var { display: flex; flex-direction: column; gap: 14px; }
+.var-cab { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.var-letra { font-family: var(--titulo); font-weight: 800; font-size: 20px; color: var(--magenta); }
+.var-nombre { font-family: var(--titulo); font-weight: 700; font-size: 20px; letter-spacing: -.015em; margin: 0; }
+.recomendada { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); align-self: center; }
+.var-idea { margin: 0; color: var(--tinta-2); font-size: 14px; min-height: 6.4em; }
+@media (max-width: 1060px) { .var-idea { min-height: 0; } }
+.notas { margin: 0 auto; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--tinta-2); max-width: 350px; width: 100%; }
+.notas li { position: relative; padding-left: 22px; }
+.notas li::before { content: "+"; position: absolute; left: 2px; font-weight: 700; color: var(--verde); }
+.notas li.menos::before { content: "–"; color: var(--rojo-tinta); }
+
+/* El teléfono con la Tabla de hoy (artefacto 50 · Tabla C) */
+.tel { position: relative; width: 100%; max-width: 350px; height: 720px; margin: 0 auto; border-radius: 46px; overflow: hidden; isolation: isolate; border: 1px solid #E3DFE6; box-shadow: 0 30px 60px -28px rgba(30,10,40,.32);
+  background: radial-gradient(90% 50% at 0% 0%, #FBD3E7 0%, transparent 70%), radial-gradient(90% 50% at 100% 100%, #D6E9FF 0%, transparent 70%), #fff; }
+.rollo { position: absolute; inset: 0; overflow: hidden; padding: 50px 14px 40px; display: grid; gap: 10px; align-content: start; transition: filter .2s, opacity .2s; }
+.tel.abierto .rollo { filter: saturate(.6); opacity: .45; }
+.tel.abierto.sin-velo .rollo { filter: none; opacity: 1; }
+.vidrio { background: rgba(255,255,255,.72); border: 1px solid var(--linea); border-radius: 24px; }
+.cab { padding: 14px 44px 14px 14px; position: relative; }
+.cab b { display: block; font-family: var(--titulo); font-size: 22px; letter-spacing: -.02em; line-height: 1.1; }
+.cab small { color: var(--tinta-2); font-size: 12px; }
+.cab .x { position: absolute; right: 9px; top: 9px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: var(--velo); color: var(--tinta-2); }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 4px; border-radius: 99px; background: var(--velo); }
+.seg span { text-align: center; padding: 7px 0; border-radius: 99px; font-size: 12.5px; font-weight: 600; color: var(--tinta-2); }
+.seg span.si { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px -2px rgba(20,10,40,.18); }
+.seg2 { grid-template-columns: 1fr 1fr; }
+.chips { display: flex; gap: 6px; }
+.chips span { padding: 0 12px; height: 28px; border-radius: 99px; display: grid; place-items: center; font-size: 12px; font-weight: 600; background: var(--velo); color: var(--tinta-2); }
+.chips span.si { background: var(--tinta); color: #fff; }
+.podio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.podio-caja { position: relative; display: grid; justify-items: center; gap: 3px; padding: 12px 6px 10px; border-radius: 20px; background: rgba(255,255,255,.72); border: 1px solid var(--linea); cursor: pointer; transition: transform .12s; }
+.podio-caja:active, .fila:active { transform: scale(.98); }
+.podio-caja.primero { background: rgba(239,48,147,.10); border-color: rgba(239,48,147,.35); }
+.podio-caja .l { position: absolute; top: 6px; left: 10px; font-size: 11px; font-weight: 700; color: var(--tinta-2); }
+.podio-caja .u { font-size: 12px; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.podio-caja .p { font-family: var(--titulo); font-weight: 800; font-size: 17px; font-variant-numeric: tabular-nums; line-height: 1; }
+.podio-caja.tocado, .fila.tocado { box-shadow: 0 0 0 2px var(--magenta); position: relative; z-index: 2; }
+.lugar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; }
+.lugar .c { font-family: var(--titulo); font-weight: 800; font-size: 40px; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.lugar .c small { font: 600 13px var(--texto); color: var(--tinta-2); letter-spacing: 0; }
+.pill-lima { padding: 3px 10px; border-radius: 99px; background: var(--lima); color: var(--lima-tinta); font-weight: 700; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.lista { overflow: hidden; }
+.fila { display: grid; grid-template-columns: 30px 28px 1fr auto; align-items: center; gap: 9px; padding: 10px 14px; border-top: 1px solid var(--linea); cursor: pointer; background: transparent; transition: transform .12s; }
+.fila:first-child { border-top: 0; }
+.fila.mia { background: rgba(216,255,94,.45); }
+.fila .l { font-size: 12.5px; font-weight: 700; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.fila .u { font-size: 13.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fila .u i { font-style: normal; color: var(--tinta-2); font-weight: 500; }
+.fila .p { font-family: var(--titulo); font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; }
+.blob { display: block; }
+.capa { position: absolute; inset: 0; z-index: 5; }
+
+/* Piezas comunes del cuadro */
+.cuadro { position: absolute; z-index: 10; background: #fff; border-radius: 24px; box-shadow: 0 22px 48px -16px rgba(20,10,40,.42), 0 0 0 1px var(--linea); padding: 13px 14px 14px; display: grid; gap: 11px; animation: brota .26s cubic-bezier(.2,.9,.25,1); }
+@keyframes brota { from { opacity: 0; transform: scale(.94) translateY(6px); } to { opacity: 1; transform: none; } }
+.quien { display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center; }
+.quien b { display: block; font-size: 15px; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quien small { display: block; font-size: 11.5px; color: var(--tinta-2); font-weight: 600; }
+.total { font-family: var(--titulo); font-weight: 800; font-size: 30px; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; text-align: right; }
+.total small { display: block; font: 600 10.5px var(--texto); color: var(--tinta-2); letter-spacing: 0; text-align: right; }
+.vivo-punto { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--magenta); margin-right: 5px; vertical-align: 1px; animation: late 1.4s ease-in-out infinite; }
+@keyframes late { 50% { opacity: .25; } }
+.ficha { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 12.5px; font-variant-numeric: tabular-nums; position: relative; }
+.ficha.jugo { background: var(--lima); color: var(--lima-tinta); box-shadow: inset 0 0 0 1px rgba(36,51,10,.18); }
+.ficha.juega { background: var(--lima); color: var(--lima-tinta); box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--magenta); }
+.ficha.falta { background: #fff; border: 1.5px dashed #C9C5D0; color: transparent; }
+.ficha.neg { background: #FFE1E2; color: var(--rojo-tinta); box-shadow: inset 0 0 0 1px rgba(180,35,24,.18); }
+.ficha .gaf { position: absolute; top: -5px; right: -6px; width: 15px; height: 15px; border-radius: 50%; background: var(--magenta); color: #fff; font-size: 8.5px; font-weight: 800; display: grid; place-items: center; box-shadow: 0 0 0 1.5px #fff; }
+.ficha.chica { width: 24px; height: 24px; font-size: 10.5px; }
+.banca { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--tinta-3); font-weight: 700; }
+.banca .ficha { opacity: .55; }
+.cuenta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--tinta-2); font-weight: 600; }
+.cuenta b { color: var(--tinta); }
+
+/* A · mini cancha pegada a la fila */
+.cuadro.a { left: 14px; right: 14px; }
+.cuadro.a::after { content: ""; position: absolute; left: var(--pico, 50%); width: 14px; height: 14px; background: #fff; transform: translateX(-50%) rotate(45deg); }
+.cuadro.a.arriba::after { bottom: -7px; box-shadow: 1px 1px 0 var(--linea); }
+.cuadro.a.abajo::after { top: -7px; box-shadow: -1px -1px 0 var(--linea); }
+.mini { position: relative; height: 212px; border-radius: 18px; background: linear-gradient(#F7F5F8, #fff); border: 1px solid var(--linea); display: grid; grid-template-rows: repeat(4, 1fr); padding: 6px 4px; }
+.mini::before { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; border-top: 1.5px solid rgba(20,10,40,.07); }
+.mini::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; transform: translate(-50%,-50%); border: 1.5px solid rgba(20,10,40,.07); border-radius: 50%; }
+.mini .linea-c { position: relative; z-index: 1; display: flex; justify-content: space-evenly; align-items: center; }
+
+/* B · por líneas, al centro */
+.cuadro.b { left: 16px; right: 16px; top: 50%; transform: translateY(-50%); animation: brotaB .26s cubic-bezier(.2,.9,.25,1); }
+@keyframes brotaB { from { opacity: 0; transform: translateY(-50%) scale(.95); } to { opacity: 1; transform: translateY(-50%); } }
+.cuadro .cerrar { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--velo); color: var(--tinta-2); font-size: 12px; font-weight: 800; }
+.cuadro.b .quien { padding-right: 32px; }
+.once { display: grid; grid-template-columns: repeat(11, 1fr); gap: 3px; }
+.once i { height: 8px; border-radius: 4px; display: block; background: var(--velo); }
+.once i.jugo { background: var(--lima); box-shadow: inset 0 0 0 1px rgba(36,51,10,.2); }
+.once i.juega { background: repeating-linear-gradient(90deg, var(--lima) 0 3px, #fff 3px 5px); box-shadow: inset 0 0 0 1px var(--magenta); }
+.lineas { display: grid; }
+.lin { display: grid; grid-template-columns: 38px 1fr 38px; gap: 8px; align-items: center; padding: 9px 0; border-top: 1px solid var(--linea); }
+.lin:first-child { border-top: 0; }
+.lin .pos { font-size: 11.5px; font-weight: 800; color: var(--tinta-2); letter-spacing: .02em; }
+.lin .fichas { display: flex; gap: 5px; flex-wrap: wrap; }
+.lin .sub { font-family: var(--titulo); font-weight: 800; font-size: 18px; text-align: right; font-variant-numeric: tabular-nums; }
+.lin .sub.cero { color: var(--tinta-3); }
+
+/* C · cara a cara, desde abajo */
+.cuadro.c { left: 10px; right: 10px; bottom: 10px; border-radius: 30px; padding: 8px 14px 16px; animation: sube .3s cubic-bezier(.2,.9,.25,1); }
+@keyframes sube { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.asa { width: 36px; height: 5px; border-radius: 3px; background: #DCD8E1; margin: 0 auto 2px; }
+.duelo-cab { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+.lado { display: grid; justify-items: center; gap: 2px; text-align: center; }
+.lado b { font-size: 12.5px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lado .n { font-family: var(--titulo); font-weight: 800; font-size: 28px; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.lado.yo .n { color: var(--tinta-2); }
+.vs { font-size: 11px; font-weight: 800; color: var(--tinta-3); }
+.dif { justify-self: center; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--velo); color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.dif.gana { background: var(--lima); color: var(--lima-tinta); }
+.dif.pierde { background: rgba(239,48,147,.12); color: var(--magenta-tinta); }
+.cara { display: grid; gap: 0; }
+.cara-lin { display: grid; grid-template-columns: 1fr 34px 1fr; gap: 6px; align-items: center; padding: 8px 0; border-top: 1px solid var(--linea); }
+.cara-lin:first-child { border-top: 0; }
+.cara-lin .pos { text-align: center; font-size: 11px; font-weight: 800; color: var(--tinta-2); }
+.medio { display: grid; gap: 4px; }
+.medio.izq { justify-items: end; }
+.barra-c { height: 8px; border-radius: 4px; background: var(--lima); box-shadow: inset 0 0 0 1px rgba(36,51,10,.18); min-width: 3px; }
+.medio.der .barra-c { background: #E6E3EA; box-shadow: none; }
+.puntos-l { display: flex; gap: 3px; align-items: center; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.medio.der .puntos-l { color: var(--tinta-2); }
+.faltan { display: flex; gap: 2px; }
+.faltan i { width: 7px; height: 7px; border-radius: 50%; border: 1.3px dashed #B9B4C2; display: block; }
+.faltan i.juega { border: 0; background: var(--magenta); animation: late 1.4s ease-in-out infinite; }
+
+.seccion { margin-top: 64px; padding-top: 26px; border-top: 1px solid var(--linea); }
+.seccion h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.025em; margin: 0 0 8px; }
+.seccion p, .seccion li { color: var(--tinta-2); max-width: 82ch; }
+.seccion b { color: var(--tinta); }
+.seccion ul, .seccion ol { padding-left: 20px; display: grid; gap: 7px; }
+.leyenda-fichas { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin: 12px 0 4px; font-size: 13px; color: var(--tinta-2); font-weight: 600; }
+.leyenda-fichas span { display: inline-flex; gap: 8px; align-items: center; }
+table { border-collapse: collapse; width: 100%; max-width: 900px; font-size: 13.5px; margin-top: 10px; }
+th, td { text-align: left; padding: 9px 10px; border-top: 1px solid var(--linea); vertical-align: top; }
+th { font-size: 12px; color: var(--tinta-2); font-weight: 700; }
+td:first-child { color: var(--tinta); font-weight: 600; }
+td { color: var(--tinta-2); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="pagina">
+  <p class="etapa">Etapa 6 · 81 · Fantasy · 21 de diciembre de 2026</p>
+  <h1>Tocas a alguien en la tabla y ves cómo va su jornada</h1>
+  <p class="entrada">En <b>Fantasy › LaLiga › Tabla</b>, tocar a cualquier usuario (del podio o de la lista) abre un cuadro flotante con <b>los puntos que lleva en cada posición</b> de su once y <b>cuáles le faltan</b>. Nunca dice qué jugador es ni de qué equipo: cada jugador es una ficha con sus puntos, en su línea (portero, defensas, medios y delanteros). <b>Toca otras filas</b> de cualquier teléfono para cambiar de usuario, y mueve el conmutador para ver tres momentos de la jornada.</p>
+  <div class="leyenda-fichas" aria-label="Qué es cada ficha">
+    <span><span class="ficha jugo">7</span> ya jugó</span>
+    <span><span class="ficha juega">4</span> en juego</span>
+    <span><span class="ficha falta">·</span> le falta</span>
+    <span><span class="ficha jugo">12<span class="gaf">C</span></span> capitán (doble)</span>
+    <span><span class="ficha neg">-1</span> en negativo</span>
+  </div>
+
+  <div class="estados">
+    <div class="conmutador" role="group" aria-label="Momento de la jornada" id="momentos"></div>
+    <p class="leyenda" id="leyenda"></p>
+  </div>
+
+  <section class="tres" aria-label="Las tres variantes">
+    <article class="var">
+      <div class="var-cab"><span class="var-letra">A</span><h2 class="var-nombre">Mini cancha</h2><span class="recomendada">Recomendada</span></div>
+      <p class="var-idea">El cuadro brota de la fila que tocaste, con el pico apuntándole. Dentro, su once en una cancha chica con la formación que eligió: cada ficha con sus puntos, punteada si le falta. Abajo, su banca y cuántos le faltan.</p>
+      <div class="tel" id="telA"></div>
+      <ul class="notas">
+        <li>Es su plantilla tal cual, con el mismo dibujo que tu cancha: se entiende sin leer.</li>
+        <li>La tabla sigue a la vista detrás; tocas otra fila y el cuadro salta a ella.</li>
+        <li class="menos">Las cifras por línea hay que sumarlas con los ojos.</li>
+      </ul>
+    </article>
+    <article class="var">
+      <div class="var-cab"><span class="var-letra">B</span><h2 class="var-nombre">Por líneas</h2></div>
+      <p class="var-idea">Un cuadro al centro, sobre la tabla apagada. Arriba, los 11 en una tira (jugó, en juego, falta). Luego una fila por línea, POR · DEF · MED · DEL, con sus fichas y el subtotal de la línea a la derecha.</p>
+      <div class="tel" id="telB"></div>
+      <ul class="notas">
+        <li>Responde directo «¿cuánto lleva en defensa?»: el subtotal está escrito.</li>
+        <li>La tira de 11 dice de un vistazo cuánto le queda.</li>
+        <li class="menos">Se pierde la forma de cancha: la formación solo se cuenta por fichas.</li>
+      </ul>
+    </article>
+    <article class="var">
+      <div class="var-cab"><span class="var-letra">C</span><h2 class="var-nombre">Cara a cara</h2></div>
+      <p class="var-idea">Una hoja que sube desde abajo y lo pone contra ti: sus puntos y los tuyos, línea por línea, con una barra de cada lado y puntitos por cada jugador que aún falta. Arriba, por cuánto va ganando o perdiendo.</p>
+      <div class="tel" id="telC"></div>
+      <ul class="notas">
+        <li>Dice dónde te está ganando y cuánto le queda por sumar contra ti.</li>
+        <li>Da ganas de tocar a todos los que tienes cerca.</li>
+        <li class="menos">Su plantilla se ve menos: las fichas se vuelven barras.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="seccion">
+    <h2>Lo que hay que decidir</h2>
+    <ol>
+      <li><b>D1 · Qué jornada enseña.</b> La del chip de la tabla. Con «J17», esa jornada; con «Edición», la jornada en curso (o la última cerrada si no hay una en juego), con su total de la edición como segunda línea bajo el usuario.</li>
+      <li><b>D2 · Lo que nunca sale.</b> Ni nombre, ni equipo, ni playera, ni hora de partido, ni precio, ni minuto. Solo la posición de cada ficha y sus puntos. Lo que le falta va <b>vacío</b>: así no se puede adivinar a quién tiene ni copiarlo antes de que cierre.</li>
+      <li><b>D3 · El capitán.</b> La marca «C» sale cuando su jugador ya cerró (como hoy en la base: la plantilla ajena solo enseña lo cerrado). Mientras le falte, la ficha punteada no dice si es el capitán. Sus puntos ya van al doble.</li>
+      <li><b>D4 · En juego.</b> Puntos parciales con el anillo magenta (A y B) o un puntito que late (C), sin decir qué partido ni qué minuto. Con varios partidos a la vez no hay forma de saber cuál es cuál.</li>
+      <li><b>D5 · La banca.</b> Se ve chica y apagada (A y B; C no la enseña). Si un titular se quedó sin minutos y entró alguien de la banca, esa ficha sube a la línea del que salió y suma, como en la cuenta de la base.</li>
+      <li><b>D6 · El orden dentro de cada línea.</b> De más a menos puntos, y lo que falta al final. Nunca el orden en que la persona los acomodó (diría algo de su armado).</li>
+      <li><b>D7 · Tocarte a ti.</b> No abre el cuadro: te lleva a tu cancha, que ya dice todo esto con nombres.</li>
+      <li><b>D8 · Quién se puede tocar.</b> Todo el que salga en la tabla, en País y en Amigos, podio incluido. Quien no tiene plantilla esa jornada no es tocable (no sale en la tabla de la jornada).</li>
+      <li><b>D9 · Se cierra</b> tocando fuera o con la ✕ (B), deslizando hacia abajo (C). En A, la ✕ no hace falta: tocar fuera lo cierra y tocar otra fila lo mueve. Lector de pantalla: el cuadro anuncia «usuario, lugar, puntos» y cada línea «defensas, 3 jugaron, 11 puntos, falta 1».</li>
+    </ol>
+
+    <h2 style="margin-top:34px">Cómo se construye</h2>
+    <ul>
+      <li><b>La base: una función nueva de solo lectura</b>, que recibe la persona y la jornada y devuelve, por ficha, solo <b>posición, puntos, estado</b> (jugó, en juego, falta), si es capitán (solo cuando ya cerró) y si es de la banca. No devuelve ids de jugador: así nadie, ni con la app abierta en un depurador, puede sacar la plantilla de otro. Hoy existe <b>fantasy_plantilla_de</b> (055), que sí devuelve ids de lo ya cerrado; la nueva no la sustituye ni la usa la app.</li>
+      <li>Va en una <b>migración propia</b> con el número libre cuando se construya (la 081 la toma el Fantasy de la NFL), con su ensayo dentro de una transacción que se deshace. Sin peticiones de más a la API: los puntos ya se guardan en cada pasada de cifras.</li>
+      <li><b>La app</b>: las filas y el podio de <b>fantasy/Tabla.tsx</b> se vuelven tocables, y una pieza nueva dibuja el cuadro. Viaja por actualización, sin compilación.</li>
+      <li>Sirve igual en la Champions (con el sello de «Fuera» como ficha gris en 0) y, cuando llegue, en el Fantasy de la NFL con sus posiciones propias.</li>
+    </ul>
+
+    <h2 style="margin-top:34px">Las tres, una al lado de la otra</h2>
+    <table>
+      <thead><tr><th></th><th>A · Mini cancha</th><th>B · Por líneas</th><th>C · Cara a cara</th></tr></thead>
+      <tbody>
+        <tr><td>Dónde sale</td><td>Pegado a la fila</td><td>Al centro</td><td>Desde abajo</td></tr>
+        <tr><td>Su plantilla se reconoce</td><td>Sí, con su formación</td><td>Por líneas</td><td>Poco (barras)</td></tr>
+        <tr><td>Subtotal por posición</td><td>Se suma con los ojos</td><td>Escrito</td><td>Escrito, contra el tuyo</td></tr>
+        <tr><td>Cuántos le faltan</td><td>Fichas punteadas + «Faltan»</td><td>Tira de 11</td><td>Puntitos por línea</td></tr>
+        <tr><td>La tabla se sigue viendo</td><td>Sí</td><td>Apagada</td><td>La mitad de arriba</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+{
+  // Cada ficha: [posición, puntos al final, cuándo juega (0 viernes, 1 sábado, 2 domingo temprano, 3 domingo tarde)].
+  // El capitán va con c: true; sus puntos se doblan al enseñarlos. Banca: tres, apagadas.
+  const P = (pos, pts, t, c) => ({ pos, pts, t, c: !!c });
+  const GENTE = [
+    { u: "Mariana.fc", col: ["#EF3093", "#FBD3E7"], once: [P("POR", 6, 1), P("DEF", 7, 0), P("DEF", 2, 2), P("DEF", 6, 1), P("DEF", 1, 3), P("MED", 9, 0, 1), P("MED", 3, 2), P("MED", 5, 1), P("MED", 2, 3), P("DEL", 8, 2), P("DEL", 4, 1)], banca: [P("DEF", 2, 2), P("MED", 1, 0), P("DEL", 0, 3)] },
+    { u: "elchivo23", col: ["#1F86EA", "#D6E9FF"], once: [P("POR", 3, 2), P("DEF", 6, 1), P("DEF", 6, 1), P("DEF", 2, 0), P("MED", 5, 0), P("MED", 2, 3), P("MED", 7, 2), P("MED", 1, 1), P("MED", 4, 3), P("DEL", 10, 1, 1), P("DEL", -1, 2)], banca: [P("POR", 0, 0), P("DEF", 1, 3), P("MED", 2, 2)] },
+    { u: "lalo_pumas", col: ["#18A058", "#D7F5E3"], once: [P("POR", 7, 0), P("DEF", 1, 1), P("DEF", 6, 0), P("DEF", 2, 2), P("DEF", 2, 3), P("MED", 4, 1), P("MED", 3, 3), P("MED", 6, 2), P("DEL", 9, 2, 1), P("DEL", 2, 1), P("DEL", 3, 3)], banca: [P("DEF", 1, 1), P("MED", 2, 3), P("DEL", 5, 2)] },
+    { u: "nena_rayada", col: ["#F5A524", "#FFF0CF"], once: [P("POR", 2, 3), P("DEF", 6, 1), P("DEF", 1, 2), P("DEF", 1, 0), P("MED", 3, 1), P("MED", 8, 0, 1), P("MED", 2, 2), P("MED", 1, 3), P("DEL", 2, 1), P("DEL", 5, 3), P("DEL", 1, 2)], banca: [P("POR", 0, 1), P("MED", 1, 2), P("DEL", 2, 0)] },
+    { u: "tuzo_azul", col: ["#0F5FAE", "#CFE3FA"], once: [P("POR", 6, 2), P("DEF", 2, 0), P("DEF", 1, 1), P("DEF", 6, 2), P("DEF", 1, 3), P("DEF", 2, 1), P("MED", 5, 0), P("MED", 2, 3), P("MED", 1, 1), P("DEL", 7, 2, 1), P("DEL", 1, 3)], banca: [P("DEF", 0, 0), P("MED", 1, 1), P("DEL", 3, 2)] },
+    { u: "brauliorobles23", yo: true, col: ["#C81F78", "#D8FF5E"], once: [P("POR", 1, 1), P("DEF", 6, 0), P("DEF", 2, 1), P("DEF", 1, 2), P("DEF", 2, 3), P("MED", 5, 0), P("MED", 3, 2), P("MED", 6, 1, 1), P("DEL", 2, 1), P("DEL", 4, 3), P("DEL", 1, 2)], banca: [P("POR", 0, 2), P("DEF", 1, 1), P("MED", 2, 3)] },
+    { u: "Kike.10", col: ["#5F5C6B", "#E6E3EA"], once: [P("POR", 2, 0), P("DEF", 1, 1), P("DEF", 2, 2), P("DEF", 1, 3), P("MED", 4, 1), P("MED", 3, 0), P("MED", 2, 2), P("MED", 5, 3, 1), P("MED", 1, 1), P("DEL", 3, 2), P("DEL", 2, 3)], banca: [P("DEF", 1, 2), P("MED", 0, 0), P("DEL", 1, 1)] },
+    { u: "la_fiera", col: ["#B42318", "#FFE1E2"], once: [P("POR", -1, 1), P("DEF", 2, 0), P("DEF", 1, 2), P("DEF", 6, 3), P("DEF", 1, 1), P("MED", 2, 1), P("MED", 3, 0), P("MED", 2, 2), P("DEL", 4, 3, 1), P("DEL", 2, 2), P("DEL", 1, 3)], banca: [P("POR", 0, 3), P("MED", 1, 2), P("DEL", 0, 1)] },
+  ];
+  const MOMENTOS = {
+    sabado: { rot: "Sábado en vivo", ley: "Ya jugaron los del viernes; los del sábado están en la cancha (anillo magenta) y los del domingo le faltan." },
+    domingo: { rot: "Domingo en vivo", ley: "Ya casi todos jugaron: quedan los del último partido del domingo, uno en juego y otros por empezar." },
+    cerrada: { rot: "Jornada cerrada", ley: "La jornada cerró: todas las fichas tienen sus puntos, nada le falta a nadie." },
+  };
+  const ORDEN = ["POR", "DEF", "MED", "DEL"];
+  const NOMBRE = { POR: "Portero", DEF: "Defensas", MED: "Medios", DEL: "Delanteros" };
+  let actual = "sabado", elegido = "elchivo23";
+
+  // El estado de una ficha en el momento: jugó, juega (con puntos parciales) o falta.
+  const estado = (f) => {
+    const ya = actual === "cerrada" ? 9 : actual === "domingo" ? 2 : 0;
+    const vivo = actual === "cerrada" ? -1 : actual === "domingo" ? 3 : 1;
+    if (f.t <= ya) return { e: "jugo", p: f.pts * (f.c ? 2 : 1) };
+    if (f.t === vivo && !(actual === "domingo" && f._otro)) return { e: "juega", p: Math.round(f.pts * 0.6) * (f.c ? 2 : 1) };
+    return { e: "falta", p: null };
+  };
+  // Domingo tarde: de los que juegan a la t=3, solo la mitad ya empezó.
+  GENTE.forEach((g) => { let n = 0; g.once.forEach((f) => { if (f.t === 3) f._otro = n++ % 2 === 1; }); g.banca.forEach((f) => { if (f.t === 3) f._otro = true; }); });
+
+  const total = (g) => g.once.reduce((s, f) => s + (estado(f).p ?? 0), 0);
+  const tabla = () => {
+    const filas = GENTE.map((g) => ({ g, pts: total(g) })).sort((a, b) => b.pts - a.pts);
+    filas.forEach((f, i) => { f.lugar = i > 0 && f.pts === filas[i - 1].pts ? filas[i - 1].lugar : i + 1; });
+    return filas;
+  };
+  const blob = (g, t) => `<svg class="blob" width="${t}" height="${t}" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c8 0 15 5 16 13s-2 17-9 20-16 1-20-5S2 15 6 9s8-6 14-6z" fill="${g.col[0]}"/><path d="M11 10c3-3 8-4 12-3" stroke="${g.col[1]}" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8"/><circle cx="15" cy="19" r="2.6" fill="#fff"/><circle cx="25" cy="19" r="2.6" fill="#fff"/><circle cx="15.6" cy="19.4" r="1.3" fill="#0C0B12"/><circle cx="25.6" cy="19.4" r="1.3" fill="#0C0B12"/></svg>`;
+  const ficha = (f, chica) => {
+    const s = estado(f);
+    const neg = s.p != null && s.p < 0;
+    const cap = f.c && s.e !== "falta" ? `<span class="gaf">C</span>` : "";
+    const cls = s.e === "falta" ? "falta" : neg ? "neg" : s.e;
+    return `<span class="ficha ${cls}${chica ? " chica" : ""}" aria-label="${s.e === "falta" ? "le falta" : `${s.p} puntos${s.e === "juega" ? ", en juego" : ""}${f.c ? ", capitán" : ""}`}">${s.e === "falta" ? "·" : s.p}${cap}</span>`;
+  };
+  // D6: dentro de una línea, de más a menos puntos, y lo que falta al final.
+  const porLinea = (g, pos) => g.once.filter((f) => f.pos === pos).sort((a, b) => (estado(b).p ?? -99) - (estado(a).p ?? -99));
+  const faltan = (g) => g.once.filter((f) => estado(f).e === "falta").length;
+  const enJuego = (g) => g.once.filter((f) => estado(f).e === "juega").length;
+  const formacion = (g) => ["DEF", "MED", "DEL"].map((p) => g.once.filter((f) => f.pos === p).length).join("-");
+
+  // La pantalla de la Tabla (50 · Tabla C), con filas tocables.
+  const pantalla = (filas) => {
+    const yo = filas.find((f) => f.g.yo);
+    const resto = filas.slice(3);
+    return `<div class="rollo">
+      <div class="vidrio cab"><b>LaLiga</b><small>Fantasy · J17</small><span class="x" aria-hidden="true">✕</span></div>
+      <div class="seg"><span>Plantilla</span><span>Mercado</span><span class="si">Tabla</span></div>
+      <div class="seg seg2"><span class="si">País</span><span>Amigos</span></div>
+      <div class="chips"><span>Edición</span><span class="si">J17</span></div>
+      <div class="podio">${filas.slice(0, 3).map((f, i) => `<div class="podio-caja${i === 0 ? " primero" : ""}${f.g.u === elegido ? " tocado" : ""}" role="button" tabindex="0" data-u="${f.g.u}" aria-label="${f.lugar}. ${f.g.u}, ${f.pts} puntos"><span class="l">${f.lugar}</span>${blob(f.g, 38)}<span class="u">${f.g.u}</span><span class="p">${f.pts}</span></div>`).join("")}</div>
+      <div class="vidrio lugar"><span class="c">${yo.lugar}<small> de 31</small></span><span class="pill-lima">${yo.pts} pts</span></div>
+      <div class="vidrio lista">${resto.map((f) => `<div class="fila${f.g.yo ? " mia" : ""}${f.g.u === elegido ? " tocado" : ""}" role="button" tabindex="0" data-u="${f.g.u}" aria-label="${f.lugar}. ${f.g.u}, ${f.pts} puntos"><span class="l">${f.lugar}</span>${blob(f.g, 28)}<span class="u">${f.g.u}${f.g.yo ? " <i>· tú</i>" : ""}</span><span class="p">${f.pts}</span></div>`).join("")}</div>
+    </div>`;
+  };
+  const quien = (f, conTotal = true) => `<div class="quien">${blob(f.g, 36)}<div><b>${f.g.u}</b><small>${f.lugar}.º · ${formacion(f.g)}</small></div>${conTotal ? `<div class="total">${enJuego(f.g) ? `<span class="vivo-punto" aria-hidden="true"></span>` : ""}${f.pts}<small>pts J17</small></div>` : ""}</div>`;
+  const cuenta = (g) => {
+    const n = faltan(g), v = enJuego(g);
+    return `<div class="cuenta"><span class="banca">Banca ${g.banca.map((f) => ficha(f, true)).join("")}</span><span>${n + v === 0 ? "<b>11 de 11</b>" : `Faltan <b>${n}</b>${v ? ` · en juego <b>${v}</b>` : ""}`}</span></div>`;
+  };
+
+  // A · mini cancha, pegada a la fila tocada (arriba de ella si está abajo; si no, abajo).
+  const cuadroA = (f, tel) => {
+    const lineas = ["DEL", "MED", "DEF", "POR"].map((p) => `<div class="linea-c" aria-label="${NOMBRE[p]}">${porLinea(f.g, p).map((x) => ficha(x)).join("")}</div>`).join("");
+    return `<div class="cuadro a" role="dialog" aria-label="${f.g.u}, ${f.lugar}.º, ${f.pts} puntos">${quien(f)}<div class="mini">${lineas}</div>${cuenta(f.g)}</div>`;
+  };
+  const colocarA = (tel) => {
+    const c = tel.querySelector(".cuadro.a"), fila = tel.querySelector(".tocado");
+    if (!c || !fila) return;
+    const tr = tel.getBoundingClientRect(), fr = fila.getBoundingClientRect();
+    const alto = c.offsetHeight, arriba = fr.top - tr.top > alto + 30;
+    c.classList.add(arriba ? "arriba" : "abajo");
+    c.style.top = `${arriba ? fr.top - tr.top - alto - 10 : fr.bottom - tr.top + 10}px`;
+    c.style.setProperty("--pico", `${Math.max(30, Math.min(tr.width - 58, fr.left - tr.left + fr.width / 2 - 14))}px`);
+  };
+
+  // B · por líneas, al centro.
+  const cuadroB = (f) => {
+    const tira = [...f.g.once].sort((a, b) => ({ jugo: 0, juega: 1, falta: 2 })[estado(a).e] - ({ jugo: 0, juega: 1, falta: 2 })[estado(b).e]).map((x) => `<i class="${estado(x).e}"></i>`).join("");
+    const lineas = ORDEN.map((p) => {
+      const fs = porLinea(f.g, p), sub = fs.reduce((s, x) => s + (estado(x).p ?? 0), 0), alguno = fs.some((x) => estado(x).e !== "falta");
+      return `<div class="lin" aria-label="${NOMBRE[p]}, ${sub} puntos"><span class="pos">${p}</span><span class="fichas">${fs.map((x) => ficha(x)).join("")}</span><span class="sub${alguno ? "" : " cero"}">${alguno ? sub : "–"}</span></div>`;
+    }).join("");
+    return `<div class="cuadro b" role="dialog" aria-label="${f.g.u}, ${f.lugar}.º, ${f.pts} puntos"><button class="cerrar" aria-label="Cerrar">✕</button>${quien(f)}<div class="once" aria-hidden="true">${tira}</div><div class="lineas">${lineas}</div>${cuenta(f.g)}</div>`;
+  };
+
+  // C · cara a cara contra ti, desde abajo.
+  const cuadroC = (f, filas) => {
+    const yo = filas.find((x) => x.g.yo);
+    if (f.g.yo) return `<div class="cuadro c" role="dialog"><div class="asa"></div>${quien(f)}<p class="cuenta" style="margin:0">Tu cancha</p></div>`;
+    const sub = (g, p) => g.once.filter((x) => x.pos === p).reduce((s, x) => s + (estado(x).p ?? 0), 0);
+    const pend = (g, p) => g.once.filter((x) => x.pos === p && estado(x).e !== "jugo").map((x) => `<i class="${estado(x).e === "juega" ? "juega" : ""}"></i>`).join("");
+    const max = Math.max(8, ...ORDEN.flatMap((p) => [sub(f.g, p), sub(yo.g, p)]));
+    const d = f.pts - yo.pts;
+    const lineas = ORDEN.map((p) => {
+      const a = sub(f.g, p), b = sub(yo.g, p);
+      return `<div class="cara-lin" aria-label="${NOMBRE[p]}: ${f.g.u} ${a}, tú ${b}">
+        <div class="medio izq"><span class="puntos-l"><span class="faltan">${pend(f.g, p)}</span>${a}</span><span class="barra-c" style="width:${Math.max(0, a) / max * 100}%"></span></div>
+        <span class="pos">${p}</span>
+        <div class="medio der"><span class="puntos-l">${b}<span class="faltan">${pend(yo.g, p)}</span></span><span class="barra-c" style="width:${Math.max(0, b) / max * 100}%"></span></div>
+      </div>`;
+    }).join("");
+    return `<div class="cuadro c" role="dialog" aria-label="${f.g.u} contra ti"><div class="asa"></div>
+      <div class="duelo-cab"><div class="lado">${blob(f.g, 32)}<b>${f.g.u}</b><span class="n">${f.pts}</span></div><span class="vs">VS</span><div class="lado yo">${blob(yo.g, 32)}<b>tú</b><span class="n">${yo.pts}</span></div></div>
+      <span class="dif ${d > 0 ? "pierde" : d < 0 ? "gana" : ""}">${d === 0 ? "Empatados" : d > 0 ? `Te gana por ${d}` : `Le ganas por ${-d}`}</span>
+      <div class="cara">${lineas}</div>
+      <div class="cuenta"><span>Le faltan <b>${faltan(f.g) + enJuego(f.g)}</b></span><span>A ti <b>${faltan(yo.g) + enJuego(yo.g)}</b></span></div>
+    </div>`;
+  };
+
+  const pintar = () => {
+    const filas = tabla();
+    const f = filas.find((x) => x.g.u === elegido);
+    for (const [id, cuadro] of [["telA", cuadroA], ["telB", cuadroB], ["telC", cuadroC]]) {
+      const tel = document.getElementById(id);
+      tel.innerHTML = pantalla(filas) + (f ? cuadro(f, filas) : "");
+      tel.classList.toggle("abierto", !!f);
+      tel.classList.toggle("sin-velo", id === "telA");
+      if (id === "telA") requestAnimationFrame(() => colocarA(tel));
+    }
+    document.getElementById("leyenda").textContent = MOMENTOS[actual].ley;
+    document.querySelectorAll("#momentos button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === actual)));
+  };
+
+  document.getElementById("momentos").innerHTML = Object.entries(MOMENTOS).map(([k, m]) => `<button data-m="${k}" aria-pressed="false">${m.rot}</button>`).join("");
+  document.getElementById("momentos").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) { actual = b.dataset.m; pintar(); } });
+  document.querySelector(".tres").addEventListener("click", (ev) => {
+    const fila = ev.target.closest("[data-u]");
+    if (fila) { elegido = fila.dataset.u === elegido ? null : fila.dataset.u; pintar(); return; }
+    if (ev.target.closest(".cerrar") || (ev.target.closest(".tel") && !ev.target.closest(".cuadro"))) { elegido = null; pintar(); }
+  });
+  document.querySelector(".tres").addEventListener("keydown", (ev) => {
+    const fila = ev.target.closest("[data-u]");
+    if (fila && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); fila.click(); }
+    if (ev.key === "Escape") { elegido = null; pintar(); }
+  });
+  pintar();
+}
+</script>
+</body>
+</html>

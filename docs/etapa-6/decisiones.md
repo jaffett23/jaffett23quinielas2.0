@@ -2196,3 +2196,15 @@ cuanto esté listo. Paso 1 en `79-fantasy-nfl-paso-1.md` (21 de diciembre de 202
 semana 17 al Super Bowl, playoffs con la mecánica de eliminatorias de la Champions (066), plantilla
 de 9 + 3 con defensa por equipo, tabla de puntos PPR en enteros, las mismas tablas de Fantasy
 generalizadas por deporte en la 081. **Espera que Braulio valide D1–D14.**
+
+## 17. Fantasy · tocar a alguien en la tabla (pedido 21 dic 2026)
+
+Braulio (21 dic 2026, 13:40 CDMX): en Fantasy › una liga › Tabla, tocar a un usuario y que salga un
+cuadro flotante con lo que lleva en puntos y su plantilla, **sin decir el jugador ni su equipo**:
+solo los puntos de cada posición y cuáles le faltan. Artefacto `81-fantasy-plantilla-ajena.html`:
+**A · Mini cancha** pegada a la fila (recomendada), **B · Por líneas** al centro con subtotales,
+**C · Cara a cara** contra ti desde abajo. Decisiones propuestas D1–D9 en el artefacto (qué jornada,
+lo que nunca sale, el capitán solo ya cerrado, en juego sin partido ni minuto, banca apagada, orden
+por puntos dentro de la línea, tocarte a ti lleva a tu cancha, quién se toca, cómo se cierra).
+Necesita una función de solo lectura nueva que **no devuelve ids de jugador** (migración propia,
+número libre al construir; la 081 la toma el Fantasy de la NFL). **Espera elección de Braulio.**
