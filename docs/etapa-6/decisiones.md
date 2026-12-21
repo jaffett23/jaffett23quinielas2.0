@@ -2275,3 +2275,12 @@ contador (§18), desde main 41365da: OTA production 2.1.0 `01a29a41` y 2.0.0 `01
   «contra la IA, o sea, yo, Pronos», pero Pronos no juega Fantasy (sin plantilla en ninguna liga):
   tarjeta de decisión entre «contra tu país y tus amigos» (recomendado) y construir antes a Pronos en
   Fantasy.
+
+## 19. Pronos juega Fantasy · paso 1 (pedido 21 dic 2026)
+
+- Braulio preguntó por qué Pronos no juega Fantasy y pidió empezar su paso 1 (LaLiga, Premier y
+  Serie A primero, luego el resto). Paso 1 en `85-pronos-fantasy-paso-1.md`: por qué no juega hoy
+  (`fantasy_guardar` rechaza `es_ia` y no hay modelo), los datos que hay (todo en la base, sin
+  peticiones nuevas salvo lesiones opcionales), la medición contra la historia (J6–J16: un Pronos
+  sencillo con 2 cambios saca 10–18 por jornada, el azar 12–15, la gente 27–49 en pocas plantillas)
+  y D1–D10. Espera validación; sin código hasta entonces.
