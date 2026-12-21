@@ -1790,8 +1790,10 @@ corrida se saltó por la huella.
   probar en el teléfono.** Desempates de la Liga MX 2027 y que siga sin Play-In: sin verificar con
   un comunicado de la liga.
 - **21 dic 2026, 13:20 CDMX: Braulio validó («Listo») y eligió «Sí, a producción».** OTA production
-  2.1.0 01a29a0e y 2.0.0 01a29a10, armadas sobre e8f1314 SOLO con los cambios de los simuladores
-  (no llevan marketing 683e859 ni Live Activities 05246fa, que esperan su propio OK).
+  2.1.0 01a29a0e y 2.0.0 01a29a10 se armaron sobre e8f1314 y PISARON lo que marketing (683e859) y
+  Live Activities (05246fa) ya habían publicado con OK de Braulio esa misma tarde. Corregido a los
+  minutos: OTA production desde main 91d7da4 (todo junto): 2.1.0 01a29a12 y 2.0.0 01a29a14.
+  Lección: antes de una OTA selectiva, revisar `eas update:list --branch production`.
 
 ## 11. Páginas web de Último en pie y Fantasy por liga
 
