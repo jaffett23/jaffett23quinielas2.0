@@ -2260,3 +2260,7 @@ nueva (un chip más en la fila que ya existe, igual que «Cierra en» de las qui
 - Fila: «En juego» (el mismo punto que late de En vivo) y el contador en lima, «Empieza en …» o,
   con otro partido ya en juego, «Siguiente en …». Una sola lectura de `partidos` para todas las ligas
   (`useCalendarioFantasy`, cada minuto). Sin migración.
+
+**En producción (21 dic 2026, ~14:20 CDMX, OK de Braulio):** la Mini cancha (§17) y el orden con
+contador (§18), desde main 41365da: OTA production 2.1.0 `01a29a41` y 2.0.0 `01a29a43`
+(`VERSION_APP=2.0.0`). Preview antes: `01a29a3b`.
