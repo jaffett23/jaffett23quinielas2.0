@@ -28,7 +28,7 @@ los 2,000 pesos se toman a ojo. La v1 lo resolvió con su migración 065; la v2 
 (de México), origen, evento, detalle y un número. **No guarda quién**: ni usuario, ni IP, ni aparato.
 Así no es un dato personal y no obliga a reaceptar términos. **Sí toca una línea del aviso:** la sección 7 dice que el sitio usa una sola cookie, la de la sesión, y la `jf_origen` sería la segunda. Va en el mismo cambio menor que la línea de WhatsApp (paso 1 en `75-whatsapp-aviso-paso-1.md`): propia, sin datos personales, 30 días. Lo que se
 pierde es saber si los que llegaron de TikTok siguen jugando a la semana; se aproxima con los activos
-del corte contra las altas de la semana. Migración **079** (la siguiente libre).
+del corte contra las altas de la semana. Migración **080** o la siguiente libre (la 079 la tomó el enlace de grupo).
 
 **D2 · El enlace es `jaffett23.com/app?r=<origen>`.** Corto, porque va en bios, historias y
 mensajes. El vocabulario fijo para el trimestre:
@@ -101,7 +101,7 @@ el Tablero del panel queda para después de la 078 (hoy sin aplicar, de otro hil
 
 | Pieza | Viaja por | Cuándo surte efecto |
 |---|---|---|
-| 079 (tabla, `contar_origen`, `perfiles.origen_contado`) | SQL Editor (Braulio) | al aplicarla |
+| 080 (tabla, `contar_origen`, `perfiles.origen_contado`) | SQL Editor (Braulio) | al aplicarla |
 | proxy, cookie, campaña de la App Store | Vercel (push a `main`) | al desplegar, minutos |
 | llamada de alta en la app web | el build del sitio (exporta `/app`) | al desplegar |
 | llamada de alta en iOS y Android | OTA production 2.0.0 y 2.1.0 | al publicar la OTA |
@@ -112,7 +112,7 @@ Ninguna compilación nueva. Ningún texto visible nuevo.
 
 - `packages/reglas`: `origenDe` (forma), `destinoConCampana` (App Store y Play), qué cuenta como
   rastreador y la regla de «una visita por origen y día».
-- Ensayo de la 079 en una transacción que se deshace: visita válida e inválida, alta sin sesión,
+- Ensayo de la 080 en una transacción que se deshace: visita válida e inválida, alta sin sesión,
   alta de un perfil viejo, alta repetida, anon sin lectura, admin con lectura.
 - En el navegador a 390 px: `jaffett23.com/simulador?r=tt` pone la cookie, registro de prueba en
   `/app` suma `tt · alta · web`, y la cuenta temporal se borra al terminar.
