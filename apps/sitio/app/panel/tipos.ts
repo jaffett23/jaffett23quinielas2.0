@@ -152,3 +152,10 @@ export type CamposPieza = {
   nombre_es: string | null; nombre_en: string | null; base: string | null; colores: Record<string, string> | null;
   dibujo: PiezaBase["dibujo"]; orden: number | null; nueva: boolean;
 };
+
+/** La prueba cerrada de Android (080): quién dejó su Gmail y falta agregar a la lista de Play. */
+export type PruebaAndroid = {
+  estado: "prueba" | "tienda" | "apagado";
+  agregadas: number;
+  pendientes: { usuario_id: string; usuario: string; correo: string; pedido_en: string }[];
+};

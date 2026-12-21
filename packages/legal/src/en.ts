@@ -140,6 +140,7 @@ const privacidad: TextoLegal = {
         ["Log of notifications and your preferences", "Generated when they are sent and when you set them"],
         ["App diagnostics", "Only if you tap «Send diagnostics»: app and system versions and the update log"],
         ["The days you open the app", "One is noted per day when you open it (the day, iPhone, Android or web, and the time): only to count how many people play"],
+        ["Google email for the Android test", "Only if you ask to join the test from the web app on Android. It is used to add you to the Google Play testers list and is deleted when the app is released in the store"],
         ["IP address and technical data of your visits", "They stay in the server logs, as with any online service"],
       ] } },
       { p: "We do not process sensitive personal data. The date of birth is not sensitive; we only use it for your age." },
@@ -158,7 +159,7 @@ const privacidad: TextoLegal = {
         "Notifications: closing reminders, how your round went, friend and group alerts. At most three a day, from 8:00 to 22:00 in your time zone.",
         "Suggesting people you may know, based on the friendships you have already accepted.",
       ] },
-      { p: "We do not use your data for advertising, we do not sell it and we do not build profiles for third parties." },
+      { p: "We do not use your account data for advertising, we do not sell it and we do not build profiles for third parties. Updates by message only reach you if you ask for them (section 11)." },
     ] },
     { id: "encargados", titulo: "4. Who else processes your data", bloques: [
       { p: "Jaffett23 does not sell, rent or share your personal data. We make no transfers to third parties. What we do have are providers that process it on our instructions and only to provide us their service; the law calls them processors:" },
@@ -169,6 +170,7 @@ const privacidad: TextoLegal = {
         ["Apple and Google", "Sign-in if you choose their button, and delivering system notifications"],
         ["OpenAI", "Checking group images with an automatic filter before publishing them: it receives only the image"],
         ["Resend", "Sending the emails we send you"],
+        ["Meta (WhatsApp, Messenger and Instagram)", "Only if you message us there: delivering the messages between you and Jaffett23. It receives your number or profile, your profile name and the messages"],
       ] } },
       { p: "All of them operate outside Mexico, mainly in the United States, so your data is processed there. None is authorized to use it for anything other than what this table says." },
       { p: "Matches, kickoff times and results come from external services, and Pronos's comments are written by an Anthropic model. There the flow goes the other way: we read from them or send them match data. We do not send them any of your data." },
@@ -181,6 +183,8 @@ const privacidad: TextoLegal = {
         ["Reports and their snapshot", "2 years"],
         ["App diagnostics you send", "90 days"],
         ["The days you open the app", "90 days"],
+        ["Email for the Android test", "Until the app is released to production on Google Play, or until you delete your account"],
+        ["Conversations on WhatsApp, Messenger or Instagram", "1 year after the last message; the updates list, until you opt out"],
         ["Server logs", "Whatever the provider sets, usually days"],
       ] } },
       { p: "Database backups replace themselves within a few days; deleted data disappears from them within that period." },
@@ -196,7 +200,7 @@ const privacidad: TextoLegal = {
       { p: `If you prefer to ask in writing, or your request doesn't fit those buttons, write to us at ${CONTACT} with your username and what you need. We have 20 business days to reply and 15 more to carry it out if it applies. If you believe we did not handle your request, you can turn to the personal data protection authority.` },
     ] },
     { id: "cookies", titulo: "7. Cookies", bloques: [
-      { p: "The app does not use cookies. The jaffett23.com website uses only one first-party, necessary cookie: your session, so you don't have to sign in again on every page; it lasts while the session is open. We have no tracking pixels, third-party cookies or advertising, which is why you won't see a banner asking for permission." },
+      { p: "The app does not use cookies. The jaffett23.com website uses two first-party, necessary cookies: your session, so you don't have to sign in again on every page, which lasts while the session is open; and the origin cookie, which stores only which network you came from (for example, «tt» for TikTok) for 30 days, to count how many people each network brings. It doesn't know who you are and is not linked to your account. We have no tracking pixels, third-party cookies or advertising, which is why you won't see a banner asking for permission." },
     ] },
     { id: "menores", titulo: "8. Minors", bloques: [
       { p: "Jaffett23 is only for people 18 and older. We do not knowingly collect data from minors. If we find that an account belongs to a minor, we delete it with all its data; if you know of one, write to us." },
@@ -217,6 +221,12 @@ const privacidad: TextoLegal = {
         ["Material", "A new purpose, a new type of data or a transfer", "We ask you to accept it in the app before continuing"],
         ["Minor", "Wording, a new provider, an updated address", "A notice in the app and the version is recorded"],
       ] } },
+    ] },
+    { id: "whatsapp", titulo: "11. If you message us on WhatsApp, Messenger or Instagram", bloques: [
+      { p: "Jaffett23 has a WhatsApp Business account, a WhatsApp Channel and pages on Facebook and Instagram. Following the Channel or the pages gives us no data about you: in the Channel we can't see your number or your name." },
+      { p: "If you message us on WhatsApp, Messenger or Instagram, we process your number or profile, your profile name and the messages you send, only to reply. We don't link them to your Jaffett23 account or store them in our database. If you send us your Google email for the Android test, it follows the rule in section 2: it is only used to add you to the list and is deleted when the app is released on Google Play." },
+      { p: "If you write «ALTA», we add you to the updates list: matchday deadlines, Pronos results and app news, at most three messages a week. Write «BAJA» anytime and nothing else arrives." },
+      { p: `Conversations are kept for one year after the last message; the list, until you opt out. Messages are delivered by Meta, owner of WhatsApp, Messenger and Instagram, under its own terms. To exercise your rights over this data, write to us there or at ${CONTACT}.` },
     ] },
   ],
 };

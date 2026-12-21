@@ -2124,3 +2124,39 @@ decisión abierta y uno de los cambios del plan de marketing (§14).
 - Corte del lunes 21 (`/mnt/project-files/marketing/cortes/semana-00-lunes.md`): IG 7 seguidores,
   FB 1, TikTok 1, todo en cero; App Store ~8 impresiones/día, ~1 primera descarga por semana,
   referencia de web 0; Play 16 instalados, 0 adquisiciones; Search Console 1 clic en 3 meses.
+
+### Semana 1 · los tres pasos 1, VALIDADOS (21 de diciembre de 2026, 11:23 CDMX)
+
+- **74 · aviso de Android: variante A, franja en Inicio**, con la hoja de tres pasos (Gmail → «En
+  lista» → acepta la prueba → instala). D2–D7 como dice el artefacto.
+- **73 · origen de las visitas: D1 a D9, todas como se propusieron.** Falta solo el número de
+  proveedor de App Store Connect en `APP_STORE_PROVEEDOR` (Vercel); sin él, la ficha sale sin campaña.
+- **75 · aviso de privacidad: D1 a D6, todas como se propusieron**, con el ajuste de Messenger e
+  Instagram en la sección 11. **D6 = cambio menor (v6)**: nadie reacepta. Tope de difusión: tres
+  mensajes a la semana.
+- La foto de perfil de todas las redes es **el 23 rosa sobre fondo blanco** (no Pronos), pedido a las
+  11:20 CDMX; archivo en `/mnt/project-files/marketing/perfil/`.
+- Los tres cambios comparten la migración **080** (la 079 es el enlace de grupo).
+
+### Cómo quedó hecho (21 de diciembre de 2026)
+
+- **080** (`supabase/migrations/080_origen_y_prueba_android.sql`): `conteo_origen` + `contar_origen`
+  (visita: anon; alta: una vez por cuenta y con perfil de menos de una hora,
+  `perfiles_privado.origen_contado`, no en `perfiles` como decía el 73: así no es público),
+  `config.aviso_android = 'prueba'`, `prueba_android` (Gmail, tope de 3 cambios; otro correo vuelve a
+  pendientes) con `aviso_android()`, `pedir_prueba_android()`, `admin_prueba_android()`,
+  `admin_prueba_android_marcar()` y un disparador que vacía la tabla al pasar a `tienda`. Ensayo
+  14/14 en Postgres local (`supabase/ensayos/080-…`). **Sin aplicar**: la corre Braulio.
+- **Sitio**: `proxy.ts` cuenta `?r=` en `/app` y en las páginas públicas (solo pasan por el proxy
+  si traen `?r=`), en segundo plano; la ficha de la App Store lleva `pt/ct` con `APP_STORE_PROVEEDOR`.
+  `/app` en la web ahora se reescribe a `index.html` desde el proxy: con el rewrite de respaldo el
+  proxy corría dos veces y la visita se contaba doble (visto en `next dev`). Panel › Android: las
+  pendientes, «Copiar todos» y «Marcar agregados».
+- **App**: `home/AvisoAndroid.tsx` (franja A + hoja de tres pasos), solo en la web de un teléfono
+  Android; `crearPerfil` suma el alta con el origen de la cookie (web) o `directo` (app).
+- **Legal v6** (menor): secciones 2, 3, 4, 5, 7 y la 11 nueva «Si nos escribes por WhatsApp,
+  Messenger o Instagram».
+- Probado: reglas 14 pruebas nuevas; proxy con `next dev` y una base falsa (iPhone con campaña,
+  Android web, portada, cookie del mismo día, rastreador, origen sin forma, sin `?r=`); la franja y la
+  hoja a 390 px con RPC simuladas (scrollWidth 390, sin errores); Panel › Android con datos simulados.
+  Sin probar: el registro real con la cookie (necesita la 080 aplicada) y el navegador de Android.

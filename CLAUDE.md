@@ -207,6 +207,14 @@ se lleva a mano** (`appVersionSource: local`): antes de cada compilación de tie
   de diciembre de 2026, `docs/etapa-6/decisiones.md` §15), con una hoja propia antes del diálogo
   del sistema. Con «Ahora no», se vuelve a ofrecer al guardar una quiniela.
 
+**Marketing** (`docs/etapa-6/decisiones.md` §14)
+
+- **Se cuenta, no se identifica** (080): `conteo_origen` guarda día, origen y número, nunca quién. El
+  alta se suma una vez por cuenta (`perfiles_privado.origen_contado` dice que contó, no de dónde).
+- **El aviso de Android** (`config.aviso_android`: `prueba` | `tienda` | `apagado`) pide el Gmail
+  para la prueba cerrada; Braulio lo agrega a mano desde Panel › Android. Al pasar a `tienda`, las
+  peticiones se borran solas.
+
 **Legal**
 
 - **Sin costo de entrada, sin apuestas y sin premios.** Lo que protege es que no haya premio,
@@ -262,13 +270,13 @@ apps/sitio/                Next.js · portada, páginas por liga, legales, panel
   app/panel/               el panel de administración · (dentro)/ exige rol y segundo factor
   app/api/cron/ingesta/    la única tarea programada · vivo cada 5 min, completo cada 6 h
   lib/                     textos, lecturas y las reglas puras del sitio, con pruebas
-  proxy.ts                 /app en un teléfono va a la tienda · la puerta de /panel
+  proxy.ts                 /app en un teléfono va a la tienda (con la campaña del origen) · `?r=` cuenta la visita (080) · la puerta de /panel
   scripts/app-web.mjs      exporta la app a public/app antes de `next build`
 packages/reglas/           las reglas puras · puntos, tablas, Último en pie, Pronos, pozo…
 packages/ingesta/          API-Sports → base · detalle, noticias, Pronos, avisos, incidencias
 packages/datos/            el cliente de Supabase y los tipos de la base
 packages/legal/            términos, privacidad y reglas · español e inglés, versionados
-supabase/migrations/       001 a 079, se aplican en orden
+supabase/migrations/       001 a 080, se aplican en orden
 supabase/functions/        revisar-imagen · el filtro de la imagen de grupo
 supabase/migracion-v1/     los seis pasos del relevo desde la v1 y su LEEME
 scripts/                   apple-secreto.mjs · tienda-apple.mjs
@@ -297,6 +305,8 @@ docs/proveedores/          qué se puede pedir a API-Sports y qué tiene ESPN
 | `previa.ts` | el titular de la previa a partir de los tres porcentajes del proveedor |
 | `horas.ts` | «hora por confirmar» · tres o más partidos a la misma hora exacta |
 | `orden-cierre.ts` | el orden de las ligas en Inicio |
+| `origen.ts` | de qué red llega la gente (`?r=`, cookie `jf_origen`, una visita por origen y día, los rastreadores no cuentan, la campaña de la tienda) · gemelo de la 080 |
+| `aviso-android.ts` | la franja de la prueba de Android en la app web: a quién, en qué paso y cuándo vuelve |
 | `enlace-grupo.ts` | el enlace de un grupo (`jaffett23.com/g/<código>`), su esquema, el código que espera y la sigla |
 | `favoritos.ts` | tus equipos en En vivo · el buscador con apodos, el tope por liga y qué partidos suben |
 | `registro.ts` | las validaciones del registro |

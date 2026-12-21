@@ -12,6 +12,7 @@ import Animated, { FadeIn, useReducedMotion } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Campana } from "@/avisos/Avisos";
 import { AgregarLiga } from "@/home/AgregarLiga";
+import { AvisoAndroid } from "@/home/AvisoAndroid";
 import { AvisoSuspension } from "@/yo/Cuenta";
 import { useYo } from "@/yo/datos";
 import { useCierranPronto, useResumenHome } from "@/home/datos";
@@ -76,6 +77,7 @@ export default function Home() {
         <View style={e.columna}>
           {escritorio ? null : <View style={e.arriba}><Campana /></View>}
           <AvisoSuspension y={yo.data} />
+          <AvisoAndroid />
           <SelectorJuego
             valor={juego}
             alCambiar={setJuego}

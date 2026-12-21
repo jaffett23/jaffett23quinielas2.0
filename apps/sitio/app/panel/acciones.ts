@@ -196,3 +196,9 @@ export async function editarPieza(f: FormData) {
     p_orden: orden === null ? null : Number(orden), p_colores: texto(f, "recolor") === "si" ? coloresDelFormulario(f) : null, p_dibujo: dibujo,
   }, "Pieza guardada.");
 }
+
+/** La prueba de Android (080): las cuentas ya pegadas en la lista de Play. Enciende su paso 2. */
+export async function marcarAndroid(f: FormData) {
+  const usuarios = f.getAll("usuario").map(String).filter((u) => /^[0-9a-f-]{36}$/i.test(u));
+  return hacer(f, "admin_prueba_android_marcar", { p_usuarios: usuarios }, `${usuarios.length === 1 ? "Una cuenta marcada" : `${usuarios.length} cuentas marcadas`}: ya ven «Acepta la prueba».`);
+}

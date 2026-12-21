@@ -2,6 +2,7 @@
 import * as Linking from "expo-linking";
 import * as WebBrowser from "expo-web-browser";
 import { Platform } from "react-native";
+import { COOKIE_ORIGEN, leerCookieOrigen, ORIGEN_DIRECTO, viaDeAlta } from "@jaffett23/reglas";
 import { supabase } from "@/datos";
 import { idioma, type ClaveAviso } from "@/textos";
 import { avisoDeAuth, avisoDePerfil } from "./errores";
@@ -42,7 +43,24 @@ export async function crearPerfil(d: DatosPerfil): Promise<ClaveAviso | null> {
     p_acepta_email: d.aceptaCorreos,
     p_acepta_push: d.aceptaAvisos,
   });
-  return error ? avisoDePerfil(error) : null;
+  if (error) return avisoDePerfil(error);
+  void contarAlta();
+  return null;
+}
+
+/**
+ * El alta en el conteo de origen (080, docs/etapa-6/73 · D6): de qué red llegó, nunca quién. En la
+ * web lo dice la cookie `jf_origen` que dejó el sitio; en la app instalada la cookie no cruza y va
+ * como «directo» (eso lo cuentan las tiendas por campaña). La base solo lo acepta una vez por
+ * cuenta y con el perfil recién creado. Nunca rompe el registro.
+ */
+async function contarAlta(): Promise<void> {
+  let origen = ORIGEN_DIRECTO;
+  if (Platform.OS === "web" && typeof document !== "undefined") {
+    const crudo = document.cookie.split("; ").find((c) => c.startsWith(`${COOKIE_ORIGEN}=`))?.slice(COOKIE_ORIGEN.length + 1);
+    origen = leerCookieOrigen(crudo ? decodeURIComponent(crudo) : null)?.origen ?? ORIGEN_DIRECTO;
+  }
+  try { await supabase.rpc("contar_origen", { p_origen: origen, p_evento: "alta", p_detalle: viaDeAlta(Platform.OS) }); } catch { /* contar no rompe nada */ }
 }
 
 export async function recuperar(correo: string): Promise<ClaveAviso | null> {

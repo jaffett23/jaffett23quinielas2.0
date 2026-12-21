@@ -138,6 +138,7 @@ const privacidad: TextoLegal = {
         ["Registro de avisos y tus preferencias", "Se genera al enviarlos y al configurarlos"],
         ["Diagnóstico de la app", "Solo si tocas «Enviar diagnóstico»: versión de la app, del sistema y el registro de actualizaciones"],
         ["Los días en que abres la app", "Se anota uno por día al abrirla (el día, iPhone, Android o web, y la hora): solo para contar cuánta gente juega"],
+        ["Correo de Google para la prueba de Android", "Solo si pides entrar a la prueba desde la app web en Android. Sirve para agregarte a la lista de verificadores de Google Play y se borra cuando la app salga en la tienda"],
         ["Dirección IP y datos técnicos de tus visitas", "Quedan en los registros del servidor, como en cualquier servicio en línea"],
       ] } },
       { p: "No tratamos datos personales sensibles. La fecha de nacimiento no lo es; solo la usamos para la edad." },
@@ -156,7 +157,7 @@ const privacidad: TextoLegal = {
         "Notificaciones: recordatorios de cierre, cómo te fue en la jornada, avisos de amigos y grupos. Como mucho tres al día, de 8:00 a 22:00 en tu zona.",
         "Sugerirte gente que quizá conozcas, a partir de las amistades que ya aceptaste.",
       ] },
-      { p: "No usamos tus datos para publicidad, no los vendemos y no hacemos perfiles para terceros." },
+      { p: "No usamos los datos de tu cuenta para publicidad, no los vendemos y no hacemos perfiles para terceros. Las novedades por mensaje solo te llegan si las pides (sección 11)." },
     ] },
     { id: "encargados", titulo: "4. Quién más trata tus datos", bloques: [
       { p: "Jaffett23 no vende, alquila ni comparte tus datos personales. No hacemos transferencias a terceros. Lo que sí hay son proveedores que los tratan por instrucción nuestra y solo para prestarnos su servicio; la ley los llama encargados:" },
@@ -167,6 +168,7 @@ const privacidad: TextoLegal = {
         ["Apple y Google", "Iniciar sesión si eliges su botón, y entregar las notificaciones del sistema"],
         ["OpenAI", "Revisar con un filtro automático las imágenes de grupo antes de publicarlas: recibe solo la imagen"],
         ["Resend", "Enviar los correos que te mandamos"],
+        ["Meta (WhatsApp, Messenger e Instagram)", "Solo si nos escribes por ahí: entregar los mensajes entre tú y Jaffett23. Recibe tu número o tu perfil, tu nombre de perfil y los mensajes"],
       ] } },
       { p: "Todos operan fuera de México, principalmente en Estados Unidos, así que tus datos se procesan allá. Ninguno está autorizado a usarlos para algo distinto de lo que dice esta tabla." },
       { p: "Los partidos, horarios y resultados vienen de servicios externos, y las frases de Pronos las escribe un modelo de Anthropic. Ahí el flujo va al revés: nosotros leemos de ellos o les mandamos datos de partidos. No les mandamos ningún dato tuyo." },
@@ -179,6 +181,8 @@ const privacidad: TextoLegal = {
         ["Reportes y su foto del momento", "2 años"],
         ["Diagnósticos de la app que envíes", "90 días"],
         ["Los días en que abres la app", "90 días"],
+        ["Correo para la prueba de Android", "Hasta que la app salga a producción en Google Play, o hasta que borres tu cuenta"],
+        ["Conversaciones por WhatsApp, Messenger o Instagram", "1 año desde el último mensaje; la lista de novedades, hasta que pidas la baja"],
         ["Registros técnicos del servidor", "Lo que fije el proveedor, normalmente días"],
       ] } },
       { p: "Los respaldos de la base se reemplazan solos en pocos días; un dato borrado desaparece de ellos en ese plazo." },
@@ -194,7 +198,7 @@ const privacidad: TextoLegal = {
       { p: `Si prefieres pedirlo por escrito, o tu solicitud no encaja en esos botones, escríbenos a ${CONTACTO} con tu usuario y qué necesitas. Tenemos 20 días hábiles para responderte y 15 más para ejecutarlo si procede. Si consideras que no atendimos tu solicitud, puedes acudir a la autoridad de protección de datos personales.` },
     ] },
     { id: "cookies", titulo: "7. Cookies", bloques: [
-      { p: "La app no usa cookies. El sitio jaffett23.com usa solo una propia, necesaria: la de tu sesión, para que no tengas que volver a entrar en cada página; dura mientras la sesión esté abierta. No tenemos píxeles de seguimiento, cookies de terceros ni publicidad, y por eso no verás un aviso pidiéndote permiso." },
+      { p: "La app no usa cookies. El sitio jaffett23.com usa dos, propias y necesarias: la de tu sesión, para que no tengas que volver a entrar en cada página, que dura mientras la sesión esté abierta; y la del origen, que guarda solo de qué red llegaste (por ejemplo, «tt» si fue TikTok) durante 30 días, para contar cuánta gente trae cada red. No sabe quién eres y no se liga a tu cuenta. No tenemos píxeles de seguimiento, cookies de terceros ni publicidad, y por eso no verás un aviso pidiéndote permiso." },
     ] },
     { id: "menores", titulo: "8. Menores de edad", bloques: [
       { p: "Jaffett23 es solo para mayores de 18 años. No recabamos a sabiendas datos de menores. Si detectamos que una cuenta es de un menor, la borramos con todos sus datos; si sabes de alguna, escríbenos." },
@@ -215,6 +219,12 @@ const privacidad: TextoLegal = {
         ["Material", "Una finalidad nueva, un tipo de dato nuevo o una transferencia", "Te pedimos aceptarlo dentro de la app antes de seguir"],
         ["Menor", "Redacción, un proveedor nuevo, un domicilio actualizado", "Un aviso dentro de la app y queda registrada la versión"],
       ] } },
+    ] },
+    { id: "whatsapp", titulo: "11. Si nos escribes por WhatsApp, Messenger o Instagram", bloques: [
+      { p: "Jaffett23 tiene una cuenta de WhatsApp Business, un Canal de WhatsApp y páginas en Facebook e Instagram. Seguir el Canal o las páginas no nos da ningún dato tuyo: en el Canal no vemos tu número ni tu nombre." },
+      { p: "Si nos escribes por WhatsApp, Messenger o Instagram, tratamos tu número o tu perfil, tu nombre de perfil y los mensajes que nos mandes, solo para contestarte. No los ligamos a tu cuenta de Jaffett23 ni los guardamos en nuestra base. Si nos mandas tu correo de Google para la prueba de Android, sigue la regla de la sección 2: solo sirve para agregarte a la lista y se borra cuando la app salga en Google Play." },
+      { p: "Si escribes «ALTA», te sumamos a la lista de novedades: cierres de jornada, resultados de Pronos y lo nuevo de la app, como mucho tres mensajes a la semana. Escribe «BAJA» cuando quieras y no te llega nada más." },
+      { p: `Las conversaciones se guardan un año desde el último mensaje; la lista, hasta que pidas la baja. Los mensajes los entrega Meta, dueña de WhatsApp, Messenger e Instagram, con sus propias condiciones. Para ejercer tus derechos sobre estos datos, escríbenos por ahí mismo o a ${CONTACTO}.` },
     ] },
   ],
 };
