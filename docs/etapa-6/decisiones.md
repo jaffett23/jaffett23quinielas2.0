@@ -2264,3 +2264,14 @@ nueva (un chip más en la fila que ya existe, igual que «Cierra en» de las qui
 **En producción (21 dic 2026, ~14:20 CDMX, OK de Braulio):** la Mini cancha (§17) y el orden con
 contador (§18), desde main 41365da: OTA production 2.1.0 `01a29a41` y 2.0.0 `01a29a43`
 (`VERSION_APP=2.0.0`). Preview antes: `01a29a3b`.
+
+### Video C publicado y la serie «cómo se juega» (21 de diciembre de 2026)
+
+- 14:20 CDMX: Braulio pidió cortar los segundos 4–9, que dure la mitad y sin huecos sin voz. Versión
+  final de 15.9 s: frases de la escena 1 sin silencios (golpes de zoom), acercamiento a 4×, y las tres
+  frases de la escena 2 como voz en off sobre cada juego. 14:36: «se queda, lo publico de una vez».
+- Siguiente: un video por juego que explique cómo se juega. Primero Fantasy con LaLiga (artefacto 84,
+  `84-video-fantasy.html`, https://claude.ai/artifact/1p7J8Zo5han7jfeN3g38Aw). Su gancho pedía
+  «contra la IA, o sea, yo, Pronos», pero Pronos no juega Fantasy (sin plantilla en ninguna liga):
+  tarjeta de decisión entre «contra tu país y tus amigos» (recomendado) y construir antes a Pronos en
+  Fantasy.
