@@ -14,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...PAGINAS_JUEGO.map((p) => ({ url: `${BASE}/${p.ruta}`, changeFrequency: "daily" as const, priority: p.juego === "quiniela" ? 0.8 : 0.7 })),
     { url: `${BASE}/simulador`, changeFrequency: "daily", priority: 0.7 },
     { url: `${BASE}/simulador/nfl`, changeFrequency: "daily", priority: 0.7 },
+    { url: `${BASE}/simulador/champions`, changeFrequency: "daily", priority: 0.7 },
+    { url: `${BASE}/simulador/liga-mx`, changeFrequency: "daily", priority: 0.7 },
     ...["ayuda", "terminos", "privacidad", "reglas", "borrar-cuenta"].map((r) => ({ url: `${BASE}/${r}`, changeFrequency: "yearly" as const, priority: 0.3 })),
   ];
 }

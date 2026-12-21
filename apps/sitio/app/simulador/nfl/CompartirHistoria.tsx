@@ -9,7 +9,7 @@ import { useState } from "react";
 import { rutaHistoria } from "../../../lib/simulador-historia";
 import { SIMULADOR as T } from "../../../lib/simulador-textos";
 
-export function CompartirHistoria({ codigo, clase = "sm-btn osc", texto = T.historia.boton, liga = "nfl", archivo: nombre = T.historia.archivo, titulo = T.historia.meta }: { codigo: string | null; clase?: string; texto?: string; liga?: "nfl" | "champions"; archivo?: string; titulo?: string }) {
+export function CompartirHistoria({ codigo, clase = "sm-btn osc", texto = T.historia.boton, liga = "nfl", archivo: nombre = T.historia.archivo, titulo = T.historia.meta }: { codigo: string | null; clase?: string; texto?: string; liga?: "nfl" | "champions" | "liga-mx"; archivo?: string; titulo?: string }) {
   const [ocupado, setOcupado] = useState(false);
   const ruta = rutaHistoria(codigo, liga);
   const compartir = async () => {

@@ -1,0 +1,9 @@
+/* El simulador de la Liga MX (paso 5, 21 dic 2026). Cuelga de .uc (champions.css): la Liguilla A. */
+.mx-liguilla { gap: 14px; }
+.mx-ronda { display: grid; gap: 8px; }
+.mx-rot { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 2px; }
+.mx-rot b { font: 800 14px/1 var(--f-titulo); }
+.mx-rot small { font-size: 11.5px; font-weight: 600; color: var(--tinta-3); text-align: right; }
+.mx-series { display: grid; gap: 6px; }
+.mx-reorden { margin: 0; padding: 10px 12px; border-radius: 14px; background: #FFE1EF; color: var(--magenta-tinta); font-weight: 700; font-size: 13px; text-align: center; font-variant-numeric: tabular-nums; }
+@media (min-width: 640px) { .mx-series { grid-template-columns: 1fr 1fr; } .mx-series.uno { grid-template-columns: minmax(0, 420px); justify-content: center; } }

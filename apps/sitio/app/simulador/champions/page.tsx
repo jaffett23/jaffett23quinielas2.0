@@ -12,7 +12,7 @@ import "../nfl/simulador.css";
 import "./champions.css";
 
 type Busqueda = Promise<{ [k: string]: string | string[] | undefined }>;
-const uno = (v: string | string[] | undefined) => (typeof v === "string" ? v.slice(0, 200) : undefined);
+const uno = (v: string | string[] | undefined) => (typeof v === "string" ? v.slice(0, 400) : undefined);
 
 export async function generateMetadata({ searchParams }: { searchParams: Busqueda }): Promise<Metadata> {
   const e = uno((await searchParams).e);

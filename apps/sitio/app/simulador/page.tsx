@@ -27,12 +27,8 @@ export const metadata: Metadata = {
 const PELEA = 6;
 
 export default async function Simuladores() {
-  const [datos, ucl] = await Promise.all([leerSimulador(), leerSimuladorFutbol("champions")]);
-  // La Champions: los seis con más probabilidad de ser campeón.
-  const favoritos = ucl
-    ? ucl.equipos.map((e) => ({ e, p: ucl.simulacion.equipos[e.id]?.campeon ?? 0 })).sort((a, b) => b.p - a.p).slice(0, PELEA)
-    : [];
-  const jornadaUcl = ucl?.simulacion.pendientes[0]?.jornada ?? null;
+  const [datos, ucl, mx] = await Promise.all([leerSimulador(), leerSimuladorFutbol("champions"), leerSimuladorFutbol("liga-mx")]);
+  const futbol = { champions: ucl, "liga-mx": mx } as Record<string, typeof ucl>;
   const sim = datos?.simulacion;
   const pendientes = sim?.pendientes.length ?? 0;
   const semana = sim ? semanaActual(sim.pendientes) : null;
@@ -58,15 +54,19 @@ export default async function Simuladores() {
 
           <ul className="sx-rejilla">
             {T.ligas.map((l) => {
-              if (l.clave === "champions" && ucl && ucl.simulacion.pendientes.length > 0) {
+              const f = futbol[l.clave];
+              if (f && f.simulacion.pendientes.length > 0) {
+                // Champions y Liga MX: los seis con más probabilidad de ser campeón.
+                const favoritos = f.equipos.map((e) => ({ e, p: f.simulacion.equipos[e.id]?.campeon ?? 0 })).sort((a, b) => b.p - a.p).slice(0, PELEA);
+                const jornadaF = f.simulacion.pendientes[0]?.jornada ?? null;
                 return (
                   <li key={l.clave} className="sx-liga viva">
                     <Link href={l.ruta!} className="sx-enlace">
                       <div className="sx-cab">
                         <h2>{l.nombre}</h2>
-                        <span className="pt-sello">{jornadaUcl ? T.jornada(jornadaUcl) : ucl.temporada}</span>
+                        <span className="pt-sello">{jornadaF ? T.jornada(jornadaF) : f.temporada}</span>
                       </div>
-                      <p>{l.que} · {T.porJugar(ucl.simulacion.pendientes.length)}</p>
+                      <p>{l.que} · {T.porJugar(f.simulacion.pendientes.length)}</p>
                       <div className="sx-pelea">
                         <small>{T.favoritos}</small>
                         <ol>

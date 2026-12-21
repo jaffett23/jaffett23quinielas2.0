@@ -69,6 +69,33 @@ export const SIMULADOR_UCL = {
   imagen: { titulo: "Mi Champions", campeon: "campeón", url: "jaffett23.com/simulador", final: (a: string, b: string) => `Final: ${a} vs ${b}`, alt: "Mi camino a la final de la Champions" },
 };
 
+/** El simulador de la Liga MX (paso 5, 21 dic 2026; artefacto 68: fila A y Liguilla A «Se reordena»). */
+export const SIMULADOR_MX = {
+  meta: {
+    titulo: "Simulador de la Liguilla de la Liga MX · Jaffett23",
+    descripcion: "Elige los resultados que faltan, mira la tabla con los desempates oficiales y arma tu Liguilla con la re-siembra de semifinales. Sin cuenta y sin costo.",
+    tituloEscenario: "Mi Liguilla · Jaffett23",
+  },
+  sello: (temporada: string) => `Liga MX · ${temporada}`,
+  titulo: { antes: "Tu camino a la ", rosa: "Liguilla" },
+  sub: "Toca quién gana cada partido o la E del empate. En la Liguilla, toca un equipo para hacerlo avanzar.",
+  jornada: (n: number) => `J${n}`,
+  tabla: { titulo: "Tabla general", liguilla: "Liguilla", fuera: "Fuera" },
+  liguilla: {
+    titulo: "Liguilla", cuartos: "Cuartos", semis: "Semifinal", final: "Final",
+    reorden: (a: [number, number], b: [number, number]) => `Se reordena: ${a[0]}.º contra ${a[1]}.º · ${b[0]}.º contra ${b[1]}.º`,
+    global: "Global empatado: pasa el mejor de la tabla", penales: "Prórroga y penales",
+  },
+  vacio: "El simulador de la Liga MX vuelve con el próximo torneo.",
+  clasifica: (vueltas: string) => `Probabilidades: ${vueltas} torneos simulados con el proveedor y Fuerza 23, el índice propio de Jaffett23. No cambian con lo que elijas.`,
+  nota: "Jaffett23 no está afiliado a la Liga MX ni a sus clubes. Los equipos se identifican por los colores de su jersey.",
+  historia: {
+    titulo: "Mi Liguilla", arma: (temporada: string) => `Arma la tuya · Liga MX ${temporada}`,
+    archivo: "mi-liguilla.png", meta: "Mi Liguilla · Jaffett23",
+  },
+  imagen: { titulo: "Mi Liguilla", final: (a: string, b: string) => `Final: ${a} vs ${b}`, alt: "Mi Liguilla de la Liga MX" },
+};
+
 /** El índice /simulador: una tarjeta por liga. Las que no están listas salen apagadas, sin enlace. */
 export const SIMULADORES = {
   meta: {
@@ -87,7 +114,7 @@ export const SIMULADORES = {
   jornada: (n: number) => `Jornada ${n}`,
   ligas: [
     { clave: "nfl", nombre: "NFL", que: "Postemporada y Super Bowl", ruta: "/simulador/nfl" },
-    { clave: "liga-mx", nombre: "Liga MX", que: "Liguilla" },
+    { clave: "liga-mx", nombre: "Liga MX", que: "Tabla general y Liguilla", ruta: "/simulador/liga-mx" },
     { clave: "champions", nombre: "Champions League", que: "Fase de liga y eliminatorias", ruta: "/simulador/champions" },
   ] as { clave: string; nombre: string; que: string; ruta?: string }[],
   nota: "Jaffett23 no está afiliado a ninguna liga ni a sus equipos. Los equipos se identifican por sus colores.",
