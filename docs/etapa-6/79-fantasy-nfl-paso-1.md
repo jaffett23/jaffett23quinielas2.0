@@ -279,7 +279,7 @@ reglas: nada de su diseño se copia).
 |---|---|
 | D1 | Una edición, «NFL 2026», de la semana 17 al Super Bowl |
 | D2 | Los dos formatos de arriba |
-| D3 | 9 titulares, como se propuso. **Banca de 7 libres + 1 lugar de IR** (captura 1). *Por confirmar a qué formato aplica* (§9) |
+| D3 | 9 titulares, como se propuso. **Formato 1: banca de 3. Formato 2: banca de 7 libres + 1 lugar de IR** (captura 1; elegido el 21 dic 2026, 17:59 CDMX) |
 | D4 | **La tabla de puntos de la liga de ESPN de Braulio** (capturas 3–7), abajo. Con decimales |
 | D5–D10 | Formato 1: sí, como se recomendó (capitán, precios, presupuesto y retos, cambios, banca automática, tope por equipo). Formato 2: **no** (reglas tradicionales) |
 | D11 | Bajas a la vista: sí |
@@ -315,7 +315,7 @@ puntos y la safety de un punto (casi nunca pasan); si no vienen, valen 0. Las ya
 las `yards.total` del rival en `/games/statistics/teams`; las patadas bloqueadas, la suma de
 `blocked kicks` de los defensivos.
 
-## 9. Por confirmar: la banca en el formato 1
+## 9. La banca en el formato 1 (decidido: 9 + 3; 7 + IR solo con draft, 21 dic 2026, 17:59 CDMX)
 
 La banca de 7 + IR es la del formato tradicional (en tu captura cada semana eliges a los titulares a
 mano). En el de presupuesto la banca entra sola y cuesta: con 17 jugadores, 150 no alcanza y la
