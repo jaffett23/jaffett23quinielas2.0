@@ -7,6 +7,8 @@
  *     En una ronda de ida y vuelta, cuál de los dos es (D9).
  *  2. Cómo viene: cuatro cifras de la edición (D5) y sus últimas 5 jornadas en barras (D4), punteada la que
  *     no jugó. Sin probabilidad del proveedor (D6: no).
+ * En el mercado (D8, pedido de Braulio el 22 dic 2026: «antes de que se ponga en la plantilla, dejar presionado
+ * el jugador»): FichaMercado, lo mismo debajo de la fila que se dejó presionada.
  */
 import { StyleSheet, Text, View } from "react-native";
 import { dificultadRival, formaReciente, temporadaJugador, type DificultadRival, type PartidoJugado } from "@jaffett23/reglas";
@@ -15,7 +17,7 @@ import { textoDiaCorto, textoHora } from "@/liga/fechas";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { Prenda } from "@/ui/Prenda";
-import type { JugadorMercado, PartidoJornada } from "./datos";
+import { useJugadorEdicion, type JugadorMercado, type PartidoJornada } from "./datos";
 
 const P = t.fantasy.antes;
 
@@ -75,6 +77,12 @@ export function AntesDelPartido({ j, proximo, tabla, partidos }: Props) {
       ) : null}
     </View>
   );
+}
+
+/** La misma ficha para un jugador del mercado: lee su edición al abrirse. */
+export function FichaMercado({ j, temporada, proximo, tabla }: { j: JugadorMercado; temporada: number | undefined; proximo: Proximo | null; tabla: PosicionTabla[] | undefined }) {
+  const partidos = useJugadorEdicion(temporada, j.id);
+  return <AntesDelPartido j={j} proximo={proximo} tabla={tabla} partidos={partidos.data} />;
 }
 
 function Cifra({ valor, rotulo }: { valor: string; rotulo: string }) {

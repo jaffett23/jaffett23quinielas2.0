@@ -2485,3 +2485,16 @@ simuladas (Premier y NFL), las dos puertas, las dos hojas de avisos e Inicio de 
   - **Probado** a 390 px con datos reales de producción (Hancko 3.º vs 11.º, Soler 8.º vs 14.º, García
     1.º vs 10.º, Iglesias 5.º vs 7.º parejo; la J23 adelantada entre la J14 y la J15). **Sin probar:** en el
     iPhone. D8 (lo mismo en el mercado) queda como siguiente paso.
+
+**D8 · En el mercado, antes de ficharlo** (pedido de Braulio el 22 dic 2026, por la tarde: «preferiría que fuera antes
+de que se ponga en la plantilla, como por ejemplo dejar presionado el jugador un par de segundos y salga su info»).
+Construido así:
+
+- Dejar presionada una fila del mercado (350 ms, con un toque háptico en el teléfono) la abre en su lugar: debajo del
+  nombre y el precio sale lo mismo que en el panel (rival con la comparación de lugares, hora, cuatro cifras y la forma
+  de 5) y un botón **Fichar**. Tocar la fila, como antes, ficha directo.
+- Dejar presionado a otro cierra el primero y abre el segundo; otra vez sobre el mismo, se cierra.
+- También se abre en quien no se puede elegir (no alcanza, equipo lleno, partido empezado): se ve su ficha, sin Fichar.
+- Para el lector de pantalla es una acción con nombre («Ver su ficha»).
+- Medio segundo y no «un par de segundos»: es lo que el sistema entiende por dejar presionado y no se siente lento.
+- Probado a 390 px con datos reales de LaLiga (Grimaldo, J18 en Rayo, 3.º vs 11.º).

@@ -374,6 +374,7 @@ export const en: Textos = {
     cambiar: "Change", guardar: "Save", deshacer: "Undo", capitan: "Captain", vice: "Vice",
     letraCapitan: "C", letraVice: "V", capitanSinDoble: "Captain, did not play: nobody doubled", entro: "Came on from the bench",
     antes: {
+      fichar: "Sign", verFicha: "See their card",
       vs: "vs", en: "at", casa: "home", visita: "away", ida: "1st leg", vuelta: "2nd leg", contra: "against",
       ptsPartido: "pts per match", titular: "starts", goles: "goals", asistencias: "assists", enCero: "clean sheets", atajadas: "saves",
       noJugo: "did not play", dificultad: { facil: "easy", parejo: "even", dificil: "hard" } as Record<string, string>,

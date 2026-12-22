@@ -5,14 +5,18 @@
  * el lector de pantalla.
  * La Champions (artefacto 64 · A, elegido el 14 dic 2026): cada equipo dice cuántos llevas de su
  * tope de la ronda (3, 4, 5 u 8; en rojo si ya está lleno) y los eliminados no aparecen.
+ * Dejar presionado a un jugador (D8 del artefacto 90, pedido el 22 dic 2026) abre debajo de su fila su próximo
+ * partido y cómo viene, antes de ficharlo; también al que no se puede elegir. Otra vez, se cierra.
  */
-import { useMemo, useState } from "react";
-import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { useMemo, useState, type ReactNode } from "react";
+import * as Haptics from "expo-haptics";
+import { FlatList, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import Svg, { Circle, Path } from "react-native-svg";
 import type { Posicion } from "@jaffett23/reglas";
 import { Hoja } from "@/grupos/Piezas";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
+import { Boton } from "@/ui/Boton";
 import { Prenda } from "@/ui/Prenda";
 import type { EquipoFantasy, JugadorMercado } from "./datos";
 
@@ -23,15 +27,23 @@ type Props = {
   mercado: JugadorMercado[]; enPlantilla: Set<number>; porEquipo: Map<number, number>; alElegir: (j: JugadorMercado) => void;
   /** Cuántos del mismo equipo caben en la ronda (066). */
   tope: number;
+  /** Su ficha antes del partido (artefacto 90 · D8), al dejarlo presionado. */
+  ficha?: (j: JugadorMercado) => ReactNode;
 };
 
 const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 const sinAcentos = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-export function Mercado({ visible, alCerrar, pos, sale, hasta, mercado, enPlantilla, porEquipo, alElegir, tope }: Props) {
+export function Mercado({ visible, alCerrar, pos, sale, hasta, mercado, enPlantilla, porEquipo, alElegir, tope, ficha }: Props) {
   const [busca, setBusca] = useState("");
   const [equipo, setEquipo] = useState<number | null>(null);
   const [orden, setOrden] = useState<Orden>("precio");
+  const [abierto, setAbierto] = useState<number | null>(null);
+  const alternar = (id: number) => {
+    if (!ficha) return;
+    if (Platform.OS !== "web") void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    setAbierto((x) => (x === id ? null : id));
+  };
   // Los equipos que tienen jugadores de esta posición, por abreviatura.
   const equipos = useMemo(() => {
     const m = new Map<number, EquipoFantasy>();
@@ -60,7 +72,7 @@ export function Mercado({ visible, alCerrar, pos, sale, hasta, mercado, enPlanti
     [lista, hasta, porEquipo, sale, tope]);
 
   return (
-    <Hoja visible={visible} alCerrar={() => { setBusca(""); setEquipo(null); alCerrar(); }} testID="fantasy-mercado">
+    <Hoja visible={visible} alCerrar={() => { setBusca(""); setEquipo(null); setAbierto(null); alCerrar(); }} testID="fantasy-mercado">
       <View style={e.cabeza}>
         <Text style={e.titulo} numberOfLines={1}>
           {sale ? `${t.fantasy.sale} ${sale.nombre}` : t.fantasy.elegir[pos]}
@@ -100,11 +112,18 @@ export function Mercado({ visible, alCerrar, pos, sale, hasta, mercado, enPlanti
         keyExtractor={(x) => String(x.j.id)}
         keyboardShouldPersistTaps="handled"
         initialNumToRender={14}
+        extraData={abierto}
         renderItem={({ item: { j, no } }) => {
+          const elegir = () => { setBusca(""); setAbierto(null); alElegir(j); };
           return (
-            <Pressable disabled={!!no} onPress={() => { setBusca(""); alElegir(j); }} style={({ pressed }) => [e.fila, pressed && e.filaPulsada, !!no && e.apagada]}
+            <View style={abierto === j.id && e.abierta}>
+            <Pressable onPress={() => { if (!no) elegir(); }} onLongPress={() => alternar(j.id)} delayLongPress={350}
+              style={({ pressed }) => [e.fila, pressed && e.filaPulsada, !!no && e.apagada]}
               accessibilityRole="button" accessibilityLabel={`${j.nombre}, ${j.equipo.abrev}, ${j.puntos} ${t.fantasy.pts}, ${fmt(j.precio)}`} accessibilityHint={no ?? undefined}
-              accessibilityState={{ disabled: !!no }} testID={`fantasy-mercado-${j.id}`}>
+              accessibilityState={{ disabled: !!no, expanded: abierto === j.id }}
+              accessibilityActions={ficha ? [{ name: "longpress", label: t.fantasy.antes.verFicha }] : undefined}
+              onAccessibilityAction={(ev) => { if (ev.nativeEvent.actionName === "longpress") alternar(j.id); }}
+              testID={`fantasy-mercado-${j.id}`}>
               <Prenda deporte="futbol" c1={j.equipo.c1} c2={j.equipo.c2} patron={j.equipo.patron} tamano={28} />
               <View style={e.medio}>
                 <Text style={e.nombre} numberOfLines={1}>{j.nombre}</Text>
@@ -113,6 +132,13 @@ export function Mercado({ visible, alCerrar, pos, sale, hasta, mercado, enPlanti
               {j.cerrado ? <View style={e.candado}><Svg width={9} height={9} viewBox="0 0 10 10"><Path d="M2 4.6h6v4.6H2zM3.3 4.6V3.3a1.7 1.7 0 0 1 3.4 0v1.3" stroke="#fff" strokeWidth={1.2} fill="none" /></Svg></View> : null}
               <Text style={e.precio}>{fmt(j.precio)}</Text>
             </Pressable>
+            {abierto === j.id && ficha ? (
+              <View style={e.ficha} testID={`fantasy-mercado-ficha-${j.id}`}>
+                {ficha(j)}
+                {!no ? <Boton texto={t.fantasy.antes.fichar} alPulsar={elegir} testID="fantasy-mercado-fichar" /> : null}
+              </View>
+            ) : null}
+            </View>
           );
         }}
       />
@@ -144,6 +170,8 @@ const e = StyleSheet.create({
   fila: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 9, paddingHorizontal: 6, borderRadius: 14 },
   filaPulsada: { backgroundColor: color.velo },
   apagada: { opacity: 0.38 },
+  abierta: { borderRadius: 16, backgroundColor: color.canchaChica, marginVertical: 4 },
+  ficha: { paddingHorizontal: 8, paddingBottom: 10, gap: 10 },
   medio: { flex: 1, minWidth: 0, gap: 1 },
   nombre: { fontFamily: fuente.textoNegro, fontSize: 14.5, color: color.tinta },
   detalle: { fontFamily: fuente.texto, fontSize: 12, color: color.tinta2, fontVariant: ["tabular-nums"] },

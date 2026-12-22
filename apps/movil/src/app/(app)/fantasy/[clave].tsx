@@ -32,7 +32,7 @@ import { Cancha, type Vista } from "@/fantasy/Cancha";
 import { FichaPuntos, type Marcador } from "@/fantasy/FichaPuntos";
 import { codigoFantasy, useGuardarPlantilla, useJornadaVivo, useJugadorEdicion, useMercado, useMiFantasy, useMisJornadas, useTablaFantasy, useTemporada, type Ambito, type CifraVivo, type JugadorMercado, type PartidoJornada } from "@/fantasy/datos";
 import { ChipsJornadas, LogrosJornada } from "@/fantasy/Jornadas";
-import { AntesDelPartido, type Proximo } from "@/fantasy/AntesDelPartido";
+import { AntesDelPartido, FichaMercado, type Proximo } from "@/fantasy/AntesDelPartido";
 import { useLigaEquipos } from "@/liga/datos";
 import { Mercado } from "@/fantasy/Mercado";
 import { Presupuesto } from "@/fantasy/Presupuesto";
@@ -301,17 +301,18 @@ function Pantalla({ clave }: { clave: string }) {
   const hasta = presupuesto - gastado + (sale?.precio ?? 0) - vacios * FANTASY.precioPiso;
   // El que aún no juega: su próximo partido en la jornada y lo que lleva en la edición (artefacto 90 · A).
   const antesDe = sale && !empezo(sale.id) && !sello(sale.id) ? sale : null;
-  const ligaEquipos = useLigaEquipos(clave, !!antesDe);
+  const ligaEquipos = useLigaEquipos(clave, !!antesDe || mercadoAbierto);
   const edicionJugador = useJugadorEdicion(tid, antesDe?.id ?? null);
-  const proximo = ((): Proximo | null => {
-    if (!antesDe || !d?.jornada) return null;
-    const ps = partidosDe(antesDe.id);
-    const p = ps.find((x) => x.estatus === "programado");
+  const proximoDe = (x: JugadorMercado): Proximo | null => {
+    if (!d?.jornada) return null;
+    const ps = partidosDe(x.id);
+    const p = ps.find((y) => y.estatus === "programado");
     if (!p) return null;
-    const local = p.local_id === antesDe.equipo.id;
+    const local = p.local_id === x.equipo.id;
     return { partido: p, local, rivalAbrev: abrev.get(local ? p.visitante_id : p.local_id) ?? "", jornada: d.jornada.numero,
       vuelta: ps.length === 2 ? (ps[0] === p ? "ida" : "vuelta") : null };
-  })();
+  };
+  const proximo = antesDe ? proximoDe(antesDe) : null;
   const gafeteFijo = (b.capitan != null && empezo(b.capitan)) || (b.vice != null && empezo(b.vice));
 
   const alElegirDelMercado = (j: JugadorMercado) => {
@@ -498,7 +499,8 @@ function Pantalla({ clave }: { clave: string }) {
 
       {elegido ? (
         <Mercado visible={mercadoAbierto} alCerrar={() => setMercadoAbierto(false)} pos={b[elegido.lado][elegido.i]!.pos} sale={sale} hasta={hasta}
-          mercado={mercado.data ?? []} enPlantilla={new Set(mios)} porEquipo={delEquipo} alElegir={alElegirDelMercado} tope={tope} />
+          mercado={mercado.data ?? []} enPlantilla={new Set(mios)} porEquipo={delEquipo} alElegir={alElegirDelMercado} tope={tope}
+          ficha={(x) => <FichaMercado j={x} temporada={tid} proximo={proximoDe(x)} tabla={ligaEquipos.data?.posiciones} />} />
       ) : null}
     </View>
   );
