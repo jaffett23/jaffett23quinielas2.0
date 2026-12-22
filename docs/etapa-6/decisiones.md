@@ -2438,7 +2438,7 @@ simuladas (Premier y NFL), las dos puertas, las dos hojas de avisos e Inicio de 
     escondida; y un escenario inventado con dos jornadas, alguien que entró y un capitán que dobló.
     **Sin probar:** contra la base real (falta aplicar la 086) y en el iPhone.
 
-## 21. El mismo menú de jornadas en todos lados (pedido 22 dic 2026, 13:32 CDMX)
+## 22. El mismo menú de jornadas en todos lados (pedido 22 dic 2026, 13:32 CDMX)
 
 - Pedido de Braulio: llevar el menú de Fantasy (§20, 88 · A) a quinielas y Último en pie, con los puntos en
   las pasadas y el punto magenta en la activa. El formato ya estaba elegido, así que no llevó artefacto.
