@@ -2498,3 +2498,25 @@ Construido así:
 - Para el lector de pantalla es una acción con nombre («Ver su ficha»).
 - Medio segundo y no «un par de segundos»: es lo que el sistema entiende por dejar presionado y no se siente lento.
 - Probado a 390 px con datos reales de LaLiga (Grimaldo, J18 en Rayo, 3.º vs 11.º).
+
+## 23. Último en pie: todos espectadores en las ediciones empezadas (pedido 22 dic 2026, 15:19 CDMX)
+
+Braulio: «Todas las ligas se jugaron incompletas y todos deberíamos ser espectadores en todas las ligas».
+
+- **Causa:** la 043 (4 dic, arranque en cero) hacía oficial a quien eligiera por primera vez justo en la jornada de
+  arranque (NFL Semana 14, LaLiga J16, Premier J14, Serie A J15). Quien ya había elegido una jornada antes, o llegó
+  después, quedaba de espectador. En la NFL eran oficiales Pronos23 y Weaveroide30; en la Premier, Benhamin26 y
+  brauliorobles23; en LaLiga y Serie A, Pronos23. (`revision_tiendas`, país ZZ, también en NFL, LaLiga y Serie A.)
+- **Pronos no jugaba la Premier** porque la J14 empezó antes de que supiera elegir (045, 7 dic) y su regla «nunca es
+  espectador» lo hacía esperar a la J20.
+- **087, ensayada (dos pasadas, se deshizo) y aplicada el 22 dic 2026:** `arranca` a null donde no era la primera
+  jornada; esos estados pasan a `oficial = false` con sus vidas intactas; Pronos entra a la edición en curso, de
+  espectador (Premier desde la J17); sin oficiales en el país, «N de M en pie» cuenta a los espectadores; el panel
+  cuenta a todos. Liga MX (Clausura, J1 por jugar) y los grupos no cambian.
+- **Consecuencia:** nadie gana «Corazón en pie» en estas ediciones (exige ser oficial).
+- **Para revertirla:** `arranca` 18 (NFL), 16 (LaLiga ed. 1), 14 (Premier ed. 1), 15 (Serie A ed. 1), y `oficial = true`
+  a quien eligió por primera vez en ella.
+
+**Desde qué jornada juega cada quien.** Artefacto 91 (`91-uep-desde-que-jornada.html`), tres variantes: **A · Bajo el
+nombre** (recomendada), **B · Por jornada de entrada**, **C · El recorrido**. Espera la elección de Braulio. Pide `desde`
+en `uep_tabla` (migración propia) y quitar «Nadie de tu país juega esta edición como oficial».

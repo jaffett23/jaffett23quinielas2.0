@@ -146,7 +146,9 @@ se lleva a mano** (`appVersionSource: local`): antes de cada compilación de tie
   de sus N. Los corazones de Coin solo cuentan en el país.
 - Un aplazado anula la elección sin costo. Desempate: más vidas, luego diferencia de goles.
 - **Abierto para todos desde el 4 de diciembre de 2026** (`funciones_activas`, clave
-  `ultimo_en_pie`; 043 fijó la jornada de arranque de cada edición). Se cierra con un `update`.
+  `ultimo_en_pie`). Se cierra con un `update`. **Oficial es solo quien elige en la primera jornada de
+  la edición, Pronos incluido** (087, 22 de diciembre de 2026: dejó sin efecto el arranque en cero de la
+  043). Sin oficiales, «N de M en pie» cuenta a los espectadores.
 
 **Chispas, Coin y el pozo**
 
@@ -277,7 +279,7 @@ packages/reglas/           las reglas puras · puntos, tablas, Último en pie, P
 packages/ingesta/          API-Sports → base · detalle, noticias, Pronos, avisos, incidencias
 packages/datos/            el cliente de Supabase y los tipos de la base
 packages/legal/            términos, privacidad y reglas · español e inglés, versionados
-supabase/migrations/       001 a 085, se aplican en orden
+supabase/migrations/       001 a 087, se aplican en orden
 supabase/functions/        revisar-imagen · el filtro de la imagen de grupo
 supabase/migracion-v1/     los seis pasos del relevo desde la v1 y su LEEME
 scripts/                   apple-secreto.mjs · tienda-apple.mjs
