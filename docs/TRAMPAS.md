@@ -354,3 +354,10 @@ ya evita. Si alguien reescribe el envío, que no las pierda:
   de expo-widgets en la lista (los `dangerousMod` corren al revés del orden de la lista).
   Para revisar: `node ../../node_modules/expo/bin/cli prebuild --platform ios --no-install` en
   `apps/movil`, leer `ios/ExpoWidgetsTarget/Info.plist` y borrar `ios/`.
+
+- **Un `<Svg>` absoluto con `height="100%"` se encoge con el teclado y no se recupera** (22 de
+  diciembre de 2026). En React Native, el porcentaje de un hijo absoluto descuenta el relleno del
+  padre (`YGErrataAll`), y `KeyboardAvoidingView` con `padding` mete ahí el alto del teclado. En
+  iOS, react-native-svg guarda el trazo de un `<Rect>` en porcentaje y no lo recalcula al crecer:
+  el fondo de la liga se quedaba cortado al cerrar el teclado. *Desde entonces:* `Luces` va dentro
+  de una `View` con `absoluteFill`, que no descuenta el relleno. En la web no se reproduce.
