@@ -23,6 +23,7 @@ export * from "./actividad.ts";
 export * from "./widgets.ts";
 export * from "./favoritos.ts";
 export * from "./fantasy.ts";
+export * from "./pronos-fantasy.ts";
 export * from "./campeones.ts";
 export * from "./postemporada-nfl.ts";
 export * from "./fuerza.ts";

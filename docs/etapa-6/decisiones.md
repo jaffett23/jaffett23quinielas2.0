@@ -2297,3 +2297,11 @@ contador (§18), desde main 41365da: OTA production 2.1.0 `01a29a41` y 2.0.0 `01
   **no llega a la meta de D10** (2×). El azar del paso 1 contaba sin banca ni capitán (corregido).
   Las bajas del proveedor se guardan sin id de jugador: arreglarlo es lo que más puede subirlo.
   Se le preguntó a Braulio cómo seguir.
+- 21 dic 2026, 17:58 CDMX: Braulio eligió **«Encender las tres así»** (sin esperar la meta de D10).
+  Pasos 3 y 4 hechos: **084** (`fantasy_guardar_pronos` solo service_role, que entra a `fantasy_guardar`
+  con todas sus validaciones y sin precio de cambio, o sea sin Coin; Pronos fijo en 150 y sin
+  aumentos; `fantasy_pronos_pendientes` a 24 h; `fantasy_pronos_datos` sin línea del mercado;
+  `config.fantasy.pronos` = laliga, premier, serie-a) y la ingesta `pronos-fantasy.ts` en cada pasada.
+  Ensayo 14/14 en una copia local con los datos reales de las tres ligas; probado de punta a punta
+  (arma las tres, no vuelve a tocar, y con plantilla anterior hace 2 cambios sin Coin). **D8 (su línea)
+  no está**: no hay dónde enseñarla todavía; va con su artefacto cuando toque.
