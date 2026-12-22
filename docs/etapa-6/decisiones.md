@@ -2305,3 +2305,15 @@ contador (§18), desde main 41365da: OTA production 2.1.0 `01a29a41` y 2.0.0 `01
   Ensayo 14/14 en una copia local con los datos reales de las tres ligas; probado de punta a punta
   (arma las tres, no vuelve a tocar, y con plantilla anterior hace 2 cambios sin Coin). **D8 (su línea)
   no está**: no hay dónde enseñarla todavía; va con su artefacto cuando toque.
+
+## 20. Elegir equipo dentro de un grupo de Último en pie (pedido 22 dic 2026, 10:34 CDMX)
+
+- Braulio: «El botón de ahorita o no se entiende o no se ve». Paso 1 · artefacto
+  `87-elegir-uep-grupo.html`, con tres variantes: **A** el hueco (tarjeta bajo la portada y hoja con los
+  partidos, recomendada), **B** la parrilla (todos los equipos dentro del grupo) y **C** la barra al pulgar
+  (barra fija y carrusel). Espera su elección; sin código hasta entonces.
+- Visto a 390 px con respuestas simuladas: (1) «Elegir mi equipo» es claro sobre claro, va después de la
+  portada, el código y las pastillas, y no cambia al haber elegido; (2) al entrar desde el grupo, la cabecera
+  y la situación de `uep/[clave]` son las del país, así que parece que ya elegiste; (3) **error**: si la
+  pantalla de esa liga ya estaba montada, `useState(inicial)` no toma el nuevo `?tablero=` y se queda en
+  «Tu país»: lo que se toque ahí cambia la elección general. Sin corregir todavía.
