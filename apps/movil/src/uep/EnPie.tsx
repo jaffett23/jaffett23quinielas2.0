@@ -52,7 +52,7 @@ export function EnPie({ filas, cargando, deporte, base }: { filas: FilaEnPie[] |
   // Dos listas: los oficiales, con puesto y podio, y aparte quienes entraron con la edición empezada.
   return (
     <View style={e.grupos}>
-      {oficiales.length > 0 ? <Grupo lista={oficiales} deporte={deporte} base={base} /> : <Text style={e.vacio}>{t.uep.sinOficiales}</Text>}
+      {oficiales.length > 0 ? <Grupo lista={oficiales} deporte={deporte} base={base} /> : espectadores.length === 0 ? <Text style={e.vacio}>{t.uep.sinOficiales}</Text> : null}
       {espectadores.length > 0 ? (
         <>
           <View style={e.rotulo}><Text style={e.rotuloTexto}>{t.uep.espectadores}</Text><Text style={e.oculta}>{t.uep.sinPodio}</Text></View>
@@ -71,9 +71,12 @@ function Grupo({ lista, deporte, sinPuesto, base }: { lista: FilaEnPie[]; deport
         <View key={f.usuario} style={[e.fila, f.soy_yo && e.yo, i > 0 && !f.soy_yo && !lista[i - 1]!.soy_yo && e.linea, f.vidas === 0 && e.caido]} testID={f.soy_yo ? "uep-yo" : undefined}>
           <Text style={[e.puesto, f.soy_yo && e.textoYo]}>{sinPuesto ? "" : f.puesto}</Text>
           <Cara usuario={f.usuario} semilla={f.semilla} esIa={f.es_ia} tamano={24} />
-          <View style={e.nombreCaja}>
-            <Text style={[e.nombre, f.soy_yo && e.textoYo]} numberOfLines={1}>{nombre(f.usuario)}</Text>
-            {f.es_ia ? <View style={e.ia}><Text style={e.iaTexto}>IA</Text></View> : null}
+          <View style={e.quien}>
+            <View style={e.nombreFila}>
+              <Text style={[e.nombre, f.soy_yo && e.textoYo]} numberOfLines={1}>{nombre(f.usuario)}</Text>
+              {f.es_ia ? <View style={e.ia}><Text style={e.iaTexto}>IA</Text></View> : null}
+            </View>
+            {!f.oficial && f.desde ? <Text style={e.desde} accessibilityLabel={`${t.uep.desdeLa} ${f.desde}`} testID="uep-desde">{corta(f.desde)}</Text> : null}
           </View>
           <Eleccion f={f} deporte={deporte} />
           <Corazones vidas={f.vidas} compradas={f.compradas} base={base} tamano={11} />
@@ -120,6 +123,9 @@ const e = StyleSheet.create({
   textoYo: { color: color.magentaTinta, fontFamily: fuente.textoNegro },
   puesto: { width: 22, textAlign: "right", fontFamily: fuente.textoFuerte, fontSize: 12, color: color.tinta2, fontVariant: ["tabular-nums"] },
   nombreCaja: { flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 6 },
+  quien: { flex: 1, minWidth: 0 },
+  nombreFila: { flexDirection: "row", alignItems: "center", gap: 6 },
+  desde: { fontFamily: fuente.textoNegro, fontSize: 11.5, color: color.azulTinta, fontVariant: ["tabular-nums"] },
   nombre: { fontFamily: fuente.textoFuerte, fontSize: 13, color: color.tinta, flexShrink: 1 },
   ia: { paddingHorizontal: 5, paddingVertical: 1, borderRadius: 5, backgroundColor: color.lima },
   iaTexto: { fontFamily: fuente.textoNegro, fontSize: 9, letterSpacing: 0.5, color: color.limaTinta },

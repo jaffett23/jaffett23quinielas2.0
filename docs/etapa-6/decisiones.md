@@ -2518,5 +2518,14 @@ Braulio: «Todas las ligas se jugaron incompletas y todos deberíamos ser espect
   a quien eligió por primera vez en ella.
 
 **Desde qué jornada juega cada quien.** Artefacto 91 (`91-uep-desde-que-jornada.html`), tres variantes: **A · Bajo el
-nombre** (recomendada), **B · Por jornada de entrada**, **C · El recorrido**. Espera la elección de Braulio. Pide `desde`
-en `uep_tabla` (migración propia) y quitar «Nadie de tu país juega esta edición como oficial».
+nombre** (recomendada), **B · Por jornada de entrada**, **C · El recorrido**. 
+
+- **Elegida la A** por Braulio el 22 dic 2026 (15:28 CDMX): «la A pero solo el número de la semana y en un color que
+  resalte». Se lee «S14» / «J17» (la forma corta que ya usa el historial), en el azul de «Juegas como espectador»
+  (`azulTinta`), solo en espectadores. El lector de pantalla dice «Desde la Semana 14».
+- **088** (`desde` en `uep_tabla` y `grupo_uep`): ensayada en una copia local con las 88 migraciones. **SIN APLICAR**:
+  borra y vuelve a crear `uep_tabla`, y el conector pide una confirmación que caduca; la corre Braulio en el SQL Editor.
+  Mientras no esté, la app no enseña nada de más. `uep_tabla` deja de existir solo dentro de la transacción.
+- Se quitó «Nadie de tu país juega esta edición como oficial» cuando hay espectadores.
+- Probado a 390 px con respuestas simuladas: todos espectadores, mezcla con oficiales y base sin la 088. Sin probar en
+  el iPhone.

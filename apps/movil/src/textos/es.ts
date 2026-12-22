@@ -151,7 +151,7 @@ export const es = {
     sinHistorial: "Aún no eliges ningún equipo esta temporada.",
     menosUna: "−1 vida", anuladaCorta: "Anulada", elegido: "Elegido", j: "J", vs: "vs", en: "en",
     vuelta: "Vuelta", espectador: "Juegas como espectador", espectadorPorque: "Esta edición empezó en la", espectadorHasta: "Entras al podio desde la", espectadorFin: "Entras al podio la próxima temporada.",
-    espectadores: "Espectadores", sinPodio: "sin podio", sinOficiales: "Nadie de tu país juega esta edición como oficial.",
+    espectadores: "Espectadores", sinPodio: "sin podio", desdeLa: "Desde la", sinOficiales: "Nadie de tu país juega esta edición como oficial.",
     elegir: "Elegir", pestanaEnPie: "En pie", historial: "Historial",
     errCerrado: "Ese partido ya empezó.", errRepetido: "Ya usaste a ese equipo esta temporada.",
     errYaJuega: "Tu equipo ya está jugando: la elección no se puede cambiar.", errFuera: "Estás fuera: ya no puedes elegir.",

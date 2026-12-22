@@ -152,7 +152,7 @@ export const en: Textos = {
     sinHistorial: "You haven't picked a team this season yet.",
     menosUna: "−1 life", anuladaCorta: "Voided", elegido: "Picked", j: "R", vs: "vs", en: "at",
     vuelta: "Half", espectador: "You play as a spectator", espectadorPorque: "This edition started in", espectadorHasta: "You join the podium from", espectadorFin: "You join the podium next season.",
-    espectadores: "Spectators", sinPodio: "no podium", sinOficiales: "Nobody in your country plays this edition officially.",
+    espectadores: "Spectators", sinPodio: "no podium", desdeLa: "Since", sinOficiales: "Nobody in your country plays this edition officially.",
     elegir: "Pick", pestanaEnPie: "Standing", historial: "History",
     errCerrado: "That match already started.", errRepetido: "You already used that team this season.",
     errYaJuega: "Your team is already playing: the pick can't change.", errFuera: "You're out: you can't pick anymore.",

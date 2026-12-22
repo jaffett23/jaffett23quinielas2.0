@@ -24,6 +24,8 @@ export type FilaEnPie = {
   puesto: number; usuario: string; es_ia: boolean; semilla: number | null; vidas: number; compradas: number; soy_yo: boolean; oficial: boolean; jugadores: number;
   eligio: boolean; juega_en: string | null; equipo: string | null; equipo_c1: string | null; equipo_c2: string | null; equipo_patron: string | null;
   estatus: string | null; mios: number | null; suyos: number | null; minuto: string | null;
+  /** La jornada en que empezó a jugar (088). Se enseña solo en los espectadores. */
+  desde?: string | null;
 };
 
 const enJuego = (d: Uep | null | undefined) => !!d?.partidos.some((p) => p.estatus === "en_curso");
