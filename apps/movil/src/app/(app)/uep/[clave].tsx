@@ -19,6 +19,9 @@ import { EnPie, Historial } from "@/uep/EnPie";
 import { errorUep } from "@/uep/errores";
 import { PartidoUep } from "@/uep/PartidoUep";
 import { Castigo, equipoPorId, Tableros } from "@/uep/Tableros";
+import { useMenuGrupo, useMenuPais, usePartidosPasados } from "@/uep/datos-jornadas";
+import { BarraJornadas } from "@/liga/BarraJornadas";
+import { useGrupo } from "@/grupos/datos";
 import { type TableroGrupo, useElegirEnGrupo, useTableros } from "@/uep/datos-tableros";
 import { detalleFuera, Situacion } from "@/uep/Situacion";
 import { HojaCorazon, Hueco, TarjetaVolver } from "@/coin/Corazon";
@@ -64,10 +67,19 @@ function Pantalla({ clave, inicial }: { clave: string; inicial: string }) {
   const [activo, setActivo] = useState(inicial);
   // La pantalla se queda montada entre visitas: cada vez que se entra manda el tablero pedido. Sin
   // esto, llegar desde un grupo dejaba el de la visita anterior y se elegía para el país (22 dic 2026).
-  useFocusEffect(useCallback(() => { setActivo(inicial); }, [inicial]));
+  useFocusEffect(useCallback(() => { setActivo(inicial); setPasada(null); }, [inicial]));
   const tg = tableros.find((x) => x.grupo.id === activo) ?? null;
   const tb = tg?.tablero ?? null;
   const enGrupo = !!tg;
+  // El menú de jornadas es del tablero que se mira: el de tu país o el del grupo.
+  const [pasada, setPasada] = useState<number | null>(null);
+  const menuPais = useMenuPais(d);
+  const menuGrupo = useMenuGrupo(useGrupo(tg?.grupo.id ?? "", enGrupo).data);
+  const menu = enGrupo ? menuGrupo : menuPais;
+  // En Difícil no hay menú: lo pasado no se ve (Memoria).
+  const conMenu = menu.jornadas.length > 1 && tg?.grupo.uep_dificultad !== "dificil";
+  const vieja = conMenu && pasada !== d?.jornada?.id ? menu.jornadas.find((j) => j.id === pasada) ?? null : null;
+  const viejos = usePartidosPasados(vieja?.id ?? null);
   const [copiando, setCopiando] = useState<string | null>(null);
 
   // Con la fase regular terminada no hay nada que elegir: se abre en «En pie».
@@ -88,6 +100,15 @@ function Pantalla({ clave, inicial }: { clave: string; inicial: string }) {
   const fijo = (enGrupo ? !tb || tb.estado !== "jugando" || !mismaJornada : !!d?.yo.fuera) || (!!partidoMio && new Date(partidoMio.inicia_en).getTime() <= ahora);
   const eligioLocal = !!partidoMio && partidoMio.local.id === eleccion?.equipo_id;
   const vetado = enGrupo && mismaJornada ? tb?.vetado ?? null : null;
+
+  // Tu elección de la jornada pasada: en el país la trae el historial; en un grupo, tu fila de la tabla.
+  const miFila = vieja && enGrupo ? menuGrupo.mias.get(vieja.id) : undefined;
+  const suya = vieja && !enGrupo ? d?.historial.find((h) => h.jornada === vieja.numero && !h.anulada) ?? d?.historial.find((h) => h.jornada === vieja.numero) : undefined;
+  const abrevVieja = miFila?.equipo ?? null;
+  const partidoViejo = viejos.data?.find((p) => (abrevVieja ? p.local.abrev === abrevVieja || p.visitante.abrev === abrevVieja : p.local.id === suya?.equipo.id || p.visitante.id === suya?.equipo.id));
+  const equipoViejo = !partidoViejo ? null : abrevVieja ? (partidoViejo.local.abrev === abrevVieja ? partidoViejo.local.id : partidoViejo.visitante.id) : suya?.equipo.id ?? null;
+  // El tuyo primero; los demás, en su orden.
+  const partidosViejos = partidoViejo ? [partidoViejo, ...viejos.data!.filter((p) => p !== partidoViejo)] : viejos.data ?? [];
 
   const alFallar = (err: unknown) => setAviso(errorUep(err));
   const alElegir = (partido: number, equipo: number) => {
@@ -148,13 +169,27 @@ function Pantalla({ clave, inicial }: { clave: string; inicial: string }) {
 
           <Segmento<Pestana> opciones={d.jornada ? [["elegir", t.uep.elegir], ["pie", t.uep.pestanaEnPie], ["historial", t.uep.historial]] : [["pie", t.uep.pestanaEnPie], ["historial", t.uep.historial]]} valor={vista} alCambiar={setPestana} />
 
+          {vista === "elegir" && conMenu ? (
+            <BarraJornadas testID="uep-jornadas" jornadas={menu.jornadas} marcas={menu.marcas} activa={d.jornada?.id ?? null} valor={vieja?.id ?? d.jornada?.id ?? null}
+              alCambiar={(id) => { setAviso(null); setPasada(id === d.jornada?.id ? null : id); }} />
+          ) : null}
           {vista === "elegir" ? (
-            d.jornada ? (
+            vieja ? (
+              viejos.isPending ? <ActivityIndicator color={color.magenta} style={{ marginTop: 30 }} />
+              : viejos.isError ? <Text style={e.vacio}>{t.aviso.sinConexion}</Text>
+              : (
+                <>
+                  {tableros.length > 0 ? <Text style={e.eligiendo} numberOfLines={1}>{tg ? tg.grupo.nombre : t.gruposUep.tuPais}</Text> : null}
+                  {!equipoViejo ? <Text style={e.sinEleccion} testID="uep-pasada-sin">{t.uep.sinElegir}{menu.marcas.get(vieja.id)?.mal ? ` · ${t.uep.menosUna}` : ""}</Text> : null}
+                  {partidosViejos.map((p) => <PartidoUep key={p.partido_id} p={p} deporte={d.deporte} elegido={equipoViejo} usados={SIN_USADOS} bloqueado alElegir={alElegir} pasada />)}
+                </>
+              )
+            ) : d.jornada ? (
               <>
                 {tableros.length > 0 ? (
                   <Tableros partidos={d.partidos} deporte={d.deporte} generales={generales} tableros={tableros} jornadaId={d.jornada.id}
                     pais={{ vidas: d.yo.vidas, compradas: d.yo.compradas, elegido: d.eleccion, jugando: !d.yo.fuera }}
-                    activo={tg ? tg.grupo.id : "pais"} alActivar={(id) => { setAviso(null); setActivo(id); }} copiable={copiable} alCopiar={alCopiar} copiando={copiando} />
+                    activo={tg ? tg.grupo.id : "pais"} alActivar={(id) => { setAviso(null); setPasada(null); setActivo(id); }} copiable={copiable} alCopiar={alCopiar} copiando={copiando} />
                 ) : null}
                 {tableros.length > 0 ? <Text style={e.eligiendo} numberOfLines={1}>{t.gruposUep.eligiendoPara} {tg ? tg.grupo.nombre : t.gruposUep.tuPais}</Text> : null}
                 {tb?.castigo && mismaJornada ? <Castigo repitio={equipoPorId(d.partidos, tb.castigo.repitio)} jornada={tb.castigo.jornada} vetado={equipoPorId(d.partidos, tb.castigo.vetado)} /> : null}
@@ -178,7 +213,10 @@ function Pantalla({ clave, inicial }: { clave: string; inicial: string }) {
   );
 }
 
+const SIN_USADOS = new Map<number, string>();
+
 const e = StyleSheet.create({
+  sinEleccion: { fontFamily: fuente.textoFuerte, fontSize: 12.5, color: color.rojoTinta, textAlign: "center" },
   pantalla: { flex: 1, backgroundColor: color.fondo },
   contenido: { paddingHorizontal: 14, alignItems: "center" },
   columna: { width: "100%", maxWidth: 520, gap: 10 },

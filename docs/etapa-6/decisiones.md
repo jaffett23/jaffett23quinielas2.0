@@ -2438,7 +2438,21 @@ simuladas (Premier y NFL), las dos puertas, las dos hojas de avisos e Inicio de 
     escondida; y un escenario inventado con dos jornadas, alguien que entró y un capitán que dobló.
     **Sin probar:** contra la base real (falta aplicar la 086) y en el iPhone.
 
-## 21. Fantasy · tu jugador antes de su partido (pedido 22 dic 2026, 13:35 CDMX)
+## 21. El mismo menú de jornadas en todos lados (pedido 22 dic 2026, 13:32 CDMX)
+
+- Pedido de Braulio: llevar el menú de Fantasy (§20, 88 · A) a quinielas y Último en pie, con los puntos en
+  las pasadas y el punto magenta en la activa. El formato ya estaba elegido, así que no llevó artefacto.
+- **Cómo quedó hecho** (solo app, sin migración): una pieza, `liga/BarraJornadas.tsx`, que también usa Fantasy.
+  - **Quinielas** (la liga, Pronos y la pestaña «Jornada» de un grupo): los puntos salen de `puntajes_jornada`.
+    Una pasada sin llenar no lleva número (0 es haber jugado y sacar 0). Las futuras siguen, para llenarlas antes.
+  - **Último en pie** no tiene puntos: ✓ en lima si conservaste la vida, −1 en rojo si la perdiste, también por
+    no elegir (`marcasUep`, reglas). El menú es nuevo en `uep/[clave]` › Elegir, desde tu primera elección; al
+    tocar una pasada salen sus partidos con el tuyo arriba. Si no hay pasadas, no sale. En los grupos ya no salen
+    las futuras, que estaban vacías. En Difícil no hay marcas (Memoria).
+- **Probado** a 390 px con equipos, calendario y resultados reales de LaLiga y NFL y una persona inventada.
+  **Sin probar:** con una cuenta real, en el iPhone, y Fantasy otra vez en pantalla tras pasar a la pieza común.
+
+## 22. Fantasy · tu jugador antes de su partido (pedido 22 dic 2026, 13:35 CDMX)
 
 - Pedido: al tocar a un jugador de la jornada activa, ver su próximo partido y algunas estadísticas; tres
   opciones y qué datos enseñar. Artefacto 90 (`90-fantasy-jugador-proximo.html`,

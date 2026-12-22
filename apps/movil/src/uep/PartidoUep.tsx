@@ -31,6 +31,8 @@ type Props = {
   eligioLocal?: boolean;
   /** Difícil (057): el favorito disponible vetado esta jornada por repetir. Candado y no se toca. */
   vetado?: number | null;
+  /** Una jornada ya jugada: solo se mira, sin apagar a nadie ni la tabla de hoy. */
+  pasada?: boolean;
 };
 
 function Forma({ forma }: { forma: string }) {
@@ -41,9 +43,9 @@ function Forma({ forma }: { forma: string }) {
   );
 }
 
-export function PartidoUep({ p, deporte, elegido, usados, bloqueado, alElegir, reto = null, eligioLocal = false, vetado = null }: Props) {
+export function PartidoUep({ p, deporte, elegido, usados, bloqueado, alElegir, reto = null, eligioLocal = false, vetado = null, pasada = false }: Props) {
   const ahora = useAhora();
-  const abierto = p.estatus === "programado" && new Date(p.inicia_en).getTime() > ahora;
+  const abierto = !pasada && p.estatus === "programado" && new Date(p.inicia_en).getTime() > ahora;
   const futbol = deporte === "futbol";
 
   const mitad = (eq: EquipoUep, local: boolean) => {
@@ -52,13 +54,13 @@ export function PartidoUep({ p, deporte, elegido, usados, bloqueado, alElegir, r
     const esVeto = vetado === eq.id;
     const libre = abierto && !bloqueado && !usado && !esVeto;
     const lugar = local ? t.uep.local : t.uep.visita;
-    const dato = futbol ? (eq.puesto ? `${eq.puesto}.º` : "") : `${eq.g}-${eq.p}${eq.e ? `-${eq.e}` : ""}`;
+    const dato = pasada ? "" : futbol ? (eq.puesto ? `${eq.puesto}.º` : "") : `${eq.g}-${eq.p}${eq.e ? `-${eq.e}` : ""}`;
     const ficha = fichaDeVisita({ estado: reto?.estado ?? null, esVisitante: !local, esMio: mio, libre, eligioLocal });
     return (
       <Pressable
         onPress={() => { if (!libre || mio) return; if (Platform.OS !== "web") void Haptics.selectionAsync(); alElegir(p.partido_id, eq.id); }}
         disabled={!libre && !mio}
-        style={[e.mitad, ficha === "mas" && !mio && e.conReto, mio && e.mia, esVeto && !mio ? e.vetada : !libre && !mio && e.apagada]}
+        style={[e.mitad, ficha === "mas" && !mio && e.conReto, mio && e.mia, esVeto && !mio ? e.vetada : !libre && !mio && !pasada && e.apagada]}
         accessibilityRole="button"
         accessibilityState={{ selected: mio, disabled: !libre && !mio }}
         accessibilityLabel={`${eq.nombre}, ${lugar}${usado ? `, ${t.uep.usadoEn} ${usado}` : ""}${esVeto ? `, ${t.gruposUep.vetado}` : ""}${ficha && reto ? `, ${t.pronos.reto.de_visita.titulo} ${reto.monedas} ${t.pronos.chispas}` : ""}`}

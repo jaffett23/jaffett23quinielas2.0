@@ -12,6 +12,7 @@ import { useState } from "react";
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BarraJornadas } from "@/liga/BarraJornadas";
+import { useLiga, useMisPuntos } from "@/liga/datos";
 import { FichaPartido } from "@/liga/FichaPartido";
 import { useGuardarPronos, usePronos } from "@/pronos/datos";
 import { CintaJornada, Duelo, RejillaPartidos, Resumen, Retos } from "@/pronos/Piezas";
@@ -32,11 +33,14 @@ export default function PestanaPronos() {
   const guardar = useGuardarPronos(liga, jornada);
   const d = pronos.data;
   const router = useRouter();
+  // `pronos_abierto` solo dice la jornada que se mira; la que se juega la dice la liga.
+  const enCurso = useLiga(d?.liga.clave).data?.en_curso ?? null;
+  const misPuntos = useMisPuntos(d?.jornadas, enCurso);
   // «De visita» de esta liga y esta jornada (048); null si no tiene Último en pie.
   const retoUep = useRetoUep(d?.liga.clave, d?.jornada?.id);
   const enFicha = d?.partidos.find((p) => p.partido_id === fichaId) ?? null;
 
-  const jalar = useJalar(async () => { await Promise.all([pronos.refetch(), retoUep.refetch()]); });
+  const jalar = useJalar(async () => { await Promise.all([pronos.refetch(), misPuntos.refetch(), retoUep.refetch()]); });
   return (
     <View style={e.pantalla}>
       <Luces />
@@ -65,7 +69,7 @@ export default function PestanaPronos() {
                   </ScrollView>
                 ) : null}
                 <Duelo d={d} yo={perfil?.usuario ?? ""} />
-                <BarraJornadas jornadas={d.jornadas} valor={d.jornada?.id ?? null} alCambiar={setJornada} />
+                <BarraJornadas jornadas={d.jornadas} valor={d.jornada?.id ?? null} alCambiar={setJornada} activa={enCurso} marcas={misPuntos.marcas} />
                 <CintaJornada d={d} />
                 {d.partidos.length ? (
                   <RejillaPartidos partidos={d.partidos.filter((p) => p.estatus !== "cancelado")} deporte={d.liga.deporte} alAbrir={setFichaId} />

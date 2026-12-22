@@ -12,7 +12,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BarraJornadas } from "@/liga/BarraJornadas";
 import { CabeceraLiga } from "@/liga/CabeceraLiga";
 import { CeldaPartido, puntosDe } from "@/liga/CeldaPartido";
-import { abierto, type Ambito, type Orden, type Partido, useGuardar, useJornada, useLiga, useLigaEquipos, useTabla } from "@/liga/datos";
+import { abierto, type Ambito, type Orden, type Partido, useGuardar, useJornada, useLiga, useLigaEquipos, useMisPuntos, useTabla } from "@/liga/datos";
 import { LigaEquipos } from "@/liga/LigaEquipos";
 import { llaveDia, textoDia } from "@/liga/fechas";
 import { FichaPartido } from "@/liga/FichaPartido";
@@ -52,6 +52,7 @@ function Pantalla({ clave }: { clave: string }) {
   const liga = useLiga(clave);
   const jornadaId = elegida ?? liga.data?.en_curso ?? null;
   const jornada = useJornada(jornadaId);
+  const misPuntos = useMisPuntos(liga.data?.jornadas, liga.data?.en_curso);
   const tabla = useTabla(clave, jornadaId, ambito, orden, pestana === "tabla");
   const equipos = useLigaEquipos(clave, pestana === "equipos");
   const guardado = useGuardar(jornadaId);
@@ -77,7 +78,7 @@ function Pantalla({ clave }: { clave: string }) {
     setAviso(null);
     guardado.mutate(v, { onError: (err) => setAviso(/cerrado/.test(String((err as { message?: string }).message)) ? t.liga.yaCerro : t.aviso.algoFallo) });
   };
-  const recargar = () => Promise.all([liga.refetch(), jornada.refetch(), pestana === "tabla" ? tabla.refetch() : null, pestana === "equipos" ? equipos.refetch() : null]);
+  const recargar = () => Promise.all([liga.refetch(), jornada.refetch(), misPuntos.refetch(), pestana === "tabla" ? tabla.refetch() : null, pestana === "equipos" ? equipos.refetch() : null]);
   const enFicha = partidos.find((p) => p.partido_id === fichaId) ?? null;
   const actual = liga.data?.jornadas.find((j) => j.id === jornadaId);
   const jornadaCorta = actual ? (actual.nombre.match(/^(\S)\S*\s+(\d+)$/)?.slice(1).join("") ?? actual.nombre.slice(0, 3)) : "J";
@@ -100,7 +101,7 @@ function Pantalla({ clave }: { clave: string }) {
         <View style={e.columna}>
           <CabeceraLiga nombre={liga.data.nombre} llenos={llenos} total={cuentan.length} cierraEn={siguiente?.inicia_en ?? null}
             puntos={puntos} puesto={liga.data.puesto} alCerrar={() => router.navigate("/")} />
-          <BarraJornadas jornadas={liga.data.jornadas} valor={jornadaId} alCambiar={setElegida} />
+          <BarraJornadas jornadas={liga.data.jornadas} valor={jornadaId} alCambiar={setElegida} activa={liga.data.en_curso} marcas={misPuntos.marcas} />
           <Segmento<Pestana> opciones={[["partidos", t.liga.partidos], ["tabla", t.liga.tabla], ["equipos", t.liga.pestanaLiga]]} valor={pestana} alCambiar={setPestana} />
           {aviso ? <Text style={e.aviso} accessibilityLiveRegion="polite">{aviso}</Text> : null}
 
