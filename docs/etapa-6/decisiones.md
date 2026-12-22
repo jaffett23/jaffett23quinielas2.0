@@ -2305,3 +2305,35 @@ contador (§18), desde main 41365da: OTA production 2.1.0 `01a29a41` y 2.0.0 `01
   Ensayo 14/14 en una copia local con los datos reales de las tres ligas; probado de punta a punta
   (arma las tres, no vuelve a tocar, y con plantilla anterior hace 2 cambios sin Coin). **D8 (su línea)
   no está**: no hay dónde enseñarla todavía; va con su artefacto cuando toque.
+
+## 20. Usuarios nuevos: medir y dar ritmo (pedido 22 dic 2026)
+
+Pedido de Braulio: quien no conoce la app «se pierde entre tantos botones y opciones» y falta un
+ritmo que la abra poco a poco. Paso 1 (qué pasa hoy, propuesta y fuentes):
+https://claude.ai/artifact/8WnkuoYiAjfzfPbbooX7FD
+
+**Validado por Braulio el 22 dic 2026, 12:34 CDMX:**
+
+- **D1 · Inicio que crece.** Inicio enseña tu juego y tu siguiente paso, y se abre por lo que la
+  persona ya hizo, no por días. «Ver todo» siempre a la vista; las cinco pestañas no se mueven;
+  quien ya juega empieza con todo abierto.
+- **D2 · Preguntar juego y liga** al registrarse, en lugar de dar NFL y Liga MX a todos.
+- **D3 · Los avisos se piden al abrir la app** (sigue §15) y, si los negó, **se vuelven a pedir en la
+  primera jugada**. Dos cosas de hoy no lo cumplen: `push_ofrecer` (030) espera a que juegue dos
+  jornadas después de «Ahora no», y si lo negó en el diálogo del sistema (`negado`) ya no se ofrece
+  nunca. En ese segundo caso el sistema no deja volver a preguntar: la hoja lleva a los ajustes.
+- **D5 · Embudo en el panel y contador sin nombres**, con cambio menor al aviso de privacidad.
+- **D6 · Cinco personas** que consigue Braulio. Guion y hoja:
+  https://claude.ai/artifact/USXvUXJbwSDVgQSNkdB3KL
+
+**Pendiente:** D4 (la cifra «juega y vuelve»), que pidió explicar.
+
+**Paso 2 · artefacto 88** (`88-usuarios-nuevos.html`, https://claude.ai/artifact/LB6EfjQ1Y64nfFwJdevRcd),
+tres variantes de cada pieza. Espera elección; no hay código de la app:
+
+- D7 elegir: **A juego y liga** (recomendada) · B tu equipo · C directo al partido.
+- D8 primera jugada: **A de uno en uno** (recomendada) · B los tres juntos · C contra Pronos.
+- D9 primer resultado: **A el recibo** (recomendada) · B tú contra Pronos · C tu lugar.
+- D10 Inicio: **A un paso a la vez** (recomendada) · B repisas · C el camino.
+- D11 insistir con los avisos al guardar el tercer partido, o al salir con uno guardado.
+- D12 «Ver todo» al pie de Inicio; se queda abierto.

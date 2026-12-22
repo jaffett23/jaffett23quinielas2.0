@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quien llega: cuatro piezas, tres variantes</title>
+<meta name="claude:search" content="Artefacto de diseño de una app de quinielas: tres variantes tocables de cada pieza para quien entra por primera vez. Elegir juego y liga, la primera jugada, el primer resultado y un Inicio que crece según lo que la persona ya hizo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 88. Quien llega: el paso 2 del ritmo para usuarios nuevos (Inicio que crece).
+   Valores de apps/movil/src/tema.ts. Teléfonos a 390 px de ancho lógico. */
+:root{--magenta:#EF3093;--magenta-t:#C81F78;--tinta:#0C0B12;--tinta2:#5F5C6B;--tinta3:#76727F;--lima:#D8FF5E;--lima-t:#24330A;--verde:#18A058;--azul:#1F86EA;
+--linea:rgba(20,10,40,.10);--velo:rgba(20,10,40,.07);--t:"Bricolage Grotesque","Arial Black",sans-serif;--x:"DM Sans",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff;scroll-behavior:smooth}
+body{margin:0;color:var(--tinta);font:16px/1.5 var(--x);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+svg{display:block;flex:none}
+main{max-width:1300px;margin:0 auto;padding:44px 16px 90px}
+h1{font:800 clamp(34px,5vw,54px)/1.02 var(--t);letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance}
+h2{font:800 clamp(26px,3vw,36px)/1.06 var(--t);letter-spacing:-.02em;margin:0 0 8px}
+.lead{max-width:68ch;color:var(--tinta2);margin:0 0 22px}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{color:var(--tinta);text-decoration:none;font-weight:600;font-size:15px;padding:11px 16px;border-radius:99px;background:var(--velo)}
+section{margin-top:76px;scroll-margin-top:16px}
+.trio{display:grid;grid-template-columns:repeat(3,390px);gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 12px 24px;margin:0 -12px}
+.trio>article{scroll-snap-align:center}
+@media(min-width:1290px){.trio{justify-content:space-between;gap:20px}}
+@media(max-width:430px){.trio{grid-template-columns:repeat(3,calc(100vw - 32px));gap:18px}}
+h3{font:800 22px/1.1 var(--t);margin:0 0 4px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+h3 em{font:700 13px/1 var(--x);background:var(--lima);color:var(--lima-t);padding:6px 10px;border-radius:99px}
+article>p{margin:0 0 14px;color:var(--tinta2);font-size:15px;min-height:46px}
+.pros{list-style:none;margin:16px 0 0;padding:0;font-size:15px}
+.pros li{padding-left:18px;position:relative;margin:0 0 6px}
+.pros li:before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:50%;background:var(--verde)}
+.pros li.c:before{background:var(--magenta)}
+/* teléfono */
+.tel{height:760px;border-radius:40px;position:relative;overflow:hidden;box-shadow:0 0 0 1px var(--linea),0 0 0 9px #f3f1f6,0 34px 60px -30px rgba(40,10,60,.45);
+background:radial-gradient(75% 45% at 0 6%,#FFC6E2 0,transparent 100%),radial-gradient(70% 45% at 100% 86%,#C9E5FF 0,transparent 100%),#fff}
+.pant{position:absolute;inset:0;padding:30px 16px 104px;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:12px}
+.pant.sin{padding-bottom:22px}
+.tel h4{font:800 30px/1.03 var(--t);letter-spacing:-.03em;margin:0;text-wrap:balance}
+.vid{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);border-radius:24px;box-shadow:0 10px 26px -18px rgba(30,10,50,.5);padding:14px}
+.f{display:flex;align-items:center;gap:12px}.fx{flex:1}.cen{text-align:center}
+.g{color:var(--tinta2);font-size:13.5px;line-height:1.35}
+.n{font:800 18px/1.15 var(--t);letter-spacing:-.01em}
+.chip{font-weight:700;font-size:12.5px;line-height:1;padding:7px 10px;border-radius:99px;background:var(--velo);white-space:nowrap}
+.chip.l{background:var(--lima);color:var(--lima-t)}
+.bt{height:50px;border-radius:14px;background:var(--magenta);color:#fff;font-weight:700;font-size:16px;text-align:center;width:100%;flex:none;display:grid;place-items:center}
+.bt.fx{flex:1;width:auto}.bt.o{background:var(--tinta)}.bt.k{background:rgba(255,255,255,.85);color:var(--tinta);box-shadow:inset 0 0 0 1px var(--linea)}
+.bt:disabled{background:#E3DFE8;color:#76727F;cursor:default}
+.lk{font-weight:600;font-size:14.5px;color:var(--tinta2);text-align:center;padding:12px;min-height:44px}
+.abajo{margin-top:auto}
+.sel{box-shadow:inset 0 0 0 2.5px var(--magenta)!important}
+.jgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.jg{padding:14px 6px 12px;display:grid;justify-items:center;gap:9px;font-weight:700;font-size:13.5px;text-align:center}
+.ligas{display:grid;gap:7px}
+.lg{width:100%;padding:12px 14px;border-radius:18px;min-height:52px}
+.eqs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.eq{display:grid;justify-items:center;gap:6px;padding:14px 4px 11px;border-radius:20px;font-weight:600;font-size:13px;text-align:center}
+.bus{height:48px;border-radius:14px;background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px var(--linea);display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--tinta3);font-size:15px}
+.pas{display:flex;gap:6px}.pas i{height:5px;flex:1;border-radius:9px;background:rgba(20,10,40,.13)}.pas i.s{background:var(--magenta)}
+/* marcador */
+.st{display:flex;align-items:center;gap:8px}
+.st button{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px var(--linea);display:grid;place-items:center;font:700 22px/1 var(--x)}
+.st b{font:800 46px/1 var(--t);width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.st.v b{color:#B7B1C0}
+.st.m b{font-size:26px;width:26px}.st.m button{width:40px;height:40px}
+.pts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.pt{border-radius:16px;padding:11px 4px;text-align:center;font-weight:600;font-size:13px;background:var(--velo);color:var(--tinta2);transition:background .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.pt b{display:block;font:800 21px/1.1 var(--t)}
+.pt.s{background:var(--lima);color:var(--lima-t);transform:translateY(-2px)}
+.pt.no{opacity:.75;text-decoration:none}
+.sep{height:1px;background:var(--linea);margin:2px 0}
+.cort{position:absolute;inset:0;background:rgba(12,11,18,.34);opacity:0;pointer-events:none;transition:opacity .2s;z-index:3}
+.hoja{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border-radius:30px;padding:22px 18px 14px;transform:translateY(110%);visibility:hidden;transition:transform .35s cubic-bezier(.2,1.1,.3,1),visibility .35s;z-index:4;display:grid;gap:12px}
+.ab .cort{opacity:1;pointer-events:auto}.ab .hoja{transform:none;visibility:visible}
+@media(max-width:430px){.st:not(.m){gap:2px}.st:not(.m) b{width:36px;font-size:38px}.st~*,.f:has(>.st:not(.m)){gap:8px}.f:has(>.st:not(.m)) .n{font-size:18px!important}}
+/* barra */
+.bar{position:absolute;left:12px;right:12px;bottom:12px;height:70px;border-radius:30px;background:rgba(255,255,255,.86);box-shadow:0 0 0 1px rgba(255,255,255,.95),0 12px 30px -14px rgba(30,10,50,.45);display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:62px;align-items:end;padding-bottom:8px;z-index:2;font-weight:600;font-size:11.5px;color:var(--tinta2)}
+.bar span{display:grid;justify-items:center;gap:4px}
+.bar .c{color:var(--azul)}.bar .c i{width:56px;height:56px;border-radius:50%;background:var(--magenta);display:grid;place-items:center;box-shadow:0 8px 18px -6px rgba(239,48,147,.7)}
+.mom{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.mom button{padding:11px 16px;border-radius:99px;background:var(--velo);font-weight:600;font-size:15px;min-height:44px}
+.mom button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.gran{background:var(--magenta);color:#fff;border-radius:28px;padding:20px;display:grid;gap:14px}
+.gran .n{font-size:27px;line-height:1.03}.gran .g{color:#fff}.gran .bt{background:#fff;color:var(--magenta-t)}
+.nuevo{position:relative}.nuevo:after{content:"";position:absolute;right:12px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--magenta)}
+.rot{font-weight:700;font-size:13.5px;margin:4px 4px -4px}
+.cam{position:relative;display:grid;gap:14px}
+.cam:before{content:"";position:absolute;left:21px;top:20px;bottom:30px;width:4px;border-radius:9px;background:rgba(20,10,40,.12)}
+.nod{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center;position:relative}
+.nod>i{width:46px;height:46px;border-radius:50%;background:#EDE9F1;display:grid;place-items:center;font:800 17px/1 var(--t);font-style:normal;color:#76727F}
+.nod.h>i{background:var(--lima);color:var(--lima-t)}.nod.a>i{background:var(--magenta);color:#fff}
+.nod.a{align-items:start}.nod.p .n{color:#76727F}
+.aro{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.tab{display:grid;gap:4px}.tab div{padding:9px 12px;border-radius:15px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.tab .yo{background:var(--lima);color:var(--lima-t)}
+.tab b{margin-left:auto;font:800 18px/1 var(--t)}
+.entra{animation:en .5s cubic-bezier(.25,1.35,.45,1) both}@keyframes en{from{opacity:0;transform:translateY(18px) scale(.97)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:18px}
+td,th{text-align:left;vertical-align:top;padding:13px 12px 13px 0;border-top:1px solid var(--linea)}th{font-size:14px;color:var(--tinta2)}
+@media(max-width:600px){thead{display:none}tr{display:grid;border-top:1px solid var(--linea);padding:12px 0}td{border:0;padding:2px 0}}
+</style>
+</head>
+<body><main>
+<h1>De la cuenta nueva al primer «le atiné»</h1>
+<p class="lead">Cuatro piezas, tres formas de cada una. Todo se puede tocar. Los partidos y sus horarios son los de la Premier de este sábado; las personas, los marcadores y los resultados son inventados.</p>
+<nav><a href="#elegir">Elegir</a><a href="#jugada">Primera jugada</a><a href="#resultado">Primer resultado</a><a href="#inicio">Inicio que crece</a><a href="#decidir">Por decidir</a></nav>
+
+<section id="elegir"><h2>Elegir juego y liga</h2><p class="lead">Sale una sola vez, al terminar el registro. Reemplaza a la NFL y la Liga MX que hoy reciben todos.</p><div class="trio">
+<article><h3>A · Juego y liga <em>Recomendada</em></h3><p>Dos toques en una sola pantalla. Las ligas se ordenan por lo que juega antes.</p><div class="tel" id="e-a"></div><ul class="pros"><li>Quien llega por un video de Fantasy encuentra Fantasy.</li><li>Enseña que hay tres juegos sin explicarlos.</li><li class="c">Pide decidir entre juegos que aún no conoce.</li></ul></article>
+<article><h3>B · Tu equipo</h3><p>Escoges a quién le vas y de ahí sale la liga. Empieza por la quiniela.</p><div class="tel" id="e-b"></div><ul class="pros"><li>Es la pregunta más fácil de contestar.</li><li>Deja listos sus favoritos en En vivo.</li><li class="c">Si su equipo está en receso, su primera jugada espera.</li></ul></article>
+<article><h3>C · Directo al partido</h3><p>Sin preguntas: tocas un partido y ya estás jugando esa liga.</p><div class="tel" id="e-c"></div><ul class="pros"><li>Es el camino más corto a la primera jugada.</li><li class="c">Último en pie y Fantasy quedan escondidos en un enlace.</li></ul></article>
+</div></section>
+
+<section id="jugada"><h2>La primera jugada</h2><p class="lead">Son los tres partidos que cierran antes. Pon los marcadores y guarda los tres para ver los avisos. En la NFL el marcador se escribe con el teclado, como hoy.</p><div class="mom" id="av" role="group" aria-label="Qué contestó a los avisos al abrir la app"></div><div class="trio">
+<article><h3>A · De uno en uno <em>Recomendada</em></h3><p>Un partido por pantalla. Los tres puntos se encienden al poner el marcador.</p><div class="tel" id="j-a"></div><ul class="pros"><li>La regla de los 3 puntos se entiende jugando.</li><li>Hay una sola cosa que hacer.</li><li class="c">Son tres pantallas en lugar de una.</li></ul></article>
+<article><h3>B · Los tres juntos</h3><p>Una hoja corta, parecida a la de la liga, con lo que llevas en juego.</p><div class="tel" id="j-b"></div><ul class="pros"><li>Se llena de corrido y prepara para la jornada completa.</li><li class="c">La regla de los puntos se ve menos.</li></ul></article>
+<article><h3>C · Contra Pronos</h3><p>Juegas cada partido frente al rival. Su marcador se abre al empezar.</p><div class="tel" id="j-c"></div><ul class="pros"><li>Da un rival desde el primer minuto, aun sin amigos.</li><li class="c">Suma un personaje antes de entender el juego.</li></ul></article>
+</div></section>
+
+<section id="resultado"><h2>El primer resultado</h2><p class="lead">Sale una vez, al abrir la app después de que termina su primer partido.</p><div class="trio">
+<article><h3>A · El recibo <em>Recomendada</em></h3><p>Tu marcador contra el real, y de dónde salió cada punto.</p><div class="tel" id="r-a"></div><ul class="pros"><li>Confirma la regla con su propio partido.</li><li>Funciona también con cero puntos.</li><li class="c">Es la menos festiva.</li></ul></article>
+<article><h3>B · Tú contra Pronos</h3><p>El partido contado como duelo.</p><div class="tel" id="r-b"></div><ul class="pros"><li>Da ganas de la revancha.</li><li class="c">Perder el primero puede desanimar.</li></ul></article>
+<article><h3>C · Tu lugar</h3><p>Subes en la tabla de tu país.</p><div class="tel" id="r-c"></div><ul class="pros"><li>Enseña para qué sirven los puntos.</li><li class="c">Con poca gente en la tabla se ve vacía.</li></ul></article>
+</div></section>
+
+<section id="inicio"><h2>Inicio que crece</h2><p class="lead">Cambia de momento para ver cómo se abre. Lo que lo abre es lo que la persona ya hizo, no los días que lleva.</p><div class="mom" id="mom"></div><div class="trio">
+<article><h3>A · Un paso a la vez <em>Recomendada</em></h3><p>Una tarjeta grande con lo que sigue. Lo que ya abriste queda debajo.</p><div class="tel" id="i-a"></div><ul class="pros"><li>Siempre se sabe qué tocar.</li><li>Lo nuevo entra por la tarjeta y luego se queda en su fila.</li><li class="c">La tarjeta tiene que cambiar bien, o estorba.</li></ul></article>
+<article><h3>B · Repisas</h3><p>El Inicio de siempre, con menos repisas. Cada una aparece cuando toca.</p><div class="tel" id="i-b"></div><ul class="pros"><li>Es la que más se parece al Inicio completo.</li><li class="c">Lo que sigue compite con lo demás.</li></ul></article>
+<article><h3>C · El camino</h3><p>Los pasos en una línea, con los que faltan a la vista.</p><div class="tel" id="i-c"></div><ul class="pros"><li>Se ve cuánto hay por descubrir.</li><li class="c">Se parece a una lista de tareas, y las ligas quedan más abajo.</li></ul></article>
+</div></section>
+
+<section id="decidir"><h2>Por decidir</h2><p class="lead">Puedes mezclar: por ejemplo, la A en todo, con el duelo de la B en el resultado.</p>
+<table><thead><tr><th>Decisión</th><th>Recomiendo</th><th>Por qué</th></tr></thead><tbody>
+<tr><td><b>D7 · Elegir</b></td><td>A, juego y liga</td><td>Es lo que ya validaste y respeta a quien llega por un juego.</td></tr>
+<tr><td><b>D8 · Primera jugada</b></td><td>A, de uno en uno</td><td>Es la única que enseña los puntos sin texto de ayuda.</td></tr>
+<tr><td><b>D9 · Primer resultado</b></td><td>A, el recibo</td><td>Sirve igual cuando atina que cuando falla.</td></tr>
+<tr><td><b>D10 · Inicio</b></td><td>A, un paso a la vez</td><td>Deja una sola acción principal.</td></tr>
+<tr><td><b>D11 · Cuándo insistir con los avisos</b></td><td>Al guardar el tercer partido, o al salir con uno guardado</td><td>Se piden al abrir la app, como decidiste. Si dijo que no, aquí vuelven. Pedirlos tras el primer partido corta la jugada a la mitad.</td></tr>
+<tr><td><b>D12 · «Ver todo»</b></td><td>Al pie de Inicio. Se queda abierto y no se vuelve a cerrar</td><td>Quien ya sabe lo que quiere no pasa por el ritmo.</td></tr>
+</tbody></table></section>
+</main>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const B=["<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><defs><radialGradient id=\"g-b0\" cx=\"35%\" cy=\"28%\" r=\"90%\"><stop offset=\"0\" stop-color=\"#ffc3de\"/><stop offset=\".55\" stop-color=\"#FF7AB6\"/><stop offset=\"1\" stop-color=\"#d1659b\"/></radialGradient></defs><ellipse cx=\"60\" cy=\"106\" rx=\"27\" ry=\"4\" fill=\"#1B1030\" opacity=\".1\"/><path d=\"M50 88.14915602044277v5c0 5-4 6-9 6\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M70 88.14915602044277v5c0 5 4 6 9 6\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M26.47150164493918 70c-9 0-12 4-12 9\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M90.41210121349991 70c9 0 12 4 12 9\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M60.0 27.2C67.8 26.9 78.8 32.7 84.4 38.5C90.0 44.3 93.8 54.5 93.4 62.0C93.0 69.5 87.7 78.6 82.1 83.3C76.5 88.0 67.5 90.1 60.0 90.1C52.5 90.2 43.4 88.5 37.3 83.8C31.3 79.1 23.5 69.3 23.5 62.0C23.5 54.7 31.3 46.1 37.4 40.2C43.5 34.4 52.2 27.4 60.0 27.2Z\" fill=\"url(#g-b0)\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M34.47150164493918 47.16097475921735q3-11 15-13\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\" opacity=\".7\"/><ellipse cx=\"40\" cy=\"71\" rx=\"5\" ry=\"3\" fill=\"#FF5D8F\" opacity=\".35\"/><ellipse cx=\"80\" cy=\"71\" rx=\"5\" ry=\"3\" fill=\"#FF5D8F\" opacity=\".35\"/><ellipse cx=\"60\" cy=\"74.5\" rx=\"4\" ry=\"5\" fill=\"#1B1030\"/><circle cx=\"49\" cy=\"61\" r=\"4.2\" fill=\"#1B1030\"/><circle cx=\"71\" cy=\"61\" r=\"4.2\" fill=\"#1B1030\"/></svg>","<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><defs><radialGradient id=\"g-b1\" cx=\"35%\" cy=\"28%\" r=\"90%\"><stop offset=\"0\" stop-color=\"#ffe5a8\"/><stop offset=\".55\" stop-color=\"#FFC53D\"/><stop offset=\"1\" stop-color=\"#d1a13a\"/></radialGradient></defs><ellipse cx=\"60\" cy=\"106\" rx=\"27\" ry=\"4\" fill=\"#1B1030\" opacity=\".1\"/><path d=\"M50 90.61932125366293v5c0 5-4 6-9 6\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M70 90.61932125366293v5c0 5 4 6 9 6\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M29.157357930622993 70c-9 0-12 4-12 9\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M91.68537906942666 70c9 0 12 4 12 9\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M60.0 28.2C68.5 27.8 80.9 30.7 86.7 36.4C92.4 42.0 95.8 54.6 94.7 62.0C93.5 69.4 85.5 75.8 79.7 80.9C73.9 86.0 67.1 92.1 60.0 92.6C52.9 93.1 42.6 89.2 37.0 84.1C31.4 79.0 26.3 69.6 26.2 62.0C26.0 54.4 30.2 44.4 35.9 38.8C41.5 33.2 51.5 28.6 60.0 28.2Z\" fill=\"url(#g-b1)\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M37.15735793062299 48.16694344358518q3-11 15-13\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\" opacity=\".7\"/><path d=\"M55 74h10\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M44 62q5-7 10 0M66 62q5-7 10 0\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>","<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><defs><radialGradient id=\"g-b2\" cx=\"35%\" cy=\"28%\" r=\"90%\"><stop offset=\"0\" stop-color=\"#ffc3de\"/><stop offset=\".55\" stop-color=\"#FF7AB6\"/><stop offset=\"1\" stop-color=\"#d1659b\"/></radialGradient></defs><ellipse cx=\"60\" cy=\"106\" rx=\"27\" ry=\"4\" fill=\"#1B1030\" opacity=\".1\"/><path d=\"M50 90.62588016264439v5c0 5-4 6-9 6\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M70 90.62588016264439v5c0 5 4 6 9 6\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M25.583277065630256 70c-9 0-12 4-12 9\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M89.61452046370805 70c9 0 12 4 12 9\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M60.0 26.6C68.2 25.7 82.1 29.6 87.6 35.5C93.0 41.4 93.3 53.8 92.6 62.0C91.9 70.2 88.7 79.3 83.3 84.4C77.9 89.5 67.6 92.7 60.0 92.6C52.4 92.5 43.7 88.8 37.5 83.6C31.3 78.5 22.4 69.1 22.6 62.0C22.7 54.9 32.1 47.1 38.4 41.2C44.6 35.3 51.8 27.6 60.0 26.6Z\" fill=\"url(#g-b2)\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M33.583277065630256 46.62590916597285q3-11 15-13\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\" opacity=\".7\"/><ellipse cx=\"40\" cy=\"71\" rx=\"5\" ry=\"3\" fill=\"#FF5D8F\" opacity=\".35\"/><ellipse cx=\"80\" cy=\"71\" rx=\"5\" ry=\"3\" fill=\"#FF5D8F\" opacity=\".35\"/><path d=\"M53 72h14a7 7 0 0 1-14 0z\" fill=\"#1B1030\"/><path d=\"M57 76.5a3.5 3 0 0 1 6 0z\" fill=\"#FF7AB6\"/><ellipse cx=\"49\" cy=\"61\" rx=\"4\" ry=\"6\" fill=\"#1B1030\"/><ellipse cx=\"71\" cy=\"61\" rx=\"4\" ry=\"6\" fill=\"#1B1030\"/><circle cx=\"50.3\" cy=\"58.8\" r=\"1.5\" fill=\"#fff\"/><circle cx=\"72.3\" cy=\"58.8\" r=\"1.5\" fill=\"#fff\"/></svg>","<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><defs><radialGradient id=\"g-b3\" cx=\"35%\" cy=\"28%\" r=\"90%\"><stop offset=\"0\" stop-color=\"#ffcaae\"/><stop offset=\".55\" stop-color=\"#FF8A4C\"/><stop offset=\"1\" stop-color=\"#d17246\"/></radialGradient></defs><ellipse cx=\"60\" cy=\"106\" rx=\"27\" ry=\"4\" fill=\"#1B1030\" opacity=\".1\"/><path d=\"M50 90.00385228992216v5c0 5-4 6-9 6\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M70 90.00385228992216v5c0 5 4 6 9 6\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M31.28007934730127 70c-9 0-12 4-12 9\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M92.20566820935309 70c9 0 12 4 12 9\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M60.0 27.9C67.9 28.6 75.6 35.7 81.4 41.4C87.3 47.1 94.8 54.8 95.2 62.0C95.6 69.2 89.6 79.8 83.7 84.8C77.8 89.8 68.1 91.8 60.0 92.0C51.9 92.2 40.4 90.9 35.1 85.9C29.9 80.9 28.5 70.2 28.3 62.0C28.1 53.8 28.5 42.5 33.8 36.8C39.1 31.1 52.1 27.1 60.0 27.9Z\" fill=\"url(#g-b3)\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M39.28007934730127 47.86182768267579q3-11 15-13\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\" opacity=\".7\"/><ellipse cx=\"40\" cy=\"71\" rx=\"5\" ry=\"3\" fill=\"#FF5D8F\" opacity=\".35\"/><ellipse cx=\"80\" cy=\"71\" rx=\"5\" ry=\"3\" fill=\"#FF5D8F\" opacity=\".35\"/><path d=\"M53 72q7 7 14 0\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"49\" cy=\"61\" r=\"6\" fill=\"#1B1030\"/><circle cx=\"71\" cy=\"61\" r=\"6\" fill=\"#1B1030\"/><circle cx=\"51\" cy=\"59\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"73\" cy=\"59\" r=\"2.2\" fill=\"#fff\"/></svg>","<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><defs><radialGradient id=\"g-b4\" cx=\"35%\" cy=\"28%\" r=\"90%\"><stop offset=\"0\" stop-color=\"#ffc3de\"/><stop offset=\".55\" stop-color=\"#FF7AB6\"/><stop offset=\"1\" stop-color=\"#d1659b\"/></radialGradient></defs><ellipse cx=\"60\" cy=\"106\" rx=\"27\" ry=\"4\" fill=\"#1B1030\" opacity=\".1\"/><path d=\"M50 94.21455136937276v5c0 5-4 6-9 6\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M70 94.21455136937276v5c0 5 4 6 9 6\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M33.39892911727354 70c-9 0-12 4-12 9\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M88.57426571548507 70c9 0 12 4 12 9\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M60.0 30.8C68.1 31.2 77.8 34.6 83.1 39.8C88.3 45.0 91.7 54.7 91.6 62.0C91.5 69.3 87.7 77.8 82.4 83.5C77.1 89.2 67.8 95.9 60.0 96.2C52.2 96.5 40.6 91.1 35.6 85.4C30.7 79.7 30.6 70.0 30.4 62.0C30.2 54.0 29.4 42.5 34.3 37.3C39.2 32.1 51.9 30.4 60.0 30.8Z\" fill=\"url(#g-b4)\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M41.39892911727354 50.79746011273936q3-11 15-13\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\" opacity=\".7\"/><ellipse cx=\"40\" cy=\"71\" rx=\"5\" ry=\"3\" fill=\"#FF5D8F\" opacity=\".35\"/><ellipse cx=\"80\" cy=\"71\" rx=\"5\" ry=\"3\" fill=\"#FF5D8F\" opacity=\".35\"/><path d=\"M55 74h10\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"49\" cy=\"61\" r=\"4.2\" fill=\"#1B1030\"/><circle cx=\"71\" cy=\"61\" r=\"4.2\" fill=\"#1B1030\"/></svg>"];
+const J="M11 4L3.5 8l2.7 6.3 3.3-1.3V28h13V13l3.3 1.3L28.5 8 21 4c-.9 2.1-2.7 3.1-5 3.1S11.9 6.1 11 4z",MG="M3.5 8l2.7 6.3 3.3-1.3V8.2L11 4zM28.5 8l-2.7 6.3-3.3-1.3V8.2L21 4z";
+let u=0;
+const jer=([,,a,b,p],t=30)=>{const i='k'+u++;return `<svg width="${t}" height="${t}" viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="${i}"><path d="${J}"/></clipPath></defs><g clip-path="url(#${i})"><path fill="${a}" d="M0 0h32v32H0z"/>${p?`<path d="M9.5 0v32M16 0v32M22.5 0v32" stroke="${b}" stroke-width="3.4"/>`:`<path d="${MG}" fill="${b}"/>`}</g><path d="${J}" fill="none" stroke="rgba(10,0,20,.3)"/></svg>`};
+const cas=([,,a,b],t=30)=>`<svg width="${t}" height="${t}" viewBox="0 0 32 32" aria-hidden="true"><path d="M4.2 19.6L3.4 15.2C3.1 12.2 4.6 9 7.8 7.1 10 5.8 12.6 5.4 15.2 5.6c4 .3 6.9 2.4 8.4 5.8.3.6-.1 1.3-.8 1.4l-3.4.5c-.7.1-1.2.7-1.2 1.4L18 17.5c0 .7.5 1.3 1.2 1.5l3.2.8c.7.2 1.1.8.9 1.5l-.9 3.1c-.4 1.2-1.5 1.9-2.8 1.9h-5c-1.4 0-2.6-.7-3.3-1.9L9.8 21.9c-.4-.7-1.1-1.1-1.9-1.1l-2.5-.1c-.7 0-1.1-.5-1.2-1.1z" fill="${a}"/><path d="M4.2 19.6L3.4 15.2C3.1 12.2 4.6 9 7.8 7.1 10 5.8 12.6 5.4 15.2 5.6c4 .3 6.9 2.4 8.4 5.8.3.6-.1 1.3-.8 1.4l-1.8.3c-1.2-3.2-3.4-4.8-6.1-5-3.7-.2-7.1 1.5-8.5 4.9-.6 1.5-.6 3-.3 4.7l.6 3h-1.3c-.7 0-1.1-.5-1.2-1.1z" fill="${b}"/><circle cx="14.2" cy="20.2" r="1.35" fill="${b}"/><path d="M18.8 15.3h8c.9 0 1.4.7 1.2 1.6l-1.2 6.4c-.2.7-.8 1.2-1.6 1.2h-4.6M21.4 19.9h6" fill="none" stroke="#6B6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const P=[
+ {h:"sáb 26 · 6:30",l:["Aston Villa","AVL","#670e36","#95bfe5"],v:["Leeds","LEE","#ffffff","#ffcd00"]},
+ {h:"sáb 26 · 9:00",l:["Fulham","FUL","#ffffff","#111111"],v:["Brighton","BHA","#ffffff","#0057b8",1]},
+ {h:"sáb 26 · 9:00",l:["Everton","EVE","#003399","#002b80"],v:["Sunderland","SUN","#ffffff","#eb172b",1]}];
+const robot=(t=54)=>`<svg width="${t}" height="${t}" viewBox="0 0 60 60" role="img" aria-label="Pronos"><path d="M30 17V9" stroke="#0C0B12" stroke-width="3"/><circle cx="30" cy="7" r="4.5" fill="#EF3093"/><rect x="7" y="17" width="46" height="34" rx="14" fill="#D8FF5E" stroke="#0C0B12" stroke-width="3"/><circle cx="21" cy="33" r="4" fill="#0C0B12"/><circle cx="39" cy="33" r="4" fill="#0C0B12"/></svg>`;
+const blob=(i,t=54)=>`<span style="width:${t}px;height:${t}px;display:block;flex:none">${B[i]}</span>`;
+const ico={q:`<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="7" width="13" height="20" rx="5" fill="#EF3093"/><rect x="19" y="7" width="13" height="20" rx="5" fill="#0C0B12"/><path d="M8.5 12.5v9M23 14c5-3 5 2 0 7h5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+u:`<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.4c0 6.2-8.5 11.3-8.5 11.3z" fill="#E5484D"/></svg>`,
+f:`<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="2" width="26" height="30" rx="6" fill="#18A058"/><path d="M4 17h26" stroke="#fff" stroke-width="1.6"/><g fill="#fff"><circle cx="17" cy="27" r="2.6"/><circle cx="10" cy="21.500" r="2.6"/><circle cx="24" cy="21.500" r="2.6"/><circle cx="12" cy="11" r="2.6"/><circle cx="22" cy="11" r="2.6"/></g></svg>`};
+const L23=`<svg width="38" viewBox="39 -677 1090 691" aria-hidden="true"><path fill="#fff" d="M569 0L41 0L41-160L304-325Q320-335 337-348Q354-361 368.5-378Q383-395 392-415.5Q401-436 401-461Q401-487 389.5-505Q378-523 356.5-532.5Q335-542 304-542Q269-542 247.5-531Q226-520 214.5-500.5Q203-481 199-456Q195-431 195-404L40-437Q38-512 70-565.5Q102-619 162.5-648Q223-677 307-677Q381-677 438.5-654Q496-631 528.5-585.5Q561-540 561-472Q561-422 544-381.5Q527-341 500-310Q473-279 440.5-255.5Q408-232 378-215L231-133L231-124L569-130M847 14Q780 14 730.5 1Q681-12 648-36.5Q615-61 596.5-97Q578-133 573-178L718-224Q720-197 729.5-175.5Q739-154 756-139Q773-124 797-116.5Q821-109 851-109Q886-109 912.5-119.5Q939-130 953.5-151.5Q968-173 968-205Q968-245 939.5-271.5Q911-298 852-308Q793-318 702-308L702-397L921-526L921-535L608-532L608-661L1084-661L1084-514L878-385L878-375Q973-382 1027.5-358Q1082-334 1105.5-291Q1129-248 1129-199Q1129-133 1098.5-85.5Q1068-38 1005.5-12Q943 14 847 14"/></svg>`;
+const tb={v:`<rect x="2.500" y="5.500" width="19" height="14" rx="4.500" fill="#5F5C6B" opacity=".2"/><path d="M10 9.700v5.600l5-3z" fill="#5F5C6B"/><circle cx="19.600" cy="5.200" r="2.400" fill="#EF3093"/>`,g:`<circle cx="5" cy="6.500" r="2.100" fill="#EF3093"/><path d="M9 6.500h12M9 12h9M9 17.500h6M4.500 12h1M4.500 17.500h1" stroke="#5F5C6B" stroke-width="3" stroke-linecap="round"/>`,p:`<rect x="4.500" y="8.500" width="15" height="10.500" rx="4.500" stroke="#5F5C6B" stroke-width="1.800" fill="none"/><circle cx="9.500" cy="13.500" r="1.250"/><circle cx="14.500" cy="13.500" r="1.250"/><circle cx="12" cy="4.800" r="1.800" fill="#EF3093"/>`,y:`<path d="M12 4c4.400 0 7.500 2.800 7.500 7.200 0 4.900-3 8.800-7.500 8.800s-7.500-3.900-7.500-8.800C4.500 6.800 7.600 4 12 4z" fill="#5F5C6B" opacity=".25"/><circle cx="9.500" cy="11.300" r="1.350"/><circle cx="14.500" cy="11.300" r="1.350"/>`};
+const it=(k,r)=>`<span><svg width="24" height="24" viewBox="0 0 24 24" fill="#5F5C6B">${tb[k]}</svg>${r}</span>`;
+const barra=`<div class="bar" aria-hidden="true">${it('v','En vivo')}${it('g','Grupos')}<span class="c"><i>${L23}</i>Inicio</span>${it('p','Pronos')}${it('y','Yo')}</div>`;
+
+/* 1 · elegir */
+const LIG={q:[["NFL","jue 24"],["Premier League","sáb 26"],["Serie A","2 ene"],["LaLiga","2 ene"],["Liga MX","8 ene"],["Champions","19 ene"]],
+u:[["Liga MX","Empieza 8 ene"],["Premier League","2.ª vuelta"],["LaLiga","2.ª vuelta"],["Serie A","2.ª vuelta"]],
+f:[["Premier League","sáb 26"],["Serie A","2 ene"],["LaLiga","2 ene"],["Liga MX","8 ene"],["Champions","19 ene"]]};
+const NJ={q:"Quiniela",u:"Último en pie",f:"Fantasy"};
+let ea={j:"q",l:null};
+function eA(){const t=$('#e-a');t.innerHTML=`<div class="pant sin"><h4>¿A qué le entras?</h4><div class="jgs">${Object.keys(NJ).map(k=>`<button class="vid jg ${ea.j===k?'sel':''}" data-j="${k}" aria-pressed="${ea.j===k}">${ico[k]}${NJ[k]}</button>`).join('')}</div><div class="ligas">${LIG[ea.j].map(([n,c],i)=>`<button class="vid f lg ${ea.l===n?'sel':''}" data-l="${n}" aria-pressed="${ea.l===n}"><span class="n fx">${n}</span><span class="chip ${i?'':'l'}">${c}</span></button>`).join('')}</div><button class="bt abajo" ${ea.l?'':'disabled'} data-ir>Jugar</button></div>`;
+$$('[data-j]',t).forEach(b=>b.onclick=()=>{ea={j:b.dataset.j,l:null};eA();$(`[data-j=${ea.j}]`,t).focus({preventScroll:true})});$$('[data-l]',t).forEach(b=>b.onclick=()=>{ea.l=b.dataset.l;eA();$('[data-ir]',t).focus({preventScroll:true})});$('[data-ir]',t).onclick=()=>$('#jugada').scrollIntoView()}
+eA();
+const EQ=[["América","","#ffe600","#0a2d6e"],["Chivas","","#ffffff","#d3132a",1],["Cruz Azul","","#0047ab","#003a8c"],["Tigres","","#fdb913","#0b2c6e"],["Pumas","","#ffffff","#0b1e4b"],["Real Madrid","","#ffffff","#d9d9e2"],["Barcelona","","#a50044","#004d98",1],["Cowboys","n","#869397","#041e42"],["Chiefs","n","#e31837","#ffffff"],["Liverpool","","#c8102e","#a50d25"],["Arsenal","","#ef0107","#ffffff"],["Juventus","","#ffffff","#111111",1]];
+let eb=new Set(["Liverpool"]);
+function eB(){const t=$('#e-b');t.innerHTML=`<div class="pant sin"><h4>¿A quién le vas?</h4><div class="bus"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/></svg>Buscar equipo</div><div class="eqs">${EQ.map(e=>`<button class="vid eq ${eb.has(e[0])?'sel':''}" aria-pressed="${eb.has(e[0])}" data-e="${e[0]}">${e[1]?cas(e,38):jer(e,38)}${e[0]}</button>`).join('')}</div><button class="bt abajo" ${eb.size?'':'disabled'} data-ir>Jugar</button></div>`;
+$$('[data-e]',t).forEach(b=>b.onclick=()=>{const n=b.dataset.e;eb.has(n)?eb.delete(n):eb.add(n);eB();$(`[data-e="${n}"]`,t).focus({preventScroll:true})});$('[data-ir]',t).onclick=()=>$('#jugada').scrollIntoView()}
+eB();
+const EC=[["NFL","jue 24 · 19:15",["Eagles","","#004c54","#a5acaf"],["Texans","","#03202f","#a71930"],1],["NFL","vie 25 · 12:00",["Bears","","#0b162a","#c83803"],["Packers","","#ffb612","#203731"],1],["Premier League",P[0].h,P[0].l,P[0].v],["Premier League",P[1].h,P[1].l,P[1].v]];
+$('#e-c').innerHTML=`<div class="pant sin"><h4>¿Quién gana?</h4>${EC.map(([l,h,a,b,n])=>`<button class="vid" style="width:100%" data-ir><span class="f g" style="justify-content:space-between;margin-bottom:10px"><b>${l}</b>${h}</span><span class="f"><span class="f fx" style="gap:8px">${n?cas(a,34):jer(a,34)}<span class="n">${a[0]}</span></span><span class="f" style="gap:8px"><span class="n">${b[0]}</span>${n?cas(b,34):jer(b,34)}</span></span></button>`).join('')}<button class="lk abajo">Último en pie y Fantasy</button></div>`;
+$$('#e-c [data-ir]').forEach(b=>b.onclick=()=>$('#jugada').scrollIntoView());
+
+/* 2 · jugada */
+const AV=["Dijo «Ahora no» al abrir","Los negó en el teléfono","Ya los aceptó"];let av=0;
+const hoja=()=>`<div class="cort"></div><div class="hoja" role="dialog" aria-label="Avisos"><h4>¿Te aviso cómo te fue?</h4><p class="g" style="margin:0;font-size:15px">Al terminar tus partidos y antes de cada cierre. Máximo 3 al día.</p><button class="bt" data-c>${av?'Abrir ajustes del teléfono':'Activar'}</button><button class="lk" data-c>Ahora no</button></div>`;
+const pav=()=>{$('#av').innerHTML=AV.map((a,i)=>`<button data-av="${i}" aria-pressed="${i===av}">${a}</button>`).join('');$$('[data-av]').forEach(b=>b.onclick=()=>{av=+b.dataset.av;pav();$(`[data-av="${av}"]`).focus({preventScroll:true})})};pav();
+const st=(i,k,v,m)=>`<div class="st ${m?'m':''} ${v==null?'v':''}"><button data-s="${i},${k},-1" aria-label="Quitar gol">−</button><b aria-live="polite">${v??'–'}</b><button data-s="${i},${k},1" aria-label="Sumar gol">+</button></div>`;
+const lado=(e,i,k,v)=>`<div class="f"><span>${jer(e,46)}</span><span class="n fx" style="font-size:21px">${e[0]}</span>${st(i,k,v)}</div>`;
+const pun=(m)=>{const a=m[0]!=null,b=m[1]!=null,r=a&&b;return `<div class="pts"><div class="pt ${a?'s':''}"><b>+1</b>Local</div><div class="pt ${b?'s':''}"><b>+1</b>Visitante</div><div class="pt ${r?'s':''}"><b>+1</b>${r?(m[0]===m[1]?'Empate':'Ganador'):'Resultado'}</div></div>`};
+function juego(id,pinta){let s;const cero=()=>s={i:0,m:[[null,null],[null,null],[null,null]]};cero();const t=$(id);
+const r=(foco)=>{t.innerHTML=pinta(s);$$('[data-s]',t).forEach(b=>b.onclick=()=>{const [i,k,d]=b.dataset.s.split(',').map(Number);const v=s.m[i][k];s.m[i][k]=v==null?(d>0?1:0):Math.max(0,Math.min(20,v+d));r(b.dataset.s)});
+const g=$('[data-g]',t);if(g)g.onclick=()=>{if(g.dataset.g==='todo'||s.i===2){if(av===2){cero();r();$('#resultado').scrollIntoView();return}t.insertAdjacentHTML('beforeend',hoja());$$('[data-c]',t).forEach(b=>b.onclick=()=>{t.classList.remove('ab');cero();r()});void t.offsetWidth;t.classList.add('ab');$('.hoja .bt',t).focus({preventScroll:true})}else{s.i++;r()}};if(foco)$(`[data-s="${foco}"]`,t).focus({preventScroll:true})};r()}
+const pas=i=>`<div class="pas" role="img" aria-label="Partido ${i+1} de 3">${[0,1,2].map(k=>`<i class="${k<=i?'s':''}"></i>`).join('')}</div>`;
+const ok=m=>m[0]!=null&&m[1]!=null;
+juego('#j-a',s=>{const p=P[s.i],m=s.m[s.i];return `<div class="pant sin">${pas(s.i)}<div class="f" style="justify-content:space-between;margin-top:6px"><span class="n">Premier League</span><span class="chip">${p.h}</span></div><div class="vid" style="padding:30px 14px;display:grid;gap:28px;margin-top:auto">${lado(p.l,s.i,0,m[0])}<div class="sep"></div>${lado(p.v,s.i,1,m[1])}</div>${pun(m)}<button class="bt abajo" data-g ${ok(m)?'':'disabled'}>Guardar</button></div>`});
+juego('#j-b',s=>{const n=s.m.filter(ok).length;return `<div class="pant sin"><div class="f"><h4 class="fx">Tus primeros tres</h4><span class="chip l" style="font-size:15px">${n*3} de 9 pts</span></div>${P.map((p,i)=>`<div class="vid" style="display:grid;gap:8px"><span class="g">${p.h}</span>${[p.l,p.v].map((e,k)=>`<div class="f">${jer(e,28)}<span class="n fx">${e[0]}</span>${st(i,k,s.m[i][k],1)}</div>`).join('')}</div>`).join('')}<button class="bt abajo" data-g="todo" ${n===3?'':'disabled'}>Guardar</button></div>`});
+juego('#j-c',s=>{const p=P[s.i],m=s.m[s.i];return `<div class="pant sin">${pas(s.i)}<div class="f" style="justify-content:space-around;margin-top:8px"><div class="cen">${blob(0,84)}<b>Tú</b></div><span class="n" style="font-size:30px;color:#76727F">vs</span><div class="cen">${robot(78)}<b>Pronos</b></div></div><div class="vid" style="padding:18px 14px;display:grid;gap:18px"><span class="g cen">Premier League · ${p.h}</span>${lado(p.l,s.i,0,m[0])}${lado(p.v,s.i,1,m[1])}</div><div class="vid f" style="background:var(--tinta);border:0;color:#fff">${robot(36)}<span class="n fx">Ya llenó</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D8FF5E" stroke-width="2.400" role="img" aria-label="Cerrado"><rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><button class="bt abajo" data-g ${ok(m)?'':'disabled'}>Retar</button></div>`});
+
+/* 3 · resultado */
+const p0=P[0],mar=(a,b,t=58)=>`<span style="font:800 ${t}px/1 var(--t);letter-spacing:-.03em;font-variant-numeric:tabular-nums">${a}–${b}</span>`;
+const enc=`<div class="f" style="justify-content:space-between"><div class="cen fx">${`<span style="display:inline-block">${jer(p0.l,52)}</span>`}<div class="n">${p0.l[0]}</div></div>${mar(2,1)}<div class="cen fx"><span style="display:inline-block">${jer(p0.v,52)}</span><div class="n">${p0.v[0]}</div></div></div>`;
+const ren=(a,b,s)=>`<div class="f" style="padding:12px 0"><span class="fx" style="font-weight:600">${a}</span><span class="g">${b}</span><span class="chip ${s?'l':''}" style="font-size:16px;min-width:46px;text-align:center">${s?'+1':'0'}</span></div>`;
+$('#r-a').innerHTML=`<div class="pant sin"><span class="g cen">Final</span>${enc}<div class="vid entra" style="padding:18px;margin-top:10px"><div class="f" style="justify-content:space-between;margin-bottom:8px"><span class="n">Dijiste</span>${mar(2,0,32)}</div>${ren('Local','2 y 2',1)}<div class="sep"></div>${ren('Visitante','0 y 1',0)}<div class="sep"></div>${ren('Resultado','Ganó Aston Villa',1)}</div><div class="cen entra" style="animation-delay:.12s"><div style="font:800 76px/1 var(--t);letter-spacing:-.04em;color:var(--magenta-t)">+2</div><b>Vas 14.º en México</b></div><button class="bt abajo" data-i>Los que siguen</button></div>`;
+$('#r-b').innerHTML=`<div class="pant sin"><span class="g cen">Final</span>${enc}<div class="f entra" style="gap:10px;margin-top:14px;align-items:stretch"><div class="vid fx cen" style="background:var(--lima);color:var(--lima-t);display:grid;justify-items:center;gap:6px;padding:20px 8px">${blob(0,96)}<b>Tú · 2–0</b><span style="font:800 60px/1 var(--t)">2</span></div><div class="vid fx cen" style="display:grid;justify-items:center;gap:6px;padding:20px 8px">${robot(90)}<b>Pronos · 1–1</b><span style="font:800 60px/1 var(--t);color:#76727F">1</span></div></div><h4 class="cen" style="margin:auto 0">Le ganaste el primero</h4><button class="bt abajo" data-i>Los que siguen</button></div>`;
+const TA=[[12,"ChuyGoles",4,1],[13,"LaTigresa",3,2],[14,"Marcela23",2,0],[15,"Diego10",2,3],[16,"Beto_Rayo",1,4]];
+$('#r-c').innerHTML=`<div class="pant sin"><div class="f" style="gap:16px"><span style="font:800 78px/1 var(--t);letter-spacing:-.05em;color:var(--magenta-t)">14.º</span><div><div class="n" style="font-size:22px">en México</div><span class="g">Premier League</span></div></div><div class="vid tab entra" style="padding:8px">${TA.map(([n,a,p,b])=>`<div class="${b===0?'yo':''}"><span style="width:24px">${n}</span>${blob(b,38)}${a}<b>${b===0?'+':''}${p}</b></div>`).join('')}</div><div class="vid f"><span>${jer(p0.l,30)}</span><span class="fx"><b>AVL 2–1 LEE</b><br><span class="g">Dijiste 2–0</span></span><span class="chip l" style="font-size:16px">+2</span></div><button class="bt abajo" data-i>Los que siguen</button></div>`;
+$$('[data-i]').forEach(b=>b.onclick=()=>$('#inicio').scrollIntoView());
+
+/* 4 · inicio */
+const M=["Primer día","Primer resultado","Primera jornada","Segunda jornada","Todo abierto"];let mo=0;
+const aro=(a,n)=>`<span class="aro" style="background:radial-gradient(#fff 58%,transparent 60%),conic-gradient(var(--magenta) ${a/n*100}%,#E3DDE8 0)">${a}/${n}</span>`;
+const fila=(n,s,a,p,c)=>`<div class="vid f" style="padding:11px 14px 11px 11px">${a}<div class="fx"><div class="n">${n}</div><span class="g">${s}</span></div>${c?`<span class="chip l">${c}</span>`:''}${p!=null?`<span class="n">${p}</span>`:''}</div>`;
+const pre=[()=>fila("Premier League","Jornada 17",aro(3,10),null,"4 d"),()=>fila("Premier League","Jornada 17 · 14.º",aro(3,10),2,"2 h"),()=>fila("Premier League","Jornada 17 · 9.º",aro(10,10),11),()=>fila("Premier League","Jornada 18 · 8.º",aro(10,10),23),()=>fila("Premier League","Jornada 19 · 8.º",aro(4,10),31,"1 d")];
+const due=`<div class="vid f">${robot(44)}<div class="fx"><div class="n">Tú contra Pronos</div><span class="g">Premier League</span></div><span class="n">${'{d}'}</span></div>`;
+const duelo=()=>due.replace('{d}',["","2–1","11–9","23–20","31–33"][mo]);
+const gru=fila("Los del trabajo","6 personas · 2.º",`<span class="aro" style="background:var(--azul);color:#fff;font-size:15px">LT</span>`,null);
+const uep=fila("Último en pie","Liga MX · 5 vidas",`<span class="aro" style="background:#FDECEC">${ico.u.replaceAll('34','26')}</span>`,null,mo<4?null:null);
+const fan=fila("Fantasy","Premier League",`<span class="aro" style="background:#E6F6EC">${ico.f.replaceAll('width="34" height="34"','width="26" height="26"')}</span>`,null);
+const mas=[["Simulador","¿Quién gana la Champions?"],["Tienda","Viste a tu Blobatar"]].map(([a,b])=>`<div class="vid fx"><div class="n">${a}</div><span class="g">${b}</span></div>`).join('');
+const PASO=[{t:"Te faltan 7 de la jornada 17",b:"Llenar",i:""},{t:"Le ganaste a Pronos por uno",b:"Ver el duelo",i:'r'},{t:"¿Quién más le entra?",b:"Crear grupo",b2:"Tengo un código"},{t:"Un equipo por jornada. Cinco vidas",b:"Elegir en Último en pie",i:'u'}];
+const card=()=>{const p=PASO[mo];return p?`<div class="gran entra"><div class="f">${p.i==='r'?robot(56):p.i==='u'?`<span class="aro" style="background:#fff;width:56px;height:56px">${ico.u}</span>`:''}<div class="n fx">${p.t}</div></div><div class="bt">${p.b}</div>${p.b2?`<div style="text-align:center;font-weight:700">${p.b2}</div>`:''}</div>`:''};
+const vt=()=>mo<4?`<button class="lk abajo" data-v>Ver todo</button>`:'';
+const TODO=()=>`${pre[4]()}<div class="rot">Tu gente</div>${gru}${duelo()}<div class="rot">Tus otros juegos</div>${uep}${fan}<div class="f" style="align-items:stretch;gap:8px">${mas}</div>`;
+function ini(){
+ $('#mom').innerHTML=M.map((m,i)=>`<button aria-pressed="${i===mo}" data-m="${i}">${m}</button>`).join('');
+ const A=mo===4?TODO():`${card()}${pre[mo]()}${mo>1?duelo():''}${mo>2?gru:''}${vt()}`;
+ const n=s=>s.replace('class="vid f"','class="vid f nuevo entra"');
+ const Bb=mo===4?TODO():`<div class="rot">Tu quiniela</div>${pre[mo]()}${mo>0?`<div class="rot">Tu rival</div>${mo===1?n(duelo()):duelo()}`:''}${mo===2?`<div class="rot">Tu gente</div><div class="vid nuevo entra" style="display:grid;gap:10px"><div class="n">¿Quién más le entra?</div><div class="f" style="gap:8px"><div class="bt fx">Crear grupo</div><div class="bt k fx">Código</div></div></div>`:''}${mo===3?`<div class="rot">Tu gente</div>${gru}<div class="rot">Otro juego</div>${n(uep)}`:''}${vt()}`;
+ const N=[["Primera jugada","3 marcadores"],["Primer resultado","+2 puntos"],["Tu gente","Grupo o código"],["Último en pie","Un equipo por jornada"],["Fantasy","Arma tu once"]];
+ const AC=["Llenar los que faltan","Crear grupo","Crear grupo","Elegir equipo"];
+ const C=mo===4?TODO():`<div class="cam">${N.map(([a,b],i)=>{const e=i<=mo?(i===mo&&mo>1?'a':'h'):(i===mo+1&&mo<2?'a':'p');const act=e==='a';return `<div class="nod ${e}"><i>${e==='h'?'✓':i+1}</i>${act?`<div class="vid entra" style="display:grid;gap:10px"><div><div class="n">${a}</div><span class="g">${mo===0?'El sábado, después del partido':b}</span></div><div class="bt">${AC[mo]}</div></div>`:`<div><div class="n">${a}</div><span class="g">${e==='h'?b:''}</span></div>`}</div>`}).join('')}</div>${pre[mo]()}${vt()}`;
+ for(const [k,h] of [['a',A],['b',Bb],['c',C]]){$('#i-'+k).innerHTML=`<div class="pant" tabindex="0" role="group" aria-label="Inicio, ${M[mo]}">${h}</div>${barra}`}
+ $$('[data-m]').forEach(b=>b.onclick=()=>{mo=+b.dataset.m;ini();$(`[data-m="${mo}"]`).focus({preventScroll:true})});$$('[data-v]').forEach(b=>b.onclick=()=>{mo=4;ini()});
+}
+ini();
+}
+</script>
+</body></html>
