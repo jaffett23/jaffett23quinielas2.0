@@ -5,57 +5,30 @@
  * contó; debajo de la fila, los cuatro retos de esa jornada (logrados en lima, perdidos tachados) y lo
  * que subió el presupuesto. Una jornada ajustada a mano no sale (D7: la base la esconde, 086).
  */
-import { useEffect, useRef } from "react";
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from "react-native";
-import * as Haptics from "expo-haptics";
+import { StyleSheet, Text, View } from "react-native";
+import { BarraJornadas } from "@/liga/BarraJornadas";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import type { JornadaPasada } from "./datos";
 
-const J = t.fantasy.jornadas;
+/** La de hoy no lleva id: es «ninguna pasada». */
+const HOY = 0;
 
 type PropsChips = {
   pasadas: JornadaPasada[];
   /** La jornada de hoy (abierta o en juego): siempre al final. */
-  hoy: { numero: number } | null;
+  hoy: { nombre: string } | null;
   /** null: la de hoy. */
   elegida: number | null;
   alElegir: (id: number | null) => void;
 };
 
+/** El menú de todos (liga/BarraJornadas), con la de hoy al final. */
 export function ChipsJornadas({ pasadas, hoy, elegida, alElegir }: PropsChips) {
-  const rollo = useRef<ScrollViewInstance>(null);
-  // Abre pegada a la derecha: la de hoy y las más recientes quedan a la vista.
-  useEffect(() => { rollo.current?.scrollToEnd({ animated: false }); }, [pasadas.length]);
-  const elegir = (id: number | null) => {
-    if (id === elegida) return;
-    if (Platform.OS !== "web") void Haptics.selectionAsync();
-    alElegir(id);
-  };
-  return (
-    <ScrollView ref={rollo} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={e.fila}
-      accessibilityRole="tablist" accessibilityLabel={J.titulo} testID="fantasy-jornadas">
-      {pasadas.map((p) => {
-        const si = elegida === p.id;
-        return (
-          <Pressable key={p.id} onPress={() => elegir(p.id)} style={[e.chip, si && e.chipSi]}
-            accessibilityRole="tab" accessibilityState={{ selected: si }}
-            accessibilityLabel={`${p.nombre}, ${p.puntos} ${t.fantasy.pts}`} testID={`fantasy-jornada-${p.numero}`}>
-            <Text style={[e.chipTexto, si && e.chipTextoSi]}>{t.fantasy.cuadro.jornada.replace("{n}", String(p.numero))}</Text>
-            <View style={e.pts}><Text style={e.ptsTexto}>{p.puntos}</Text></View>
-          </Pressable>
-        );
-      })}
-      {hoy ? (
-        <Pressable onPress={() => elegir(null)} style={[e.chip, elegida == null && e.chipSi]}
-          accessibilityRole="tab" accessibilityState={{ selected: elegida == null }}
-          accessibilityLabel={`${t.fantasy.cuadro.jornada.replace("{n}", String(hoy.numero))}, ${J.hoy}`} testID="fantasy-jornada-hoy">
-          <View style={e.ahora} />
-          <Text style={[e.chipTexto, elegida == null && e.chipTextoSi]}>{t.fantasy.cuadro.jornada.replace("{n}", String(hoy.numero))}</Text>
-        </Pressable>
-      ) : null}
-    </ScrollView>
-  );
+  const jornadas = [...pasadas, ...(hoy ? [{ id: HOY, nombre: hoy.nombre }] : [])];
+  const marcas = new Map(pasadas.map((p) => [p.id, { texto: String(p.puntos), dicho: `${p.puntos} ${t.fantasy.pts}` }]));
+  return <BarraJornadas testID="fantasy-jornadas" jornadas={jornadas} marcas={marcas} activa={hoy ? HOY : null}
+    valor={elegida ?? (hoy ? HOY : null)} alCambiar={(id) => alElegir(id === HOY ? null : id)} />;
 }
 
 type Clave = "seis_titulares" | "mas_de_25" | "muro_o_goleada" | "juego_limpio";
@@ -88,14 +61,6 @@ export function LogrosJornada({ j }: { j: JornadaPasada }) {
 }
 
 const e = StyleSheet.create({
-  fila: { gap: 6, paddingVertical: 2, paddingHorizontal: 2 },
-  chip: { height: 34, paddingHorizontal: 12, borderRadius: radio.pildora, backgroundColor: color.velo, flexDirection: "row", alignItems: "center", gap: 6 },
-  chipSi: { backgroundColor: color.tinta },
-  chipTexto: { fontFamily: fuente.textoNegro, fontSize: 12.5, color: color.tinta2 },
-  chipTextoSi: { color: "#fff" },
-  pts: { paddingHorizontal: 6, borderRadius: radio.pildora, backgroundColor: color.lima, minWidth: 22, alignItems: "center" },
-  ptsTexto: { fontFamily: fuente.textoNegro, fontSize: 11, lineHeight: 17, color: color.limaTinta, fontVariant: ["tabular-nums"] },
-  ahora: { width: 7, height: 7, borderRadius: 4, backgroundColor: color.magenta },
   logros: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
   logro: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: radio.pildora, backgroundColor: color.limaVelo },
   logroNo: { backgroundColor: color.velo },

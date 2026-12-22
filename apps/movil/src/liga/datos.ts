@@ -2,7 +2,11 @@
 import type { BajaNfl } from "@jaffett23/reglas";
 import { useOfrecerPush } from "@/avisos/Avisos";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMemo } from "react";
 import { supabase } from "@/datos";
+import { useSesion } from "@/sesion/Sesion";
+import { t } from "@/textos";
+import type { Marca } from "./BarraJornadas";
 
 export type JornadaCorta = { id: number; numero: number; nombre: string; tipo: "regular" | "eliminatoria" | "pretemporada" };
 export type LigaAbierta = {
@@ -70,8 +74,9 @@ export type Orden = "temporada" | "jornada";
 export const abierto = (p: Pick<Partido, "estatus" | "inicia_en">, ahora: number) =>
   (p.estatus === "programado" || p.estatus === "pospuesto") && new Date(p.inicia_en).getTime() > ahora;
 
-export function useLiga(clave: string) {
+export function useLiga(clave: string | undefined) {
   return useQuery({
+    enabled: !!clave,
     queryKey: ["liga", clave],
     queryFn: async (): Promise<LigaAbierta | null> => {
       const { data, error } = await supabase.rpc("liga_abierta", { p_liga: clave });
@@ -79,6 +84,29 @@ export function useLiga(clave: string) {
       return (data as LigaAbierta | null) ?? null;
     },
   });
+}
+
+/**
+ * Tus puntos de cada jornada anterior a la que se juega, para el menú de jornadas. Salen de
+ * `puntajes_jornada`, donde Postgres ya los sumó. Una jornada que no llenaste no lleva número.
+ */
+export function useMisPuntos(jornadas: JornadaCorta[] | undefined, activa: number | null | undefined) {
+  const yo = useSesion().sesion?.user.id;
+  const corte = jornadas?.findIndex((j) => j.id === activa) ?? -1;
+  const pasadas = corte > 0 ? jornadas!.slice(0, corte).map((j) => j.id) : [];
+  const { data, refetch } = useQuery({
+    // Con la jornada en la llave, al pasar a la siguiente se vuelven a pedir.
+    queryKey: ["mis-puntos", yo, activa, pasadas.length],
+    enabled: !!yo && pasadas.length > 0,
+    refetchInterval: 5 * 60_000,
+    queryFn: async (): Promise<{ jornada_id: number; puntos: number }[]> => {
+      const { data, error } = await supabase.from("puntajes_jornada").select("jornada_id, puntos").eq("usuario_id", yo!).in("jornada_id", pasadas);
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+  const marcas = useMemo(() => new Map<number, Marca>((data ?? []).map((f) => [f.jornada_id, { texto: String(f.puntos), dicho: `${f.puntos} ${t.fantasy.pts}` }])), [data]);
+  return { marcas, refetch };
 }
 
 export function useJornada(id: number | null) {

@@ -411,7 +411,7 @@ function Pantalla({ clave }: { clave: string }) {
           ) : (
             <>
               {pasadas.length ? (
-                <ChipsJornadas pasadas={pasadas} hoy={d.jornada ? { numero: d.jornada.numero } : null} elegida={vieja?.id ?? null} alElegir={elegirJornada} />
+                <ChipsJornadas pasadas={pasadas} hoy={d.jornada ? { nombre: d.jornada.nombre } : null} elegida={vieja?.id ?? null} alElegir={elegirJornada} />
               ) : null}
               {vieja && bVieja ? (
                 <>
