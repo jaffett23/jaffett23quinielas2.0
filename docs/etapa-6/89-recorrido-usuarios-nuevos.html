@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recorrido de quien llega</title>
+<meta name="claude:search" content="Maqueta tocable del primer recorrido en una app de quinielas: doce pantallas de teléfono en orden, desde el aviso al abrir y el primer partido hasta el primer resultado, el grupo y el Inicio completo, con el paso en que va la persona y cuántos le faltan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 88. Quien llega: el paso 2 del ritmo para usuarios nuevos (Inicio que crece).
+   Valores de apps/movil/src/tema.ts. Teléfonos a 390 px de ancho lógico. */
+:root{--magenta:#EF3093;--magenta-t:#C81F78;--tinta:#0C0B12;--tinta2:#5F5C6B;--tinta3:#76727F;--lima:#D8FF5E;--lima-t:#24330A;--verde:#18A058;--azul:#1F86EA;
+--linea:rgba(20,10,40,.10);--velo:rgba(20,10,40,.07);--t:"Bricolage Grotesque","Arial Black",sans-serif;--x:"DM Sans",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff;scroll-behavior:smooth}
+body{margin:0;color:var(--tinta);font:16px/1.5 var(--x);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+svg{display:block;flex:none}
+main{max-width:1300px;margin:0 auto;padding:44px 16px 90px}
+h1{font:800 clamp(34px,5vw,54px)/1.02 var(--t);letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance}
+h2{font:800 clamp(26px,3vw,36px)/1.06 var(--t);letter-spacing:-.02em;margin:0 0 8px}
+.lead{max-width:68ch;color:var(--tinta2);margin:0 0 22px}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{color:var(--tinta);text-decoration:none;font-weight:600;font-size:15px;padding:11px 16px;border-radius:99px;background:var(--velo)}
+section{margin-top:76px;scroll-margin-top:16px}
+.trio{display:grid;grid-template-columns:repeat(3,390px);gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 12px 24px;margin:0 -12px}
+.trio>article{scroll-snap-align:center}
+@media(min-width:1290px){.trio{justify-content:space-between;gap:20px}}
+@media(max-width:430px){.trio{grid-template-columns:repeat(3,calc(100vw - 32px));gap:18px}}
+h3{font:800 22px/1.1 var(--t);margin:0 0 4px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+h3 em{font:700 13px/1 var(--x);background:var(--lima);color:var(--lima-t);padding:6px 10px;border-radius:99px}
+article>p{margin:0 0 14px;color:var(--tinta2);font-size:15px;min-height:46px}
+.pros{list-style:none;margin:16px 0 0;padding:0;font-size:15px}
+.pros li{padding-left:18px;position:relative;margin:0 0 6px}
+.pros li:before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:50%;background:var(--verde)}
+.pros li.c:before{background:var(--magenta)}
+/* teléfono */
+.tel{height:760px;border-radius:40px;position:relative;overflow:hidden;box-shadow:0 0 0 1px var(--linea),0 0 0 9px #f3f1f6,0 34px 60px -30px rgba(40,10,60,.45);
+background:radial-gradient(75% 45% at 0 6%,#FFC6E2 0,transparent 100%),radial-gradient(70% 45% at 100% 86%,#C9E5FF 0,transparent 100%),#fff}
+.pant{position:absolute;inset:0;padding:30px 16px 104px;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:12px}
+.pant.sin{padding-bottom:22px}
+.tel h4{font:800 30px/1.03 var(--t);letter-spacing:-.03em;margin:0;text-wrap:balance}
+.vid{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);border-radius:24px;box-shadow:0 10px 26px -18px rgba(30,10,50,.5);padding:14px}
+.f{display:flex;align-items:center;gap:12px}.fx{flex:1}.cen{text-align:center}
+.g{color:var(--tinta2);font-size:13.5px;line-height:1.35}
+.n{font:800 18px/1.15 var(--t);letter-spacing:-.01em}
+.chip{font-weight:700;font-size:12.5px;line-height:1;padding:7px 10px;border-radius:99px;background:var(--velo);white-space:nowrap}
+.chip.l{background:var(--lima);color:var(--lima-t)}
+.bt{height:50px;border-radius:14px;background:var(--magenta);color:#fff;font-weight:700;font-size:16px;text-align:center;width:100%;flex:none;display:grid;place-items:center}
+.bt.fx{flex:1;width:auto}.bt.o{background:var(--tinta)}.bt.k{background:rgba(255,255,255,.85);color:var(--tinta);box-shadow:inset 0 0 0 1px var(--linea)}
+.bt:disabled{background:#E3DFE8;color:#76727F;cursor:default}
+.lk{font-weight:600;font-size:14.5px;color:var(--tinta2);text-align:center;padding:12px;min-height:44px}
+.abajo{margin-top:auto}
+.sel{box-shadow:inset 0 0 0 2.5px var(--magenta)!important}
+.jgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.jg{padding:14px 6px 12px;display:grid;justify-items:center;gap:9px;font-weight:700;font-size:13.5px;text-align:center}
+.ligas{display:grid;gap:7px}
+.lg{width:100%;padding:12px 14px;border-radius:18px;min-height:52px}
+.eqs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.eq{display:grid;justify-items:center;gap:6px;padding:14px 4px 11px;border-radius:20px;font-weight:600;font-size:13px;text-align:center}
+.bus{height:48px;border-radius:14px;background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px var(--linea);display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--tinta3);font-size:15px}
+.pas{display:flex;gap:6px}.pas i{height:5px;flex:1;border-radius:9px;background:rgba(20,10,40,.13)}.pas i.s{background:var(--magenta)}
+/* marcador */
+.st{display:flex;align-items:center;gap:8px}
+.st button{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px var(--linea);display:grid;place-items:center;font:700 22px/1 var(--x)}
+.st b{font:800 46px/1 var(--t);width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.st.v b{color:#B7B1C0}
+.st.m b{font-size:26px;width:26px}.st.m button{width:40px;height:40px}
+.pts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.pt{border-radius:16px;padding:11px 4px;text-align:center;font-weight:600;font-size:13px;background:var(--velo);color:var(--tinta2);transition:background .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.pt b{display:block;font:800 21px/1.1 var(--t)}
+.pt.s{background:var(--lima);color:var(--lima-t);transform:translateY(-2px)}
+.pt.no{opacity:.75;text-decoration:none}
+.sep{height:1px;background:var(--linea);margin:2px 0}
+.cort{position:absolute;inset:0;background:rgba(12,11,18,.34);opacity:0;pointer-events:none;transition:opacity .2s;z-index:3}
+.hoja{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border-radius:30px;padding:22px 18px 14px;transform:translateY(110%);visibility:hidden;transition:transform .35s cubic-bezier(.2,1.1,.3,1),visibility .35s;z-index:4;display:grid;gap:12px}
+.ab .cort{opacity:1;pointer-events:auto}.ab .hoja{transform:none;visibility:visible}
+@media(max-width:430px){.st:not(.m){gap:2px}.st:not(.m) b{width:36px;font-size:38px}.st~*,.f:has(>.st:not(.m)){gap:8px}.f:has(>.st:not(.m)) .n{font-size:18px!important}}
+/* barra */
+.bar{position:absolute;left:12px;right:12px;bottom:12px;height:70px;border-radius:30px;background:rgba(255,255,255,.86);box-shadow:0 0 0 1px rgba(255,255,255,.95),0 12px 30px -14px rgba(30,10,50,.45);display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:62px;align-items:end;padding-bottom:8px;z-index:2;font-weight:600;font-size:11.5px;color:var(--tinta2)}
+.bar span{display:grid;justify-items:center;gap:4px}
+.bar .c{color:var(--azul)}.bar .c i{width:56px;height:56px;border-radius:50%;background:var(--magenta);display:grid;place-items:center;box-shadow:0 8px 18px -6px rgba(239,48,147,.7)}
+.mom{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.mom button{padding:11px 16px;border-radius:99px;background:var(--velo);font-weight:600;font-size:15px;min-height:44px}
+.mom button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.gran{background:var(--magenta);color:#fff;border-radius:28px;padding:20px;display:grid;gap:14px}
+.gran .n{font-size:27px;line-height:1.03}.gran .g{color:#fff}.gran .bt{background:#fff;color:var(--magenta-t)}
+.nuevo{position:relative}.nuevo:after{content:"";position:absolute;right:12px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--magenta)}
+.rot{font-weight:700;font-size:13.5px;margin:4px 4px -4px}
+.cam{position:relative;display:grid;gap:14px}
+.cam:before{content:"";position:absolute;left:21px;top:20px;bottom:30px;width:4px;border-radius:9px;background:rgba(20,10,40,.12)}
+.nod{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center;position:relative}
+.nod>i{width:46px;height:46px;border-radius:50%;background:#EDE9F1;display:grid;place-items:center;font:800 17px/1 var(--t);font-style:normal;color:#76727F}
+.nod.h>i{background:var(--lima);color:var(--lima-t)}.nod.a>i{background:var(--magenta);color:#fff}
+.nod.a{align-items:start}.nod.p .n{color:#76727F}
+.aro{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.tab{display:grid;gap:4px}.tab div{padding:9px 12px;border-radius:15px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.tab .yo{background:var(--lima);color:var(--lima-t)}
+.tab b{margin-left:auto;font:800 18px/1 var(--t)}
+.entra{animation:en .5s cubic-bezier(.25,1.35,.45,1) both}@keyframes en{from{opacity:0;transform:translateY(18px) scale(.97)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:18px}
+td,th{text-align:left;vertical-align:top;padding:13px 12px 13px 0;border-top:1px solid var(--linea)}th{font-size:14px;color:var(--tinta2)}
+@media(max-width:600px){thead{display:none}tr{display:grid;border-top:1px solid var(--linea);padding:12px 0}td{border:0;padding:2px 0}}
+
+/* Etapa 6 · 89. El recorrido con lo elegido en el 88: C, B, A y C, A con pasos. */
+.trio{row-gap:60px}
+@media(min-width:1290px){.trio{overflow:visible}}
+@media(max-width:1289px){.trio{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(390px,calc(100vw - 32px));gap:18px}}
+.trio>article{scroll-margin-top:12px}
+h3{gap:0}article>p{min-height:46px}
+.pt1{width:100%;padding:11px 14px 12px;border-radius:20px}
+.pg{display:flex;gap:5px}.pg i{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.34)}.pg i.s{background:var(--lima)}
+.gran{gap:12px}.gran .f.p{justify-content:space-between;font-weight:700;font-size:15px}
+.ent{height:46px;width:46px;text-align:center;border-radius:14px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--linea);font:800 21px/1 var(--t);color:var(--tinta);-moz-appearance:textfield}
+.ent.a{width:64px}.ent:focus{outline:3px solid var(--azul)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dos .vid{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px;padding:9px 12px;border-radius:18px;min-height:52px}
+.dos svg{width:26px;height:26px}
+@media(max-width:389px){#r .f:has(>.st.m){gap:7px}#r .f:has(>.st.m) .n{font-size:15.5px}.st.m{gap:3px}}
+</style>
+</head>
+<body><main>
+<h1>Lo que verá quien llega</h1>
+<p class="lead">El recorrido completo con lo que elegiste. Toca un partido en la segunda pantalla y las demás cambian a esa liga. Los partidos y sus horarios son reales; las personas, los marcadores y los resultados son inventados.</p>
+<div class="trio" id="r"></div>
+<section><h2>Cómo se avanza</h2>
+<table><thead><tr><th>Paso</th><th>Se cumple cuando</th><th>Si pasa en otro orden</th></tr></thead><tbody>
+<tr><td><b>1 · Tus primeros tres</b></td><td>Guarda tres marcadores</td><td>Con uno o dos guardados, la tarjeta le pide los que faltan.</td></tr>
+<tr><td><b>2 · Completa la jornada</b></td><td>Llena todos los partidos que siguen abiertos</td><td>Si la jornada cierra incompleta, el paso se da por hecho.</td></tr>
+<tr><td><b>3 · Tu primer resultado</b></td><td>Abre su recibo</td><td>Si su partido termina antes, el resultado pasa primero.</td></tr>
+<tr><td><b>4 · Tu gente</b></td><td>Crea un grupo o entra a uno</td><td>Quien llegó por el enlace de un grupo ya lo tiene hecho.</td></tr>
+<tr><td><b>5 · Último en pie</b></td><td>Elige su primer equipo</td><td>Si en su liga entraría como espectador, o es la Champions, se le ofrece otra liga donde compita.</td></tr>
+</tbody></table>
+<p class="lead" style="margin-top:22px">«Ver todo» abre Inicio completo desde cualquier paso y se queda así. Quien ya juega no ve nada de esto.</p>
+</section>
+</main>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const B=["<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><defs><radialGradient id=\"g-b0\" cx=\"35%\" cy=\"28%\" r=\"90%\"><stop offset=\"0\" stop-color=\"#ffc3de\"/><stop offset=\".55\" stop-color=\"#FF7AB6\"/><stop offset=\"1\" stop-color=\"#d1659b\"/></radialGradient></defs><ellipse cx=\"60\" cy=\"106\" rx=\"27\" ry=\"4\" fill=\"#1B1030\" opacity=\".1\"/><path d=\"M50 88.14915602044277v5c0 5-4 6-9 6\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M70 88.14915602044277v5c0 5 4 6 9 6\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M26.47150164493918 70c-9 0-12 4-12 9\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M90.41210121349991 70c9 0 12 4 12 9\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M60.0 27.2C67.8 26.9 78.8 32.7 84.4 38.5C90.0 44.3 93.8 54.5 93.4 62.0C93.0 69.5 87.7 78.6 82.1 83.3C76.5 88.0 67.5 90.1 60.0 90.1C52.5 90.2 43.4 88.5 37.3 83.8C31.3 79.1 23.5 69.3 23.5 62.0C23.5 54.7 31.3 46.1 37.4 40.2C43.5 34.4 52.2 27.4 60.0 27.2Z\" fill=\"url(#g-b0)\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M34.47150164493918 47.16097475921735q3-11 15-13\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\" opacity=\".7\"/><ellipse cx=\"40\" cy=\"71\" rx=\"5\" ry=\"3\" fill=\"#FF5D8F\" opacity=\".35\"/><ellipse cx=\"80\" cy=\"71\" rx=\"5\" ry=\"3\" fill=\"#FF5D8F\" opacity=\".35\"/><ellipse cx=\"60\" cy=\"74.5\" rx=\"4\" ry=\"5\" fill=\"#1B1030\"/><circle cx=\"49\" cy=\"61\" r=\"4.2\" fill=\"#1B1030\"/><circle cx=\"71\" cy=\"61\" r=\"4.2\" fill=\"#1B1030\"/></svg>","<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><defs><radialGradient id=\"g-b1\" cx=\"35%\" cy=\"28%\" r=\"90%\"><stop offset=\"0\" stop-color=\"#ffe5a8\"/><stop offset=\".55\" stop-color=\"#FFC53D\"/><stop offset=\"1\" stop-color=\"#d1a13a\"/></radialGradient></defs><ellipse cx=\"60\" cy=\"106\" rx=\"27\" ry=\"4\" fill=\"#1B1030\" opacity=\".1\"/><path d=\"M50 90.61932125366293v5c0 5-4 6-9 6\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M70 90.61932125366293v5c0 5 4 6 9 6\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M29.157357930622993 70c-9 0-12 4-12 9\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M91.68537906942666 70c9 0 12 4 12 9\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M60.0 28.2C68.5 27.8 80.9 30.7 86.7 36.4C92.4 42.0 95.8 54.6 94.7 62.0C93.5 69.4 85.5 75.8 79.7 80.9C73.9 86.0 67.1 92.1 60.0 92.6C52.9 93.1 42.6 89.2 37.0 84.1C31.4 79.0 26.3 69.6 26.2 62.0C26.0 54.4 30.2 44.4 35.9 38.8C41.5 33.2 51.5 28.6 60.0 28.2Z\" fill=\"url(#g-b1)\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M37.15735793062299 48.16694344358518q3-11 15-13\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\" opacity=\".7\"/><path d=\"M55 74h10\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M44 62q5-7 10 0M66 62q5-7 10 0\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>","<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><defs><radialGradient id=\"g-b2\" cx=\"35%\" cy=\"28%\" r=\"90%\"><stop offset=\"0\" stop-color=\"#ffc3de\"/><stop offset=\".55\" stop-color=\"#FF7AB6\"/><stop offset=\"1\" stop-color=\"#d1659b\"/></radialGradient></defs><ellipse cx=\"60\" cy=\"106\" rx=\"27\" ry=\"4\" fill=\"#1B1030\" opacity=\".1\"/><path d=\"M50 90.62588016264439v5c0 5-4 6-9 6\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M70 90.62588016264439v5c0 5 4 6 9 6\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M25.583277065630256 70c-9 0-12 4-12 9\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M89.61452046370805 70c9 0 12 4 12 9\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M60.0 26.6C68.2 25.7 82.1 29.6 87.6 35.5C93.0 41.4 93.3 53.8 92.6 62.0C91.9 70.2 88.7 79.3 83.3 84.4C77.9 89.5 67.6 92.7 60.0 92.6C52.4 92.5 43.7 88.8 37.5 83.6C31.3 78.5 22.4 69.1 22.6 62.0C22.7 54.9 32.1 47.1 38.4 41.2C44.6 35.3 51.8 27.6 60.0 26.6Z\" fill=\"url(#g-b2)\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M33.583277065630256 46.62590916597285q3-11 15-13\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\" opacity=\".7\"/><ellipse cx=\"40\" cy=\"71\" rx=\"5\" ry=\"3\" fill=\"#FF5D8F\" opacity=\".35\"/><ellipse cx=\"80\" cy=\"71\" rx=\"5\" ry=\"3\" fill=\"#FF5D8F\" opacity=\".35\"/><path d=\"M53 72h14a7 7 0 0 1-14 0z\" fill=\"#1B1030\"/><path d=\"M57 76.5a3.5 3 0 0 1 6 0z\" fill=\"#FF7AB6\"/><ellipse cx=\"49\" cy=\"61\" rx=\"4\" ry=\"6\" fill=\"#1B1030\"/><ellipse cx=\"71\" cy=\"61\" rx=\"4\" ry=\"6\" fill=\"#1B1030\"/><circle cx=\"50.3\" cy=\"58.8\" r=\"1.5\" fill=\"#fff\"/><circle cx=\"72.3\" cy=\"58.8\" r=\"1.5\" fill=\"#fff\"/></svg>","<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><defs><radialGradient id=\"g-b3\" cx=\"35%\" cy=\"28%\" r=\"90%\"><stop offset=\"0\" stop-color=\"#ffcaae\"/><stop offset=\".55\" stop-color=\"#FF8A4C\"/><stop offset=\"1\" stop-color=\"#d17246\"/></radialGradient></defs><ellipse cx=\"60\" cy=\"106\" rx=\"27\" ry=\"4\" fill=\"#1B1030\" opacity=\".1\"/><path d=\"M50 90.00385228992216v5c0 5-4 6-9 6\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M70 90.00385228992216v5c0 5 4 6 9 6\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M31.28007934730127 70c-9 0-12 4-12 9\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M92.20566820935309 70c9 0 12 4 12 9\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M60.0 27.9C67.9 28.6 75.6 35.7 81.4 41.4C87.3 47.1 94.8 54.8 95.2 62.0C95.6 69.2 89.6 79.8 83.7 84.8C77.8 89.8 68.1 91.8 60.0 92.0C51.9 92.2 40.4 90.9 35.1 85.9C29.9 80.9 28.5 70.2 28.3 62.0C28.1 53.8 28.5 42.5 33.8 36.8C39.1 31.1 52.1 27.1 60.0 27.9Z\" fill=\"url(#g-b3)\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M39.28007934730127 47.86182768267579q3-11 15-13\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\" opacity=\".7\"/><ellipse cx=\"40\" cy=\"71\" rx=\"5\" ry=\"3\" fill=\"#FF5D8F\" opacity=\".35\"/><ellipse cx=\"80\" cy=\"71\" rx=\"5\" ry=\"3\" fill=\"#FF5D8F\" opacity=\".35\"/><path d=\"M53 72q7 7 14 0\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"49\" cy=\"61\" r=\"6\" fill=\"#1B1030\"/><circle cx=\"71\" cy=\"61\" r=\"6\" fill=\"#1B1030\"/><circle cx=\"51\" cy=\"59\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"73\" cy=\"59\" r=\"2.2\" fill=\"#fff\"/></svg>","<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><defs><radialGradient id=\"g-b4\" cx=\"35%\" cy=\"28%\" r=\"90%\"><stop offset=\"0\" stop-color=\"#ffc3de\"/><stop offset=\".55\" stop-color=\"#FF7AB6\"/><stop offset=\"1\" stop-color=\"#d1659b\"/></radialGradient></defs><ellipse cx=\"60\" cy=\"106\" rx=\"27\" ry=\"4\" fill=\"#1B1030\" opacity=\".1\"/><path d=\"M50 94.21455136937276v5c0 5-4 6-9 6\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M70 94.21455136937276v5c0 5 4 6 9 6\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M33.39892911727354 70c-9 0-12 4-12 9\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M88.57426571548507 70c9 0 12 4 12 9\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M60.0 30.8C68.1 31.2 77.8 34.6 83.1 39.8C88.3 45.0 91.7 54.7 91.6 62.0C91.5 69.3 87.7 77.8 82.4 83.5C77.1 89.2 67.8 95.9 60.0 96.2C52.2 96.5 40.6 91.1 35.6 85.4C30.7 79.7 30.6 70.0 30.4 62.0C30.2 54.0 29.4 42.5 34.3 37.3C39.2 32.1 51.9 30.4 60.0 30.8Z\" fill=\"url(#g-b4)\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M41.39892911727354 50.79746011273936q3-11 15-13\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\" opacity=\".7\"/><ellipse cx=\"40\" cy=\"71\" rx=\"5\" ry=\"3\" fill=\"#FF5D8F\" opacity=\".35\"/><ellipse cx=\"80\" cy=\"71\" rx=\"5\" ry=\"3\" fill=\"#FF5D8F\" opacity=\".35\"/><path d=\"M55 74h10\" fill=\"none\" stroke=\"#1B1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"49\" cy=\"61\" r=\"4.2\" fill=\"#1B1030\"/><circle cx=\"71\" cy=\"61\" r=\"4.2\" fill=\"#1B1030\"/></svg>"];
+const J="M11 4L3.5 8l2.7 6.3 3.3-1.3V28h13V13l3.3 1.3L28.5 8 21 4c-.9 2.1-2.7 3.1-5 3.1S11.9 6.1 11 4z",MG="M3.5 8l2.7 6.3 3.3-1.3V8.2L11 4zM28.5 8l-2.7 6.3-3.3-1.3V8.2L21 4z";
+let u=0;
+const jer=([,,a,b,p],t=30)=>{const i='k'+u++,d={r:`<path d="M9.5 0v32M16 0v32M22.5 0v32" stroke="${b}" stroke-width="3.4"/>`,m:`<path d="M16 0h16v32H16z" fill="${b}"/>`,b:`<path d="M7 8l18 17" stroke="${b}" stroke-width="5"/>`}[p]||`<path d="${MG}" fill="${b}"/>`;return `<svg width="${t}" height="${t}" viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="${i}"><path d="${J}"/></clipPath></defs><g clip-path="url(#${i})"><path fill="${a}" d="M0 0h32v32H0z"/>${d}</g><path d="${J}" fill="none" stroke="rgba(10,0,20,.3)"/></svg>`};
+const cas=([,,a,b],t=30)=>`<svg width="${t}" height="${t}" viewBox="0 0 32 32" aria-hidden="true"><path d="M4.2 19.6L3.4 15.2C3.1 12.2 4.6 9 7.8 7.1 10 5.8 12.6 5.4 15.2 5.6c4 .3 6.9 2.4 8.4 5.8.3.6-.1 1.3-.8 1.4l-3.4.5c-.7.1-1.2.7-1.2 1.4L18 17.5c0 .7.5 1.3 1.2 1.5l3.2.8c.7.2 1.1.8.9 1.5l-.9 3.1c-.4 1.2-1.5 1.9-2.8 1.9h-5c-1.4 0-2.6-.7-3.3-1.9L9.8 21.9c-.4-.7-1.1-1.1-1.9-1.1l-2.5-.1c-.7 0-1.1-.5-1.2-1.1z" fill="${a}"/><path d="M4.2 19.6L3.4 15.2C3.1 12.2 4.6 9 7.8 7.1 10 5.8 12.6 5.4 15.2 5.6c4 .3 6.9 2.4 8.4 5.8.3.6-.1 1.3-.8 1.4l-1.8.3c-1.2-3.2-3.4-4.8-6.1-5-3.7-.2-7.1 1.5-8.5 4.9-.6 1.5-.6 3-.3 4.7l.6 3h-1.3c-.7 0-1.1-.5-1.2-1.1z" fill="${b}"/><circle cx="14.2" cy="20.2" r="1.35" fill="${b}"/><path d="M18.8 15.3h8c.9 0 1.4.7 1.2 1.6l-1.2 6.4c-.2.7-.8 1.2-1.6 1.2h-4.6M21.4 19.9h6" fill="none" stroke="#6B6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const robot=(t=54)=>`<svg width="${t}" height="${t}" viewBox="0 0 60 60" role="img" aria-label="Pronos"><path d="M30 17V9" stroke="#0C0B12" stroke-width="3"/><circle cx="30" cy="7" r="4.5" fill="#EF3093"/><rect x="7" y="17" width="46" height="34" rx="14" fill="#D8FF5E" stroke="#0C0B12" stroke-width="3"/><circle cx="21" cy="33" r="4" fill="#0C0B12"/><circle cx="39" cy="33" r="4" fill="#0C0B12"/></svg>`;
+const blob=(i,t=54)=>`<span style="width:${t}px;height:${t}px;display:block;flex:none">${B[i]}</span>`;
+const ico={q:`<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="7" width="13" height="20" rx="5" fill="#EF3093"/><rect x="19" y="7" width="13" height="20" rx="5" fill="#0C0B12"/><path d="M8.5 12.5v9M23 14c5-3 5 2 0 7h5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+u:`<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.4c0 6.2-8.5 11.3-8.5 11.3z" fill="#E5484D"/></svg>`,
+f:`<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="2" width="26" height="30" rx="6" fill="#18A058"/><path d="M4 17h26" stroke="#fff" stroke-width="1.6"/><g fill="#fff"><circle cx="17" cy="27" r="2.6"/><circle cx="10" cy="21.500" r="2.6"/><circle cx="24" cy="21.500" r="2.6"/><circle cx="12" cy="11" r="2.6"/><circle cx="22" cy="11" r="2.6"/></g></svg>`};
+const L23=`<svg width="38" viewBox="39 -677 1090 691" aria-hidden="true"><path fill="#fff" d="M569 0L41 0L41-160L304-325Q320-335 337-348Q354-361 368.5-378Q383-395 392-415.5Q401-436 401-461Q401-487 389.5-505Q378-523 356.5-532.5Q335-542 304-542Q269-542 247.5-531Q226-520 214.5-500.5Q203-481 199-456Q195-431 195-404L40-437Q38-512 70-565.5Q102-619 162.5-648Q223-677 307-677Q381-677 438.5-654Q496-631 528.5-585.5Q561-540 561-472Q561-422 544-381.5Q527-341 500-310Q473-279 440.5-255.5Q408-232 378-215L231-133L231-124L569-130M847 14Q780 14 730.5 1Q681-12 648-36.5Q615-61 596.5-97Q578-133 573-178L718-224Q720-197 729.5-175.5Q739-154 756-139Q773-124 797-116.5Q821-109 851-109Q886-109 912.5-119.5Q939-130 953.5-151.5Q968-173 968-205Q968-245 939.5-271.5Q911-298 852-308Q793-318 702-308L702-397L921-526L921-535L608-532L608-661L1084-661L1084-514L878-385L878-375Q973-382 1027.5-358Q1082-334 1105.5-291Q1129-248 1129-199Q1129-133 1098.5-85.5Q1068-38 1005.5-12Q943 14 847 14"/></svg>`;
+const tb={v:`<rect x="2.500" y="5.500" width="19" height="14" rx="4.500" fill="#5F5C6B" opacity=".2"/><path d="M10 9.700v5.600l5-3z" fill="#5F5C6B"/><circle cx="19.600" cy="5.200" r="2.400" fill="#EF3093"/>`,g:`<circle cx="5" cy="6.500" r="2.100" fill="#EF3093"/><path d="M9 6.500h12M9 12h9M9 17.500h6M4.500 12h1M4.500 17.500h1" stroke="#5F5C6B" stroke-width="3" stroke-linecap="round"/>`,p:`<rect x="4.500" y="8.500" width="15" height="10.500" rx="4.500" stroke="#5F5C6B" stroke-width="1.800" fill="none"/><circle cx="9.500" cy="13.500" r="1.250"/><circle cx="14.500" cy="13.500" r="1.250"/><circle cx="12" cy="4.800" r="1.800" fill="#EF3093"/>`,y:`<path d="M12 4c4.400 0 7.500 2.800 7.500 7.200 0 4.900-3 8.800-7.500 8.800s-7.500-3.900-7.500-8.800C4.500 6.800 7.600 4 12 4z" fill="#5F5C6B" opacity=".25"/><circle cx="9.500" cy="11.300" r="1.350"/><circle cx="14.500" cy="11.300" r="1.350"/>`};
+const it=(k,r)=>`<span><svg width="24" height="24" viewBox="0 0 24 24" fill="#5F5C6B">${tb[k]}</svg>${r}</span>`;
+const barra=`<div class="bar" aria-hidden="true">${it('v','En vivo')}${it('g','Grupos')}<span class="c"><i>${L23}</i>Inicio</span>${it('p','Pronos')}${it('y','Yo')}</div>`;
+const aro=(a,n)=>`<span class="aro" style="background:radial-gradient(#fff 58%,transparent 60%),conic-gradient(var(--magenta) ${a/n*100}%,#E3DDE8 0)">${a}/${n}</span>`;
+const fila=(n,s,a,p,c)=>`<div class="vid f" style="padding:11px 14px 11px 11px">${a}<div class="fx"><div class="n">${n}</div><span class="g">${s}</span></div>${c?`<span class="chip l">${c}</span>`:''}${p!=null?`<span class="n">${p}</span>`:''}</div>`;
+
+const LG={
+ nfl:{n:"NFL",o:"Semana 16",t:16,nf:1,d:"3 h",c:"jue 24, 19:15",fin:[27,20],tu:[27,17],p:[["jue 24 · 19:15",["Eagles","PHI","#004c54","#a5acaf"],["Texans","HOU","#03202f","#a71930"]],["vie 25 · 12:00",["Bears","CHI","#0b162a","#c83803"],["Packers","GB","#ffb612","#203731"]],["vie 25 · 15:30",["Broncos","DEN","#0a2343","#fb4f14"],["Bills","BUF","#ffffff","#c60c30"]]]},
+ pre:{n:"Premier League",o:"Jornada 17",t:10,c:"sáb 26, 6:30",p:[["sáb 26 · 6:30",["Aston Villa","AVL","#670e36","#95bfe5"],["Leeds","LEE","#ffffff","#ffcd00"]],["sáb 26 · 9:00",["Fulham","FUL","#ffffff","#111111"],["Brighton","BHA","#ffffff","#0057b8","r"]],["sáb 26 · 9:00",["Everton","EVE","#003399","#002b80"],["Sunderland","SUN","#ffffff","#eb172b","r"]]]},
+ ser:{n:"Serie A",o:"Próxima jornada",t:10,c:"2 ene, 5:30",p:[["2 ene · 5:30",["Cagliari","CAG","#a50d25","#0f2a4f","m"],["Genoa","GEN","#a50d25","#0f2a4f","m"]],["2 ene · 8:00",["Fiorentina","FIO","#4b2e83","#3d2570"],["Lazio","LAZ","#87d8f7","#6cc4ea"]],["2 ene · 8:00",["Torino","TOR","#9f0000","#ffffff"],["Venezia","VEN","#000000","#ffffff"]]]},
+ esp:{n:"LaLiga",o:"Próxima jornada",t:10,c:"2 ene, 7:00",p:[["2 ene · 7:00",["Rayo","RAY","#ffffff","#e53027","b"],["Atlético","ATM","#ffffff","#cb3524","r"]],["2 ene · 9:15",["Levante","LEV","#c8142f","#000000"],["Valencia","VAL","#ffffff","#111111"]],["2 ene · 11:30",["Real Sociedad","RSO","#ffffff","#0067b1","r"],["Osasuna","OSA","#d91a21","#0a346f"]]]},
+ mx:{n:"Liga MX",o:"Jornada 1",t:9,c:"8 ene, 19:00",p:[["8 ene · 19:00",["Atlante","ATL","#00287a","#d00e2c","r"],["Querétaro","QRO","#111111","#1c4ba0","r"]],["8 ene · 21:00",["Atlas","ATS","#d00e2c","#111111","m"],["León","LEO","#00704a","#005c3c"]],["8 ene · 21:00",["Juárez","JUA","#111111","#89c541"],["Cruz Azul","CAZ","#0047ab","#003a8c"]]]},
+ ucl:{n:"Champions",o:"Próxima jornada",t:18,c:"19 ene, 11:45",p:[["19 ene · 11:45",["Bodo/Glimt","BODO","#fcee33","#ffffff"],["Atlético","ATM","#ffffff","#cb3524","r"]],["19 ene · 11:45",["Galatasaray","GAL","#a90432","#fdb912","m"],["Feyenoord","FEY","#ffffff","#e3001b","m"]],["19 ene · 14:00",["Aston Villa","AVL","#670e36","#95bfe5"],["Dortmund","DOR","#fde100","#111111"]]]}};
+let k="pre",m;const lim=()=>m=[[null,null],[null,null],[null,null]];lim();
+const L=()=>LG[k],pr=(e,t,l=L())=>l.nf?cas(e,t):jer(e,t);
+const fin=()=>L().fin||[2,1],tu=()=>L().tu||[2,0],mar=(a,b,t=58)=>`<span style="font:800 ${t}px/1 var(--t);letter-spacing:-.03em;white-space:nowrap">${a}–${b}</span>`;
+const bot=(x,a='')=>`<button class="bt ${a}" data-ir>${x}</button>`;
+const quien=()=>`<h4>¿Quién gana?</h4>${Object.entries(LG).map(([c,l])=>{const [h,a,b]=l.p[0];return `<button class="vid pt1 ${c===k?'sel':''}" data-l="${c}" aria-pressed="${c===k}"><span class="f g" style="justify-content:space-between;margin-bottom:5px"><b>${l.n}</b>${h}</span><span class="f" style="gap:8px">${pr(a,28,l)}<span class="n fx">${a[0]}</span><span class="n">${b[0]}</span>${pr(b,28,l)}</span></button>`}).join('')}<div class="dos abajo"><button class="vid" data-otro>${ico.u}Último en pie</button><button class="vid" data-otro>${ico.f}Fantasy</button></div>`;
+const hoja=(t,n,b)=>`<div class="cort"></div><div class="hoja" role="group" aria-label="Avisos"><h4>${t}</h4><p class="g" style="margin:0;font-size:15px">${n}</p>${bot(b)}<button class="lk" data-ir>Ahora no</button></div>`;
+const tres=()=>{const n=m.filter(x=>x[0]!=null&&x[1]!=null).length;return `<div class="f"><h4 class="fx">Tus primeros tres</h4><span class="chip l" style="font-size:15px">${n*3} de 9 pts</span></div><span class="g" style="margin-top:-6px">${L().n}</span>${L().p.map(([h,...e],i)=>`<div class="vid" style="display:grid;gap:8px"><span class="g">${h}</span>${e.map((x,q)=>`<div class="f">${pr(x,28)}<span class="n fx">${x[0]}</span>${L().nf?`<input class="ent a" inputmode="numeric" maxlength="2" aria-label="Puntos de ${x[0]}" data-n="${i},${q}" value="${m[i][q]??''}">`:`<div class="st m ${m[i][q]==null?'v':''}"><button data-s="${i},${q},-1" aria-label="Quitar gol a ${x[0]}">−</button><b>${m[i][q]??'–'}</b><button data-s="${i},${q},1" aria-label="Sumar gol a ${x[0]}">+</button></div>`}</div>`).join('')}</div>`).join('')}<button class="bt abajo" data-ir data-g ${n===3?'':'disabled'}>Guardar</button>`};
+const paso=(n,t,s,b,o={})=>`<div class="gran"><div class="f p"><span>Paso ${n} de 5</span><span>${n===5?'Es el último':`Faltan ${6-n}`}</span></div><div class="pg" role="img" aria-label="${n-1} de 5 pasos hechos">${[1,2,3,4,5].map(i=>`<i class="${i<n?'s':''}"></i>`).join('')}</div><div class="f" style="margin-top:4px">${o.i||''}<div><div class="n">${t}</div>${s?`<div class="g" style="margin-top:5px;font-size:15px">${s}</div>`:''}</div></div>${b?`<button class="bt" data-ir>${b}</button>`:''}${o.b2?`<button data-ir style="text-align:center;font-weight:700;min-height:40px">${o.b2}</button>`:''}</div>`;
+const liga=(a,s,p,c)=>fila(L().n,s?`${s} en México`:L().o,aro(a,L().t),p,c);
+const due=d=>`<div class="vid f">${robot(44)}<div class="fx"><div class="n">Tú contra Pronos</div><span class="g">${L().n}</span></div><span class="n">${d}</span></div>`;
+const cir=(b,x)=>`<span class="aro" style="background:${b};color:#fff;font-size:15px">${x}</span>`;
+const gru=fila("Los del trabajo","6 personas · 2.º",cir('var(--azul)','LT'),null);
+const vt='<button class="lk abajo" data-todo>Ver todo</button>';
+const enc=()=>{const [,a,b]=L().p[0],l=e=>`<div class="cen fx"><span style="display:inline-block">${pr(e,52)}</span><div class="n">${e[0]}</div></div>`;return `<div class="f" style="justify-content:space-between">${l(a)}${mar(...fin())}${l(b)}</div>`};
+const ren=(a,b,s)=>`<div class="f" style="padding:12px 0"><span class="fx" style="font-weight:600">${a}</span><span class="g">${b}</span><span class="chip ${s?'l':''}" style="font-size:16px;min-width:46px;text-align:center">${s?'+1':'0'}</span></div>`;
+const rec=()=>{const [,a,b]=L().p[0],f=fin(),t=tu();return `<span class="g cen">Final</span>${enc()}<div class="vid" style="padding:18px;margin-top:10px"><div class="f" style="justify-content:space-between;margin-bottom:8px"><span class="n">Dijiste</span>${mar(...t,32)}</div>${ren(a[0],`${t[0]} y fueron ${f[0]}`,1)}<div class="sep"></div>${ren(b[0],`${t[1]} y fueron ${f[1]}`,0)}<div class="sep"></div>${ren('Resultado',`Ganó ${a[0]}`,1)}</div><div class="cen" style="margin:auto 0"><div style="font:800 88px/1 var(--t);letter-spacing:-.04em;color:var(--magenta-t)">+2</div><b>de 3 puntos</b></div>${bot('Ver tu lugar')}`};
+const TA=[[12,"ChuyGoles",4,1],[13,"LaTigresa",3,2],[14,"Marcela23",2,0],[15,"Diego10",2,3],[16,"Beto_Rayo",1,4]];
+const lug=()=>`<div class="f" style="gap:16px"><span style="font:800 78px/1 var(--t);letter-spacing:-.05em;color:var(--magenta-t)">14.º</span><div><div class="n" style="font-size:22px">en México</div><span class="g">${L().n}</span></div></div><div class="vid tab" style="padding:8px">${TA.map(([n,a,p,b])=>`<div class="${b===0?'yo':''}"><span style="width:24px">${n}</span>${blob(b,40)}${a}<b>${p}</b></div>`).join('')}</div>${due('2–1')}${bot('Listo','abajo')}`;
+const todo=()=>`${liga(4,'8.º',31,'1 d')}<div class="rot">Tu gente</div>${gru}${due('31–33')}<div class="rot">Tus otros juegos</div>${fila("Último en pie","Liga MX · 5 vidas",`<span class="aro" style="background:#FDECEC">${ico.u}</span>`,null)}${fila("Fantasy","Arma tu once",`<span class="aro" style="background:#E6F6EC">${ico.f}</span>`,null)}<div class="f" style="align-items:stretch;gap:8px">${[["Simulador","¿Quién gana la Champions?"],["Tienda","Viste a tu Blobatar"]].map(([a,b])=>`<div class="vid fx"><div class="n">${a}</div><span class="g">${b}</span></div>`).join('')}</div>`;
+const S=[
+ ["Al abrir la app","La primera vez en cada teléfono, como hoy.",()=>quien(),0,()=>hoja('¿Te avisamos?','Antes de cada cierre y al terminar tu jornada. Máximo 3 al día.','Activar avisos')],
+ ["¿Quién gana?","El próximo partido de cada liga. El que toca decide su liga.",()=>quien()],
+ ["Tus primeros tres","El que tocó y los dos que siguen. En la NFL se escribe el marcador.",()=>tres()],
+ ["Otra vez los avisos","Solo si dijo que no. Si los negó en el sistema, el botón abre los ajustes.",()=>tres(),0,()=>hoja('¿Te aviso cómo te fue?',`${L().p[0][1][0]} contra ${L().p[0][2][0]} es tu primer partido.`,'Activar avisos')],
+ ["Paso 2","Inicio por primera vez, con una sola cosa que hacer.",()=>paso(2,'Completa tu jornada',`${L().t-3} partidos`,'Llenar')+liga(3)+vt,1],
+ ["Mientras espera","Ya llenó todo y su partido no ha empezado.",()=>paso(3,'Tu primer resultado',`${L().p[0][1][0]} contra ${L().p[0][2][0]}, ${L().c}`,'')+liga(L().t)+vt,1],
+ ["Paso 3","Terminó su primer partido. Lo abre cuando quiere, sin que le tape la app.",()=>paso(3,`${L().p[0][1][0]} ${fin().join('–')} ${L().p[0][2][0]}`,'','¿Cuánto sumé?')+liga(L().t,'',null)+vt,1],
+ ["Cómo se califica","De dónde salió cada punto, con su propio partido.",()=>rec()],
+ ["Dónde se compara","Su lugar en el país y el duelo con Pronos.",()=>lug()],
+ ["Paso 4","Al cerrar su primera jornada.",()=>paso(4,'¿Quién más le entra?','','Crear grupo',{b2:'Tengo un código'})+liga(L().t,'9.º',11)+due('11–9')+vt,1],
+ ["Paso 5","En su segunda jornada.",()=>paso(5,'Último en pie','Un equipo por jornada. Cinco vidas.','Elegir equipo',{i:`<span class="aro" style="background:#fff;width:56px;height:56px">${ico.u}</span>`})+liga(L().t,'8.º',23)+due('23–20')+gru+vt,1],
+ ["Todo abierto","La tarjeta se va y Fantasy, los simuladores y la tienda se quedan.",()=>todo(),1]];
+$('#r').innerHTML=S.map(([t,d],i)=>`<article id="p${i}"><h3>${t}</h3><p>${d}</p><div class="tel ${S[i][4]?'ab':''}"></div></article>`).join('');
+const ir=i=>$('#p'+Math.min(i,S.length-1)).scrollIntoView({block:'start',inline:'center'});
+function pinta(i){const [,,f,bar,hj]=S[i],t=$(`#p${i} .tel`);t.innerHTML=`<div class="pant ${bar?'':'sin'}" ${hj?'inert':''}>${f()}</div>${bar?barra:''}${hj?hj():''}`;
+ $$('[data-ir]',t).forEach(b=>b.onclick=()=>ir(i+1));
+ $$('[data-todo]',t).forEach(b=>b.onclick=()=>ir(S.length-1));
+ $$('[data-otro]',t).forEach(b=>b.onclick=()=>ir(S.length-1));
+ $$('[data-l]',t).forEach(b=>b.onclick=()=>{k=b.dataset.l;lim();S.forEach((_,q)=>pinta(q));ir(2)});
+ $$('[data-s]',t).forEach(b=>b.onclick=()=>{const [a,q,d]=b.dataset.s.split(',').map(Number),v=m[a][q];m[a][q]=v==null?(d>0?1:0):Math.max(0,Math.min(20,v+d));pinta(2);pinta(3);$(`#p2 [data-s="${b.dataset.s}"]`).focus({preventScroll:true})});
+ $$('[data-n]',t).forEach(e=>e.oninput=()=>{const [a,q]=e.dataset.n.split(',');e.value=e.value.replace(/\D/g,'');m[a][q]=e.value===''?null:+e.value;const n=m.filter(x=>x[0]!=null&&x[1]!=null).length;$('.chip.l',t).textContent=n*3+' de 9 pts';$('[data-g]',t).disabled=n<3;pinta(3)});}
+S.forEach((_,i)=>pinta(i));
+}
+</script>
+</body></html>

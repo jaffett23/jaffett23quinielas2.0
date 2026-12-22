@@ -2337,3 +2337,19 @@ tres variantes de cada pieza. Espera elección; no hay código de la app:
 - D10 Inicio: **A un paso a la vez** (recomendada) · B repisas · C el camino.
 - D11 insistir con los avisos al guardar el tercer partido, o al salir con uno guardado.
 - D12 «Ver todo» al pie de Inicio; se queda abierto.
+
+**Elegido por Braulio el 22 dic 2026, 12:52 CDMX** (sobre el 88):
+
+- **D7 · C, directo al partido.** Sustituye a la pregunta de la D2: sale el próximo partido de cada
+  liga y tocar uno decide la liga. Último en pie y Fantasy van abajo como dos botones, para que quien
+  llega por ellos los encuentre.
+- **D8 · B, los tres juntos.** El que tocó y los dos que siguen.
+- **D9 · A y luego C,** cuando ya se familiarizó un poco con la app: el recibo enseña cómo se
+  califica y la tabla dónde se compara. No tapa la app al abrir: espera en la tarjeta de Inicio.
+- **D10 · A, un paso a la vez, con el paso en que va y cuántos faltan** («Paso 2 de 5 · Faltan 4»).
+- **D12 · sí.**
+- D11 ya no aplica como estaba: los tres se guardan de una vez.
+
+**Artefacto 89** (`89-recorrido-usuarios-nuevos.html`, https://claude.ai/artifact/9ih1LUobuEADCbg9obZWMr): las
+doce pantallas en orden y la regla de cada paso. Espera el sí para construir, la D4 y dónde se
+insiste con los avisos: con la D8 B, pedirlos al guardar cae a menos de un minuto del primer «no».
