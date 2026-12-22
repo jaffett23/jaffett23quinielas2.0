@@ -16,7 +16,7 @@ export const VERSION = "2026-12-v7";
  *  v5 (cambio menor, 15 dic 2026): el aviso de privacidad dice que se anota el día en que abres la app (076, tablero del panel).
  *  v6 (cambio menor, 21 dic 2026, docs/etapa-6/75): mensajes por WhatsApp, Messenger e Instagram (sección 11), Meta como
  *      encargado, el Gmail de la prueba de Android y la cookie del origen (jf_origen). Menor por decisión de Braulio (D6).
- *  v7 (cambio menor, 22 dic 2026, docs/etapa-6/decisiones.md §20 · D5): los primeros pasos de quien llega y la cuenta de pasos sin nombres (085). */
+ *  v7 (cambio menor, 22 dic 2026, docs/etapa-6/decisiones.md §21 · D5): los primeros pasos de quien llega y la cuenta de pasos sin nombres (085). */
 export const VIGENTE_DESDE = "2026-12-22";
 /** La fecha del último cambio material. La misma que `config.terminos_material_desde` en la base. */
 export const MATERIAL_DESDE = "2026-12-03";

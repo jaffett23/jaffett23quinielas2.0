@@ -3,16 +3,19 @@
  * ---------------------------------------------------------------------------
  * Arriba, la portada del grupo (031) y debajo su código para copiar. Con partidos en juego abre en
  * «Jornada». En un grupo de Último en pie, «Tabla» son las vidas contadas desde
- * que arrancó el grupo y «Jornada», lo que eligió cada quien.
+ * que arrancó el grupo y «Jornada», lo que eligió cada quien; con elección propia, la parrilla para
+ * elegir va arriba de todo.
  */
+import { useQueryClient } from "@tanstack/react-query";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useState } from "react";
+import { type ComponentRef, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
 import { compartir, useFavorito, useGrupo, useGrupoJornada, useGrupoPozo, useGrupoTabla, useGrupoUep, useUnirse } from "@/grupos/datos";
 import { Miembros, puntosEnVivo, TablaJornada, TablaTemporada } from "@/grupos/Interior";
 import { celdaPozo, FranjaPozo, HojaPozo, notaPozo, PildoraPozo, vistaPozo } from "@/grupos/Pozo";
+import { ParrillaUep } from "@/grupos/ParrillaUep";
 import { Marca } from "@/grupos/Piezas";
 import { estiloPortada, PortadaGrupo } from "@/grupos/Portada";
 import { estiloCrearUep, nombreEdicion, PastillasUep, textoCuenta } from "@/grupos/CrearUep";
@@ -42,6 +45,9 @@ export default function GrupoPantalla() {
 
 function Pantalla({ id }: { id: string }) {
   const router = useRouter();
+  const consultas = useQueryClient();
+  const rollo = useRef<ComponentRef<typeof ScrollView>>(null), rodado = useRef(0), altoParrilla = useRef(0);
+  const traerParrilla = () => { if (rodado.current > altoParrilla.current) rollo.current?.scrollTo({ y: altoParrilla.current, animated: true }); };
   const margen = useSafeAreaInsets();
   const grupo = useGrupo(id);
   const g = grupo.data;
@@ -62,7 +68,7 @@ function Pantalla({ id }: { id: string }) {
   // Con algo en juego, lo que se viene a ver es la jornada.
   const enJuego = !!jornada.data?.partidos.some((p) => p.estatus === "en_curso");
   const pestana: Pestana = elegida ?? (enJuego ? "jornada" : "tabla");
-  const recargar = () => Promise.all([grupo.refetch(), tabla.refetch(), jornada.refetch(), pozo.refetch(), enPie.refetch(), enPieJornada.refetch()]);
+  const recargar = () => Promise.all([grupo.refetch(), tabla.refetch(), jornada.refetch(), pozo.refetch(), enPie.refetch(), enPieJornada.refetch(), g ? consultas.refetchQueries({ queryKey: ["uep", g.liga_clave], type: "active" }) : null]);
   const volver = () => router.navigate("/grupos");
 
   const jalar = useJalar(() => recargar());
@@ -73,6 +79,8 @@ function Pantalla({ id }: { id: string }) {
     </View>
   );
 
+  // Con elección propia se elige aquí mismo (artefacto 87 · B): primero la parrilla y luego lo demás.
+  const eligeAqui = uep && g.uep_eleccion === "propia" && !g.en_espera && g.soy_miembro;
   const humanos = g.miembros.filter((m) => !m.es_ia).length;
   const vPozo = vistaPozo(pozo.data, puntosEnVivo(jornada.data));
   const abrirPozo = () => setHojaPozo(true);
@@ -81,7 +89,7 @@ function Pantalla({ id }: { id: string }) {
     <ConSello liga={uep ? null : g.liga_clave} grupo={g.id}>
     <View style={e.pantalla}>
       <Luces />
-      <ScrollView
+      <ScrollView ref={rollo} onScroll={(ev) => { rodado.current = ev.nativeEvent.contentOffset.y; }} scrollEventThrottle={64}
         contentContainerStyle={[e.contenido, { paddingTop: margen.top + 12, paddingBottom: margen.bottom + 110 }]}
         refreshControl={<RefreshControl {...jalar} tintColor={color.magenta} />}
         showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled"
@@ -98,6 +106,7 @@ function Pantalla({ id }: { id: string }) {
               <Text style={estiloPortada.nombre} numberOfLines={1}>{g.nombre}</Text>
               <Text style={estiloPortada.sub} numberOfLines={2}>{g.liga} · {uep ? t.home.ultimoEnPie : t.grupos.quiniela}{uep && g.arranca ? ` · ${t.grupos.arranco} ${g.arranca.nombre}` : ""} · {humanos} {humanos === 1 ? t.grupos.miembro : t.grupos.miembros} · {g.publico ? t.grupos.publico.toLowerCase() : t.grupos.privado.toLowerCase()}</Text>
             </>} />
+          {eligeAqui ? <View style={e.parrilla} onLayout={(ev) => { altoParrilla.current = ev.nativeEvent.layout.y; }}><ParrillaUep g={g} alMarcar={traerParrilla} /></View> : null}
           {g.codigo || g.soy_miembro ? (
             <Vidrio style={e.cabeza}>
               {g.codigo ? (
@@ -106,6 +115,7 @@ function Pantalla({ id }: { id: string }) {
                   <Svg width={13} height={13} viewBox="0 0 24 24" fill="none"><Path d="M9 9h10v11H9zM5 15V4h10" stroke={color.tinta2} strokeWidth={1.9} strokeLinejoin="round" strokeLinecap="round" /></Svg>
                 </Pressable>
               ) : null}
+              {eligeAqui && g.uep_dificultad === "dificil" ? <View><PastillasUep eleccion="general" dificultad="dificil" /></View> : null}
               {copiado ? <Text style={e.sub}>{t.grupos.copiado}</Text> : null}
               <View style={{ flex: 1 }} />
               <PildoraPozo d={pozo.data} v={vPozo} alAbrir={abrirPozo} />
@@ -117,7 +127,7 @@ function Pantalla({ id }: { id: string }) {
             </Vidrio>
           ) : null}
 
-          {uep && (g.uep_eleccion === "propia" || g.uep_dificultad === "dificil" || g.temporada || (g.uep_vidas ?? 5) !== 5) ? (
+          {uep && !eligeAqui && (g.uep_eleccion === "propia" || g.uep_dificultad === "dificil" || g.temporada || (g.uep_vidas ?? 5) !== 5) ? (
             <View style={e.contexto}>
               {g.temporada ? <View style={estiloCrearUep.pild}><Text style={estiloCrearUep.pildTexto}>{nombreEdicion(g.temporada)}</Text></View> : null}
               <PastillasUep eleccion={g.uep_eleccion} dificultad={g.uep_dificultad} vidas={g.uep_vidas} />
@@ -126,9 +136,9 @@ function Pantalla({ id }: { id: string }) {
           {uep && g.en_espera ? <EsperaGrupo g={g} /> : null}
 
           {!g.soy_miembro ? <Boton texto={t.grupos.entrarAlGrupo} alPulsar={() => unirse.mutate({ grupo: g.id })} ocupado={unirse.isPending} testID="grupo-entrar" /> : null}
-          {g.soy_miembro && !g.en_espera ? (
+          {g.soy_miembro && !g.en_espera && !eligeAqui ? (
             <Boton papel="claro" texto={uep ? t.grupos.irAElegir : t.grupos.irALlenar} testID="grupo-jugar"
-              alPulsar={() => router.navigate(uep ? (g.uep_eleccion === "propia" ? { pathname: "/uep/[clave]", params: { clave: g.liga_clave, tablero: g.id } } : `/uep/${g.liga_clave}`) : `/liga/${g.liga_clave}`)} />
+              alPulsar={() => router.navigate(uep ? `/uep/${g.liga_clave}` : `/liga/${g.liga_clave}`)} />
           ) : null}
 
           {/* En espera no hay tabla ni jornada todavía: solo quién ya entró. */}
@@ -168,6 +178,7 @@ function EsperaGrupo({ g }: { g: Grupo }) {
 }
 
 const e = StyleSheet.create({
+  parrilla: { gap: 10 },
   contexto: { flexDirection: "row", flexWrap: "wrap", gap: 6, paddingHorizontal: 4 },
   espera: { borderRadius: radio.tarjeta, padding: 16, gap: 8, alignItems: "center" },
   esperaGrande: { fontFamily: fuente.titulo, fontSize: 46, lineHeight: 50, letterSpacing: -1.6, color: color.tinta, fontVariant: ["tabular-nums"] },

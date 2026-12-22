@@ -1,6 +1,6 @@
 -- 085 · Quien llega: los pasos de una cuenta nueva, el contador sin nombres y el embudo del panel
 -- ---------------------------------------------------------------------------
--- docs/etapa-6/decisiones.md §20. Validado por Braulio el 22 de diciembre de 2026 (12:34, 12:52,
+-- docs/etapa-6/decisiones.md §21. Validado por Braulio el 22 de diciembre de 2026 (12:34, 12:52,
 -- 12:55 y 12:56 CDMX):
 --   · «Inicio que crece»: una cuenta nueva ve una cosa a la vez y se abre por lo que YA HIZO, no por
 --     días. Cuatro pasos: tus primeros tres, completa tu jornada, tu gente y Último en pie. El primer

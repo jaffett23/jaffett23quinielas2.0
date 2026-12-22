@@ -1,5 +1,5 @@
 /**
- * Quien llega: en qué paso va una cuenta nueva (docs/etapa-6/decisiones.md §20, 22 dic 2026).
+ * Quien llega: en qué paso va una cuenta nueva (docs/etapa-6/decisiones.md §21, 22 dic 2026).
  * La base da los hechos (`mi_ritmo`, 085); aquí se decide qué toca. Ningún paso espera a que pase
  * el tiempo: el primer resultado depende de cuándo se juegue, así que va aparte y sin número.
  *

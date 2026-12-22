@@ -143,7 +143,7 @@ export const TABLERO = {
   visitas: (desde: string | null) => (desde ? `Las aperturas de la app se cuentan desde el ${enDia(desde)}; antes, solo quien jugó o abrió con avisos.` : "Las aperturas de la app empiezan a contarse con la próxima actualización; hasta entonces, solo quien jugó o abrió con avisos."),
 };
 
-// ── Quien llega (085, docs/etapa-6/decisiones.md §20) ───────────────────────
+// ── Quien llega (085, docs/etapa-6/decisiones.md §21) ───────────────────────
 export const EMBUDO = {
   titulo: "Quien llega",
   lema: (n: number) => (n === 1 ? "1 de cada 10 cuentas nuevas juega el primer día y regresa esa semana" : `${n} de cada 10 cuentas nuevas juegan el primer día y regresan esa semana`),

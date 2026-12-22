@@ -240,6 +240,7 @@ export const es = {
     vidasFijas: "Fijas desde que empezó el grupo", vidasHastaArranque: "Se pueden cambiar hasta el primer partido.",
     cambioVidas: "cambió las vidas de", a: "a", errVidas: "Las vidas van de 1 a 5.", errEmpezado: "El grupo ya empezó: las vidas ya no se cambian.",
     proximas: "Próximas",
+    conQuienVas: "¿Con quién vas?", voyCon: "Voy con", cambiar: "Cambiar", arrancaEn: "Arranca en", sigues: "ganó: sigues en pie",
   },
   vivo: {
     partidos: "Partidos", noticias: "Noticias", tu: "Tú", sinLlenar: "Sin llenar", llenar: "Llenar mi marcador",

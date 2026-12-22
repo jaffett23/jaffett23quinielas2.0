@@ -2306,7 +2306,7 @@ contador (§18), desde main 41365da: OTA production 2.1.0 `01a29a41` y 2.0.0 `01
   (arma las tres, no vuelve a tocar, y con plantilla anterior hace 2 cambios sin Coin). **D8 (su línea)
   no está**: no hay dónde enseñarla todavía; va con su artefacto cuando toque.
 
-## 20. Usuarios nuevos: medir y dar ritmo (pedido 22 dic 2026)
+## 21. Usuarios nuevos: medir y dar ritmo (pedido 22 dic 2026)
 
 Pedido de Braulio: quien no conoce la app «se pierde entre tantos botones y opciones» y falta un
 ritmo que la abra poco a poco. Paso 1 (qué pasa hoy, propuesta y fuentes):
@@ -2383,3 +2383,27 @@ cuando termina su partido, vaya en el paso que vaya o con todo abierto. El 89 qu
 reglas, ingesta, legal y sitio; el recorrido completo en el navegador a 390 y 360 px con respuestas
 simuladas (Premier y NFL), las dos puertas, las dos hojas de avisos e Inicio de quien ya juega con la
 085 apagada y sin aplicar. **Sin probar:** en un teléfono, con una cuenta real y en inglés a la vista.
+
+## 20. Elegir equipo dentro de un grupo de Último en pie (pedido 22 dic 2026, 10:34 CDMX)
+
+- Braulio: «El botón de ahorita o no se entiende o no se ve». Paso 1 · artefacto
+  `87-elegir-uep-grupo.html`, con tres variantes: **A** el hueco (tarjeta bajo la portada y hoja con los
+  partidos, recomendada), **B** la parrilla (todos los equipos dentro del grupo) y **C** la barra al pulgar
+  (barra fija y carrusel). Espera su elección; sin código hasta entonces.
+- Visto a 390 px con respuestas simuladas: (1) «Elegir mi equipo» es claro sobre claro, va después de la
+  portada, el código y las pastillas, y no cambia al haber elegido; (2) al entrar desde el grupo, la cabecera
+  y la situación de `uep/[clave]` son las del país, así que parece que ya elegiste; (3) **error**: si la
+  pantalla de esa liga ya estaba montada, `useState(inicial)` no toma el nuevo `?tablero=` y se queda en
+  «Tu país»: lo que se toque ahí cambia la elección general.
+- **Elegida la B · la parrilla** por Braulio el 22 de diciembre de 2026 (12:37 CDMX).
+- **Cómo quedó hecha** (solo app, viaja por actualización; sin base): `grupos/ParrillaUep.tsx`, bajo la portada
+  y solo en grupos con elección propia. Tocar un equipo lo sube a la cabecera (rival, hora, puesto, racha) y
+  «Voy con…» guarda; después se recoge en un renglón que dice cómo va (verde, ámbar o rojo). «La de mi país»
+  marca, no guarda. Lo tocable lo decide `tocables` (reglas); en Difícil solo se marca el vetado. Si ruedas para
+  llegar a los últimos de la NFL, la pantalla trae de vuelta la cabecera. En esos grupos se van el botón y las
+  pastillas de temporada, «Del grupo» y vidas; «Difícil» queda junto al código. Los generales no cambian.
+- **Error corregido** en `uep/[clave]`: al entrar manda siempre el tablero pedido (`useFocusEffect`). Y con un
+  tablero de grupo activo ya no salen arriba la situación ni las vidas del país.
+- **Probado** a 390, 375 y 360 px con respuestas simuladas: elegir, cambiar, confirmar el mismo (no escribe),
+  error de la base, vetado, usados, 32 equipos de la NFL, en juego (gana, empata, pierde) y fuera. **Sin probar:**
+  escribir contra la base real y el iPhone.

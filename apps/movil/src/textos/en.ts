@@ -241,6 +241,7 @@ export const en: Textos = {
     vidasFijas: "Fixed since the group started", vidasHastaArranque: "Can be changed until the first match.",
     cambioVidas: "changed the lives from", a: "to", errVidas: "Lives go from 1 to 5.", errEmpezado: "The group already started: lives can't change anymore.",
     proximas: "Upcoming",
+    conQuienVas: "Who are you with?", voyCon: "Go with", cambiar: "Change", arrancaEn: "Starts in", sigues: "won: you're still standing",
   },
   vivo: {
     partidos: "Matches", noticias: "News", tu: "You", sinLlenar: "No pick", llenar: "Make my pick",
