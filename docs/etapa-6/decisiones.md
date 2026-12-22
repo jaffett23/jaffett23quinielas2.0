@@ -2362,7 +2362,7 @@ depende de cuándo se juegue su partido. Los pasos quedan en **cuatro** (tus pri
 jornada · tu gente · Último en pie) y ninguno espera al tiempo. El resultado sale aparte, sin número,
 cuando termina su partido, vaya en el paso que vaya o con todo abierto. El 89 quedó al día.
 
-**Construido el 22 dic 2026** (aplicado y encendido el mismo día, 13:20 CDMX; en la app web y en la OTA `preview`, sin publicar en `production`):
+**Construido el 22 dic 2026** (aplicado y encendido el mismo día, 13:20 CDMX; en la app web, en `preview` y en `production` desde las 13:28 CDMX: 2.1.0 `01a29f37`, 2.0.0 `01a29f39`):
 
 - **085** (`085_quien_llega.sql`): interruptor `ritmo` (nació apagado; **encendido el 22 dic 2026**), `ritmo_empezar` (solo cuentas
   de menos de una hora y sin jugar; quien ya juega no ve nada), `mi_ritmo`, `ritmo_partidos`,
