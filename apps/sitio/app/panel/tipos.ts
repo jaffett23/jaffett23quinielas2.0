@@ -115,6 +115,14 @@ export type Tablero = {
   avisos: { personas: number; ios: number; android: number };
 };
 
+// ── Quien llega (085) ───────────────────────────────────────────────────────
+/** Lo que contesta `admin_embudo()`: una fila por semana de llegada, la más nueva primero, y los pasos de 28 días. */
+export type SemanaEmbudo = {
+  semana: string; completa: boolean; nuevas: number; jugaron: number; pronto: number; volvieron: number;
+  juega_y_vuelve: number; segunda: number; gente: number; otro: number;
+};
+export type Embudo = { semanas: SemanaEmbudo[]; pasos: Record<string, number>; pasos_desde: string | null; visitas_desde: string | null };
+
 // ── Seis mejoras del panel (078) ────────────────────────────────────────────
 export type Presupuesto = { gastado: number; tope: number; puede: boolean; pct: number };
 /** Lo que contesta `admin_campana()`: lo más viejo primero, seis de cada cosa como mucho. */

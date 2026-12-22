@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recorrido de quien llega</title>
-<meta name="claude:search" content="Maqueta tocable del primer recorrido en una app de quinielas: doce pantallas de teléfono en orden, desde el aviso al abrir y el primer partido hasta el primer resultado, el grupo y el Inicio completo, con el paso en que va la persona y cuántos le faltan.">
+<meta name="claude:search" content="Maqueta tocable del primer recorrido en una app de quinielas: once pantallas de teléfono en orden, desde el aviso al abrir y el primer partido hasta el primer resultado, el grupo y el Inicio completo, con el paso en que va la persona y cuántos le faltan.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
 <style>
 /* Etapa 6 · 88. Quien llega: el paso 2 del ritmo para usuarios nuevos (Inicio que crece).
@@ -104,7 +104,7 @@ table{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:18px}
 td,th{text-align:left;vertical-align:top;padding:13px 12px 13px 0;border-top:1px solid var(--linea)}th{font-size:14px;color:var(--tinta2)}
 @media(max-width:600px){thead{display:none}tr{display:grid;border-top:1px solid var(--linea);padding:12px 0}td{border:0;padding:2px 0}}
 
-/* Etapa 6 · 89. El recorrido con lo elegido en el 88: C, B, A y C, A con pasos. */
+/* Etapa 6 · 89. El recorrido con lo elegido en el 88: C, B, A y C, A con pasos. El resultado va fuera de los pasos (22 dic, 12:56). */
 .trio{row-gap:60px}
 @media(min-width:1290px){.trio{overflow:visible}}
 @media(max-width:1289px){.trio{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(390px,calc(100vw - 32px));gap:18px}}
@@ -128,12 +128,12 @@ h3{gap:0}article>p{min-height:46px}
 <section><h2>Cómo se avanza</h2>
 <table><thead><tr><th>Paso</th><th>Se cumple cuando</th><th>Si pasa en otro orden</th></tr></thead><tbody>
 <tr><td><b>1 · Tus primeros tres</b></td><td>Guarda tres marcadores</td><td>Con uno o dos guardados, la tarjeta le pide los que faltan.</td></tr>
-<tr><td><b>2 · Completa la jornada</b></td><td>Llena todos los partidos que siguen abiertos</td><td>Si la jornada cierra incompleta, el paso se da por hecho.</td></tr>
-<tr><td><b>3 · Tu primer resultado</b></td><td>Abre su recibo</td><td>Si su partido termina antes, el resultado pasa primero.</td></tr>
-<tr><td><b>4 · Tu gente</b></td><td>Crea un grupo o entra a uno</td><td>Quien llegó por el enlace de un grupo ya lo tiene hecho.</td></tr>
-<tr><td><b>5 · Último en pie</b></td><td>Elige su primer equipo</td><td>Si en su liga entraría como espectador, o es la Champions, se le ofrece otra liga donde compita.</td></tr>
+<tr><td><b>2 · Completa tu jornada</b></td><td>Llena todos los partidos que siguen abiertos</td><td>Si la jornada cierra incompleta, el paso se da por hecho.</td></tr>
+<tr><td><b>3 · Tu gente</b></td><td>Crea un grupo o entra a uno</td><td>«Ahora no» pasa al siguiente. Quien llegó por el enlace de un grupo ya lo tiene hecho.</td></tr>
+<tr><td><b>4 · Último en pie</b></td><td>Elige su primer equipo</td><td>«Ahora no» lo salta. Se ofrece una liga donde entre a competir; si no hay, los pasos son tres.</td></tr>
+<tr><td><b>Tu primer resultado</b>, sin número</td><td>Abre su recibo</td><td>Aparece cuando termina su partido, vaya en el paso que vaya, o con todo abierto.</td></tr>
 </tbody></table>
-<p class="lead" style="margin-top:22px">«Ver todo» abre Inicio completo desde cualquier paso y se queda así. Quien ya juega no ve nada de esto.</p>
+<p class="lead" style="margin-top:22px">«Ver todo» abre Inicio completo desde cualquier paso y se queda así. Quien ya juega no ve nada de esto. Ningún paso depende de que pase el tiempo.</p>
 </section>
 </main>
 <script>
@@ -170,7 +170,8 @@ const bot=(x,a='')=>`<button class="bt ${a}" data-ir>${x}</button>`;
 const quien=()=>`<h4>¿Quién gana?</h4>${Object.entries(LG).map(([c,l])=>{const [h,a,b]=l.p[0];return `<button class="vid pt1 ${c===k?'sel':''}" data-l="${c}" aria-pressed="${c===k}"><span class="f g" style="justify-content:space-between;margin-bottom:5px"><b>${l.n}</b>${h}</span><span class="f" style="gap:8px">${pr(a,28,l)}<span class="n fx">${a[0]}</span><span class="n">${b[0]}</span>${pr(b,28,l)}</span></button>`}).join('')}<div class="dos abajo"><button class="vid" data-otro>${ico.u}Último en pie</button><button class="vid" data-otro>${ico.f}Fantasy</button></div>`;
 const hoja=(t,n,b)=>`<div class="cort"></div><div class="hoja" role="group" aria-label="Avisos"><h4>${t}</h4><p class="g" style="margin:0;font-size:15px">${n}</p>${bot(b)}<button class="lk" data-ir>Ahora no</button></div>`;
 const tres=()=>{const n=m.filter(x=>x[0]!=null&&x[1]!=null).length;return `<div class="f"><h4 class="fx">Tus primeros tres</h4><span class="chip l" style="font-size:15px">${n*3} de 9 pts</span></div><span class="g" style="margin-top:-6px">${L().n}</span>${L().p.map(([h,...e],i)=>`<div class="vid" style="display:grid;gap:8px"><span class="g">${h}</span>${e.map((x,q)=>`<div class="f">${pr(x,28)}<span class="n fx">${x[0]}</span>${L().nf?`<input class="ent a" inputmode="numeric" maxlength="2" aria-label="Puntos de ${x[0]}" data-n="${i},${q}" value="${m[i][q]??''}">`:`<div class="st m ${m[i][q]==null?'v':''}"><button data-s="${i},${q},-1" aria-label="Quitar gol a ${x[0]}">−</button><b>${m[i][q]??'–'}</b><button data-s="${i},${q},1" aria-label="Sumar gol a ${x[0]}">+</button></div>`}</div>`).join('')}</div>`).join('')}<button class="bt abajo" data-ir data-g ${n===3?'':'disabled'}>Guardar</button>`};
-const paso=(n,t,s,b,o={})=>`<div class="gran"><div class="f p"><span>Paso ${n} de 5</span><span>${n===5?'Es el último':`Faltan ${6-n}`}</span></div><div class="pg" role="img" aria-label="${n-1} de 5 pasos hechos">${[1,2,3,4,5].map(i=>`<i class="${i<n?'s':''}"></i>`).join('')}</div><div class="f" style="margin-top:4px">${o.i||''}<div><div class="n">${t}</div>${s?`<div class="g" style="margin-top:5px;font-size:15px">${s}</div>`:''}</div></div>${b?`<button class="bt" data-ir>${b}</button>`:''}${o.b2?`<button data-ir style="text-align:center;font-weight:700;min-height:40px">${o.b2}</button>`:''}</div>`;
+const paso=(n,t,s,b,o={})=>`<div class="gran"><div class="f p"><span>Paso ${n} de 4</span><span>${n===4?'Es el último':`Faltan ${5-n}`}</span></div><div class="pg" role="img" aria-label="${n-1} de 4 pasos hechos">${[1,2,3,4].map(i=>`<i class="${i<n?'s':''}"></i>`).join('')}</div><div class="f" style="margin-top:4px">${o.i||''}<div><div class="n">${t}</div>${s?`<div class="g" style="margin-top:5px;font-size:15px">${s}</div>`:''}</div></div>${b?`<button class="bt" data-ir>${b}</button>`:''}${o.b2?`<div class="f" style="justify-content:space-around">${o.b2.map(x=>`<button data-ir style="text-align:center;font-weight:700;min-height:40px">${x}</button>`).join('')}</div>`:''}</div>`;
+const suelta=(t,b)=>`<div class="vid" style="padding:16px;display:grid;gap:12px"><div class="n" style="font-size:20px">${t}</div><button class="bt" data-ir>${b}</button></div>`;
 const liga=(a,s,p,c)=>fila(L().n,s?`${s} en México`:L().o,aro(a,L().t),p,c);
 const due=d=>`<div class="vid f">${robot(44)}<div class="fx"><div class="n">Tú contra Pronos</div><span class="g">${L().n}</span></div><span class="n">${d}</span></div>`;
 const cir=(b,x)=>`<span class="aro" style="background:${b};color:#fff;font-size:15px">${x}</span>`;
@@ -182,19 +183,19 @@ const rec=()=>{const [,a,b]=L().p[0],f=fin(),t=tu();return `<span class="g cen">
 const TA=[[12,"ChuyGoles",4,1],[13,"LaTigresa",3,2],[14,"Marcela23",2,0],[15,"Diego10",2,3],[16,"Beto_Rayo",1,4]];
 const lug=()=>`<div class="f" style="gap:16px"><span style="font:800 78px/1 var(--t);letter-spacing:-.05em;color:var(--magenta-t)">14.º</span><div><div class="n" style="font-size:22px">en México</div><span class="g">${L().n}</span></div></div><div class="vid tab" style="padding:8px">${TA.map(([n,a,p,b])=>`<div class="${b===0?'yo':''}"><span style="width:24px">${n}</span>${blob(b,40)}${a}<b>${p}</b></div>`).join('')}</div>${due('2–1')}${bot('Listo','abajo')}`;
 const todo=()=>`${liga(4,'8.º',31,'1 d')}<div class="rot">Tu gente</div>${gru}${due('31–33')}<div class="rot">Tus otros juegos</div>${fila("Último en pie","Liga MX · 5 vidas",`<span class="aro" style="background:#FDECEC">${ico.u}</span>`,null)}${fila("Fantasy","Arma tu once",`<span class="aro" style="background:#E6F6EC">${ico.f}</span>`,null)}<div class="f" style="align-items:stretch;gap:8px">${[["Simulador","¿Quién gana la Champions?"],["Tienda","Viste a tu Blobatar"]].map(([a,b])=>`<div class="vid fx"><div class="n">${a}</div><span class="g">${b}</span></div>`).join('')}</div>`;
+const G=()=>paso(3,'¿Quién más le entra?','','Crear grupo',{b2:['Tengo un código','Ahora no']});
 const S=[
  ["Al abrir la app","La primera vez en cada teléfono, como hoy.",()=>quien(),0,()=>hoja('¿Te avisamos?','Antes de cada cierre y al terminar tu jornada. Máximo 3 al día.','Activar avisos')],
  ["¿Quién gana?","El próximo partido de cada liga. El que toca decide su liga.",()=>quien()],
  ["Tus primeros tres","El que tocó y los dos que siguen. En la NFL se escribe el marcador.",()=>tres()],
- ["Otra vez los avisos","Solo si dijo que no. Si los negó en el sistema, el botón abre los ajustes.",()=>tres(),0,()=>hoja('¿Te aviso cómo te fue?',`${L().p[0][1][0]} contra ${L().p[0][2][0]} es tu primer partido.`,'Activar avisos')],
  ["Paso 2","Inicio por primera vez, con una sola cosa que hacer.",()=>paso(2,'Completa tu jornada',`${L().t-3} partidos`,'Llenar')+liga(3)+vt,1],
- ["Mientras espera","Ya llenó todo y su partido no ha empezado.",()=>paso(3,'Tu primer resultado',`${L().p[0][1][0]} contra ${L().p[0][2][0]}, ${L().c}`,'')+liga(L().t)+vt,1],
- ["Paso 3","Terminó su primer partido. Lo abre cuando quiere, sin que le tape la app.",()=>paso(3,`${L().p[0][1][0]} ${fin().join('–')} ${L().p[0][2][0]}`,'','¿Cuánto sumé?')+liga(L().t,'',null)+vt,1],
+ ["Otra vez los avisos","Al llenar todo, solo si dijo que no. Si los negó en el sistema, el botón abre los ajustes.",()=>G()+liga(L().t)+vt,1,()=>hoja('¿Te aviso cómo te fue?',`${L().p[0][1][0]} contra ${L().p[0][2][0]} es tu primer partido.`,'Activar avisos')],
+ ["Paso 3","En cuanto llena su jornada, sin esperar a que se juegue.",()=>G()+liga(L().t)+vt,1],
+ ["Paso 4","Después del grupo, o de «Ahora no».",()=>paso(4,'Último en pie','Un equipo por jornada. Cinco vidas.','Elegir equipo',{i:`<span class="aro" style="background:#fff;width:56px;height:56px">${ico.u}</span>`,b2:['Ahora no']})+liga(L().t)+gru+vt,1],
+ ["Cuando termine su partido","Aparece arriba, en el paso que sea. Aquí va en el 3.",()=>suelta(`${L().p[0][1][0]} ${fin().join('–')} ${L().p[0][2][0]}`,'¿Cuánto sumé?')+G()+liga(L().t)+vt,1],
  ["Cómo se califica","De dónde salió cada punto, con su propio partido.",()=>rec()],
  ["Dónde se compara","Su lugar en el país y el duelo con Pronos.",()=>lug()],
- ["Paso 4","Al cerrar su primera jornada.",()=>paso(4,'¿Quién más le entra?','','Crear grupo',{b2:'Tengo un código'})+liga(L().t,'9.º',11)+due('11–9')+vt,1],
- ["Paso 5","En su segunda jornada.",()=>paso(5,'Último en pie','Un equipo por jornada. Cinco vidas.','Elegir equipo',{i:`<span class="aro" style="background:#fff;width:56px;height:56px">${ico.u}</span>`})+liga(L().t,'8.º',23)+due('23–20')+gru+vt,1],
- ["Todo abierto","La tarjeta se va y Fantasy, los simuladores y la tienda se quedan.",()=>todo(),1]];
+ ["Todo abierto","Al terminar los pasos, la tarjeta se va y Fantasy, los simuladores y la tienda se quedan.",()=>todo(),1]];
 $('#r').innerHTML=S.map(([t,d],i)=>`<article id="p${i}"><h3>${t}</h3><p>${d}</p><div class="tel ${S[i][4]?'ab':''}"></div></article>`).join('');
 const ir=i=>$('#p'+Math.min(i,S.length-1)).scrollIntoView({block:'start',inline:'center'});
 function pinta(i){const [,,f,bar,hj]=S[i],t=$(`#p${i} .tel`);t.innerHTML=`<div class="pant ${bar?'':'sin'}" ${hj?'inert':''}>${f()}</div>${bar?barra:''}${hj?hj():''}`;
@@ -202,8 +203,8 @@ function pinta(i){const [,,f,bar,hj]=S[i],t=$(`#p${i} .tel`);t.innerHTML=`<div c
  $$('[data-todo]',t).forEach(b=>b.onclick=()=>ir(S.length-1));
  $$('[data-otro]',t).forEach(b=>b.onclick=()=>ir(S.length-1));
  $$('[data-l]',t).forEach(b=>b.onclick=()=>{k=b.dataset.l;lim();S.forEach((_,q)=>pinta(q));ir(2)});
- $$('[data-s]',t).forEach(b=>b.onclick=()=>{const [a,q,d]=b.dataset.s.split(',').map(Number),v=m[a][q];m[a][q]=v==null?(d>0?1:0):Math.max(0,Math.min(20,v+d));pinta(2);pinta(3);$(`#p2 [data-s="${b.dataset.s}"]`).focus({preventScroll:true})});
- $$('[data-n]',t).forEach(e=>e.oninput=()=>{const [a,q]=e.dataset.n.split(',');e.value=e.value.replace(/\D/g,'');m[a][q]=e.value===''?null:+e.value;const n=m.filter(x=>x[0]!=null&&x[1]!=null).length;$('.chip.l',t).textContent=n*3+' de 9 pts';$('[data-g]',t).disabled=n<3;pinta(3)});}
+ $$('[data-s]',t).forEach(b=>b.onclick=()=>{const [a,q,d]=b.dataset.s.split(',').map(Number),v=m[a][q];m[a][q]=v==null?(d>0?1:0):Math.max(0,Math.min(20,v+d));pinta(2);$(`#p2 [data-s="${b.dataset.s}"]`).focus({preventScroll:true})});
+ $$('[data-n]',t).forEach(e=>e.oninput=()=>{const [a,q]=e.dataset.n.split(',');e.value=e.value.replace(/\D/g,'');m[a][q]=e.value===''?null:+e.value;const n=m.filter(x=>x[0]!=null&&x[1]!=null).length;$('.chip.l',t).textContent=n*3+' de 9 pts';$('[data-g]',t).disabled=n<3});}
 S.forEach((_,i)=>pinta(i));
 }
 </script>

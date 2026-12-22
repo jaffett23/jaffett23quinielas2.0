@@ -249,3 +249,18 @@ table.lista { width: 100%; border-collapse: collapse; }
 .ultimas > summary { cursor: pointer; font-weight: 700; font-size: 13px; min-height: 32px; display: flex; align-items: center; }
 .ultimas .lista-simple { margin-top: 6px; }
 @media (max-width: 900px) { .tarjeta.consumo { grid-column: auto; } }
+/* Quien llega (085): la cifra, las semanas y los pasos */
+.embudo { display: grid; gap: 12px; margin-top: 26px; }
+.embudo > h2 { margin: 0; }
+.embudo .caja > p.tenue { margin: 0; padding: 12px 14px; }
+.embudo h3 { margin: 0; padding: 14px 14px 0; font: 700 14px/1.2 "Bricolage Grotesque", system-ui, sans-serif; }
+.embudo-lema { display: flex; align-items: center; gap: 16px; padding: 16px; }
+.embudo-lema .cifra { font: 800 44px/1 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -0.03em; color: var(--magenta-tinta); }
+.embudo-lema .cifra small { font-size: 20px; color: var(--tinta-2); }
+.embudo-lema p { margin: 0; display: grid; gap: 3px; }
+.embudo-tabla td, .embudo-tabla tbody th { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.embudo-tabla tbody th { font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--tinta); }
+.embudo-tabla tbody tr:last-child th { border-bottom: 0; }
+.embudo-pasos { list-style: none; margin: 0; padding: 12px 14px 0; display: grid; gap: 8px; }
+.embudo-pasos li { display: grid; grid-template-columns: minmax(0, 230px) minmax(56px, 1fr) 40px; gap: 12px; align-items: center; font-size: 14px; }
+.embudo-pasos b { text-align: right; font-variant-numeric: tabular-nums; }

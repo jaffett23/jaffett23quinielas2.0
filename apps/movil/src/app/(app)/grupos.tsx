@@ -26,13 +26,19 @@ export default function Grupos() {
   const favorito = useFavorito();
   const [hoja, setHoja] = useState<"crear" | "codigo" | "explorar" | null>(null);
   // El enlace de un grupo (app/g/[codigo].tsx) llega aquí con su código: la hoja sale ya llena.
-  const { codigo: delEnlace } = useLocalSearchParams<{ codigo?: string }>();
+  const { codigo: delEnlace, hoja: pedida } = useLocalSearchParams<{ codigo?: string; hoja?: string }>();
   const [codigoInicial, setCodigoInicial] = useState<string | null>(null);
   useEffect(() => {
     if (!delEnlace) return;
     setCodigoInicial(delEnlace); setHoja("codigo");
     router.setParams({ codigo: undefined });
   }, [delEnlace, router]);
+  // El paso «¿Quién más le entra?» de quien llega (ritmo/Pasos.tsx) abre una de las dos puertas.
+  useEffect(() => {
+    if (pedida !== "crear" && pedida !== "codigo") return;
+    setHoja(pedida);
+    router.setParams({ hoja: undefined });
+  }, [pedida, router]);
   const lista = grupos.data ?? [];
   const vacio = !grupos.isPending && lista.length === 0;
   const abrir = (id: string) => router.navigate(`/grupo/${id}`);

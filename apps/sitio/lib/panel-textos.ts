@@ -143,6 +143,28 @@ export const TABLERO = {
   visitas: (desde: string | null) => (desde ? `Las aperturas de la app se cuentan desde el ${enDia(desde)}; antes, solo quien jugó o abrió con avisos.` : "Las aperturas de la app empiezan a contarse con la próxima actualización; hasta entonces, solo quien jugó o abrió con avisos."),
 };
 
+// ── Quien llega (085, docs/etapa-6/decisiones.md §20) ───────────────────────
+export const EMBUDO = {
+  titulo: "Quien llega",
+  lema: (n: number) => (n === 1 ? "1 de cada 10 cuentas nuevas juega el primer día y regresa esa semana" : `${n} de cada 10 cuentas nuevas juegan el primer día y regresan esa semana`),
+  sinLema: "Aún no hay una semana completa para saber cuántas juegan y regresan",
+  base: (n: number) => `Con ${cifra.format(n)} ${n === 1 ? "cuenta" : "cuentas"} de semanas completas`,
+  columnas: ["Llegaron", "Nuevas", "Jugaron", "El primer día", "Volvieron", "Juega y vuelve", "Otra jornada", "Con gente", "Otro juego"],
+  semana: (d: string) => `Semana del ${enDia(d)}`,
+  enCurso: "en curso",
+  nadie: "Sin cuentas nuevas en ocho semanas.",
+  pie: "El primer día: tres marcadores, una elección o una plantilla en sus primeras 24 horas. Volvieron: abrieron la app en los 7 días siguientes. Sin quien viene de la v1.",
+  sinVisitas: (d: string) => `De quien llegó antes de la semana del ${enDia(d)} no se sabe si volvió.`,
+  pasos: "Paso a paso · 28 días",
+  piePasos: (d: string | null) => (d ? `Teléfonos, no cuentas: cada uno suma una vez por paso. Desde el ${enDia(d)}. Con Google o Apple no hay correo ni código.` : "Empieza a contarse con la próxima actualización de la app."),
+  paso: {
+    registro_abierto: "Abrió el registro", correo_enviado: "Puso su correo", codigo_confirmado: "Confirmó el código", perfil_creado: "Creó su cuenta",
+    puerta_quiniela: "Tocó un partido", primeros_tres: "Guardó los primeros", puerta_uep: "Eligió Último en pie", puerta_fantasy: "Eligió Fantasy",
+    avisos_abrir_si: "Avisos al abrir: sí", avisos_abrir_no: "Avisos al abrir: no", avisos_jornada_si: "Avisos con la jornada llena: sí", avisos_jornada_no: "Avisos con la jornada llena: no",
+    recibo: "Vio su primer resultado", ver_todo: "Tocó «Ver todo»",
+  } as Record<string, string>,
+};
+
 // ── Seis mejoras del panel (078, artefacto 69, elegido el 18 dic 2026) ──────
 const plural = (n: number, uno: string, varios: string) => `${cifra.format(n)} ${n === 1 ? uno : varios}`;
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });

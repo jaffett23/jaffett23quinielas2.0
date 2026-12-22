@@ -510,6 +510,14 @@ export const en: Textos = {
   },
   nav: { vivo: "Live", grupos: "Groups", home: "Home", pronos: "Pronos", yo: "Me" },
   web: { llevala: "Take it with you", llevalaNota: "Alerts before the deadline, only in the app.", appStore: "App Store", googlePlay: "Google Play" },
+  ritmo: {
+    quienGana: "Who wins?", primero: "Your first match", primerosDos: "Your first two", primerosTres: "Your first three", de: "of",
+    guardar: "Save", volver: "Back", menos: "Less", mas: "More",
+    paso: "Step", faltan: "To go:", ultimo: "Last one", completa: "Finish your matchday", llenar: "Fill in", partido: "match", partidos: "matches",
+    quienMas: "Who else is in?", tengoCodigo: "I have a code", uepNota: "One team per matchday. Five lives.", elegirEquipo: "Pick a team", verTodo: "See everything",
+    cuantoSume: "How many points?", dijiste: "You said", fueron: "it was", gano: "Won:", enPenales: "On penalties,", deTres: "of 3 points", verLugar: "See your place",
+    en: "in", contraPronos: "You vs Pronos", abrirAjustes: "Open settings", avisoTitulo: "Want to know how you did?", avisoNota: "{local} vs {visitante} is your first match.",
+  },
   aviso: {
     correoInvalido: "Enter a valid email.",
     contrasenaCorta: "The password needs at least 8 characters.",

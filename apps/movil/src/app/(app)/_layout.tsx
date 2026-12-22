@@ -8,6 +8,7 @@ import { Fuera } from "@/fuera/Fuera";
 import { Ceremonia } from "@/campeones/Ceremonia";
 import { tomarPendiente } from "@/grupos/enlace";
 import { PersonaProvider } from "@/persona/Persona";
+import { Entrada } from "@/ritmo/Entrada";
 import { useSesion } from "@/sesion/Sesion";
 import { TerminosNuevos } from "@/sesion/TerminosNuevos";
 import { useVisita } from "@/sesion/visita";
@@ -46,6 +47,7 @@ export default function Pestanas() {
       <Tabs.Screen name="simulador/liga-mx" />
       <Tabs.Screen name="grupo/[id]" />
     </Tabs>
+    <Entrada />
     <Ceremonia />
     <TerminosNuevos />
     <GrupoPendiente />

@@ -511,6 +511,14 @@ export const es = {
   },
   nav: { vivo: "En vivo", grupos: "Grupos", home: "Inicio", pronos: "Pronos", yo: "Yo" },
   web: { llevala: "Llévala contigo", llevalaNota: "Avisos antes del cierre, solo en la app.", appStore: "App Store", googlePlay: "Google Play" },
+  ritmo: {
+    quienGana: "¿Quién gana?", primero: "Tu primer partido", primerosDos: "Tus primeros dos", primerosTres: "Tus primeros tres", de: "de",
+    guardar: "Guardar", volver: "Volver", menos: "Menos", mas: "Más",
+    paso: "Paso", faltan: "Faltan", ultimo: "Es el último", completa: "Completa tu jornada", llenar: "Llenar", partido: "partido", partidos: "partidos",
+    quienMas: "¿Quién más le entra?", tengoCodigo: "Tengo un código", uepNota: "Un equipo por jornada. Cinco vidas.", elegirEquipo: "Elegir equipo", verTodo: "Ver todo",
+    cuantoSume: "¿Cuánto sumé?", dijiste: "Dijiste", fueron: "fueron", gano: "Ganó", enPenales: "En penales,", deTres: "de 3 puntos", verLugar: "Ver tu lugar",
+    en: "en", contraPronos: "Tú contra Pronos", abrirAjustes: "Abrir ajustes", avisoTitulo: "¿Te aviso cómo te fue?", avisoNota: "{local} contra {visitante} es tu primer partido.",
+  },
   aviso: {
     correoInvalido: "Escribe un correo válido.",
     contrasenaCorta: "La contraseña necesita al menos 8 caracteres.",

@@ -4,6 +4,7 @@ import * as WebBrowser from "expo-web-browser";
 import { Platform } from "react-native";
 import { COOKIE_ORIGEN, leerCookieOrigen, ORIGEN_DIRECTO, viaDeAlta } from "@jaffett23/reglas";
 import { supabase } from "@/datos";
+import { contarPaso } from "@/ritmo/contar";
 import { idioma, type ClaveAviso } from "@/textos";
 import { avisoDeAuth, avisoDePerfil } from "./errores";
 
@@ -20,11 +21,13 @@ export async function registrar(correo: string, contrasena: string): Promise<{ a
   if (error) return { aviso: avisoDeAuth(error) };
   // Con la confirmación de correo encendida, un correo ya registrado contesta sin error y sin identidades.
   if (data.user && data.user.identities?.length === 0) return { aviso: "yaRegistrado" };
+  contarPaso("correo_enviado");
   return { faltaCodigo: !data.session };
 }
 
 export async function confirmarCodigo(correo: string, codigo: string): Promise<ClaveAviso | null> {
   const { error } = await supabase.auth.verifyOtp({ email: correo.trim(), token: codigo.trim(), type: "signup" });
+  if (!error) contarPaso("codigo_confirmado");
   return error ? avisoDeAuth(error) : null;
 }
 
@@ -44,7 +47,10 @@ export async function crearPerfil(d: DatosPerfil): Promise<ClaveAviso | null> {
     p_acepta_push: d.aceptaAvisos,
   });
   if (error) return avisoDePerfil(error);
+  contarPaso("perfil_creado");
   void contarAlta();
+  // Los pasos de quien llega (085). Se espera la respuesta para que Inicio salga ya con ellos; si falla o están apagados, sale completo.
+  try { await supabase.rpc("ritmo_empezar"); } catch { /* sin pasos, la app de siempre */ }
   return null;
 }
 

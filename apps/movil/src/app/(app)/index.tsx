@@ -5,8 +5,8 @@
  * Quinielas, la tira de partidos que cierran en menos de 30 minutos y las ligas
  * en filas compactas; en Último en pie, tus vidas y tu elección por liga.
  */
-import { useRouter } from "expo-router";
-import { useMemo, useState } from "react";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useEffect, useMemo, useState } from "react";
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import Animated, { FadeIn, useReducedMotion } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -22,6 +22,8 @@ import { ordenarFantasy, ordenarPorCierre } from "@jaffett23/reglas";
 import { type Juego, SelectorJuego } from "@/home/SelectorJuego";
 import { TiraUrgente } from "@/home/TiraUrgente";
 import { TarjetaRaya } from "@/simulador/Entradas";
+import { useMiRitmo } from "@/ritmo/datos";
+import { InicioPasos, PrimerResultado } from "@/ritmo/Pasos";
 import { useSesion } from "@/sesion/Sesion";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
@@ -46,6 +48,18 @@ export default function Home() {
   const escritorio = useEscritorio();
   const ahora = useAhora();
   const [juego, setJuego] = useState<Juego>("quiniela");
+  // Quien llega ve una cosa a la vez (ritmo/Pasos.tsx, 085); quien ya juega, Inicio de siempre.
+  const ritmo = useMiRitmo();
+  const pasos = ritmo.data?.activo && ritmo.data.marcadores > 0 ? ritmo.data : null;
+  // Mientras llega esa respuesta por primera vez no se enseña nada, para no poner todo y quitarlo. Con un fallo o sin red, sale todo.
+  const esperando = ritmo.isPending && ritmo.fetchStatus === "fetching" && ritmo.failureCount === 0;
+  // Quien entró por Último en pie o Fantasy cae en ese juego.
+  const { juego: pedido } = useLocalSearchParams<{ juego?: string }>();
+  useEffect(() => {
+    if (pedido !== "uep" && pedido !== "fantasy") return;
+    setJuego(pedido);
+    router.setParams({ juego: undefined });
+  }, [pedido, router]);
   const uepAbierto = useFuncion("ultimo_en_pie").activa;
   // Fantasy (055): las ligas con precios en su temporada vigente, con el interruptor encendido.
   const fantasyAbierto = useFuncion("fantasy").activa;
@@ -66,7 +80,7 @@ export default function Home() {
   const urgentes = (pronto.data ?? []).filter((p) => new Date(p.inicia_en).getTime() > ahora);
   const uepUrgentes = conUep.filter((l) => !l.uep_equipo && (l.uep_vidas ?? 5) > 0 && l.uep_cierra_en && new Date(l.uep_cierra_en).getTime() - ahora < MEDIA_HORA).length;
 
-  const recargar = () => Promise.all([resumen.refetch(), pronto.refetch()]);
+  const recargar = () => Promise.all([resumen.refetch(), pronto.refetch(), ritmo.refetch()]);
 
   const jalar = useJalar(() => recargar());
   return (
@@ -80,7 +94,10 @@ export default function Home() {
         <View style={e.columna}>
           {escritorio ? null : <View style={e.arriba}><Campana /></View>}
           <AvisoSuspension y={yo.data} />
+          <PrimerResultado resultado={ritmo.data?.resultado} />
+          {pasos ? <InicioPasos mio={pasos} /> : null}
           <AvisoAndroid />
+          {pasos || esperando ? null : <>
           <SelectorJuego
             valor={juego}
             alCambiar={setJuego}
@@ -118,6 +135,7 @@ export default function Home() {
             )}
             {juego !== "fantasy" && (juego !== "uep" || uepAbierto) && !resumen.isPending && <AgregarLiga usuarioId={sesion?.user.id} juego={ligas.map((l) => l.liga_id)} />}
           </Animated.View>
+          </>}
         </View>
       </ScrollView>
     </View>

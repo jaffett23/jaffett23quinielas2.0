@@ -7,16 +7,19 @@
  *   Al abrir       → la primera vez que se entra en ESTE teléfono (decidido por Braulio el
  *                    18 de diciembre de 2026, docs/etapa-6/77), la misma hoja sale sola en Inicio.
  *                    Una vez por teléfono; con «Ahora no» todo sigue como antes.
+ *   useInsistirAvisos → quien llega y dijo que no: una vez más, al llenar su primera jornada y
+ *                    mientras espera su partido (22 dic 2026). Si lo negó en el sistema, a ajustes.
  *   Campana        → el número de avisos sin leer y la bandeja de 30 días.
  */
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Notifications from "expo-notifications";
 import { usePathname, useRouter } from "expo-router";
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useState } from "react";
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { usePendientesSociales } from "@/amigos/datos";
 import { Hoja } from "@/grupos/Piezas";
+import { contarPaso } from "@/ritmo/contar";
 import { color, fuente, radio } from "@/tema";
 import { localeApp, t } from "@/textos";
 import { Boton } from "@/ui/Boton";
@@ -25,6 +28,10 @@ import { type Aviso, pushOfrecer, pushPosponer, useLeerAvisos, useMisAvisos } fr
 import { engancharSiHayPermiso, errorDeAlta, pedirPermiso, permiso } from "./push";
 
 const LLAVE_AL_ABRIR = "avisos-ofrecidos-al-abrir";
+const LLAVE_JORNADA = "avisos-ofrecidos-jornada";
+type PrimerPartido = { local: string; visitante: string };
+const InsistirCtx = createContext<(p: PrimerPartido) => void>(() => {});
+export const useInsistirAvisos = () => useContext(InsistirCtx);
 const OfrecerCtx = createContext<() => void>(() => {});
 export const useOfrecerPush = () => useContext(OfrecerCtx);
 
@@ -35,6 +42,9 @@ function irA(router: ReturnType<typeof useRouter>, destino: string | null | unde
 export function AvisosProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [hoja, setHoja] = useState(false);
+  // La hoja sale al abrir, tras guardar un marcador o con la jornada llena (`primero`).
+  const [alAbrir, setAlAbrir] = useState(false);
+  const [primero, setPrimero] = useState<(PrimerPartido & { negado: boolean }) | null>(null);
   const [ocupado, setOcupado] = useState(false);
   const ultima = Platform.OS === "web" ? null : Notifications.useLastNotificationResponse();
 
@@ -52,7 +62,7 @@ export function AvisosProvider({ children }: { children: ReactNode }) {
         if ((await permiso()) !== "sin_preguntar") { await AsyncStorage.setItem(LLAVE_AL_ABRIR, "1").catch(() => {}); return; }
         if (!vivo) return;
         await AsyncStorage.setItem(LLAVE_AL_ABRIR, "1").catch(() => {});
-        setHoja(true);
+        setAlAbrir(true); setHoja(true);
       })();
     }, 1600);
     return () => { vivo = false; clearTimeout(reloj); };
@@ -70,29 +80,55 @@ export function AvisosProvider({ children }: { children: ReactNode }) {
     })();
   }, []);
 
+  const insistir = useCallback((p: PrimerPartido) => {
+    void (async () => {
+      // Primero la de al abrir: en el mismo rato no salen las dos.
+      if (!(await AsyncStorage.getItem(LLAVE_AL_ABRIR)) || (await AsyncStorage.getItem(LLAVE_JORNADA))) return;
+      const x = await permiso();
+      if (x !== "sin_preguntar" && x !== "negado") return;
+      await AsyncStorage.setItem(LLAVE_JORNADA, "1");
+      setPrimero({ ...p, negado: x === "negado" }); setHoja(true);
+    })().catch(() => {});
+  }, []);
+  const contar = (si: boolean) => { if (primero) contarPaso(si ? "avisos_jornada_si" : "avisos_jornada_no"); else if (alAbrir) contarPaso(si ? "avisos_abrir_si" : "avisos_abrir_no"); };
+
   const activar = async () => {
+    if (primero?.negado) { contar(true); setHoja(false); void Linking.openSettings(); return; }
     setOcupado(true);
     // Si falla el alta, el motivo queda en Yo › Ajustes (errorDeAlta); la bandeja sigue sirviendo.
-    try { await pedirPermiso(); } catch { /* anotado en push.ts */ }
+    let dado = false;
+    try { dado = (await pedirPermiso()) === "concedido"; } catch { dado = true; /* dio permiso y falló el alta: anotado en push.ts */ }
+    contar(dado);
     setOcupado(false); setHoja(false);
   };
-  const ahoraNo = () => { setHoja(false); void pushPosponer().catch(() => {}); };
+  const ahoraNo = () => { contar(false); setHoja(false); void pushPosponer().catch(() => {}); };
 
   return (
     <OfrecerCtx.Provider value={ofrecer}>
+    <InsistirCtx.Provider value={insistir}>
       {children}
       <Hoja visible={hoja} alCerrar={ahoraNo} testID="hoja-permiso">
-        <Text style={e.titulo}>{t.avisos.permisoTitulo}</Text>
-        <Text style={e.nota}>{t.avisos.permisoNota}</Text>
-        <View style={e.lista}>
-          {t.avisos.permisoLista.map((x) => <View key={x} style={e.punto}><View style={e.bala} /><Text style={e.puntoTexto}>{x}</Text></View>)}
-        </View>
+        {primero ? (
+          <>
+            <Text style={e.titulo}>{t.ritmo.avisoTitulo}</Text>
+            <Text style={e.nota}>{t.ritmo.avisoNota.replace("{local}", primero.local).replace("{visitante}", primero.visitante)}</Text>
+          </>
+        ) : (
+          <>
+            <Text style={e.titulo}>{t.avisos.permisoTitulo}</Text>
+            <Text style={e.nota}>{t.avisos.permisoNota}</Text>
+            <View style={e.lista}>
+              {t.avisos.permisoLista.map((x) => <View key={x} style={e.punto}><View style={e.bala} /><Text style={e.puntoTexto}>{x}</Text></View>)}
+            </View>
+          </>
+        )}
         <Text style={e.tenue}>{t.avisos.permisoTope}</Text>
         <View style={e.renglon}>
           <View style={e.mitad}><Boton papel="claro" texto={t.avisos.ahoraNo} alPulsar={ahoraNo} testID="permiso-ahora-no" /></View>
-          <View style={e.mitad}><Boton texto={t.avisos.activar} ocupado={ocupado} alPulsar={() => void activar()} testID="permiso-activar" /></View>
+          <View style={e.mitad}><Boton texto={primero?.negado ? t.ritmo.abrirAjustes : t.avisos.activar} ocupado={ocupado} alPulsar={() => void activar()} testID="permiso-activar" /></View>
         </View>
       </Hoja>
+    </InsistirCtx.Provider>
     </OfrecerCtx.Provider>
   );
 }

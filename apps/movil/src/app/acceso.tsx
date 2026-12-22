@@ -15,6 +15,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
 import { Logo23, TIEMPOS_LOGO } from "@/marca/Logo23";
 import { useArranqueTerminado } from "@/marca/senalArranque";
+import { contarPaso } from "@/ritmo/contar";
 import { cambiarContrasena, confirmarCodigo, crearPerfil, entrar, entrarCon, hoyLocal, recuperar, reenviarCodigo, registrar } from "@/sesion/acciones";
 import { useSesion } from "@/sesion/Sesion";
 import { asentar, color, fuente, radio } from "@/tema";
@@ -72,7 +73,7 @@ export default function Acceso() {
 
   const falla = (clave: ClaveAviso, campos: string[] = []) => { setAviso({ clave, tono: "error" }); setMalos(campos); return false; };
   const limpia = () => { setAviso(null); setMalos([]); };
-  const cambiarModo = (m: Modo) => { setModo(m); setPaso(1); setRecuperando(false); setCodigo(""); limpia(); };
+  const cambiarModo = (m: Modo) => { if (m === "registro") contarPaso("registro_abierto"); setModo(m); setPaso(1); setRecuperando(false); setCodigo(""); limpia(); };
 
   const cuentaValida = () => {
     if (!correoValido(correo)) return falla("correoInvalido", ["correo"]);
