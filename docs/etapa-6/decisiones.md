@@ -2416,4 +2416,4 @@ simuladas (Premier y NFL), las dos puertas, las dos hojas de avisos e Inicio de 
   chips de jornada sobre la cancha de Plantilla), **B · Pestaña Jornadas** (tarjetas con recibo por
   línea) y **C · Tus jugadores, jornada por jornada** (tabla jugador × jornada). D1–D9 en el artefacto;
   D7 = qué enseñar en una jornada ajustada (la J16 de Braulio vale 0 y sus jugadores sumaron 32).
-  Necesita `fantasy_mis_jornadas(temporada)` en la siguiente migración libre (085). Espera elección.
+  Necesita `fantasy_mis_jornadas(temporada)` en la siguiente migración libre (086; la 085 es del hilo de usuarios nuevos). Espera elección.
