@@ -2464,4 +2464,21 @@ simuladas (Premier y NFL), las dos puertas, las dos hojas de avisos e Inicio de 
   7.º–14.º, rojo 1.º–6.º), el dato del rival según la posición (goles que mete para POR/DEF, que recibe para
   MED/DEL), forma de 5 jornadas por fecha jugada, 4 cifras de temporada, probabilidad del proveedor cuando
   llegue (hoy la J18 no la trae), baja más adelante (hoy casan por nombre 33 de 1,027). D1–D9.
-- No hace falta migración: todo se lee desde la app. Espera elección.
+- No hace falta migración: todo se lee desde la app.
+- **Elegida la A · El panel crece** por Braulio el 22 de diciembre de 2026 (13:54 CDMX): D2, D4, D5, D7, D8
+  y D9 como se propusieron; **D6 no** (sin probabilidad del proveedor); **D3 sí, comparando**: «que haga la
+  comparación; si no, tendré que buscar en qué lugar va el equipo del jugador que elegí. No es igual de fácil
+  si se enfrenta el 18 vs el 19 que el 1 vs el 19».
+- **Cómo quedó hecha** (solo app, por OTA; sin base):
+  - `packages/reglas/src/rival-fantasy.ts` + 9 pruebas: `dificultadRival(propio, rival, equipos)` compara los
+    dos lugares; el umbral es un cuarto de la liga (5 en 20, 9 en 36, nunca menos de 3): rival 5 o más
+    lugares arriba, difícil; 5 o más abajo, fácil; en medio, parejo (18.º vs 19.º parejo, 1.º vs 19.º fácil).
+    `formaReciente` (5 jornadas por fecha jugada; ida y vuelta suman) y `temporadaJugador` (pts por partido,
+    titular, goles y asistencias; al portero, en cero y atajadas).
+  - `fantasy/AntesDelPartido.tsx` dentro del panel de abajo, solo para quien aún no juega (ni Fuera ni
+    Descansa): «en Rayo · visita», «J18 · sáb 2 · 07:00» y la píldora «3.º vs 11.º» en lima, ámbar o rojo;
+    debajo, las cuatro cifras y las 5 barras. La tabla sale de `liga_equipos` (se cruza por abreviatura) y
+    las cifras de `fantasy_cifras` con sus partidos.
+  - **Probado** a 390 px con datos reales de producción (Hancko 3.º vs 11.º, Soler 8.º vs 14.º, García
+    1.º vs 10.º, Iglesias 5.º vs 7.º parejo; la J23 adelantada entre la J14 y la J15). **Sin probar:** en el
+    iPhone. D8 (lo mismo en el mercado) queda como siguiente paso.

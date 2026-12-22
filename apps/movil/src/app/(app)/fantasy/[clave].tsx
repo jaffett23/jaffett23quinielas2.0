@@ -15,6 +15,8 @@
  * la cancha; al elegir una cerrada, la cancha enseña el once que contó con los puntos de cada uno (la C en quien dobló,
  * apagada si nadie dobló; la banca apagada; la flecha en quien entró), sus retos y lo que subió el presupuesto.
  * Tocar a un jugador abre su recibo de esa jornada. Solo lo tuyo y sin las jornadas ajustadas (086).
+ * Antes de su partido (artefacto 90 · A «El panel crece», elegido el 22 dic 2026): al tocar a un jugador que aún no
+ * juega, el panel de abajo suma su próximo partido (con los dos lugares en la tabla y qué tan difícil es) y cómo viene.
  * Tabla: tu lugar con los tres primeros (Tabla C), de la edición o de la jornada.
  * Todo lo valida Postgres (fantasy_guardar); aquí solo se adelanta para no hacer esperar.
  */
@@ -28,8 +30,10 @@ import { FANTASY, avanceRetos, porteriaEnLaRonda, reciboJugador, validarPlantill
 import { aPlantilla, costo, desdeGuardada, gafetesPorOmision, ids, intercambiar, mismo, poner, porEquipo, vacio, type Borrador, type Lugar } from "@/fantasy/borrador";
 import { Cancha, type Vista } from "@/fantasy/Cancha";
 import { FichaPuntos, type Marcador } from "@/fantasy/FichaPuntos";
-import { codigoFantasy, useGuardarPlantilla, useJornadaVivo, useMercado, useMiFantasy, useMisJornadas, useTablaFantasy, useTemporada, type Ambito, type CifraVivo, type JugadorMercado, type PartidoJornada } from "@/fantasy/datos";
+import { codigoFantasy, useGuardarPlantilla, useJornadaVivo, useJugadorEdicion, useMercado, useMiFantasy, useMisJornadas, useTablaFantasy, useTemporada, type Ambito, type CifraVivo, type JugadorMercado, type PartidoJornada } from "@/fantasy/datos";
 import { ChipsJornadas, LogrosJornada } from "@/fantasy/Jornadas";
+import { AntesDelPartido, type Proximo } from "@/fantasy/AntesDelPartido";
+import { useLigaEquipos } from "@/liga/datos";
 import { Mercado } from "@/fantasy/Mercado";
 import { Presupuesto } from "@/fantasy/Presupuesto";
 import { RetosPresupuesto } from "@/fantasy/RetosPresupuesto";
@@ -295,6 +299,19 @@ function Pantalla({ clave }: { clave: string }) {
   // Se guarda lo mínimo para llenar los lugares vacíos que quedan (5 cada uno): así nunca te quedas sin cómo completar.
   const vacios = b.titulares.concat(b.banca).filter((h) => h.id == null).length - (sel && sel.id == null ? 1 : 0);
   const hasta = presupuesto - gastado + (sale?.precio ?? 0) - vacios * FANTASY.precioPiso;
+  // El que aún no juega: su próximo partido en la jornada y lo que lleva en la edición (artefacto 90 · A).
+  const antesDe = sale && !empezo(sale.id) && !sello(sale.id) ? sale : null;
+  const ligaEquipos = useLigaEquipos(clave, !!antesDe);
+  const edicionJugador = useJugadorEdicion(tid, antesDe?.id ?? null);
+  const proximo = ((): Proximo | null => {
+    if (!antesDe || !d?.jornada) return null;
+    const ps = partidosDe(antesDe.id);
+    const p = ps.find((x) => x.estatus === "programado");
+    if (!p) return null;
+    const local = p.local_id === antesDe.equipo.id;
+    return { partido: p, local, rivalAbrev: abrev.get(local ? p.visitante_id : p.local_id) ?? "", jornada: d.jornada.numero,
+      vuelta: ps.length === 2 ? (ps[0] === p ? "ida" : "vuelta") : null };
+  })();
   const gafeteFijo = (b.capitan != null && empezo(b.capitan)) || (b.vice != null && empezo(b.vice));
 
   const alElegirDelMercado = (j: JugadorMercado) => {
@@ -361,7 +378,7 @@ function Pantalla({ clave }: { clave: string }) {
     <View style={e.pantalla}>
       <Luces />
       <ScrollView
-        contentContainerStyle={[e.contenido, { paddingTop: margen.top + 12, paddingBottom: margen.bottom + (panel ? 250 : 110) }]}
+        contentContainerStyle={[e.contenido, { paddingTop: margen.top + 12, paddingBottom: margen.bottom + (panel ? (antesDe ? 380 : 250) : 110) }]}
         refreshControl={<RefreshControl {...jalar} tintColor={color.magenta} />}
         showsVerticalScrollIndicator={false}
       >
@@ -457,6 +474,7 @@ function Pantalla({ clave }: { clave: string }) {
                 ) : null}
               </View>
             ) : null}
+            {antesDe ? <AntesDelPartido j={antesDe} proximo={proximo} tabla={ligaEquipos.data?.posiciones} partidos={edicionJugador.data} /> : null}
             <View style={e.acciones}>
               {sale ? (
                 <View style={e.accion}><Boton texto={t.fantasy.cambiar} papel="claro" alPulsar={() => setMercadoAbierto(true)} testID="fantasy-cambiar" /></View>

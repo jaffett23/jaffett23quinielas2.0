@@ -3,7 +3,7 @@
  * cierres por jugador, cambios y su cobro en Coin. La app enseña y pregunta.
  */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { Posicion } from "@jaffett23/reglas";
+import type { PartidoJugado, Posicion } from "@jaffett23/reglas";
 import { supabase } from "@/datos";
 
 /** En una eliminatoria (066): su equipo ya quedó fuera, o descansa en el Playoff. */
@@ -158,6 +158,25 @@ export function useMisJornadas(temporada: number | undefined, activa: boolean) {
   return useQuery({
     queryKey: ["fantasy", temporada, "mis-jornadas"], enabled: !!temporada && activa, staleTime: 5 * 60_000,
     queryFn: () => llamar<MisJornadas>("fantasy_mis_jornadas", { p_temporada: temporada }),
+  });
+}
+
+/** Lo que jugó un jugador en la edición, partido por partido (artefacto 90 · A): la forma y la temporada. Lectura pública (055). */
+export function useJugadorEdicion(temporada: number | undefined, jugador: number | null) {
+  return useQuery({
+    queryKey: ["fantasy", temporada, "jugador", jugador], enabled: !!temporada && jugador != null, staleTime: 10 * 60_000,
+    queryFn: async (): Promise<PartidoJugado[]> => {
+      const { data, error } = await supabase.from("fantasy_cifras")
+        .select("puntos, minutos, titular, goles, asistencias, atajadas, recibidos_en_cancha, partidos!inner(inicia_en, estatus, jornadas!inner(numero, temporada_id))")
+        .eq("jugador_id", jugador!).eq("partidos.jornadas.temporada_id", temporada!);
+      if (error) throw error;
+      type Fila = { puntos: number; minutos: number; titular: boolean; goles: number; asistencias: number; atajadas: number; recibidos_en_cancha: number;
+        partidos: { inicia_en: string; estatus: string; jornadas: { numero: number } } };
+      return ((data ?? []) as unknown as Fila[]).filter((f) => f.partidos.estatus === "final").map((f) => ({
+        jornada: f.partidos.jornadas.numero, inicia_en: f.partidos.inicia_en, puntos: f.puntos, minutos: f.minutos, titular: f.titular,
+        goles: f.goles, asistencias: f.asistencias, atajadas: f.atajadas, recibidos: f.recibidos_en_cancha,
+      }));
+    },
   });
 }
 

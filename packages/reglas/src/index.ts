@@ -39,3 +39,4 @@ export * from "./enlace-grupo.ts";
 export * from "./origen.ts";
 export * from "./aviso-android.ts";
 export * from "./ritmo.ts";
+export * from "./rival-fantasy.ts";

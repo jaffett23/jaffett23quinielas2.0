@@ -372,6 +372,11 @@ export const es = {
     jugando: "jugando", porJugar: "por jugar", sale: "Sale", hasta: "hasta", buscar: "Buscar",
     cambiar: "Cambiar", guardar: "Guardar", deshacer: "Deshacer", capitan: "Capitán", vice: "Vice",
     letraCapitan: "C", letraVice: "V", capitanSinDoble: "Capitán, no jugó: nadie dobló", entro: "Entró desde la banca",
+    antes: {
+      vs: "vs", en: "en", casa: "casa", visita: "visita", ida: "Ida", vuelta: "Vuelta", contra: "contra",
+      ptsPartido: "pts por partido", titular: "titular", goles: "goles", asistencias: "asistencias", enCero: "en cero", atajadas: "atajadas",
+      noJugo: "no jugó", dificultad: { facil: "fácil", parejo: "parejo", dificil: "difícil" } as Record<string, string>,
+    },
     jornadas: { titulo: "Jornadas", hoy: "hoy" }, cerrado: "Su partido ya empezó", lleno: "Ya tienes {n} de su equipo", noAlcanza: "No te alcanza",
     cambios: "Cambios", gratis: "gratis", conCoin: "con Coin", libres: "Libres", cambiosLibres: "Cambios libres hasta",
     sello: { fuera: "Fuera", descansa: "Descansa" } as Record<string, string>,

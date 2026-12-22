@@ -373,6 +373,11 @@ export const en: Textos = {
     jugando: "playing", porJugar: "to play", sale: "Out", hasta: "up to", buscar: "Search",
     cambiar: "Change", guardar: "Save", deshacer: "Undo", capitan: "Captain", vice: "Vice",
     letraCapitan: "C", letraVice: "V", capitanSinDoble: "Captain, did not play: nobody doubled", entro: "Came on from the bench",
+    antes: {
+      vs: "vs", en: "at", casa: "home", visita: "away", ida: "1st leg", vuelta: "2nd leg", contra: "against",
+      ptsPartido: "pts per match", titular: "starts", goles: "goals", asistencias: "assists", enCero: "clean sheets", atajadas: "saves",
+      noJugo: "did not play", dificultad: { facil: "easy", parejo: "even", dificil: "hard" } as Record<string, string>,
+    },
     jornadas: { titulo: "Matchdays", hoy: "today" }, cerrado: "Their match has started", lleno: "You already have {n} from their team", noAlcanza: "Over budget",
     cambios: "Changes", gratis: "free", conCoin: "with Coin", libres: "Free", cambiosLibres: "Free changes until",
     sello: { fuera: "Out", descansa: "Bye" } as Record<string, string>,
