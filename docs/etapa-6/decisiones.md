@@ -2437,3 +2437,17 @@ simuladas (Premier y NFL), las dos puertas, las dos hojas de avisos e Inicio de 
     sus 11 sumando exacto, la C apagada en Soler, +9 y «Juego limpio» tachado, recibo de Hancko (11), J16
     escondida; y un escenario inventado con dos jornadas, alguien que entró y un capitán que dobló.
     **Sin probar:** contra la base real (falta aplicar la 086) y en el iPhone.
+
+## 21. Fantasy · tu jugador antes de su partido (pedido 22 dic 2026, 13:35 CDMX)
+
+- Pedido: al tocar a un jugador de la jornada activa, ver su próximo partido y algunas estadísticas; tres
+  opciones y qué datos enseñar. Artefacto 90 (`90-fantasy-jugador-proximo.html`,
+  https://claude.ai/artifact/CsbJw62nF8TT5KDwiVqFzr), con la plantilla real de LaLiga de Braulio para la J18:
+  **A · El panel crece** (recomendada: el panel de abajo que ya sale al tocarlo suma el próximo partido y la
+  forma), **B · Ficha sobre la cancha** (como la ficha de puntos, con los 3 próximos rivales) y **C · Hoja de
+  jugador** (hoja con el partido en grande, la probabilidad del proveedor y pestañas Forma y Temporada).
+- Tabla de datos en el artefacto: próximo partido, dificultad por el lugar del rival (lima 15.º–20.º, ámbar
+  7.º–14.º, rojo 1.º–6.º), el dato del rival según la posición (goles que mete para POR/DEF, que recibe para
+  MED/DEL), forma de 5 jornadas por fecha jugada, 4 cifras de temporada, probabilidad del proveedor cuando
+  llegue (hoy la J18 no la trae), baja más adelante (hoy casan por nombre 33 de 1,027). D1–D9.
+- No hace falta migración: todo se lee desde la app. Espera elección.
