@@ -2407,3 +2407,13 @@ simuladas (Premier y NFL), las dos puertas, las dos hojas de avisos e Inicio de 
 - **Probado** a 390, 375 y 360 px con respuestas simuladas: elegir, cambiar, confirmar el mismo (no escribe),
   error de la base, vetado, usados, 32 equipos de la NFL, en juego (gana, empata, pierde) y fuera. **Sin probar:**
   escribir contra la base real y el iPhone.
+
+## 20. Fantasy · tus jornadas pasadas (pedido 22 dic 2026, 13:08 CDMX)
+
+- Pedido: ver la selección de semanas pasadas y cuántos puntos hizo cada jugador en esa semana.
+  Artefacto 88 (`88-fantasy-jornadas-pasadas.html`, https://claude.ai/artifact/Sz8gtgj2wQvYDu6W4PLk86),
+  con la plantilla real de LaLiga de Braulio (J16 y J17): **A · La cancha recuerda** (recomendada:
+  chips de jornada sobre la cancha de Plantilla), **B · Pestaña Jornadas** (tarjetas con recibo por
+  línea) y **C · Tus jugadores, jornada por jornada** (tabla jugador × jornada). D1–D9 en el artefacto;
+  D7 = qué enseñar en una jornada ajustada (la J16 de Braulio vale 0 y sus jugadores sumaron 32).
+  Necesita `fantasy_mis_jornadas(temporada)` en la siguiente migración libre (085). Espera elección.
