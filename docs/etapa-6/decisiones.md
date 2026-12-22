@@ -2451,6 +2451,9 @@ simuladas (Premier y NFL), las dos puertas, las dos hojas de avisos e Inicio de 
     las futuras, que estaban vacías. En Difícil no hay marcas (Memoria).
 - **Probado** a 390 px con equipos, calendario y resultados reales de LaLiga y NFL y una persona inventada.
   **Sin probar:** con una cuenta real, en el iPhone, y Fantasy otra vez en pantalla tras pasar a la pieza común.
+- **En las tiendas** el 22 de diciembre de 2026 (14:00 CDMX), tras revisarlo Braulio: OTA `production` `edcf1537`
+  (2.1.0) y `b12230e7` (2.0.0). Salió de 98a2466, lo último publicado, más este menú: **sin** las jornadas pasadas de
+  Fantasy (§20), que esperan su aprobación. La próxima OTA de `production` desde `main` sí las llevaría.
 
 ## 22. Fantasy · tu jugador antes de su partido (pedido 22 dic 2026, 13:35 CDMX)
 
