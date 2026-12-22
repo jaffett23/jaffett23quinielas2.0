@@ -11,6 +11,10 @@
  * La Champions con eliminatorias (artefacto 64 · A, elegido el 14 dic 2026): sello «Fuera» o «Descansa»
  * en la playera, la píldora «Libres» antes de cada ronda, el tope de la ronda en el mercado y «Más de 40»
  * en ida y vuelta. Una ronda puede traer dos partidos por equipo: el jugador suma los dos.
+ * Tus jornadas pasadas (artefacto 88 · A «La cancha recuerda», elegido el 22 dic 2026): una fila de jornadas sobre
+ * la cancha; al elegir una cerrada, la cancha enseña el once que contó con los puntos de cada uno (la C en quien dobló,
+ * apagada si nadie dobló; la banca apagada; la flecha en quien entró), sus retos y lo que subió el presupuesto.
+ * Tocar a un jugador abre su recibo de esa jornada. Solo lo tuyo y sin las jornadas ajustadas (086).
  * Tabla: tu lugar con los tres primeros (Tabla C), de la edición o de la jornada.
  * Todo lo valida Postgres (fantasy_guardar); aquí solo se adelanta para no hacer esperar.
  */
@@ -24,7 +28,8 @@ import { FANTASY, avanceRetos, porteriaEnLaRonda, reciboJugador, validarPlantill
 import { aPlantilla, costo, desdeGuardada, gafetesPorOmision, ids, intercambiar, mismo, poner, porEquipo, vacio, type Borrador, type Lugar } from "@/fantasy/borrador";
 import { Cancha, type Vista } from "@/fantasy/Cancha";
 import { FichaPuntos, type Marcador } from "@/fantasy/FichaPuntos";
-import { codigoFantasy, useGuardarPlantilla, useJornadaVivo, useMercado, useMiFantasy, useTablaFantasy, useTemporada, type Ambito, type CifraVivo, type JugadorMercado, type PartidoJornada } from "@/fantasy/datos";
+import { codigoFantasy, useGuardarPlantilla, useJornadaVivo, useMercado, useMiFantasy, useMisJornadas, useTablaFantasy, useTemporada, type Ambito, type CifraVivo, type JugadorMercado, type PartidoJornada } from "@/fantasy/datos";
+import { ChipsJornadas, LogrosJornada } from "@/fantasy/Jornadas";
 import { Mercado } from "@/fantasy/Mercado";
 import { Presupuesto } from "@/fantasy/Presupuesto";
 import { RetosPresupuesto } from "@/fantasy/RetosPresupuesto";
@@ -44,6 +49,7 @@ import { useJalar } from "@/ui/recarga";
 
 type Pestana = "plantilla" | "tabla";
 const SIN: Vista = { estado: "libre", puntos: null, hora: null };
+const SIN_DESTINOS = new Set<string>();
 const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 const aCifras = (c: CifraVivo) => ({
   minutos: c.minutos, goles: c.goles, asistencias: c.asistencias, atajadas: c.atajadas, penalesAtajados: c.penales_atajados,
@@ -72,6 +78,8 @@ function Pantalla({ clave }: { clave: string }) {
   const [ficha, setFicha] = useState<Lugar | null>(null);
   const [mercadoAbierto, setMercadoAbierto] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
+  // La jornada pasada que se mira (086); null: la de hoy.
+  const [pasada, setPasada] = useState<number | null>(null);
   const coinActiva = useFuncion("coin").activa;
 
   const temporada = useTemporada(clave);
@@ -90,6 +98,29 @@ function Pantalla({ clave }: { clave: string }) {
   const sucio = borrador != null && (!guardada || !mismo(borrador, guardada));
   const mios = ids(b);
   const jornada = useJornadaVivo(d?.jornada?.id, mios);
+
+  // Tus jornadas pasadas (artefacto 88 · A): la cancha que contó, con lo que sumó cada uno.
+  const historial = useMisJornadas(tid, pestana === "plantilla");
+  // La de hoy no se repite en la fila aunque ya haya cerrado: sale como «hoy».
+  const pasadas = useMemo(() => (historial.data?.jornadas ?? []).filter((x) => x.id !== d?.jornada?.id), [historial.data, d?.jornada?.id]);
+  const vieja = pasadas.find((x) => x.id === pasada) ?? null;
+  const delHistorial = useMemo(() => new Map<number, JugadorMercado>((historial.data?.jugadores ?? []).map((j) => [j.id,
+    { ...j, dorsal: null, precio: 0, puntos: 0, cerrado: true, estado: null }])), [historial.data]);
+  const bVieja = useMemo<Borrador | null>(() => {
+    if (!vieja) return null;
+    const h = (id: number) => ({ pos: delHistorial.get(id)?.posicion ?? ("MED" as const), id });
+    return { titulares: vieja.once.map(h), banca: vieja.banca.map(h), capitan: vieja.capitan_dobla ?? vieja.capitan, vice: null };
+  }, [vieja, delHistorial]);
+  const jornadaVieja = useJornadaVivo(vieja?.id, vieja ? [...vieja.once, ...vieja.banca] : []);
+  const vistaVieja = (id: number | null): Vista => {
+    if (id == null || !vieja) return SIN;
+    const enOnce = vieja.once.includes(id);
+    const base = vieja.fichas[String(id)]?.puntos ?? 0;
+    return {
+      estado: "libre", hora: null, puntos: base * (enOnce && id === vieja.capitan_dobla ? 2 : 1),
+      apagado: !enOnce, entro: enOnce && vieja.entraron.some((x) => x.entra === id),
+    };
+  };
 
   // Cerrado: lo dice la base (plantilla guardada y mercado); el reloj adelanta el candado al minuto.
   const cerrados = useMemo(() => {
@@ -202,6 +233,13 @@ function Pantalla({ clave }: { clave: string }) {
   }, [elegido, b, reglas, cerrados, jornada.data]);
 
   const alPulsar = (l: Lugar) => {
+    // En una jornada pasada solo se mira: tocar abre (o cierra) el recibo de esa jornada.
+    if (bVieja) {
+      if (bVieja[l.lado][l.i]?.id == null) return;
+      toque();
+      setFicha((f) => (f && f.lado === l.lado && f.i === l.i ? null : l));
+      return;
+    }
     const h = b[l.lado][l.i]!;
     // El que ya juega (o ya terminó) no se mueve: se abre su ficha de puntos; tocarlo otra vez la cierra.
     if (h.id != null && empezo(h.id)) {
@@ -223,17 +261,24 @@ function Pantalla({ clave }: { clave: string }) {
     if (h.id == null) setMercadoAbierto(true);
   };
 
-  const abrev = useMemo(() => new Map((mercado.data ?? []).map((j) => [j.equipo.id, j.equipo.abrev])), [mercado.data]);
-  const fichaId = ficha ? b[ficha.lado][ficha.i]?.id ?? null : null;
+  const abrev = useMemo(() => {
+    const m = new Map((historial.data?.jugadores ?? []).map((j) => [j.equipo.id, j.equipo.abrev]));
+    for (const j of mercado.data ?? []) m.set(j.equipo.id, j.equipo.abrev);
+    return m;
+  }, [mercado.data, historial.data]);
+  const fichaId = ficha ? (bVieja ?? b)[ficha.lado][ficha.i]?.id ?? null : null;
   const fichaNodo = (() => {
-    const j = fichaId != null ? jugadores.get(fichaId) : undefined;
+    const j = fichaId != null ? (bVieja ? delHistorial.get(fichaId) : jugadores.get(fichaId)) : undefined;
     if (!ficha || fichaId == null || !j) return null;
-    const p = partidoDe(fichaId);
-    const capitan = d?.vivo?.capitan_dobla === fichaId;
+    const fuente = bVieja ? jornadaVieja.data : jornada.data;
+    const p = bVieja
+      ? (fuente?.partidos ?? []).filter((x) => x.local_id === j.equipo.id || x.visitante_id === j.equipo.id).sort((a, z) => a.inicia_en.localeCompare(z.inicia_en)).at(-1)
+      : partidoDe(fichaId);
+    const capitan = bVieja ? vieja!.capitan_dobla === fichaId && vieja!.once.includes(fichaId) : d?.vivo?.capitan_dobla === fichaId;
     // Un recibo por partido (en ida y vuelta, los dos), juntados por concepto.
     const filas: FilaRecibo[] = [];
-    for (const c of (jornada.data?.cifras ?? []).filter((x) => x.jugador_id === fichaId)) {
-      const pc = jornada.data?.partidos.find((x) => x.id === c.partido_id);
+    for (const c of (fuente?.cifras ?? []).filter((x) => x.jugador_id === fichaId)) {
+      const pc = fuente?.partidos.find((x) => x.id === c.partido_id);
       for (const f of reciboJugador(j.posicion, aCifras(c), { capitan, enJuego: pc?.estatus === "en_curso" })) {
         const igual = filas.find((x) => x.concepto === f.concepto && x.estado === f.estado);
         if (igual) { igual.valor += f.valor; igual.veces += f.veces; } else filas.push({ ...f });
@@ -242,7 +287,7 @@ function Pantalla({ clave }: { clave: string }) {
     const marcador: Marcador | null = p && p.goles_local != null && p.goles_visitante != null && (p.estatus === "en_curso" || p.estatus === "final")
       ? { local: abrev.get(p.local_id) ?? "", visitante: abrev.get(p.visitante_id) ?? "", gl: p.goles_local, gv: p.goles_visitante, vivo: p.estatus === "en_curso", minuto: p.minuto }
       : null;
-    return <FichaPuntos j={j} filas={filas} total={vista(fichaId).puntos ?? 0} capitan={capitan} marcador={marcador} alCerrar={() => setFicha(null)} />;
+    return <FichaPuntos j={j} filas={filas} total={(bVieja ? vistaVieja : vista)(fichaId).puntos ?? 0} capitan={capitan} marcador={marcador} alCerrar={() => setFicha(null)} />;
   })();
 
   const sel = elegido ? b[elegido.lado][elegido.i] : undefined;
@@ -296,7 +341,8 @@ function Pantalla({ clave }: { clave: string }) {
   const jugando = once.filter((x) => partidoDe(x)?.estatus === "en_curso").length;
   // Un eliminado (o el que descansa) no está por jugar: ya no tiene partido en la ronda.
   const porJugar = once.filter((x) => !empezo(x) && !sello(x)).length;
-  const panel = pestana === "plantilla" && abierta && (!!sel?.id || sucio);
+  const panel = pestana === "plantilla" && !vieja && abierta && (!!sel?.id || sucio);
+  const elegirJornada = (id: number | null) => { setPasada(id); setFicha(null); setElegido(null); setMercadoAbierto(false); };
 
   // Las reglas de Fantasy, ya abiertas en su juego (artefacto 57 · B).
   const ayuda = (
@@ -326,6 +372,14 @@ function Pantalla({ clave }: { clave: string }) {
                 <Text style={e.titulo}>{t.fantasy.tabla}</Text>
                 <Text style={e.sub}>{t.home.fantasy}{temporada.data ? ` · ${temporada.data.nombre}` : ""}</Text>
               </>
+            ) : vieja ? (
+              <View style={e.vivoFila}>
+                <View style={e.vivoTexto}>
+                  <Text style={e.titulo} numberOfLines={1}>{vieja.nombre}</Text>
+                  {temporada.data ? <Text style={e.sub} numberOfLines={1}>{t.home.fantasy} · {temporada.data.nombre}</Text> : null}
+                </View>
+                <Text style={e.total} accessibilityLabel={`${vieja.puntos} ${t.fantasy.pts}`} testID="fantasy-total">{vieja.puntos}</Text>
+              </View>
             ) : enVivo && d?.jornada ? (
               <View style={e.vivoFila}>
                 <View style={e.vivoTexto}>
@@ -356,6 +410,17 @@ function Pantalla({ clave }: { clave: string }) {
             <Text style={e.vacio}>{t.fantasy.sinJornada}</Text>
           ) : (
             <>
+              {pasadas.length ? (
+                <ChipsJornadas pasadas={pasadas} hoy={d.jornada ? { numero: d.jornada.numero } : null} elegida={vieja?.id ?? null} alElegir={elegirJornada} />
+              ) : null}
+              {vieja && bVieja ? (
+                <>
+                  <LogrosJornada j={vieja} />
+                  <Cancha b={bVieja} jugadores={delHistorial} vista={vistaVieja} vivo={false} elegido={null} destinos={SIN_DESTINOS} alPulsar={alPulsar}
+                    capitanApagado={vieja.capitan_dobla == null} ficha={ficha && fichaNodo ? { lugar: ficha, nodo: fichaNodo } : null} />
+                </>
+              ) : (
+              <>
               <Presupuesto gastado={gastado} presupuesto={presupuesto} tope={d.presupuesto_tope}
                 cambios={antes ? { hechos, pagados: d.cambios.pagados } : null} libres={libresTexto}
                 porSumar={retos?.avance && !d.vivo?.cerrada ? retos.avance.logrado : 0}>
@@ -367,6 +432,8 @@ function Pantalla({ clave }: { clave: string }) {
               {aviso ? <Text style={e.aviso} accessibilityLiveRegion="polite" testID="fantasy-aviso">{aviso}</Text> : null}
               <Cancha b={b} jugadores={jugadores} vista={vista} vivo={enVivo} elegido={elegido} destinos={destinos} alPulsar={alPulsar}
                 ficha={ficha && fichaNodo ? { lugar: ficha, nodo: fichaNodo } : null} />
+              </>
+              )}
             </>
           )}
         </View>

@@ -2416,4 +2416,24 @@ simuladas (Premier y NFL), las dos puertas, las dos hojas de avisos e Inicio de 
   chips de jornada sobre la cancha de Plantilla), **B · Pestaña Jornadas** (tarjetas con recibo por
   línea) y **C · Tus jugadores, jornada por jornada** (tabla jugador × jornada). D1–D9 en el artefacto;
   D7 = qué enseñar en una jornada ajustada (la J16 de Braulio vale 0 y sus jugadores sumaron 32).
-  Necesita `fantasy_mis_jornadas(temporada)` en la siguiente migración libre (086; la 085 es del hilo de usuarios nuevos). Espera elección.
+  Necesita `fantasy_mis_jornadas(temporada)` en la siguiente migración libre (086; la 085 es del hilo de usuarios nuevos).
+- **Elegida la A · La cancha recuerda** por Braulio el 22 de diciembre de 2026 (tarde, CDMX), con D2–D6, D8 y D9
+  como se propusieron y **D7 = esconder la J16**: una jornada ajustada a mano no sale en el historial (ni la
+  ficha ni sus puntos). Lectura nuestra: se esconde la jornada entera, no solo los puntos de sus jugadores.
+- **Cómo quedó hecha:**
+  - **086** (`supabase/migrations/086_fantasy_mis_jornadas.sql`): `fantasy_jornadas.oculta` (nace marcada la
+    J16 igualada el 19 dic, por su asiento `igualdad_benjamin:jornada:75`; un ajuste futuro que anule una
+    jornada la marca igual) y `fantasy_mis_jornadas(p_temporada)`, authenticated y solo de quien pregunta:
+    las cerradas y no ocultas, con el once que contó, la banca, quién entró, capitán, vice, quién dobló, los
+    retos pagados, lo que subió el presupuesto y los puntos y minutos de cada jugador sin doblar; más la
+    lista de jugadores con su nombre corto y la prenda de su equipo. Ensayo de 16 pruebas
+    (`supabase/ensayos/086-fantasy-mis-jornadas-ensayo.sql`), 16/16 en copia local.
+  - **App:** `fantasy/Jornadas.tsx` (la fila de jornadas, que abre pegada a la de hoy, y los retos en
+    píldoras) y la cancha de siempre en modo «pasada»: sin precios ni candados, la banca apagada, la flecha
+    lima en quien entró, la C en quien dobló o apagada (punteada) en el capitán elegido si nadie dobló.
+    Tocar a un jugador abre su recibo de esa jornada (las cifras públicas de la 055). La cabecera dice la
+    jornada y su total. El presupuesto y el panel de cambios solo salen en la de hoy.
+  - **Probado** a 390 px con la base local (datos reales de LaLiga J17 y respuestas simuladas): J17 = 28 con
+    sus 11 sumando exacto, la C apagada en Soler, +9 y «Juego limpio» tachado, recibo de Hancko (11), J16
+    escondida; y un escenario inventado con dos jornadas, alguien que entró y un capitán que dobló.
+    **Sin probar:** contra la base real (falta aplicar la 086) y en el iPhone.

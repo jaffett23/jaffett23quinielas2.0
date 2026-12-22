@@ -143,6 +143,24 @@ export function useJornadaAjena(temporada: number | undefined, usuario: string |
   });
 }
 
+/** Una jornada tuya ya cerrada (086 · artefacto 88 · A): el once que contó, la banca y cada jugador con sus puntos sin doblar. */
+export type JornadaPasada = {
+  id: number; numero: number; nombre: string; tipo: string; puntos: number; sube: number;
+  retos: RetosFantasy; entraron: { sale: number; entra: number }[];
+  once: number[]; banca: number[]; capitan: number; vice: number; capitan_dobla: number | null;
+  fichas: Record<string, { puntos: number; minutos: number }>;
+};
+export type JugadorPasado = { id: number; nombre: string; posicion: Posicion; equipo: EquipoFantasy };
+export type MisJornadas = { jornadas: JornadaPasada[]; jugadores: JugadorPasado[] };
+
+/** Tu historial en la edición: solo lo tuyo, solo lo cerrado, sin las jornadas ajustadas (086). */
+export function useMisJornadas(temporada: number | undefined, activa: boolean) {
+  return useQuery({
+    queryKey: ["fantasy", temporada, "mis-jornadas"], enabled: !!temporada && activa, staleTime: 5 * 60_000,
+    queryFn: () => llamar<MisJornadas>("fantasy_mis_jornadas", { p_temporada: temporada }),
+  });
+}
+
 /** Los partidos de la jornada y las cifras de tus catorce en ellos (lectura pública, 055). */
 export function useJornadaVivo(jornada: number | undefined, mios: number[]) {
   const clave = mios.slice().sort((a, b) => a - b).join(",");

@@ -20,22 +20,29 @@ import type { JugadorMercado, Sello } from "./datos";
 
 /** libre: se puede mover · jugando: su partido va · termino: ya no juega más · espera: cerró por cifras sin partido en curso. */
 export type Estado = "libre" | "jugando" | "termino" | "espera";
-export type Vista = { estado: Estado; puntos: number | null; hora: string | null; sello?: Sello | null };
+export type Vista = {
+  estado: Estado; puntos: number | null; hora: string | null; sello?: Sello | null;
+  /** Una jornada pasada (artefacto 88 · A): la banca va apagada y quien entró por un titular lleva la flecha. */
+  apagado?: boolean; entro?: boolean;
+};
+/** «c»: la C apagada, en el capitán que elegiste cuando nadie dobló. */
+type Gafete = "C" | "V" | "c" | null;
 
 type PropsPieza = {
-  j: JugadorMercado | undefined; pos: Posicion; gafete: "C" | "V" | null; vista: Vista; vivo: boolean;
+  j: JugadorMercado | undefined; pos: Posicion; gafete: Gafete; vista: Vista; vivo: boolean;
   elegido: boolean; destino: boolean; alPulsar: () => void; testID: string; ref?: Ref<HostInstance>;
 };
 
 export function Pieza({ j, pos, gafete, vista, vivo, elegido, destino, alPulsar, testID, ref }: PropsPieza) {
   const cerrado = vista.estado !== "libre";
   const etiqueta = j
-    ? [j.nombre, t.fantasy.pos[j.posicion], gafete === "C" ? t.fantasy.capitan : gafete === "V" ? t.fantasy.vice : null,
+    ? [j.nombre, t.fantasy.pos[j.posicion], gafete === "C" ? t.fantasy.capitan : gafete === "c" ? t.fantasy.capitanSinDoble : gafete === "V" ? t.fantasy.vice : null,
+       vista.entro ? t.fantasy.entro : null,
        vista.sello ? t.fantasy.sello[vista.sello] : null,
        vista.puntos != null ? `${vista.puntos} ${t.fantasy.pts}` : `${j.precio}`, cerrado ? t.fantasy.cerrado : null].filter(Boolean).join(", ")
     : `${t.fantasy.elegir[pos]}`;
   return (
-    <Pressable ref={ref} onPress={alPulsar} style={[e.pieza, elegido && e.piezaElegida, destino && e.piezaDestino]} accessibilityRole="button" accessibilityLabel={etiqueta} accessibilityState={{ selected: elegido }} testID={testID}>
+    <Pressable ref={ref} onPress={alPulsar} style={[e.pieza, elegido && e.piezaElegida, destino && e.piezaDestino, vista.apagado && e.apagado]} accessibilityRole="button" accessibilityLabel={etiqueta} accessibilityState={{ selected: elegido }} testID={testID}>
       <View style={[e.playera, vista.estado === "termino" && e.oscuro]}>
         {j && vista.sello ? (
           <View style={e.gris}><Prenda deporte="futbol" c1={color.tinta3} c2="#fff" patron={j.equipo.patron} tamano={34} /></View>
@@ -46,7 +53,12 @@ export function Pieza({ j, pos, gafete, vista, vivo, elegido, destino, alPulsar,
           </View>
         ) : null}
         {cerrado ? <View style={e.candado}><Candado /></View> : null}
-        {gafete ? <View style={[e.gafete, gafete === "V" && e.gafeteVice]}><Text style={[e.gafeteTexto, gafete === "V" && e.gafeteViceTexto]}>{gafete === "C" ? t.fantasy.letraCapitan : t.fantasy.letraVice}</Text></View> : null}
+        {gafete ? (
+          <View style={[e.gafete, gafete === "V" && e.gafeteVice, gafete === "c" && e.gafeteApagado]}>
+            <Text style={[e.gafeteTexto, gafete === "V" && e.gafeteViceTexto, gafete === "c" && e.gafeteApagadoTexto]}>{gafete === "V" ? t.fantasy.letraVice : t.fantasy.letraCapitan}</Text>
+          </View>
+        ) : null}
+        {vista.entro ? <View style={e.flecha} testID={`${testID}-entro`}><Flecha /></View> : null}
         {vista.estado === "jugando" ? <View style={e.enJuego} /> : null}
       </View>
       <View style={[e.nombre, cerrado && e.nombreCerrado]}>
@@ -67,6 +79,8 @@ type PropsCancha = {
   b: Borrador; jugadores: Map<number, JugadorMercado>; vista: (id: number | null) => Vista; vivo: boolean;
   elegido: Lugar | null; destinos: Set<string>; alPulsar: (l: Lugar) => void;
   /** La ficha de puntos abierta: a quién apunta y lo que lleva dentro. */
+  /** Jornada pasada en la que nadie dobló: la C va apagada en el capitán elegido (artefacto 88, D5). */
+  capitanApagado?: boolean;
   ficha?: { lugar: Lugar; nodo: ReactNode } | null;
 };
 
@@ -74,7 +88,7 @@ const llave = (l: Lugar) => `${l.lado}:${l.i}`;
 type Caja = { x: number; y: number; w: number; h: number };
 const MARGEN = 8;
 
-export function Cancha({ b, jugadores, vista, vivo, elegido, destinos, alPulsar, ficha }: PropsCancha) {
+export function Cancha({ b, jugadores, vista, vivo, elegido, destinos, alPulsar, ficha, capitanApagado }: PropsCancha) {
   const caja = useRef<HostInstance>(null);
   const piezas = useRef(new Map<string, HostInstance>());
   const [medida, setMedida] = useState({ w: 0, h: 0 });
@@ -95,7 +109,7 @@ export function Cancha({ b, jugadores, vista, vivo, elegido, destinos, alPulsar,
     return (
       <Pieza key={llave(l)} ref={(v: HostInstance | null) => { if (v) piezas.current.set(llave(l), v); else piezas.current.delete(llave(l)); }}
         j={h.id != null ? jugadores.get(h.id) : undefined} pos={h.pos} vivo={vivo}
-        gafete={h.id != null && h.id === b.capitan ? "C" : h.id != null && h.id === b.vice ? "V" : null}
+        gafete={h.id != null && h.id === b.capitan ? (capitanApagado ? "c" : "C") : h.id != null && h.id === b.vice ? "V" : null}
         vista={vista(h.id)} elegido={elegido?.lado === lado && elegido.i === i} destino={destinos.has(llave(l))}
         alPulsar={() => alPulsar(l)} testID={`fantasy-${lado}-${i}`} />
     );
@@ -146,6 +160,14 @@ function Candado() {
   );
 }
 
+function Flecha() {
+  return (
+    <Svg width={9} height={9} viewBox="0 0 10 10">
+      <Path d="M5 8.5V1.8M2 4.6l3-3 3 3" stroke={color.limaTinta} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </Svg>
+  );
+}
+
 function Vacia() {
   return (
     <Svg width={34} height={34} viewBox="0 0 32 32">
@@ -186,6 +208,10 @@ const e = StyleSheet.create({
   gafeteVice: { backgroundColor: "#fff", borderColor: color.magenta },
   gafeteTexto: { fontFamily: fuente.textoNegro, fontSize: 9.5, color: "#fff" },
   gafeteViceTexto: { color: color.magenta },
+  gafeteApagado: { backgroundColor: "#fff", borderColor: color.tinta3, borderStyle: "dashed" },
+  gafeteApagadoTexto: { color: color.tinta3 },
+  flecha: { position: "absolute", top: -5, left: -9, width: 17, height: 17, borderRadius: 9, backgroundColor: color.lima, borderWidth: 1.5, borderColor: "#fff", alignItems: "center", justifyContent: "center" },
+  apagado: { opacity: 0.55 },
   enJuego: { position: "absolute", top: -3, left: -7, width: 11, height: 11, borderRadius: 6, backgroundColor: color.lima, borderWidth: 1.5, borderColor: color.limaTinta },
   nombre: { maxWidth: 70, paddingHorizontal: 6, paddingVertical: 2, borderRadius: radio.pildora, backgroundColor: "rgba(255,255,255,0.92)" },
   nombreCerrado: { backgroundColor: color.tinta },
