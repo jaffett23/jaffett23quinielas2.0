@@ -2362,9 +2362,9 @@ depende de cuándo se juegue su partido. Los pasos quedan en **cuatro** (tus pri
 jornada · tu gente · Último en pie) y ninguno espera al tiempo. El resultado sale aparte, sin número,
 cuando termina su partido, vaya en el paso que vaya o con todo abierto. El 89 quedó al día.
 
-**Construido el 22 dic 2026** (sin aplicar y sin publicar):
+**Construido el 22 dic 2026** (aplicado y encendido el mismo día, 13:20 CDMX; en la app web y en la OTA `preview`, sin publicar en `production`):
 
-- **085** (`085_quien_llega.sql`): interruptor `ritmo` (**nace apagado**), `ritmo_empezar` (solo cuentas
+- **085** (`085_quien_llega.sql`): interruptor `ritmo` (nació apagado; **encendido el 22 dic 2026**), `ritmo_empezar` (solo cuentas
   de menos de una hora y sin jugar; quien ya juega no ve nada), `mi_ritmo`, `ritmo_partidos`,
   `ritmo_saltar`, `ritmo_recibo`, `ritmo_todo`; `conteo_pasos` + `contar_paso`; `admin_embudo`.
 - **Reglas** `packages/reglas/src/ritmo.ts`: en qué paso va. «Ahora no» salta los pasos 3 y 4. Sin una
@@ -2379,7 +2379,7 @@ cuando termina su partido, vaya en el paso que vaya o con todo abierto. El 89 qu
   Sin una semana con visitas anotadas (desde el 17 dic) no se dice quién volvió.
 - **Privacidad v7**, cambio menor.
 
-**Probado:** ensayo de la 085, 12 de 12, en una copia local de la base (no en producción); pruebas de
+**Probado:** ensayo de la 085, 12 de 12, en una copia local y en producción (SQL Editor, 22 dic); pruebas de
 reglas, ingesta, legal y sitio; el recorrido completo en el navegador a 390 y 360 px con respuestas
 simuladas (Premier y NFL), las dos puertas, las dos hojas de avisos e Inicio de quien ya juega con la
 085 apagada y sin aplicar. **Sin probar:** en un teléfono, con una cuenta real y en inglés a la vista.
