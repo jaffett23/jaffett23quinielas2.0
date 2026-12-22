@@ -2316,4 +2316,16 @@ contador (§18), desde main 41365da: OTA production 2.1.0 `01a29a41` y 2.0.0 `01
   portada, el código y las pastillas, y no cambia al haber elegido; (2) al entrar desde el grupo, la cabecera
   y la situación de `uep/[clave]` son las del país, así que parece que ya elegiste; (3) **error**: si la
   pantalla de esa liga ya estaba montada, `useState(inicial)` no toma el nuevo `?tablero=` y se queda en
-  «Tu país»: lo que se toque ahí cambia la elección general. Sin corregir todavía.
+  «Tu país»: lo que se toque ahí cambia la elección general.
+- **Elegida la B · la parrilla** por Braulio el 22 de diciembre de 2026 (12:37 CDMX).
+- **Cómo quedó hecha** (solo app, viaja por actualización; sin base): `grupos/ParrillaUep.tsx`, bajo la portada
+  y solo en grupos con elección propia. Tocar un equipo lo sube a la cabecera (rival, hora, puesto, racha) y
+  «Voy con…» guarda; después se recoge en un renglón que dice cómo va (verde, ámbar o rojo). «La de mi país»
+  marca, no guarda. Lo tocable lo decide `tocables` (reglas); en Difícil solo se marca el vetado. Si ruedas para
+  llegar a los últimos de la NFL, la pantalla trae de vuelta la cabecera. En esos grupos se van el botón y las
+  pastillas de temporada, «Del grupo» y vidas; «Difícil» queda junto al código. Los generales no cambian.
+- **Error corregido** en `uep/[clave]`: al entrar manda siempre el tablero pedido (`useFocusEffect`). Y con un
+  tablero de grupo activo ya no salen arriba la situación ni las vidas del país.
+- **Probado** a 390, 375 y 360 px con respuestas simuladas: elegir, cambiar, confirmar el mismo (no escribe),
+  error de la base, vetado, usados, 32 equipos de la NFL, en juego (gana, empata, pierde) y fuera. **Sin probar:**
+  escribir contra la base real y el iPhone.

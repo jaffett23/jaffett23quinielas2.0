@@ -4,7 +4,7 @@
  * sus vidas y, en Normal, sus usados; en Difícil solo viaja el vetado (Memoria: la base no
  * manda los usados, así que la pantalla no puede dar pistas aunque quisiera).
  */
-import { useMutation, useQueries, useQueryClient } from "@tanstack/react-query";
+import { queryOptions, useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/datos";
 import { type DificultadUep, type MiGrupo, useMisGrupos } from "@/grupos/datos";
 
@@ -22,6 +22,18 @@ export type Tablero = {
 };
 export type TableroGrupo = { grupo: MiGrupo; tablero: Tablero | null; cargando: boolean };
 
+const consultaTablero = (clave: string, grupo: string) => queryOptions({
+  queryKey: ["uep", clave, "tablero", grupo],
+  refetchInterval: 60_000,
+  queryFn: async (): Promise<Tablero | null> => {
+    const { data, error } = await supabase.rpc("uep_grupo_tablero", { p_grupo: grupo });
+    if (error) throw error;
+    return (data as Tablero | null) ?? null;
+  },
+});
+/** El tablero de un solo grupo, para elegir dentro de él (grupos/ParrillaUep.tsx). */
+export const useTablero = (clave: string, grupo: string) => useQuery(consultaTablero(clave, grupo));
+
 /** Los grupos de esta liga: los propios con su tablero y los generales, para el «vale también para». */
 export function useTableros(clave: string) {
   const mios = useMisGrupos();
@@ -29,15 +41,7 @@ export function useTableros(clave: string) {
   const propios = deLaLiga.filter((g) => g.uep_eleccion === "propia" && !g.en_espera);
   const generales = deLaLiga.filter((g) => g.uep_eleccion === "general" && !g.en_espera);
   const consultas = useQueries({
-    queries: propios.map((g) => ({
-      queryKey: ["uep", clave, "tablero", g.id],
-      refetchInterval: 60_000,
-      queryFn: async (): Promise<Tablero | null> => {
-        const { data, error } = await supabase.rpc("uep_grupo_tablero", { p_grupo: g.id });
-        if (error) throw error;
-        return (data as Tablero | null) ?? null;
-      },
-    })),
+    queries: propios.map((g) => consultaTablero(clave, g.id)),
   });
   const tableros: TableroGrupo[] = propios.map((g, i) => ({ grupo: g, tablero: consultas[i]?.data ?? null, cargando: !!consultas[i]?.isPending }));
   return { tableros, generales, recargar: () => Promise.all(consultas.map((c) => c.refetch())) };

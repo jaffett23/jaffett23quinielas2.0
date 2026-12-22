@@ -5,9 +5,9 @@
  * (los partidos de la jornada, cada uno con sus dos equipos tocables), quién
  * sigue en pie en tu país y tu historial.
  */
-import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
+import { Redirect, useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { useFuncion } from "@/ui/funciones";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
@@ -16,6 +16,7 @@ import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { useElegir, useEnPie, useRetoUep, useUep } from "@/uep/datos";
 import { EnPie, Historial } from "@/uep/EnPie";
+import { errorUep } from "@/uep/errores";
 import { PartidoUep } from "@/uep/PartidoUep";
 import { Castigo, equipoPorId, Tableros } from "@/uep/Tableros";
 import { type TableroGrupo, useElegirEnGrupo, useTableros } from "@/uep/datos-tableros";
@@ -30,11 +31,6 @@ import { Vidrio } from "@/ui/Vidrio";
 import { useJalar } from "@/ui/recarga";
 
 type Pestana = "elegir" | "pie" | "historial";
-
-const ERRORES: Record<string, string> = {
-  equipo_vetado: t.gruposUep.errVetado, grupo_en_espera: t.gruposUep.errEspera, jornada_fuera_del_grupo: t.gruposUep.errFuera,
-  cerrado: t.uep.errCerrado, equipo_repetido: t.uep.errRepetido, eleccion_ya_cerrada: t.uep.errYaJuega, eliminado: t.uep.errFuera, uep_cerrado: t.home.uepPronto,
-};
 
 export default function UltimoEnPie() {
   const { clave, tablero } = useLocalSearchParams<{ clave: string; tablero?: string }>();
@@ -66,6 +62,9 @@ function Pantalla({ clave, inicial }: { clave: string; inicial: string }) {
   const { tableros, generales, recargar: recargarTableros } = useTableros(clave);
   const elegirEnGrupo = useElegirEnGrupo(clave);
   const [activo, setActivo] = useState(inicial);
+  // La pantalla se queda montada entre visitas: cada vez que se entra manda el tablero pedido. Sin
+  // esto, llegar desde un grupo dejaba el de la visita anterior y se elegía para el país (22 dic 2026).
+  useFocusEffect(useCallback(() => { setActivo(inicial); }, [inicial]));
   const tg = tableros.find((x) => x.grupo.id === activo) ?? null;
   const tb = tg?.tablero ?? null;
   const enGrupo = !!tg;
@@ -90,10 +89,7 @@ function Pantalla({ clave, inicial }: { clave: string; inicial: string }) {
   const eligioLocal = !!partidoMio && partidoMio.local.id === eleccion?.equipo_id;
   const vetado = enGrupo && mismaJornada ? tb?.vetado ?? null : null;
 
-  const alFallar = (err: unknown) => {
-    const clave = Object.keys(ERRORES).find((k) => String((err as { message?: string }).message ?? "").includes(k));
-    setAviso(clave ? ERRORES[clave]! : t.aviso.algoFallo);
-  };
+  const alFallar = (err: unknown) => setAviso(errorUep(err));
   const alElegir = (partido: number, equipo: number) => {
     setAviso(null);
     if (tg) elegirEnGrupo.mutate({ grupo: tg.grupo.id, partido, equipo }, { onError: alFallar });
@@ -125,7 +121,7 @@ function Pantalla({ clave, inicial }: { clave: string; inicial: string }) {
           <Vidrio style={e.cabeza}>
             <View style={e.cabezaFila}>
               <Text style={e.liga} numberOfLines={1}>{d.nombre}</Text>
-              {d.jornada || d.historial.length > 0 ? (
+              {(d.jornada || d.historial.length > 0) && !(enGrupo && vista === "elegir") ? (
                 <View style={e.vidas}>
                   <Corazones vidas={d.yo.vidas} compradas={d.yo.compradas} tamano={18} />
                   {ofrece ? <Hueco alPulsar={() => setHojaCorazon(true)} /> : null}
@@ -141,7 +137,7 @@ function Pantalla({ clave, inicial }: { clave: string; inicial: string }) {
             </Pressable>
           </Vidrio>
 
-          {d.yo.fuera && ofrece && corazon.data ? <TarjetaVolver estado={corazon.data} detalle={detalleFuera(d)} alPulsar={() => setHojaCorazon(true)} /> : <Situacion d={d} />}
+          {d.yo.fuera && ofrece && corazon.data ? <TarjetaVolver estado={corazon.data} detalle={detalleFuera(d)} alPulsar={() => setHojaCorazon(true)} /> : enGrupo && vista === "elegir" ? null : <Situacion d={d} />}
           {!d.yo.oficial && d.jornada ? (
             <View style={e.espectador} testID="uep-espectador">
               <Text style={e.espectadorTitulo}>{t.uep.espectador}</Text>
