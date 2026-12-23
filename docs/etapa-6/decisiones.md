@@ -2531,3 +2531,16 @@ nombre** (recomendada), **B · Por jornada de entrada**, **C · El recorrido**.
 - Se quitó «Nadie de tu país juega esta edición como oficial» cuando hay espectadores.
 - Probado a 390 px con respuestas simuladas: todos espectadores, mezcla con oficiales, nombre largo y, para la versión a
   la derecha, también a 340 px. Sin probar en el iPhone.
+
+**Pronos inscrito y los espectadores por antigüedad (089).** Pedido de Braulio, 22 dic 2026, 23:41 CDMX: «Pronos sigue
+sin aparecer en la premier. Acomoda a los ganadores del más antiguo al más reciente».
+
+- **Por qué faltaba:** solo aparecía después de elegir, y elige 24 horas antes del primer partido de la jornada (la J17
+  de la Premier empieza el 26 dic, 6:30 CDMX). Ahora `uep_inscribir_pronos()` lo inscribe en la edición en curso de cada
+  liga, dentro de `uep_asegurar_todas` (cada 6 horas). Elige cuando siempre y no pierde vidas antes de su primera elección.
+  También quedó en la Liga MX, como oficial, porque el Clausura aún no empieza.
+- **Orden** (lectura de «ganadores»: quienes siguen en pie): los espectadores, en país y en grupos, por su jornada de
+  entrada, de la más antigua a la más reciente; en la misma jornada, más vidas primero; sin vidas, al final. Los
+  oficiales conservan el orden del podio.
+- **Ensayada en producción** (deshecha) y **aplicada** por Claude el 22 dic 2026 (~23:50 CDMX); comprobada en las cinco
+  ligas. No cambia la app: no necesita OTA. Sin nadie eliminado hoy, «sin vidas, al final» no se vio con datos reales.
