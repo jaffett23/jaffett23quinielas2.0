@@ -2524,8 +2524,10 @@ nombre** (recomendada), **B · Por jornada de entrada**, **C · El recorrido**.
   resalte». Se lee «S14» / «J17» (la forma corta que ya usa el historial), en el azul de «Juegas como espectador»
   (`azulTinta`), solo en espectadores. El lector de pantalla dice «Desde la Semana 14».
 - **088** (`desde` en `uep_tabla` y `grupo_uep`): ensayada en una copia local y **aplicada por Braulio** en el SQL
-  Editor el 22 dic 2026 (~17:05 CDMX); comprobada en las cinco ligas. En la web y en `preview` (OTA f5107a87). Falta
-  `production`: espera su visto bueno en el iPhone.
+  Editor el 22 dic 2026 (~17:05 CDMX); comprobada en las cinco ligas. En la web y en `preview` (OTA f5107a87).
+- **A la derecha del nombre, no abajo** (pedido de Braulio, 22 dic 2026, 18:02 CDMX), después de la insignia IA. Si no
+  cabe, se recorta el nombre y nunca la jornada. **En las tiendas** con su visto bueno: OTA `production` d8c64132
+  (2.1.0) y cd61513a (2.0.0), desde main 3fae457.
 - Se quitó «Nadie de tu país juega esta edición como oficial» cuando hay espectadores.
-- Probado a 390 px con respuestas simuladas: todos espectadores, mezcla con oficiales y base sin la 088. Sin probar en
-  el iPhone.
+- Probado a 390 px con respuestas simuladas: todos espectadores, mezcla con oficiales, nombre largo y, para la versión a
+  la derecha, también a 340 px. Sin probar en el iPhone.
