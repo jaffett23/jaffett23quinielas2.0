@@ -149,9 +149,11 @@ export function cuerpoApns(e: Pick<Envio, "evento" | "props" | "terminar"> & { i
     event: e.evento,
     // El idioma viaja con las props: la tarjeta trae sus textos en los dos idiomas (no puede importar).
     "content-state": { name: NOMBRE_ACTIVIDAD[e.props.tipo], props: JSON.stringify({ ...e.props, idioma: e.idioma }) },
-    // Sin noticias en 10 minutos, iOS la marca como vieja: nunca enseña un marcador congelado como vivo.
-    "stale-date": t + 10 * MIN,
   };
+  // Sin noticias en 10 minutos, iOS la marca como vieja. En un «end» no va: el final no envejece y se
+  // queda 15 minutos, así que a los 10 iOS lo volvía a dibujar para nada (25 dic 2026: Bears–Packers
+  // terminó a las 15:19 CDMX, venció a las 15:29:35 y a las 15:30 la tarjeta estaba en blanco).
+  if (e.evento !== "end") aps["stale-date"] = t + 10 * MIN;
   if (e.evento === "start") {
     const aviso = avisoArranque(e.props, e.idioma);
     aps["attributes-type"] = "LiveActivityAttributes";

@@ -37,6 +37,8 @@ test("al terminar se manda el final, que se queda 15 minutos", () => {
   // Un «end» con el marcador final: iOS solo retira a su hora (dismissal-date) en un «end».
   assert.equal(aps.event, "end");
   assert.equal(aps["dismissal-date"], Math.floor(AHORA / 1000) + 900);
+  // Sin vencimiento: es lo que coincide con el final en blanco del 25 dic 2026.
+  assert.equal("stale-date" in aps, false);
   assert.equal(JSON.parse((aps["content-state"] as { props: string }).props).final, true);
 });
 test("Último en pie le quita el turno a la quiniela: termina una y arranca la otra", () => {
@@ -54,6 +56,7 @@ test("el arranque lleva aviso, atributos y content-state con props en texto", ()
   const e = planear(cand(), AHORA)[0]!;
   const aps = (cuerpoApns({ ...e, idioma: "es" }, AHORA) as { aps: Record<string, unknown> }).aps;
   assert.equal(aps["attributes-type"], "LiveActivityAttributes");
+  assert.equal(aps["stale-date"], Math.floor(AHORA / 1000) + 600);
   assert.deepEqual(aps.alert, { title: "ARS 0–0 CHE", body: "Tú 2–1" });
   const cs = aps["content-state"] as { name: string; props: string };
   assert.equal(cs.name, "PartidoQuiniela");

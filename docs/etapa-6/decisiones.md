@@ -473,6 +473,15 @@ Cómo quedó hecho (14 dic):
   volvió una de quiniela vacía. Arreglo: (1) la ingesta retira **al momento** lo que desaparece de
   los datos (prueba nueva); (2) 083: a igualdad, gana la jornada que ya está en pantalla, luego la
   calculada más reciente y luego el id. Sin cambio en la app.
+- **Final en blanco, 25 dic 2026** (captura de Braulio a las 15:30 CDMX). Bears–Packers terminó
+  21–19 y su «end» salió bien a las 15:19:35, con retiro a las 15:34:35 y vencimiento
+  (`stale-date`) a las 15:29:35. Al vencer, iOS vuelve a pedir el dibujo a la extensión; menos de
+  minuto y medio después la tarjeta estaba en blanco. El diseño, evaluado con esos mismos datos y
+  `isStale`, sale completo: no es del diseño ni de los datos. Arreglo en la ingesta: un «end» ya no
+  lleva vencimiento. **Sin verificar:** que el redibujo sea la causa (cuadra la hora, no hay
+  registro del teléfono) y que no vuelva; se ve en el próximo final. Contra: el 18 de diciembre un
+  «Final» mandado como «update» venció y siguió viéndose. Si reaparece en un partido en juego
+  (medio tiempo de la NFL), el siguiente sospechoso es el vencimiento de las actualizaciones.
 
 ## 5. Fantasy
 
