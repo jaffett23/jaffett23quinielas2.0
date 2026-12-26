@@ -2562,7 +2562,7 @@ sin aparecer en la premier. Acomoda a los ganadores del más antiguo al más rec
 - **Ensayada en producción** (deshecha) y **aplicada** por Claude el 22 dic 2026 (~23:50 CDMX); comprobada en las cinco
   ligas. No cambia la app: no necesita OTA. Sin nadie eliminado hoy, «sin vidas, al final» no se vio con datos reales.
 
-## 24. Último hilo, el primer minijuego · paso 1 (pedido 26 dic 2026, 10:59 CDMX)
+## 24. Último hilo, el primer minijuego (pedido 26 dic 2026, 10:59 CDMX)
 
 Braulio mandó un reel de referencia («Flag Wars»: bolas con bandera que se cortan los hilos dentro de un círculo) y pidió
 «un proyecto para crear este mini juego en la aplicación y hacer videos promocionales como éste».
@@ -2573,8 +2573,26 @@ Braulio mandó un reel de referencia («Flag Wars»: bolas con bandera que se co
   - Video: **A La guerra (para empezar)** · B ¿A quién le vas? · C Tú contra Pronos.
 - **Medido** con `medir.cjs`, 1,000 partidas por caso (parejo = 25 %): sin tocar 22 %, tocar al azar 25 %, apuntar 38 %;
   con C, apuntar los tres tiros da 18 %. Mediana de 29 s sin que nadie la toque y 18 s jugando la B.
-- **D1–D8 en espera de Braulio:** cómo se juega, estilo, primer video, nombre, dónde vive, quiénes son las bolas, Chispas y
-  cuándo (minijuegos es el lugar 12 de la prioridad del 21 de diciembre).
 - Para el paso 2: el motor usa `Math.cos` y `Math.sin` al arrancar; antes de que el servidor repita partidas hay que
   comprobar que Hermes y Node den lo mismo, o cambiarlos por una tabla.
 - Sin probar: en un teléfono real, y el sonido (solo se comprobó que no da error).
+
+**D1–D8 respondidas por Braulio** (26 dic 2026, 11:16 CDMX):
+
+- **D1** abre en «Elige y mira», y la persona escoge el modo entre los tres, el número de pelotas (mínimo 3) y si juega Pronos.
+- **D2** Noche. **D4** se llama «Último hilo». **D6** equipos y países.
+- **D3** los tres videos, uno por semana. **D8** el juego en cuanto se pueda; los videos, cuando el juego ya esté disponible.
+- **D5** en la pestaña de Pronos: menú de minijuegos arriba y Pronos abajo, por ahora. Pidió tres formas de manejarlo.
+- **D7** 5 Chispas por la primera victoria del día.
+
+**Paso 2 · la pestaña y preparar la partida.** Artefacto 93 (`93-minijuegos/`, https://claude.ai/artifact/VaXHhBP13akQTvLVB5rfMB):
+
+- La pestaña: **A Tarjetas (recomendada)** · B Discos · C Arena abierta. Se ve con un juego y con cuatro.
+- Preparar la partida: A Hoja de opciones · **B Sobre la arena (recomendada)** · C Directo a jugar. De 3 a 8 pelotas (el 8 es propuesta).
+- **D9–D13 en espera de Braulio:** pestaña, preparar, nombre de la pestaña («Juegos» recomendado), países con su playera
+  (recomendado) o su bandera, y si las 5 Chispas cuentan solo jugando tú contra Pronos (recomendado) o en los tres modos.
+- **Bandera de México:** la Ley sobre el Escudo, la Bandera y el Himno Nacionales, artículo 32 Bis, prohíbe usarla para
+  promover imagen, bienes o servicios (leído en el PDF de la Cámara de Diputados el 26 dic 2026).
+- **El motor** ya está en `packages/reglas/src/ultimo-hilo.ts`, con 10 pruebas: solo sumas, productos, divisiones y raíz
+  cuadrada, para que el servidor pueda repetir la partida (`repiteHilo`) antes de pagar. No está conectado a la app.
+- Probado en el navegador a 390 y 1280 px. Sin probar: un teléfono real y que Hermes y Node den la misma partida.

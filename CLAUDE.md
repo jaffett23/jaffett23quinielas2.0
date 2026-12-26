@@ -311,6 +311,7 @@ docs/proveedores/          qué se puede pedir a API-Sports y qué tiene ESPN
 | `orden-cierre.ts` | el orden de las ligas en Inicio |
 | `origen.ts` | de qué red llega la gente (`?r=`, cookie `jf_origen`, una visita por origen y día, los rastreadores no cuentan, la campaña de la tienda) · gemelo de la 080 |
 | `ritmo.ts` | en qué paso va quien llega (cuatro, ninguno espera al tiempo), cuándo insistir con los avisos y las filas alrededor de la tuya · los hechos los da `mi_ritmo` (085) |
+| `ultimo-hilo.ts` | el minijuego Último hilo: la partida sale de una semilla y los toques, y `repiteHilo` la vuelve a jugar en el servidor · sin senos ni cosenos a propósito |
 | `aviso-android.ts` | la franja de la prueba de Android en la app web: a quién, en qué paso y cuándo vuelve |
 | `enlace-grupo.ts` | el enlace de un grupo (`jaffett23.com/g/<código>`), su esquema, el código que espera y la sigla |
 | `favoritos.ts` | tus equipos en En vivo · el buscador con apodos, el tope por liga y qué partidos suben |
