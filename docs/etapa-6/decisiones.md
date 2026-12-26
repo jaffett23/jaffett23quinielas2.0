@@ -2637,3 +2637,18 @@ recibe el canal `production`, el mismo que la App Store. OTA `production` 2.1.0,
 
 - Sin la fila `minijuegos` en `funciones_activas`, solo lo ve la cuenta `brauliorobles23` (`apps/movil/src/juegos/abierto.ts`).
 - El juego no está en `main`: una OTA de `production` armada desde ahí lo quita de su iPhone. No rompe nada; hay que volver a mandarla.
+
+**Publicado para todos, y medido** (26 dic 2026, 15:21 CDMX). Braulio: «Último hilo ya funciona bien. Publícalo y prepara su video
+donde lo promocionamos. En la app mide cuánta gente lo juega y cuánto tiempo». El video va en otro hilo.
+
+- En `main` y en OTA `production` 2.1.0 y 2.0.0, iPhone y Android. `minijuegos` es ya como las demás funciones: sin fila está
+  encendido; se apaga con `insert into public.funciones_activas (clave, pais_codigo, activa) values ('minijuegos', null, false);`.
+- **090 `minijuegos_dias`**: una fila por persona, día y modo con partidas, terminadas y segundos, 90 días. La app avisa al empezar
+  (cuenta aunque se cierre a media partida) y al acabar, salir o irse a segundo plano (`apps/movil/src/juegos/uso.ts`). «Tú la
+  mueves» y «Tres tiros» empiezan con el primer toque; el tiempo no incluye preparar ni ver el resultado.
+- **Panel › Tablero**, «Último hilo · 7 días»: cuántas personas jugaron, tiempo, partidas y cada modo, contra los 7 días anteriores.
+  Cuenta a la misma gente que el tablero. Del tiempo por persona se dice la mediana: con poca gente, una sola mueve el promedio.
+- **Aviso de privacidad v8**, cambio menor, como el v5 (los días en que se abre la app) y el v7: dice qué se suma y que dura 90 días.
+- Probado: ensayo de 9 pruebas en una copia local mínima; el juego en el navegador (terminar, salir a media partida y no tocar);
+  las cuentas del panel con su prueba. Sin probar en un teléfono con la base real.
+- Mientras la 090 no esté aplicada, el juego funciona igual y no se cuenta nada.

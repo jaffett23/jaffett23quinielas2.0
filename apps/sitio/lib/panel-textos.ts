@@ -165,6 +165,26 @@ export const EMBUDO = {
   } as Record<string, string>,
 };
 
+// ── Minijuegos (090) ────────────────────────────────────────────────────────
+/** 45 s · 12 min · 3 h 20 min */
+export const tiempo = (s: number) => {
+  if (Math.round(s) < 60) return `${Math.round(s)} s`;
+  const m = Math.round(s / 60);
+  return m < 60 ? `${m} min` : `${cifra.format(Math.floor(m / 60))} h${m % 60 ? ` ${m % 60} min` : ""}`;
+};
+export const MINIJUEGOS = {
+  titulo: "Último hilo · 7 días",
+  personas: "Jugaron", partidas: "Partidas", tiempo: "Tiempo jugado",
+  nPersonas: (n: number) => (n === 1 ? "1 persona" : `${cifra.format(n)} personas`),
+  piePersonas: (hoy: number) => `Hoy: ${cifra.format(hoy)}`,
+  piePartidas: (porPersona: string) => `${porPersona} por persona`,
+  pieTiempo: (mediana: number) => `La mitad jugó más de ${tiempo(mediana)}`,
+  nadie: "Nadie ha jugado en 7 días.",
+  columnas: ["Modo", "Jugaron", "Partidas", "Terminadas", "Tiempo", "Por partida"],
+  modo: { mira: "Elige y mira", mueve: "Tú la mueves", tiros: "Tres tiros" } as Record<string, string>,
+  pie: (d: string | null) => (d ? `Desde el ${enDia(d)}. El tiempo cuenta solo durante la partida.` : "Empieza a contarse con la primera partida."),
+};
+
 // ── Seis mejoras del panel (078, artefacto 69, elegido el 18 dic 2026) ──────
 const plural = (n: number, uno: string, varios: string) => `${cifra.format(n)} ${n === 1 ? uno : varios}`;
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });

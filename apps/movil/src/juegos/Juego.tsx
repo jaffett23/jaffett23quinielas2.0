@@ -18,6 +18,7 @@ import { useCuadros } from "./cuadros";
 import type { Elenco } from "./elenco";
 import { RobotChico } from "./Iconos";
 import { Partida } from "./partida";
+import { useUso } from "./uso";
 
 const enTelefono = Platform.OS !== "web";
 const golpe = () => { if (enTelefono) void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); };
@@ -33,6 +34,7 @@ export function Juego({ lado, elenco, activo }: { lado: number; elenco: Elenco; 
 function Tablero({ lado, elenco, activo, alRepetir }: { lado: number; elenco: Elenco; activo: boolean; alRepetir: () => void }) {
   const { modo, pelotas, dePronos } = elenco;
   const [partida] = useState(() => new Partida(elenco));
+  const uso = useUso(modo);
   const cuadro = useSharedValue(useState(() => partida.cuadro())[0]);
   const [cuentas, setCuentas] = useState<number[]>(() => partida.e.bolas.map((b) => b.hilos.length));
   const [final, setFinal] = useState<Final | null>(null);
@@ -41,7 +43,7 @@ function Tablero({ lado, elenco, activo, alRepetir }: { lado: number; elenco: El
   /** Lo que cambia en cada cuadro y no se dibuja con React. */
   const j = useRef({ corre: modo === "mira", espera: modo === "tiros", detenida: 0, dedo: null as { x: number; y: number } | null, pulso: 0, cerro: false }).current;
 
-  const cierra = (f: Final) => { j.cerro = true; setFinal(f); };
+  const cierra = (f: Final) => { j.cerro = true; uso.termina(); setFinal(f); };
   const escucha = (v: EventoHilo) => {
     if (j.cerro) return;
     if (v.tipo === "fuera" && v.bola === 0 && modo !== "mira") {
@@ -59,6 +61,8 @@ function Tablero({ lado, elenco, activo, alRepetir }: { lado: number; elenco: El
   };
 
   useCuadros(activo, (dt) => {
+    if (modo === "mira" && !j.cerro) uso.empieza();
+    uso.suma(dt);
     const e = partida.e, tuya = e.bolas[0]!;
     const alto = () => {
       if (modo !== "tiros" || !tuya.vivo || e.paso <= j.detenida || !HILO.tiros.includes(e.paso)) return false;
@@ -85,6 +89,7 @@ function Tablero({ lado, elenco, activo, alRepetir }: { lado: number; elenco: El
   const manda = (p: { x: number; y: number }) => {
     if (!partida.toca(p.x * 1000, p.y * 1000)) return;
     golpe();
+    uso.empieza();
     j.corre = true; j.espera = false; j.dedo = null;
     if (modo === "tiros") { j.detenida = partida.e.paso; setTiros((n) => n - 1); }
     setEmpezo(true);

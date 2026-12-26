@@ -10,9 +10,10 @@
 import { CAJON } from "../../../../lib/panel-textos";
 import { extrasDe } from "../../../../lib/panel-piezas";
 import { llamar } from "../../../../lib/supabase-servidor";
-import type { Embudo as DatosEmbudo, ListaCuentas, PiezaBase, Tablero } from "../../tipos";
+import type { Embudo as DatosEmbudo, ListaCuentas, Minijuegos as DatosMinijuegos, PiezaBase, Tablero } from "../../tipos";
 import { Cajon } from "./Cajon";
 import { Embudo } from "./Embudo";
+import { Minijuegos } from "./Minijuegos";
 import { Vista } from "./Vista";
 
 type Busqueda = { cajon?: string; otro?: string };
@@ -21,16 +22,19 @@ export default async function TableroPanel({ searchParams }: { searchParams: Pro
   const q = await searchParams;
   const def = q.cajon ? CAJON[q.cajon] : undefined;
   const elegido = def ? (q.otro === "1" && def.otro ? def.otro : def) : undefined;
-  const [t, lista, piezas, embudo] = await Promise.all([
+  const [t, lista, piezas, embudo, minijuegos] = await Promise.all([
     llamar<Tablero>("admin_tablero"),
     elegido ? llamar<ListaCuentas>("admin_lista_cuentas", { p_filtro: elegido.filtro, p_orden: "ultima", p_pagina: 1, p_buscar: null }) : Promise.resolve(null),
     elegido ? llamar<PiezaBase[]>("piezas_extra").catch(() => []) : Promise.resolve([]),
     // Sin la 085 aplicada, el tablero sigue saliendo sin esta sección.
     llamar<DatosEmbudo>("admin_embudo").catch(() => null),
+    // Igual, sin la 090.
+    llamar<DatosMinijuegos>("admin_minijuegos").catch(() => null),
   ]);
   return (
     <>
       <Vista t={t} abierta={def ? q.cajon : undefined} />
+      {minijuegos ? <Minijuegos d={minijuegos} /> : null}
       {embudo ? <Embudo d={embudo} /> : null}
       {def && elegido && lista ? <Cajon clave={q.cajon!} def={def} otro={q.otro === "1"} titulo={elegido.titulo} lista={lista} extras={extrasDe(piezas)} /> : null}
     </>
