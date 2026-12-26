@@ -315,6 +315,10 @@ ya evita. Si alguien reescribe el envío, que no las pierda:
   Champions sola en juego: la consulta de 30 s no actualizó nada durante 30 minutos hasta que
   `parametroLive` lo resolvió. Lo vimos porque el marcador solo cambiaba a los :x0 y :x5.
 
+- **La NFL manda `status.short: null` entre cuartos** (`long: "End of Period"`), y `games?live=all` no
+  trae ese partido. Pasó el 25 de diciembre de 2026: «programado» por omisión borró el marcador a
+  medio juego y cerró las tarjetas. Un estado desconocido con marcador se trata como en juego.
+
 - **Vercel no instalaba dependencias nuevas de otros workspaces** (8 de diciembre de 2026): con
   la caché restaurada, su `npm install` contestaba «up to date in 1s» y faltaban `expo-widgets` y
   `patch-package`; la exportación web de la app tronó. `apps/sitio/vercel.json` fija

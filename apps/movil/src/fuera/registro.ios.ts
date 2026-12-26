@@ -86,6 +86,9 @@ async function entregarToken(inst: string, tipo: Tipo, a: Tarjeta, token: string
 
 const TIPOS: Tipo[] = ["quiniela", "uep", "fantasy"];
 
+/** Cada cuánto se busca una tarjeta nueva mientras la app corre. */
+const CADA_VIGILANCIA_MS = 5_000;
+
 /** A cada tarjeta se le pone escucha una sola vez por arranque de la app. */
 const enganchadas = new Set<string>();
 
@@ -141,7 +144,7 @@ async function arrancarLocal(inst: string, suscripciones: { remove(): void }[]) 
   // Una a la vez: la anterior se cierra antes de abrir la nueva.
   for (const tipo of TIPOS) for (const a of fabricas[tipo].getInstances()) await a.end("immediate").catch(() => {});
   const props = { ...propsDe(p, turno.tipo, Date.now()), idioma: mia.idioma };
-  const nueva = fabricas[turno.tipo].start(props, enlaceDe(p.liga, p.partido_id, turno.tipo), new Date(Date.now() + 10 * 60_000));
+  const nueva = fabricas[turno.tipo].start(props, enlaceDe(p.liga, p.partido_id, turno.tipo));
   const id = nueva.getId();
   await guardarLocales({ [id]: turno });
   suscripciones.push(nueva.addPushTokenListener((e) => { void tokenDeActividad(inst, turno.partido_id, turno.tipo, e.pushToken).catch(() => {}); }));
@@ -161,6 +164,19 @@ export function arrancarFuera(): () => void {
     await engancharTarjetas(inst, suscripciones);
     await arrancarLocal(inst, suscripciones);
   };
+  // Una tarjeta que arranca el servidor no avisa a JavaScript: iOS despierta la app unos segundos en
+  // segundo plano, pero sin pasar a «active», y nadie la enganchaba. Sin token no recibe marcador ni
+  // final (25 dic 2026: dos tarjetas de la NFL trabadas). Se mira si hay una nueva; sin ella, no
+  // sale ninguna petición.
+  let ocupado = false;
+  const vigilar = setInterval(() => {
+    if (ocupado || !fabricas) return;
+    try {
+      if (!TIPOS.some((t) => fabricas![t].getInstances().some((a) => !enganchadas.has(a.getId())))) return;
+    } catch { return; }
+    ocupado = true;
+    void paso().catch(anotar("vigilar")).finally(() => { ocupado = false; });
+  }, CADA_VIGILANCIA_MS);
   void (async () => {
     const { addPushToStartTokenListener } = require("expo-widgets") as typeof import("expo-widgets");
     const inst = await instalacion();
@@ -168,7 +184,7 @@ export function arrancarFuera(): () => void {
     await paso();
   })().catch(anotar("arrancar"));
   const alVolver = AppState.addEventListener("change", (s) => { if (s === "active") void paso().catch(anotar("paso")); });
-  return () => { vivo = false; alVolver.remove(); suscripciones.splice(0).forEach((s) => s.remove()); enganchadas.clear(); };
+  return () => { vivo = false; clearInterval(vigilar); alVolver.remove(); suscripciones.splice(0).forEach((s) => s.remove()); enganchadas.clear(); };
 }
 
 /** Lo que dibujan los widgets: lo calcula widgetsDe (reglas) y aquí solo se entrega. */

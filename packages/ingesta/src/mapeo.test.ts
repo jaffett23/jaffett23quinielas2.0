@@ -21,8 +21,8 @@ test("estatus: lo que no conocemos es programado, nunca final", () => {
   assert.equal(estatusFutbol("PST"), "pospuesto");
   assert.equal(estatusFutbol("2H"), "en_curso");
   assert.equal(estatusFutbol("XYZ"), "programado");
-  assert.equal(estatusAmericano("AOT"), "final");
-  assert.equal(estatusAmericano("Q3"), "en_curso");
+  assert.equal(estatusAmericano({ short: "AOT" }), "final");
+  assert.equal(estatusAmericano({ short: "Q3" }), "en_curso");
 });
 
 test("Liga MX: el torneo es la temporada", () => {
