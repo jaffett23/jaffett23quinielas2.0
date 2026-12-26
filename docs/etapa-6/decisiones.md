@@ -490,6 +490,9 @@ Cómo quedó hecho (14 dic):
   diciembre una vencida se siguió viendo) y que iOS dé tiempo a entregar el token en segundo plano.
   Si alguien cierra la app deslizándola, puede que iOS no la despierte.
   Publicado en production 2.1.0 (`0661bca9`) con el visto bueno de Braulio, 25 dic 2026, 21:49 CDMX.
+  **Visto en su iPhone el 26 dic 2026, 11:08 CDMX:** la de Fantasy J17 entregó su token, enseña lo mismo
+  que la base (23 pts) y sigue completa más de 11 minutos después de su cierre (10:56:34). Falta ver una
+  de la NFL que pase de un cuarto a otro.
 
 ## 5. Fantasy
 
