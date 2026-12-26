@@ -9,6 +9,7 @@ import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { usePendientesSociales } from "@/amigos/datos";
 import { Campana } from "@/avisos/Avisos";
+import { useMinijuegos } from "@/juegos/abierto";
 import { VEINTITRES_MARCO, VEINTITRES_PROPORCION, VEINTITRES_TRAZO } from "@/marca/veintitres";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
@@ -19,7 +20,7 @@ type BottomTabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>["tab
 
 /** Aquí Inicio va primero: en una lista se lee de arriba abajo, no desde el centro. */
 const ORDEN: RutaPestana[] = ["index", "vivo", "grupos", "pronos", "yo"];
-const ROTULO: Record<RutaPestana, string> = { vivo: t.nav.vivo, grupos: t.nav.grupos, index: t.nav.home, pronos: t.nav.juegos, yo: t.nav.yo };
+const ROTULO: Record<RutaPestana, string> = { vivo: t.nav.vivo, grupos: t.nav.grupos, index: t.nav.home, pronos: t.nav.pronos, yo: t.nav.yo };
 const TIENDAS = { apple: "https://apps.apple.com/mx/app/jaffett23-quinielas/id6808300755", google: "https://play.google.com/store/apps/details?id=com.jaffett23.app" } as const;
 
 function Sello({ lado }: { lado: number }) {
@@ -32,6 +33,7 @@ function Sello({ lado }: { lado: number }) {
 }
 
 export function BarraLateral({ state, navigateToTab }: BottomTabBarProps) {
+  const juegos = useMinijuegos().activa;
   const nombre = state.routes[state.index]?.name ?? "";
   // Dentro de un grupo sigue encendida Grupos; en un minijuego, Juegos; dentro de una liga o de Último en pie, Inicio.
   const activa: RutaPestana = nombre.startsWith("grupo/") ? "grupos" : nombre.startsWith("juegos/") ? "pronos" : (ORDEN as string[]).includes(nombre) ? (nombre as RutaPestana) : "index";
@@ -50,8 +52,8 @@ export function BarraLateral({ state, navigateToTab }: BottomTabBarProps) {
           const on = activa === ruta;
           return (
             <Pressable key={ruta} onPress={() => ir(ruta)} style={({ hovered }: { hovered?: boolean }) => [e.fila, on && e.filaActiva, !on && hovered && e.filaSobre]} accessibilityRole="tab" accessibilityState={{ selected: on }} testID={`riel-${ruta}`}>
-              <View style={e.icono}>{ruta === "index" ? <Sello lado={24} /> : <IconoPestana ruta={ruta} activo={on} />}</View>
-              <Text style={[e.rotulo, on && e.rotuloActivo]}>{ROTULO[ruta]}</Text>
+              <View style={e.icono}>{ruta === "index" ? <Sello lado={24} /> : <IconoPestana ruta={juegos && ruta === "pronos" ? "juegos" : ruta} activo={on} />}</View>
+              <Text style={[e.rotulo, on && e.rotuloActivo]}>{juegos && ruta === "pronos" ? t.nav.juegos : ROTULO[ruta]}</Text>
               {(cuenta[ruta] ?? 0) > 0 ? <View style={e.globo}><Text style={e.globoTexto}>{cuenta[ruta]}</Text></View> : null}
             </Pressable>
           );

@@ -17,6 +17,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BarraJornadas } from "@/liga/BarraJornadas";
 import { useLiga, useMisPuntos } from "@/liga/datos";
 import { FichaPartido } from "@/liga/FichaPartido";
+import { useMinijuegos } from "@/juegos/abierto";
 import { TarjetaHilo } from "@/juegos/Tarjeta";
 import { useGuardarPronos, usePronos } from "@/pronos/datos";
 import { CintaJornada, Duelo, RejillaPartidos, Resumen, Retos } from "@/pronos/Piezas";
@@ -24,7 +25,6 @@ import { useSesion } from "@/sesion/Sesion";
 import { useRetoUep } from "@/uep/datos";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
-import { useFuncion } from "@/ui/funciones";
 import { Luces } from "@/ui/Luces";
 import { useJalar } from "@/ui/recarga";
 
@@ -38,7 +38,7 @@ export default function PestanaPronos() {
   const guardar = useGuardarPronos(liga, jornada);
   const d = pronos.data;
   const router = useRouter();
-  const minijuegos = useFuncion("minijuegos").activa;
+  const minijuegos = useMinijuegos().activa;
   // Al bajar a Pronos, la partida de muestra se detiene.
   const [arriba, setArriba] = useState(true);
   // `pronos_abierto` solo dice la jornada que se mira; la que se juega la dice la liga.

@@ -2610,7 +2610,9 @@ pestaña se llama «Juegos» · **D12** los países, con su playera · **D13** l
 - Equipos: los de tus ligas (`equipos_para_elegir`), con tu favorito primero, y 27 países. **Los colores de los países
   son de memoria, sin cotejar** con la playera de este año.
 - Los rivales los escoge `elenco-hilo.ts` para que no se confundan los colores.
-- Interruptor `minijuegos` en `funciones_activas`: sin fila está encendido; una fila con `activa = false` lo esconde.
+- Interruptor `minijuegos` en `funciones_activas`, al revés que los demás: **sin fila está apagado**. Se abre para todos con
+  `insert into public.funciones_activas (clave, pais_codigo, activa) values ('minijuegos', null, true);`. Mientras tanto solo lo ve
+  la cuenta `brauliorobles23` (`juegos/abierto.ts`): Braulio lo prueba en su TestFlight, que comparte canal con las tiendas.
 - La tarjeta no lleva «5 hoy» todavía: las Chispas llegan con su migración (la 090 o la siguiente libre).
 - Cada partida guarda su semilla y sus toques. 360 partidas jugadas con el código de la app y repetidas con `repiteHilo`:
   mismo lugar y mismos pasos en todas.

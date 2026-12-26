@@ -9,13 +9,13 @@ import { Redirect, useIsFocused, useRouter } from "expo-router";
 import { useEffect, useEffectEvent, useState } from "react";
 import { ActivityIndicator, BackHandler, Platform, Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useMinijuegos } from "@/juegos/abierto";
 import { type Ajustes, ajustesValidos, armarElenco, type Elenco, recordar, useGrupos } from "@/juegos/elenco";
 import { Icono } from "@/juegos/Iconos";
 import { Juego } from "@/juegos/Juego";
 import { Preparar } from "@/juegos/Preparar";
 import { color, fuente } from "@/tema";
 import { t } from "@/textos";
-import { useFuncion } from "@/ui/funciones";
 import { Luces } from "@/ui/Luces";
 import { useEscritorio } from "@/ui/pantalla";
 
@@ -25,7 +25,7 @@ const LO_DEMAS = 336;
 export default function UltimoHilo() {
   const margen = useSafeAreaInsets(), { width, height } = useWindowDimensions();
   const router = useRouter(), enfocada = useIsFocused(), escritorio = useEscritorio();
-  const funcion = useFuncion("minijuegos");
+  const funcion = useMinijuegos();
   const { grupos, cargando } = useGrupos();
   const [elegidos, setElegidos] = useState<Ajustes | null>(null);
   const [jugando, setJugando] = useState<Elenco | null>(null);
