@@ -2,8 +2,8 @@
  * JAFFETT23 · Último hilo, el primer minijuego
  * ---------------------------------------------------------------------------
  * Bolas con los colores de un equipo o un país rebotan dentro de un círculo. Al
- * cruzar los hilos de otra, se los cortan; al tocar la pared, ganan dos. Gana la
- * última que conserve uno. Artefactos 92 y 93; decisiones.md §24, 26 dic 2026.
+ * pasar por los hilos de otra, los cortan todos; al tocar la pared, ganan cinco.
+ * Gana la última que conserve uno. Artefactos 92 y 93; decisiones.md §24, 26 dic 2026.
  *
  * La misma semilla y los mismos toques dan siempre la misma partida, en el
  * teléfono y en el servidor: así se comprueba una victoria sin creerle al
@@ -22,7 +22,6 @@ export type BolaHilo = PuntoHilo & {
   quien: QuienHilo; vivo: boolean; vx: number; vy: number; vel: number;
   /** Paso desde el que puede volver a impulsarse. */ listo: number;
   /** Paso en el que Pronos decide su siguiente impulso. */ piensa: number;
-  /** Paso desde el que puede volver a cortar. */ corta: number;
   hilos: PuntoHilo[];
 };
 export type EventoHilo =
@@ -43,7 +42,11 @@ export const HILO = {
   minBolas: 3, maxBolas: 8,
   /** Entre todas nunca pasan de 200 al arrancar: es lo que se dibuja en cada cuadro. */
   hilosPorBola: 50, hilosEnTotal: 200,
-  recarga: 132, corte: 8, nuevos: 2, gracia: 60,
+  recarga: 132,
+  /** Lo que corta es la pelota como se ve, con su borde: todo hilo que toca se rompe. */
+  alcance: 0.082 * 1.06,
+  /** Cada rebote da cinco hilos abiertos en abanico, para que un solo paso no se los lleve todos. */
+  nuevos: 5, abanico: 0.3, topeHilos: 60,
   /** Desde aquí la pared ya no da hilos, para que la partida acabe. */
   sinHiloNuevo: 30 * 120,
   tope: 90 * 120,
@@ -51,7 +54,7 @@ export const HILO = {
   tiros: [0, 960, 1920] as readonly number[],
 } as const;
 
-const { dt: DT, radio: R, velocidad: VEL } = HILO;
+const { dt: DT, radio: R, alcance: A, velocidad: VEL } = HILO;
 const VUELTA = 6.283185307179586;
 
 /** Mulberry32: enteros de 32 bits, idéntico en todos los motores. */
@@ -97,7 +100,7 @@ export function creaHilo(semilla: number, quien: QuienHilo[]): PartidaHilo {
     const v = i / n - 0.25, lugar = enElAro(v), rumbo = enElAro(azar());
     return {
       quien: q, vivo: true, x: lugar.x * 0.5, y: lugar.y * 0.5, vx: rumbo.x * VEL, vy: rumbo.y * VEL, vel: VEL,
-      listo: 0, piensa: 40 + Math.floor(azar() * 80), corta: 0,
+      listo: 0, piensa: 40 + Math.floor(azar() * 80),
       hilos: Array.from({ length: hilos }, (_, k) => enElAro(v + ancho * ((2 * k) / (hilos - 1) - 1))),
     };
   });
@@ -154,8 +157,8 @@ export function avanzaHilo(e: PartidaHilo): EventoHilo[] {
     // Un rebote nunca es perfecto: sin esto, una bola sola repetiría el mismo camino.
     const g = (e.azar() - 0.5) * 0.5, gx = b.vx - b.vy * g, gy = b.vy + b.vx * g;
     b.vx = gx; b.vy = gy;
-    if (e.paso < HILO.sinHiloNuevo) for (let k = 0; k < HILO.nuevos; k++) {
-      const s = (k - (HILO.nuevos - 1) / 2) * 0.06, hx = nx - ny * s, hy = ny + nx * s, l = largo(hx, hy);
+    if (e.paso < HILO.sinHiloNuevo) for (let k = 0; k < HILO.nuevos && b.hilos.length < HILO.topeHilos; k++) {
+      const s = (k - (HILO.nuevos - 1) / 2) * HILO.abanico, hx = nx - ny * s, hy = ny + nx * s, l = largo(hx, hy);
       b.hilos.push({ x: hx / l, y: hy / l });
     }
     pasa.push({ tipo: "pared", bola: i, x: nx, y: ny });
@@ -171,20 +174,16 @@ export function avanzaHilo(e: PartidaHilo): EventoHilo[] {
     pasa.push({ tipo: "choque", x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 });
   }
 
-  // Cada bola corta un hilo a la vez; el turno rota para que ningún lugar de salida lleve ventaja.
-  const turno = e.paso % vivas.length;
-  for (let t = 0; t < vivas.length; t++) {
-    const i = vivas[(t + turno) % vivas.length]!, b = e.bolas[i]!;
+  // Una pelota rompe todos los hilos ajenos que toca, de punta a punta: también junto a la pared.
+  for (const i of vivas) {
+    const b = e.bolas[i]!;
     b.hilos = b.hilos.filter((h) => {
       const lx = h.x - b.x, ly = h.y - b.y, l2 = lx * lx + ly * ly || 1e-9;
       for (const j of vivas) {
-        const o = e.bolas[j]!;
-        if (j === i || o.corta > e.paso || e.paso < HILO.gracia) continue;
-        const u = ((o.x - b.x) * lx + (o.y - b.y) * ly) / l2;
-        if (u <= 0.04 || u > 1) continue;
+        if (j === i) continue;
+        const o = e.bolas[j]!, u = Math.max(0, Math.min(1, ((o.x - b.x) * lx + (o.y - b.y) * ly) / l2));
         const x = b.x + u * lx, y = b.y + u * ly, ex = x - o.x, ey = y - o.y;
-        if (ex * ex + ey * ey >= R * R * 0.55) continue;
-        o.corta = e.paso + HILO.corte;
+        if (ex * ex + ey * ey >= A * A) continue;
         pasa.push({ tipo: "corte", bola: i, por: j, x, y });
         return false;
       }

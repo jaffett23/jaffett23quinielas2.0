@@ -14,8 +14,8 @@ import type { Cuadro } from "./partida";
 
 const Trazo = Animated.createAnimatedComponent(Path);
 const Vuelta = Animated.createAnimatedComponent(Circle);
-/** La pelota mide 50 dentro de una caja de 240: lo demás es su resplandor y el aro de la tuya. */
-const CAJA = 240, BOLA = 50, ARO = 83, LARGO_ARO = 2 * Math.PI * ARO;
+/** La pelota mide 50 dentro de una caja de 240: lo demás es su resplandor. El aro de la tuya va pegado a ella: más abierto, parecía que los hilos la atravesaban. */
+const CAJA = 240, BOLA = 50, ARO = 61, LARGO_ARO = 2 * Math.PI * ARO;
 
 type Props = { lado: number; elenco: Elenco; cuadro: SharedValue<Cuadro>; aro?: boolean; rotulos?: { tu: string; pronos: string }; children?: ReactNode };
 
@@ -95,7 +95,7 @@ function Bola({ i, lado, pelota, tinte, cuadro, aro, rotulo }: BolaProps) {
         <Circle r={105} fill={`url(#luz${id})`} />
         <G clipPath={`url(#corte${id})`}>{pelota ? <Colores p={pelota} /> : <Robot />}</G>
         <Circle r={BOLA} fill="none" stroke={tinte} strokeWidth={6} />
-        {aro ? <Vuelta r={ARO} fill="none" stroke={color.lima} strokeWidth={11} strokeDasharray={[LARGO_ARO, LARGO_ARO]} animatedProps={recarga} strokeLinecap="butt" transform="rotate(-90)" /> : null}
+        {aro ? <Vuelta r={ARO} fill="none" stroke={color.lima} strokeWidth={10} strokeDasharray={[LARGO_ARO, LARGO_ARO]} animatedProps={recarga} strokeLinecap="butt" transform="rotate(-90)" /> : null}
       </Svg>
       {rotulo ? <View style={[e.rotulo, { top: caja * 0.86 }]}><Text style={[e.rotuloTexto, i ? e.rotuloPronos : e.rotuloTu]} numberOfLines={1}>{rotulo}</Text></View> : null}
     </Animated.View>

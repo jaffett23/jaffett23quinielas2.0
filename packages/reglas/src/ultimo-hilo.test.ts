@@ -60,6 +60,31 @@ test("de 3 a 8 bolas, nunca más de 200 hilos al arrancar y siempre hay un orden
   assert.throws(() => quienesHilo("mueve", 4, 1, 1), RangeError);
 });
 
+test("una pelota rompe todos los hilos que toca: al final de cada paso ninguno la atraviesa", () => {
+  for (const n of [3, 4, 8]) for (let s = 1; s <= 3; s++) {
+    const e = creaHilo(s, quienesHilo("mueve", n, 0, 1));
+    while (!e.fin) {
+      avanzaHilo(e);
+      for (const b of e.bolas) if (b.vivo) for (const h of b.hilos) for (const o of e.bolas) {
+        if (o === b || !o.vivo) continue;
+        // Se mide con puntos sobre el hilo, sin usar la cuenta del motor.
+        for (let k = 0; k <= 24; k++) {
+          const d = Math.hypot(b.x + ((h.x - b.x) * k) / 24 - o.x, b.y + ((h.y - b.y) * k) / 24 - o.y);
+          if (d < HILO.radio) assert.fail(`semilla ${s}, ${n} pelotas, paso ${e.paso}: un hilo quedó a ${d.toFixed(3)}`);
+        }
+      }
+    }
+  }
+});
+
+test("la partida ni se acaba en un parpadeo ni se eterniza", () => {
+  for (const n of [3, 4, 8]) {
+    const dura = Array.from({ length: 200 }, (_, s) => hastaElFin(creaHilo(s + 1, quienesHilo("mira", n, 0, null))).paso / 120).sort((a, b) => a - b);
+    assert.ok(dura[100]! > 12 && dura[100]! < 35, `${n} pelotas: ${dura[100]}`);
+    assert.ok(dura.at(-1)! < 60, `${n} pelotas: ${dura.at(-1)}`);
+  }
+});
+
 test("en «mira» nadie mueve nada; Pronos solo juega si se le invita", () => {
   assert.deepEqual(quienesHilo("mira", 3, 0, 1), ["solo", "solo", "solo"]);
   assert.deepEqual(quienesHilo("mueve", 3, 0, 1), ["tu", "pronos", "solo"]);

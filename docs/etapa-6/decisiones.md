@@ -2618,3 +2618,14 @@ pestaña se llama «Juegos» · **D12** los países, con su playera · **D13** l
   cuadros por segundo, sin desborde y sin errores. Sin probar: un teléfono real (fluidez, vibración, lector de pantalla)
   y que Hermes dé la misma partida que Node.
 - En la arena, Pronos es el robot azul y rosa del artefacto 93; en el resto de la app sigue siendo el verde lima.
+
+**La pelota corta todos los hilos que toca** (26 dic 2026). Braulio lo probó y preguntó (12:07 CDMX): «se supone que la bolita
+rompe todos los hilos que toca? Porque no veo que eso lo haga bien». Tenía razón: para que las partidas no fueran tan cortas,
+cada pelota cortaba un hilo a la vez, nada en el primer medio segundo, y solo cerca de su centro.
+
+- Ahora rompe todo hilo ajeno que toca, desde el primer instante y con todo su tamaño. Una prueba revisa cada paso de varias
+  partidas y falla si un hilo queda atravesando una pelota.
+- Para que duren, cada rebote da 5 hilos en abanico (antes 2 juntos), hasta 60 por pelota.
+- Medido, 600 partidas por caso: medianas de 18 s con 4 pelotas y 23 s con 8, sin tocar, y 8 s en «Tú la mueves». Con 4, tocar al
+  azar gana 29 % y apuntar 55 % (antes 25 y 38). Por lugar de salida, 3,000 partidas: 25.1, 24.9, 24.2 y 25.8 %.
+- El aro lima de tu pelota va pegado a ella: más abierto, los hilos se veían dentro del aro sin romperse.
