@@ -2561,3 +2561,20 @@ sin aparecer en la premier. Acomoda a los ganadores del más antiguo al más rec
   oficiales conservan el orden del podio.
 - **Ensayada en producción** (deshecha) y **aplicada** por Claude el 22 dic 2026 (~23:50 CDMX); comprobada en las cinco
   ligas. No cambia la app: no necesita OTA. Sin nadie eliminado hoy, «sin vidas, al final» no se vio con datos reales.
+
+## 24. Último hilo, el primer minijuego · paso 1 (pedido 26 dic 2026, 10:59 CDMX)
+
+Braulio mandó un reel de referencia («Flag Wars»: bolas con bandera que se cortan los hilos dentro de un círculo) y pidió
+«un proyecto para crear este mini juego en la aplicación y hacer videos promocionales como éste».
+
+- **Artefacto 92** (`92-ultimo-hilo/`, https://claude.ai/artifact/KKR8uUKAJ9PFM1vwXEQ49U), jugable. Nada construido en la app.
+  - Cómo se juega: A Elige y mira · **B Tú la mueves (recomendada)** · C Tres tiros.
+  - Estilo: **A Noche (recomendada)** · B Cristal · C Muñequitos.
+  - Video: **A La guerra (para empezar)** · B ¿A quién le vas? · C Tú contra Pronos.
+- **Medido** con `medir.cjs`, 1,000 partidas por caso (parejo = 25 %): sin tocar 22 %, tocar al azar 25 %, apuntar 38 %;
+  con C, apuntar los tres tiros da 18 %. Mediana de 29 s sin que nadie la toque y 18 s jugando la B.
+- **D1–D8 en espera de Braulio:** cómo se juega, estilo, primer video, nombre, dónde vive, quiénes son las bolas, Chispas y
+  cuándo (minijuegos es el lugar 12 de la prioridad del 21 de diciembre).
+- Para el paso 2: el motor usa `Math.cos` y `Math.sin` al arrancar; antes de que el servidor repita partidas hay que
+  comprobar que Hermes y Node den lo mismo, o cambiarlos por una tabla.
+- Sin probar: en un teléfono real, y el sonido (solo se comprobó que no da error).
