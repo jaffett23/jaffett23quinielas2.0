@@ -489,6 +489,7 @@ Cómo quedó hecho (14 dic):
   **Sin verificar en un teléfono:** que el vencimiento sea lo que las blanquea (contra: el 18 de
   diciembre una vencida se siguió viendo) y que iOS dé tiempo a entregar el token en segundo plano.
   Si alguien cierra la app deslizándola, puede que iOS no la despierte.
+  Publicado en production 2.1.0 (`0661bca9`) con el visto bueno de Braulio, 25 dic 2026, 21:49 CDMX.
 
 ## 5. Fantasy
 
