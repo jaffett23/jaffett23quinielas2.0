@@ -2631,3 +2631,9 @@ cada pelota cortaba un hilo a la vez, nada en el primer medio segundo, y solo ce
 - Medido, 600 partidas por caso: medianas de 18 s con 4 pelotas y 23 s con 8, sin tocar, y 8 s en «Tú la mueves». Con 4, tocar al
   azar gana 29 % y apuntar 55 % (antes 25 y 38). Por lugar de salida, 3,000 partidas: 25.1, 24.9, 24.2 y 25.8 %.
 - El aro lima de tu pelota va pegado a ella: más abierto, los hilos se veían dentro del aro sin romperse.
+
+**En su iPhone, escondido para los demás** (26 dic 2026, 15:17 CDMX, elegido en tarjeta «Sí, solo visible para mí»). Su TestFlight
+recibe el canal `production`, el mismo que la App Store. OTA `production` 2.1.0, solo iOS, grupo c2c2bb6c (commit 9a38c1f).
+
+- Sin la fila `minijuegos` en `funciones_activas`, solo lo ve la cuenta `brauliorobles23` (`apps/movil/src/juegos/abierto.ts`).
+- El juego no está en `main`: una OTA de `production` armada desde ahí lo quita de su iPhone. No rompe nada; hay que volver a mandarla.
