@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video de Último hilo</title>
+<meta name="claude:search" content="Tema y escaleta del video vertical «La guerra», que promociona el minijuego Último hilo. Tres temas animados: selecciones, Liga MX y ocho pelotas. Cada uno es una partida de pelotas que se cortan los hilos dentro de un círculo, con pausa y barra de tiempo. Trae la escaleta segundo a segundo y un tablero para elegir. Parecido a Flag Wars.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 94. Colores de apps/movil/src/tema.ts; el video es nocturno y la página también, en los dos temas. */
+:root{color-scheme:dark;--bg:#0C0B12;--ink:#fff;--t2:#B9B5C6;--mag:#EF3093;--lima:#D8FF5E;--li:rgba(255,255,255,.16);--tit:"Bricolage Grotesque","Arial Black",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:36px 16px 80px}
+h1,h2,h3{font-family:var(--tit);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(27px,4vw,38px);margin-top:84px}h3{font-size:23px}
+p{margin:0;color:var(--t2)}.ent{max-width:64ch;margin-top:12px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--lima);outline-offset:3px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:32px}
+article{display:grid;gap:14px;align-content:start}
+.cab{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.cab b{font:800 23px var(--tit);color:var(--mag)}
+.rec{background:var(--lima);color:#24330A;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px}
+.v{background:#000;border-radius:26px;overflow:hidden;border:1px solid var(--li);max-width:380px;width:100%;margin:0 auto}
+.v canvas{display:block;width:100%;aspect-ratio:9/16;cursor:pointer}
+.ctl{display:flex;align-items:center;gap:12px;padding:0 14px 6px}.ctl button{font-weight:700;font-size:14px;width:62px;text-align:left}
+input[type=range]{flex:1;height:44px;margin:0;accent-color:var(--mag);cursor:pointer}
+.pc{list-style:none;margin:0 auto;padding:0;max-width:380px;width:100%;display:grid;gap:8px;font-size:15px;color:var(--t2)}
+.pc li{padding-left:20px;position:relative}.pc li::before{content:"+";position:absolute;left:0;font-weight:700;color:var(--lima)}.pc .no::before{content:"–";color:#FF8A8A}
+.ops{display:flex;flex-wrap:wrap;gap:8px}.ops button{padding:8px 16px;border-radius:22px;background:rgba(255,255,255,.1);font-weight:600;font-size:15px;text-align:left}
+.ops button[aria-pressed=true]{background:var(--mag)}
+#ver{margin-top:22px}
+#esc{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px}
+#esc canvas{display:block;width:100%;aspect-ratio:27/40;border-radius:18px;background:#000;border:1px solid var(--li)}
+#esc time{display:block;font:800 25px/1 var(--tit);letter-spacing:-.02em;margin:14px 0 6px}#esc strong{display:block;line-height:1.3}#esc p{font-size:15px;margin-top:5px}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:22px}.dos div{padding:18px 0;border-top:1px solid var(--li)}.dos h3{font-size:19px;margin-bottom:5px}
+#dec{margin-top:24px}#dec section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px 32px;padding:20px 0;border-top:1px solid var(--li)}#dec h3{font-size:20px}#dec p{font-size:15px;margin-top:5px}
+#copia{background:var(--mag);border-radius:16px;padding:0 26px;height:52px;font-weight:700;margin-top:14px}
+output{display:block;margin-top:14px;white-space:pre-wrap;color:var(--t2)}
+@media(max-width:820px){.tres{grid-template-columns:minmax(0,1fr);gap:60px}#esc{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}.dos,#dec section{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main>
+<h1>Video de Último hilo</h1>
+<p class="ent">«La guerra» con tres temas. Son partidas del motor del juego, ya con la regla de cortar todos los hilos. Toca un video para pausarlo.</p>
+<div class="tres" id="tres"></div>
+
+<h2>La escaleta, segundo a segundo</h2>
+<div class="ops" id="ver" role="group" aria-label="Tema de la escaleta"></div>
+<ol id="esc"></ol>
+
+<h2>Por qué así</h2>
+<div class="dos">
+<div><h3>Abre con la pelea empezada</h3><p>En tus videos se va más gente en los primeros 10 segundos que en el cierre. Aquí no hay presentación: en A y B sale el primero antes del segundo 5, como en el reel que mandaste.</p></div>
+<div><h3>La dirección sale en el segundo 12</h3><p>Al segundo 15 seguía viendo cerca del 41 %, y a la dirección solo llegaba el 19 %. Por eso aparece antes y ya no se quita.</p></div>
+<div><h3>El final va en cámara lenta</h3><p>El último segundo corre al 40 % de velocidad. Es el momento en que las dos pelotas pueden perder su último hilo.</p></div>
+<div><h3>Pronos, 4 segundos</h3><p>La arena se encoge hasta quedar dentro del teléfono: ahí se entiende que es un juego que puedes abrir.</p></div>
+<div><h3>Playeras, no banderas</h3><p>La ley mexicana no permite usar la Bandera Nacional para promover un servicio. Los equipos tampoco llevan escudo.</p></div>
+<div><h3>La partida es real, pero elegida</h3><p>La busqué entre 20,000 partidas de cuatro pelotas (16,000 de ocho) por su suspenso. El video no debe decir que salió a la primera.</p></div>
+</div>
+
+<h2>Lo que decides tú</h2>
+<div id="dec"></div>
+<button id="copia">Copiar respuesta</button><output id="res" aria-live="polite"></output>
+</main>
+<script src="motor.js"></script><script src="pronos.js"></script><script src="video.js"></script><script src="temas.js"></script>
+<script>{
+const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const FICHA={
+ A:{t:'México contra el mundo',rec:1,pc:['Cualquiera tiene a quién irle, aunque no siga la liga.','México llega al final con un solo hilo y aun así gana.','!No habla de los partidos de esta semana.']},
+ B:{t:'Los cuatro grandes',pc:['Termina en un clásico: Chivas o América.','Combina con el regreso de la Liga MX, el 8 de enero.','!Deja fuera al resto de las aficiones y a quien solo ve NFL.']},
+ C:{t:'Ocho entran',pc:['El arranque es un caos: cuatro salen en poco más de dos segundos.','Enseña que se juega hasta con ocho pelotas, Pronos incluido.','!En un teléfono cuesta seguir a tu equipo entre tantas.']}};
+const V={};for(const k in FICHA)V[k]=Video.crea(TEMAS[k].semilla,TEMAS[k].eq,TEMAS[k]);
+const seg=s=>Math.round(s);
+$('tres').innerHTML=Object.entries(FICHA).map(([k,f])=>`<article><div class="cab"><b>${k}</b><h3>${f.t}</h3>${f.rec?'<span class="rec">Recomendado</span>':''}</div><div class="v"><canvas id="v${k}" width="540" height="960" role="img" aria-label="Video ${k}: ${f.t}"></canvas><div class="ctl"><button id="b${k}"></button><input type="range" id="r${k}" min="0" max="${V[k].DUR}" step="0.05" value="0" aria-label="Segundo del video ${k}"></div></div><ul class="pc">${f.pc.map(x=>x[0]=='!'?`<li class="no">${x.slice(1)}</li>`:`<li>${x}</li>`).join('')}</ul></article>`).join('');
+const rep=Object.keys(FICHA).map((k,i)=>({k,v:V[k],cv:$('v'+k),c:$('v'+k).getContext('2d'),t:0,anda:!quieto,ve:false}));
+const pinta=p=>{p.v.dibuja(p.c,p.t);$('r'+p.k).value=p.t},rotula=p=>{$('b'+p.k).textContent=p.anda?'Pausa':'Ver'};
+for(const p of rep){const cambia=()=>{p.anda=!p.anda;rotula(p)};p.cv.onclick=cambia;$('b'+p.k).onclick=cambia;$('r'+p.k).oninput=e=>{p.t=+e.target.value;p.anda=false;rotula(p);pinta(p)};rotula(p)}
+const ojo=new IntersectionObserver(l=>l.forEach(x=>rep.find(p=>p.cv===x.target).ve=x.isIntersecting),{threshold:.2});for(const p of rep)ojo.observe(p.cv);
+let ant=0;const vuelta=n=>{const dt=Math.min(.05,(n-ant)/1000||0);ant=n;for(const p of rep)if(p.ve&&p.anda){p.t=(p.t+dt)%p.v.DUR;pinta(p)}requestAnimationFrame(vuelta)};
+
+let tema='A';
+function escaleta(){const v=V[tema],n=i=>v.eq[i].n,a=v.avisos,g=n(v.gana),o=n(v.otro),dice=x=>x.q.length>1?'Cuatro fuera':n(x.q[0])+', fuera';
+ const E=[[0,a[0].t,.25,'«Gana el último hilo»','La pelea ya empezó y el título es la regla. Cada hilo que se corta suena como una cuerda.']];
+ a.forEach((x,i)=>E.push([x.t,a[i+1]?.t??12,x.cae.at(-1)+.3,`«${dice(x)}»`,'Golpe grave, sacudida de cámara y onda del color de quien sale.'+(i==a.length-1?` Luego queda «${g} o ${o}».`:'')]));
+ E.push([12,v.FIN-2.5,12.6,'«jaffett23.com · gratis»','Aparece la dirección y se queda hasta el final. La cámara se acerca despacio.']);
+ const ap=v.apuro.t<99,uno=ap?`«${g} se quedó en ${v.apuro.n==1?'1 hilo':v.apuro.n+' hilos'}»`:`«${g} o ${o}»`;
+ E.push([v.FIN-2.5,v.FIN,ap?v.apuro.t+.02:v.FIN-.6,uno,'Cámara lenta. El sonido baja y quedan solo las cuerdas.']);
+ E.push([v.FIN,v.PR,v.FIN+.45,`«Ganó ${g} con el último hilo»`,'Acorde de victoria.']);
+ E.push([v.PR,v.PR+1.45,v.PR+.9,'«¿Tú a quién le vas?»','Pronos salta y señala el teléfono, con la partida adentro. Única voz del video.']);
+ E.push([v.PR+1.45,v.DUR,v.PR+2.6,'«Juega gratis en nuestra app»','Pronos festeja y late el botón «Jugar».']);
+ $('esc').innerHTML=E.map(e=>`<li><canvas width="540" height="800" role="img" aria-label="Cuadro del segundo ${seg(e[2])}"></canvas><time>${seg(e[0])}–${seg(e[1])} s</time><strong>${e[3]}</strong><p>${e[4]}</p></li>`).join('');
+ [...$('esc').querySelectorAll('canvas')].forEach((cv,i)=>{const c=cv.getContext('2d');c.translate(0,-24);v.dibuja(c,E[i][2])});
+ for(const b of $('ver').children)b.setAttribute('aria-pressed',b.dataset.k==tema)}
+$('ver').innerHTML=Object.entries(FICHA).map(([k,f])=>`<button data-k="${k}">${k} · ${f.t}</button>`).join('');
+$('ver').onclick=e=>{const b=e.target.closest('button');if(b){tema=b.dataset.k;escaleta()}};
+
+const DEC=[['V1','El tema','Los otros dos pueden salir después.',Object.entries(FICHA).map(([k,f])=>k+' · '+f.t)],
+ ['V2','La voz de Pronos','Tu audio de la Liga MX ya trae «¿Tú a quién le vas? Juega gratis en nuestra app». Dura 2.5 segundos y cabe en su escena.',['Usar la que ya grabaste','Grabar una nueva']],
+ ['V3','Cuándo sale','Mañana salen el balón y la Liga MX, y el lunes el de Pronos. Solo sale si el juego ya está abierto para todos.',['Martes 29, 8:00','Miércoles 30, 8:00']]];
+const el=DEC.map(()=>0);
+$('dec').innerHTML=DEC.map(([k,t,p,o],i)=>`<section><div><h3>${k} · ${t}</h3><p>${p}</p></div><div class="ops" data-i="${i}">${o.map((x,j)=>`<button aria-pressed="${!j}">${x}</button>`).join('')}</div></section>`).join('');
+$('dec').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.parentElement;[...g.children].forEach((x,j)=>{x.setAttribute('aria-pressed',x===b);if(x===b)el[+g.dataset.i]=j})};
+$('copia').onclick=async()=>{const t=DEC.map((d,i)=>d[0]+' '+d[3][el[i]]).join('\n');try{await navigator.clipboard.writeText(t);$('res').textContent='Copiado:\n'+t}catch{$('res').textContent=t}};
+
+const todo=()=>{for(const p of rep)pinta(p);escaleta()};
+todo();requestAnimationFrame(vuelta);
+Promise.all([document.fonts?.load('800 50px "Bricolage Grotesque"','Último').catch(()=>{}),Video.listo()]).then(todo);
+}</script></body></html>
