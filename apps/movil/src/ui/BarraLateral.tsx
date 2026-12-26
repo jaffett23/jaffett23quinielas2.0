@@ -19,7 +19,7 @@ type BottomTabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>["tab
 
 /** Aquí Inicio va primero: en una lista se lee de arriba abajo, no desde el centro. */
 const ORDEN: RutaPestana[] = ["index", "vivo", "grupos", "pronos", "yo"];
-const ROTULO: Record<RutaPestana, string> = { vivo: t.nav.vivo, grupos: t.nav.grupos, index: t.nav.home, pronos: t.nav.pronos, yo: t.nav.yo };
+const ROTULO: Record<RutaPestana, string> = { vivo: t.nav.vivo, grupos: t.nav.grupos, index: t.nav.home, pronos: t.nav.juegos, yo: t.nav.yo };
 const TIENDAS = { apple: "https://apps.apple.com/mx/app/jaffett23-quinielas/id6808300755", google: "https://play.google.com/store/apps/details?id=com.jaffett23.app" } as const;
 
 function Sello({ lado }: { lado: number }) {
@@ -33,8 +33,8 @@ function Sello({ lado }: { lado: number }) {
 
 export function BarraLateral({ state, navigateToTab }: BottomTabBarProps) {
   const nombre = state.routes[state.index]?.name ?? "";
-  // Dentro de un grupo sigue encendida Grupos; dentro de una liga o de Último en pie, Inicio.
-  const activa: RutaPestana = nombre.startsWith("grupo/") ? "grupos" : (ORDEN as string[]).includes(nombre) ? (nombre as RutaPestana) : "index";
+  // Dentro de un grupo sigue encendida Grupos; en un minijuego, Juegos; dentro de una liga o de Último en pie, Inicio.
+  const activa: RutaPestana = nombre.startsWith("grupo/") ? "grupos" : nombre.startsWith("juegos/") ? "pronos" : (ORDEN as string[]).includes(nombre) ? (nombre as RutaPestana) : "index";
   const sociales = usePendientesSociales().data;
   const cuenta: Partial<Record<RutaPestana, number>> = { yo: sociales?.solicitudes ?? 0, grupos: sociales?.invitaciones ?? 0 };
   const ir = (ruta: RutaPestana) => {

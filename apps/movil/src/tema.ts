@@ -40,6 +40,14 @@ export const color = {
   canchaChica: "#F7F5F8",
   punteado: "#C9C5D0",
   sombra: "#140A28",
+  /** Pronos hecho pelota en Último hilo (artefacto 93, 26 dic 2026). */
+  pronosCasco: "#262B5C",
+  pronosPantalla: "#12162F",
+  pronosOjos: "#FF5FA8",
+  pronosRotulo: "#3A4180",
+  /** Sobre la arena negra: el velo del final y los botones que flotan encima. */
+  veloArena: "rgba(12, 11, 18, 0.74)",
+  flotante: "rgba(255, 255, 255, 0.92)",
 } as const;
 
 export const radio = { casilla: 10, boton: 14, campo: 14, tarjeta: 24, hoja: 30, pildora: 999 } as const;

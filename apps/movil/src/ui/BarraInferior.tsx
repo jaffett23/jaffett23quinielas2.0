@@ -38,11 +38,12 @@ export function IconoPestana({ ruta, activo }: { ruta: Ruta; activo: boolean }) 
         <Circle cx={5} cy={12} r={2.1} fill={tinta} /><Rect x={9} y={10.4} width={9} height={3.2} rx={1.6} fill={tinta} />
         <Circle cx={5} cy={17.5} r={2.1} {...tenue} /><Rect x={9} y={15.9} width={6} height={3.2} rx={1.6} {...tenue} />
       </Svg>);
+    // La pestaña «Juegos» (D11, 26 dic 2026): la arena de Último hilo. Su ruta sigue siendo `pronos`.
     case "pronos": return (
       <Svg width={24} height={24} viewBox="0 0 24 24" fill="none">
-        <Rect x={4.5} y={8.5} width={15} height={10.5} rx={4.5} stroke={tinta} strokeWidth={1.8} />
-        <Circle cx={9.5} cy={13.5} r={1.25} fill={tinta} /><Circle cx={14.5} cy={13.5} r={1.25} fill={tinta} />
-        <Path d="M12 8.5V6" stroke={tinta} strokeWidth={1.8} strokeLinecap="round" /><Circle cx={12} cy={4.3} r={1.8} fill={acento} />
+        <Circle cx={12} cy={12} r={8.8} stroke={tinta} strokeWidth={1.8} />
+        <Path d="M8.5 9.5L5 17.5M8.5 9.5L8 20M8.5 9.5L3.5 13.5M16 14.5l4-7M16 14.5L15 4" stroke={tinta} strokeWidth={1.2} />
+        <Circle cx={8.5} cy={9.5} r={2.4} fill={acento} /><Circle cx={16} cy={14.5} r={2.4} fill={tinta} />
       </Svg>);
     default: return (
       <Svg width={24} height={24} viewBox="0 0 24 24">
@@ -54,7 +55,7 @@ export function IconoPestana({ ruta, activo }: { ruta: Ruta; activo: boolean }) 
   }
 }
 
-const ROTULO: Record<Ruta, string> = { vivo: t.nav.vivo, grupos: t.nav.grupos, index: t.nav.home, pronos: t.nav.pronos, yo: t.nav.yo };
+const ROTULO: Record<Ruta, string> = { vivo: t.nav.vivo, grupos: t.nav.grupos, index: t.nav.home, pronos: t.nav.juegos, yo: t.nav.yo };
 
 export function BarraInferior({ state, navigateToTab }: BottomTabBarProps) {
   const margen = useSafeAreaInsets();

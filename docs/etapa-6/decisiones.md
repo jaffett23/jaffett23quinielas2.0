@@ -2592,10 +2592,29 @@ Braulio mandó un reel de referencia («Flag Wars»: bolas con bandera que se co
 
 - La pestaña: **A Tarjetas (recomendada)** · B Discos · C Arena abierta. Se ve con un juego y con cuatro.
 - Preparar la partida: A Hoja de opciones · **B Sobre la arena (recomendada)** · C Directo a jugar. De 3 a 8 pelotas (el 8 es propuesta).
-- **D9–D13 en espera de Braulio:** pestaña, preparar, nombre de la pestaña («Juegos» recomendado), países con su playera
+- **D9–D13:** pestaña, preparar, nombre de la pestaña («Juegos» recomendado), países con su playera
   (recomendado) o su bandera, y si las 5 Chispas cuentan solo jugando tú contra Pronos (recomendado) o en los tres modos.
 - **Bandera de México:** la Ley sobre el Escudo, la Bandera y el Himno Nacionales, artículo 32 Bis, prohíbe usarla para
   promover imagen, bienes o servicios (leído en el PDF de la Cámara de Diputados el 26 dic 2026).
 - **El motor** ya está en `packages/reglas/src/ultimo-hilo.ts`, con 10 pruebas: solo sumas, productos, divisiones y raíz
   cuadrada, para que el servidor pueda repetir la partida (`repiteHilo`) antes de pagar. No está conectado a la app.
 - Probado en el navegador a 390 y 1280 px. Sin probar: un teléfono real y que Hermes y Node den la misma partida.
+
+**D9–D13 respondidas por Braulio** (26 dic 2026, 11:38 CDMX): **D9** A Tarjetas · **D10** B Sobre la arena · **D11** la
+pestaña se llama «Juegos» · **D12** los países, con su playera · **D13** las 5 Chispas, solo si juegas tú y contra Pronos.
+
+**Paso 3 · el juego en la app** (26 dic 2026; construido, sin publicar en producción):
+
+- Pantalla `app/(app)/juegos/ultimo-hilo.tsx`; piezas en `apps/movil/src/juegos/`. La ruta de la pestaña sigue siendo
+  `pronos`: solo cambian el rótulo y el icono. Mientras se juega no sale la barra de abajo.
+- Equipos: los de tus ligas (`equipos_para_elegir`), con tu favorito primero, y 27 países. **Los colores de los países
+  son de memoria, sin cotejar** con la playera de este año.
+- Los rivales los escoge `elenco-hilo.ts` para que no se confundan los colores.
+- Interruptor `minijuegos` en `funciones_activas`: sin fila está encendido; una fila con `activa = false` lo esconde.
+- La tarjeta no lleva «5 hoy» todavía: las Chispas llegan con su migración (la 090 o la siguiente libre).
+- Cada partida guarda su semilla y sus toques. 360 partidas jugadas con el código de la app y repetidas con `repiteHilo`:
+  mismo lugar y mismos pasos en todas.
+- Probado en el navegador a 390 × 844, 375 × 667 y 1280 × 800, en español y en inglés, con respuestas simuladas: 61
+  cuadros por segundo, sin desborde y sin errores. Sin probar: un teléfono real (fluidez, vibración, lector de pantalla)
+  y que Hermes dé la misma partida que Node.
+- En la arena, Pronos es el robot azul y rosa del artefacto 93; en el resto de la app sigue siendo el verde lima.

@@ -258,6 +258,7 @@ apps/movil/                la app de Expo · iOS, Android y la web de /app
   src/home · liga · uep · grupos · vivo · pronos · yo · amigos · persona · avisos
                            una carpeta por sección · cada una con su datos.ts (las lecturas)
   src/sesion/              la sesión, las acciones de acceso y «Actualizamos los términos»
+  src/juegos/              los minijuegos · Último hilo · interruptor `minijuegos` · la pestaña «Juegos» es la ruta `pronos`
   src/ritmo/               quien llega: ¿Quién gana?, los pasos de Inicio y el primer recibo · interruptor `ritmo` (085)
   src/fuera/               widgets, Live Activities y la notificación fija de Android · 2.1.0
   src/marca/               el 23: el trazo, la pelota de la entrada y el arranque
@@ -312,6 +313,7 @@ docs/proveedores/          qué se puede pedir a API-Sports y qué tiene ESPN
 | `origen.ts` | de qué red llega la gente (`?r=`, cookie `jf_origen`, una visita por origen y día, los rastreadores no cuentan, la campaña de la tienda) · gemelo de la 080 |
 | `ritmo.ts` | en qué paso va quien llega (cuatro, ninguno espera al tiempo), cuándo insistir con los avisos y las filas alrededor de la tuya · los hechos los da `mi_ritmo` (085) |
 | `ultimo-hilo.ts` | el minijuego Último hilo: la partida sale de una semilla y los toques, y `repiteHilo` la vuelve a jugar en el servidor · sin senos ni cosenos a propósito |
+| `elenco-hilo.ts` | los rivales y el color de los hilos de Último hilo, para que no se confundan · solo adorno, no entra en la partida |
 | `aviso-android.ts` | la franja de la prueba de Android en la app web: a quién, en qué paso y cuándo vuelve |
 | `enlace-grupo.ts` | el enlace de un grupo (`jaffett23.com/g/<código>`), su esquema, el código que espera y la sigla |
 | `favoritos.ts` | tus equipos en En vivo · el buscador con apodos, el tope por liga y qué partidos suben |
