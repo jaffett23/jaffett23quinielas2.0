@@ -509,6 +509,8 @@ Cómo quedó hecho (14 dic):
   de Fantasy: ficha de dos colores en vez de banderín y sin degradado (se aparta de lo elegido el 14
   de diciembre; vuelve en cuanto se sepa). «Enviar diagnóstico», solo para quien administra, abre
   cuatro tarjetas de prueba: el diseño completo y una por pieza. La de Último en pie no se tocó.
+  Publicado en production 2.1.0 (`ef0e12d4`) con el visto bueno de Braulio, 27 dic 2026, 8:21 CDMX.
+  Falta su captura de las tarjetas de prueba.
 
 ## 5. Fantasy
 
