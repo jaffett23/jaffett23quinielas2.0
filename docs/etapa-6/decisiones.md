@@ -510,7 +510,18 @@ Cómo quedó hecho (14 dic):
   de diciembre; vuelve en cuanto se sepa). «Enviar diagnóstico», solo para quien administra, abre
   cuatro tarjetas de prueba: el diseño completo y una por pieza. La de Último en pie no se tocó.
   Publicado en production 2.1.0 (`ef0e12d4`) con el visto bueno de Braulio, 27 dic 2026, 8:21 CDMX.
-  Falta su captura de las tarjetas de prueba.
+  **Resultado, 27 dic 2026, 8:32 CDMX** (captura de Braulio): **las cuatro de prueba se dibujan
+  completas**, también la del diseño del 14 de diciembre. Ninguna pieza por sí sola es la culpable. En
+  la misma captura sale vacía y negra la de Último en pie de Coventry–Chelsea, que abrió el servidor a
+  las 8:01, trece horas después de la última vez que se abrió la app. Así que tampoco es solo de la quiniela ni solo de la NFL.
+  - Las de prueba las abrió la app en primer plano, sin enlace y sin envíos después; las vacías las
+    abrió el servidor. Esa es la diferencia que queda.
+  - Todas las vacías llevaban el diseño completo. La provisional todavía no se ha visto abierta por
+    el servidor, así que se queda hasta verla: si sale, el peso del dibujo con la app cerrada cuenta.
+  - Sospecha, **sin verificar**: iOS cierra la extensión que dibuja (memoria o tiempo) antes de que
+    termine. Si es eso, el iPhone lo guardó en Ajustes › Privacidad y seguridad › Análisis y mejoras ›
+    Datos de análisis. Es lo que se le pidió a Braulio.
+  - Ese día su iPhone corría el canal `preview` (compilación interna 2.1.0), no TestFlight.
 
 ## 5. Fantasy
 
