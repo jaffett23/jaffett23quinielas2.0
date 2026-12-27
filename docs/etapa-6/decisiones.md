@@ -522,6 +522,9 @@ Cómo quedó hecho (14 dic):
     termine. Si es eso, el iPhone lo guardó en Ajustes › Privacidad y seguridad › Análisis y mejoras ›
     Datos de análisis. Es lo que se le pidió a Braulio.
   - Ese día su iPhone corría el canal `preview` (compilación interna 2.1.0), no TestFlight.
+  - **8:59, la misma tarjeta ya se ve completa** (captura de Braulio: 0–1, MT), sin publicar nada en
+    medio. La había abierto el servidor, con su enlace y con el diseño completo: nada de eso la
+    impide. Falla a ratos y se puede recuperar con un envío posterior. La causa sigue sin encontrarse.
 
 ## 5. Fantasy
 
