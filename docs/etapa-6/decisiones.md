@@ -2684,3 +2684,23 @@ donde lo promocionamos. En la app mide cuánta gente lo juega y cuánto tiempo»
 - Probado: ensayo de 9 pruebas en una copia local mínima; el juego en el navegador (terminar, salir a media partida y no tocar);
   las cuentas del panel con su prueba. Sin probar en un teléfono con la base real.
 - Mientras la 090 no esté aplicada, el juego funciona igual y no se cuenta nada.
+
+---
+
+## 25. Android se cuenta aparte (pedido 27 dic 2026, 9:16 CDMX)
+
+Braulio: «¿Cómo saber cuántos se están yendo porque Android aún no tiene la aplicación?». No se podía: un teléfono Android abre la
+app web y se contaba junto con las computadoras. Elegido en tarjeta (27 dic, 10:01 CDMX): **«Solo contar los pasos»**, sin tocar
+ninguna pantalla. La otra opción, un botón «Avísame cuando esté en Google Play», queda para después si hace falta el motivo.
+
+- **091** (`supabase/migrations/091_android_aparte.sql`): `conteo_origen` admite `web_android` y `pagina_android`; `conteo_pasos`
+  admite la plataforma `web_android` y el paso `acceso_visto`. **Sin aplicar**: la corre Braulio, y va antes que el sitio, porque
+  sin ella la base rechaza los valores nuevos y esas visitas se perderían.
+- **Sitio y app web**: `detalleDeVisita` y `viaDeAlta` (`packages/reglas/src/origen.ts`) deciden el detalle; un teléfono es «Android»
+  y «Mobile», como en `app-destino.ts`. Tabletas y computadoras siguen en `app_web`. Panel › Tablero gana el renglón «Vio el acceso».
+- **Cómo se lee**: visitas `web_android`, luego los pasos `acceso_visto`, `perfil_creado` y `primeros_tres` de `web_android`. Dice en
+  qué paso se van, no por qué; se compara con la web de computadora. La visita solo existe con `?r=`; los pasos, siempre. Quien
+  vuelve a entrar con su cuenta también suma en `acceso_visto`, y quien usa Google o Apple sin abrir el registro no suma ahí.
+- Sigue siendo un número por día, sin guardar quién.
+- Probado: ensayo 6 de 6 en copia local con las 001–091 (dos pasadas); en el navegador con agentes simulados de Android, tableta,
+  computadora e iPhone, cada visita y el paso `acceso_visto` con su detalle. Sin probar en un Android real.

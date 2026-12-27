@@ -158,7 +158,7 @@ export const EMBUDO = {
   pasos: "Paso a paso · 28 días",
   piePasos: (d: string | null) => (d ? `Teléfonos, no cuentas: cada uno suma una vez por paso. Desde el ${enDia(d)}. Con Google o Apple no hay correo ni código.` : "Empieza a contarse con la próxima actualización de la app."),
   paso: {
-    registro_abierto: "Abrió el registro", correo_enviado: "Puso su correo", codigo_confirmado: "Confirmó el código", perfil_creado: "Creó su cuenta",
+    acceso_visto: "Vio el acceso", registro_abierto: "Abrió el registro", correo_enviado: "Puso su correo", codigo_confirmado: "Confirmó el código", perfil_creado: "Creó su cuenta",
     puerta_quiniela: "Tocó un partido", primeros_tres: "Guardó los primeros", puerta_uep: "Eligió Último en pie", puerta_fantasy: "Eligió Fantasy",
     avisos_abrir_si: "Avisos al abrir: sí", avisos_abrir_no: "Avisos al abrir: no", avisos_jornada_si: "Avisos con la jornada llena: sí", avisos_jornada_no: "Avisos con la jornada llena: no",
     recibo: "Vio su primer resultado", ver_todo: "Tocó «Ver todo»",

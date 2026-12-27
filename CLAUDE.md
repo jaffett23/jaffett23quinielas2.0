@@ -213,6 +213,7 @@ se lleva a mano** (`appVersionSource: local`): antes de cada compilación de tie
 
 - **Se cuenta, no se identifica** (080): `conteo_origen` guarda día, origen y número, nunca quién. El
   alta se suma una vez por cuenta (`perfiles_privado.origen_contado` dice que contó, no de dónde).
+  Desde la 091, la web abierta en un teléfono Android va aparte (`web_android`).
 - **El aviso de Android** (`config.aviso_android`: `prueba` | `tienda` | `apagado`) pide el Gmail
   para la prueba cerrada; Braulio lo agrega a mano desde Panel › Android. Al pasar a `tienda`, las
   peticiones se borran solas.

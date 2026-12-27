@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { diaDeMexico, esRastreador, fichaConCampana, leerCookieOrigen, origenDe, origenVigente, viaDeAlta, visitaConOrigen } from "./origen.ts";
+import { diaDeMexico, esRastreador, fichaConCampana, leerCookieOrigen, origenDe, origenVigente, detalleDeVisita, viaDeAlta, visitaConOrigen } from "./origen.ts";
 
 const PIXEL = "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36";
 const TIKTOK_APP = "Mozilla/5.0 (Linux; Android 14; SM-A546E) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0 Mobile Safari/537.36 trill_370504 JsSdk/1.0 NetType/WIFI Channel/googleplay AppName/musical_ly app_version/37.5.4 ByteLocale/es BytedanceWebview/d8a21c6";
@@ -65,4 +65,13 @@ test("la vía del alta sale de la plataforma", () => {
   assert.equal(viaDeAlta("ios"), "app_ios");
   assert.equal(viaDeAlta("android"), "app_android");
   assert.equal(viaDeAlta("web"), "web");
+  assert.equal(viaDeAlta("web", true), "web_android");
+  assert.equal(viaDeAlta("android", true), "app_android");
+});
+
+test("un teléfono Android que abre la web se cuenta aparte; quien va a una tienda, no (091)", () => {
+  assert.equal(detalleDeVisita("app_web", true), "web_android");
+  assert.equal(detalleDeVisita("pagina", true), "pagina_android");
+  assert.equal(detalleDeVisita("tienda_google", true), "tienda_google");
+  assert.equal(detalleDeVisita("app_web", false), "app_web");
 });

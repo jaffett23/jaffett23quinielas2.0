@@ -87,7 +87,16 @@ export function diaDeMexico(ahora: Date): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City", year: "numeric", month: "2-digit", day: "2-digit" }).format(ahora);
 }
 
-/** En la app: desde qué vía nació la cuenta (D6). */
-export function viaDeAlta(plataforma: string): "web" | "app_ios" | "app_android" {
-  return plataforma === "ios" ? "app_ios" : plataforma === "android" ? "app_android" : "web";
+export type DestinoVisita = "tienda_apple" | "tienda_google" | "app_web" | "pagina";
+export type DetalleVisita = DestinoVisita | "web_android" | "pagina_android";
+
+/** A dónde llegó la visita. Lo que abre la web desde un teléfono Android va aparte (091). */
+export function detalleDeVisita(destino: DestinoVisita, android: boolean): DetalleVisita {
+  if (!android) return destino;
+  return destino === "app_web" ? "web_android" : destino === "pagina" ? "pagina_android" : destino;
+}
+
+/** En la app: desde qué vía nació la cuenta (D6). La web de un teléfono Android va aparte (091). */
+export function viaDeAlta(plataforma: string, telefonoAndroid = false): "web" | "web_android" | "app_ios" | "app_android" {
+  return plataforma === "ios" ? "app_ios" : plataforma === "android" ? "app_android" : telefonoAndroid ? "web_android" : "web";
 }
