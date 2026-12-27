@@ -493,6 +493,22 @@ Cómo quedó hecho (14 dic):
   **Visto en su iPhone el 26 dic 2026, 11:08 CDMX:** la de Fantasy J17 entregó su token, enseña lo mismo
   que la base (23 pts) y sigue completa más de 11 minutos después de su cierre (10:56:34). Falta ver una
   de la NFL que pase de un cuarto a otro.
+- **La tarjeta de la quiniela sigue saliendo vacía, 26 dic 2026, 20:50 CDMX** (captura de Braulio,
+  Vikings–Commanders). **El punto 3 de arriba estaba mal:** esta no llevaba vencimiento y salió igual.
+  Lo que sí se comprobó:
+  - El servidor la tenía al día (token, 24 envíos, 10–3, «Q3 11:28») y pasó de un cuarto a otro
+    sin cerrarse: los puntos 1 y 2 sí quedaron resueltos.
+  - El diseño que corre su iPhone (sacado de la actualización publicada en production) se calcula
+    completo con esos datos, en claro y en oscuro, con JavaScriptCore, el motor de iOS.
+  - En la captura no hay ni una pieza ni el tinte de fondo, y mide lo mínimo (64 pt): iOS no dibujó
+    nada. La falla está en el dibujo nativo dentro del teléfono, cuyo registro no se puede leer.
+  - La de Fantasy salió bien ese día (11:08). La de la quiniela usa piezas que esa no tiene: el
+    banderín con punta (símbolo estirado, girado y recortado), el degradado de fondo, textos que se
+    encogen, transparencias y cápsulas.
+  **Cuál de ellas es, sin verificar.** La tarjeta de la quiniela va por ahora solo con piezas de la
+  de Fantasy: ficha de dos colores en vez de banderín y sin degradado (se aparta de lo elegido el 14
+  de diciembre; vuelve en cuanto se sepa). «Enviar diagnóstico», solo para quien administra, abre
+  cuatro tarjetas de prueba: el diseño completo y una por pieza. La de Último en pie no se tocó.
 
 ## 5. Fantasy
 

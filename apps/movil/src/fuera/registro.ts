@@ -10,3 +10,8 @@ export function escribirWidgets(_props: PropsWidgets): void {}
 export async function diagnosticoFuera(): Promise<object> {
   return { disponible: false };
 }
+
+/** Solo iOS: las tarjetas de prueba de registro.ios.ts. */
+export async function probarTarjetas(): Promise<object> {
+  return {};
+}
