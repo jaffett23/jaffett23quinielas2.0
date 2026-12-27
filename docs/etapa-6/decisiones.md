@@ -2694,8 +2694,8 @@ app web y se contaba junto con las computadoras. Elegido en tarjeta (27 dic, 10:
 ninguna pantalla. La otra opción, un botón «Avísame cuando esté en Google Play», queda para después si hace falta el motivo.
 
 - **091** (`supabase/migrations/091_android_aparte.sql`): `conteo_origen` admite `web_android` y `pagina_android`; `conteo_pasos`
-  admite la plataforma `web_android` y el paso `acceso_visto`. **Sin aplicar**: la corre Braulio, y va antes que el sitio, porque
-  sin ella la base rechaza los valores nuevos y esas visitas se perderían.
+  admite la plataforma `web_android` y el paso `acceso_visto`. **Aplicada** por Braulio el 27 dic 2026,
+  ~15:05 CDMX: verificación toda en `true` y ensayo en producción 6 de 6. El sitio se publicó después.
 - **Sitio y app web**: `detalleDeVisita` y `viaDeAlta` (`packages/reglas/src/origen.ts`) deciden el detalle; un teléfono es «Android»
   y «Mobile», como en `app-destino.ts`. Tabletas y computadoras siguen en `app_web`. Panel › Tablero gana el renglón «Vio el acceso».
 - **Cómo se lee**: visitas `web_android`, luego los pasos `acceso_visto`, `perfil_creado` y `primeros_tres` de `web_android`. Dice en
