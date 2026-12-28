@@ -97,10 +97,10 @@ grep -c -a wsqazxvtfuopzsoalkyt dist/_expo/static/js/android/*.hbc
 
 El iPhone de pruebas corre el canal `preview`; la prueba cerrada de Android, `production`.
 
-**La versión de una OTA sale del entorno** (`apps/movil/app.config.js`): `app.json` dice 2.1.0
-desde el 9 de diciembre de 2026 (la compilación de tiendas con widgets y Coin), salvo que el
-entorno de EAS lleve `VERSION_APP`. Mientras la 2.1.0 no esté aprobada, una OTA para la 2.0.0 de
-las tiendas necesita `VERSION_APP=2.0.0` en el entorno `production`. **El número de compilación
+**La versión de una OTA sale del entorno** (`apps/movil/app.config.js`): `app.json` dice 2.1.1
+(la que estrena Coin, iOS 5 y Android 22), salvo que se diga otra con `VERSION_APP`. Una OTA de
+`production` se publica **una vez por versión que siga en teléfonos**: sin nada llega a la 2.1.1,
+y con `VERSION_APP=2.1.0` y `VERSION_APP=2.0.0` en la línea de la orden, a las anteriores. **El número de compilación
 se lleva a mano** (`appVersionSource: local`): antes de cada compilación de tiendas se suben
 `ios.buildNumber` y `android.versionCode` en `app.json`.
 
