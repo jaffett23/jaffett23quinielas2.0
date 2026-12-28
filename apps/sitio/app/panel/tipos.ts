@@ -96,6 +96,11 @@ export type ImagenFila = {
   categorias: { marcadas?: string[]; cifras?: Record<string, number>; motivo?: string } | null; creado_en: string; rechazos_7d: number; vetada_hasta: string | null;
 };
 export type ImagenReportada = { grupo_id: string; grupo: string; publico: boolean; url: string | null; portada: string | null; reportes: number; ultimo: string; administra: string | null };
+/** Las cuentas que ya tienen Coin (admin_coin_cuentas, 095): por saldo, con quien debe y quien ya la gastó. */
+export type CoinCuentas = {
+  circulacion: number; con_saldo: number;
+  filas: { id: string; usuario: string; saldo: number; deuda: number; compras: number; comprado: number; de_prueba: number; ultima: string | null }[];
+};
 /** Coin de una cuenta (admin_coin, 051). */
 export type CoinCuenta = {
   id: string; usuario: string; saldo: number; deuda: number; reembolsos_90: number;

@@ -4,12 +4,14 @@
  * edita: un ajuste es un asiento nuevo, ±1,000 como mucho y nunca por debajo de cero, y queda
  * en la auditoría con su motivo. Una compra no se acredita desde aquí: eso lo hace el servidor
  * después de verificarla con la tienda.
+ * Al entrar salen las cuentas que ya tienen Coin (095, pedido de Braulio del 28 dic 2026).
  */
+import Link from "next/link";
 import { cifra, conSigno, cuando, MOVIMIENTO_COIN, TIENDA } from "../../../../lib/panel-textos";
 import { llamar } from "../../../../lib/supabase-servidor";
 import { Accion } from "../../Accion";
 import { ajustarCoin } from "../../acciones";
-import type { CoinCuenta } from "../../tipos";
+import type { CoinCuenta, CoinCuentas } from "../../tipos";
 import { Resultado } from "../Resultado";
 
 type Busqueda = { cuenta?: string; hecho?: string; error?: string };
@@ -23,33 +25,44 @@ function porque(m: CoinCuenta["movimientos"][number]): string {
   return MOVIMIENTO_COIN[m.motivo] ?? m.motivo;
 }
 
+/** Quien tiene Coin, quien debe por un reembolso y quien ya la gastó. Tocar una abre su libro. */
+function Cuentas({ l, elegida }: { l: CoinCuentas | null; elegida?: string }) {
+  if (!l) return <div className="caja"><p className="vacio">La lista de cuentas no contestó. Buscar por usuario sí funciona.</p></div>;
+  if (!l.filas.length) return <div className="caja"><p className="vacio">Nadie tiene Coin todavía.</p></div>;
+  return (
+    <div className="caja">
+      <table className="lista">
+        <caption className="rot-tabla">{cifra.format(l.con_saldo)} {l.con_saldo === 1 ? "cuenta" : "cuentas"} con saldo · {cifra.format(l.circulacion)} Coin en total</caption>
+        <thead><tr><th scope="col">Cuenta</th><th scope="col">Compró</th><th scope="col" style={{ textAlign: "right" }}>Saldo</th></tr></thead>
+        <tbody>{l.filas.map((f) => (
+          <tr key={f.id} className={f.id === elegida ? "elegida" : undefined}>
+            <td><Link className="fila" href={`/panel/coin?cuenta=${f.id}`} aria-current={f.id === elegida ? "true" : undefined}>{f.usuario}</Link>
+              {f.deuda > 0 ? <><br /><span className="chip alerta">{cifra.format(f.deuda)} por reembolsos</span></> : null}</td>
+            <td>{f.compras ? <>{cifra.format(f.comprado)}{f.de_prueba > 0 ? <span className="tenue"> · {f.de_prueba === f.comprado ? "de prueba" : `${cifra.format(f.de_prueba)} de prueba`}</span> : null}<br /><span className="tenue">{cuando(f.ultima)}</span></> : <span className="tenue">Sin compras</span>}</td>
+            <td className="monto">{cifra.format(f.saldo)}</td>
+          </tr>))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default async function PaginaCoin({ searchParams }: { searchParams: Promise<Busqueda> }) {
   const q = await searchParams;
-  const c = q.cuenta ? await llamar<CoinCuenta | null>("admin_coin", { p_cuenta: q.cuenta }).catch(() => null) : null;
+  const [l, c] = await Promise.all([
+    llamar<CoinCuentas>("admin_coin_cuentas").catch(() => null),
+    q.cuenta ? llamar<CoinCuenta | null>("admin_coin", { p_cuenta: q.cuenta }).catch(() => null) : null,
+  ]);
   const volver = c ? `/panel/coin?cuenta=${c.id}` : "/panel/coin";
   return (
     <>
       <h1>Coin</h1>
-      <p className="sub">La moneda que se compra en las tiendas. Se gasta en corazones de Último en pie y en piezas de Coin; nunca entra a un pozo.</p>
+      <p className="sub">La moneda de pago. Se gasta en corazones, cambios de Fantasy y piezas de Coin.</p>
       <Resultado hecho={q.hecho} error={q.error ?? (q.cuenta && !c ? "cuenta_no_encontrada" : undefined)} />
       <form className="busca" role="search"><input type="search" name="cuenta" defaultValue={c?.usuario ?? q.cuenta ?? ""} placeholder="Usuario" aria-label="Abrir el Coin de una cuenta" /><button className="boton" type="submit">Abrir su Coin</button></form>
       {c ? (
         <div className="dos">
-          <div className="caja">
-            {c.compras.length === 0 ? <p className="vacio">No ha comprado Coin.</p> : (
-              <table className="lista">
-                <caption className="rot-tabla">Compras en las tiendas</caption>
-                <thead><tr><th scope="col">Compra</th><th scope="col">Estado</th><th scope="col" style={{ textAlign: "right" }}>Coin</th></tr></thead>
-                <tbody>{c.compras.map((p) => (
-                  <tr key={p.id}>
-                    <td>{TIENDA[p.tienda] ?? p.tienda} · {p.producto}<br /><span className="tenue">{cuando(p.comprada_en)}{p.entorno === "pruebas" ? " · de prueba" : ""}</span></td>
-                    <td>{p.estado === "reembolsada" ? <span className="chip alerta">Reembolsada {cuando(p.reembolsada_en)}</span> : "Acreditada"}</td>
-                    <td className="monto mas">+{cifra.format(p.coin)}</td>
-                  </tr>))}
-                </tbody>
-              </table>
-            )}
-          </div>
+          <Cuentas l={l} elegida={c.id} />
           <aside className="detalle" aria-label={`Coin de ${c.usuario}`}>
             <div className="caja relleno" style={{ display: "grid", gap: 10 }}>
               <h2>{c.usuario}</h2>
@@ -69,6 +82,21 @@ export default async function PaginaCoin({ searchParams }: { searchParams: Promi
               </Accion>
             </div>
             <div className="caja">
+              {c.compras.length === 0 ? <p className="vacio">No ha comprado Coin.</p> : (
+                <table className="lista">
+                  <caption className="rot-tabla">Compras en las tiendas</caption>
+                  <thead><tr><th scope="col">Compra</th><th scope="col">Estado</th><th scope="col" style={{ textAlign: "right" }}>Coin</th></tr></thead>
+                  <tbody>{c.compras.map((p) => (
+                    <tr key={p.id}>
+                      <td>{TIENDA[p.tienda] ?? p.tienda} · {p.producto}<br /><span className="tenue">{cuando(p.comprada_en)}{p.entorno === "pruebas" ? " · de prueba" : ""}</span></td>
+                      <td>{p.estado === "reembolsada" ? <span className="chip alerta">Reembolsada {cuando(p.reembolsada_en)}</span> : "Acreditada"}</td>
+                      <td className="monto mas">+{cifra.format(p.coin)}</td>
+                    </tr>))}
+                  </tbody>
+                </table>
+              )}
+            </div>
+            <div className="caja">
               {c.movimientos.length === 0 ? <p className="vacio">Su libro de Coin está vacío.</p> : (
                 <table className="lista">
                   <thead><tr><th scope="col">Movimiento</th><th scope="col" style={{ textAlign: "right" }}>Coin</th></tr></thead>
@@ -83,7 +111,7 @@ export default async function PaginaCoin({ searchParams }: { searchParams: Promi
             </div>
           </aside>
         </div>
-      ) : null}
+      ) : <Cuentas l={l} />}
     </>
   );
 }
