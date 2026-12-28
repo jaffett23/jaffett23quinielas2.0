@@ -1,18 +1,19 @@
 /** Cuánta gente juega los minijuegos y cuánto tiempo (090), con las mismas tarjetas del tablero. */
+import Link from "next/link";
 import { modos, tarjetasMinijuegos } from "../../../../lib/panel-minijuegos";
 import { MINIJUEGOS as T } from "../../../../lib/panel-textos";
 import type { Minijuegos as Datos } from "../../tipos";
 import { Dibujo } from "./Vista";
 
-export function Minijuegos({ d }: { d: Datos }) {
+export function Minijuegos({ d, abierta }: { d: Datos; abierta: boolean }) {
   const filas = modos(d);
   return (
     <section className="embudo" aria-labelledby="minijuegos-titulo">
       <h2 id="minijuegos-titulo">{T.titulo}</h2>
       <div className="diez">
         {tarjetasMinijuegos(d).map((k) => (
-          <section key={k.clave} className="tarjeta" aria-label={k.rotulo}>
-            <h3 className="rot">{k.rotulo}</h3>
+          <section key={k.clave} className={`tarjeta${k.clave === "personas" ? ` clic${abierta ? " abierta" : ""}` : ""}`} aria-label={k.rotulo}>
+            <h3 className="rot">{k.clave === "personas" ? <Link className="estira" href="/panel/tablero?cajon=minijuegos" scroll={false}>{k.rotulo}</Link> : k.rotulo}</h3>
             <div className="fila-cifra">
               <span className="cifra">{k.cifra}</span>
               {k.cambio ? <span className={`chip ${k.cambio.clase}`}>{k.cambio.texto}</span> : null}
