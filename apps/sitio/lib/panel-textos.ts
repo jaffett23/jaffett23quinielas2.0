@@ -101,7 +101,7 @@ export const PIEZA: Record<string, string> = { ...{ gorra: "Gorra", banda: "Band
 export const RANURA: Record<string, string> = { cabeza: "Cabeza", cara: "Cara", cuello: "Cuello", mano: "Mano", marco: "Marco", efecto: "Efecto", fondo: "Fondo" };
 export const RAREZA: Record<string, string> = { comun: "Común", raro: "Raro", epico: "Épico", legendario: "Logro" };
 export const RETO: Record<string, string> = { ganale: "Gánale a Pronos", el_que_fallo: "El que él falló", cinco_resultados: "Cinco resultados", todo_a_tiempo: "Todo a tiempo", de_visita: "De visita · Último en pie" };
-export const MOVIMIENTO: Record<string, string> = { reto: "Reto", compra_articulo: "Compra en la tienda", compra_articulo_g: "Compra en la tienda", ajuste_admin: "Ajuste a mano" };
+export const MOVIMIENTO: Record<string, string> = { reto: "Reto", minijuego: "Último hilo", compra_articulo: "Compra en la tienda", compra_articulo_g: "Compra en la tienda", ajuste_admin: "Ajuste a mano" };
 export const cifra = new Intl.NumberFormat("es-MX", { useGrouping: "always" } as Intl.NumberFormatOptions);
 /** «+40», «−250»: un asiento con su signo. */
 export const conSigno = (n: number) => (n > 0 ? `+${cifra.format(n)}` : `−${cifra.format(-n)}`);

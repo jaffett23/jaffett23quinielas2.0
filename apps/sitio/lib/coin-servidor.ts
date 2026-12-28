@@ -22,7 +22,7 @@ export class ErrorCoin extends Error {
 
 // ── La base ────────────────────────────────────────────────────────────────
 
-async function rpcSecreta<T>(fn: string, args: Record<string, unknown>): Promise<T> {
+export async function rpcSecreta<T>(fn: string, args: Record<string, unknown>): Promise<T> {
   const url = process.env.SUPABASE_URL, llave = process.env.SUPABASE_SECRET_KEY;
   if (!url || !llave) throw new ErrorCoin("configuracion", 503, "Faltan SUPABASE_URL y SUPABASE_SECRET_KEY");
   const r = await fetch(`${url}/rest/v1/rpc/${fn}`, {

@@ -16,6 +16,8 @@ import { Arena } from "./Arena";
 import { type Ajustes, ajustesValidos, armarElenco, type Elenco, type GrupoPelotas } from "./elenco";
 import { Icono, RobotChico } from "./Iconos";
 import { Partida } from "./partida";
+import { ChispasHoy } from "./PildoraChispas";
+import { usePremioHoy } from "./premio";
 
 const vibrar = () => { if (Platform.OS !== "web") void Haptics.selectionAsync(); };
 const MODOS: readonly [ModoHilo, string][] = [["mira", t.hilo.modos.mira], ["mueve", t.hilo.modos.mueve], ["tiros", t.hilo.modos.tiros]];
@@ -29,6 +31,7 @@ export function Preparar({ lado, grupos, ajustes, alCambiar, alJugar }: Props) {
   const cuadro = useSharedValue(useMemo(() => quieta(elenco), [elenco]));
   useEffect(() => { cuadro.value = quieta(elenco); }, [elenco, cuadro]);
   const grupo = grupos.find((g) => g.clave === ajustes.grupo)!;
+  const hoy = usePremioHoy();
   const tope = Math.min(HILO.maxBolas, grupo.pelotas.length);
   const cambia = (c: Partial<Ajustes>) => { vibrar(); alCambiar(ajustesValidos({ ...ajustes, ...c }, grupos)); };
 
@@ -48,6 +51,7 @@ export function Preparar({ lado, grupos, ajustes, alCambiar, alJugar }: Props) {
         <View onStartShouldSetResponder={() => true} onResponderRelease={tocar} testID="hilo-arena-preparar">
           <View pointerEvents="none"><Arena lado={lado} elenco={elenco} cuadro={cuadro} aro rotulos={{ tu: t.hilo.tu, pronos: t.hilo.pronos }} /></View>
         </View>
+        {hoy ? <View style={e.hoy} pointerEvents="none"><ChispasHoy cuantas={hoy} apagada={ajustes.modo === "mira" || !ajustes.pronos} /></View> : null}
         <View style={e.cuantas} accessibilityRole="adjustable" accessibilityLabel={t.hilo.pelotas} accessibilityValue={{ min: HILO.minBolas, max: tope, now: ajustes.cuantas }}>
           <Paso cual="menos" rotulo={t.hilo.unaMenos} apagado={ajustes.cuantas <= HILO.minBolas} alPulsar={() => cambia({ cuantas: ajustes.cuantas - 1 })} />
           <Text style={e.numero}>{ajustes.cuantas}</Text>
@@ -94,6 +98,7 @@ function Paso({ cual, rotulo, apagado, alPulsar }: { cual: "mas" | "menos"; rotu
 }
 
 const e = StyleSheet.create({
+  hoy: { position: "absolute", right: 0, top: 0 },
   cuantas: { position: "absolute", left: 0, bottom: 0, flexDirection: "row", alignItems: "center", padding: 3, borderRadius: 18, backgroundColor: color.flotante },
   paso: { width: 44, height: 44, borderRadius: radio.boton, backgroundColor: color.velo, alignItems: "center", justifyContent: "center" },
   numero: { width: 32, textAlign: "center", fontFamily: fuente.titulo, fontSize: 23, color: color.tinta },
