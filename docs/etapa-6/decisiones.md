@@ -2767,3 +2767,15 @@ chispas». El juego ya estaba en las tiendas desde el 26 (OTA `production` 2.1.0
 - Probado: ensayo 11/11 en copia local; seis victorias en el navegador (dos en «Tú la mueves», cuatro en «Tres tiros») repetidas por
   el servidor con el mismo resultado; primera llamada caída, semilla lenta y semilla que no llega. Sin probar: un teléfono real, que
   es donde el motor corre en Hermes y no en V8.
+
+## 27. El video de Último hilo, «La guerra» (pedido 26 dic 2026, 15:21 CDMX)
+
+- **Artefacto 94** (`94-video-ultimo-hilo/`, https://claude.ai/artifact/56sLYcwEABGktcd5kqsCsc): tres temas animados con el motor
+  del juego y la escaleta segundo a segundo.
+- **V1–V3 respondidas por Braulio** (28 dic 2026, 11:16 CDMX): **V1** A México contra el mundo · **V2** grabar una voz nueva ·
+  **V3** martes 29 de diciembre, 8:00.
+- Partida real del motor, semilla 4031, elegida entre 20,000: Brasil sale a los 4.3 s, Argentina a los 9.5 y México gana después de
+  quedarse en un hilo. El último segundo va al 40 % de velocidad.
+- Playeras, nunca banderas ni escudos. La dirección, desde el segundo 12. Pronos cierra en unos 4 segundos.
+- Para exportar: `marketing/video-ultimo-hilo/fuente/` en la carpeta compartida (`armar.sh`, 1080 × 1920 a 60 cuadros). El sonido se
+  calcula de la partida: cada hilo cortado es una cuerda, más aguda mientras menos hilos quedan.
