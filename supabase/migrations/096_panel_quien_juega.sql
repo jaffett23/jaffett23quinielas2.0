@@ -1,4 +1,4 @@
--- 095 · Panel: quiénes jugaron los minijuegos
+-- 096 · Panel: quiénes jugaron los minijuegos
 -- ---------------------------------------------------------------------------
 -- Pedido por Braulio el 28 de diciembre de 2026: al tocar «Jugaron» en el Tablero, ver quiénes son y cuántas
 -- partidas lleva cada quien. docs/etapa-6/decisiones.md §24.
