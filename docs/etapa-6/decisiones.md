@@ -542,6 +542,7 @@ Cómo quedó hecho (14 dic):
   - **Arreglo:** cambiar la interna (compilación 3) por la de TestFlight. Una OTA no lo corrige, porque
     el código que falla va dentro de la compilación. El banderín y el degradado vuelven, y se quitan la
     ficha provisional y las tarjetas de prueba.
+    Publicado en `preview` (`5ced1169`) el 28 dic 2026; `production` espera el visto bueno de Braulio.
 
 ## 5. Fantasy
 
