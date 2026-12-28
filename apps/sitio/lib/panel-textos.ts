@@ -108,7 +108,7 @@ export const conSigno = (n: number) => (n > 0 ? `+${cifra.format(n)}` : `−${ci
 
 /** Coin (051): qué dice cada asiento de su libro y de dónde vino cada compra. */
 export const MOVIMIENTO_COIN: Record<string, string> = {
-  compra_tienda: "Compra en la tienda", corazon: "Corazón de Último en pie", articulo: "Pieza de Coin", reembolso: "Reembolso de la tienda",
+  compra_tienda: "Compra en la tienda", corazon: "Corazón de Último en pie", articulo: "Pieza de Coin", fantasy_cambio: "Cambio extra en Fantasy", reembolso: "Reembolso de la tienda",
   retiro: "Retirado por un reembolso", deuda: "Cobro de lo pendiente", ajuste_admin: "Ajuste a mano",
 };
 export const TIENDA: Record<string, string> = { apple: "App Store", google: "Google Play" };
