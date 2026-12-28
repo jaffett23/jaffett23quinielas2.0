@@ -25,7 +25,7 @@ import { LLAVE_COIN } from "./datos";
 export const tiendaDisponible: boolean = requireOptionalNativeModule("ExpoIap") != null;
 const iap = tiendaDisponible ? (require("expo-iap") as typeof import("expo-iap")) : null;
 
-/** El precio de cada paquete ya escrito por la tienda («$100.00»), por su clave. */
+/** El precio de cada paquete ya escrito por la tienda («$99.00»), por su clave. */
 export type PrecioTienda = Record<string, string>;
 /** «pendiente»: ya se pagó o falta que se acredite; nunca se pide pagar otra vez. */
 export type Compra =

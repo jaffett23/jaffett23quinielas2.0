@@ -6,7 +6,7 @@
  *   · El corazón extra de Último en pie vale 10 Coin; con la promoción de lanzamiento, 5.
  *     Dos por temporada en cada liga, de uno en uno. Lo compra cualquiera, también con cero vidas
  *     y siendo espectador, pero nunca mientras se juega su partido.
- *   · Paquetes: 10 Coin a $100, 20 a $180 y 30 a $240 (pesos, IVA incluido; el precio que se
+ *   · Paquetes: 10 Coin a $99, 20 a $179 y 30 a $239 (pesos, IVA incluido; el precio que se
  *     enseña es el que da la tienda).
  *   · Si la tienda reembolsa Coin ya gastada, se pierde lo comprado con ella.
  *

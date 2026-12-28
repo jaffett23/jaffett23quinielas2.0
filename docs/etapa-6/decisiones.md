@@ -239,13 +239,21 @@ de Braulio con su fecha, y entonces se construye.
   - **Las reglas** (`leerValidacion`, `finDeCompra`) están en `packages/reglas/src/coin.ts` con su prueba.
   - **Probado** a 390 px en el arnés con una tienda simulada y el flujo real de expo-iap: comprar y
     luego confirmar el corazón, 502 que se acredita solo, sin red, cancelar, fallo, compra anulada y
-    monedero. **Sin probar:** una compra real, en Sandbox, en el iPhone.
+    monedero. La compra real se probó el mismo día (abajo).
   - **Coin en cuentas elegidas** (elegido por Braulio el 28 de diciembre de 2026, 16:28 de CDMX):
     la migración 094 agrega `funciones_cuentas`; `funcion_activa` contesta sí a esas cuentas aunque
     el interruptor esté apagado, y la app suma `mis_funciones()`. Nace con la cuenta de Braulio.
     Sirve para probar en Sandbox y para la cuenta con la que Apple revise. Ensayo 16 de 16 en copia
     local; sin la 094, la app se comporta como antes. Lo que compre una cuenta de prueba es Coin de
     verdad en su saldo y sus corazones cuentan en la tabla: al terminar se ajusta desde el panel.
+    094 aplicada por Braulio el mismo día; ensayo en producción 16 de 16.
+  - **Primera compra real de prueba, 28 de diciembre de 2026, 16:56 de CDMX:** Braulio compró 10
+    Coin desde TestFlight (2.1.0, canal `production`) con su Apple ID de siempre; quedó acreditada
+    en la base dos segundos después, en el entorno de pruebas, y su saldo pasó a 10. La app bajada
+    de la App Store no sirve para comprar de prueba. **Sin probar en el teléfono:** un pago
+    pendiente, un reembolso y todo lo de Google.
+  - **Precios definitivos en Apple (Braulio, 28 de diciembre de 2026): $99, $179 y $239**, en lugar
+    de $100, $180 y $240. Los descuentos por volumen quedan en 9.6 % y 19.5 %. En Google, los mismos.
 
 ## 4. Widgets y Live Activities
 
