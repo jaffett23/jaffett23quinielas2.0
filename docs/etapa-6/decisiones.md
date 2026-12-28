@@ -263,6 +263,15 @@ de Braulio con su fecha, y entonces se construye.
     entrar sale la lista por saldo, con lo que compró cada quien, lo que fue de prueba y lo que debe;
     tocar una abre su libro. También sale quien ya la gastó. Migración 095, `admin_coin_cuentas()`;
     ensayo 11 de 11 en copia local, aplicada por Braulio el mismo día. Probado a 1280 y 390 px contra esa copia.
+  - **La versión que estrena Coin, 2.1.1** (28 de diciembre de 2026, con el «sigue con el punto 5» de
+    Braulio; sin compilar): iOS 5 y Android 22. Apple revisa la primera compra consumible solo junto
+    con una versión nueva. Frente a la 2.1.0 cambia en lo nativo solo una cosa: los enlaces `/g/` abren la app.
+    - «Borrar mi cuenta» avisa cuánta Coin se pierde (`pierdeAlBorrar` en reglas) y «Descargar mis
+      datos» incluye Coin (097, ensayo 9 de 9 en copia local, sin aplicar). El monedero enseñaba
+      `fantasy_cambio` sin traducir: ya dice «Cambio en Fantasy». Probado a 390 px con cuentas inventadas.
+    - Textos: `marca/tienda-apple/notas-app-review-2.1.1.txt` y `ficha-2.1.1.txt`. Lanzamiento manual.
+    - Antes de mandar a revisión: Coin en la cuenta `revision_tiendas` (`funciones_cuentas`) y revisar
+      que ahí salga el «+♥»; la captura de los productos con los precios reales.
 
 ## 4. Widgets y Live Activities
 

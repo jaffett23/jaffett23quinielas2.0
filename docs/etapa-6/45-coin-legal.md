@@ -171,12 +171,15 @@ set null`, 051).
 3. En la base, `config.terminos_material_desde` con la misma fecha y `funciones_activas.coin =
    true`, en una sola transacción.
 
-**Falta construir antes, porque los textos lo prometen:**
+4. En `apps/sitio/app/borrar-cuenta/page.tsx`, los dos textos `confirmar` suman Coin. No se hizo
+   antes para no anunciarla en una página pública.
 
-- **Borrar mi cuenta** con saldo de Coin: antes de confirmar, la hoja dice cuánto Coin se pierde
-  (1.2). Hoy solo menciona marcadores, puntos y Chispas.
-- **Descargar mis datos** (`mis_datos()`, 022) no incluye las compras ni el libro de Coin, y el aviso
-  de privacidad dice que ahí está todo. Necesita una migración.
+**Lo que los textos prometen, ya construido (28 de diciembre de 2026):**
+
+- **Borrar mi cuenta** dice cuánta Coin se pierde (1.2), o que se pierde lo comprado si ya la gastó.
+- **Descargar mis datos** incluye el saldo, las compras y los movimientos: migración 097. Tiene que
+  estar aplicada antes del encendido. No incluye Fantasy, los minijuegos ni los días de visita, que
+  tampoco estaban: queda por decidir aparte.
 
 **Sin verificar:** estos textos no los ha revisado una abogada o un abogado. Ahora que entra
 dinero, una revisión de los puntos de Profeco y de la Ley Federal de Juegos y Sorteos es

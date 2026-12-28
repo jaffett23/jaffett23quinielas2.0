@@ -110,6 +110,15 @@ export function acreditar(saldo: number, deuda: number, coin: number): { saldo: 
   return { saldo: total - cobrado, deuda: deuda - cobrado, cobrado };
 }
 
+/**
+ * Qué se avisa antes de borrar la cuenta (términos de Coin: «la app te lo recuerda»). `null`: nunca
+ * tuvo Coin. `coin: 0`: ya la gastó, y lo que compró también se pierde.
+ */
+export function pierdeAlBorrar(m: { saldo: number; libro: readonly unknown[] } | null | undefined): { coin: number } | null {
+  if (!m || (m.saldo <= 0 && !m.libro.length)) return null;
+  return { coin: Math.max(0, m.saldo) };
+}
+
 // ── La compra en la tienda del teléfono (paso 6, 28 dic 2026) ───────────────
 
 /**

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { acreditar, faltaCoin, finDeCompra, ganaLogroCorazon, leerValidacion, paqueteQueAlcanza, PAQUETES, perdonAlComprar, planReembolso, precioCorazon, razonCorazon, vidasDe } from "./coin.ts";
+import { acreditar, faltaCoin, finDeCompra, ganaLogroCorazon, leerValidacion, paqueteQueAlcanza, PAQUETES, perdonAlComprar, pierdeAlBorrar, planReembolso, precioCorazon, razonCorazon, vidasDe } from "./coin.ts";
 
 const promo = { precio: 5, hasta: "2027-01-17T16:00:00Z" };
 
@@ -111,4 +111,11 @@ test("cancelar no es un fallo, y con un pago posible se revisa antes de hablar",
   assert.equal(finDeCompra("purchase-in-progress"), "sigue");
   assert.equal(finDeCompra("network-error"), "fallo");
   assert.equal(finDeCompra(undefined), "fallo");
+});
+
+test("antes de borrar la cuenta se avisa a quien tiene Coin y a quien ya la gastó", () => {
+  assert.deepEqual(pierdeAlBorrar({ saldo: 10, libro: [{}] }), { coin: 10 });
+  assert.deepEqual(pierdeAlBorrar({ saldo: 0, libro: [{}, {}] }), { coin: 0 });
+  assert.equal(pierdeAlBorrar({ saldo: 0, libro: [] }), null);
+  assert.equal(pierdeAlBorrar(null), null);
 });

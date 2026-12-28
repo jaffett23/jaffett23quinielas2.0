@@ -302,7 +302,7 @@ export const en: Textos = {
     errUsuarioOcupado: "That username is taken.", errUsuarioReservado: "That username isn't available.", errUsuarioInvalido: "3 to 20 letters, numbers or underscore.", errMuyPronto: "It hasn't been 30 days since the last change.",
     paisFijo: "Your country can't be changed in the app: your tables depend on it.",
     descargar: "Download my data", descargando: "Preparing…", datosCopiados: "Your data is ready.", datosTitulo: "My Jaffett23 data",
-    borrar: "Delete my account", borrarSeguro: "Your account is deleted in 14 days, with your picks, points and Chispas. You can cancel before that date.", borrarConfirmar: "Delete in 14 days",
+    borrar: "Delete my account", borrarSeguro: "Your account is deleted in 14 days, with your picks, points and Chispas. You can cancel before that date.", borrarCoin: "You also lose your {n} Coin and what you bought with it, without a refund.", borrarCompras: "You also lose what you bought with Coin, without a refund.", borrarConfirmar: "Delete in 14 days",
     seBorraEl: "Your account will be deleted on", cancelarBorrado: "Cancel deletion",
     suspendidaHasta: "Your account is suspended until", suspendidaIndefinida: "Your account is suspended.", suspendidaNota: "You can view everything, but not make picks, choose a team, or create or join groups. If you think this is a mistake, write to ayuda@jaffett23.com.",
     zona: "Time zone", usarLaDelAparato: "Use this phone's", cuenta: "Account",
@@ -362,7 +362,7 @@ export const en: Textos = {
     noSeCompleto: "It didn’t go through", sinCobro: "You weren’t charged.",
     ligas: { nfl: "NFL", "liga-mx": "Liga MX", laliga: "LaLiga", premier: "Premier League", "serie-a": "Serie A", champions: "Champions League" } as Record<string, string>,
     tiendas: { apple: "App Store", google: "Google Play" } as Record<string, string>,
-    motivo: { compra_tienda: "Pack of", corazon: "Heart", articulo: "Item", reembolso: "Refund", retiro: "Taken back by a refund", deuda: "Balance collected", ajuste_admin: "Adjustment" },
+    motivo: { compra_tienda: "Pack of", corazon: "Heart", articulo: "Item", fantasy_cambio: "Fantasy transfer", reembolso: "Refund", retiro: "Taken back by a refund", deuda: "Balance collected", ajuste_admin: "Adjustment" },
     err: {
       precio_cambio: "The price changed. Check it and tap again.", saldo_insuficiente: "Not enough Coin.",
       coin_con_deuda: "You owe Coin from a refund.", corazon_en_juego: "Your match already started.",
