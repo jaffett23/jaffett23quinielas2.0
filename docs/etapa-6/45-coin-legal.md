@@ -5,7 +5,7 @@ día está en el código, en español y en inglés, sin publicar:** `packages/le
 app ni el sitio lo importan. Se publica el día que se encienda Coin (paso 7); ese mismo día se
 mueven `MATERIAL_DESDE` y `config.terminos_material_desde`, y todos vuelven a aceptar los términos.
 
-**Agregado al pasarlo al código, por validar:** los **cambios extra de Fantasy** (hasta dos por
+**Agregado al pasarlo al código, validado por Braulio el 28 de diciembre de 2026 (17:20 de CDMX):** los **cambios extra de Fantasy** (hasta dos por
 jornada, 5 Coin cada uno). Se decidieron el 8 de diciembre, un día después de escribir esto, y se
 encienden con el mismo interruptor. Tocan tres sitios: para qué sirve Coin (1.2), qué pasa con ellos
 en un reembolso (1.2) y un punto nuevo en «Cambios y cierre» de las reglas de Fantasy (3.4).
@@ -153,7 +153,7 @@ set null`, 051).
 
 > Las Chispas no se compran: lo que se compra es Coin, otra moneda, que se explica en los términos.
 
-### 3.4 Fantasy · «Cambios y cierre» (un punto nuevo al final · por validar)
+### 3.4 Fantasy · «Cambios y cierre» (un punto nuevo al final)
 
 > **Cambios extra.** Con Coin puedes hacer hasta 2 cambios más por jornada. Ves el precio antes de
 > guardar y se cobra al guardar. Si deshaces el cambio, no se devuelve; si lo rehaces en esa jornada,

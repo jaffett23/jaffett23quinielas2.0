@@ -155,8 +155,9 @@ se lleva a mano** (`appVersionSource: local`): antes de cada compilación de tie
 - **Chispas y Coin son dos monedas distintas.**
 - **Chispas:** para jugar. Se ganan jugando, no tienen valor, **no se compran, no se venden y
   no se canjean** (confirmado por Braulio el 4 de diciembre de 2026).
-- **Coin:** la moneda de pago. Se compra y, hasta ahora, sirve solo para dos cosas: **corazones
-  extra en Último en pie** (dos por temporada como mucho, de uno en uno) y **accesorios nuevos
+- **Coin:** la moneda de pago. Se compra y, hasta ahora, sirve solo para tres cosas: **corazones
+  extra en Último en pie** (dos por temporada como mucho, de uno en uno), **cambios extra en
+  Fantasy** (dos por jornada como mucho, 5 Coin cada uno) y **accesorios nuevos
   para tu avatar**, que se elegirán en su momento. Los accesorios de hoy son de Chispas y así
   se quedan. Coin nunca entra a un pozo ni a una cuota de grupo. **Hoy no se enseña ni se
   vende**: llega después del lanzamiento, y mientras tanto la vida extra está apagada.

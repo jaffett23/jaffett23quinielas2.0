@@ -256,13 +256,13 @@ de Braulio con su fecha, y entonces se construye.
     de $100, $180 y $240. Los descuentos por volumen quedan en 9.6 % y 19.5 %. En Google, los mismos.
   - **Textos legales en el código, sin publicar** (28 de diciembre de 2026, con el «sigue» de Braulio):
     `packages/legal/src/coin.ts` guarda los cambios de `45-coin-legal.md` en los dos idiomas y
-    `conCoin()` los aplica encima de los textos vigentes. Nada lo importa todavía. Por validar: los
-    cambios extra de Fantasy, que se decidieron después de escribir el documento 45. Faltan, porque
+    `conCoin()` los aplica encima de los textos vigentes. Nada lo importa todavía. Incluyen los
+    cambios extra de Fantasy, que faltaban en el documento 45 (validado por Braulio el mismo día). Faltan, porque
     los textos lo prometen, el aviso de Coin en «Borrar mi cuenta» y Coin en «Descargar mis datos».
   - **Panel › Coin, las cuentas que ya tienen Coin** (pedido de Braulio, 28 de diciembre de 2026): al
     entrar sale la lista por saldo, con lo que compró cada quien, lo que fue de prueba y lo que debe;
     tocar una abre su libro. También sale quien ya la gastó. Migración 095, `admin_coin_cuentas()`;
-    ensayo 11 de 11 en copia local. Probado a 1280 y 390 px contra esa copia.
+    ensayo 11 de 11 en copia local, aplicada por Braulio el mismo día. Probado a 1280 y 390 px contra esa copia.
 
 ## 4. Widgets y Live Activities
 
