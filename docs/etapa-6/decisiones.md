@@ -219,6 +219,41 @@ de Braulio con su fecha, y entonces se construye.
 - **Decidido por Braulio el 7 de diciembre de 2026 a las 13:54 de CDMX:** los términos se cambian
   el día que se encienda Coin, como cambio material, y ese día todos vuelven a aceptar. Hasta
   entonces los textos publicados no se tocan.
+- **Documentos 45 y 46 validados por Braulio** el 28 de diciembre de 2026. En App Store Connect ya
+  están el acuerdo de apps de pago (activo), los tres paquetes (`coin_10`, `coin_20`, `coin_30`,
+  consumibles), la dirección de avisos y la cuenta de Sandbox. Google espera a que Android salga a
+  producción: su perfil de pagos se enlaza una sola vez.
+- **Paso 6 · la compra en la app, 28 de diciembre de 2026** (autorizado por Braulio a las 15:04 de
+  CDMX). Es la compra **B** del artefacto 44. Sigue escondida mientras `coin` esté apagado.
+  - **La tienda** (`coin/tienda.ts`; en la web, `tienda.web.ts`, sin paquetes): expo-iap se carga solo
+    si el teléfono trae el módulo. La compra lleva el id de la cuenta; el comprobante va a
+    `/api/coin/validar`, y **solo un 200 cierra la compra en la tienda**. Lo que quedó a medias se
+    recupera al abrir la app y al volver a ella, y además se reintenta a los 15 s, 30 s, 60 s y 2 min.
+  - **La pantalla** (`coin/Paquetes.tsx`): lista en la hoja del corazón, con el que alcanza en oro;
+    fila de tres en el monedero. Estados: cobrando, «+10 Coin», «Pago pendiente» y «No se completó».
+    El corazón pide su propia confirmación. Un paquete que la tienda todavía no vende no se enseña.
+  - **Decidido al construir (se avisó a Braulio):** quien pagó y no se pudo confirmar ve «Pago
+    pendiente», nunca «No se te cobró nada». La nota dice «Tu Coin llega cuando se acredite», sin el
+    «Te avisamos» del artefacto: ese aviso está decidido, pero falta construirlo y necesita su
+    migración. Los pagos en efectivo, que son los que lo necesitan, son de Google.
+  - **Las reglas** (`leerValidacion`, `finDeCompra`) están en `packages/reglas/src/coin.ts` con su prueba.
+  - **Probado** a 390 px en el arnés con una tienda simulada y el flujo real de expo-iap: comprar y
+    luego confirmar el corazón, 502 que se acredita solo, sin red, cancelar, fallo, compra anulada y
+    monedero. La compra real se probó el mismo día (abajo).
+  - **Coin en cuentas elegidas** (elegido por Braulio el 28 de diciembre de 2026, 16:28 de CDMX):
+    la migración 094 agrega `funciones_cuentas`; `funcion_activa` contesta sí a esas cuentas aunque
+    el interruptor esté apagado, y la app suma `mis_funciones()`. Nace con la cuenta de Braulio.
+    Sirve para probar en Sandbox y para la cuenta con la que Apple revise. Ensayo 16 de 16 en copia
+    local; sin la 094, la app se comporta como antes. Lo que compre una cuenta de prueba es Coin de
+    verdad en su saldo y sus corazones cuentan en la tabla: al terminar se ajusta desde el panel.
+    094 aplicada por Braulio el mismo día; ensayo en producción 16 de 16.
+  - **Primera compra real de prueba, 28 de diciembre de 2026, 16:56 de CDMX:** Braulio compró 10
+    Coin desde TestFlight (2.1.0, canal `production`) con su Apple ID de siempre; quedó acreditada
+    en la base dos segundos después, en el entorno de pruebas, y su saldo pasó a 10. La app bajada
+    de la App Store no sirve para comprar de prueba. **Sin probar en el teléfono:** un pago
+    pendiente, un reembolso y todo lo de Google.
+  - **Precios definitivos en Apple (Braulio, 28 de diciembre de 2026): $99, $179 y $239**, en lugar
+    de $100, $180 y $240. Los descuentos por volumen quedan en 9.6 % y 19.5 %. En Google, los mismos.
 
 ## 4. Widgets y Live Activities
 

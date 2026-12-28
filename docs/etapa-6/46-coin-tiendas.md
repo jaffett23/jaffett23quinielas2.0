@@ -13,19 +13,17 @@ pegan directo en Vercel.
 - La base ya tiene los tres paquetes en `coin_productos`: `coin_10`, `coin_20` y `coin_30`.
   **Los ids de producto en las tiendas tienen que ser exactamente esos.**
 
-## Precios decididos (7 de diciembre de 2026, MXN con IVA)
+## Precios (MXN con IVA) · como quedaron en Apple el 28 de diciembre de 2026
 
 | Producto | Coin | Precio | Equivale a |
 |---|---|---|---|
-| `coin_10` | 10 | $100 | 1 corazón |
-| `coin_20` | 20 | $180 | 2 corazones, −10 % |
-| `coin_30` | 30 | $240 | 3 corazones, −20 % |
+| `coin_10` | 10 | $99 | 1 corazón |
+| `coin_20` | 20 | $179 | 2 corazones, −10 % |
+| `coin_30` | 30 | $239 | 3 corazones, −20 % |
 
-**Sin verificar:** que Apple tenga exactamente $100.00, $180.00 y $240.00 entre sus escalones de
-pesos. Desde 2023 Apple ofrece unos 900 precios por país, pero no se pudo consultar la lista de
-México desde aquí. Si alguno no existe, elige el escalón más cercano. Que un precio termine en 9
-($99, $179, $239) es aceptable: lo que importa es que el descuento por volumen se siga viendo.
-Google deja escribir cualquier precio dentro de su rango.
+Lo decidido el 7 de diciembre era $100, $180 y $240. El menú de precios de Apple abre solo con los
+más comunes (para Coin 30 enseña $199, $249 y $299): el resto sale al final de la lista, en «Ver
+precios adicionales». Google deja escribir cualquier precio dentro de su rango.
 
 ---
 
@@ -52,7 +50,7 @@ Para cada uno de los tres:
 | Tipo | Consumible | Consumible | Consumible |
 | Nombre de referencia | Coin 10 | Coin 20 | Coin 30 |
 | Id del producto | `coin_10` | `coin_20` | `coin_30` |
-| Precio (México como país base) | $100 | $180 | $240 |
+| Precio (México como país base) | $99 | $179 | $239 |
 | Nombre visible (es-MX) | 10 Coin | 20 Coin | 30 Coin |
 | Descripción (es-MX) | Para corazones extra y piezas de tu Blobatar. | Igual | Igual |
 | Nombre visible (en-US) | 10 Coin | 20 Coin | 30 Coin |
@@ -119,7 +117,7 @@ Play Console › tu app › **Monetizar › Productos › Productos integrados e
 - Id: `coin_10`, `coin_20` y `coin_30`. Un id no se puede reutilizar nunca, ni después de borrar
   el producto.
 - Nombre y descripción: los mismos de la tabla de Apple.
-- Precio predeterminado: **MXN** $100, $180 y $240. Deja que Google convierta los demás países.
+- Precio predeterminado: **MXN** $99, $179 y $239, los mismos de Apple. Deja que Google convierta los demás países.
 - Actívalos.
 
 ### B3. La cuenta de servicio (para que el servidor pregunte por cada compra)

@@ -5,7 +5,8 @@
  *     Si no hay nada que comprar (tope, partido en juego, Coin apagado), no está.
  *   - TarjetaVolver: cuando estás fuera, la tarjeta grande con «Volver».
  *   - HojaCorazon: el corazón, cuántos van, el precio en el botón y tu saldo. Si no te alcanza,
- *     cuánto falta y, cuando la tienda del teléfono exista (paso 6), los paquetes.
+ *     cuánto falta y, en el teléfono, los paquetes: al volver de la tienda sube el saldo y el
+ *     corazón pide su propia confirmación.
  * Postgres decide si se puede y cobra el precio que se enseñó (comprar_corazon).
  */
 import { useEffect, useState } from "react";
@@ -18,8 +19,9 @@ import { Boton } from "@/ui/Boton";
 import { Coin, Corazon } from "@/ui/Coin";
 import { Corazones } from "@/ui/Corazones";
 import { Vidrio } from "@/ui/Vidrio";
-import { codigoCoin, type EstadoCorazon, useComprarCorazon } from "./datos";
-import { Paquetes, Tienes } from "./Monedero";
+import { codigoCoin, type EstadoCorazon, useComprarCorazon, useMonedero } from "./datos";
+import { Tienes } from "./Monedero";
+import { EstadoCompra, Paquetes } from "./Paquetes";
 import { precioEnBoton } from "./precio";
 
 export function Hueco({ alPulsar }: { alPulsar: () => void }) {
@@ -62,6 +64,7 @@ export function HojaCorazon({ visible, alCerrar, liga, nombre, vidas, compradas,
   const [hecho, setHecho] = useState<{ vidas: number; compradas: number; numero: number } | null>(null);
   const cerrar = () => { alCerrar(); setAviso(null); comprar.reset(); };
   const falta = estado.precio - estado.saldo;
+  const paquetes = useMonedero(visible && falta > 0).data?.paquetes ?? [];
   const numero = hecho?.numero ?? Math.min(estado.compradas + 1, estado.tope);
 
   return (
@@ -87,11 +90,12 @@ export function HojaCorazon({ visible, alCerrar, liga, nombre, vidas, compradas,
             <Corazones vidas={vidas} compradas={compradas} tamano={22} />
             <Latido />
           </View>
+          <EstadoCompra visible={visible} />
           {estado.deuda > 0 ? <Text style={e.error}>{t.coin.err.coin_con_deuda}</Text>
             : falta > 0 ? (
               <>
                 <View style={e.falta} testID="corazon-falta"><Text style={e.faltaTexto}>{t.coin.teFaltan} {falta}</Text><Coin tamano={14} /></View>
-                <Paquetes falta={falta} />
+                <Paquetes paquetes={paquetes} falta={falta} />
               </>
             ) : (
               <Boton papel="oro" {...precioEnBoton(estado)} ocupado={comprar.isPending} testID="corazon-comprar"

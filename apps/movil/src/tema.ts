@@ -13,6 +13,8 @@ export const color = {
   rojo: "#E5484D",
   rojoTinta: "#B42318",
   verde: "#18A058",
+  verdeTinta: "#0E6B3A",
+  verdeVelo: "rgba(24, 160, 88, 0.10)",
   /** Lo dudoso: «en duda» en las bajas; «va empatando» en Último en pie. */
   ambar: "#F5A524",
   ambarTinta: "#B87400",
