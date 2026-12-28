@@ -2704,3 +2704,21 @@ ninguna pantalla. La otra opción, un botón «Avísame cuando esté en Google P
 - Sigue siendo un número por día, sin guardar quién.
 - Probado: ensayo 6 de 6 en copia local con las 001–091 (dos pasadas); en el navegador con agentes simulados de Android, tableta,
   computadora e iPhone, cada visita y el paso `acceso_visto` con su detalle. Sin probar en un Android real.
+
+---
+
+## 26. Que no se pase quien pide entrar a la prueba de Android (pedido 28 dic 2026, 10:25 CDMX)
+
+Braulio: «En el panel pon una alerta cuando alguien se registre, y que me llegue un correo para que no se me pase. Me preparas 3 formas
+de enviar un correo para [esa persona] con las instrucciones, si quieres ármalo desde la app y sácalo por Resend». Se leyó «se
+registre» como «pida entrar a la prueba de Android», que es de lo que se hablaba; una cuenta nueva cualquiera no avisa.
+
+- **Alerta**: la campana y el menú del panel cuentan a quien espera en Panel › Android. Se quita al marcarlo. No necesita la 092.
+- **Correo a Braulio** (`packages/ingesta/src/prueba-android.ts`): en la tarea de cada 5 minutos, una vez por petición, a las
+  direcciones de `config.resumen_correo` (si no hay, a las cuentas que administran). Se marca después de que Resend lo acepta.
+- **092** (`supabase/migrations/092_avisar_prueba_android.sql`): `avisado_en` e `instrucciones_en`, y lo que el panel necesita para mandar
+  las instrucciones solo a quien ya está agregado. Sin aplicarla, el correo no sale y lo demás sigue igual.
+- **Instrucciones para la persona**: tres variantes en `95-correo-prueba-android.html`. Falta que Braulio elija; el botón del panel se
+  construye con la elegida.
+- Probado: ensayo 11 de 11 en copia local, dos pasadas; pruebas del envío con respuestas simuladas; la campana a 1100 y 390 px. Sin
+  probar: un envío real por Resend.

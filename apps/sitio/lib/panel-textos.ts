@@ -193,7 +193,10 @@ export const tokens = (n: number) => (n >= 1_000_000 ? `${(n / 1_000_000).toFixe
 
 /** La campana (1 · B «El globo»): reportes y reclamos en magenta, Salud en ámbar. */
 export const CAMPANA = {
-  boton: (casos: number, salud: number) => (casos + salud === 0 ? "Pendientes: nada" : `Pendientes: ${plural(casos, "caso", "casos")} y ${plural(salud, "aviso", "avisos")} de Salud`),
+  boton: (casos: number, salud: number, android = 0) => (casos + salud + android === 0 ? "Pendientes: nada"
+    : `Pendientes: ${[plural(casos, "caso", "casos"), ...(android ? [`${plural(android, "persona", "personas")} por agregar en Android`] : []), `${plural(salud, "aviso", "avisos")} de Salud`].join(", ")}`),
+  android: (usuario: string) => `${usuario} quiere entrar a la prueba de Android`,
+  abrirAndroid: "Agregar en Android",
   nada: "Nada pendiente",
   bandeja: "Abrir la bandeja",
   salud: "Abrir Salud",
