@@ -2717,8 +2717,11 @@ registre» como «pida entrar a la prueba de Android», que es de lo que se habl
 - **Correo a Braulio** (`packages/ingesta/src/prueba-android.ts`): en la tarea de cada 5 minutos, una vez por petición, a las
   direcciones de `config.resumen_correo` (si no hay, a las cuentas que administran). Se marca después de que Resend lo acepta.
 - **092** (`supabase/migrations/092_avisar_prueba_android.sql`): `avisado_en` e `instrucciones_en`, y lo que el panel necesita para mandar
-  las instrucciones solo a quien ya está agregado. Sin aplicarla, el correo no sale y lo demás sigue igual.
-- **Instrucciones para la persona**: tres variantes en `95-correo-prueba-android.html`. Falta que Braulio elija; el botón del panel se
-  construye con la elegida.
-- Probado: ensayo 11 de 11 en copia local, dos pasadas; pruebas del envío con respuestas simuladas; la campana a 1100 y 390 px. Sin
-  probar: un envío real por Resend.
+  las instrucciones solo a quien ya está agregado.
+- **Instrucciones para la persona**: `95-correo-prueba-android.html`, **elegida la B, «Tres pasos con botones»** (28 dic 2026, 10:33 CDMX).
+  La plantilla vive en `apps/sitio/lib/correo-prueba-android.ts`; las respuestas van a ayuda@jaffett23.com.
+- **Panel › Android › Agregadas**: «Enviar instrucciones» por cuenta. El correo lo da la base, solo de quien ya está agregado, y se anota
+  después de que Resend lo acepta. Un doble toque lleva la misma llave de idempotencia. Se puede enviar otra vez.
+- **092 aplicada** por Braulio el 28 dic 2026 (seis `true`).
+- Probado: ensayo 11 de 11 en copia local, dos pasadas; pruebas del envío con respuestas simuladas; la campana y el botón a 1100 y 390 px,
+  con la base y Resend simulados. Sin probar: un envío real de instrucciones por Resend.

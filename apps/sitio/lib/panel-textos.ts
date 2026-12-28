@@ -47,6 +47,10 @@ export const ERROR: Record<string, string> = {
   sin_dibujo: "Esa pieza no tiene dibujo propio.", orden_invalido: "El orden va de 0 a 999.", filtro_invalido: "Ese filtro no existe.",
   svg_no_es_svg: "El archivo no es un SVG.", svg_vacio: "El SVG no trae ninguna forma que se pueda dibujar.", svg_muy_grande: "El SVG pesa demasiado: debe quedar en 8 KB ya limpio.",
   svg_demasiadas_formas: "El SVG trae más de 300 formas: simplifícalo.", falta_archivo: "Elige el archivo SVG de la pieza.", sin_colores: "Cambia al menos un color.",
+  // 092 · las instrucciones de la prueba de Android
+  sin_agregar: "Primero márcala como agregada: antes, el enlace de Google Play no le funciona.", prueba_cerrada: "La prueba cerrada ya no está abierta.",
+  sin_correo_configurado: "Faltan RESEND_API_KEY o CORREO_REMITENTE en Vercel: no se envió nada.", correo_no_salio: "Resend no aceptó el correo: no se envió. Inténtalo de nuevo.",
+  enviado_sin_anotar: "El correo sí salió, pero no quedó anotado aquí. No lo mandes otra vez.",
 };
 export const errorDe = (codigo: string) => Object.entries(ERROR).find(([k]) => codigo.includes(k))?.[1] ?? "No se pudo. Inténtalo de nuevo.";
 

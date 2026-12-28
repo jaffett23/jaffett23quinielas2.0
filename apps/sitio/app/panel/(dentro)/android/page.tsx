@@ -3,12 +3,14 @@
  * desde un Android deja su Gmail; aquí salen los que falta agregar a la lista «Braulio» de la pista
  * «alpha» en Play Console. Se copian, se pegan allá y se marcan: al marcarlos, a cada persona se
  * le enciende el paso 2 («Acepta la prueba»). La base vuelve a pedir rol y segundo factor.
+ * Ya agregadas, desde aquí se les mandan las instrucciones por correo (092, artefacto 95 · B).
  */
 import { cuando } from "../../../../lib/panel-textos";
 import { llamar } from "../../../../lib/supabase-servidor";
-import { marcarAndroid } from "../../acciones";
+import { enviarInstruccionesAndroid, marcarAndroid } from "../../acciones";
 import type { PruebaAndroid } from "../../tipos";
 import { Resultado } from "../Resultado";
+import { BotonEnviar } from "./BotonEnviar";
 import { CopiarCorreos } from "./CopiarCorreos";
 
 type Busqueda = { hecho?: string; error?: string };
@@ -47,6 +49,29 @@ export default async function PaginaAndroid({ searchParams }: { searchParams: Pr
               </div>
             </form>
           )}
+          {d.agregadas_lista?.length ? (
+            <section style={{ marginTop: 28 }}>
+              <h2>Agregadas</h2>
+              <div className="caja">
+                <table className="lista">
+                  <thead><tr><th scope="col">Cuenta</th><th scope="col">Instrucciones</th></tr></thead>
+                  <tbody>{d.agregadas_lista.map((p) => (
+                    <tr key={p.usuario_id}>
+                      <td style={{ overflowWrap: "anywhere" }}><b>{p.usuario}</b><br /><span className="tenue">{p.correo}</span></td>
+                      <td>
+                        <form action={enviarInstruccionesAndroid} style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+                          <input type="hidden" name="usuario" value={p.usuario_id} />
+                          <input type="hidden" name="vez" value={p.instrucciones_en ?? "primera"} />
+                          <BotonEnviar otraVez={p.instrucciones_en !== null} usuario={p.usuario} />
+                          {p.instrucciones_en ? <span className="tenue">Enviadas el {cuando(p.instrucciones_en)}</span> : null}
+                        </form>
+                      </td>
+                    </tr>))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          ) : null}
         </>
       ) : null}
     </>

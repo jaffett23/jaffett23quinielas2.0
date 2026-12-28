@@ -174,4 +174,6 @@ export type PruebaAndroid = {
   estado: "prueba" | "tienda" | "apagado";
   agregadas: number;
   pendientes: { usuario_id: string; usuario: string; correo: string; pedido_en: string }[];
+  /** 092: quien ya está en la lista de Play y cuándo le salieron las instrucciones. */
+  agregadas_lista?: { usuario_id: string; usuario: string; correo: string; agregado_en: string; instrucciones_en: string | null }[];
 };
