@@ -240,8 +240,12 @@ de Braulio con su fecha, y entonces se construye.
   - **Probado** a 390 px en el arnés con una tienda simulada y el flujo real de expo-iap: comprar y
     luego confirmar el corazón, 502 que se acredita solo, sin red, cancelar, fallo, compra anulada y
     monedero. **Sin probar:** una compra real, en Sandbox, en el iPhone.
-  - **Antes de mandar la versión a Apple:** quien revisa tiene que poder ver la compra, y hoy el
-    interruptor es uno para todos. Falta decidir cómo se le enseña.
+  - **Coin en cuentas elegidas** (elegido por Braulio el 28 de diciembre de 2026, 16:28 de CDMX):
+    la migración 094 agrega `funciones_cuentas`; `funcion_activa` contesta sí a esas cuentas aunque
+    el interruptor esté apagado, y la app suma `mis_funciones()`. Nace con la cuenta de Braulio.
+    Sirve para probar en Sandbox y para la cuenta con la que Apple revise. Ensayo 16 de 16 en copia
+    local; sin la 094, la app se comporta como antes. Lo que compre una cuenta de prueba es Coin de
+    verdad en su saldo y sus corazones cuentan en la tabla: al terminar se ajusta desde el panel.
 
 ## 4. Widgets y Live Activities
 

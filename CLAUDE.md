@@ -239,7 +239,8 @@ se lleva a mano** (`appVersionSource: local`): antes de cada compilación de tie
   arranca con un guardián que aborta si se corre en el proyecto equivocado.
 - **Una función que ya existe se reescribe en una migración nueva**, nunca editando la vieja.
 - **Encender o apagar una mecánica es cambiar una fila** (`funciones_activas`, `config`,
-  `retos_tipos`, `noticias_fuentes`), no publicar una versión.
+  `retos_tipos`, `noticias_fuentes`), no publicar una versión. Para probar algo apagado en
+  una sola cuenta está `funciones_cuentas` (094): solo enciende, y la lee `funcion_activa`.
 - **Todo se guarda en UTC** y se muestra en la zona de quien mira.
 - **Las decisiones viven en `docs/`**, con la fecha en que se validaron.
 - Archivos, variables y comentarios **en español**.
@@ -281,7 +282,7 @@ packages/reglas/           las reglas puras · puntos, tablas, Último en pie, P
 packages/ingesta/          API-Sports → base · detalle, noticias, Pronos, avisos, incidencias
 packages/datos/            el cliente de Supabase y los tipos de la base
 packages/legal/            términos, privacidad y reglas · español e inglés, versionados
-supabase/migrations/       001 a 093, se aplican en orden
+supabase/migrations/       001 a 094, se aplican en orden
 supabase/functions/        revisar-imagen · el filtro de la imagen de grupo
 supabase/migracion-v1/     los seis pasos del relevo desde la v1 y su LEEME
 scripts/                   apple-secreto.mjs · tienda-apple.mjs
