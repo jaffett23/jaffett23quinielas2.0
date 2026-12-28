@@ -2743,3 +2743,27 @@ registre» como «pida entrar a la prueba de Android», que es de lo que se habl
 - **092 aplicada** por Braulio el 28 dic 2026 (seis `true`).
 - Probado: ensayo 11 de 11 en copia local, dos pasadas; pruebas del envío con respuestas simuladas; la campana y el botón a 1100 y 390 px,
   con la base y Resend simulados. Sin probar: un envío real de instrucciones por Resend.
+
+### §24 · Último hilo: las 5 Chispas del día (28 dic 2026)
+
+Braulio, 11:02 CDMX, con la medición ya funcionando: «Listo, ya lo probe y funciona bien. Publicalo en tiendas y sigue con las
+chispas». El juego ya estaba en las tiendas desde el 26 (OTA `production` 2.1.0 y 2.0.0); no hizo falta mandar nada.
+
+- **Regla** (D7 y D13): 5 Chispas por la primera victoria del día de Ciudad de México, solo en «Tú la mueves» o «Tres tiros» y con
+  Pronos dentro. Un asiento `minijuego` por día; Postgres impide el segundo.
+- **093**: la base pone la semilla y anota la partida antes de jugar (`minijuego_empezar`); el teléfono manda solo sus toques a
+  `/api/minijuego`; el servidor la vuelve a jugar (`apps/sitio/lib/minijuego-victoria.ts`) y `minijuego_resolver`, que solo ejecuta
+  `service_role`, paga. No paga si terminó antes de lo que dura, a más de una hora de empezar, o con otro motor (`MOTOR_HILO`: se
+  sube cada vez que cambie algo que mueva una partida).
+- Lo que esto no impide: un programa que juegue bien solo. El tope de 5 al día es lo que lo hace poco interesante.
+- **Se ve** como en el artefacto 93: «5 hoy» en la tarjeta; al preparar, la misma píldora en la esquina, encendida si esa partida
+  paga y gris si no; al ganar, «+5». Al cobrar desaparece hasta el día siguiente.
+- La semilla llega antes del primer toque; si tarda, el toque se guarda hasta 1.5 s. Sin red se juega igual, sin Chispas.
+- La señal de «gana demasiado» del panel ya no cuenta los minijuegos: tienen tope propio.
+- **En prueba**: `config.minijuegos.solo` = `["brauliorobles23"]`. Se abre a todos con
+  `update public.config set valor = jsonb_set(valor, '{solo}', 'null') where clave = 'minijuegos';`
+- **Al abrirlo**: publicar los textos legales v9 (un renglón en Reglas y otro en Privacidad), que esperan en la rama
+  `claude/project-thread-hs7cv5`, y mandar la OTA `production`.
+- Probado: ensayo 11/11 en copia local; seis victorias en el navegador (dos en «Tú la mueves», cuatro en «Tres tiros») repetidas por
+  el servidor con el mismo resultado; primera llamada caída, semilla lenta y semilla que no llega. Sin probar: un teléfono real, que
+  es donde el motor corre en Hermes y no en V8.

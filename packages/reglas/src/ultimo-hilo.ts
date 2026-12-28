@@ -14,6 +14,12 @@
  * La arena es un círculo de radio 1. Cada paso son 1/120 de segundo.
  */
 
+/**
+ * Sube cada vez que cambie algo que mueva una partida (una medida, un orden, el azar): una app sin
+ * actualizar manda su número y el servidor sabe que no puede repetir su partida para pagarla.
+ */
+export const MOTOR_HILO = 1;
+
 export type ModoHilo = "mira" | "mueve" | "tiros";
 /** «solo» rebota sin que nadie la toque. */
 export type QuienHilo = "solo" | "tu" | "pronos";

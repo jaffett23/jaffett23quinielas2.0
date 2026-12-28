@@ -18,9 +18,9 @@ const DURA_ONDA = 0.9, DURA_TOQUE = 0.4;
 const mil = (v: number) => Math.round(v * 1000);
 
 export class Partida {
-  readonly semilla: number;
+  semilla: number;
   readonly toques: ToqueHilo[] = [];
-  readonly e: PartidaHilo;
+  e: PartidaHilo;
   /** Cuántas veces más rápido corre: cuando ya perdiste, el final se apura. */
   ritmo = 1;
   guia = "";
@@ -32,6 +32,12 @@ export class Partida {
 
   constructor(elenco: Elenco, semilla = Math.floor(Math.random() * 4294967296)) {
     this.elenco = elenco; this.semilla = semilla; this.e = creaHilo(semilla, elenco.quien);
+  }
+
+  /** Cambia la semilla antes de empezar: las pelotas y sus hilos no se mueven, solo su rumbo. */
+  siembra(semilla: number) {
+    if (this.e.paso > 0 || this.toques.length) return;
+    this.semilla = semilla; this.e = creaHilo(semilla, this.elenco.quien);
   }
 
   /** Avanza el tiempo. `sigue` en falso solo mueve los adornos; `alto` detiene la partida en ese paso. */

@@ -259,7 +259,7 @@ apps/movil/                la app de Expo · iOS, Android y la web de /app
   src/home · liga · uep · grupos · vivo · pronos · yo · amigos · persona · avisos
                            una carpeta por sección · cada una con su datos.ts (las lecturas)
   src/sesion/              la sesión, las acciones de acceso y «Actualizamos los términos»
-  src/juegos/              los minijuegos · Último hilo · interruptor `minijuegos` (sin fila, encendido) · `uso.ts` cuenta partidas y tiempo (090) · la pestaña «Juegos» es la ruta `pronos`
+  src/juegos/              los minijuegos · Último hilo · interruptor `minijuegos` (sin fila, encendido) · `uso.ts` cuenta partidas y tiempo (090) · `premio.ts` pide las 5 Chispas del día (093) · la pestaña «Juegos» es la ruta `pronos`
   src/ritmo/               quien llega: ¿Quién gana?, los pasos de Inicio y el primer recibo · interruptor `ritmo` (085)
   src/fuera/               widgets, Live Activities y la notificación fija de Android · 2.1.0
   src/marca/               el 23: el trazo, la pelota de la entrada y el arranque
@@ -281,7 +281,7 @@ packages/reglas/           las reglas puras · puntos, tablas, Último en pie, P
 packages/ingesta/          API-Sports → base · detalle, noticias, Pronos, avisos, incidencias
 packages/datos/            el cliente de Supabase y los tipos de la base
 packages/legal/            términos, privacidad y reglas · español e inglés, versionados
-supabase/migrations/       001 a 092, se aplican en orden
+supabase/migrations/       001 a 093, se aplican en orden
 supabase/functions/        revisar-imagen · el filtro de la imagen de grupo
 supabase/migracion-v1/     los seis pasos del relevo desde la v1 y su LEEME
 scripts/                   apple-secreto.mjs · tienda-apple.mjs

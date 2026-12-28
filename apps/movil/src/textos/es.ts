@@ -285,7 +285,7 @@ export const es = {
     puntos: "Puntos de la temporada", mejorPuesto: "Mejor puesto en tu país", exactos: "Marcadores exactos", duelo: "Duelo con Pronos",
     sinPuesto: "Sin puesto todavía", en: "en", de: "de", porLiga: "Por liga", pts: "pts", sinPuntos: "Sin puntos todavía",
     movimientos: "Tus Chispas", sinMovimientos: "Las Chispas se ganan con los retos de Pronos.", verRetos: "Ver los retos",
-    motivo: { reto: "Reto", compra_articulo_g: "Accesorio", otro: "Movimiento" },
+    motivo: { reto: "Reto", minijuego: "Último hilo", compra_articulo_g: "Accesorio", otro: "Movimiento" },
     misLigas: "Mis ligas", ligasNota: "Quitar una liga no borra tus puntos ni te saca de sus grupos.", ultimaLiga: "Necesitas jugar al menos una liga.",
     enGrupos1: "grupo", enGrupos: "grupos",
     avisos: "Avisos", avisosNota: "Como mucho 3 al día, de 8:00 a 22:00 en tu zona. Lo urgente (la última llamada y elegir en Último en pie) sale siempre. Lo que no suena queda en la campana de Home.",
@@ -522,7 +522,7 @@ export const es = {
   nav: { vivo: "En vivo", grupos: "Grupos", home: "Inicio", juegos: "Juegos", pronos: "Pronos", yo: "Yo" },
   web: { llevala: "Llévala contigo", llevalaNota: "Avisos antes del cierre, solo en la app.", appStore: "App Store", googlePlay: "Google Play" },
   hilo: {
-    minijuegos: "Minijuegos", titulo: "Último hilo", jugar: "Jugar", otra: "Otra", cerrar: "Cerrar",
+    minijuegos: "Minijuegos", titulo: "Último hilo", hoy: (n: number) => `${n} hoy`, chispasHoy: (n: number) => `${n} Chispas por tu primera victoria de hoy contra Pronos`, chispasGanadas: (n: number) => `Ganaste ${n} Chispas`, reintentar: "Reintentar", jugar: "Jugar", otra: "Otra", cerrar: "Cerrar",
     modos: { mira: "Elige y mira", mueve: "Tú la mueves", tiros: "Tres tiros" },
     pelotas: "Pelotas", unaMas: "Agregar una pelota", unaMenos: "Quitar una pelota", juegaPronos: "Juega Pronos", deTuPais: "Países",
     tu: "Tú", pronos: "Pronos", fuera: "Fuera", arena: "Arena", tocaArena: "Toca la arena", tiros: (n: number) => (n === 1 ? "1 tiro" : `${n} tiros`),

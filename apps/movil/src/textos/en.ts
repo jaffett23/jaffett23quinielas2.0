@@ -284,7 +284,7 @@ export const en: Textos = {
     puntos: "Season points", mejorPuesto: "Best rank in your country", exactos: "Exact scores", duelo: "Duel with Pronos",
     sinPuesto: "No rank yet", en: "in", de: "of", porLiga: "By league", pts: "pts", sinPuntos: "No points yet",
     movimientos: "Your Chispas", sinMovimientos: "You earn Chispas with Pronos's challenges.", verRetos: "See challenges",
-    motivo: { reto: "Challenge", compra_articulo_g: "Accessory", otro: "Entry" },
+    motivo: { reto: "Challenge", minijuego: "Last Thread", compra_articulo_g: "Accessory", otro: "Entry" },
     misLigas: "My leagues", ligasNota: "Removing a league keeps your points and your groups.", ultimaLiga: "You need to play at least one league.",
     enGrupos1: "group", enGrupos: "groups",
     avisos: "Notifications", avisosNota: "At most 3 a day, from 8:00 to 22:00 in your time zone. Urgent ones (last call and Last One Standing picks) always go out. What doesn't ring stays in the bell on Home.",
@@ -519,7 +519,7 @@ export const en: Textos = {
   nav: { vivo: "Live", grupos: "Groups", home: "Home", juegos: "Games", pronos: "Pronos", yo: "Me" },
   web: { llevala: "Take it with you", llevalaNota: "Alerts before the deadline, only in the app.", appStore: "App Store", googlePlay: "Google Play" },
   hilo: {
-    minijuegos: "Minigames", titulo: "Last Thread", jugar: "Play", otra: "Again", cerrar: "Close",
+    minijuegos: "Minigames", titulo: "Last Thread", hoy: (n) => `${n} today`, chispasHoy: (n) => `${n} Chispas for your first win today against Pronos`, chispasGanadas: (n) => `You won ${n} Chispas`, reintentar: "Try again", jugar: "Play", otra: "Again", cerrar: "Close",
     modos: { mira: "Pick & watch", mueve: "You move it", tiros: "Three shots" },
     pelotas: "Balls", unaMas: "Add a ball", unaMenos: "Remove a ball", juegaPronos: "Pronos plays", deTuPais: "Countries",
     tu: "You", pronos: "Pronos", fuera: "Out", arena: "Arena", tocaArena: "Tap the arena", tiros: (n) => (n === 1 ? "1 shot" : `${n} shots`),

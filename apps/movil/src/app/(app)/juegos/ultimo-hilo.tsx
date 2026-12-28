@@ -3,7 +3,7 @@
  * ---------------------------------------------------------------------------
  * Una sola pantalla: se prepara sobre la arena y se juega ahí mismo. No cabe la barra de abajo
  * (ver _layout): la ✕ regresa de la partida a preparar, y de preparar a Juegos.
- * Todavía no paga Chispas ni guarda marcas: eso llega con su migración.
+ * La primera victoria del día contra Pronos paga Chispas (093, juegos/premio.ts). No guarda marcas.
  */
 import { Redirect, useIsFocused, useRouter } from "expo-router";
 import { useEffect, useEffectEvent, useState } from "react";

@@ -18,6 +18,8 @@ import { useCuadros } from "./cuadros";
 import type { Elenco } from "./elenco";
 import { RobotChico } from "./Iconos";
 import { Partida } from "./partida";
+import { ChispasGanadas } from "./PildoraChispas";
+import { usePremio } from "./premio";
 import { useUso } from "./uso";
 
 const enTelefono = Platform.OS !== "web";
@@ -35,6 +37,7 @@ function Tablero({ lado, elenco, activo, alRepetir }: { lado: number; elenco: El
   const { modo, pelotas, dePronos } = elenco;
   const [partida] = useState(() => new Partida(elenco));
   const uso = useUso(modo);
+  const { premio, estado: cobro } = usePremio(partida, elenco);
   const cuadro = useSharedValue(useState(() => partida.cuadro())[0]);
   const [cuentas, setCuentas] = useState<number[]>(() => partida.e.bolas.map((b) => b.hilos.length));
   const [final, setFinal] = useState<Final | null>(null);
@@ -53,6 +56,7 @@ function Tablero({ lado, elenco, activo, alRepetir }: { lado: number; elenco: El
     }
     if (v.tipo !== "fin" || j.cerro) return;
     if (v.bola === 0) aviso(Haptics.NotificationFeedbackType.Success);
+    if (v.bola === 0) void premio.cobra();
     if (modo !== "mira") return cierra({ titulo: t.hilo.ganaste, nota: t.hilo.teQuedaron(partida.e.bolas[0]!.hilos.length) });
     cierra({
       titulo: t.hilo.gano(pelotas[v.bola]!.nombre),
@@ -87,6 +91,7 @@ function Tablero({ lado, elenco, activo, alRepetir }: { lado: number; elenco: El
     return { x: m(ev.nativeEvent.locationX), y: m(ev.nativeEvent.locationY) };
   };
   const manda = (p: { x: number; y: number }) => {
+    if (premio.aguanta(() => manda(p))) return;
     if (!partida.toca(p.x * 1000, p.y * 1000)) return;
     golpe();
     uso.empieza();
@@ -122,6 +127,7 @@ function Tablero({ lado, elenco, activo, alRepetir }: { lado: number; elenco: El
           <Animated.View entering={FadeIn.duration(220)} style={[e.final, { borderRadius: lado / 2 }]} accessibilityLiveRegion="polite" testID="hilo-final">
             <Text style={e.finalTitulo} numberOfLines={2} adjustsFontSizeToFit>{final.titulo}</Text>
             <Text style={e.finalNota}>{final.nota}</Text>
+            <ChispasGanadas estado={cobro} alReintentar={() => void premio.cobra()} />
             <View style={e.otra}><Boton texto={t.hilo.otra} alPulsar={alRepetir} testID="hilo-otra" /></View>
           </Animated.View>
         ) : null}
