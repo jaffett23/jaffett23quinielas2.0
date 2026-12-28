@@ -6,6 +6,7 @@ import { View } from "react-native";
 import { AvisosProvider } from "@/avisos/Avisos";
 import { Fuera } from "@/fuera/Fuera";
 import { Ceremonia } from "@/campeones/Ceremonia";
+import { TiendaDelTelefono } from "@/coin/tienda";
 import { tomarPendiente } from "@/grupos/enlace";
 import { PersonaProvider } from "@/persona/Persona";
 import { Entrada } from "@/ritmo/Entrada";
@@ -15,12 +16,14 @@ import { useVisita } from "@/sesion/visita";
 import { color } from "@/tema";
 import { BarraInferior } from "@/ui/BarraInferior";
 import { BarraLateral } from "@/ui/BarraLateral";
+import { useFuncion } from "@/ui/funciones";
 import { useEscritorio } from "@/ui/pantalla";
 
 export const unstable_settings = { initialRouteName: "index" };
 
 export default function Pestanas() {
-  const { estado } = useSesion();
+  const { estado, perfil } = useSesion();
+  const coinActiva = useFuncion("coin").activa;
   const escritorio = useEscritorio();
   useVisita(estado !== "cargando" && estado !== "sin_sesion" && estado !== "sin_perfil");
   if (estado === "cargando") return <View style={{ flex: 1, backgroundColor: color.fondo }} />;
@@ -53,6 +56,7 @@ export default function Pestanas() {
     <TerminosNuevos />
     <GrupoPendiente />
     <Fuera />
+    {coinActiva && perfil ? <TiendaDelTelefono cuenta={perfil.id} /> : null}
     </PersonaProvider>
     </AvisosProvider>
   );

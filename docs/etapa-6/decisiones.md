@@ -219,6 +219,29 @@ de Braulio con su fecha, y entonces se construye.
 - **Decidido por Braulio el 7 de diciembre de 2026 a las 13:54 de CDMX:** los términos se cambian
   el día que se encienda Coin, como cambio material, y ese día todos vuelven a aceptar. Hasta
   entonces los textos publicados no se tocan.
+- **Documentos 45 y 46 validados por Braulio** el 28 de diciembre de 2026. En App Store Connect ya
+  están el acuerdo de apps de pago (activo), los tres paquetes (`coin_10`, `coin_20`, `coin_30`,
+  consumibles), la dirección de avisos y la cuenta de Sandbox. Google espera a que Android salga a
+  producción: su perfil de pagos se enlaza una sola vez.
+- **Paso 6 · la compra en la app, 28 de diciembre de 2026** (autorizado por Braulio a las 15:04 de
+  CDMX). Es la compra **B** del artefacto 44. Sigue escondida mientras `coin` esté apagado.
+  - **La tienda** (`coin/tienda.ts`; en la web, `tienda.web.ts`, sin paquetes): expo-iap se carga solo
+    si el teléfono trae el módulo. La compra lleva el id de la cuenta; el comprobante va a
+    `/api/coin/validar`, y **solo un 200 cierra la compra en la tienda**. Lo que quedó a medias se
+    recupera al abrir la app y al volver a ella, y además se reintenta a los 15 s, 30 s, 60 s y 2 min.
+  - **La pantalla** (`coin/Paquetes.tsx`): lista en la hoja del corazón, con el que alcanza en oro;
+    fila de tres en el monedero. Estados: cobrando, «+10 Coin», «Pago pendiente» y «No se completó».
+    El corazón pide su propia confirmación. Un paquete que la tienda todavía no vende no se enseña.
+  - **Decidido al construir (se avisó a Braulio):** quien pagó y no se pudo confirmar ve «Pago
+    pendiente», nunca «No se te cobró nada». La nota dice «Tu Coin llega cuando se acredite», sin el
+    «Te avisamos» del artefacto: ese aviso está decidido, pero falta construirlo y necesita su
+    migración. Los pagos en efectivo, que son los que lo necesitan, son de Google.
+  - **Las reglas** (`leerValidacion`, `finDeCompra`) están en `packages/reglas/src/coin.ts` con su prueba.
+  - **Probado** a 390 px en el arnés con una tienda simulada y el flujo real de expo-iap: comprar y
+    luego confirmar el corazón, 502 que se acredita solo, sin red, cancelar, fallo, compra anulada y
+    monedero. **Sin probar:** una compra real, en Sandbox, en el iPhone.
+  - **Antes de mandar la versión a Apple:** quien revisa tiene que poder ver la compra, y hoy el
+    interruptor es uno para todos. Falta decidir cómo se le enseña.
 
 ## 4. Widgets y Live Activities
 

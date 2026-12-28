@@ -358,6 +358,8 @@ export const en: Textos = {
     nombre: "Coin", corazonExtra: "Extra heart", de: "of", tienes: "You have", teFaltan: "You need", volver: "Get back in",
     comprar: "Buy", listo: "Done", antes: "Was", sinMovimientos: "No activity yet.", pendiente: "From a refund",
     abrir: "Open your Coin", agregar: "Add Coin",
+    yaEnSaldo: "Already in your balance.", pagoPendiente: "Payment pending", pagoPendienteNota: "Your Coin arrives once it clears.", entendido: "Got it", reintentar: "Try again",
+    noSeCompleto: "It didn’t go through", sinCobro: "You weren’t charged.",
     ligas: { nfl: "NFL", "liga-mx": "Liga MX", laliga: "LaLiga", premier: "Premier League", "serie-a": "Serie A", champions: "Champions League" } as Record<string, string>,
     tiendas: { apple: "App Store", google: "Google Play" } as Record<string, string>,
     motivo: { compra_tienda: "Pack of", corazon: "Heart", articulo: "Item", reembolso: "Refund", retiro: "Taken back by a refund", deuda: "Balance collected", ajuste_admin: "Adjustment" },

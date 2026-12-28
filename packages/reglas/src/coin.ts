@@ -109,3 +109,37 @@ export function acreditar(saldo: number, deuda: number, coin: number): { saldo: 
   const cobrado = Math.min(deuda, total);
   return { saldo: total - cobrado, deuda: deuda - cobrado, cobrado };
 }
+
+// ── La compra en la tienda del teléfono (paso 6, 28 dic 2026) ───────────────
+
+/**
+ * Qué se hace con lo que contestó /api/coin/validar. `acreditada` es lo único que cierra la compra
+ * en la tienda; `espera` la deja abierta para volver a intentarlo, porque la persona ya pagó.
+ * Un 422 también espera: puede ser un error de configuración nuestro, y cerrar ahí perdería su dinero.
+ */
+export type Validacion = "acreditada" | "pendiente" | "otra_cuenta" | "anulada" | "espera";
+
+export function leerValidacion(estado: number): Validacion {
+  if (estado === 200) return "acreditada";
+  if (estado === 202) return "pendiente";
+  if (estado === 403) return "otra_cuenta";
+  if (estado === 409) return "anulada";
+  return "espera";
+}
+
+/**
+ * Qué se enseña cuando la tienda no terminó la compra. `revisar`: puede haber un pago sin acreditar,
+ * así que nunca se dice «no se te cobró nada» sin haber buscado antes.
+ */
+export type FinCompra = "cancelada" | "pendiente" | "revisar" | "sigue" | "fallo";
+
+export function finDeCompra(codigo: string | undefined): FinCompra {
+  switch (codigo) {
+    case "user-cancelled": return "cancelada";
+    case "deferred-payment": case "pending": return "pendiente";
+    case "already-owned": case "duplicate-purchase": case "transaction-validation-failed":
+    case "purchase-verification-failed": case "purchase-verification-finish-failed": return "revisar";
+    case "purchase-in-progress": return "sigue";
+    default: return "fallo";
+  }
+}

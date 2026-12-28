@@ -359,6 +359,8 @@ export const es = {
     nombre: "Coin", corazonExtra: "Corazón extra", de: "de", tienes: "Tienes", teFaltan: "Te faltan", volver: "Volver",
     comprar: "Comprar", listo: "Listo", antes: "Antes", sinMovimientos: "Sin movimientos.", pendiente: "Por un reembolso",
     abrir: "Abrir tu Coin", agregar: "Agregar Coin",
+    yaEnSaldo: "Ya están en tu saldo.", pagoPendiente: "Pago pendiente", pagoPendienteNota: "Tu Coin llega cuando se acredite.", entendido: "Entendido", reintentar: "Reintentar",
+    noSeCompleto: "No se completó", sinCobro: "No se te cobró nada.",
     ligas: { nfl: "NFL", "liga-mx": "Liga MX", laliga: "LaLiga", premier: "Premier League", "serie-a": "Serie A", champions: "Champions League" } as Record<string, string>,
     tiendas: { apple: "App Store", google: "Google Play" } as Record<string, string>,
     motivo: { compra_tienda: "Paquete de", corazon: "Corazón", articulo: "Pieza", reembolso: "Reembolso", retiro: "Retirado por reembolso", deuda: "Pendiente cobrado", ajuste_admin: "Ajuste" },
