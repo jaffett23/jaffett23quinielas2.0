@@ -2811,3 +2811,13 @@ chispas». El juego ya estaba en las tiendas desde el 26 (OTA `production` 2.1.0
 - Probado: ensayo 11/11 en copia local; seis victorias en el navegador (dos en «Tú la mueves», cuatro en «Tres tiros») repetidas por
   el servidor con el mismo resultado; primera llamada caída, semilla lenta y semilla que no llega. Sin probar: un teléfono real, que
   es donde el motor corre en Hermes y no en V8.
+
+### §24 · Último hilo: quiénes jugaron, en el panel (28 dic 2026)
+
+Braulio, 17:18 CDMX: «Que en el panel al darle clic en jugaron "2", me lleve al degloce de quienes son y cuantas partidas cada uno».
+
+- «Jugaron» abre el mismo cajón que las demás tarjetas del Tablero (`?cajon=minijuegos`): quien más jugó primero, con sus partidas,
+  sus modos y su tiempo; cada renglón lleva a su ficha en Cuentas.
+- **095** `admin_minijuegos_gente()`: las mismas cuentas y los mismos 7 días que la tarjeta. Sin aplicarla, el cajón lo dice.
+- La 093 quedó aplicada ese mismo día (17:18 CDMX), con su ensayo 11/11 en producción.
+- Probado: ensayo 5/5 en copia local; en el navegador a 1280 y 390 px con una base simulada, junto con los otros cajones.

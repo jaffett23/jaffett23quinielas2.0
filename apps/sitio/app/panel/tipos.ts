@@ -135,6 +135,11 @@ export type Minijuegos = {
   partidas: number; partidas_antes: number; segundos: number; segundos_antes: number; mediana: number; serie: number[];
   modos: { modo: string; personas: number; partidas: number; terminadas: number; segundos: number }[];
 };
+/** Lo que contesta `admin_minijuegos_gente()` (095): las personas detrás de «Jugaron», quien más jugó primero. */
+export type GenteMinijuegos = {
+  hoy: string; total: number;
+  filas: { id: string; usuario: string; pais: string; partidas: number; segundos: number; ultimo: string; modos: { modo: string; partidas: number }[]; semilla: number | null; puestos: string[] }[];
+};
 
 // ── Seis mejoras del panel (078) ────────────────────────────────────────────
 export type Presupuesto = { gastado: number; tope: number; puede: boolean; pct: number };
