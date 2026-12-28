@@ -4,7 +4,7 @@ import * as WebBrowser from "expo-web-browser";
 import { Platform } from "react-native";
 import { COOKIE_ORIGEN, leerCookieOrigen, ORIGEN_DIRECTO, viaDeAlta } from "@jaffett23/reglas";
 import { supabase } from "@/datos";
-import { contarPaso } from "@/ritmo/contar";
+import { contarPaso, webEnAndroid } from "@/ritmo/contar";
 import { idioma, type ClaveAviso } from "@/textos";
 import { avisoDeAuth, avisoDePerfil } from "./errores";
 
@@ -66,7 +66,7 @@ async function contarAlta(): Promise<void> {
     const crudo = document.cookie.split("; ").find((c) => c.startsWith(`${COOKIE_ORIGEN}=`))?.slice(COOKIE_ORIGEN.length + 1);
     origen = leerCookieOrigen(crudo ? decodeURIComponent(crudo) : null)?.origen ?? ORIGEN_DIRECTO;
   }
-  try { await supabase.rpc("contar_origen", { p_origen: origen, p_evento: "alta", p_detalle: viaDeAlta(Platform.OS) }); } catch { /* contar no rompe nada */ }
+  try { await supabase.rpc("contar_origen", { p_origen: origen, p_evento: "alta", p_detalle: viaDeAlta(Platform.OS, webEnAndroid()) }); } catch { /* contar no rompe nada */ }
 }
 
 export async function recuperar(correo: string): Promise<ClaveAviso | null> {

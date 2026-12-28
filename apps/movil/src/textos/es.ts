@@ -1,3 +1,5 @@
+import type { ClavePais } from "@/juegos/paises";
+
 /** Todos los textos visibles. Ninguno se escribe en una pantalla. */
 export const es = {
   acceso: {
@@ -283,7 +285,7 @@ export const es = {
     puntos: "Puntos de la temporada", mejorPuesto: "Mejor puesto en tu país", exactos: "Marcadores exactos", duelo: "Duelo con Pronos",
     sinPuesto: "Sin puesto todavía", en: "en", de: "de", porLiga: "Por liga", pts: "pts", sinPuntos: "Sin puntos todavía",
     movimientos: "Tus Chispas", sinMovimientos: "Las Chispas se ganan con los retos de Pronos.", verRetos: "Ver los retos",
-    motivo: { reto: "Reto", compra_articulo_g: "Accesorio", otro: "Movimiento" },
+    motivo: { reto: "Reto", minijuego: "Último hilo", compra_articulo_g: "Accesorio", otro: "Movimiento" },
     misLigas: "Mis ligas", ligasNota: "Quitar una liga no borra tus puntos ni te saca de sus grupos.", ultimaLiga: "Necesitas jugar al menos una liga.",
     enGrupos1: "grupo", enGrupos: "grupos",
     avisos: "Avisos", avisosNota: "Como mucho 3 al día, de 8:00 a 22:00 en tu zona. Lo urgente (la última llamada y elegir en Último en pie) sale siempre. Lo que no suena queda en la campana de Home.",
@@ -517,8 +519,23 @@ export const es = {
     correoInvalido: "Ese correo no parece de Google.",
     topeCambios: "Ya cambiaste el correo tres veces.",
   },
-  nav: { vivo: "En vivo", grupos: "Grupos", home: "Inicio", pronos: "Pronos", yo: "Yo" },
+  nav: { vivo: "En vivo", grupos: "Grupos", home: "Inicio", juegos: "Juegos", pronos: "Pronos", yo: "Yo" },
   web: { llevala: "Llévala contigo", llevalaNota: "Avisos antes del cierre, solo en la app.", appStore: "App Store", googlePlay: "Google Play" },
+  hilo: {
+    minijuegos: "Minijuegos", titulo: "Último hilo", hoy: (n: number) => `${n} hoy`, chispasHoy: (n: number) => `${n} Chispas por tu primera victoria de hoy contra Pronos`, chispasGanadas: (n: number) => `Ganaste ${n} Chispas`, reintentar: "Reintentar", jugar: "Jugar", otra: "Otra", cerrar: "Cerrar",
+    modos: { mira: "Elige y mira", mueve: "Tú la mueves", tiros: "Tres tiros" },
+    pelotas: "Pelotas", unaMas: "Agregar una pelota", unaMenos: "Quitar una pelota", juegaPronos: "Juega Pronos", deTuPais: "Países",
+    tu: "Tú", pronos: "Pronos", fuera: "Fuera", arena: "Arena", tocaArena: "Toca la arena", tiros: (n: number) => (n === 1 ? "1 tiro" : `${n} tiros`),
+    vasCon: (n: string) => `Vas con ${n}`, gano: (n: string) => `Ganó ${n}`, ganaste: "¡Ganaste!", leAtinaste: "Le atinaste", leAtinoPronos: "Le atinó Pronos", estaVezNo: "Esta vez no", nadieAtino: "Nadie le atinó",
+    lugar: (n: number) => `${n}.º`, sinHilos: "Te quedaste sin hilos", teQuedaron: (n: number) => (n === 1 ? "Te quedó 1 hilo" : `Te quedaron ${n} hilos`),
+    paises: {
+      MX: ["MEX", "México"], AR: ["ARG", "Argentina"], BR: ["BRA", "Brasil"], CO: ["COL", "Colombia"], ES: ["ESP", "España"], US: ["EUA", "Estados Unidos"],
+      PE: ["PER", "Perú"], UY: ["URU", "Uruguay"], CL: ["CHI", "Chile"], EC: ["ECU", "Ecuador"], VE: ["VEN", "Venezuela"], PY: ["PAR", "Paraguay"],
+      BO: ["BOL", "Bolivia"], CR: ["CRC", "Costa Rica"], PA: ["PAN", "Panamá"], HN: ["HON", "Honduras"], GT: ["GUA", "Guatemala"], SV: ["SLV", "El Salvador"],
+      NI: ["NCA", "Nicaragua"], DO: ["DOM", "Dominicana"], PR: ["PUR", "Puerto Rico"], CA: ["CAN", "Canadá"], FR: ["FRA", "Francia"], DE: ["ALE", "Alemania"],
+      GB: ["ING", "Inglaterra"], IT: ["ITA", "Italia"], PT: ["POR", "Portugal"],
+    } as Record<ClavePais, [string, string]>,
+  },
   ritmo: {
     quienGana: "¿Quién gana?", primero: "Tu primer partido", primerosDos: "Tus primeros dos", primerosTres: "Tus primeros tres", de: "de",
     guardar: "Guardar", volver: "Volver", menos: "Menos", mas: "Más",

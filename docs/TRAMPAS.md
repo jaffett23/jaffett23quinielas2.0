@@ -342,6 +342,12 @@ ya evita. Si alguien reescribe el envío, que no las pierda:
   piezas van como funciones en minúscula que se llaman (`{prenda(p.local, 26)}`).
   `fuera-espejo.test.ts` lo vigila. Para ver lo que de verdad viaja, los diseños están como texto
   en el `.hbc` exportado (en UTF-16 si llevan acentos): buscar `function(p,env){`.
+- **Después de reiniciar el iPhone puede correr la versión que venía en la compilación, no la última
+  OTA.** iOS abre la app antes de desbloquear, expo-updates no puede leer lo descargado y usa la de
+  respaldo, que además vuelve a guardar **sus** diseños de widgets y tarjetas. Una falla ya corregida
+  por OTA regresa así (26 y 27 dic 2026: tarjetas vacías por la `_c` de la compilación 3). Lo que falla
+  dentro de una compilación solo se cura con otra. En los registros de Supabase se distinguen por las
+  RPC que llama cada arranque y por el agente, `Jaffett23/<compilación>`.
 - **En Live Activities el fondo es `activityBackgroundTint`**, no `containerBackground`. Y un
   `linearGradient` en `containerBackground` de widget no pintó: el de «Cierra pronto» es liso.
 - **Pantalla de inicio tintada o transparente (iOS 18+)**: el sistema pinta el widget de un solo

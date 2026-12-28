@@ -24,6 +24,7 @@ import { LIGAS } from "./ligas.ts";
 import { correrLigaDatos, type ResultadoLigaDatos } from "./ligas-datos.ts";
 import { correrNoticias, type ResultadoNoticias } from "./noticias.ts";
 import { correrPronos, resultadoUepVacio, type ResultadoPronos } from "./pronos-corrida.ts";
+import { avisarPruebaAndroid, type ResultadoPruebaAndroid } from "./prueba-android.ts";
 import { correrPronosFantasy, type ResultadoPronosFantasy } from "./pronos-fantasy.ts";
 import { correrSimulacion, type ResultadoSimulacion } from "./simulacion.ts";
 import { correrSimulacionFutbol, type ResultadoSimulacionFutbol } from "./simulacion-futbol.ts";
@@ -32,7 +33,7 @@ export type Modo = "vivo" | "completo" | "manual";
 export type ResultadoLiga = { liga: string; partidos?: number; cambios?: number; ms: number; error?: string };
 /** Lo que hizo `pozos_resolver()` (040): pozos que cerraron, se repartieron o se cancelaron por falta de gente. */
 export type ResultadoPozos = { cerrados: number; repartidos: number; cancelados: number };
-export type Resultado = { modo: Modo; ligas: ResultadoLiga[]; calificados: number; detalles: ResultadoDetalles; ligaDatos: ResultadoLigaDatos; simulacion: ResultadoSimulacion; simulacionFutbol: ResultadoSimulacionFutbol; noticias: ResultadoNoticias; pronos: ResultadoPronos; pronosFantasy: ResultadoPronosFantasy; pozos: ResultadoPozos | { error: string }; coronadas: Record<string, unknown> | { error: string }; cuentas: ResultadoCuentas | null; cotejo: ResultadoCotejo | null; consumo: Consumo[]; incidencias: ResultadoIncidencias; avisos: ResultadoAvisos; ms: number };
+export type Resultado = { modo: Modo; ligas: ResultadoLiga[]; calificados: number; detalles: ResultadoDetalles; ligaDatos: ResultadoLigaDatos; simulacion: ResultadoSimulacion; simulacionFutbol: ResultadoSimulacionFutbol; noticias: ResultadoNoticias; pronos: ResultadoPronos; pronosFantasy: ResultadoPronosFantasy; pozos: ResultadoPozos | { error: string }; coronadas: Record<string, unknown> | { error: string }; cuentas: ResultadoCuentas | null; cotejo: ResultadoCotejo | null; consumo: Consumo[]; incidencias: ResultadoIncidencias; pruebaAndroid: ResultadoPruebaAndroid; avisos: ResultadoAvisos; ms: number };
 
 type Respuesta = { partidos: number; cambios: number };
 
@@ -96,7 +97,9 @@ export async function correr(base: Base, modo: Modo, pedidas: string[] = [], aho
   const consumo = await registrarConsumo(base);
   // Después del consumo, que es una de las dos incidencias que se avisan por correo.
   const incidencias = await avisarIncidencias(base).catch((e): ResultadoIncidencias => ({ enviadas: 0, a: 0, error: e instanceof Error ? e.message : String(e) }));
+  // Quien pidió entrar a la prueba de Android (092): un correo a quien administra, una vez por petición.
+  const pruebaAndroid = await avisarPruebaAndroid(base).catch((e): ResultadoPruebaAndroid => ({ avisadas: 0, error: e instanceof Error ? e.message : String(e) }));
   // Las notificaciones al final: para entonces ya se calificó, se resolvieron los retos y cerraron las jornadas.
   const avisos = await correrAvisos(base).catch((e): ResultadoAvisos => ({ generados: 0, enviados: 0, mensajes: 0, errores: [e instanceof Error ? e.message : String(e)] }));
-  return { modo, ligas, calificados, detalles, ligaDatos, simulacion, simulacionFutbol, noticias, pronos, pronosFantasy, pozos, coronadas, cuentas, cotejo, consumo, incidencias, avisos, ms: Date.now() - t0 };
+  return { modo, ligas, calificados, detalles, ligaDatos, simulacion, simulacionFutbol, noticias, pronos, pronosFantasy, pozos, coronadas, cuentas, cotejo, consumo, incidencias, pruebaAndroid, avisos, ms: Date.now() - t0 };
 }

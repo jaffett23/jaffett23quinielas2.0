@@ -493,6 +493,56 @@ Cómo quedó hecho (14 dic):
   **Visto en su iPhone el 26 dic 2026, 11:08 CDMX:** la de Fantasy J17 entregó su token, enseña lo mismo
   que la base (23 pts) y sigue completa más de 11 minutos después de su cierre (10:56:34). Falta ver una
   de la NFL que pase de un cuarto a otro.
+- **La tarjeta de la quiniela sigue saliendo vacía, 26 dic 2026, 20:50 CDMX** (captura de Braulio,
+  Vikings–Commanders). **El punto 3 de arriba estaba mal:** esta no llevaba vencimiento y salió igual.
+  Lo que sí se comprobó:
+  - El servidor la tenía al día (token, 24 envíos, 10–3, «Q3 11:28») y pasó de un cuarto a otro
+    sin cerrarse: los puntos 1 y 2 sí quedaron resueltos.
+  - El diseño que corre su iPhone (sacado de la actualización publicada en production) se calcula
+    completo con esos datos, en claro y en oscuro, con JavaScriptCore, el motor de iOS.
+  - En la captura no hay ni una pieza ni el tinte de fondo, y mide lo mínimo (64 pt): iOS no dibujó
+    nada. La falla está en el dibujo nativo dentro del teléfono, cuyo registro no se puede leer.
+  - La de Fantasy salió bien ese día (11:08). La de la quiniela usa piezas que esa no tiene: el
+    banderín con punta (símbolo estirado, girado y recortado), el degradado de fondo, textos que se
+    encogen, transparencias y cápsulas.
+  **Cuál de ellas es, sin verificar.** La tarjeta de la quiniela va por ahora solo con piezas de la
+  de Fantasy: ficha de dos colores en vez de banderín y sin degradado (se aparta de lo elegido el 14
+  de diciembre; vuelve en cuanto se sepa). «Enviar diagnóstico», solo para quien administra, abre
+  cuatro tarjetas de prueba: el diseño completo y una por pieza. La de Último en pie no se tocó.
+  Publicado en production 2.1.0 (`ef0e12d4`) con el visto bueno de Braulio, 27 dic 2026, 8:21 CDMX.
+  **Resultado, 27 dic 2026, 8:32 CDMX** (captura de Braulio): **las cuatro de prueba se dibujan
+  completas**, también la del diseño del 14 de diciembre. Ninguna pieza por sí sola es la culpable. En
+  la misma captura sale vacía y negra la de Último en pie de Coventry–Chelsea, que abrió el servidor a
+  las 8:01, trece horas después de la última vez que se abrió la app. Así que tampoco es solo de la quiniela ni solo de la NFL.
+  - Las de prueba las abrió la app en primer plano, sin enlace y sin envíos después; las vacías las
+    abrió el servidor. Esa es la diferencia que queda.
+  - Todas las vacías llevaban el diseño completo. La provisional todavía no se ha visto abierta por
+    el servidor, así que se queda hasta verla: si sale, el peso del dibujo con la app cerrada cuenta.
+  - Sospecha, **sin verificar**: iOS cierra la extensión que dibuja (memoria o tiempo) antes de que
+    termine. Si es eso, el iPhone lo guardó en Ajustes › Privacidad y seguridad › Análisis y mejoras ›
+    Datos de análisis. Es lo que se le pidió a Braulio.
+  - Ese día su iPhone corría el canal `preview` (compilación interna 2.1.0), no TestFlight.
+  - **8:59, la misma tarjeta ya se ve completa** (captura de Braulio: 0–1, MT), sin publicar nada en
+    medio. La había abierto el servidor, con su enlace y con el diseño completo: nada de eso la
+    impide. Falla a ratos y se puede recuperar con un envío posterior. La causa sigue sin encontrarse.
+  **Causa encontrada, 28 dic 2026** (registros del iPhone que mandó Braulio y los del servidor):
+  1. El 26 dic el iPhone se reinició cerca de las 20:16. iOS abrió Jaffett23 a los 10 segundos, y a
+     esa hora la app hizo las peticiones de la versión **que venía dentro de la compilación** del 8 de
+     diciembre: no llamó a `mi_ritmo`, `registrar_visita` ni `simulador_nfl`, que la actualización
+     publicada sí llama en cada arranque. Lectura mía: recién encendido, sin desbloquear, el teléfono
+     no deja leer la actualización guardada y expo-updates usa la de respaldo.
+  2. Esa versión vuelve a guardar sus diseños de tarjeta, que llevan la falla de `_c` del 8 de
+     diciembre. Evaluados hoy en JavaScriptCore: «_c is not defined» en Quiniela y Último en pie.
+  3. La de Fantasy no existía en esa compilación: nadie la pisó y por eso siempre salió bien.
+  4. El 27 dic a las 8:32:05 arrancó la actualización buena, guardó los diseños buenos, y el siguiente
+     envío dibujó la tarjeta que estaba negra.
+  - No fue memoria: iOS no cerró la extensión en ninguno de los dos registros (17 MB).
+  - **La compilación 4 de tiendas (TestFlight) no tiene la falla:** sus diseños se dibujan con los datos de
+    hoy. Tras un reinicio puede enseñar el diseño del 9 de diciembre hasta abrir la app de nuevo.
+  - **Arreglo:** cambiar la interna (compilación 3) por la de TestFlight. Una OTA no lo corrige, porque
+    el código que falla va dentro de la compilación. El banderín y el degradado vuelven, y se quitan la
+    ficha provisional y las tarjetas de prueba.
+    Publicado el 28 dic 2026 en `preview` (`5ced1169`) y, con el visto bueno de Braulio, en `production` 2.1.0 (`fec38bcc`).
 
 ## 5. Fantasy
 
@@ -2564,3 +2614,156 @@ sin aparecer en la premier. Acomoda a los ganadores del más antiguo al más rec
   oficiales conservan el orden del podio.
 - **Ensayada en producción** (deshecha) y **aplicada** por Claude el 22 dic 2026 (~23:50 CDMX); comprobada en las cinco
   ligas. No cambia la app: no necesita OTA. Sin nadie eliminado hoy, «sin vidas, al final» no se vio con datos reales.
+
+## 24. Último hilo, el primer minijuego (pedido 26 dic 2026, 10:59 CDMX)
+
+Braulio mandó un reel de referencia («Flag Wars»: bolas con bandera que se cortan los hilos dentro de un círculo) y pidió
+«un proyecto para crear este mini juego en la aplicación y hacer videos promocionales como éste».
+
+- **Artefacto 92** (`92-ultimo-hilo/`, https://claude.ai/artifact/KKR8uUKAJ9PFM1vwXEQ49U), jugable. Nada construido en la app.
+  - Cómo se juega: A Elige y mira · **B Tú la mueves (recomendada)** · C Tres tiros.
+  - Estilo: **A Noche (recomendada)** · B Cristal · C Muñequitos.
+  - Video: **A La guerra (para empezar)** · B ¿A quién le vas? · C Tú contra Pronos.
+- **Medido** con `medir.cjs`, 1,000 partidas por caso (parejo = 25 %): sin tocar 22 %, tocar al azar 25 %, apuntar 38 %;
+  con C, apuntar los tres tiros da 18 %. Mediana de 29 s sin que nadie la toque y 18 s jugando la B.
+- Para el paso 2: el motor usa `Math.cos` y `Math.sin` al arrancar; antes de que el servidor repita partidas hay que
+  comprobar que Hermes y Node den lo mismo, o cambiarlos por una tabla.
+- Sin probar: en un teléfono real, y el sonido (solo se comprobó que no da error).
+
+**D1–D8 respondidas por Braulio** (26 dic 2026, 11:16 CDMX):
+
+- **D1** abre en «Elige y mira», y la persona escoge el modo entre los tres, el número de pelotas (mínimo 3) y si juega Pronos.
+- **D2** Noche. **D4** se llama «Último hilo». **D6** equipos y países.
+- **D3** los tres videos, uno por semana. **D8** el juego en cuanto se pueda; los videos, cuando el juego ya esté disponible.
+- **D5** en la pestaña de Pronos: menú de minijuegos arriba y Pronos abajo, por ahora. Pidió tres formas de manejarlo.
+- **D7** 5 Chispas por la primera victoria del día.
+
+**Paso 2 · la pestaña y preparar la partida.** Artefacto 93 (`93-minijuegos/`, https://claude.ai/artifact/VaXHhBP13akQTvLVB5rfMB):
+
+- La pestaña: **A Tarjetas (recomendada)** · B Discos · C Arena abierta. Se ve con un juego y con cuatro.
+- Preparar la partida: A Hoja de opciones · **B Sobre la arena (recomendada)** · C Directo a jugar. De 3 a 8 pelotas (el 8 es propuesta).
+- **D9–D13:** pestaña, preparar, nombre de la pestaña («Juegos» recomendado), países con su playera
+  (recomendado) o su bandera, y si las 5 Chispas cuentan solo jugando tú contra Pronos (recomendado) o en los tres modos.
+- **Bandera de México:** la Ley sobre el Escudo, la Bandera y el Himno Nacionales, artículo 32 Bis, prohíbe usarla para
+  promover imagen, bienes o servicios (leído en el PDF de la Cámara de Diputados el 26 dic 2026).
+- **El motor** ya está en `packages/reglas/src/ultimo-hilo.ts`, con 10 pruebas: solo sumas, productos, divisiones y raíz
+  cuadrada, para que el servidor pueda repetir la partida (`repiteHilo`) antes de pagar. No está conectado a la app.
+- Probado en el navegador a 390 y 1280 px. Sin probar: un teléfono real y que Hermes y Node den la misma partida.
+
+**D9–D13 respondidas por Braulio** (26 dic 2026, 11:38 CDMX): **D9** A Tarjetas · **D10** B Sobre la arena · **D11** la
+pestaña se llama «Juegos» · **D12** los países, con su playera · **D13** las 5 Chispas, solo si juegas tú y contra Pronos.
+
+**Paso 3 · el juego en la app** (26 dic 2026; construido, sin publicar en producción):
+
+- Pantalla `app/(app)/juegos/ultimo-hilo.tsx`; piezas en `apps/movil/src/juegos/`. La ruta de la pestaña sigue siendo
+  `pronos`: solo cambian el rótulo y el icono. Mientras se juega no sale la barra de abajo.
+- Equipos: los de tus ligas (`equipos_para_elegir`), con tu favorito primero, y 27 países. **Los colores de los países
+  son de memoria, sin cotejar** con la playera de este año.
+- Los rivales los escoge `elenco-hilo.ts` para que no se confundan los colores.
+- Interruptor `minijuegos` en `funciones_activas`, al revés que los demás: **sin fila está apagado**. Se abre para todos con
+  `insert into public.funciones_activas (clave, pais_codigo, activa) values ('minijuegos', null, true);`. Mientras tanto solo lo ve
+  la cuenta `brauliorobles23` (`juegos/abierto.ts`): Braulio lo prueba en su TestFlight, que comparte canal con las tiendas.
+- La tarjeta no lleva «5 hoy» todavía: las Chispas llegan con su migración (la 090 o la siguiente libre).
+- Cada partida guarda su semilla y sus toques. 360 partidas jugadas con el código de la app y repetidas con `repiteHilo`:
+  mismo lugar y mismos pasos en todas.
+- Probado en el navegador a 390 × 844, 375 × 667 y 1280 × 800, en español y en inglés, con respuestas simuladas: 61
+  cuadros por segundo, sin desborde y sin errores. Sin probar: un teléfono real (fluidez, vibración, lector de pantalla)
+  y que Hermes dé la misma partida que Node.
+- En la arena, Pronos es el robot azul y rosa del artefacto 93; en el resto de la app sigue siendo el verde lima.
+
+**La pelota corta todos los hilos que toca** (26 dic 2026). Braulio lo probó y preguntó (12:07 CDMX): «se supone que la bolita
+rompe todos los hilos que toca? Porque no veo que eso lo haga bien». Tenía razón: para que las partidas no fueran tan cortas,
+cada pelota cortaba un hilo a la vez, nada en el primer medio segundo, y solo cerca de su centro.
+
+- Ahora rompe todo hilo ajeno que toca, desde el primer instante y con todo su tamaño. Una prueba revisa cada paso de varias
+  partidas y falla si un hilo queda atravesando una pelota.
+- Para que duren, cada rebote da 5 hilos en abanico (antes 2 juntos), hasta 60 por pelota.
+- Medido, 600 partidas por caso: medianas de 18 s con 4 pelotas y 23 s con 8, sin tocar, y 8 s en «Tú la mueves». Con 4, tocar al
+  azar gana 29 % y apuntar 55 % (antes 25 y 38). Por lugar de salida, 3,000 partidas: 25.1, 24.9, 24.2 y 25.8 %.
+- El aro lima de tu pelota va pegado a ella: más abierto, los hilos se veían dentro del aro sin romperse.
+
+**En su iPhone, escondido para los demás** (26 dic 2026, 15:17 CDMX, elegido en tarjeta «Sí, solo visible para mí»). Su TestFlight
+recibe el canal `production`, el mismo que la App Store. OTA `production` 2.1.0, solo iOS, grupo c2c2bb6c (commit 9a38c1f).
+
+- Sin la fila `minijuegos` en `funciones_activas`, solo lo ve la cuenta `brauliorobles23` (`apps/movil/src/juegos/abierto.ts`).
+- El juego no está en `main`: una OTA de `production` armada desde ahí lo quita de su iPhone. No rompe nada; hay que volver a mandarla.
+
+**Publicado para todos, y medido** (26 dic 2026, 15:21 CDMX). Braulio: «Último hilo ya funciona bien. Publícalo y prepara su video
+donde lo promocionamos. En la app mide cuánta gente lo juega y cuánto tiempo». El video va en otro hilo.
+
+- En `main` y en OTA `production` 2.1.0 y 2.0.0, iPhone y Android. `minijuegos` es ya como las demás funciones: sin fila está
+  encendido; se apaga con `insert into public.funciones_activas (clave, pais_codigo, activa) values ('minijuegos', null, false);`.
+- **090 `minijuegos_dias`**: una fila por persona, día y modo con partidas, terminadas y segundos, 90 días. La app avisa al empezar
+  (cuenta aunque se cierre a media partida) y al acabar, salir o irse a segundo plano (`apps/movil/src/juegos/uso.ts`). «Tú la
+  mueves» y «Tres tiros» empiezan con el primer toque; el tiempo no incluye preparar ni ver el resultado.
+- **Panel › Tablero**, «Último hilo · 7 días»: cuántas personas jugaron, tiempo, partidas y cada modo, contra los 7 días anteriores.
+  Cuenta a la misma gente que el tablero. Del tiempo por persona se dice la mediana: con poca gente, una sola mueve el promedio.
+- **Aviso de privacidad v8**, cambio menor, como el v5 (los días en que se abre la app) y el v7: dice qué se suma y que dura 90 días.
+- Probado: ensayo de 9 pruebas en una copia local mínima; el juego en el navegador (terminar, salir a media partida y no tocar);
+  las cuentas del panel con su prueba. Sin probar en un teléfono con la base real.
+- Mientras la 090 no esté aplicada, el juego funciona igual y no se cuenta nada.
+
+---
+
+## 25. Android se cuenta aparte (pedido 27 dic 2026, 9:16 CDMX)
+
+Braulio: «¿Cómo saber cuántos se están yendo porque Android aún no tiene la aplicación?». No se podía: un teléfono Android abre la
+app web y se contaba junto con las computadoras. Elegido en tarjeta (27 dic, 10:01 CDMX): **«Solo contar los pasos»**, sin tocar
+ninguna pantalla. La otra opción, un botón «Avísame cuando esté en Google Play», queda para después si hace falta el motivo.
+
+- **091** (`supabase/migrations/091_android_aparte.sql`): `conteo_origen` admite `web_android` y `pagina_android`; `conteo_pasos`
+  admite la plataforma `web_android` y el paso `acceso_visto`. **Aplicada** por Braulio el 27 dic 2026,
+  ~15:05 CDMX: verificación toda en `true` y ensayo en producción 6 de 6. El sitio se publicó después.
+- **Sitio y app web**: `detalleDeVisita` y `viaDeAlta` (`packages/reglas/src/origen.ts`) deciden el detalle; un teléfono es «Android»
+  y «Mobile», como en `app-destino.ts`. Tabletas y computadoras siguen en `app_web`. Panel › Tablero gana el renglón «Vio el acceso».
+- **Cómo se lee**: visitas `web_android`, luego los pasos `acceso_visto`, `perfil_creado` y `primeros_tres` de `web_android`. Dice en
+  qué paso se van, no por qué; se compara con la web de computadora. La visita solo existe con `?r=`; los pasos, siempre. Quien
+  vuelve a entrar con su cuenta también suma en `acceso_visto`, y quien usa Google o Apple sin abrir el registro no suma ahí.
+- Sigue siendo un número por día, sin guardar quién.
+- Probado: ensayo 6 de 6 en copia local con las 001–091 (dos pasadas); en el navegador con agentes simulados de Android, tableta,
+  computadora e iPhone, cada visita y el paso `acceso_visto` con su detalle. Sin probar en un Android real.
+
+---
+
+## 26. Que no se pase quien pide entrar a la prueba de Android (pedido 28 dic 2026, 10:25 CDMX)
+
+Braulio: «En el panel pon una alerta cuando alguien se registre, y que me llegue un correo para que no se me pase. Me preparas 3 formas
+de enviar un correo para [esa persona] con las instrucciones, si quieres ármalo desde la app y sácalo por Resend». Se leyó «se
+registre» como «pida entrar a la prueba de Android», que es de lo que se hablaba; una cuenta nueva cualquiera no avisa.
+
+- **Alerta**: la campana y el menú del panel cuentan a quien espera en Panel › Android. Se quita al marcarlo. No necesita la 092.
+- **Correo a Braulio** (`packages/ingesta/src/prueba-android.ts`): en la tarea de cada 5 minutos, una vez por petición, a las
+  direcciones de `config.resumen_correo` (si no hay, a las cuentas que administran). Se marca después de que Resend lo acepta.
+- **092** (`supabase/migrations/092_avisar_prueba_android.sql`): `avisado_en` e `instrucciones_en`, y lo que el panel necesita para mandar
+  las instrucciones solo a quien ya está agregado.
+- **Instrucciones para la persona**: `95-correo-prueba-android.html`, **elegida la B, «Tres pasos con botones»** (28 dic 2026, 10:33 CDMX).
+  La plantilla vive en `apps/sitio/lib/correo-prueba-android.ts`; las respuestas van a ayuda@jaffett23.com.
+- **Panel › Android › Agregadas**: «Enviar instrucciones» por cuenta. El correo lo da la base, solo de quien ya está agregado, y se anota
+  después de que Resend lo acepta. Un doble toque lleva la misma llave de idempotencia. Se puede enviar otra vez.
+- **092 aplicada** por Braulio el 28 dic 2026 (seis `true`).
+- Probado: ensayo 11 de 11 en copia local, dos pasadas; pruebas del envío con respuestas simuladas; la campana y el botón a 1100 y 390 px,
+  con la base y Resend simulados. Sin probar: un envío real de instrucciones por Resend.
+
+### §24 · Último hilo: las 5 Chispas del día (28 dic 2026)
+
+Braulio, 11:02 CDMX, con la medición ya funcionando: «Listo, ya lo probe y funciona bien. Publicalo en tiendas y sigue con las
+chispas». El juego ya estaba en las tiendas desde el 26 (OTA `production` 2.1.0 y 2.0.0); no hizo falta mandar nada.
+
+- **Regla** (D7 y D13): 5 Chispas por la primera victoria del día de Ciudad de México, solo en «Tú la mueves» o «Tres tiros» y con
+  Pronos dentro. Un asiento `minijuego` por día; Postgres impide el segundo.
+- **093**: la base pone la semilla y anota la partida antes de jugar (`minijuego_empezar`); el teléfono manda solo sus toques a
+  `/api/minijuego`; el servidor la vuelve a jugar (`apps/sitio/lib/minijuego-victoria.ts`) y `minijuego_resolver`, que solo ejecuta
+  `service_role`, paga. No paga si terminó antes de lo que dura, a más de una hora de empezar, o con otro motor (`MOTOR_HILO`: se
+  sube cada vez que cambie algo que mueva una partida).
+- Lo que esto no impide: un programa que juegue bien solo. El tope de 5 al día es lo que lo hace poco interesante.
+- **Se ve** como en el artefacto 93: «5 hoy» en la tarjeta; al preparar, la misma píldora en la esquina, encendida si esa partida
+  paga y gris si no; al ganar, «+5». Al cobrar desaparece hasta el día siguiente.
+- La semilla llega antes del primer toque; si tarda, el toque se guarda hasta 1.5 s. Sin red se juega igual, sin Chispas.
+- La señal de «gana demasiado» del panel ya no cuenta los minijuegos: tienen tope propio.
+- **En prueba**: `config.minijuegos.solo` = `["brauliorobles23"]`. Se abre a todos con
+  `update public.config set valor = jsonb_set(valor, '{solo}', 'null') where clave = 'minijuegos';`
+- **Al abrirlo**: publicar los textos legales v9 (un renglón en Reglas y otro en Privacidad), que esperan en la rama
+  `claude/project-thread-hs7cv5`, y mandar la OTA `production`.
+- Probado: ensayo 11/11 en copia local; seis victorias en el navegador (dos en «Tú la mueves», cuatro en «Tres tiros») repetidas por
+  el servidor con el mismo resultado; primera llamada caída, semilla lenta y semilla que no llega. Sin probar: un teléfono real, que
+  es donde el motor corre en Hermes y no en V8.

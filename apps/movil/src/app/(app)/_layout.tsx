@@ -31,7 +31,7 @@ export default function Pestanas() {
     <AvisosProvider>
     <PersonaProvider>
     <Tabs
-      tabBar={(props) => (escritorio ? <BarraLateral {...props} /> : <BarraInferior {...props} />)}
+      tabBar={(props) => (escritorio ? <BarraLateral {...props} /> : enMinijuego(props) ? null : <BarraInferior {...props} />)}
       screenOptions={{ headerShown: false, tabBarPosition: escritorio ? "left" : "bottom", sceneStyle: { backgroundColor: color.fondo } }}
     >
       <Tabs.Screen name="vivo" />
@@ -45,6 +45,7 @@ export default function Pestanas() {
       <Tabs.Screen name="simulador/nfl" />
       <Tabs.Screen name="simulador/champions" />
       <Tabs.Screen name="simulador/liga-mx" />
+      <Tabs.Screen name="juegos/ultimo-hilo" />
       <Tabs.Screen name="grupo/[id]" />
     </Tabs>
     <Entrada />
@@ -56,6 +57,9 @@ export default function Pestanas() {
     </AvisosProvider>
   );
 }
+
+/** Un minijuego usa toda la pantalla: sin la barra de abajo, un toque de más no te saca de la partida. */
+const enMinijuego = ({ state }: { state: { index: number; routes: { name: string }[] } }) => !!state.routes[state.index]?.name.startsWith("juegos/");
 
 /** El enlace de un grupo que llegó sin sesión (app/g/[codigo].tsx): al entrar, la hoja ya llena. */
 function GrupoPendiente() {

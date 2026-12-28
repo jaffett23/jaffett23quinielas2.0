@@ -40,3 +40,5 @@ export * from "./origen.ts";
 export * from "./aviso-android.ts";
 export * from "./ritmo.ts";
 export * from "./rival-fantasy.ts";
+export * from "./ultimo-hilo.ts";
+export * from "./elenco-hilo.ts";

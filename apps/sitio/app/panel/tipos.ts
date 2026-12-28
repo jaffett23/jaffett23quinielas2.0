@@ -123,6 +123,14 @@ export type SemanaEmbudo = {
 };
 export type Embudo = { semanas: SemanaEmbudo[]; pasos: Record<string, number>; pasos_desde: string | null; visitas_desde: string | null };
 
+// ── Minijuegos (090) ────────────────────────────────────────────────────────
+/** Lo que contesta `admin_minijuegos()`: los últimos 7 días de Ciudad de México y los 7 anteriores. La serie es de 30 días. */
+export type Minijuegos = {
+  hoy: string; desde: string | null; personas: number; personas_antes: number; personas_hoy: number;
+  partidas: number; partidas_antes: number; segundos: number; segundos_antes: number; mediana: number; serie: number[];
+  modos: { modo: string; personas: number; partidas: number; terminadas: number; segundos: number }[];
+};
+
 // ── Seis mejoras del panel (078) ────────────────────────────────────────────
 export type Presupuesto = { gastado: number; tope: number; puede: boolean; pct: number };
 /** Lo que contesta `admin_campana()`: lo más viejo primero, seis de cada cosa como mucho. */
@@ -166,4 +174,6 @@ export type PruebaAndroid = {
   estado: "prueba" | "tienda" | "apagado";
   agregadas: number;
   pendientes: { usuario_id: string; usuario: string; correo: string; pedido_en: string }[];
+  /** 092: quien ya está en la lista de Play y cuándo le salieron las instrucciones. */
+  agregadas_lista?: { usuario_id: string; usuario: string; correo: string; agregado_en: string; instrucciones_en: string | null }[];
 };

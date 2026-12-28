@@ -67,6 +67,8 @@ export default function Acceso() {
   useEffect(() => { if (!quieto && arranqueListo) sube.value = withDelay(TIEMPOS_LOGO.aparece, withSpring(1, asentar)); }, [quieto, arranqueListo, sube]);
   const estiloPanel = useAnimatedStyle(() => ({ opacity: Math.min(1, sube.value * 1.4), transform: [{ translateY: (1 - sube.value) * 40 }] }));
 
+  useEffect(() => { if (estado === "sin_sesion") contarPaso("acceso_visto"); }, [estado]);
+
   if (estado === "listo") return <Redirect href="/" />;
   // Con el correo ya confirmado, el registro sigue aquí; fuera del registro, el perfil se completa aparte.
   if (estado === "sin_perfil" && !ocupado && !(modo === "registro" && paso >= 3)) return <Redirect href="/completar" />;

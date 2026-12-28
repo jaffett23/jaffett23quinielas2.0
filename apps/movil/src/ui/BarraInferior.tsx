@@ -9,6 +9,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } fr
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle, Defs, LinearGradient, Path, Rect, Stop } from "react-native-svg";
 import { usePendientesSociales } from "@/amigos/datos";
+import { useMinijuegos } from "@/juegos/abierto";
 import { VEINTITRES_MARCO, VEINTITRES_PROPORCION, VEINTITRES_TRAZO } from "@/marca/veintitres";
 import { asentar, color, fuente } from "@/tema";
 import { t } from "@/textos";
@@ -21,7 +22,7 @@ type Ruta = (typeof ORDEN)[number];
 export type RutaPestana = Ruta;
 
 /** El dibujo de cada pestaña; lo comparte el riel de la pantalla grande (BarraLateral). */
-export function IconoPestana({ ruta, activo }: { ruta: Ruta; activo: boolean }) {
+export function IconoPestana({ ruta, activo }: { ruta: Ruta | "juegos"; activo: boolean }) {
   const tinta = activo ? color.azul : color.tinta2;
   const acento = activo ? color.azul : color.magenta;
   const tenue = { fill: tinta, opacity: 0.2 };
@@ -37,6 +38,13 @@ export function IconoPestana({ ruta, activo }: { ruta: Ruta; activo: boolean }) 
         <Circle cx={5} cy={6.5} r={2.1} fill={acento} /><Rect x={9} y={4.9} width={12} height={3.2} rx={1.6} fill={tinta} />
         <Circle cx={5} cy={12} r={2.1} fill={tinta} /><Rect x={9} y={10.4} width={9} height={3.2} rx={1.6} fill={tinta} />
         <Circle cx={5} cy={17.5} r={2.1} {...tenue} /><Rect x={9} y={15.9} width={6} height={3.2} rx={1.6} {...tenue} />
+      </Svg>);
+    // La pestaña «Juegos» (D11, 26 dic 2026): la arena de Último hilo. Su ruta sigue siendo `pronos`.
+    case "juegos": return (
+      <Svg width={24} height={24} viewBox="0 0 24 24" fill="none">
+        <Circle cx={12} cy={12} r={8.8} stroke={tinta} strokeWidth={1.8} />
+        <Path d="M8.5 9.5L5 17.5M8.5 9.5L8 20M8.5 9.5L3.5 13.5M16 14.5l4-7M16 14.5L15 4" stroke={tinta} strokeWidth={1.2} />
+        <Circle cx={8.5} cy={9.5} r={2.4} fill={acento} /><Circle cx={16} cy={14.5} r={2.4} fill={tinta} />
       </Svg>);
     case "pronos": return (
       <Svg width={24} height={24} viewBox="0 0 24 24" fill="none">
@@ -58,6 +66,7 @@ const ROTULO: Record<Ruta, string> = { vivo: t.nav.vivo, grupos: t.nav.grupos, i
 
 export function BarraInferior({ state, navigateToTab }: BottomTabBarProps) {
   const margen = useSafeAreaInsets();
+  const juegos = useMinijuegos().activa;
   const [ancho, setAncho] = useState(0);
   // Dentro de un grupo sigue encendida la pestaña Grupos.
   const nombre = state.routes[state.index]?.name ?? "";
@@ -104,9 +113,9 @@ export function BarraInferior({ state, navigateToTab }: BottomTabBarProps) {
             </Pressable>
           ) : (
             <Pressable key={ruta} style={e.pestana} onPress={() => ir(ruta)} accessibilityRole="tab" accessibilityState={{ selected: activa === ruta }} testID={`tab-${ruta}`}>
-              <IconoPestana ruta={ruta} activo={activa === ruta} />
+              <IconoPestana ruta={juegos && ruta === "pronos" ? "juegos" : ruta} activo={activa === ruta} />
               {(cuenta[ruta] ?? 0) > 0 ? <View style={e.globo} testID={`pendientes-${ruta}`}><Text style={e.globoTexto}>{cuenta[ruta]}</Text></View> : null}
-              <Text style={[e.rotulo, activa === ruta && e.rotuloActivo]}>{ROTULO[ruta]}</Text>
+              <Text style={[e.rotulo, activa === ruta && e.rotuloActivo]}>{juegos && ruta === "pronos" ? t.nav.juegos : ROTULO[ruta]}</Text>
             </Pressable>
           ))}
         </View>

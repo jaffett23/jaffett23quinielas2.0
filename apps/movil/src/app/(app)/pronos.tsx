@@ -1,5 +1,8 @@
 /**
- * JAFFETT23 · Pronos, el rival de IA · variante A (el duelo)
+ * JAFFETT23 · Juegos: los minijuegos arriba y Pronos, el rival de IA, abajo
+ * (artefacto 93, variante A · 26 dic 2026). La ruta sigue siendo `pronos`.
+ * ---------------------------------------------------------------------------
+ * Pronos · variante A (el duelo)
  * ---------------------------------------------------------------------------
  * Arriba, la temporada: tus puntos contra los suyos. Debajo, la jornada partido
  * a partido, de dos en dos (7 dic 2026, para que los retos queden cerca): tu
@@ -14,6 +17,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BarraJornadas } from "@/liga/BarraJornadas";
 import { useLiga, useMisPuntos } from "@/liga/datos";
 import { FichaPartido } from "@/liga/FichaPartido";
+import { useMinijuegos } from "@/juegos/abierto";
+import { TarjetaHilo } from "@/juegos/Tarjeta";
 import { useGuardarPronos, usePronos } from "@/pronos/datos";
 import { CintaJornada, Duelo, RejillaPartidos, Resumen, Retos } from "@/pronos/Piezas";
 import { useSesion } from "@/sesion/Sesion";
@@ -33,6 +38,9 @@ export default function PestanaPronos() {
   const guardar = useGuardarPronos(liga, jornada);
   const d = pronos.data;
   const router = useRouter();
+  const minijuegos = useMinijuegos().activa;
+  // Al bajar a Pronos, la partida de muestra se detiene.
+  const [arriba, setArriba] = useState(true);
   // `pronos_abierto` solo dice la jornada que se mira; la que se juega la dice la liga.
   const enCurso = useLiga(d?.liga.clave).data?.en_curso ?? null;
   const misPuntos = useMisPuntos(d?.jornadas, enCurso);
@@ -48,9 +56,17 @@ export default function PestanaPronos() {
         contentContainerStyle={[e.contenido, { paddingTop: margen.top + 16, paddingBottom: margen.bottom + 110 }]}
         refreshControl={<RefreshControl {...jalar} tintColor={color.magenta} />}
         showsVerticalScrollIndicator={false}
+        scrollEventThrottle={100}
+        onScroll={(ev) => setArriba(ev.nativeEvent.contentOffset.y < 240)}
       >
         <View style={e.columna}>
-          <Text style={e.titulo}>{t.nav.pronos}</Text>
+          {minijuegos ? (
+            <>
+              <Text style={e.titulo} accessibilityRole="header">{t.hilo.minijuegos}</Text>
+              <TarjetaHilo alAbrir={() => router.navigate("/juegos/ultimo-hilo")} aLaVista={arriba} />
+            </>
+          ) : null}
+          <Text style={[e.titulo, minijuegos && e.segundo]} accessibilityRole="header">{t.nav.pronos}</Text>
           {pronos.isPending ? <ActivityIndicator color={color.magenta} style={{ marginTop: 30 }} />
             : pronos.isError ? <Text style={e.vacio}>{t.aviso.sinConexion}</Text>
             : !d ? <Text style={e.vacio}>{t.pronos.sinLigas}</Text>
@@ -90,6 +106,7 @@ const e = StyleSheet.create({
   contenido: { paddingHorizontal: 14, alignItems: "center" },
   columna: { width: "100%", maxWidth: 520, gap: 12 },
   titulo: { fontFamily: fuente.titulo, fontSize: 28, color: color.tinta, letterSpacing: -0.6, paddingHorizontal: 4 },
+  segundo: { marginTop: 12 },
   ligas: { gap: 6, paddingHorizontal: 2 },
   ligaChip: { paddingHorizontal: 13, minHeight: 36, justifyContent: "center", borderRadius: radio.pildora, backgroundColor: color.velo },
   ligaSi: { backgroundColor: color.tinta },
