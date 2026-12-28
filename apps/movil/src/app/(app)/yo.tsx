@@ -170,7 +170,7 @@ function Ajustes({ y, alSalir }: { y: DatosYo; alSalir: () => void }) {
       </View>
 
       <Text style={e.rotulo}>{t.yo.version.titulo}</Text>
-      <VersionApp admin={a?.es_admin === true} />
+      <VersionApp />
     </View>
   );
 }

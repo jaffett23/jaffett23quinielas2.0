@@ -3,7 +3,7 @@
  * las 11:23 de CDMX (docs/etapa-6/60-partido-fuera.html, decisiones.md §4):
  *   · Pantalla de bloqueo: B «Dos aficiones». Banderín grande y nombre de cada equipo en las
  *     orillas, el marcador al centro y el reloj en una cápsula; el fondo, un degradado sutil del
- *     color del local al del visitante. (Por ahora sin banderín ni degradado: ver `prueba`.)
+ *     color del local al del visitante.
  *   · Reloj y CarPlay: C «Imágenes y marcador». Los dos banderines y el marcador; abajo el reloj
  *     y tu marcador.
  *   · El equipo es su banderín (51 · C): los dos colores y la abreviatura. Nunca un escudo.
@@ -21,24 +21,12 @@
  *   · Las cifras van en SF Rounded Heavy: Bricolage no llega a la extensión.
  */
 import { Circle, HStack, Image, Rectangle, RoundedRectangle, Spacer, Text, VStack, ZStack } from "@expo/ui/swift-ui";
-import { activityBackgroundTint, background, font, foregroundStyle, frame, lineLimit, minimumScaleFactor, monospacedDigit, clipped, cornerRadius, opacity, padding, resizable, rotationEffect, shapes } from "@expo/ui/swift-ui/modifiers";
+import { activityBackgroundTint, background, font, foregroundStyle, frame, lineLimit, minimumScaleFactor, monospacedDigit, clipped, opacity, padding, resizable, rotationEffect, shapes } from "@expo/ui/swift-ui/modifiers";
 import { createLiveActivity, type LiveActivityEnvironment } from "expo-widgets";
 import type { PropsQuiniela } from "@jaffett23/reglas";
 
-/**
- * Qué piezas del diseño del 14 de diciembre lleva la tarjeta. El 25 y 26 de diciembre de 2026 iOS
- * la dibujó vacía tres veces en el iPhone de Braulio, con los datos completos y el diseño sano; la
- * de Fantasy, que no las usa, salió bien. Mientras se sabe cuál es, la tarjeta real va sin ellas
- * (solo piezas de FantasyJornada.tsx) y «Enviar diagnóstico» de quien administra abre una tarjeta
- * con cada una (`probarTarjetas`, registro.ios.ts).
- *   b · banderín con punta (símbolo estirado, girado y recortado)
- *   d · degradado de los dos equipos en el fondo
- *   e · textos que se encogen, transparencias y cápsulas
- */
-export type PropsTarjetaQuiniela = PropsQuiniela & { idioma?: "es" | "en"; prueba?: string };
+export type PropsTarjetaQuiniela = PropsQuiniela & { idioma?: "es" | "en" };
 export const NOMBRE = "PartidoQuiniela";
-/** Las de prueba van con otro nombre: el servidor y `engancharTarjetas` no las tocan. */
-export const NOMBRE_PRUEBA = "PruebaQuiniela";
 
 const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) => {
   "widget";
@@ -47,10 +35,7 @@ const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) 
   /* espejo:ligas */ const LIGAS: Record<string, string> = { nfl: "NFL", "liga-mx": "Liga MX", laliga: "LaLiga", premier: "Premier", "serie-a": "Serie A", champions: "Champions" }; /* fin */
   type Equipo = PropsQuiniela["local"];
   const T = p.idioma === "en" ? TX.en : TX.es;
-  const liga = p.prueba != null ? `Prueba ${p.prueba}` : LIGAS[p.liga] ?? p.liga;
-  const conPunta = (p.prueba ?? "").includes("b"), conDegradado = (p.prueba ?? "").includes("d"), conEfectos = (p.prueba ?? "").includes("e");
-  const encoge = (f: number) => (conEfectos ? [minimumScaleFactor(f)] : []);
-  const pastillaDe = (fondo: string, r: number) => (conEfectos ? [background(fondo, shapes.capsule())] : [background(fondo), cornerRadius(r)]);
+  const liga = LIGAS[p.liga] ?? p.liga;
   const desde = p.reloj.desde;
   const corre = desde != null && !p.final;
   const quieto = p.final ? T.final : p.reloj.texto;
@@ -78,37 +63,7 @@ const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) 
 
   // El banderín (51 · C): el cuerpo y la punta en el primario, la franja de arriba en el
   // secundario y la abreviatura en el color que se lea.
-  // Sin la punta: una ficha con los mismos colores, hecha solo de rectángulos redondeados.
-  const ficha = (e: Equipo, h: number) => {
-    const w = Math.round(h * 0.8), fs = Math.round(h * 0.28), a = hex(e.c1, C.tinta3), b = hex(e.c2, "#FFFFFF");
-    // Un primario casi blanco (Colts, Juventus) se perdería en la tarjeta clara: el fondo es el otro color.
-    const alReves = lum(a) > 0.8, c1 = alReves ? b : a, c2 = alReves ? a : b;
-    const franja = Math.round(w / 5);
-    return (
-      <ZStack modifiers={[frame({ width: w, height: h }), background(c1), cornerRadius(Math.round(h * 0.16))]}>
-        {e.patron === "rayas" ? (
-          <HStack spacing={franja}>
-            {[0, 1].map((i) => <RoundedRectangle key={i} cornerRadius={0} modifiers={[foregroundStyle(c2), frame({ width: franja, height: h })]} />)}
-          </HStack>
-        ) : e.patron === "mitades" ? (
-          <HStack spacing={0}>
-            <RoundedRectangle cornerRadius={0} modifiers={[foregroundStyle(c1), frame({ width: Math.round(w / 2), height: h })]} />
-            <RoundedRectangle cornerRadius={0} modifiers={[foregroundStyle(c2), frame({ width: Math.round(w / 2), height: h })]} />
-          </HStack>
-        ) : (
-          <VStack spacing={0}>
-            <RoundedRectangle cornerRadius={0} modifiers={[foregroundStyle(c2), frame({ width: w, height: Math.max(2, Math.round(h * 0.12)) })]} />
-            <Spacer />
-          </VStack>
-        )}
-        <Text modifiers={[font({ size: e.abrev.length > 3 ? fs * 0.8 : fs, weight: "heavy", design: "rounded" }), foregroundStyle(sobre(c1, c2)), lineLimit(1),
-          padding({ horizontal: 2, vertical: 1 }), background(c1), cornerRadius(3)]}>{e.abrev}</Text>
-      </ZStack>
-    );
-  };
-
   const banderin = (e: Equipo, h: number) => {
-    if (!conPunta) return ficha(e, h);
     const w = Math.round(h * 0.8), c1 = hex(e.c1, C.tinta3), c2 = hex(e.c2, "#FFFFFF");
     // La tela del equipo (rayas, mitades, aros o banda) con un degradado de cortes duros: cada
     // color se repite seis veces y el paso entre dos dura 1/(n·6−1) del largo. Las dos piezas
@@ -150,12 +105,12 @@ const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) 
 
   // El reloj que corre solo, con segundos, hasta su tope; el añadido, aparte.
   const reloj = (tam: number, color: string, ancho: number) => {
-    if (!corre) return <Text modifiers={[font({ size: tam, weight: "bold" }), foregroundStyle(color), lineLimit(1), ...encoge(0.6)]}>{quieto}</Text>;
+    if (!corre) return <Text modifiers={[font({ size: tam, weight: "bold" }), foregroundStyle(color), lineLimit(1), minimumScaleFactor(0.6)]}>{quieto}</Text>;
     const tope = p.reloj.tope ?? 240;
     return (
       <HStack spacing={3}>
         <Text timerInterval={{ lower: new Date(desde ?? 0), upper: new Date((desde ?? 0) + tope * 60_000) }} countsDown={false} {...{ showsHours: false }}
-          modifiers={[font({ size: tam, weight: "bold" }), monospacedDigit(), foregroundStyle(color), lineLimit(1), ...encoge(0.6), frame({ width: ancho })]} />
+          modifiers={[font({ size: tam, weight: "bold" }), monospacedDigit(), foregroundStyle(color), lineLimit(1), minimumScaleFactor(0.6), frame({ width: ancho })]} />
         {p.reloj.anadido ? <Text modifiers={[font({ size: tam * 0.85, weight: "heavy", design: "rounded" }), foregroundStyle(color)]}>{p.reloj.anadido}</Text> : null}
       </HStack>
     );
@@ -175,20 +130,20 @@ const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) 
   );
 
   const pastilla = (fondo: string, color: string) => (
-    <Text modifiers={[cifra(13), foregroundStyle(color), padding({ horizontal: 8, vertical: 2 }), ...pastillaDe(fondo, 10)]}>{`+${p.puntos}`}</Text>
+    <Text modifiers={[cifra(13), foregroundStyle(color), padding({ horizontal: 8, vertical: 2 }), background(fondo, shapes.capsule())]}>{`+${p.puntos}`}</Text>
   );
 
   const lado = (e: Equipo, color: string) => (
     <VStack spacing={4} modifiers={[frame({ width: 86 })]}>
       {banderin(e, 46)}
-      <Text modifiers={[font({ size: 12, weight: "bold" }), foregroundStyle(color), lineLimit(1), ...encoge(0.7)]}>{e.nombre ?? e.abrev}</Text>
+      <Text modifiers={[font({ size: 12, weight: "bold" }), foregroundStyle(color), lineLimit(1), minimumScaleFactor(0.7)]}>{e.nombre ?? e.abrev}</Text>
     </VStack>
   );
 
   const marcador = (tam: number, color: string) => (
     <HStack spacing={6}>
       <Text modifiers={[cifra(tam), monospacedDigit(), foregroundStyle(color)]}>{p.gl}</Text>
-      <Text modifiers={[cifra(tam * 0.7), ...(conEfectos ? [foregroundStyle(color), opacity(0.3)] : [foregroundStyle(color + "4D")])]}>–</Text>
+      <Text modifiers={[cifra(tam * 0.7), foregroundStyle(color), opacity(0.3)]}>–</Text>
       <Text modifiers={[cifra(tam), monospacedDigit(), foregroundStyle(color)]}>{p.gv}</Text>
     </HStack>
   );
@@ -200,7 +155,7 @@ const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) 
   return {
     // Pantalla de bloqueo: B «Dos aficiones».
     banner: (
-      <VStack spacing={10} modifiers={[padding({ all: 14 }), ...(conDegradado ? [degradado(oscuro ? "59" : "38")] : []), activityBackgroundTint(oscuro ? "#0C0B12D9" : "#FFFFFFE6")]}>
+      <VStack spacing={10} modifiers={[padding({ all: 14 }), degradado(oscuro ? "59" : "38"), activityBackgroundTint(oscuro ? "#0C0B12D9" : "#FFFFFFE6")]}>
         <HStack spacing={6}>
           {sello()}
           <Text modifiers={[font({ size: 12, weight: "semibold" }), foregroundStyle(tenue)]}>{liga}</Text>
@@ -212,7 +167,7 @@ const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) 
           <Spacer />
           <VStack spacing={6}>
             {marcador(42, tinta)}
-            <HStack spacing={5} modifiers={[padding({ horizontal: 10, vertical: 3 }), ...pastillaDe(capFondo, 11)]}>
+            <HStack spacing={5} modifiers={[padding({ horizontal: 10, vertical: 3 }), background(capFondo, shapes.capsule())]}>
               {corre ? <Circle modifiers={[foregroundStyle(C.rojo), frame({ width: 6, height: 6 })]} /> : null}
               {reloj(13, capTinta, 40)}
             </HStack>
@@ -297,4 +252,3 @@ const PartidoQuiniela = (p: PropsTarjetaQuiniela, env: LiveActivityEnvironment) 
 };
 
 export default createLiveActivity<PropsTarjetaQuiniela>(NOMBRE, PartidoQuiniela);
-export const pruebaQuiniela = createLiveActivity<PropsTarjetaQuiniela>(NOMBRE_PRUEBA, PartidoQuiniela);

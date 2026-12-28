@@ -525,6 +525,23 @@ Cómo quedó hecho (14 dic):
   - **8:59, la misma tarjeta ya se ve completa** (captura de Braulio: 0–1, MT), sin publicar nada en
     medio. La había abierto el servidor, con su enlace y con el diseño completo: nada de eso la
     impide. Falla a ratos y se puede recuperar con un envío posterior. La causa sigue sin encontrarse.
+  **Causa encontrada, 28 dic 2026** (registros del iPhone que mandó Braulio y los del servidor):
+  1. El 26 dic el iPhone se reinició cerca de las 20:16. iOS abrió Jaffett23 a los 10 segundos, y a
+     esa hora la app hizo las peticiones de la versión **que venía dentro de la compilación** del 8 de
+     diciembre: no llamó a `mi_ritmo`, `registrar_visita` ni `simulador_nfl`, que la actualización
+     publicada sí llama en cada arranque. Lectura mía: recién encendido, sin desbloquear, el teléfono
+     no deja leer la actualización guardada y expo-updates usa la de respaldo.
+  2. Esa versión vuelve a guardar sus diseños de tarjeta, que llevan la falla de `_c` del 8 de
+     diciembre. Evaluados hoy en JavaScriptCore: «_c is not defined» en Quiniela y Último en pie.
+  3. La de Fantasy no existía en esa compilación: nadie la pisó y por eso siempre salió bien.
+  4. El 27 dic a las 8:32:05 arrancó la actualización buena, guardó los diseños buenos, y el siguiente
+     envío dibujó la tarjeta que estaba negra.
+  - No fue memoria: iOS no cerró la extensión en ninguno de los dos registros (17 MB).
+  - **La compilación 4 de tiendas (TestFlight) no tiene la falla:** sus diseños se dibujan con los datos de
+    hoy. Tras un reinicio puede enseñar el diseño del 9 de diciembre hasta abrir la app de nuevo.
+  - **Arreglo:** cambiar la interna (compilación 3) por la de TestFlight. Una OTA no lo corrige, porque
+    el código que falla va dentro de la compilación. El banderín y el degradado vuelven, y se quitan la
+    ficha provisional y las tarjetas de prueba.
 
 ## 5. Fantasy
 

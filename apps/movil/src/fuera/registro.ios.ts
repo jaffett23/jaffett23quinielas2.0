@@ -183,7 +183,7 @@ export function arrancarFuera(): () => void {
     suscripciones.push(addPushToStartTokenListener((e) => { void registrarAparato(inst, e.activityPushToStartToken).catch(() => {}); }));
     await paso();
   })().catch(anotar("arrancar"));
-  const alVolver = AppState.addEventListener("change", (s) => { if (s !== "active") return; void quitarPruebas().catch(anotar("quitar pruebas")); void paso().catch(anotar("paso")); });
+  const alVolver = AppState.addEventListener("change", (s) => { if (s === "active") void paso().catch(anotar("paso")); });
   return () => { vivo = false; clearInterval(vigilar); alVolver.remove(); suscripciones.splice(0).forEach((s) => s.remove()); enganchadas.clear(); };
 }
 
@@ -209,33 +209,6 @@ export function escribirWidgets(crudas: PropsWidgets): void {
   intenta("widget jornada", () => w.jornada.updateTimeline(linea));
   const opciones = opcionesDeLiga(props);
   intenta("opciones", () => { w.cierra.setConfigurationParameterEnum("liga", opciones); w.jornada.setConfigurationParameterEnum("liga", opciones); });
-}
-
-/**
- * Para encontrar qué pieza deja vacía la tarjeta de la quiniela (26 dic 2026): cuatro tarjetas con
- * los mismos datos de la que falló, la del diseño del 14 de diciembre completa («bde») y una por
- * pieza. La que salga vacía dice cuál es. Se quitan al volver a la app.
- */
-const PRUEBAS = ["bde", "b", "d", "e"];
-type Fabrica = import("expo-widgets").LiveActivityFactory<object>;
-const deEquipo = (c1: string, c2: string, abrev: string, nombre: string) => ({ c1, c2, abrev, nombre, patron: "liso" });
-const fabricaPrueba = () => (require("./ios/PartidoQuiniela") as typeof import("./ios/PartidoQuiniela")).pruebaQuiniela as Fabrica;
-
-async function quitarPruebas() {
-  for (const a of fabricaPrueba().getInstances()) await a.end("immediate").catch(anotar("terminar prueba"));
-}
-
-export async function probarTarjetas(): Promise<object> {
-  if (!cargar()) return {};
-  await quitarPruebas();
-  const r: Record<string, string> = {};
-  for (const prueba of PRUEBAS) {
-    try {
-      r[prueba] = fabricaPrueba().start({ tipo: "quiniela", partido_id: 571, liga: "nfl", local: deEquipo("#4f2683", "#ffc62f", "MIN", "Vikings"), visitante: deEquipo("#5a1414", "#ffb612", "WSH", "Commanders"),
-        gl: 10, gv: 3, tu: [31, 27], puntos: 1, casillas: [false, false, true], final: false, reloj: { texto: "Q3 11:28", desde: null }, idioma: "es", prueba }).getId();
-    } catch (e) { r[prueba] = `error: ${e instanceof Error ? e.message : String(e)}`; }
-  }
-  return r;
 }
 
 /** Para «Enviar diagnóstico»: si el módulo está, qué guardó el teléfono y qué falló. */
