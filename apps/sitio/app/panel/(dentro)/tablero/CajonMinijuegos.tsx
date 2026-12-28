@@ -1,4 +1,4 @@
-/** Quiénes jugaron (095): el cajón de «Jugaron», con las partidas, los modos y el tiempo de cada quien. */
+/** Quiénes jugaron (096): el cajón de «Jugaron», con las partidas, los modos y el tiempo de cada quien. */
 import Link from "next/link";
 import type { Extras } from "@jaffett23/reglas";
 import { modosDe } from "../../../../lib/panel-minijuegos";

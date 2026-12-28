@@ -1,4 +1,4 @@
--- Ensayo de la 095 · quiénes jugaron los minijuegos.
+-- Ensayo de la 096 · quiénes jugaron los minijuegos.
 -- Un solo bloque que termina con una excepción a propósito: nada se queda.
 do $$
 declare
@@ -8,7 +8,7 @@ begin
   select pp.id into v_admin from public.perfiles_privado pp where pp.es_admin limit 1;
   select p.id into v_otro from public.perfiles p join public.perfiles_privado pp on pp.id = p.id
     where not pp.es_admin and not p.es_ia and not pp.cuenta_interna and not pp.es_revision and pp.borrado_solicitado_en is null limit 1;
-  if v_admin is null or v_otro is null then raise exception 'ENSAYO 095: faltan cuentas'; end if;
+  if v_admin is null or v_otro is null then raise exception 'ENSAYO 096: faltan cuentas'; end if;
 
   -- 1 · sin sesión de administración no contesta
   perform set_config('request.jwt.claim.sub', v_otro::text, true), set_config('request.jwt.claims', json_build_object('sub', v_otro, 'aal', 'aal2')::text, true);
@@ -33,5 +33,5 @@ begin
   g := public.admin_minijuegos_gente();
   total := total + 1; if not exists (select 1 from jsonb_array_elements(g->'filas') x where x->>'id' = v_otro::text) then pasan := pasan + 1; else fallas := fallas || ' 5'; end if;
 
-  raise exception 'ENSAYO 095: %/% %', pasan, total, case when fallas = '' then '' else ' · fallan' || fallas end;
+  raise exception 'ENSAYO 096: %/% %', pasan, total, case when fallas = '' then '' else ' · fallan' || fallas end;
 end $$;

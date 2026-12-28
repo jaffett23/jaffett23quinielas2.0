@@ -187,7 +187,7 @@ export const MINIJUEGOS = {
   gente: "Jugaron · 7 días",
   nPartidas: (n: number) => (n === 1 ? "1 partida" : `${cifra.format(n)} partidas`),
   primeras: (n: number, de: number) => `${cifra.format(n)} de ${cifra.format(de)}`,
-  falta: "Falta aplicar la 095 en la base.",
+  falta: "Falta aplicar la 096 en la base.",
   columnas: ["Modo", "Jugaron", "Partidas", "Terminadas", "Tiempo", "Por partida"],
   modo: { mira: "Elige y mira", mueve: "Tú la mueves", tiros: "Tres tiros" } as Record<string, string>,
   pie: (d: string | null) => (d ? `Desde el ${enDia(d)}. El tiempo cuenta solo durante la partida.` : "Empieza a contarse con la primera partida."),

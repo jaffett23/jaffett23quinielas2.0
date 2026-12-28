@@ -2818,6 +2818,6 @@ Braulio, 17:18 CDMX: «Que en el panel al darle clic en jugaron "2", me lleve al
 
 - «Jugaron» abre el mismo cajón que las demás tarjetas del Tablero (`?cajon=minijuegos`): quien más jugó primero, con sus partidas,
   sus modos y su tiempo; cada renglón lleva a su ficha en Cuentas.
-- **095** `admin_minijuegos_gente()`: las mismas cuentas y los mismos 7 días que la tarjeta. Sin aplicarla, el cajón lo dice.
+- **096** `admin_minijuegos_gente()`: las mismas cuentas y los mismos 7 días que la tarjeta. Sin aplicarla, el cajón lo dice.
 - La 093 quedó aplicada ese mismo día (17:18 CDMX), con su ensayo 11/11 en producción.
 - Probado: ensayo 5/5 en copia local; en el navegador a 1280 y 390 px con una base simulada, junto con los otros cajones.

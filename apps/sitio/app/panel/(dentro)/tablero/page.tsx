@@ -32,7 +32,7 @@ export default async function TableroPanel({ searchParams }: { searchParams: Pro
     llamar<DatosEmbudo>("admin_embudo").catch(() => null),
     // Igual, sin la 090.
     llamar<DatosMinijuegos>("admin_minijuegos").catch(() => null),
-    // Quiénes jugaron, solo con su cajón abierto. Sin la 095, el cajón lo dice.
+    // Quiénes jugaron, solo con su cajón abierto. Sin la 096, el cajón lo dice.
     juega ? llamar<GenteMinijuegos>("admin_minijuegos_gente").catch(() => null) : Promise.resolve(null),
   ]);
   return (
