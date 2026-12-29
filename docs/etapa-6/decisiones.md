@@ -269,6 +269,9 @@ de Braulio con su fecha, y entonces se construye.
     - «Borrar mi cuenta» avisa cuánta Coin se pierde (`pierdeAlBorrar` en reglas) y «Descargar mis
       datos» incluye Coin (097, ensayo 9 de 9 en copia local, aplicada por Braulio el mismo día). El monedero enseñaba
       `fantasy_cambio` sin traducir: ya dice «Cambio en Fantasy». Probado a 390 px con cuentas inventadas.
+    - **Compiladas el 28 de diciembre de 2026 (hora de CDMX)** desde d1784de: iOS 5 (Braulio, en su
+      computadora) y Android 22 (en la nube, a pedido suyo). Revisadas por dentro: versión, canal
+      `production`, dirección de la base, enlaces `/g/`, y en Android el permiso de cobro.
     - Textos: `marca/tienda-apple/notas-app-review-2.1.1.txt` y `ficha-2.1.1.txt`. Lanzamiento manual.
     - Antes de mandar a revisión: Coin en la cuenta `revision_tiendas` (`funciones_cuentas`) y revisar
       que ahí salga el «+♥»; la captura de los productos con los precios reales.
