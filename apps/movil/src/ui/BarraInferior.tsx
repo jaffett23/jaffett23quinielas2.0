@@ -13,9 +13,9 @@ import { useMinijuegos } from "@/juegos/abierto";
 import { VEINTITRES_MARCO, VEINTITRES_PROPORCION, VEINTITRES_TRAZO } from "@/marca/veintitres";
 import { asentar, color, fuente } from "@/tema";
 import { t } from "@/textos";
-import { Vidrio } from "./Vidrio";
+import { type Detras, VidrioEsmerilado } from "./Vidrio";
 
-type BottomTabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>["tabBar"]>>[0];
+export type BottomTabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>["tabBar"]>>[0];
 
 const ORDEN = ["vivo", "grupos", "index", "pronos", "yo"] as const;
 type Ruta = (typeof ORDEN)[number];
@@ -64,7 +64,8 @@ export function IconoPestana({ ruta, activo }: { ruta: Ruta | "juegos"; activo: 
 
 const ROTULO: Record<Ruta, string> = { vivo: t.nav.vivo, grupos: t.nav.grupos, index: t.nav.home, pronos: t.nav.pronos, yo: t.nav.yo };
 
-export function BarraInferior({ state, navigateToTab }: BottomTabBarProps) {
+/** `detras`: la vista que pasa por detrás. Solo la usa Android, para desenfocarla (ui/ConBarra.tsx). */
+export function BarraInferior({ state, navigateToTab, detras }: Pick<BottomTabBarProps, "state" | "navigateToTab"> & { detras?: Detras }) {
   const margen = useSafeAreaInsets();
   const juegos = useMinijuegos().activa;
   const [ancho, setAncho] = useState(0);
@@ -93,7 +94,7 @@ export function BarraInferior({ state, navigateToTab }: BottomTabBarProps) {
 
   return (
     <View style={[e.contenedor, { paddingBottom: 10 + margen.bottom }]} pointerEvents="box-none">
-      <Vidrio style={e.barra}>
+      <VidrioEsmerilado style={e.barra} detras={detras}>
         <View style={e.fila} onLayout={(ev) => setAncho(ev.nativeEvent.layout.width)}>
           {tramo > 0 && (
             <Animated.View style={[e.lampara, { width: tramo }, lampara]} pointerEvents="none">
@@ -119,7 +120,7 @@ export function BarraInferior({ state, navigateToTab }: BottomTabBarProps) {
             </Pressable>
           ))}
         </View>
-      </Vidrio>
+      </VidrioEsmerilado>
       <View style={e.selloCapa} pointerEvents="box-none">
         <Pressable onPress={() => ir("index")} style={e.sello} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" testID="tab-home-sello">
           <Svg width={ANCHO_23} height={ANCHO_23 / VEINTITRES_PROPORCION} viewBox={VEINTITRES_MARCO}><Path d={VEINTITRES_TRAZO} fill="#fff" /></Svg>

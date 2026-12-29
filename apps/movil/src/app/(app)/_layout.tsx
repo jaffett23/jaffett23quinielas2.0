@@ -14,8 +14,8 @@ import { useSesion } from "@/sesion/Sesion";
 import { TerminosNuevos } from "@/sesion/TerminosNuevos";
 import { useVisita } from "@/sesion/visita";
 import { color } from "@/tema";
-import { BarraInferior } from "@/ui/BarraInferior";
 import { BarraLateral } from "@/ui/BarraLateral";
+import { ConBarra } from "@/ui/ConBarra";
 import { useFuncion } from "@/ui/funciones";
 import { useEscritorio } from "@/ui/pantalla";
 
@@ -33,8 +33,9 @@ export default function Pestanas() {
   return (
     <AvisosProvider>
     <PersonaProvider>
+    <ConBarra>{(barra) => (
     <Tabs
-      tabBar={(props) => (escritorio ? <BarraLateral {...props} /> : enMinijuego(props) ? null : <BarraInferior {...props} />)}
+      tabBar={(props) => (escritorio ? <BarraLateral {...props} /> : barra(enMinijuego(props) ? null : props))}
       screenOptions={{ headerShown: false, tabBarPosition: escritorio ? "left" : "bottom", sceneStyle: { backgroundColor: color.fondo } }}
     >
       <Tabs.Screen name="vivo" />
@@ -51,6 +52,7 @@ export default function Pestanas() {
       <Tabs.Screen name="juegos/ultimo-hilo" />
       <Tabs.Screen name="grupo/[id]" />
     </Tabs>
+    )}</ConBarra>
     <Entrada />
     <Ceremonia />
     <TerminosNuevos />

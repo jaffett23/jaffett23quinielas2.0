@@ -2851,4 +2851,11 @@ que tienen scroll» y «mejor lo haga difuminado, o como yo le digo semitranspar
   que hay detrás, nítido. En iPhone y en la web sí desenfoca. Sin comprobar en un Android real.
 - **Artefacto 98** (`98-barra-inferior/`): A sólida / **B desvanecida (recomendada)** / C vidrio esmerilado también en Android.
   Son capturas de la app real a 390 px con la barra dibujada encima; la de «Hoy en Android» se armó con los valores de `expo-blur`.
-- Espera la elección de Braulio. Nada construido.
+- **ELEGIDA C** en la tarjeta (10:30 CDMX), sabiendo que antes de Android 12 la barra es la sólida y que falta medir el desplazamiento
+  en un teléfono sencillo.
+- **Construida**: `VidrioEsmerilado` en `ui/Vidrio.tsx` y `ui/ConBarra.tsx`. En Android la barra se dibuja fuera del navegador de
+  Expo Router, porque no puede estar dentro de la vista que desenfoca; una sola vista marcada para todas las pantallas. No pide
+  compilación: `BlurTargetView` ya viene en el `expo-blur` 58 de las versiones instaladas.
+- En la web lleva más velo: Chromium a densidad 3 deja escapar texto nítido cerca del borde de abajo del desenfoque.
+- Probado en el navegador a 390 px, con el camino normal y con el de Android forzado: las cinco pestañas, el minijuego que esconde la
+  barra y volver. Los paquetes de iOS y Android compilan. **Sin probar en un teléfono**, ni el desenfoque nativo ni su costo.
