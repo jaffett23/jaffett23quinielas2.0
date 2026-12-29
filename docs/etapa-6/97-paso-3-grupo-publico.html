@@ -122,6 +122,7 @@ td,th{text-align:left;vertical-align:top;padding:13px 12px 13px 0;border-top:1px
 .cat{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ct{border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--linea)}.ct .tapa{height:74px}.ct>div:last-child{padding:10px;display:grid;gap:8px}
 .ct .en{width:100%;text-align:center}
 .aro2{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;border:5px solid #9b6ad0}
+.gr,.ct{width:100%;text-align:left}.ct{display:block}.port{position:relative;height:150px;border-radius:24px;overflow:hidden;flex:none;color:#fff;font-size:13px}.port>svg{width:100%;height:100%}.port:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(12,11,18,.78))}.port>div{position:absolute;left:16px;right:16px;bottom:13px;z-index:1}.port .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;background:rgba(12,11,18,.5);display:grid;place-items:center;z-index:2}.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--velo);border-radius:14px;padding:4px;text-align:center;font-weight:600;font-size:14px;flex:none}.seg>*{padding:9px 0;border-radius:11px}.seg b{background:#fff}.tb{display:grid;gap:13px}.tb i{width:26px;height:26px;border-radius:50%}
 .campo{height:52px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--linea);display:grid;place-items:center;font:800 24px/1 var(--t);letter-spacing:6px;color:var(--tinta3)}
 .sw{position:sticky;top:0;z-index:9;background:#fff;padding:12px 0;margin:0}
 .dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px 32px}.dec h3{font-size:20px}.dec p{margin:4px 0 0;color:var(--tinta2);min-height:0}
@@ -133,17 +134,17 @@ td,th{text-align:left;vertical-align:top;padding:13px 12px 13px 0;border-top:1px
 <body>
 <main>
 <h1>Paso 3: entra a un grupo</h1>
-<p class="lead">Quien llega entra a un grupo público con un toque, y crear uno sale del recorrido. Toca los teléfonos: al entrar, el grupo aparece en Inicio y sigue el paso 4. Los nombres y las cifras de los grupos son inventados.</p>
+<p class="lead">Quien llega primero ve un grupo público por dentro y desde ahí decide si entra. Crear uno sale del recorrido. Toca un grupo en los teléfonos: al entrar y cerrarlo, aparece en Inicio y sigue el paso 4. Los nombres y las cifras de los grupos son inventados.</p>
 <div class="mom sw" role="group" aria-label="Situación">
 <button data-s="con" aria-pressed="true">Liga con grupos</button><button data-s="sin" aria-pressed="false">Con el grupo de la casa</button><button data-s="cero" aria-pressed="false">Volver a empezar</button>
 </div>
 <div class="trio">
-<article><h3>A · Tres a la vista <em>Recomendada</em></h3><p>Los grupos de su liga, dentro de la tarjeta. Compara y entra sin salir de Inicio.</p><div class="tel" id="tA"></div>
-<ul class="pros"><li>Un solo toque para entrar</li><li>Se ve igual de bien con uno, dos o tres grupos</li><li class="c">La portada se ve pequeña</li></ul></article>
+<article><h3>A · Tres a la vista <em>Recomendada</em></h3><p>Los grupos de su liga, dentro de la tarjeta. Toca uno y lo ve por dentro.</p><div class="tel" id="tA"></div>
+<ul class="pros"><li>Un toque para ver cualquiera de los tres</li><li>Se ve igual de bien con uno, dos o tres grupos</li><li class="c">La portada se ve pequeña</li></ul></article>
 <article><h3>B · Uno a la vez</h3><p>Le propone el grupo con más gente, con su portada en grande.</p><div class="tel" id="tB"></div>
 <ul class="pros"><li>Una sola cosa que decidir</li><li>La portada luce</li><li class="c">Casi todos caerían en el mismo grupo</li></ul></article>
 <article><h3>C · Catálogo en hoja</h3><p>La tarjeta queda corta y los grupos se abren en una hoja, como en la pestaña Grupos.</p><div class="tel" id="tC"></div>
-<ul class="pros"><li>Caben todos los grupos</li><li>Usa el catálogo que ya existe</li><li class="c">Un toque más, y hay que abrirla para saber qué hay</li></ul></article>
+<ul class="pros"><li>Caben todos los grupos</li><li>Usa el catálogo que ya existe</li><li class="c">Dos toques para ver un grupo, y hay que abrirla para saber qué hay</li></ul></article>
 </div>
 <section><h2>Hoy no hay grupos para todas las ligas</h2>
 <p class="lead">Grupos públicos de quiniela con lugar, contados en la base el 29 de diciembre de 2026. Quien empieza por la Premier League o la Serie A no tendría a dónde entrar.</p>
@@ -168,14 +169,16 @@ casa:`<rect width="160" height="90" fill="#0C0B12"/><circle cx="80" cy="45" r="3
 const T=k=>`<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${tapa[k]}</svg>`;
 const datos={con:{liga:'Liga MX',jor:'Jornada 1',n:'9/9',g:[['Los de la Esquina',23,'cancha'],['Sobremesa MX',14,'rayas'],['Quiniela del Barrio',8,'ondas']]},
 sin:{liga:'Premier League',jor:'Jornada 20',n:'10/10',g:[['Jaffett23 Premier League',31,'casa']]}};
-let sit='con';const es={};const nuevo=()=>['A','B','C'].forEach(v=>es[v]={i:0,hoja:null,en:null,salto:0});nuevo();
+let sit='con';const es={};const nuevo=()=>['A','B','C'].forEach(v=>es[v]={i:0,hoja:null,en:null,ver:null,salto:0});nuevo();
+const chev=`<svg width="10" height="16" viewBox="0 0 10 16" fill="none" aria-hidden="true"><path d="M2 2l6 6-6 6" stroke="#76727F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const filas=[['ChuyGoles',41],['LaTigresa',38],['Diego10',35],['Marce_mx',33],['ElProfe',29]];
 const gente=n=>`${n} personas`;
 const barras=n=>`<div class="barras">${[0,1,2,3].map(i=>`<i class="${i<n?'s':''}"></i>`).join('')}</div>`;
 const otros=v=>`<div class="otros">${v==='B'&&datos[sit].g.length>1?`<button data-a="otro">Ver otro</button>`:''}<button data-a="codigo">Tengo un código</button><button data-a="no">Ahora no</button></div>`;
 const cab=`<div class="top"><span>Paso 3 de 4</span><span>Faltan 2</span></div>${barras(2)}`;
 const cuerpo={
-A:(d)=>`<h4>Entra a un grupo</h4><div class="gs">${d.g.map((g,i)=>`<div class="gr"><span class="mini">${T(g[2])}</span><span class="fx"><span class="n" style="font-size:16px;display:block">${g[0]}</span><span class="g">${gente(g[1])}</span></span><button class="en" data-a="entrar" data-i="${i}" aria-label="Entrar a ${g[0]}">Entrar</button></div>`).join('')}</div>`,
-B:(d,s)=>{const g=d.g[s.i%d.g.length];return `<h4>Entra a un grupo</h4><div class="uno"><div class="tapa">${T(g[2])}</div><div class="pie"><div><div class="n" style="font-size:20px">${g[0]}</div><div class="g">${gente(g[1])}</div></div><button class="bt" data-a="entrar" data-i="${s.i%d.g.length}">Entrar</button></div></div>${d.g.length>1?`<div class="pts2">${d.g.map((_,i)=>`<i class="${i===s.i%d.g.length?'s':''}"></i>`).join('')}</div>`:''}`},
+A:(d)=>`<h4>Entra a un grupo</h4><div class="gs">${d.g.map((g,i)=>`<button class="gr" data-a="ver" data-i="${i}"><span class="mini">${T(g[2])}</span><span class="fx"><span class="n" style="font-size:16px;display:block">${g[0]}</span><span class="g">${gente(g[1])}</span></span>${chev}</button>`).join('')}</div>`,
+B:(d,s)=>{const g=d.g[s.i%d.g.length];return `<h4>Entra a un grupo</h4><div class="uno"><div class="tapa">${T(g[2])}</div><div class="pie"><div><div class="n" style="font-size:20px">${g[0]}</div><div class="g">${gente(g[1])}</div></div><button class="bt" data-a="ver" data-i="${s.i%d.g.length}">Ver grupo</button></div></div>${d.g.length>1?`<div class="pts2">${d.g.map((_,i)=>`<i class="${i===s.i%d.g.length?'s':''}"></i>`).join('')}</div>`:''}`},
 C:(d)=>`<h4>Entra a un grupo</h4><div class="pila">${d.g.map(g=>`<span>${T(g[2])}</span>`).join('')}</div><button class="bt" data-a="abrir">Ver grupos</button>`};
 function pinta(v){
  const d=datos[sit],s=es[v],g=s.en!=null?d.g[s.en]:null,listo=g||s.salto;
@@ -183,7 +186,9 @@ function pinta(v){
  const liga=`<div class="vid f"><span class="aro2">${d.n}</span><span class="fx"><span class="n" style="font-size:16px;display:block">${d.liga}</span><span class="g">${d.jor}</span></span><span class="n">0</span></div>`;
  const mio=g?`<div class="vid f"><span class="mini">${T(g[2])}</span><span class="fx"><span class="n" style="font-size:16px;display:block">${g[0]}</span><span class="g">${d.liga} · ${gente(g[1]+1)}</span></span><span class="n">0</span></div>`:'';
  const hoja=s.hoja==='codigo'?`<h4 style="font-size:21px">Tengo un código</h4><div class="campo">ABC123</div><button class="bt" data-a="cerrar">Entrar</button>`:
-  `<h4 style="font-size:21px">Grupos de ${d.liga}</h4><div class="cat">${d.g.map((g,i)=>`<div class="ct"><div class="tapa">${T(g[2])}</div><div><div><b style="font-size:14px;line-height:1.2;display:block">${g[0]}</b><span class="g">${gente(g[1])}</span></div><button class="en" data-a="entrar" data-i="${i}" aria-label="Entrar a ${g[0]}">Entrar</button></div></div>`).join('')}</div>`;
+  `<h4 style="font-size:21px">Grupos de ${d.liga}</h4><div class="cat">${d.g.map((g,i)=>`<button class="ct" data-a="ver" data-i="${i}"><div class="tapa">${T(g[2])}</div><div><div><b style="font-size:14px;line-height:1.2;display:block">${g[0]}</b><span class="g">${gente(g[1])}</span></div></div></button>`).join('')}</div>`;
+ if(s.ver!=null){const x=d.g[s.ver],dentro=s.en===s.ver;
+  document.getElementById('t'+v).innerHTML=`<div class="pant" style="padding-top:16px"><div class="port">${T(x[2])}<button class="x" data-a="salir" aria-label="Cerrar"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1L1 9" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button><div><div class="n" style="font-size:22px">${x[0]}</div><div>${d.liga} · Quiniela · ${x[1]+dentro} miembros · público</div></div></div>${dentro?`<button class="bt k" disabled style="color:var(--tinta);background:#fff">Ir a llenar</button>`:`<button class="bt" data-a="entrar" data-i="${s.ver}">Entrar al grupo</button>`}<div class="seg"><b>Tabla</b><span>Jornada</span><span>Miembros</span></div><div class="vid tb">${filas.map(([u,p],i)=>`<div class="f"><span class="g" style="width:18px">${i+1}</span><i style="background:${['#9B8CF0','#EF3093','#18A058','#F5A524','#1F86EA'][i]}"></i><span class="fx" style="font-weight:600">${u}</span><span class="n" style="font-size:16px">${p}</span></div>`).join('')}</div></div>${barra}`;return}
  document.getElementById('t'+v).innerHTML=`<div class="${s.hoja?'ab':''}" style="height:100%"><div class="pant">${paso}${liga}${mio}<span class="lk" style="color:var(--tinta2)">Ver todo</span></div>${barra}<div class="cort" data-a="cerrar"></div><div class="hoja">${hoja}</div></div>`;
 }
 const todo=()=>['A','B','C'].forEach(pinta);todo();
@@ -191,7 +196,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-s]');
  if(b){if(b.dataset.s!=='cero')sit=b.dataset.s;nuevo();todo();document.querySelectorAll('[data-s]').forEach(x=>x.dataset.s!=='cero'&&x.setAttribute('aria-pressed',x.dataset.s===sit));return}
  const a=e.target.closest('[data-a]');if(!a)return;const v=a.closest('.tel').id.slice(1),s=es[v],k=a.dataset.a;
- if(k==='otro')s.i++;if(k==='no')s.salto=1;if(k==='abrir')s.hoja='cat';if(k==='codigo')s.hoja='codigo';if(k==='cerrar')s.hoja=null;if(k==='entrar'){s.en=+a.dataset.i;s.hoja=null}
+ if(k==='otro')s.i++;if(k==='no')s.salto=1;if(k==='abrir')s.hoja='cat';if(k==='codigo')s.hoja='codigo';if(k==='cerrar')s.hoja=null;if(k==='ver'){s.ver=+a.dataset.i;s.hoja=null}if(k==='salir')s.ver=null;if(k==='entrar')s.en=+a.dataset.i;
  pinta(v);
 });
 document.getElementById('real').innerHTML=[['NFL',2],['Liga MX',1],['LaLiga',1],['Champions League',1],['Premier League',0],['Serie A',0]].map(([l,n])=>`<div class="${n?'':'no'}"><b>${l}</b><i style="width:${n?n*50:100}%"></i><span>${n?n+(n>1?' grupos':' grupo'):'Ninguno'}</span></div>`).join('');
