@@ -2830,3 +2830,16 @@ Braulio, 17:18 CDMX: «Que en el panel al darle clic en jugaron "2", me lleve al
 - **096** `admin_minijuegos_gente()`: las mismas cuentas y los mismos 7 días que la tarjeta. Sin aplicarla, el cajón lo dice.
 - La 093 quedó aplicada ese mismo día (17:18 CDMX), con su ensayo 11/11 en producción.
 - Probado: ensayo 5/5 en copia local; en el navegador a 1280 y 390 px con una base simulada, junto con los otros cajones.
+
+## §26 · La barra de abajo se encima con el contenido (29 dic 2026)
+
+Braulio, 10:22 CDMX, con dos capturas de WhatsApp: «Agrega esto como comentario de los probadores y propon tres cambios para
+corregir esto». Los comentarios: «eliminaría la transparencia del NavBar de abajo porque se empalma con la info de las pantallas
+que tienen scroll» y «mejor lo haga difuminado, o como yo le digo semitransparente».
+
+- **Causa** (leída en el código de `expo-blur` 58): en Android, `BlurView` no desenfoca si no se le pasan `blurMethod` y
+  `blurTarget`; `ui/Vidrio.tsx` no los pasa. Queda un velo (249 al 31 % y blanco al 62 %) que deja pasar cerca del 26 % de lo
+  que hay detrás, nítido. En iPhone y en la web sí desenfoca. Sin comprobar en un Android real.
+- **Artefacto 98** (`98-barra-inferior/`): A sólida / **B desvanecida (recomendada)** / C vidrio esmerilado también en Android.
+  Son capturas de la app real a 390 px con la barra dibujada encima; la de «Hoy en Android» se armó con los valores de `expo-blur`.
+- Espera la elección de Braulio. Nada construido.

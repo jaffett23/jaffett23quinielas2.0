@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>98 · La barra de abajo sin encimarse</title>
+<meta name="claude:search" content="Tres variantes de la barra de navegación inferior de una app de quinielas, para que el contenido no se encime al desplazar: sólida, con desvanecido y de vidrio esmerilado. Cada teléfono se desplaza y se compara con la barra de hoy en Android.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 98. Pedido por Braulio el 29 de diciembre de 2026. Medidas y colores de apps/movil/src/ui/BarraInferior.tsx y tema.ts. */
+:root{--mag:#EF3093;--tinta:#0C0B12;--t2:#5F5C6B;--lima:#D8FF5E;--limat:#24330A;--azul:#1F86EA;--velo:rgba(20,10,40,.07);--tit:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--txt:"DM Sans",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--tinta);font:16px/1.5 var(--txt);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,.rollo:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+.pag{max-width:1260px;margin:0 auto;padding:36px 16px 80px}
+h1,h2,h3{font-family:var(--tit);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.6vw,34px)}h3{font-size:22px}
+.hoy{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:56px;align-items:center}
+.voz{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:10px;max-width:520px}
+.voz li{padding:12px 16px;border-radius:18px 18px 18px 5px;background:#FDEAF4;font-size:17px;line-height:1.4}
+.voz li+li{background:var(--velo);justify-self:start}
+figure{margin:0}figcaption{font:800 18px var(--tit);text-align:center;margin-bottom:12px}
+.causa{max-width:58ch;margin:26px 0 0;color:var(--t2)}.causa b{color:var(--tinta)}
+.mandos{position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 0;margin:64px 0 14px;background:#fff}
+.mandos h2{margin-right:auto}
+.con{display:flex;gap:2px;padding:4px;border-radius:99px;background:var(--velo)}
+.con button{padding:0 16px;height:44px;border-radius:99px;font-size:15px;font-weight:600;color:var(--t2)}
+.con button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.var{display:flex;flex-direction:column;gap:12px}
+.vc{display:flex;align-items:center;gap:9px}.vc i{font:800 22px var(--tit);color:var(--mag)}
+.rec{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--lima);color:var(--limat)}
+.idea{margin:0;color:var(--t2);font-size:15px;min-height:4.6em}
+.pros{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:7px;font-size:15px;color:var(--t2)}
+.pros li{padding-left:20px;position:relative}.pros li::before{content:"+";position:absolute;left:0;font-weight:700;color:#18A058}.pros .no::before{content:"–";color:#B42318}
+/* el teléfono: 390 px reales, reducido entero cuando la columna es más angosta */
+.caja{width:100%;max-width:390px;margin:0 auto;position:relative}
+.tel{position:absolute;left:0;top:0;width:390px;transform-origin:0 0;border-radius:44px;overflow:hidden;background:#fff url(fondo.jpg) bottom/390px 844px no-repeat;box-shadow:0 0 0 1px #E3DFE6,0 30px 60px -28px rgba(30,10,40,.32)}
+.rollo{height:100%;overflow-y:auto;scrollbar-width:none;border-radius:44px}.rollo::-webkit-scrollbar{display:none}
+.rollo img{display:block;width:390px;margin-bottom:24px}
+.des{position:absolute;left:0;right:0;bottom:0;height:168px;pointer-events:none;background:linear-gradient(to bottom,rgba(255,255,255,0) 0,rgba(255,255,255,.55) 22%,rgba(255,255,255,.93) 42%,#fff 62%)}
+.bar{position:absolute;left:12px;right:12px;bottom:34px;height:72px;border-radius:30px;overflow:hidden;border:1px solid rgba(255,255,255,.95)}
+.fila{display:flex;padding:8px 0;position:relative}
+.pes{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;font:600 10px/13px var(--txt);color:var(--t2)}
+.pes svg{display:block}.pes .hue{height:28px}.pes.si{color:var(--azul)}
+.lam{position:absolute;top:-8px;top:0;height:44px;width:20%;display:flex;justify-content:center}
+.lam::before{content:"";position:absolute;width:26px;height:3px;border-radius:0 0 4px 4px;background:var(--mag)}
+.lam::after{content:"";width:56px;height:44px;clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);background:linear-gradient(rgba(239,48,147,.26),rgba(239,48,147,0))}
+.sel{position:absolute;left:50%;bottom:66px;margin-left:-28px;width:56px;height:56px;border-radius:50%;background:var(--mag);display:grid;place-items:center;box-shadow:0 8px 12px rgba(239,48,147,.45)}
+.asa{position:absolute;left:50%;bottom:9px;width:112px;height:4px;margin-left:-56px;border-radius:9px;background:rgba(12,11,18,.72)}
+/* Hoy en Android: sin desenfoque. rgba(249,249,249,.312) de expo-blur + velo blanco .62 */
+.hoyA .bar{background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.62)),rgba(249,249,249,.312)}
+.A .bar{background:#fff;border-color:rgba(20,10,40,.08);overflow:visible;box-shadow:0 14px 30px -10px rgba(30,10,40,.30),0 2px 6px rgba(30,10,40,.06)}
+.B .bar{background:rgba(255,255,255,.72);border-color:rgba(20,10,40,.07);box-shadow:0 10px 24px -12px rgba(30,10,40,.22)}
+.C .bar{background:rgba(255,255,255,.72);backdrop-filter:saturate(160%) blur(22px);-webkit-backdrop-filter:saturate(160%) blur(22px);box-shadow:0 12px 28px -12px rgba(30,10,40,.26)}
+table{width:100%;border-collapse:collapse;margin-top:20px;font-size:16px}
+th,td{padding:13px 14px 13px 0;text-align:left;border-bottom:1px solid rgba(20,10,40,.10);vertical-align:top}
+thead th{font:800 18px var(--tit)}tbody th{font-weight:600;width:25%}td{color:var(--t2)}
+.fin{margin-top:72px}
+@media(max-width:1080px){.tres{grid-template-columns:minmax(0,1fr);gap:56px}.idea{min-height:0}.var{max-width:390px;margin:0 auto;width:100%}.hoy{gap:32px;grid-template-columns:minmax(0,1fr) minmax(0,340px)}}
+@media(max-width:760px){.hoy{grid-template-columns:minmax(0,1fr)}.mandos{margin-top:48px}
+thead{display:none}tr{display:grid;padding:12px 0;border-bottom:1px solid rgba(20,10,40,.10)}th,td{border:0;padding:2px 0;width:auto!important}td::before{content:attr(data-l) " · ";font-weight:700;color:var(--mag)}}
+</style></head><body><main class="pag">
+<section class="hoy"><div>
+<h1>La barra de abajo se encima con los partidos</h1>
+<ul class="voz"><li>En tema de diseño eliminaría la transparencia del NavBar de abajo porque se empalma con la info de las pantallas que tienen scroll</li><li>Concuerdo contigo que mejor lo haga difuminado. O como yo le digo, semitransparente</li></ul>
+<p class="causa"><b>La causa:</b> la barra se diseñó con vidrio esmerilado. En iPhone y en la web se ve así, pero en Android el desenfoque nunca se encendió: queda solo un velo blanco que deja pasar, nítido, cerca de una cuarta parte de lo que hay detrás.</p>
+</div><figure><figcaption>Hoy en Android</figcaption><div class="caja" data-v="hoyA" data-alto="430"></div></figure></section>
+<div class="mandos"><h2>Tres formas de corregirlo</h2><div class="con" role="group" aria-label="Pantalla"><button data-p="pronos" aria-pressed="true">Pronos</button><button data-p="vivo" aria-pressed="false">En vivo</button></div></div>
+<section class="tres">
+<article class="var"><div class="vc"><i>A</i><h3>Sólida</h3></div><p class="idea">Blanco completo con una sombra que la separa. Lo que pasa por detrás desaparece al tocarla.</p><div class="caja" data-v="A" data-alto="640"></div>
+<ul class="pros"><li>Es justo lo que pidió el primer comentario.</li><li>Se ve igual en Android, iPhone y web.</li><li class="no">Se siguen viendo pedazos de números a los lados y debajo de la barra.</li><li class="no">Pierde el vidrio del resto de la app.</li></ul></article>
+<article class="var"><div class="vc"><i>B</i><h3>Desvanecida</h3><span class="rec">Recomendada</span></div><p class="idea">El contenido se borra poco a poco antes de llegar. La barra sigue semitransparente, pero detrás ya no hay nada que leer.</p><div class="caja" data-v="B" data-alto="640"></div>
+<ul class="pros"><li>Junta los dos comentarios: difuminado y sin encimarse.</li><li>Tampoco quedan números cortados a los lados ni debajo.</li><li>Se ve igual en Android, iPhone y web, y no pesa en teléfonos sencillos.</li><li class="no">Se lee un renglón menos de contenido al fondo de la pantalla.</li></ul></article>
+<article class="var"><div class="vc"><i>C</i><h3>Vidrio esmerilado</h3></div><p class="idea">Encender en Android el desenfoque que faltaba, más fuerte y con más velo que el de hoy en iPhone.</p><div class="caja" data-v="C" data-alto="640"></div>
+<ul class="pros"><li>Es el diseño original, con los colores pasando por detrás.</li><li class="no">Solo desde Android 12; en los anteriores habría que usar la A.</li><li class="no">Desenfocar mientras se desplaza cuesta trabajo al teléfono. Falta medirlo en un Android sencillo.</li><li class="no">Las manchas de color siguen detrás de los iconos.</li></ul></article>
+</section>
+<section class="fin"><h2>Qué cambia en cada una</h2>
+<table><thead><tr><th></th><th>A · Sólida</th><th>B · Desvanecida</th><th>C · Esmerilada</th></tr></thead><tbody>
+<tr><th>Lo que se ve detrás</th><td data-l="A">Nada</td><td data-l="B">Nada legible</td><td data-l="C">Manchas de color</td></tr>
+<tr><th>Alrededor de la barra</th><td data-l="A">Contenido cortado</td><td data-l="B">Limpio</td><td data-l="C">Contenido cortado</td></tr>
+<tr><th>Android 11 o anterior</th><td data-l="A">Igual</td><td data-l="B">Igual</td><td data-l="C">Pasa a la A</td></tr>
+<tr><th>Tamaño del cambio</th><td data-l="A">Chico, en la barra</td><td data-l="B">Chico, en la barra</td><td data-l="C">Mediano: toca todas las pantallas</td></tr>
+</tbody></table></section>
+</main><script>{
+const T={"vivo": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><rect x=\"2.5\" y=\"5.5\" width=\"19\" height=\"14\" rx=\"4.5\" fill=\"#5F5C6B\" opacity=\"0.2\"></rect><path d=\"M10 9.7v5.6c0 .5.56.8.98.52l4.2-2.8a.62.62 0 0 0 0-1.04l-4.2-2.8a.63.63 0 0 0-.98.52z\" fill=\"#5F5C6B\"></path><circle cx=\"19.6\" cy=\"5.2\" r=\"2.4\" fill=\"#EF3093\"></circle></svg>", "grupos": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><circle cx=\"5\" cy=\"6.5\" r=\"2.1\" fill=\"#EF3093\"></circle><rect x=\"9\" y=\"4.9\" width=\"12\" height=\"3.2\" rx=\"1.6\" fill=\"#5F5C6B\"></rect><circle cx=\"5\" cy=\"12\" r=\"2.1\" fill=\"#5F5C6B\"></circle><rect x=\"9\" y=\"10.4\" width=\"9\" height=\"3.2\" rx=\"1.6\" fill=\"#5F5C6B\"></rect><circle cx=\"5\" cy=\"17.5\" r=\"2.1\" fill=\"#5F5C6B\" opacity=\"0.2\"></circle><rect x=\"9\" y=\"15.9\" width=\"6\" height=\"3.2\" rx=\"1.6\" fill=\"#5F5C6B\" opacity=\"0.2\"></rect></svg>", "pronos": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\"><circle cx=\"12\" cy=\"12\" r=\"8.8\" stroke=\"#1F86EA\" stroke-width=\"1.8\"></circle><path d=\"M8.5 9.5L5 17.5M8.5 9.5L8 20M8.5 9.5L3.5 13.5M16 14.5l4-7M16 14.5L15 4\" stroke=\"#1F86EA\" stroke-width=\"1.2\"></path><circle cx=\"8.5\" cy=\"9.5\" r=\"2.4\" fill=\"#1F86EA\"></circle><circle cx=\"16\" cy=\"14.5\" r=\"2.4\" fill=\"#1F86EA\"></circle></svg>", "yo": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path d=\"M12 4c4.4 0 7.5 2.8 7.5 7.2 0 4.9-3 8.8-7.5 8.8s-7.5-3.9-7.5-8.8C4.5 6.8 7.6 4 12 4z\" fill=\"#5F5C6B\" opacity=\"0.2\"></path><circle cx=\"9.5\" cy=\"11.3\" r=\"1.35\" fill=\"#5F5C6B\"></circle><circle cx=\"14.5\" cy=\"11.3\" r=\"1.35\" fill=\"#5F5C6B\"></circle><path d=\"M9.8 15c1.3 1.05 3.1 1.05 4.4 0\" fill=\"none\" stroke=\"#5F5C6B\" stroke-width=\"1.8\" stroke-linecap=\"round\"></path><circle cx=\"17.8\" cy=\"5.8\" r=\"1.7\" fill=\"#EF3093\"></circle></svg>"},SELLO="<svg width=\"40\" height=\"25.357798165137616\" viewBox=\"39 -677 1090 691\"><path d=\"M569 0L41 0L41-160L304-325Q320-335 337-348Q354-361 368.5-378Q383-395 392-415.5Q401-436 401-461Q401-487 389.5-505Q378-523 356.5-532.5Q335-542 304-542Q269-542 247.5-531Q226-520 214.5-500.5Q203-481 199-456Q195-431 195-404L40-437Q38-512 70-565.5Q102-619 162.5-648Q223-677 307-677Q381-677 438.5-654Q496-631 528.5-585.5Q561-540 561-472Q561-422 544-381.5Q527-341 500-310Q473-279 440.5-255.5Q408-232 378-215L231-133L231-124L569-130M847 14Q780 14 730.5 1Q681-12 648-36.5Q615-61 596.5-97Q578-133 573-178L718-224Q720-197 729.5-175.5Q739-154 756-139Q773-124 797-116.5Q821-109 851-109Q886-109 912.5-119.5Q939-130 953.5-151.5Q968-173 968-205Q968-245 939.5-271.5Q911-298 852-308Q793-318 702-308L702-397L921-526L921-535L608-532L608-661L1084-661L1084-514L878-385L878-375Q973-382 1027.5-358Q1082-334 1105.5-291Q1129-248 1129-199Q1129-133 1098.5-85.5Q1068-38 1005.5-12Q943 14 847 14\" fill=\"#fff\"></path></svg>";
+const ROT={vivo:"En vivo",grupos:"Grupos",index:"Inicio",pronos:"Juegos",yo:"Yo"},ORD=Object.keys(ROT);
+const TEXTO={pronos:"Pantalla de Pronos con los partidos de la semana 16",vivo:"Pantalla En vivo con partidos"};
+const pinta=(svg,on)=>on?svg.replace(/#5F5C6B|#EF3093|#1F86EA/g,"#1F86EA"):svg.replace(/#1F86EA/g,"#5F5C6B");
+const barra=p=>'<div class="bar"><div class="fila"><div class="lam" style="left:'+ORD.indexOf(p)*20+'%"></div>'+ORD.map(r=>'<div class="pes'+(r===p?" si":"")+'">'+(r==="index"?'<div class="hue"></div>':pinta(T[r],r===p))+ROT[r]+'</div>').join("")+'</div></div><div class="sel">'+SELLO+'</div><div class="asa"></div>';
+const cajas=[...document.querySelectorAll(".caja")];let pant="pronos",mueve=null;
+for(const c of cajas){const h=+c.dataset.alto;c.innerHTML='<div class="tel '+c.dataset.v+'" style="height:'+h+'px"><div class="rollo" tabindex="0" role="region"><img alt=""></div>'+(c.dataset.v==="B"?'<div class="des"></div>':"")+'<div class="capa" aria-hidden="true"></div></div>';
+ const r=c.querySelector(".rollo");
+ const toma=()=>{mueve=r};for(const ev of["pointerenter","pointerdown","touchstart","wheel","focus"])r.addEventListener(ev,toma,{passive:true});
+ r.addEventListener("scroll",()=>{if(mueve!==r)return;const f=r.scrollHeight-r.clientHeight-r.scrollTop;for(const o of cajas){const q=o.querySelector(".rollo");if(q!==r)q.scrollTop=q.scrollHeight-q.clientHeight-f}},{passive:true})}
+const mide=()=>{for(const c of cajas){const k=c.clientWidth/390;c.firstChild.style.transform="scale("+k+")";c.style.height=c.dataset.alto*k+"px"}};
+const ro=new ResizeObserver(mide);cajas.forEach(c=>ro.observe(c));
+const ver=p=>{pant=p;mueve=null;for(const c of cajas){const r=c.querySelector(".rollo"),im=r.firstChild;r.setAttribute("aria-label",TEXTO[p]);c.querySelector(".capa").innerHTML=barra(p);im.onload=()=>{r.scrollTop=r.scrollHeight-r.clientHeight-(p==="pronos"?262:150)};im.src=p+".webp"}
+ for(const b of document.querySelectorAll("[data-p]"))b.setAttribute("aria-pressed",b.dataset.p===p)};
+for(const b of document.querySelectorAll("[data-p]"))b.onclick=()=>ver(b.dataset.p);
+mide();ver("pronos");
+}</script></body></html>
