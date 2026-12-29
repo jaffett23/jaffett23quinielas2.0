@@ -2515,6 +2515,12 @@ reglas, ingesta, legal y sitio; el recorrido completo en el navegador a 390 y 36
 simuladas (Premier y NFL), las dos puertas, las dos hojas de avisos e Inicio de quien ya juega con la
 085 apagada y sin aplicar. **Sin probar:** en un teléfono, con una cuenta real y en inglés a la vista.
 
+**El paso 3 deja de invitar a crear un grupo (pedido 29 dic 2026, 12:02 CDMX).** Braulio hizo una de las
+pruebas: el paso invita a crear un grupo a cualquiera que llega, en vez de unirse a uno público. Artefacto
+`97-paso-3-grupo-publico.html`: **A** tres a la vista (recomendada), **B** uno a la vez, **C** catálogo en
+hoja. Espera elección, y decidir qué pasa en las ligas sin grupo público: el 29 dic había de quiniela 2 en
+la NFL, 1 en Liga MX, LaLiga y Champions, y ninguno en Premier ni Serie A.
+
 ## 20. Elegir equipo dentro de un grupo de Último en pie (pedido 22 dic 2026, 10:34 CDMX)
 
 - Braulio: «El botón de ahorita o no se entiende o no se ve». Paso 1 · artefacto
