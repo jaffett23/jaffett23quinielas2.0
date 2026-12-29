@@ -2532,7 +2532,9 @@ grupo» sale del paso (sigue en Grupos; se queda «Tengo un código»), D4 solo 
 filtra y ordena lo que ya da `grupos_publicos`; `ritmo/Pasos.tsx` pinta la lista; `/grupo/[id]?desde=inicio`
 regresa a Inicio al cerrar. Sin grupos en su liga quedan «Tengo un código» y «Ahora no». Probado en el
 navegador a 390 y 360 px con respuestas simuladas: ver, cerrar sin entrar, entrar y pasar al paso 4. Sin
-probar en teléfono ni con una cuenta real.
+probar en teléfono ni con una cuenta real. **En `production` desde las 13:06 CDMX** con el visto
+bueno de Braulio: 2.1.1 iOS `01a2c332`, 2.1.1 Android `01a2c330` (main más la barra de vidrio de la rama
+`claude/project-thread-5d9z1z`, que aún no está en main), 2.1.0 y 2.0.0 `01a2c332`.
 
 ## 20. Elegir equipo dentro de un grupo de Último en pie (pedido 22 dic 2026, 10:34 CDMX)
 
