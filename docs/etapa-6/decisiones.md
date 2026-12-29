@@ -256,13 +256,22 @@ de Braulio con su fecha, y entonces se construye.
     de $100, $180 y $240. Los descuentos por volumen quedan en 9.6 % y 19.5 %. En Google, los mismos.
   - **Textos legales en el código, sin publicar** (28 de diciembre de 2026, con el «sigue» de Braulio):
     `packages/legal/src/coin.ts` guarda los cambios de `45-coin-legal.md` en los dos idiomas y
-    `conCoin()` los aplica encima de los textos vigentes. Nada lo importa todavía. Por validar: los
-    cambios extra de Fantasy, que se decidieron después de escribir el documento 45. Faltan, porque
+    `conCoin()` los aplica encima de los textos vigentes. Nada lo importa todavía. Incluyen los
+    cambios extra de Fantasy, que faltaban en el documento 45 (validado por Braulio el mismo día). Faltan, porque
     los textos lo prometen, el aviso de Coin en «Borrar mi cuenta» y Coin en «Descargar mis datos».
   - **Panel › Coin, las cuentas que ya tienen Coin** (pedido de Braulio, 28 de diciembre de 2026): al
     entrar sale la lista por saldo, con lo que compró cada quien, lo que fue de prueba y lo que debe;
     tocar una abre su libro. También sale quien ya la gastó. Migración 095, `admin_coin_cuentas()`;
-    ensayo 11 de 11 en copia local. Probado a 1280 y 390 px contra esa copia.
+    ensayo 11 de 11 en copia local, aplicada por Braulio el mismo día. Probado a 1280 y 390 px contra esa copia.
+  - **La versión que estrena Coin, 2.1.1** (28 de diciembre de 2026, con el «sigue con el punto 5» de
+    Braulio; sin compilar): iOS 5 y Android 22. Apple revisa la primera compra consumible solo junto
+    con una versión nueva. Frente a la 2.1.0 cambia en lo nativo solo una cosa: los enlaces `/g/` abren la app.
+    - «Borrar mi cuenta» avisa cuánta Coin se pierde (`pierdeAlBorrar` en reglas) y «Descargar mis
+      datos» incluye Coin (097, ensayo 9 de 9 en copia local, aplicada por Braulio el mismo día). El monedero enseñaba
+      `fantasy_cambio` sin traducir: ya dice «Cambio en Fantasy». Probado a 390 px con cuentas inventadas.
+    - Textos: `marca/tienda-apple/notas-app-review-2.1.1.txt` y `ficha-2.1.1.txt`. Lanzamiento manual.
+    - Antes de mandar a revisión: Coin en la cuenta `revision_tiendas` (`funciones_cuentas`) y revisar
+      que ahí salga el «+♥»; la captura de los productos con los precios reales.
 
 ## 4. Widgets y Live Activities
 
@@ -2821,3 +2830,12 @@ Braulio, 17:18 CDMX: «Que en el panel al darle clic en jugaron "2", me lleve al
 - **096** `admin_minijuegos_gente()`: las mismas cuentas y los mismos 7 días que la tarjeta. Sin aplicarla, el cajón lo dice.
 - La 093 quedó aplicada ese mismo día (17:18 CDMX), con su ensayo 11/11 en producción.
 - Probado: ensayo 5/5 en copia local; en el navegador a 1280 y 390 px con una base simulada, junto con los otros cajones.
+
+### §24 · Último hilo: las 5 Chispas, abiertas a todos (29 dic 2026)
+
+Braulio, 10:16 CDMX: «Listo las 5 chispas de último hilo» (ganó en «Tres tiros»; un solo asiento de 5) y, en la tarjeta, «Sí, ábrelo a todos».
+
+- `config.minijuegos.solo` = `null`. Para volver a cerrarlo: poner la lista de cuentas, o `chispas` en 0.
+- Textos legales v9, cambio menor: un renglón en Reglas y otro en Privacidad.
+- OTA `production`: 2.1.0 (17857c94, desde main) y 2.0.0 (0eda9e0c). La 2.0.0 salió de 5b9aab5 más el premio y los textos, no de main:
+  main ya trae la compra de Coin, que esa versión no tiene en lo nativo.

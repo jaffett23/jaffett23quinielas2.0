@@ -97,10 +97,10 @@ grep -c -a wsqazxvtfuopzsoalkyt dist/_expo/static/js/android/*.hbc
 
 El iPhone de pruebas corre el canal `preview`; la prueba cerrada de Android, `production`.
 
-**La versión de una OTA sale del entorno** (`apps/movil/app.config.js`): `app.json` dice 2.1.0
-desde el 9 de diciembre de 2026 (la compilación de tiendas con widgets y Coin), salvo que el
-entorno de EAS lleve `VERSION_APP`. Mientras la 2.1.0 no esté aprobada, una OTA para la 2.0.0 de
-las tiendas necesita `VERSION_APP=2.0.0` en el entorno `production`. **El número de compilación
+**La versión de una OTA sale del entorno** (`apps/movil/app.config.js`): `app.json` dice 2.1.1
+(la que estrena Coin, iOS 5 y Android 22), salvo que se diga otra con `VERSION_APP`. Una OTA de
+`production` se publica **una vez por versión que siga en teléfonos**: sin nada llega a la 2.1.1,
+y con `VERSION_APP=2.1.0` y `VERSION_APP=2.0.0` en la línea de la orden, a las anteriores. **El número de compilación
 se lleva a mano** (`appVersionSource: local`): antes de cada compilación de tiendas se suben
 `ios.buildNumber` y `android.versionCode` en `app.json`.
 
@@ -155,8 +155,9 @@ se lleva a mano** (`appVersionSource: local`): antes de cada compilación de tie
 - **Chispas y Coin son dos monedas distintas.**
 - **Chispas:** para jugar. Se ganan jugando, no tienen valor, **no se compran, no se venden y
   no se canjean** (confirmado por Braulio el 4 de diciembre de 2026).
-- **Coin:** la moneda de pago. Se compra y, hasta ahora, sirve solo para dos cosas: **corazones
-  extra en Último en pie** (dos por temporada como mucho, de uno en uno) y **accesorios nuevos
+- **Coin:** la moneda de pago. Se compra y, hasta ahora, sirve solo para tres cosas: **corazones
+  extra en Último en pie** (dos por temporada como mucho, de uno en uno), **cambios extra en
+  Fantasy** (dos por jornada como mucho, 5 Coin cada uno) y **accesorios nuevos
   para tu avatar**, que se elegirán en su momento. Los accesorios de hoy son de Chispas y así
   se quedan. Coin nunca entra a un pozo ni a una cuota de grupo. **Hoy no se enseña ni se
   vende**: llega después del lanzamiento, y mientras tanto la vida extra está apagada.
@@ -282,7 +283,7 @@ packages/reglas/           las reglas puras · puntos, tablas, Último en pie, P
 packages/ingesta/          API-Sports → base · detalle, noticias, Pronos, avisos, incidencias
 packages/datos/            el cliente de Supabase y los tipos de la base
 packages/legal/            términos, privacidad y reglas · español e inglés, versionados
-supabase/migrations/       001 a 096, se aplican en orden
+supabase/migrations/       001 a 097, se aplican en orden
 supabase/functions/        revisar-imagen · el filtro de la imagen de grupo
 supabase/migracion-v1/     los seis pasos del relevo desde la v1 y su LEEME
 scripts/                   apple-secreto.mjs · tienda-apple.mjs

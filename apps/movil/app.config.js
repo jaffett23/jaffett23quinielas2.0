@@ -1,13 +1,14 @@
 /**
- * La versión de la app sale de app.json salvo que el entorno de EAS diga otra (VERSION_APP). Desde
- * el 9 de diciembre de 2026 app.json dice 2.1.0 (la compilación de tiendas con widgets y Coin) y
- * `preview` aún lleva VERSION_APP=2.1.0, que ya sobra. Mientras Apple y Google no aprueben la
- * 2.1.0, una OTA para la 2.0.0 de las tiendas necesita VERSION_APP=2.0.0 en `production`.
+ * La versión de la app sale de app.json salvo que el entorno diga otra (VERSION_APP). Con
+ * `runtimeVersion: appVersion`, la versión decide a qué teléfonos llega una OTA.
  *
- * Por qué así: con `runtimeVersion: appVersion`, la versión decide a qué teléfonos llega una
- * OTA. Con esto, `eas update --environment production` sigue llegando a la 2.0.0 de las tiendas
- * y `--environment preview` llega a la 2.1.0 interna, sin que nadie tenga que acordarse de
- * cambiar app.json. Cuando la 2.1.0 vaya a las tiendas, se sube app.json y se borra la variable.
+ * Desde la 2.1.1 (la que estrena Coin) hay teléfonos en tres versiones, y cada OTA de tiendas se
+ * publica una vez por versión, con la versión en la línea de la orden:
+ *   (sin nada)           → 2.1.1
+ *   VERSION_APP=2.1.0    → quien no ha actualizado, y todo iPhone mientras Apple no apruebe la 2.1.1
+ *   VERSION_APP=2.0.0    → los de la primera versión
+ * El entorno `preview` de EAS lleva VERSION_APP=2.1.0: es la compilación interna que hay en el
+ * teléfono de pruebas. Si se compila una interna 2.1.1, esa variable se borra.
  */
 module.exports = ({ config }) => ({
   ...config,

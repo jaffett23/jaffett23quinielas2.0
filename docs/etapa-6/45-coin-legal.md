@@ -5,7 +5,7 @@ día está en el código, en español y en inglés, sin publicar:** `packages/le
 app ni el sitio lo importan. Se publica el día que se encienda Coin (paso 7); ese mismo día se
 mueven `MATERIAL_DESDE` y `config.terminos_material_desde`, y todos vuelven a aceptar los términos.
 
-**Agregado al pasarlo al código, por validar:** los **cambios extra de Fantasy** (hasta dos por
+**Agregado al pasarlo al código, validado por Braulio el 28 de diciembre de 2026 (17:20 de CDMX):** los **cambios extra de Fantasy** (hasta dos por
 jornada, 5 Coin cada uno). Se decidieron el 8 de diciembre, un día después de escribir esto, y se
 encienden con el mismo interruptor. Tocan tres sitios: para qué sirve Coin (1.2), qué pasa con ellos
 en un reembolso (1.2) y un punto nuevo en «Cambios y cierre» de las reglas de Fantasy (3.4).
@@ -153,7 +153,7 @@ set null`, 051).
 
 > Las Chispas no se compran: lo que se compra es Coin, otra moneda, que se explica en los términos.
 
-### 3.4 Fantasy · «Cambios y cierre» (un punto nuevo al final · por validar)
+### 3.4 Fantasy · «Cambios y cierre» (un punto nuevo al final)
 
 > **Cambios extra.** Con Coin puedes hacer hasta 2 cambios más por jornada. Ves el precio antes de
 > guardar y se cobra al guardar. Si deshaces el cambio, no se devuelve; si lo rehaces en esa jornada,
@@ -171,12 +171,15 @@ set null`, 051).
 3. En la base, `config.terminos_material_desde` con la misma fecha y `funciones_activas.coin =
    true`, en una sola transacción.
 
-**Falta construir antes, porque los textos lo prometen:**
+4. En `apps/sitio/app/borrar-cuenta/page.tsx`, los dos textos `confirmar` suman Coin. No se hizo
+   antes para no anunciarla en una página pública.
 
-- **Borrar mi cuenta** con saldo de Coin: antes de confirmar, la hoja dice cuánto Coin se pierde
-  (1.2). Hoy solo menciona marcadores, puntos y Chispas.
-- **Descargar mis datos** (`mis_datos()`, 022) no incluye las compras ni el libro de Coin, y el aviso
-  de privacidad dice que ahí está todo. Necesita una migración.
+**Lo que los textos prometen, ya construido (28 de diciembre de 2026):**
+
+- **Borrar mi cuenta** dice cuánta Coin se pierde (1.2), o que se pierde lo comprado si ya la gastó.
+- **Descargar mis datos** incluye el saldo, las compras y los movimientos: migración 097. Tiene que
+  estar aplicada antes del encendido. No incluye Fantasy, los minijuegos ni los días de visita, que
+  tampoco estaban: queda por decidir aparte.
 
 **Sin verificar:** estos textos no los ha revisado una abogada o un abogado. Ahora que entra
 dinero, una revisión de los puntos de Profeco y de la Ley Federal de Juegos y Sorteos es

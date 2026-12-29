@@ -1,0 +1,38 @@
+NOTAS PARA APP REVIEW · 2.1.1 (inglés) — 28 de diciembre de 2026
+Se pega completo, desde «WHAT IS NEW», en «Notas» de la sección «Información para la revisión de la app».
+La contraseña NO va aquí: va en los campos de inicio de sesión de App Store Connect.
+Antes de mandar, la cuenta de revisión debe tener Coin encendido (funciones_cuentas); si no, no verá la compra.
+
+WHAT IS NEW IN 2.1.1: OUR FIRST IN-APP PURCHASES
+This version introduces "Coin", an optional consumable currency sold only through In-App Purchase, in three packs submitted with this version:
+- coin_10: 10 Coin
+- coin_20: 20 Coin
+- coin_30: 30 Coin
+What Coin buys today:
+- An extra heart (life) in the Survivor game: at most two per season.
+- Extra transfers in Fantasy: at most two per matchday.
+Coin never buys points, picks or anything in the score-prediction pools. It cannot be wagered, transferred, or exchanged for money or prizes, and it does not expire. There are no random items or loot boxes. Prices in Coin are always shown before confirming.
+
+HOW TO TEST THE PURCHASE
+1. Sign in with the review account. Coin is already enabled for it; we will enable it for everyone once this version is approved, so other accounts do not see it yet.
+2. Open the "Me" tab. Next to the green Chispas balance there is a gold Coin button showing the balance. Tap it.
+3. Choose a pack and confirm the App Store sheet. The new balance appears in seconds, and the activity list shows the purchase.
+To spend it: open a league from Home, choose Survivor and tap the "+" heart next to the lives. If it is not shown, pick a team first. The sheet shows the price in Coin before you confirm.
+Our server verifies every transaction with Apple before adding Coin. Sandbox purchases are accepted. Since the packs are consumables, there is nothing to restore; the balance is stored in the account.
+
+REVIEW ACCOUNT
+Use the email and password in the Sign-In Information fields: "Sign in" → Email + Password. No verification code is needed. The account is fully functional, but isolated: it does not appear in public rankings, search or friend suggestions. The app follows the device language (English or Spanish).
+
+ABOUT THE APP
+Jaffett23 is a score-prediction game for the NFL, Liga MX, LaLiga, Premier League, Serie A and Champions League. There is no entry fee, no betting and no prizes. Some cards show win percentages from our sports-data provider, labeled as such. The app never shows betting odds, bookmaker names or links to betting sites.
+"Chispas" are a separate currency, earned only by playing: they cannot be bought, sold or redeemed. The optional group pot uses only Chispas, never Coin.
+Gambling is answered "Yes" only because users predict sports results and compete in rankings; nothing of monetary value is staked or won.
+
+USER-GENERATED CONTENT (1.2)
+Users can report and block people and groups. Group images are screened before anyone sees them. Reports are reviewed within 48 hours. There is no chat.
+
+ACCOUNT DELETION
+Me → Settings → "Delete my account". It states how much Coin would be lost. 14-day grace period. Also at https://jaffett23.com/borrar-cuenta. 18+ only, checked at sign-up.
+
+CONTACT
+ayuda@jaffett23.com · https://jaffett23.com/ayuda

@@ -303,7 +303,7 @@ export const es = {
     errUsuarioOcupado: "Ese usuario ya existe.", errUsuarioReservado: "Ese usuario no está disponible.", errUsuarioInvalido: "De 3 a 20 letras, números o guion bajo.", errMuyPronto: "Aún no pasan 30 días del último cambio.",
     paisFijo: "El país no se cambia desde la app: tus tablas dependen de él.",
     descargar: "Descargar mis datos", descargando: "Preparando…", datosCopiados: "Tus datos están listos.", datosTitulo: "Mis datos de Jaffett23",
-    borrar: "Borrar mi cuenta", borrarSeguro: "Tu cuenta se borra en 14 días, con tus marcadores, tus puntos y tus Chispas. Puedes cancelarlo antes de esa fecha.", borrarConfirmar: "Borrar en 14 días",
+    borrar: "Borrar mi cuenta", borrarSeguro: "Tu cuenta se borra en 14 días, con tus marcadores, tus puntos y tus Chispas. Puedes cancelarlo antes de esa fecha.", borrarCoin: "También pierdes tus {n} Coin y lo que compraste con ellos, sin reembolso.", borrarCompras: "También pierdes lo que compraste con Coin, sin reembolso.", borrarConfirmar: "Borrar en 14 días",
     seBorraEl: "Tu cuenta se borra el", cancelarBorrado: "Cancelar el borrado",
     suspendidaHasta: "Tu cuenta está suspendida hasta el", suspendidaIndefinida: "Tu cuenta está suspendida.", suspendidaNota: "Puedes ver todo, pero no llenar marcadores, elegir equipo ni crear o entrar a grupos. Si crees que es un error, escribe a ayuda@jaffett23.com.",
     zona: "Zona horaria", usarLaDelAparato: "Usar la de este teléfono", cuenta: "Cuenta",
@@ -363,7 +363,7 @@ export const es = {
     noSeCompleto: "No se completó", sinCobro: "No se te cobró nada.",
     ligas: { nfl: "NFL", "liga-mx": "Liga MX", laliga: "LaLiga", premier: "Premier League", "serie-a": "Serie A", champions: "Champions League" } as Record<string, string>,
     tiendas: { apple: "App Store", google: "Google Play" } as Record<string, string>,
-    motivo: { compra_tienda: "Paquete de", corazon: "Corazón", articulo: "Pieza", reembolso: "Reembolso", retiro: "Retirado por reembolso", deuda: "Pendiente cobrado", ajuste_admin: "Ajuste" },
+    motivo: { compra_tienda: "Paquete de", corazon: "Corazón", articulo: "Pieza", fantasy_cambio: "Cambio en Fantasy", reembolso: "Reembolso", retiro: "Retirado por reembolso", deuda: "Pendiente cobrado", ajuste_admin: "Ajuste" },
     err: {
       precio_cambio: "El precio cambió. Revísalo y vuelve a tocar.", saldo_insuficiente: "No te alcanza.",
       coin_con_deuda: "Tienes Coin pendiente por un reembolso.", corazon_en_juego: "Tu partido ya empezó.",

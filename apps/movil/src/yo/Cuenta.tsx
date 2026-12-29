@@ -3,14 +3,17 @@
  * y borrar la cuenta con 14 días de gracia. El país no se cambia desde la app.
  * Todas las reglas las pone Postgres; aquí se traduce lo que contesta.
  */
+import { pierdeAlBorrar } from "@jaffett23/reglas";
 import { useState } from "react";
 import { Platform, Share, StyleSheet, Text, TextInput, View } from "react-native";
+import { useMonedero } from "@/coin/datos";
 import { textoDia } from "@/liga/fechas";
 import { useSesion } from "@/sesion/Sesion";
 import { Bloqueados, MisReportes } from "@/persona/EnCuenta";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { Boton } from "@/ui/Boton";
+import { useFuncion } from "@/ui/funciones";
 import { Vidrio } from "@/ui/Vidrio";
 import { codigoDe, pedirMisDatos, useCambiarUsuario, useCancelarBorrado, useSolicitarBorrado, type Yo } from "./datos";
 
@@ -57,6 +60,8 @@ export function Cuenta({ y, alSalir }: { y: Yo; alSalir: () => void }) {
   const [aviso, setAviso] = useState<string | null>(null);
   const [descarga, setDescarga] = useState<"quieta" | "en_curso" | "lista">("quieta");
   const [confirma, setConfirma] = useState(false);
+  // Los términos de Coin lo prometen: antes de borrar, la app dice cuánta se pierde.
+  const pierde = pierdeAlBorrar(useMonedero(useFuncion("coin").activa).data);
   const bloqueado = y.cuenta?.usuario_desde != null && new Date(y.cuenta.usuario_desde).getTime() > Date.now();
   const errores: Record<string, string> = { usuario_ocupado: t.yo.errUsuarioOcupado, usuario_reservado: t.yo.errUsuarioReservado, usuario_invalido: t.yo.errUsuarioInvalido, muy_pronto: t.yo.errMuyPronto };
   const descargar = async () => {
@@ -89,6 +94,7 @@ export function Cuenta({ y, alSalir }: { y: Yo; alSalir: () => void }) {
       {y.cuenta?.borrado_el ? null : confirma ? (
         <View style={e.aviso}>
           <Text style={e.avisoTexto}>{t.yo.borrarSeguro}</Text>
+          {pierde ? <Text style={e.avisoTexto} testID="borrar-coin">{pierde.coin > 0 ? t.yo.borrarCoin.replace("{n}", String(pierde.coin)) : t.yo.borrarCompras}</Text> : null}
           <View style={e.renglon}>
             <View style={{ flex: 1 }}><Boton papel="claro" texto={t.yo.cancelar} alPulsar={() => setConfirma(false)} /></View>
             <View style={{ flex: 1 }}><Boton papel="oscuro" texto={t.yo.borrarConfirmar} ocupado={borrar.isPending} alPulsar={() => borrar.mutate(undefined, { onSuccess: () => setConfirma(false) })} testID="borrar-confirmar" /></View>

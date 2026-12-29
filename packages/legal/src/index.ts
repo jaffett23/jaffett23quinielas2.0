@@ -18,8 +18,8 @@ export const VERSION = "2026-12-v9";
  *      encargado, el Gmail de la prueba de Android y la cookie del origen (jf_origen). Menor por decisión de Braulio (D6).
  *  v7 (cambio menor, 22 dic 2026, docs/etapa-6/decisiones.md §21 · D5): los primeros pasos de quien llega y la cuenta de pasos sin nombres (085).
  *  v8 (cambio menor, 26 dic 2026, docs/etapa-6/decisiones.md §24): el uso de los minijuegos, por día y modo (090).
- *  v9 (cambio menor, 28 dic 2026, §24): las Chispas por la primera victoria del día en Último hilo (093). */
-export const VIGENTE_DESDE = "2026-12-28";
+ *  v9 (cambio menor, 29 dic 2026, §24): las Chispas por la primera victoria del día en Último hilo (093). */
+export const VIGENTE_DESDE = "2026-12-29";
 /** La fecha del último cambio material. La misma que `config.terminos_material_desde` en la base. */
 export const MATERIAL_DESDE = "2026-12-03";
 
