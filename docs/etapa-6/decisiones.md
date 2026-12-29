@@ -275,11 +275,18 @@ de Braulio con su fecha, y entonces se construye.
     - Textos: `marca/tienda-apple/notas-app-review-2.1.1.txt` y `ficha-2.1.1.txt`. Lanzamiento manual.
     - **Aprobada por Apple el 29 de diciembre de 2026** con los tres paquetes (Coin 10, 20 y 30), el mismo día que se mandó.
       `revision_tiendas` tuvo Coin encendido para la revisión (`funciones_cuentas`). Android 22, en la prueba cerrada.
-    - **Encendido preparado, sin publicar** (29 de diciembre): textos legales v10 con Coin (cambio material),
+    - **Encendido preparado** (29 de diciembre): textos legales v10 con Coin (cambio material),
       «Actualizamos los términos» explica Coin, y «Borrar mi cuenta» y la ayuda del sitio la mencionan.
       Donde no se vende (web, 2.0.0, Android sin paquetes en Play) y la cuenta no tiene Coin, no salen ni el
       saldo ni el «+♥» (`coin/vende.ts`, `ensenaCoin` y `alcanzaOCompra` en reglas). Los términos vigentes
       prometen anunciar con antelación una función de pago: por eso se recomienda publicar y avisar un día antes.
+    - **«Avisar hoy, vender mañana»** (Braulio, en la tarjeta, 29 de diciembre, 11:20 CDMX). Publicado en main `c4f2fd6` y en OTA
+      `production`: 2.1.0 `1efecf9c`, 2.0.0 `1dad25b8`, 2.1.1 iPhone `bdec584c` y 2.1.1 Android `afc7c103`. Esta última lleva además la
+      barra de vidrio (§26, rama `claude/project-thread-5d9z1z`), que los probadores ya tenían y aún no está en main.
+      La 2.0.0 sale otra vez de main: el código anterior enseñaría Coin ahí sin poder venderla. **Sin probar en un teléfono con 2.0.0.**
+      Programado: `terminos_material_desde` el 29 a las 18:00 y `funciones_activas.coin` el 30 a las 18:00 (CDMX).
+    - Límite conocido: una actualización se aplica en la segunda apertura. Quien abra una sola vez, o instale la 2.1.1 de cero, ve la
+      primera vez los textos v9, sin Coin, que vienen dentro de la compilación. Se cierra con la siguiente compilación.
 
 ## 4. Widgets y Live Activities
 
