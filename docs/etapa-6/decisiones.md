@@ -2847,3 +2847,13 @@ Braulio, 10:16 CDMX: «Listo las 5 chispas de último hilo» (ganó en «Tres ti
 - Textos legales v9, cambio menor: un renglón en Reglas y otro en Privacidad.
 - OTA `production`: 2.1.0 (17857c94, desde main) y 2.0.0 (0eda9e0c). La 2.0.0 salió de 5b9aab5 más el premio y los textos, no de main:
   main ya trae la compra de Coin, que esa versión no tiene en lo nativo.
+
+### §15 · Arreglo del 29 de diciembre de 2026: el botón de Android mandaba a la web
+Con la compilación 2.1.1 ya instalada, Braulio vio que el botón de la página `/g/…` seguía
+mandando a la web. Revisado: `app.json` de la 2.1.1 trae `associatedDomains` e `intentFilters`,
+`jaffett23.com` sirve los dos archivos, la CDN de Apple ya tiene el de iOS y Google verifica el de
+Android con la huella de Play. La causa era la página: en Android el botón principal era «Entrar al
+grupo» (la web) porque Play no estaba en producción, y un App Link no salta al tocar un enlace
+dentro del mismo sitio. Ahora el botón de Android es «Abrir en la app» con un `intent://` de Chrome
+(`intentDeGrupo`): abre la app si está instalada y, si no, cae a la app web del grupo (o a Google
+Play cuando `ANDROID_A_PLAY` se encienda). «Entrar desde la web» queda debajo.

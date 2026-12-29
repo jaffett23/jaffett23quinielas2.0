@@ -6,7 +6,7 @@
  * (lib/app-destino.ts › botonesDeGrupo). Sin cuenta y sin personas: lee `grupo_por_enlace` (079).
  * No se indexa: es una invitación, no una página pública.
  */
-import { codigoALaVista, esquemaDeGrupo, siglaDeGrupo } from "@jaffett23/reglas";
+import { codigoALaVista, enlaceDeGrupo, esquemaDeGrupo, intentDeGrupo, siglaDeGrupo } from "@jaffett23/reglas";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
@@ -52,6 +52,8 @@ export default async function PaginaGrupo({ params }: Props) {
 
   const b = botonesDeGrupo(cab.get("user-agent"));
   const web = `/app/g/${g.codigo}`;
+  // Sin la app, el intent de Android cae a Google Play (con Play encendido) o a la app web del grupo.
+  const respaldo = b.tienda === "google" ? TIENDAS.google : enlaceDeGrupo(g.codigo).replace("/g/", "/app/g/");
   const sigla = siglaDeGrupo(g.nombre);
   const meta = [g.liga, juegoDe(g.modalidad), g.modalidad === "ultimo_en_pie" && g.uep_vidas ? T.vidas(g.uep_vidas) : null, T.de100(g.miembros)].filter(Boolean).join(" · ");
 
@@ -73,8 +75,8 @@ export default async function PaginaGrupo({ params }: Props) {
           <Copiar codigo={g.codigo} />
         </div>
         {g.lleno ? <p className="ge-lleno">{T.lleno}</p> : null}
-        {b.principal === "app"
-          ? <a className="ge-boton" href={esquemaDeGrupo(g.codigo)}>{T.abrirApp}</a>
+        {b.principal === "app" ? <a className="ge-boton" href={esquemaDeGrupo(g.codigo)}>{T.abrirApp}</a>
+          : b.principal === "intent" ? <a className="ge-boton" href={intentDeGrupo(g.codigo, respaldo)}>{T.abrirApp}</a>
           : <a className="ge-boton" href={web}>{T.entrar}</a>}
         {b.tienda ? (
           <a className="ge-tienda" href={TIENDAS[b.tienda]} rel="noopener">
@@ -83,7 +85,7 @@ export default async function PaginaGrupo({ params }: Props) {
               : <img src="/tiendas/google-play-es-419.png" alt={TP.tiendas.google} width={168} height={50} />}
           </a>
         ) : null}
-        {b.abrirAparte ? <a className="ge-aparte" href={esquemaDeGrupo(g.codigo)}>{T.abrirApp}</a> : null}
+        {b.webAparte ? <a className="ge-aparte" href={web}>{T.entrarWeb}</a> : null}
       </div>
       <div className="ge-pie"><Pie nota={T.nota} /></div>
     </div>
