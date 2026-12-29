@@ -2831,6 +2831,15 @@ Braulio, 17:18 CDMX: «Que en el panel al darle clic en jugaron "2", me lleve al
 - La 093 quedó aplicada ese mismo día (17:18 CDMX), con su ensayo 11/11 en producción.
 - Probado: ensayo 5/5 en copia local; en el navegador a 1280 y 390 px con una base simulada, junto con los otros cajones.
 
+### §24 · Último hilo: las 5 Chispas, abiertas a todos (29 dic 2026)
+
+Braulio, 10:16 CDMX: «Listo las 5 chispas de último hilo» (ganó en «Tres tiros»; un solo asiento de 5) y, en la tarjeta, «Sí, ábrelo a todos».
+
+- `config.minijuegos.solo` = `null`. Para volver a cerrarlo: poner la lista de cuentas, o `chispas` en 0.
+- Textos legales v9, cambio menor: un renglón en Reglas y otro en Privacidad.
+- OTA `production`: 2.1.0 (17857c94, desde main) y 2.0.0 (0eda9e0c). La 2.0.0 salió de 5b9aab5 más el premio y los textos, no de main:
+  main ya trae la compra de Coin, que esa versión no tiene en lo nativo.
+
 ## §26 · La barra de abajo se encima con el contenido (29 dic 2026)
 
 Braulio, 10:22 CDMX, con dos capturas de WhatsApp: «Agrega esto como comentario de los probadores y propon tres cambios para

@@ -138,7 +138,7 @@ const privacidad: TextoLegal = {
         ["Registro de avisos y tus preferencias", "Se genera al enviarlos y al configurarlos"],
         ["Diagnóstico de la app", "Solo si tocas «Enviar diagnóstico»: versión de la app, del sistema y el registro de actualizaciones"],
         ["Los días en que abres la app y tus primeros pasos", "Se anota uno por día al abrirla (el día, iPhone, Android o web, y la hora), cuándo empezaste a jugar, qué pasos saltaste y si ya viste tu primer resultado: para guiarte al empezar, contar cuánta gente juega y cuánta regresa"],
-        ["Los minijuegos que juegas", "Se suma por día y modo: cuántas partidas, cuántas terminas y cuánto tiempo. Sirve para saber cuánta gente los juega y mejorarlos"],
+        ["Los minijuegos que juegas", "Se suma por día y modo: cuántas partidas, cuántas terminas y cuánto tiempo. Sirve para saber cuánta gente los juega y mejorarlos. Si la partida puede pagar Chispas, también se guarda cómo empezó, para comprobar la victoria, y se borra a los 7 días"],
         ["Cuenta de pasos, sin nombres", "Cuántos teléfonos llegaron a cada paso del registro y de la primera quiniela, por día. Es un número: no guarda quién, ni tu dirección IP, ni un identificador"],
         ["Correo de Google para la prueba de Android", "Solo si pides entrar a la prueba desde la app web en Android. Sirve para agregarte a la lista de verificadores de Google Play y se borra cuando la app salga en la tienda"],
         ["Dirección IP y datos técnicos de tus visitas", "Quedan en los registros del servidor, como en cualquier servicio en línea"],
@@ -355,7 +355,7 @@ const reglas: TextoLegal = {
       { p: "Fantasy tiene tabla de la edición y de cada jornada, en tu país y con tus amigos. Con los mismos puntos se comparte el lugar, también en el podio (1, 1, 3): aquí no hay desempate. La plantilla de otra persona se ve conforme cierran sus jugadores, como las predicciones de la quiniela." },
     ] },
     { id: "chispas", titulo: "Retos y Chispas", bloques: [
-      { p: "Los retos semanales y los logros pagan Chispas, la moneda del juego. Las Chispas sirven para la tienda de accesorios de tu Blobatar. No tienen valor económico, no se compran, no se transfieren —salvo por el reparto de un Pozo Social— y no se canjean por nada fuera del juego. Los montos de cada reto se publican en la app y pueden cambiar." },
+      { p: "Los retos semanales y los logros pagan Chispas, la moneda del juego. También las paga la primera victoria del día en el minijuego Último hilo, si juegas tú y contra Pronos. Las Chispas sirven para la tienda de accesorios de tu Blobatar. No tienen valor económico, no se compran, no se transfieren —salvo por el reparto de un Pozo Social— y no se canjean por nada fuera del juego. Los montos de cada reto se publican en la app y pueden cambiar." },
     ] },
     { id: "cambios", titulo: "Si estas reglas cambian", bloques: [
       { p: "Estas reglas llevan versión y fecha. Un cambio que afecte cómo se ganan los puntos se anuncia antes de que empiece a valer y nunca se aplica hacia atrás: lo ya jugado se queda como estaba." },
