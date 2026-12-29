@@ -2878,3 +2878,13 @@ grupo» (la web) porque Play no estaba en producción, y un App Link no salta al
 dentro del mismo sitio. Ahora el botón de Android es «Abrir en la app» con un `intent://` de Chrome
 (`intentDeGrupo`): abre la app si está instalada y, si no, cae a la app web del grupo (o a Google
 Play cuando `ANDROID_A_PLAY` se encienda). «Entrar desde la web» queda debajo.
+
+## 27. Los testers, separados en el panel (pedido 29 dic 2026, 17:21 CDMX)
+
+Braulio: «Ayudame a identificarlos en el panel entre las demas cuentas» y «No sacarlos de las metricas de uso, si no solo
+separarlos y saber que no llegaron de las campañas en redes sociales».
+
+- Un tester de Android **cuenta** en las métricas de uso: no lleva `cuenta_interna`, que además lo borra de la lista de Cuentas
+  y lo deja sin coronación.
+- Artefacto 99 (`99-testers-en-el-panel.html`): A entre las demás con sello (recomendada), B franja aparte, C pestaña con tabla.
+  D2 en el Tablero, D3 marcarlos desde la ficha, D4 visitas por red. **Espera su elección; nada construido.**
