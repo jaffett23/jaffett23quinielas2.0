@@ -13,6 +13,16 @@ test("NFL: el reloj tal como viene", () => {
   const g = { game: { id: 9, status: { short: "Q2", timer: "08:31" } }, league: { id: 1 }, scores: { home: { total: 7 }, away: { total: 3 } } };
   assert.deepEqual(filaAmericano(g), { id: "americano:9", estatus: "en_curso", goles_local: 7, goles_visitante: 3, penales: null, minuto: "Q2 08:31" });
 });
+test("NFL: entre cuartos el proveedor manda short null y el partido sigue en juego", () => {
+  // Tal como llegó Seahawks–Rams el 25 de diciembre de 2026 al terminar el tercero.
+  const cuartos = (a: number, b: number, c: number | null) => ({ quarter_1: a, quarter_2: b, quarter_3: c, quarter_4: null, overtime: null, total: a + b + (c ?? 0) });
+  const g = { game: { id: 21740, status: { short: null, long: "End of Period", timer: null } }, league: { id: 1 }, scores: { home: cuartos(3, 7, 0), away: cuartos(7, 3, 0) } };
+  assert.deepEqual(filaAmericano(g), { id: "americano:21740", estatus: "en_curso", goles_local: 10, goles_visitante: 10, penales: null, minuto: "Q3 0:00" });
+  const raro = { ...g, game: { id: 21740, status: { short: "XX", long: "Algo nuevo" } } };
+  assert.equal(filaAmericano(raro).estatus, "en_curso");
+  const sinEmpezar = { ...g, game: { id: 1, status: { short: null, long: "Not Started" } }, scores: { home: { total: null }, away: { total: null } } };
+  assert.equal(filaAmericano(sinEmpezar).estatus, "programado");
+});
 test("lo que estaba en juego y ya no sale se pide por id, solo del deporte consultado", () => {
   const r = desaparecidos(["futbol:1", "futbol:2", "americano:3"], new Set(["futbol:1"]), new Set(["futbol"]));
   assert.deepEqual(r, { futbol: ["2"], americano: [] });

@@ -97,10 +97,10 @@ grep -c -a wsqazxvtfuopzsoalkyt dist/_expo/static/js/android/*.hbc
 
 El iPhone de pruebas corre el canal `preview`; la prueba cerrada de Android, `production`.
 
-**La versión de una OTA sale del entorno** (`apps/movil/app.config.js`): `app.json` dice 2.1.0
-desde el 9 de diciembre de 2026 (la compilación de tiendas con widgets y Coin), salvo que el
-entorno de EAS lleve `VERSION_APP`. Mientras la 2.1.0 no esté aprobada, una OTA para la 2.0.0 de
-las tiendas necesita `VERSION_APP=2.0.0` en el entorno `production`. **El número de compilación
+**La versión de una OTA sale del entorno** (`apps/movil/app.config.js`): `app.json` dice 2.1.1
+(la que estrena Coin, iOS 5 y Android 22), salvo que se diga otra con `VERSION_APP`. Una OTA de
+`production` se publica **una vez por versión que siga en teléfonos**: sin nada llega a la 2.1.1,
+y con `VERSION_APP=2.1.0` y `VERSION_APP=2.0.0` en la línea de la orden, a las anteriores. **El número de compilación
 se lleva a mano** (`appVersionSource: local`): antes de cada compilación de tiendas se suben
 `ios.buildNumber` y `android.versionCode` en `app.json`.
 
@@ -146,15 +146,18 @@ se lleva a mano** (`appVersionSource: local`): antes de cada compilación de tie
   de sus N. Los corazones de Coin solo cuentan en el país.
 - Un aplazado anula la elección sin costo. Desempate: más vidas, luego diferencia de goles.
 - **Abierto para todos desde el 4 de diciembre de 2026** (`funciones_activas`, clave
-  `ultimo_en_pie`; 043 fijó la jornada de arranque de cada edición). Se cierra con un `update`.
+  `ultimo_en_pie`). Se cierra con un `update`. **Oficial es solo quien elige en la primera jornada de
+  la edición, Pronos incluido** (087, 22 de diciembre de 2026: dejó sin efecto el arranque en cero de la
+  043). Sin oficiales, «N de M en pie» cuenta a los espectadores.
 
 **Chispas, Coin y el pozo**
 
 - **Chispas y Coin son dos monedas distintas.**
 - **Chispas:** para jugar. Se ganan jugando, no tienen valor, **no se compran, no se venden y
   no se canjean** (confirmado por Braulio el 4 de diciembre de 2026).
-- **Coin:** la moneda de pago. Se compra y, hasta ahora, sirve solo para dos cosas: **corazones
-  extra en Último en pie** (dos por temporada como mucho, de uno en uno) y **accesorios nuevos
+- **Coin:** la moneda de pago. Se compra y, hasta ahora, sirve solo para tres cosas: **corazones
+  extra en Último en pie** (dos por temporada como mucho, de uno en uno), **cambios extra en
+  Fantasy** (dos por jornada como mucho, 5 Coin cada uno) y **accesorios nuevos
   para tu avatar**, que se elegirán en su momento. Los accesorios de hoy son de Chispas y así
   se quedan. Coin nunca entra a un pozo ni a una cuota de grupo. **Hoy no se enseña ni se
   vende**: llega después del lanzamiento, y mientras tanto la vida extra está apagada.
@@ -211,6 +214,7 @@ se lleva a mano** (`appVersionSource: local`): antes de cada compilación de tie
 
 - **Se cuenta, no se identifica** (080): `conteo_origen` guarda día, origen y número, nunca quién. El
   alta se suma una vez por cuenta (`perfiles_privado.origen_contado` dice que contó, no de dónde).
+  Desde la 091, la web abierta en un teléfono Android va aparte (`web_android`).
 - **El aviso de Android** (`config.aviso_android`: `prueba` | `tienda` | `apagado`) pide el Gmail
   para la prueba cerrada; Braulio lo agrega a mano desde Panel › Android. Al pasar a `tienda`, las
   peticiones se borran solas.
@@ -236,7 +240,8 @@ se lleva a mano** (`appVersionSource: local`): antes de cada compilación de tie
   arranca con un guardián que aborta si se corre en el proyecto equivocado.
 - **Una función que ya existe se reescribe en una migración nueva**, nunca editando la vieja.
 - **Encender o apagar una mecánica es cambiar una fila** (`funciones_activas`, `config`,
-  `retos_tipos`, `noticias_fuentes`), no publicar una versión.
+  `retos_tipos`, `noticias_fuentes`), no publicar una versión. Para probar algo apagado en
+  una sola cuenta está `funciones_cuentas` (094): solo enciende, y la lee `funcion_activa`.
 - **Todo se guarda en UTC** y se muestra en la zona de quien mira.
 - **Las decisiones viven en `docs/`**, con la fecha en que se validaron.
 - Archivos, variables y comentarios **en español**.
@@ -256,6 +261,7 @@ apps/movil/                la app de Expo · iOS, Android y la web de /app
   src/home · liga · uep · grupos · vivo · pronos · yo · amigos · persona · avisos
                            una carpeta por sección · cada una con su datos.ts (las lecturas)
   src/sesion/              la sesión, las acciones de acceso y «Actualizamos los términos»
+  src/juegos/              los minijuegos · Último hilo · interruptor `minijuegos` (sin fila, encendido) · `uso.ts` cuenta partidas y tiempo (090) · `premio.ts` pide las 5 Chispas del día (093) · la pestaña «Juegos» es la ruta `pronos`
   src/ritmo/               quien llega: ¿Quién gana?, los pasos de Inicio y el primer recibo · interruptor `ritmo` (085)
   src/fuera/               widgets, Live Activities y la notificación fija de Android · 2.1.0
   src/marca/               el 23: el trazo, la pelota de la entrada y el arranque
@@ -277,7 +283,7 @@ packages/reglas/           las reglas puras · puntos, tablas, Último en pie, P
 packages/ingesta/          API-Sports → base · detalle, noticias, Pronos, avisos, incidencias
 packages/datos/            el cliente de Supabase y los tipos de la base
 packages/legal/            términos, privacidad y reglas · español e inglés, versionados
-supabase/migrations/       001 a 085, se aplican en orden
+supabase/migrations/       001 a 097, se aplican en orden
 supabase/functions/        revisar-imagen · el filtro de la imagen de grupo
 supabase/migracion-v1/     los seis pasos del relevo desde la v1 y su LEEME
 scripts/                   apple-secreto.mjs · tienda-apple.mjs
@@ -293,6 +299,7 @@ docs/proveedores/          qué se puede pedir a API-Sports y qué tiene ESPN
 | `calificacion.ts` | el motor de puntos, penales incluidos · lo describen las reglas, no al revés |
 | `tabla.ts` | el orden de una tabla y su desempate |
 | `ultimo-en-pie.ts` | qué cobra cada jornada, el desempate y qué se puede elegir |
+| `marcas-uep.ts` | qué dice cada jornada pasada en el menú de Último en pie: ✓, −1 o nada |
 | `grupo-uep.ts` | grupos de Último en pie: temporada para crear, elección propia, Difícil y el favorito vetado · gemelo de la 057 |
 | `pronos.ts` · `pronos-futbol.ts` · `pronos-nfl.ts` | qué marcador maximiza los puntos esperados |
 | `duelo.ts` | tú contra Pronos · solo las jornadas que jugaron los dos |
@@ -308,6 +315,8 @@ docs/proveedores/          qué se puede pedir a API-Sports y qué tiene ESPN
 | `orden-cierre.ts` | el orden de las ligas en Inicio |
 | `origen.ts` | de qué red llega la gente (`?r=`, cookie `jf_origen`, una visita por origen y día, los rastreadores no cuentan, la campaña de la tienda) · gemelo de la 080 |
 | `ritmo.ts` | en qué paso va quien llega (cuatro, ninguno espera al tiempo), cuándo insistir con los avisos y las filas alrededor de la tuya · los hechos los da `mi_ritmo` (085) |
+| `ultimo-hilo.ts` | el minijuego Último hilo: la partida sale de una semilla y los toques, y `repiteHilo` la vuelve a jugar en el servidor · sin senos ni cosenos a propósito |
+| `elenco-hilo.ts` | los rivales y el color de los hilos de Último hilo, para que no se confundan · solo adorno, no entra en la partida |
 | `aviso-android.ts` | la franja de la prueba de Android en la app web: a quién, en qué paso y cuándo vuelve |
 | `enlace-grupo.ts` | el enlace de un grupo (`jaffett23.com/g/<código>`), su esquema, el código que espera y la sigla |
 | `favoritos.ts` | tus equipos en En vivo · el buscador con apodos, el tope por liga y qué partidos suben |
@@ -318,7 +327,7 @@ docs/proveedores/          qué se puede pedir a API-Sports y qué tiene ESPN
 
 Y en el sitio (`apps/sitio/lib/`): `app-destino.ts` (a dónde manda `/app` según el aparato),
 `ligas-publicas.ts` (títulos y descripciones de las páginas por liga), la hora del panel
-(`deCampo`/`paraCampo`, Ciudad de México ↔ UTC) `panel-piezas.ts` (las piezas y el Blobatar en el panel), `panel-embudo.ts` («Quien llega»: juega y vuelve, semanas y pasos, a partir de `admin_embudo()`, 085), `panel-correo.ts` (el correo de las 8:00, cron `/api/cron/resumen`) y `panel-tablero.ts` (las diez tarjetas del
+(`deCampo`/`paraCampo`, Ciudad de México ↔ UTC) `panel-piezas.ts` (las piezas y el Blobatar en el panel), `panel-embudo.ts` («Quien llega»: juega y vuelve, semanas y pasos, a partir de `admin_embudo()`, 085), `panel-minijuegos.ts` (cuánta gente juega y cuánto tiempo, `admin_minijuegos()`, 090), `panel-correo.ts` (el correo de las 8:00, cron `/api/cron/resumen`) y `panel-tablero.ts` (las diez tarjetas del
 Tablero: cambio en número, porcentajes y pies, a partir de `admin_tablero()`, 076).
 
 ## Skills instaladas

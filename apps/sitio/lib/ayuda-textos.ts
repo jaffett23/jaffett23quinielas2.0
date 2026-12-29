@@ -35,6 +35,7 @@ const es: TextoAyuda = {
       titulo: "¿Cuesta algo?",
       bloques: [
         { p: "No. Jaffett23 no tiene costo de entrada, no tiene apuestas y no da premios. Las Chispas se ganan jugando: no se compran, no se venden y no se cambian por dinero." },
+        { p: "Lo único que se compra es **Coin**, en la app del iPhone, y es opcional: sirve para corazones extra en Último en pie y cambios extra en Fantasy. No da puntos en la quiniela." },
       ],
     },
     {
@@ -121,6 +122,7 @@ const en: TextoAyuda = {
       titulo: "Does it cost anything?",
       bloques: [
         { p: "No. Jaffett23 has no entry fee, no betting and no prizes. Chispas are earned by playing: they cannot be bought, sold or exchanged for money." },
+        { p: "The only thing you can buy is **Coin**, in the iPhone app, and it is optional: it gets you extra hearts in Survivor and extra transfers in Fantasy. It gives no points in the pools." },
       ],
     },
     {

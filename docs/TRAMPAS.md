@@ -315,6 +315,10 @@ ya evita. Si alguien reescribe el envío, que no las pierda:
   Champions sola en juego: la consulta de 30 s no actualizó nada durante 30 minutos hasta que
   `parametroLive` lo resolvió. Lo vimos porque el marcador solo cambiaba a los :x0 y :x5.
 
+- **La NFL manda `status.short: null` entre cuartos** (`long: "End of Period"`), y `games?live=all` no
+  trae ese partido. Pasó el 25 de diciembre de 2026: «programado» por omisión borró el marcador a
+  medio juego y cerró las tarjetas. Un estado desconocido con marcador se trata como en juego.
+
 - **Vercel no instalaba dependencias nuevas de otros workspaces** (8 de diciembre de 2026): con
   la caché restaurada, su `npm install` contestaba «up to date in 1s» y faltaban `expo-widgets` y
   `patch-package`; la exportación web de la app tronó. `apps/sitio/vercel.json` fija
@@ -338,6 +342,12 @@ ya evita. Si alguien reescribe el envío, que no las pierda:
   piezas van como funciones en minúscula que se llaman (`{prenda(p.local, 26)}`).
   `fuera-espejo.test.ts` lo vigila. Para ver lo que de verdad viaja, los diseños están como texto
   en el `.hbc` exportado (en UTF-16 si llevan acentos): buscar `function(p,env){`.
+- **Después de reiniciar el iPhone puede correr la versión que venía en la compilación, no la última
+  OTA.** iOS abre la app antes de desbloquear, expo-updates no puede leer lo descargado y usa la de
+  respaldo, que además vuelve a guardar **sus** diseños de widgets y tarjetas. Una falla ya corregida
+  por OTA regresa así (26 y 27 dic 2026: tarjetas vacías por la `_c` de la compilación 3). Lo que falla
+  dentro de una compilación solo se cura con otra. En los registros de Supabase se distinguen por las
+  RPC que llama cada arranque y por el agente, `Jaffett23/<compilación>`.
 - **En Live Activities el fondo es `activityBackgroundTint`**, no `containerBackground`. Y un
   `linearGradient` en `containerBackground` de widget no pintó: el de «Cierra pronto» es liso.
 - **Pantalla de inicio tintada o transparente (iOS 18+)**: el sistema pinta el widget de un solo

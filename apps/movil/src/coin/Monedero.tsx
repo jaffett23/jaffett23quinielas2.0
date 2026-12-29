@@ -2,7 +2,7 @@
  * Tu Coin en Yo (artefacto 44, tienda C con el «+» del saldo que abre los paquetes; elegida el 7
  * de diciembre de 2026):
  *   - SaldoCoin: la píldora dorada junto a la de Chispas. Tocarla abre el monedero.
- *   - HojaMonedero: el saldo grande, los paquetes (cuando la tienda del teléfono exista) y el
+ *   - HojaMonedero: el saldo grande, los paquetes (en el teléfono; en la web no) y el
  *     libro: cada Coin sabe de dónde vino y en qué se fue.
  *   - Vitrina: arriba de la tienda, las piezas de Coin en una fila que se desliza. Si no hay
  *     ninguna a la venta, no está.
@@ -20,9 +20,9 @@ import { nombrePieza } from "@/ui/piezas";
 import { Coin } from "@/ui/Coin";
 import { Vidrio } from "@/ui/Vidrio";
 import { type Yo, useEquipar } from "@/yo/datos";
+import { EstadoCompra, Paquetes } from "./Paquetes";
 import { precioEnBoton } from "./precio";
 import { type ArticuloCoin, type AsientoCoin, codigoCoin, type Monedero, useComprarConCoin } from "./datos";
-import { tiendaDisponible } from "./tienda";
 
 export function Tienes({ saldo }: { saldo: number }) {
   return (
@@ -32,22 +32,13 @@ export function Tienes({ saldo }: { saldo: number }) {
   );
 }
 
-/**
- * Los paquetes. Los precios los pone la tienda del teléfono en la moneda de quien compra, así
- * que sin tienda (la web, o un teléfono sin la compilación 2.1.0) no se enseña ninguno.
- */
-export function Paquetes(_: { falta?: number }) {
-  // Paso 6 (expo-iap): el paquete que alcanza para `falta` irá marcado (paqueteQueAlcanza).
-  return null;
-}
-
-export function SaldoCoin({ saldo, alPulsar }: { saldo: number; alPulsar: () => void }) {
+export function SaldoCoin({ saldo, vende, alPulsar }: { saldo: number; vende: boolean; alPulsar: () => void }) {
   return (
     <Pressable onPress={alPulsar} accessibilityRole="button" accessibilityLabel={`${saldo} ${t.coin.nombre}. ${t.coin.abrir}`} hitSlop={6}
       style={[e.saldo, saldo === 0 && e.saldoVacio]} testID="yo-saldo-coin">
       <Coin tamano={16} />
       <Text style={e.saldoCifra}>{saldo}</Text>
-      {tiendaDisponible ? <View style={e.mas}><Text style={e.masTexto}>+</Text></View> : null}
+      {vende ? <View style={e.mas}><Text style={e.masTexto}>+</Text></View> : null}
     </Pressable>
   );
 }
@@ -93,7 +84,8 @@ export function HojaMonedero({ visible, alCerrar, m }: { visible: boolean; alCer
         </View>
         {m.deuda > 0 ? <View style={e.deuda}><Text style={e.deudaCifra}>−{m.deuda}</Text><Text style={e.deudaTexto}>{t.coin.pendiente}</Text></View> : null}
       </View>
-      <Paquetes />
+      <EstadoCompra visible={visible} />
+      <Paquetes paquetes={m.paquetes} />
       <ScrollView style={{ maxHeight: 340 }} showsVerticalScrollIndicator={false}><Libro libro={m.libro} /></ScrollView>
     </Hoja>
   );

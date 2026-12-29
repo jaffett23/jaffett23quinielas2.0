@@ -8,7 +8,7 @@ import { supabase } from "@/datos";
 
 export type Precio = { normal: number; precio: number; promo_hasta: string | null };
 export type ArticuloCoin = { id: number; clave: string; ranura: string; rareza: string; precio: number; tengo: boolean; puesto: boolean };
-export type AsientoCoin = { monto: number; motivo: "compra_tienda" | "corazon" | "articulo" | "reembolso" | "retiro" | "deuda" | "ajuste_admin"; fecha: string; detalle: string | null };
+export type AsientoCoin = { monto: number; motivo: "compra_tienda" | "corazon" | "articulo" | "fantasy_cambio" | "reembolso" | "retiro" | "deuda" | "ajuste_admin"; fecha: string; detalle: string | null };
 export type Monedero = {
   activa: boolean; saldo: number; deuda: number;
   paquetes: { clave: string; coin: number }[];

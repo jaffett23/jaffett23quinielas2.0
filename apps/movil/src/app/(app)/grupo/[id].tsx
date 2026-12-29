@@ -23,6 +23,8 @@ import type { Grupo } from "@/grupos/datos";
 import { Corazones } from "@/ui/Corazones";
 import { useAhora } from "@/ui/reloj";
 import { BarraJornadas } from "@/liga/BarraJornadas";
+import { useMisPuntos } from "@/liga/datos";
+import { useMenuGrupo } from "@/uep/datos-jornadas";
 import { Ambito } from "@/persona/Persona";
 import { ConSello } from "@/campeones/datos";
 import { ReportarGrupo } from "@/persona/ReportarGrupo";
@@ -60,6 +62,8 @@ function Pantalla({ id }: { id: string }) {
   const jornada = useGrupoJornada(id, jornadaId, !!g && !uep);
   const enPie = useGrupoUep(id, null, !!g && uep);
   const enPieJornada = useGrupoUep(id, jornadaId, !!g && uep && jornadaId != null);
+  const misPuntos = useMisPuntos(uep ? undefined : g?.jornadas, g?.en_curso);
+  const menuUep = useMenuGrupo(g);
   // El Pozo Social es de la jornada que se está mirando, y solo de los grupos de quiniela.
   const pozo = useGrupoPozo(id, jornadaId, !!g && !uep);
   const [hojaPozo, setHojaPozo] = useState(false);
@@ -68,7 +72,7 @@ function Pantalla({ id }: { id: string }) {
   // Con algo en juego, lo que se viene a ver es la jornada.
   const enJuego = !!jornada.data?.partidos.some((p) => p.estatus === "en_curso");
   const pestana: Pestana = elegida ?? (enJuego ? "jornada" : "tabla");
-  const recargar = () => Promise.all([grupo.refetch(), tabla.refetch(), jornada.refetch(), pozo.refetch(), enPie.refetch(), enPieJornada.refetch(), g ? consultas.refetchQueries({ queryKey: ["uep", g.liga_clave], type: "active" }) : null]);
+  const recargar = () => Promise.all([grupo.refetch(), tabla.refetch(), jornada.refetch(), misPuntos.refetch(), pozo.refetch(), enPie.refetch(), enPieJornada.refetch(), g ? consultas.refetchQueries({ queryKey: ["uep", g.liga_clave], type: "active" }) : null]);
   const volver = () => router.navigate("/grupos");
 
   const jalar = useJalar(() => recargar());
@@ -148,11 +152,11 @@ function Pantalla({ id }: { id: string }) {
             : uep ? (
               pestana === "tabla"
                 ? <EnPie filas={enPie.data?.filas} cargando={enPie.isPending} deporte={g.deporte} base={enPie.data?.vidas_total ?? g.uep_vidas ?? 5} />
-                : <><BarraJornadas jornadas={g.jornadas} valor={jornadaId} alCambiar={setJornadaElegida} />
+                : <><BarraJornadas jornadas={menuUep.jornadas} marcas={menuUep.marcas} activa={g.en_curso} valor={jornadaId} alCambiar={setJornadaElegida} />
                   {enPieJornada.data?.oculta ? <Text style={e.vacio} testID="grupo-oculta">{t.gruposUep.oculta}</Text> : null}
                   <EnPie filas={enPieJornada.data?.filas} cargando={enPieJornada.isPending} deporte={g.deporte} base={enPieJornada.data?.vidas_total ?? g.uep_vidas ?? 5} /></>
             ) : pestana === "tabla" ? <TablaTemporada tabla={tabla.data} cargando={tabla.isPending} />
-            : <><BarraJornadas jornadas={g.jornadas} valor={jornadaId} alCambiar={setJornadaElegida} /><TablaJornada jornada={jornada.data} tabla={tabla.data} jornadaId={jornadaId} cargando={jornada.isPending}
+            : <><BarraJornadas jornadas={g.jornadas} marcas={misPuntos.marcas} activa={g.en_curso} valor={jornadaId} alCambiar={setJornadaElegida} /><TablaJornada jornada={jornada.data} tabla={tabla.data} jornadaId={jornadaId} cargando={jornada.isPending}
                 pozo={{ franja: <FranjaPozo d={pozo.data} v={vPozo} humanos={humanos} admin={g.miembros.find((m) => m.es_admin)?.usuario ?? null} soyAdmin={g.soy_admin} alAbrir={abrirPozo} />, celda: vPozo ? (u) => celdaPozo(pozo.data, vPozo, u) : null, nota: notaPozo(pozo.data, vPozo) }} /></>}
         </View>
       </ScrollView>

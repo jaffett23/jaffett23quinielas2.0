@@ -6,6 +6,7 @@ import { View } from "react-native";
 import { AvisosProvider } from "@/avisos/Avisos";
 import { Fuera } from "@/fuera/Fuera";
 import { Ceremonia } from "@/campeones/Ceremonia";
+import { TiendaDelTelefono } from "@/coin/tienda";
 import { tomarPendiente } from "@/grupos/enlace";
 import { PersonaProvider } from "@/persona/Persona";
 import { Entrada } from "@/ritmo/Entrada";
@@ -15,12 +16,14 @@ import { useVisita } from "@/sesion/visita";
 import { color } from "@/tema";
 import { BarraInferior } from "@/ui/BarraInferior";
 import { BarraLateral } from "@/ui/BarraLateral";
+import { useFuncion } from "@/ui/funciones";
 import { useEscritorio } from "@/ui/pantalla";
 
 export const unstable_settings = { initialRouteName: "index" };
 
 export default function Pestanas() {
-  const { estado } = useSesion();
+  const { estado, perfil } = useSesion();
+  const coinActiva = useFuncion("coin").activa;
   const escritorio = useEscritorio();
   useVisita(estado !== "cargando" && estado !== "sin_sesion" && estado !== "sin_perfil");
   if (estado === "cargando") return <View style={{ flex: 1, backgroundColor: color.fondo }} />;
@@ -31,7 +34,7 @@ export default function Pestanas() {
     <AvisosProvider>
     <PersonaProvider>
     <Tabs
-      tabBar={(props) => (escritorio ? <BarraLateral {...props} /> : <BarraInferior {...props} />)}
+      tabBar={(props) => (escritorio ? <BarraLateral {...props} /> : enMinijuego(props) ? null : <BarraInferior {...props} />)}
       screenOptions={{ headerShown: false, tabBarPosition: escritorio ? "left" : "bottom", sceneStyle: { backgroundColor: color.fondo } }}
     >
       <Tabs.Screen name="vivo" />
@@ -45,6 +48,7 @@ export default function Pestanas() {
       <Tabs.Screen name="simulador/nfl" />
       <Tabs.Screen name="simulador/champions" />
       <Tabs.Screen name="simulador/liga-mx" />
+      <Tabs.Screen name="juegos/ultimo-hilo" />
       <Tabs.Screen name="grupo/[id]" />
     </Tabs>
     <Entrada />
@@ -52,10 +56,14 @@ export default function Pestanas() {
     <TerminosNuevos />
     <GrupoPendiente />
     <Fuera />
+    {coinActiva && perfil ? <TiendaDelTelefono cuenta={perfil.id} /> : null}
     </PersonaProvider>
     </AvisosProvider>
   );
 }
+
+/** Un minijuego usa toda la pantalla: sin la barra de abajo, un toque de más no te saca de la partida. */
+const enMinijuego = ({ state }: { state: { index: number; routes: { name: string }[] } }) => !!state.routes[state.index]?.name.startsWith("juegos/");
 
 /** El enlace de un grupo que llegó sin sesión (app/g/[codigo].tsx): al entrar, la hoja ya llena. */
 function GrupoPendiente() {

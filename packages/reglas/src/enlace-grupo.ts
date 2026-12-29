@@ -28,6 +28,14 @@ export const codigoALaVista = (codigo: string): string => `${codigo.slice(0, 4)}
 /** Lo que abre la app desde la página, mientras no haya enlaces universales: su esquema. */
 export const esquemaDeGrupo = (codigo: string): string => `jaffett23://g/${codigo}`;
 
+/**
+ * En Android, un «intent» de Chrome: abre la app si está instalada y, si no, va a `respaldo`
+ * (la app web o la tienda). Dentro de la propia página el App Link no salta (Android solo lo
+ * usa cuando el enlace llega de otra app), así que el botón de la página va por aquí (29 dic 2026).
+ */
+export const intentDeGrupo = (codigo: string, respaldo: string): string =>
+  `intent://g/${codigo}#Intent;scheme=jaffett23;package=com.jaffett23.app;S.browser_fallback_url=${encodeURIComponent(respaldo)};end`;
+
 /** Un código guardado mientras alguien entra o se registra caduca a las 24 horas. */
 export const PENDIENTE_HORAS = 24;
 export function pendienteVigente(guardado: { codigo: string; en: number } | null | undefined, ahora: number): string | null {

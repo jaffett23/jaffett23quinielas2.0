@@ -6,7 +6,7 @@
  *   · El corazón extra de Último en pie vale 10 Coin; con la promoción de lanzamiento, 5.
  *     Dos por temporada en cada liga, de uno en uno. Lo compra cualquiera, también con cero vidas
  *     y siendo espectador, pero nunca mientras se juega su partido.
- *   · Paquetes: 10 Coin a $100, 20 a $180 y 30 a $240 (pesos, IVA incluido; el precio que se
+ *   · Paquetes: 10 Coin a $99, 20 a $179 y 30 a $239 (pesos, IVA incluido; el precio que se
  *     enseña es el que da la tienda).
  *   · Si la tienda reembolsa Coin ya gastada, se pierde lo comprado con ella.
  *
@@ -108,4 +108,57 @@ export function acreditar(saldo: number, deuda: number, coin: number): { saldo: 
   const total = saldo + coin;
   const cobrado = Math.min(deuda, total);
   return { saldo: total - cobrado, deuda: deuda - cobrado, cobrado };
+}
+
+/** Donde no se vende (web, 2.0.0, Android sin paquetes), Coin solo se enseña a quien tiene o tuvo. */
+export function ensenaCoin(vende: boolean, m: { saldo: number; libro: readonly unknown[] }): boolean {
+  return vende || m.saldo > 0 || m.libro.length > 0;
+}
+
+/** Ofrecer algo que cuesta Coin: o ya te alcanza, o aquí puedes comprar lo que falta. */
+export function alcanzaOCompra(vende: boolean, saldo: number, precio: number): boolean {
+  return vende || saldo >= precio;
+}
+
+/**
+ * Qué se avisa antes de borrar la cuenta (términos de Coin: «la app te lo recuerda»). `null`: nunca
+ * tuvo Coin. `coin: 0`: ya la gastó, y lo que compró también se pierde.
+ */
+export function pierdeAlBorrar(m: { saldo: number; libro: readonly unknown[] } | null | undefined): { coin: number } | null {
+  if (!m || (m.saldo <= 0 && !m.libro.length)) return null;
+  return { coin: Math.max(0, m.saldo) };
+}
+
+// ── La compra en la tienda del teléfono (paso 6, 28 dic 2026) ───────────────
+
+/**
+ * Qué se hace con lo que contestó /api/coin/validar. `acreditada` es lo único que cierra la compra
+ * en la tienda; `espera` la deja abierta para volver a intentarlo, porque la persona ya pagó.
+ * Un 422 también espera: puede ser un error de configuración nuestro, y cerrar ahí perdería su dinero.
+ */
+export type Validacion = "acreditada" | "pendiente" | "otra_cuenta" | "anulada" | "espera";
+
+export function leerValidacion(estado: number): Validacion {
+  if (estado === 200) return "acreditada";
+  if (estado === 202) return "pendiente";
+  if (estado === 403) return "otra_cuenta";
+  if (estado === 409) return "anulada";
+  return "espera";
+}
+
+/**
+ * Qué se enseña cuando la tienda no terminó la compra. `revisar`: puede haber un pago sin acreditar,
+ * así que nunca se dice «no se te cobró nada» sin haber buscado antes.
+ */
+export type FinCompra = "cancelada" | "pendiente" | "revisar" | "sigue" | "fallo";
+
+export function finDeCompra(codigo: string | undefined): FinCompra {
+  switch (codigo) {
+    case "user-cancelled": return "cancelada";
+    case "deferred-payment": case "pending": return "pendiente";
+    case "already-owned": case "duplicate-purchase": case "transaction-validation-failed":
+    case "purchase-verification-failed": case "purchase-verification-finish-failed": return "revisar";
+    case "purchase-in-progress": return "sigue";
+    default: return "fallo";
+  }
 }

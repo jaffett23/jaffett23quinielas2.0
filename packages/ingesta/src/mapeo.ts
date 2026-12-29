@@ -38,7 +38,36 @@ const AMERICANO: Record<string, Estatus> = {
   PST: "pospuesto", CANC: "cancelado",
 };
 export const estatusFutbol = (corto: string): Estatus => FUTBOL[corto] ?? "programado";
-export const estatusAmericano = (corto: string): Estatus => AMERICANO[corto] ?? "programado";
+
+/** Lo que la NFL dice de un partido. Entre cuartos llega `short: null` con `long: "End of Period"`. */
+export type EstadoAmericano = { short: string | null; long?: string | null; timer?: string | null };
+type Cuartos = { quarter_1?: number | null; quarter_2?: number | null; quarter_3?: number | null; quarter_4?: number | null; overtime?: number | null; total: number | null };
+export type MarcadorAmericano = { home: Cuartos; away: Cuartos };
+
+/**
+ * Un estado que no conocemos no puede devolver a «programado» un partido que ya tiene marcador: el
+ * 25 dic 2026 Seahawks–Rams pasó a «End of Period» entre cuartos, perdió su marcador en la app y se
+ * cerraron las tarjetas de todos con el partido a medias.
+ */
+export function estatusAmericano(e: EstadoAmericano, m?: MarcadorAmericano): Estatus {
+  const conocido = e.short ? AMERICANO[e.short] : undefined;
+  if (conocido) return conocido;
+  if (/^(end of|half|delay|suspend|interrupt)/i.test(e.long ?? "")) return "en_curso";
+  if (/^(finished|final|after over)/i.test(e.long ?? "")) return "final";
+  if (/^postponed/i.test(e.long ?? "")) return "pospuesto";
+  if (/^cancel/i.test(e.long ?? "")) return "cancelado";
+  if (/^not started/i.test(e.long ?? "")) return "programado";
+  return m && (m.home.total != null || m.away.total != null) ? "en_curso" : "programado";
+}
+
+/** «Q2 08:31» tal como viene. Entre cuartos no hay reloj: el último cuarto con puntos, en 0:00. */
+export function minutoAmericano(e: EstadoAmericano, m?: MarcadorAmericano): string {
+  if (e.short) return [e.short, e.timer].filter(Boolean).join(" ");
+  const jugado = (k: "quarter_1" | "quarter_2" | "quarter_3" | "quarter_4" | "overtime") => m?.home[k] != null || m?.away[k] != null;
+  if (jugado("overtime")) return "OT 0:00";
+  for (const n of [4, 3, 2, 1] as const) if (jugado(`quarter_${n}`)) return `Q${n} 0:00`;
+  return "";
+}
 
 // ── Rondas ─────────────────────────────────────────────────────────────────
 
@@ -122,16 +151,16 @@ export function partidoFutbol(f: FixtureFutbol, ronda: Ronda): PartidoIngesta {
 }
 
 type JuegoAmericano = {
-  game: { id: number; stage: string; week: string; date: { timestamp: number }; venue?: { name?: string | null; city?: string | null }; status: { short: string; timer?: string | null } };
+  game: { id: number; stage: string; week: string; date: { timestamp: number }; venue?: { name?: string | null; city?: string | null }; status: EstadoAmericano };
   teams: { home: { id: number | null }; away: { id: number | null } };
-  scores: { home: { total: number | null }; away: { total: number | null } };
+  scores: MarcadorAmericano;
 };
 
 export function partidoAmericano(g: JuegoAmericano, ronda: Ronda): PartidoIngesta | null {
   if (!g.teams.home.id || !g.teams.away.id) return null;
-  const estatus = estatusAmericano(g.game.status.short);
+  const estatus = estatusAmericano(g.game.status, g.scores);
   const conMarcador = estatus === "final" || estatus === "en_curso";
-  const reloj = estatus === "en_curso" ? [g.game.status.short, g.game.status.timer].filter(Boolean).join(" ") : null;
+  const reloj = estatus === "en_curso" ? minutoAmericano(g.game.status, g.scores) : null;
   return {
     id: `americano:${g.game.id}`, temporada: ronda.temporada, jornada: ronda.clave,
     local: String(g.teams.home.id), visitante: String(g.teams.away.id),

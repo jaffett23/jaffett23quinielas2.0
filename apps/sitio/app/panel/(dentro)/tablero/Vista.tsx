@@ -4,7 +4,7 @@ import { CAJON, TABLERO as T } from "../../../../lib/panel-textos";
 import { type Grafico, tarjetas } from "../../../../lib/panel-tablero";
 import type { Tablero } from "../../tipos";
 
-function Dibujo({ g }: { g: Grafico }) {
+export function Dibujo({ g }: { g: Grafico }) {
   if (g.tipo === "barritas") {
     const ultima = g.barras.length - 1;
     return <div className="historia barritas" aria-hidden="true">{g.barras.map((b, i) => <span key={i} className={i === ultima ? "hoy" : undefined} style={{ height: `${Math.max(4, b.alto)}%` }} data-t={b.titulo} />)}</div>;

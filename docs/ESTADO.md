@@ -32,8 +32,8 @@ Pruebas en verde: reglas 122, ingesta 54, legal 4 y sitio 19.
 - Inicio: lo urgente primero, ligas ordenadas por cierre, adelantados y aplazados aparte.
 - Dentro de una liga: Partidos · Tabla · Liga, la ficha del partido con sus pestañas, la previa.
 - Último en pie por dentro, con ediciones y espectadores. **Abierto para todos desde el 4 de
-  diciembre de 2026, en cero** (043, `uep_arrancar`): cada edición arranca en su primera
-  jornada sin partidos empezados.
+  diciembre de 2026, en cero** (043, `uep_arrancar`): oficial es solo quien
+  elige en la primera jornada de la edición (087, 22 de diciembre); los demás, espectadores.
 - Grupos: crear por pasos, código, catálogo de públicos, tabla, jornada, miembros, sacar con
   seis candados, imagen de grupo con filtro y el Pozo Social.
 - En vivo: el Escenario, lo que sigue y las noticias.

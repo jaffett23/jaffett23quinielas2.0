@@ -1,9 +1,14 @@
 # 45 · Coin · los cambios a los textos legales
 
-Etapa 6, tema 3, paso 5. Borrador para validar, escrito el 7 de diciembre de 2026. **Todavía no
-está en `packages/legal`.** Se pasa al código, en español y en inglés, el día que se encienda Coin
-(paso 7). Ese mismo día se mueven `MATERIAL_DESDE` y `config.terminos_material_desde`, y todos
-vuelven a aceptar los términos.
+Etapa 6, tema 3, paso 5. Escrito el 7 de diciembre de 2026 y validado por Braulio el 28. **Desde ese
+día está en el código, en español y en inglés, sin publicar:** `packages/legal/src/coin.ts`. Ni la
+app ni el sitio lo importan. Se publica el día que se encienda Coin (paso 7); ese mismo día se
+mueven `MATERIAL_DESDE` y `config.terminos_material_desde`, y todos vuelven a aceptar los términos.
+
+**Agregado al pasarlo al código, validado por Braulio el 28 de diciembre de 2026 (17:20 de CDMX):** los **cambios extra de Fantasy** (hasta dos por
+jornada, 5 Coin cada uno). Se decidieron el 8 de diciembre, un día después de escribir esto, y se
+encienden con el mismo interruptor. Tocan tres sitios: para qué sirve Coin (1.2), qué pasa con ellos
+en un reembolso (1.2) y un punto nuevo en «Cambios y cierre» de las reglas de Fantasy (3.4).
 
 ## 0. Por qué es un cambio material
 
@@ -38,9 +43,9 @@ Va después de «4. Chispas, accesorios y retos». Las secciones que siguen se r
 sus identificadores no cambian.
 
 > **Coin** es la moneda que se compra dentro de la app de iPhone o de Android, con la tienda de tu
-> teléfono (App Store o Google Play). Hoy sirve para dos cosas: **corazones extra en Último en pie**
-> (como mucho dos por temporada en cada liga) y **piezas para tu Blobatar** que tengan su precio en
-> Coin.
+> teléfono (App Store o Google Play). Hoy sirve para tres cosas: **corazones extra en Último en
+> pie** (como mucho dos por temporada en cada liga), **cambios extra en Fantasy** (como mucho dos por
+> jornada) y **piezas para tu Blobatar** que tengan su precio en Coin.
 >
 > - **No es dinero.** No se convierte en dinero, no se vende, no se transfiere entre cuentas y no
 >   se cambia por Chispas ni las Chispas por Coin. No entra a pozos ni a grupos, no compra puntos ni
@@ -56,9 +61,9 @@ sus identificadores no cambian.
 >   compra mientras se juega el partido de tu equipo. Si el precio cambió entre que lo viste y lo
 >   tocaste, no se cobra y te enseñamos el nuevo.
 > - **Reembolsos.** Los decide la tienda donde pagaste, con sus propias reglas, y se piden ahí. Si
->   la tienda te reembolsa una compra, quitamos el Coin de esa compra. Si ya lo gastaste, quitamos lo
->   que compraste con Coin después de esa compra, empezando por lo más reciente. Si aun así falta,
->   queda un saldo pendiente que se cobra de tu siguiente compra, y mientras exista no puedes gastar
+>   la tienda te reembolsa una compra, quitamos el Coin de esa compra. Si ya lo gastaste, quitamos los
+>   corazones y las piezas que compraste con Coin después de esa compra, empezando por lo más
+>   reciente; un cambio de Fantasy ya hecho no se deshace. Si aun así falta, queda un saldo pendiente que se cobra de tu siguiente compra, y mientras exista no puedes gastar
 >   Coin.
 > - **Si borras tu cuenta,** pierdes tu Coin y lo que compraste con él, sin reembolso. La app te lo
 >   recuerda antes de borrarla.
@@ -135,7 +140,7 @@ set null`, 051).
 > tablas y los reconocimientos. Lo único de pago es Coin: es opcional y nunca da puntos en la
 > quiniela.
 
-### 3.2 Sección 11 · Último en pie (un punto nuevo al final)
+### 3.2 Último en pie · «Cómo se juega» (un punto nuevo al final)
 
 > **Corazón extra.** Con Coin puedes comprar un corazón más, de uno en uno y como mucho dos por
 > temporada en cada liga. Se suma a tus vidas de la edición en curso. Si ya estabas fuera, vuelves
@@ -144,21 +149,37 @@ set null`, 051).
 > las de los grupos. Pronos no compra. El logro «Corazón en pie» solo se gana sin corazones
 > comprados.
 
-### 3.3 Sección 13 · Retos y Chispas (una frase al final)
+### 3.3 «Retos y Chispas» (una frase al final)
 
 > Las Chispas no se compran: lo que se compra es Coin, otra moneda, que se explica en los términos.
+
+### 3.4 Fantasy · «Cambios y cierre» (un punto nuevo al final)
+
+> **Cambios extra.** Con Coin puedes hacer hasta 2 cambios más por jornada. Ves el precio antes de
+> guardar y se cobra al guardar. Si deshaces el cambio, no se devuelve; si lo rehaces en esa jornada,
+> no se cobra otra vez. Los puntos que llegan con esos cambios cuentan igual en todas las tablas.
+> Pronos no compra.
 
 ---
 
 ## 4. Lo que el código hará el día que se encienda (paso 7)
 
-1. Pasar estos textos a `packages/legal/src/es.ts` y su traducción fiel a `en.ts`. La prueba de
-   forma (`legal.test.ts`) exige las mismas secciones y bloques en los dos idiomas.
-2. `VERSION = "2027-xx-v3"`, y `VIGENTE_DESDE` y `MATERIAL_DESDE` con la fecha de encendido.
+1. En `packages/legal/src/index.ts`, `TEXTOS = { es: conCoin(es, "es"), en: conCoin(en, "en") }`, y
+   en `coin.test.ts` se cambia la prueba «no están publicados» por su contraria.
+2. `VERSION` nueva (la siguiente después de la v8), y `VIGENTE_DESDE` y `MATERIAL_DESDE` con la
+   fecha de encendido.
 3. En la base, `config.terminos_material_desde` con la misma fecha y `funciones_activas.coin =
    true`, en una sola transacción.
-4. **Borrar mi cuenta** con saldo de Coin: antes de confirmar, la hoja dice cuánto Coin se pierde.
-   Es la promesa de la sección 1.2.
+
+4. En `apps/sitio/app/borrar-cuenta/page.tsx`, los dos textos `confirmar` suman Coin. No se hizo
+   antes para no anunciarla en una página pública.
+
+**Lo que los textos prometen, ya construido (28 de diciembre de 2026):**
+
+- **Borrar mi cuenta** dice cuánta Coin se pierde (1.2), o que se pierde lo comprado si ya la gastó.
+- **Descargar mis datos** incluye el saldo, las compras y los movimientos: migración 097. Tiene que
+  estar aplicada antes del encendido. No incluye Fantasy, los minijuegos ni los días de visita, que
+  tampoco estaban: queda por decidir aparte.
 
 **Sin verificar:** estos textos no los ha revisado una abogada o un abogado. Ahora que entra
 dinero, una revisión de los puntos de Profeco y de la Ley Federal de Juegos y Sorteos es

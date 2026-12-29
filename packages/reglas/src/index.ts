@@ -1,6 +1,7 @@
 export * from "./calificacion.ts";
 export * from "./tabla.ts";
 export * from "./ultimo-en-pie.ts";
+export * from "./marcas-uep.ts";
 export * from "./registro.ts";
 export * from "./nfl-texto.ts";
 export * from "./consumo.ts";
@@ -38,3 +39,6 @@ export * from "./enlace-grupo.ts";
 export * from "./origen.ts";
 export * from "./aviso-android.ts";
 export * from "./ritmo.ts";
+export * from "./rival-fantasy.ts";
+export * from "./ultimo-hilo.ts";
+export * from "./elenco-hilo.ts";

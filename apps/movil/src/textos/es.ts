@@ -1,3 +1,5 @@
+import type { ClavePais } from "@/juegos/paises";
+
 /** Todos los textos visibles. Ninguno se escribe en una pantalla. */
 export const es = {
   acceso: {
@@ -36,7 +38,7 @@ export const es = {
     volver: "Volver",
   },
   legal: { cerrar: "Cerrar", terminos: "Términos y condiciones", privacidad: "Aviso de privacidad", reglas: "Reglas oficiales", titulo: "Legal" },
-  terminosNuevos: { titulo: "Actualizamos los términos", entrada: "Jaffett23 estrena versión y cambiaron algunas reglas. Lo principal:", acepto: "Acepto los términos, el aviso y las reglas", cambios: ["Las Chispas son la moneda del juego: se ganan jugando, no tienen valor y no se compran ni se canjean.", "Cada partido cierra a la hora de su inicio, y un partido adelantado o aplazado cuenta en su jornada oficial.", "Último en pie y Pronos, el rival que llena sus quinielas con un modelo estadístico.", "Las imágenes de grupo pasan por un filtro automático antes de publicarse.", "Nuevos encargados de tus datos: Expo para las notificaciones y OpenAI para revisar imágenes."] },
+  terminosNuevos: { titulo: "Actualizamos los términos", entrada: "Llega Coin, una moneda opcional que se compra. Lo principal:", acepto: "Acepto los términos, el aviso y las reglas", cambios: ["Jugar sigue siendo gratis. Coin solo compra corazones extra en Último en pie y cambios extra en Fantasy, con un tope.", "Coin no da puntos en la quiniela, no entra a los pozos y no se cambia por dinero ni por premios.", "Lo que gastas no se devuelve en Coin. Los reembolsos los decide la tienda donde pagaste, y si borras tu cuenta pierdes tu Coin.", "Guardamos tus compras de Coin, nunca los datos de tu tarjeta.", "Las Chispas siguen igual: se ganan jugando, no tienen valor y no se compran ni se canjean.", "Si vienes de la versión anterior: cada partido cierra a la hora de su inicio, las imágenes de grupo pasan por un filtro automático y nos ayudan Expo (notificaciones) y OpenAI (imágenes)."] },
   home: {
     empiezaEn: "Empieza en", siguienteEn: "Siguiente en", cierraEn: "Cierra en", adelantado: "adelantado", adelantados: "adelantados", aplazado: "aplazado", aplazados: "aplazados", 
     quinielas: "Quinielas",
@@ -151,7 +153,7 @@ export const es = {
     sinHistorial: "Aún no eliges ningún equipo esta temporada.",
     menosUna: "−1 vida", anuladaCorta: "Anulada", elegido: "Elegido", j: "J", vs: "vs", en: "en",
     vuelta: "Vuelta", espectador: "Juegas como espectador", espectadorPorque: "Esta edición empezó en la", espectadorHasta: "Entras al podio desde la", espectadorFin: "Entras al podio la próxima temporada.",
-    espectadores: "Espectadores", sinPodio: "sin podio", sinOficiales: "Nadie de tu país juega esta edición como oficial.",
+    espectadores: "Espectadores", sinPodio: "sin podio", desdeLa: "Desde la", sinOficiales: "Nadie de tu país juega esta edición como oficial.",
     elegir: "Elegir", pestanaEnPie: "En pie", historial: "Historial",
     errCerrado: "Ese partido ya empezó.", errRepetido: "Ya usaste a ese equipo esta temporada.",
     errYaJuega: "Tu equipo ya está jugando: la elección no se puede cambiar.", errFuera: "Estás fuera: ya no puedes elegir.",
@@ -283,7 +285,7 @@ export const es = {
     puntos: "Puntos de la temporada", mejorPuesto: "Mejor puesto en tu país", exactos: "Marcadores exactos", duelo: "Duelo con Pronos",
     sinPuesto: "Sin puesto todavía", en: "en", de: "de", porLiga: "Por liga", pts: "pts", sinPuntos: "Sin puntos todavía",
     movimientos: "Tus Chispas", sinMovimientos: "Las Chispas se ganan con los retos de Pronos.", verRetos: "Ver los retos",
-    motivo: { reto: "Reto", compra_articulo_g: "Accesorio", otro: "Movimiento" },
+    motivo: { reto: "Reto", minijuego: "Último hilo", compra_articulo_g: "Accesorio", otro: "Movimiento" },
     misLigas: "Mis ligas", ligasNota: "Quitar una liga no borra tus puntos ni te saca de sus grupos.", ultimaLiga: "Necesitas jugar al menos una liga.",
     enGrupos1: "grupo", enGrupos: "grupos",
     avisos: "Avisos", avisosNota: "Como mucho 3 al día, de 8:00 a 22:00 en tu zona. Lo urgente (la última llamada y elegir en Último en pie) sale siempre. Lo que no suena queda en la campana de Home.",
@@ -301,7 +303,7 @@ export const es = {
     errUsuarioOcupado: "Ese usuario ya existe.", errUsuarioReservado: "Ese usuario no está disponible.", errUsuarioInvalido: "De 3 a 20 letras, números o guion bajo.", errMuyPronto: "Aún no pasan 30 días del último cambio.",
     paisFijo: "El país no se cambia desde la app: tus tablas dependen de él.",
     descargar: "Descargar mis datos", descargando: "Preparando…", datosCopiados: "Tus datos están listos.", datosTitulo: "Mis datos de Jaffett23",
-    borrar: "Borrar mi cuenta", borrarSeguro: "Tu cuenta se borra en 14 días, con tus marcadores, tus puntos y tus Chispas. Puedes cancelarlo antes de esa fecha.", borrarConfirmar: "Borrar en 14 días",
+    borrar: "Borrar mi cuenta", borrarSeguro: "Tu cuenta se borra en 14 días, con tus marcadores, tus puntos y tus Chispas. Puedes cancelarlo antes de esa fecha.", borrarCoin: "También pierdes tus {n} Coin y lo que compraste con ellos, sin reembolso.", borrarCompras: "También pierdes lo que compraste con Coin, sin reembolso.", borrarConfirmar: "Borrar en 14 días",
     seBorraEl: "Tu cuenta se borra el", cancelarBorrado: "Cancelar el borrado",
     suspendidaHasta: "Tu cuenta está suspendida hasta el", suspendidaIndefinida: "Tu cuenta está suspendida.", suspendidaNota: "Puedes ver todo, pero no llenar marcadores, elegir equipo ni crear o entrar a grupos. Si crees que es un error, escribe a ayuda@jaffett23.com.",
     zona: "Zona horaria", usarLaDelAparato: "Usar la de este teléfono", cuenta: "Cuenta",
@@ -357,9 +359,11 @@ export const es = {
     nombre: "Coin", corazonExtra: "Corazón extra", de: "de", tienes: "Tienes", teFaltan: "Te faltan", volver: "Volver",
     comprar: "Comprar", listo: "Listo", antes: "Antes", sinMovimientos: "Sin movimientos.", pendiente: "Por un reembolso",
     abrir: "Abrir tu Coin", agregar: "Agregar Coin",
+    yaEnSaldo: "Ya están en tu saldo.", pagoPendiente: "Pago pendiente", pagoPendienteNota: "Tu Coin llega cuando se acredite.", entendido: "Entendido", reintentar: "Reintentar",
+    noSeCompleto: "No se completó", sinCobro: "No se te cobró nada.",
     ligas: { nfl: "NFL", "liga-mx": "Liga MX", laliga: "LaLiga", premier: "Premier League", "serie-a": "Serie A", champions: "Champions League" } as Record<string, string>,
     tiendas: { apple: "App Store", google: "Google Play" } as Record<string, string>,
-    motivo: { compra_tienda: "Paquete de", corazon: "Corazón", articulo: "Pieza", reembolso: "Reembolso", retiro: "Retirado por reembolso", deuda: "Pendiente cobrado", ajuste_admin: "Ajuste" },
+    motivo: { compra_tienda: "Paquete de", corazon: "Corazón", articulo: "Pieza", fantasy_cambio: "Cambio en Fantasy", reembolso: "Reembolso", retiro: "Retirado por reembolso", deuda: "Pendiente cobrado", ajuste_admin: "Ajuste" },
     err: {
       precio_cambio: "El precio cambió. Revísalo y vuelve a tocar.", saldo_insuficiente: "No te alcanza.",
       coin_con_deuda: "Tienes Coin pendiente por un reembolso.", corazon_en_juego: "Tu partido ya empezó.",
@@ -371,7 +375,14 @@ export const es = {
     pais: "País", amigos: "Amigos", edicion: "Edición", banca: "Banca", tu: "tú", pts: "pts",
     jugando: "jugando", porJugar: "por jugar", sale: "Sale", hasta: "hasta", buscar: "Buscar",
     cambiar: "Cambiar", guardar: "Guardar", deshacer: "Deshacer", capitan: "Capitán", vice: "Vice",
-    letraCapitan: "C", letraVice: "V", cerrado: "Su partido ya empezó", lleno: "Ya tienes {n} de su equipo", noAlcanza: "No te alcanza",
+    letraCapitan: "C", letraVice: "V", capitanSinDoble: "Capitán, no jugó: nadie dobló", entro: "Entró desde la banca",
+    antes: {
+      fichar: "Fichar", verFicha: "Ver su ficha",
+      vs: "vs", en: "en", casa: "casa", visita: "visita", ida: "Ida", vuelta: "Vuelta", contra: "contra",
+      ptsPartido: "pts por partido", titular: "titular", goles: "goles", asistencias: "asistencias", enCero: "en cero", atajadas: "atajadas",
+      noJugo: "no jugó", dificultad: { facil: "fácil", parejo: "parejo", dificil: "difícil" } as Record<string, string>,
+    },
+    jornadas: { titulo: "Jornadas", hoy: "hoy" }, cerrado: "Su partido ya empezó", lleno: "Ya tienes {n} de su equipo", noAlcanza: "No te alcanza",
     cambios: "Cambios", gratis: "gratis", conCoin: "con Coin", libres: "Libres", cambiosLibres: "Cambios libres hasta",
     sello: { fuera: "Fuera", descansa: "Descansa" } as Record<string, string>,
     pos: { POR: "Portero", DEF: "Defensa", MED: "Medio", DEL: "Delantero" } as Record<string, string>,
@@ -510,8 +521,23 @@ export const es = {
     correoInvalido: "Ese correo no parece de Google.",
     topeCambios: "Ya cambiaste el correo tres veces.",
   },
-  nav: { vivo: "En vivo", grupos: "Grupos", home: "Inicio", pronos: "Pronos", yo: "Yo" },
+  nav: { vivo: "En vivo", grupos: "Grupos", home: "Inicio", juegos: "Juegos", pronos: "Pronos", yo: "Yo" },
   web: { llevala: "Llévala contigo", llevalaNota: "Avisos antes del cierre, solo en la app.", appStore: "App Store", googlePlay: "Google Play" },
+  hilo: {
+    minijuegos: "Minijuegos", titulo: "Último hilo", hoy: (n: number) => `${n} hoy`, chispasHoy: (n: number) => `${n} Chispas por tu primera victoria de hoy contra Pronos`, chispasGanadas: (n: number) => `Ganaste ${n} Chispas`, reintentar: "Reintentar", jugar: "Jugar", otra: "Otra", cerrar: "Cerrar",
+    modos: { mira: "Elige y mira", mueve: "Tú la mueves", tiros: "Tres tiros" },
+    pelotas: "Pelotas", unaMas: "Agregar una pelota", unaMenos: "Quitar una pelota", juegaPronos: "Juega Pronos", deTuPais: "Países",
+    tu: "Tú", pronos: "Pronos", fuera: "Fuera", arena: "Arena", tocaArena: "Toca la arena", tiros: (n: number) => (n === 1 ? "1 tiro" : `${n} tiros`),
+    vasCon: (n: string) => `Vas con ${n}`, gano: (n: string) => `Ganó ${n}`, ganaste: "¡Ganaste!", leAtinaste: "Le atinaste", leAtinoPronos: "Le atinó Pronos", estaVezNo: "Esta vez no", nadieAtino: "Nadie le atinó",
+    lugar: (n: number) => `${n}.º`, sinHilos: "Te quedaste sin hilos", teQuedaron: (n: number) => (n === 1 ? "Te quedó 1 hilo" : `Te quedaron ${n} hilos`),
+    paises: {
+      MX: ["MEX", "México"], AR: ["ARG", "Argentina"], BR: ["BRA", "Brasil"], CO: ["COL", "Colombia"], ES: ["ESP", "España"], US: ["EUA", "Estados Unidos"],
+      PE: ["PER", "Perú"], UY: ["URU", "Uruguay"], CL: ["CHI", "Chile"], EC: ["ECU", "Ecuador"], VE: ["VEN", "Venezuela"], PY: ["PAR", "Paraguay"],
+      BO: ["BOL", "Bolivia"], CR: ["CRC", "Costa Rica"], PA: ["PAN", "Panamá"], HN: ["HON", "Honduras"], GT: ["GUA", "Guatemala"], SV: ["SLV", "El Salvador"],
+      NI: ["NCA", "Nicaragua"], DO: ["DOM", "Dominicana"], PR: ["PUR", "Puerto Rico"], CA: ["CAN", "Canadá"], FR: ["FRA", "Francia"], DE: ["ALE", "Alemania"],
+      GB: ["ING", "Inglaterra"], IT: ["ITA", "Italia"], PT: ["POR", "Portugal"],
+    } as Record<ClavePais, [string, string]>,
+  },
   ritmo: {
     quienGana: "¿Quién gana?", primero: "Tu primer partido", primerosDos: "Tus primeros dos", primerosTres: "Tus primeros tres", de: "de",
     guardar: "Guardar", volver: "Volver", menos: "Menos", mas: "Más",

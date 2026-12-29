@@ -15,13 +15,13 @@ const T = {
   es: {
     titulo: "Borrar mi cuenta de Jaffett23", entrada: "También puedes hacerlo desde la app, en Yo › Ajustes › «Borrar mi cuenta».",
     correo: "Tu correo", enviar: "Enviarme un código", codigoAyuda: "Si ese correo tiene una cuenta, te llegó un código de 6 dígitos.", codigo: "Código", seguir: "Seguir",
-    confirmarTitulo: "¿Borrar la cuenta?", confirmar: "La cuenta se desactiva ahora y se borra por completo en 14 días, con tus puntos, Chispas, grupos y amigos. Si entras antes, se recupera.", borrar: "Sí, borrar mi cuenta",
+    confirmarTitulo: "¿Borrar la cuenta?", confirmar: "La cuenta se desactiva ahora y se borra por completo en 14 días, con tus puntos, Chispas, grupos y amigos. Si compraste Coin, lo pierdes sin reembolso, con lo que hayas comprado con él. Si entras antes, se recupera.", borrar: "Sí, borrar mi cuenta",
     hecho: "Listo. Tu cuenta se borrará por completo el", error: "No se pudo. Revisa el código o inténtalo más tarde.", ayuda: "¿Problemas? Escríbenos a ayuda@jaffett23.com.",
   },
   en: {
     titulo: "Delete my Jaffett23 account", entrada: "You can also do it in the app, under Me › Settings › «Delete my account».",
     correo: "Your email", enviar: "Send me a code", codigoAyuda: "If that email has an account, you received a 6-digit code.", codigo: "Code", seguir: "Continue",
-    confirmarTitulo: "Delete the account?", confirmar: "The account is deactivated now and completely deleted in 14 days, with your points, Chispas, groups and friends. If you sign in before then, it is restored.", borrar: "Yes, delete my account",
+    confirmarTitulo: "Delete the account?", confirmar: "The account is deactivated now and completely deleted in 14 days, with your points, Chispas, groups and friends. If you bought Coin, you lose it without a refund, along with what you bought with it. If you sign in before then, it is restored.", borrar: "Yes, delete my account",
     hecho: "Done. Your account will be completely deleted on", error: "That didn't work. Check the code or try again later.", ayuda: "Trouble? Write to ayuda@jaffett23.com.",
   },
 } as const;

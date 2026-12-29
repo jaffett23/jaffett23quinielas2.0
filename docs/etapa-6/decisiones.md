@@ -219,6 +219,67 @@ de Braulio con su fecha, y entonces se construye.
 - **Decidido por Braulio el 7 de diciembre de 2026 a las 13:54 de CDMX:** los términos se cambian
   el día que se encienda Coin, como cambio material, y ese día todos vuelven a aceptar. Hasta
   entonces los textos publicados no se tocan.
+- **Documentos 45 y 46 validados por Braulio** el 28 de diciembre de 2026. En App Store Connect ya
+  están el acuerdo de apps de pago (activo), los tres paquetes (`coin_10`, `coin_20`, `coin_30`,
+  consumibles), la dirección de avisos y la cuenta de Sandbox. Google espera a que Android salga a
+  producción: su perfil de pagos se enlaza una sola vez.
+- **Paso 6 · la compra en la app, 28 de diciembre de 2026** (autorizado por Braulio a las 15:04 de
+  CDMX). Es la compra **B** del artefacto 44. Sigue escondida mientras `coin` esté apagado.
+  - **La tienda** (`coin/tienda.ts`; en la web, `tienda.web.ts`, sin paquetes): expo-iap se carga solo
+    si el teléfono trae el módulo. La compra lleva el id de la cuenta; el comprobante va a
+    `/api/coin/validar`, y **solo un 200 cierra la compra en la tienda**. Lo que quedó a medias se
+    recupera al abrir la app y al volver a ella, y además se reintenta a los 15 s, 30 s, 60 s y 2 min.
+  - **La pantalla** (`coin/Paquetes.tsx`): lista en la hoja del corazón, con el que alcanza en oro;
+    fila de tres en el monedero. Estados: cobrando, «+10 Coin», «Pago pendiente» y «No se completó».
+    El corazón pide su propia confirmación. Un paquete que la tienda todavía no vende no se enseña.
+  - **Decidido al construir (se avisó a Braulio):** quien pagó y no se pudo confirmar ve «Pago
+    pendiente», nunca «No se te cobró nada». La nota dice «Tu Coin llega cuando se acredite», sin el
+    «Te avisamos» del artefacto: ese aviso está decidido, pero falta construirlo y necesita su
+    migración. Los pagos en efectivo, que son los que lo necesitan, son de Google.
+  - **Las reglas** (`leerValidacion`, `finDeCompra`) están en `packages/reglas/src/coin.ts` con su prueba.
+  - **Probado** a 390 px en el arnés con una tienda simulada y el flujo real de expo-iap: comprar y
+    luego confirmar el corazón, 502 que se acredita solo, sin red, cancelar, fallo, compra anulada y
+    monedero. La compra real se probó el mismo día (abajo).
+  - **Coin en cuentas elegidas** (elegido por Braulio el 28 de diciembre de 2026, 16:28 de CDMX):
+    la migración 094 agrega `funciones_cuentas`; `funcion_activa` contesta sí a esas cuentas aunque
+    el interruptor esté apagado, y la app suma `mis_funciones()`. Nace con la cuenta de Braulio.
+    Sirve para probar en Sandbox y para la cuenta con la que Apple revise. Ensayo 16 de 16 en copia
+    local; sin la 094, la app se comporta como antes. Lo que compre una cuenta de prueba es Coin de
+    verdad en su saldo y sus corazones cuentan en la tabla: al terminar se ajusta desde el panel.
+    094 aplicada por Braulio el mismo día; ensayo en producción 16 de 16.
+  - **Primera compra real de prueba, 28 de diciembre de 2026, 16:56 de CDMX:** Braulio compró 10
+    Coin desde TestFlight (2.1.0, canal `production`) con su Apple ID de siempre; quedó acreditada
+    en la base dos segundos después, en el entorno de pruebas, y su saldo pasó a 10. La app bajada
+    de la App Store no sirve para comprar de prueba. **Sin probar en el teléfono:** un pago
+    pendiente, un reembolso y todo lo de Google.
+  - **Precios definitivos en Apple (Braulio, 28 de diciembre de 2026): $99, $179 y $239**, en lugar
+    de $100, $180 y $240. Los descuentos por volumen quedan en 9.6 % y 19.5 %. En Google, los mismos.
+  - **Textos legales en el código, sin publicar** (28 de diciembre de 2026, con el «sigue» de Braulio):
+    `packages/legal/src/coin.ts` guarda los cambios de `45-coin-legal.md` en los dos idiomas y
+    `conCoin()` los aplica encima de los textos vigentes. Nada lo importa todavía. Incluyen los
+    cambios extra de Fantasy, que faltaban en el documento 45 (validado por Braulio el mismo día). Faltan, porque
+    los textos lo prometen, el aviso de Coin en «Borrar mi cuenta» y Coin en «Descargar mis datos».
+  - **Panel › Coin, las cuentas que ya tienen Coin** (pedido de Braulio, 28 de diciembre de 2026): al
+    entrar sale la lista por saldo, con lo que compró cada quien, lo que fue de prueba y lo que debe;
+    tocar una abre su libro. También sale quien ya la gastó. Migración 095, `admin_coin_cuentas()`;
+    ensayo 11 de 11 en copia local, aplicada por Braulio el mismo día. Probado a 1280 y 390 px contra esa copia.
+  - **La versión que estrena Coin, 2.1.1** (28 de diciembre de 2026, con el «sigue con el punto 5» de
+    Braulio; sin compilar): iOS 5 y Android 22. Apple revisa la primera compra consumible solo junto
+    con una versión nueva. Frente a la 2.1.0 cambia en lo nativo solo una cosa: los enlaces `/g/` abren la app.
+    - «Borrar mi cuenta» avisa cuánta Coin se pierde (`pierdeAlBorrar` en reglas) y «Descargar mis
+      datos» incluye Coin (097, ensayo 9 de 9 en copia local, aplicada por Braulio el mismo día). El monedero enseñaba
+      `fantasy_cambio` sin traducir: ya dice «Cambio en Fantasy». Probado a 390 px con cuentas inventadas.
+    - **Compiladas el 28 de diciembre de 2026 (hora de CDMX)** desde d1784de: iOS 5 (Braulio, en su
+      computadora) y Android 22 (en la nube, a pedido suyo). Revisadas por dentro: versión, canal
+      `production`, dirección de la base, enlaces `/g/`, y en Android el permiso de cobro.
+    - Textos: `marca/tienda-apple/notas-app-review-2.1.1.txt` y `ficha-2.1.1.txt`. Lanzamiento manual.
+    - **Aprobada por Apple el 29 de diciembre de 2026** con los tres paquetes (Coin 10, 20 y 30), el mismo día que se mandó.
+      `revision_tiendas` tuvo Coin encendido para la revisión (`funciones_cuentas`). Android 22, en la prueba cerrada.
+    - **Encendido preparado, sin publicar** (29 de diciembre): textos legales v10 con Coin (cambio material),
+      «Actualizamos los términos» explica Coin, y «Borrar mi cuenta» y la ayuda del sitio la mencionan.
+      Donde no se vende (web, 2.0.0, Android sin paquetes en Play) y la cuenta no tiene Coin, no salen ni el
+      saldo ni el «+♥» (`coin/vende.ts`, `ensenaCoin` y `alcanzaOCompra` en reglas). Los términos vigentes
+      prometen anunciar con antelación una función de pago: por eso se recomienda publicar y avisar un día antes.
 
 ## 4. Widgets y Live Activities
 
@@ -473,6 +534,76 @@ Cómo quedó hecho (14 dic):
   volvió una de quiniela vacía. Arreglo: (1) la ingesta retira **al momento** lo que desaparece de
   los datos (prueba nueva); (2) 083: a igualdad, gana la jornada que ya está en pantalla, luego la
   calculada más reciente y luego el id. Sin cambio en la app.
+- **Tarjetas de la NFL en blanco y trabadas, 25 dic 2026** (dos capturas de Braulio, 15:30 y 21:31
+  CDMX). Eran tres fallas, vistas en la base y en el proveedor:
+  1. **Entre cuartos la NFL llega con `short: null` y `long: "End of Period"`** (leído del proveedor
+     con Seahawks–Rams, 21:32). Lo tomábamos por «programado»: el partido perdía su marcador en la
+     app y la ingesta cerraba las tarjetas de todos a medio juego (Seahawks–Rams a las 19:53;
+     Broncos–Bills a las 17:54). Lo cerrado no vuelve ese día. Arreglo: `estatusAmericano` lee también `long`, y un
+     estado desconocido con marcador sigue en juego; el minuto queda «Q3 0:00».
+  2. **La tarjeta que arranca el servidor no entregaba su token** si la app no se abría: iOS la
+     despierta en segundo plano, pero sin pasar a «active» y sin aviso a JavaScript. Las dos últimas
+     de Braulio nunca lo mandaron: ni marcador, ni final, ni retiro. Arreglo en la app (OTA): mientras
+     corre, cada 5 s busca tarjetas nuevas y las engancha.
+  3. **En blanco:** las dos ya habían pasado su `stale-date` (10 min sin noticias). El diseño con esos
+     datos sale completo y no usa `isStale`. Arreglo: ningún envío lleva vencimiento.
+  **Sin verificar en un teléfono:** que el vencimiento sea lo que las blanquea (contra: el 18 de
+  diciembre una vencida se siguió viendo) y que iOS dé tiempo a entregar el token en segundo plano.
+  Si alguien cierra la app deslizándola, puede que iOS no la despierte.
+  Publicado en production 2.1.0 (`0661bca9`) con el visto bueno de Braulio, 25 dic 2026, 21:49 CDMX.
+  **Visto en su iPhone el 26 dic 2026, 11:08 CDMX:** la de Fantasy J17 entregó su token, enseña lo mismo
+  que la base (23 pts) y sigue completa más de 11 minutos después de su cierre (10:56:34). Falta ver una
+  de la NFL que pase de un cuarto a otro.
+- **La tarjeta de la quiniela sigue saliendo vacía, 26 dic 2026, 20:50 CDMX** (captura de Braulio,
+  Vikings–Commanders). **El punto 3 de arriba estaba mal:** esta no llevaba vencimiento y salió igual.
+  Lo que sí se comprobó:
+  - El servidor la tenía al día (token, 24 envíos, 10–3, «Q3 11:28») y pasó de un cuarto a otro
+    sin cerrarse: los puntos 1 y 2 sí quedaron resueltos.
+  - El diseño que corre su iPhone (sacado de la actualización publicada en production) se calcula
+    completo con esos datos, en claro y en oscuro, con JavaScriptCore, el motor de iOS.
+  - En la captura no hay ni una pieza ni el tinte de fondo, y mide lo mínimo (64 pt): iOS no dibujó
+    nada. La falla está en el dibujo nativo dentro del teléfono, cuyo registro no se puede leer.
+  - La de Fantasy salió bien ese día (11:08). La de la quiniela usa piezas que esa no tiene: el
+    banderín con punta (símbolo estirado, girado y recortado), el degradado de fondo, textos que se
+    encogen, transparencias y cápsulas.
+  **Cuál de ellas es, sin verificar.** La tarjeta de la quiniela va por ahora solo con piezas de la
+  de Fantasy: ficha de dos colores en vez de banderín y sin degradado (se aparta de lo elegido el 14
+  de diciembre; vuelve en cuanto se sepa). «Enviar diagnóstico», solo para quien administra, abre
+  cuatro tarjetas de prueba: el diseño completo y una por pieza. La de Último en pie no se tocó.
+  Publicado en production 2.1.0 (`ef0e12d4`) con el visto bueno de Braulio, 27 dic 2026, 8:21 CDMX.
+  **Resultado, 27 dic 2026, 8:32 CDMX** (captura de Braulio): **las cuatro de prueba se dibujan
+  completas**, también la del diseño del 14 de diciembre. Ninguna pieza por sí sola es la culpable. En
+  la misma captura sale vacía y negra la de Último en pie de Coventry–Chelsea, que abrió el servidor a
+  las 8:01, trece horas después de la última vez que se abrió la app. Así que tampoco es solo de la quiniela ni solo de la NFL.
+  - Las de prueba las abrió la app en primer plano, sin enlace y sin envíos después; las vacías las
+    abrió el servidor. Esa es la diferencia que queda.
+  - Todas las vacías llevaban el diseño completo. La provisional todavía no se ha visto abierta por
+    el servidor, así que se queda hasta verla: si sale, el peso del dibujo con la app cerrada cuenta.
+  - Sospecha, **sin verificar**: iOS cierra la extensión que dibuja (memoria o tiempo) antes de que
+    termine. Si es eso, el iPhone lo guardó en Ajustes › Privacidad y seguridad › Análisis y mejoras ›
+    Datos de análisis. Es lo que se le pidió a Braulio.
+  - Ese día su iPhone corría el canal `preview` (compilación interna 2.1.0), no TestFlight.
+  - **8:59, la misma tarjeta ya se ve completa** (captura de Braulio: 0–1, MT), sin publicar nada en
+    medio. La había abierto el servidor, con su enlace y con el diseño completo: nada de eso la
+    impide. Falla a ratos y se puede recuperar con un envío posterior. La causa sigue sin encontrarse.
+  **Causa encontrada, 28 dic 2026** (registros del iPhone que mandó Braulio y los del servidor):
+  1. El 26 dic el iPhone se reinició cerca de las 20:16. iOS abrió Jaffett23 a los 10 segundos, y a
+     esa hora la app hizo las peticiones de la versión **que venía dentro de la compilación** del 8 de
+     diciembre: no llamó a `mi_ritmo`, `registrar_visita` ni `simulador_nfl`, que la actualización
+     publicada sí llama en cada arranque. Lectura mía: recién encendido, sin desbloquear, el teléfono
+     no deja leer la actualización guardada y expo-updates usa la de respaldo.
+  2. Esa versión vuelve a guardar sus diseños de tarjeta, que llevan la falla de `_c` del 8 de
+     diciembre. Evaluados hoy en JavaScriptCore: «_c is not defined» en Quiniela y Último en pie.
+  3. La de Fantasy no existía en esa compilación: nadie la pisó y por eso siempre salió bien.
+  4. El 27 dic a las 8:32:05 arrancó la actualización buena, guardó los diseños buenos, y el siguiente
+     envío dibujó la tarjeta que estaba negra.
+  - No fue memoria: iOS no cerró la extensión en ninguno de los dos registros (17 MB).
+  - **La compilación 4 de tiendas (TestFlight) no tiene la falla:** sus diseños se dibujan con los datos de
+    hoy. Tras un reinicio puede enseñar el diseño del 9 de diciembre hasta abrir la app de nuevo.
+  - **Arreglo:** cambiar la interna (compilación 3) por la de TestFlight. Una OTA no lo corrige, porque
+    el código que falla va dentro de la compilación. El banderín y el degradado vuelven, y se quitan la
+    ficha provisional y las tarjetas de prueba.
+    Publicado el 28 dic 2026 en `preview` (`5ced1169`) y, con el visto bueno de Braulio, en `production` 2.1.0 (`fec38bcc`).
 
 ## 5. Fantasy
 
@@ -2416,4 +2547,313 @@ simuladas (Premier y NFL), las dos puertas, las dos hojas de avisos e Inicio de 
   chips de jornada sobre la cancha de Plantilla), **B · Pestaña Jornadas** (tarjetas con recibo por
   línea) y **C · Tus jugadores, jornada por jornada** (tabla jugador × jornada). D1–D9 en el artefacto;
   D7 = qué enseñar en una jornada ajustada (la J16 de Braulio vale 0 y sus jugadores sumaron 32).
-  Necesita `fantasy_mis_jornadas(temporada)` en la siguiente migración libre (086; la 085 es del hilo de usuarios nuevos). Espera elección.
+  Necesita `fantasy_mis_jornadas(temporada)` en la siguiente migración libre (086; la 085 es del hilo de usuarios nuevos).
+- **Elegida la A · La cancha recuerda** por Braulio el 22 de diciembre de 2026 (tarde, CDMX), con D2–D6, D8 y D9
+  como se propusieron y **D7 = esconder la J16**: una jornada ajustada a mano no sale en el historial (ni la
+  ficha ni sus puntos). Lectura nuestra: se esconde la jornada entera, no solo los puntos de sus jugadores.
+- **Cómo quedó hecha:**
+  - **086** (`supabase/migrations/086_fantasy_mis_jornadas.sql`): `fantasy_jornadas.oculta` (nace marcada la
+    J16 igualada el 19 dic, por su asiento `igualdad_benjamin:jornada:75`; un ajuste futuro que anule una
+    jornada la marca igual) y `fantasy_mis_jornadas(p_temporada)`, authenticated y solo de quien pregunta:
+    las cerradas y no ocultas, con el once que contó, la banca, quién entró, capitán, vice, quién dobló, los
+    retos pagados, lo que subió el presupuesto y los puntos y minutos de cada jugador sin doblar; más la
+    lista de jugadores con su nombre corto y la prenda de su equipo. Ensayo de 16 pruebas
+    (`supabase/ensayos/086-fantasy-mis-jornadas-ensayo.sql`), 16/16 en copia local.
+  - **App:** `fantasy/Jornadas.tsx` (la fila de jornadas, que abre pegada a la de hoy, y los retos en
+    píldoras) y la cancha de siempre en modo «pasada»: sin precios ni candados, la banca apagada, la flecha
+    lima en quien entró, la C en quien dobló o apagada (punteada) en el capitán elegido si nadie dobló.
+    Tocar a un jugador abre su recibo de esa jornada (las cifras públicas de la 055). La cabecera dice la
+    jornada y su total. El presupuesto y el panel de cambios solo salen en la de hoy.
+  - **Probado** a 390 px con la base local (datos reales de LaLiga J17 y respuestas simuladas): J17 = 28 con
+    sus 11 sumando exacto, la C apagada en Soler, +9 y «Juego limpio» tachado, recibo de Hancko (11), J16
+    escondida; y un escenario inventado con dos jornadas, alguien que entró y un capitán que dobló.
+    **Sin probar:** contra la base real (falta aplicar la 086) y en el iPhone.
+
+## 22. El mismo menú de jornadas en todos lados (pedido 22 dic 2026, 13:32 CDMX)
+
+- Pedido de Braulio: llevar el menú de Fantasy (§20, 88 · A) a quinielas y Último en pie, con los puntos en
+  las pasadas y el punto magenta en la activa. El formato ya estaba elegido, así que no llevó artefacto.
+- **Cómo quedó hecho** (solo app, sin migración): una pieza, `liga/BarraJornadas.tsx`, que también usa Fantasy.
+  - **Quinielas** (la liga, Pronos y la pestaña «Jornada» de un grupo): los puntos salen de `puntajes_jornada`.
+    Una pasada sin llenar no lleva número (0 es haber jugado y sacar 0). Las futuras siguen, para llenarlas antes.
+  - **Último en pie** no tiene puntos: ✓ en lima si conservaste la vida, −1 en rojo si la perdiste, también por
+    no elegir (`marcasUep`, reglas). El menú es nuevo en `uep/[clave]` › Elegir, desde tu primera elección; al
+    tocar una pasada salen sus partidos con el tuyo arriba. Si no hay pasadas, no sale. En los grupos ya no salen
+    las futuras, que estaban vacías. En Difícil no hay marcas (Memoria).
+- **Probado** a 390 px con equipos, calendario y resultados reales de LaLiga y NFL y una persona inventada.
+  **Sin probar:** con una cuenta real, en el iPhone, y Fantasy otra vez en pantalla tras pasar a la pieza común.
+- **En las tiendas** el 22 de diciembre de 2026 (14:00 CDMX), tras revisarlo Braulio: OTA `production` `edcf1537`
+  (2.1.0) y `b12230e7` (2.0.0). Salió de 98a2466, lo último publicado, más este menú: **sin** las jornadas pasadas de
+  Fantasy (§20), que esperan su aprobación. La próxima OTA de `production` desde `main` sí las llevaría.
+
+## 22. Fantasy · tu jugador antes de su partido (pedido 22 dic 2026, 13:35 CDMX)
+
+- Pedido: al tocar a un jugador de la jornada activa, ver su próximo partido y algunas estadísticas; tres
+  opciones y qué datos enseñar. Artefacto 90 (`90-fantasy-jugador-proximo.html`,
+  https://claude.ai/artifact/CsbJw62nF8TT5KDwiVqFzr), con la plantilla real de LaLiga de Braulio para la J18:
+  **A · El panel crece** (recomendada: el panel de abajo que ya sale al tocarlo suma el próximo partido y la
+  forma), **B · Ficha sobre la cancha** (como la ficha de puntos, con los 3 próximos rivales) y **C · Hoja de
+  jugador** (hoja con el partido en grande, la probabilidad del proveedor y pestañas Forma y Temporada).
+- Tabla de datos en el artefacto: próximo partido, dificultad por el lugar del rival (lima 15.º–20.º, ámbar
+  7.º–14.º, rojo 1.º–6.º), el dato del rival según la posición (goles que mete para POR/DEF, que recibe para
+  MED/DEL), forma de 5 jornadas por fecha jugada, 4 cifras de temporada, probabilidad del proveedor cuando
+  llegue (hoy la J18 no la trae), baja más adelante (hoy casan por nombre 33 de 1,027). D1–D9.
+- No hace falta migración: todo se lee desde la app.
+- **Elegida la A · El panel crece** por Braulio el 22 de diciembre de 2026 (13:54 CDMX): D2, D4, D5, D7, D8
+  y D9 como se propusieron; **D6 no** (sin probabilidad del proveedor); **D3 sí, comparando**: «que haga la
+  comparación; si no, tendré que buscar en qué lugar va el equipo del jugador que elegí. No es igual de fácil
+  si se enfrenta el 18 vs el 19 que el 1 vs el 19».
+- **Cómo quedó hecha** (solo app, por OTA; sin base):
+  - `packages/reglas/src/rival-fantasy.ts` + 9 pruebas: `dificultadRival(propio, rival, equipos)` compara los
+    dos lugares; el umbral es un cuarto de la liga (5 en 20, 9 en 36, nunca menos de 3): rival 5 o más
+    lugares arriba, difícil; 5 o más abajo, fácil; en medio, parejo (18.º vs 19.º parejo, 1.º vs 19.º fácil).
+    `formaReciente` (5 jornadas por fecha jugada; ida y vuelta suman) y `temporadaJugador` (pts por partido,
+    titular, goles y asistencias; al portero, en cero y atajadas).
+  - `fantasy/AntesDelPartido.tsx` dentro del panel de abajo, solo para quien aún no juega (ni Fuera ni
+    Descansa): «en Rayo · visita», «J18 · sáb 2 · 07:00» y la píldora «3.º vs 11.º» en lima, ámbar o rojo;
+    debajo, las cuatro cifras y las 5 barras. La tabla sale de `liga_equipos` (se cruza por abreviatura) y
+    las cifras de `fantasy_cifras` con sus partidos.
+  - **Probado** a 390 px con datos reales de producción (Hancko 3.º vs 11.º, Soler 8.º vs 14.º, García
+    1.º vs 10.º, Iglesias 5.º vs 7.º parejo; la J23 adelantada entre la J14 y la J15). **Sin probar:** en el
+    iPhone. D8 (lo mismo en el mercado) queda como siguiente paso.
+
+**D8 · En el mercado, antes de ficharlo** (pedido de Braulio el 22 dic 2026, por la tarde: «preferiría que fuera antes
+de que se ponga en la plantilla, como por ejemplo dejar presionado el jugador un par de segundos y salga su info»).
+Construido así:
+
+- Dejar presionada una fila del mercado (350 ms, con un toque háptico en el teléfono) la abre en su lugar: debajo del
+  nombre y el precio sale lo mismo que en el panel (rival con la comparación de lugares, hora, cuatro cifras y la forma
+  de 5) y un botón **Fichar**. Tocar la fila, como antes, ficha directo.
+- Dejar presionado a otro cierra el primero y abre el segundo; otra vez sobre el mismo, se cierra.
+- También se abre en quien no se puede elegir (no alcanza, equipo lleno, partido empezado): se ve su ficha, sin Fichar.
+- Para el lector de pantalla es una acción con nombre («Ver su ficha»).
+- Medio segundo y no «un par de segundos»: es lo que el sistema entiende por dejar presionado y no se siente lento.
+- Probado a 390 px con datos reales de LaLiga (Grimaldo, J18 en Rayo, 3.º vs 11.º).
+
+## 23. Último en pie: todos espectadores en las ediciones empezadas (pedido 22 dic 2026, 15:19 CDMX)
+
+Braulio: «Todas las ligas se jugaron incompletas y todos deberíamos ser espectadores en todas las ligas».
+
+- **Causa:** la 043 (4 dic, arranque en cero) hacía oficial a quien eligiera por primera vez justo en la jornada de
+  arranque (NFL Semana 14, LaLiga J16, Premier J14, Serie A J15). Quien ya había elegido una jornada antes, o llegó
+  después, quedaba de espectador. En la NFL eran oficiales Pronos23 y Weaveroide30; en la Premier, Benhamin26 y
+  brauliorobles23; en LaLiga y Serie A, Pronos23. (`revision_tiendas`, país ZZ, también en NFL, LaLiga y Serie A.)
+- **Pronos no jugaba la Premier** porque la J14 empezó antes de que supiera elegir (045, 7 dic) y su regla «nunca es
+  espectador» lo hacía esperar a la J20.
+- **087, ensayada (dos pasadas, se deshizo) y aplicada el 22 dic 2026:** `arranca` a null donde no era la primera
+  jornada; esos estados pasan a `oficial = false` con sus vidas intactas; Pronos entra a la edición en curso, de
+  espectador (Premier desde la J17); sin oficiales en el país, «N de M en pie» cuenta a los espectadores; el panel
+  cuenta a todos. Liga MX (Clausura, J1 por jugar) y los grupos no cambian.
+- **Consecuencia:** nadie gana «Corazón en pie» en estas ediciones (exige ser oficial).
+- **Para revertirla:** `arranca` 18 (NFL), 16 (LaLiga ed. 1), 14 (Premier ed. 1), 15 (Serie A ed. 1), y `oficial = true`
+  a quien eligió por primera vez en ella.
+
+**Desde qué jornada juega cada quien.** Artefacto 91 (`91-uep-desde-que-jornada.html`), tres variantes: **A · Bajo el
+nombre** (recomendada), **B · Por jornada de entrada**, **C · El recorrido**. 
+
+- **Elegida la A** por Braulio el 22 dic 2026 (15:28 CDMX): «la A pero solo el número de la semana y en un color que
+  resalte». Se lee «S14» / «J17» (la forma corta que ya usa el historial), en el azul de «Juegas como espectador»
+  (`azulTinta`), solo en espectadores. El lector de pantalla dice «Desde la Semana 14».
+- **088** (`desde` en `uep_tabla` y `grupo_uep`): ensayada en una copia local y **aplicada por Braulio** en el SQL
+  Editor el 22 dic 2026 (~17:05 CDMX); comprobada en las cinco ligas. En la web y en `preview` (OTA f5107a87).
+- **A la derecha del nombre, no abajo** (pedido de Braulio, 22 dic 2026, 18:02 CDMX), después de la insignia IA. Si no
+  cabe, se recorta el nombre y nunca la jornada. **En las tiendas** con su visto bueno: OTA `production` d8c64132
+  (2.1.0) y cd61513a (2.0.0), desde main 3fae457.
+- Se quitó «Nadie de tu país juega esta edición como oficial» cuando hay espectadores.
+- Probado a 390 px con respuestas simuladas: todos espectadores, mezcla con oficiales, nombre largo y, para la versión a
+  la derecha, también a 340 px. Sin probar en el iPhone.
+
+**Pronos inscrito y los espectadores por antigüedad (089).** Pedido de Braulio, 22 dic 2026, 23:41 CDMX: «Pronos sigue
+sin aparecer en la premier. Acomoda a los ganadores del más antiguo al más reciente».
+
+- **Por qué faltaba:** solo aparecía después de elegir, y elige 24 horas antes del primer partido de la jornada (la J17
+  de la Premier empieza el 26 dic, 6:30 CDMX). Ahora `uep_inscribir_pronos()` lo inscribe en la edición en curso de cada
+  liga, dentro de `uep_asegurar_todas` (cada 6 horas). Elige cuando siempre y no pierde vidas antes de su primera elección.
+  También quedó en la Liga MX, como oficial, porque el Clausura aún no empieza.
+- **Orden** (lectura de «ganadores»: quienes siguen en pie): los espectadores, en país y en grupos, por su jornada de
+  entrada, de la más antigua a la más reciente; en la misma jornada, más vidas primero; sin vidas, al final. Los
+  oficiales conservan el orden del podio.
+- **Ensayada en producción** (deshecha) y **aplicada** por Claude el 22 dic 2026 (~23:50 CDMX); comprobada en las cinco
+  ligas. No cambia la app: no necesita OTA. Sin nadie eliminado hoy, «sin vidas, al final» no se vio con datos reales.
+
+## 24. Último hilo, el primer minijuego (pedido 26 dic 2026, 10:59 CDMX)
+
+Braulio mandó un reel de referencia («Flag Wars»: bolas con bandera que se cortan los hilos dentro de un círculo) y pidió
+«un proyecto para crear este mini juego en la aplicación y hacer videos promocionales como éste».
+
+- **Artefacto 92** (`92-ultimo-hilo/`, https://claude.ai/artifact/KKR8uUKAJ9PFM1vwXEQ49U), jugable. Nada construido en la app.
+  - Cómo se juega: A Elige y mira · **B Tú la mueves (recomendada)** · C Tres tiros.
+  - Estilo: **A Noche (recomendada)** · B Cristal · C Muñequitos.
+  - Video: **A La guerra (para empezar)** · B ¿A quién le vas? · C Tú contra Pronos.
+- **Medido** con `medir.cjs`, 1,000 partidas por caso (parejo = 25 %): sin tocar 22 %, tocar al azar 25 %, apuntar 38 %;
+  con C, apuntar los tres tiros da 18 %. Mediana de 29 s sin que nadie la toque y 18 s jugando la B.
+- Para el paso 2: el motor usa `Math.cos` y `Math.sin` al arrancar; antes de que el servidor repita partidas hay que
+  comprobar que Hermes y Node den lo mismo, o cambiarlos por una tabla.
+- Sin probar: en un teléfono real, y el sonido (solo se comprobó que no da error).
+
+**D1–D8 respondidas por Braulio** (26 dic 2026, 11:16 CDMX):
+
+- **D1** abre en «Elige y mira», y la persona escoge el modo entre los tres, el número de pelotas (mínimo 3) y si juega Pronos.
+- **D2** Noche. **D4** se llama «Último hilo». **D6** equipos y países.
+- **D3** los tres videos, uno por semana. **D8** el juego en cuanto se pueda; los videos, cuando el juego ya esté disponible.
+- **D5** en la pestaña de Pronos: menú de minijuegos arriba y Pronos abajo, por ahora. Pidió tres formas de manejarlo.
+- **D7** 5 Chispas por la primera victoria del día.
+
+**Paso 2 · la pestaña y preparar la partida.** Artefacto 93 (`93-minijuegos/`, https://claude.ai/artifact/VaXHhBP13akQTvLVB5rfMB):
+
+- La pestaña: **A Tarjetas (recomendada)** · B Discos · C Arena abierta. Se ve con un juego y con cuatro.
+- Preparar la partida: A Hoja de opciones · **B Sobre la arena (recomendada)** · C Directo a jugar. De 3 a 8 pelotas (el 8 es propuesta).
+- **D9–D13:** pestaña, preparar, nombre de la pestaña («Juegos» recomendado), países con su playera
+  (recomendado) o su bandera, y si las 5 Chispas cuentan solo jugando tú contra Pronos (recomendado) o en los tres modos.
+- **Bandera de México:** la Ley sobre el Escudo, la Bandera y el Himno Nacionales, artículo 32 Bis, prohíbe usarla para
+  promover imagen, bienes o servicios (leído en el PDF de la Cámara de Diputados el 26 dic 2026).
+- **El motor** ya está en `packages/reglas/src/ultimo-hilo.ts`, con 10 pruebas: solo sumas, productos, divisiones y raíz
+  cuadrada, para que el servidor pueda repetir la partida (`repiteHilo`) antes de pagar. No está conectado a la app.
+- Probado en el navegador a 390 y 1280 px. Sin probar: un teléfono real y que Hermes y Node den la misma partida.
+
+**D9–D13 respondidas por Braulio** (26 dic 2026, 11:38 CDMX): **D9** A Tarjetas · **D10** B Sobre la arena · **D11** la
+pestaña se llama «Juegos» · **D12** los países, con su playera · **D13** las 5 Chispas, solo si juegas tú y contra Pronos.
+
+**Paso 3 · el juego en la app** (26 dic 2026; construido, sin publicar en producción):
+
+- Pantalla `app/(app)/juegos/ultimo-hilo.tsx`; piezas en `apps/movil/src/juegos/`. La ruta de la pestaña sigue siendo
+  `pronos`: solo cambian el rótulo y el icono. Mientras se juega no sale la barra de abajo.
+- Equipos: los de tus ligas (`equipos_para_elegir`), con tu favorito primero, y 27 países. **Los colores de los países
+  son de memoria, sin cotejar** con la playera de este año.
+- Los rivales los escoge `elenco-hilo.ts` para que no se confundan los colores.
+- Interruptor `minijuegos` en `funciones_activas`, al revés que los demás: **sin fila está apagado**. Se abre para todos con
+  `insert into public.funciones_activas (clave, pais_codigo, activa) values ('minijuegos', null, true);`. Mientras tanto solo lo ve
+  la cuenta `brauliorobles23` (`juegos/abierto.ts`): Braulio lo prueba en su TestFlight, que comparte canal con las tiendas.
+- La tarjeta no lleva «5 hoy» todavía: las Chispas llegan con su migración (la 090 o la siguiente libre).
+- Cada partida guarda su semilla y sus toques. 360 partidas jugadas con el código de la app y repetidas con `repiteHilo`:
+  mismo lugar y mismos pasos en todas.
+- Probado en el navegador a 390 × 844, 375 × 667 y 1280 × 800, en español y en inglés, con respuestas simuladas: 61
+  cuadros por segundo, sin desborde y sin errores. Sin probar: un teléfono real (fluidez, vibración, lector de pantalla)
+  y que Hermes dé la misma partida que Node.
+- En la arena, Pronos es el robot azul y rosa del artefacto 93; en el resto de la app sigue siendo el verde lima.
+
+**La pelota corta todos los hilos que toca** (26 dic 2026). Braulio lo probó y preguntó (12:07 CDMX): «se supone que la bolita
+rompe todos los hilos que toca? Porque no veo que eso lo haga bien». Tenía razón: para que las partidas no fueran tan cortas,
+cada pelota cortaba un hilo a la vez, nada en el primer medio segundo, y solo cerca de su centro.
+
+- Ahora rompe todo hilo ajeno que toca, desde el primer instante y con todo su tamaño. Una prueba revisa cada paso de varias
+  partidas y falla si un hilo queda atravesando una pelota.
+- Para que duren, cada rebote da 5 hilos en abanico (antes 2 juntos), hasta 60 por pelota.
+- Medido, 600 partidas por caso: medianas de 18 s con 4 pelotas y 23 s con 8, sin tocar, y 8 s en «Tú la mueves». Con 4, tocar al
+  azar gana 29 % y apuntar 55 % (antes 25 y 38). Por lugar de salida, 3,000 partidas: 25.1, 24.9, 24.2 y 25.8 %.
+- El aro lima de tu pelota va pegado a ella: más abierto, los hilos se veían dentro del aro sin romperse.
+
+**En su iPhone, escondido para los demás** (26 dic 2026, 15:17 CDMX, elegido en tarjeta «Sí, solo visible para mí»). Su TestFlight
+recibe el canal `production`, el mismo que la App Store. OTA `production` 2.1.0, solo iOS, grupo c2c2bb6c (commit 9a38c1f).
+
+- Sin la fila `minijuegos` en `funciones_activas`, solo lo ve la cuenta `brauliorobles23` (`apps/movil/src/juegos/abierto.ts`).
+- El juego no está en `main`: una OTA de `production` armada desde ahí lo quita de su iPhone. No rompe nada; hay que volver a mandarla.
+
+**Publicado para todos, y medido** (26 dic 2026, 15:21 CDMX). Braulio: «Último hilo ya funciona bien. Publícalo y prepara su video
+donde lo promocionamos. En la app mide cuánta gente lo juega y cuánto tiempo». El video va en otro hilo.
+
+- En `main` y en OTA `production` 2.1.0 y 2.0.0, iPhone y Android. `minijuegos` es ya como las demás funciones: sin fila está
+  encendido; se apaga con `insert into public.funciones_activas (clave, pais_codigo, activa) values ('minijuegos', null, false);`.
+- **090 `minijuegos_dias`**: una fila por persona, día y modo con partidas, terminadas y segundos, 90 días. La app avisa al empezar
+  (cuenta aunque se cierre a media partida) y al acabar, salir o irse a segundo plano (`apps/movil/src/juegos/uso.ts`). «Tú la
+  mueves» y «Tres tiros» empiezan con el primer toque; el tiempo no incluye preparar ni ver el resultado.
+- **Panel › Tablero**, «Último hilo · 7 días»: cuántas personas jugaron, tiempo, partidas y cada modo, contra los 7 días anteriores.
+  Cuenta a la misma gente que el tablero. Del tiempo por persona se dice la mediana: con poca gente, una sola mueve el promedio.
+- **Aviso de privacidad v8**, cambio menor, como el v5 (los días en que se abre la app) y el v7: dice qué se suma y que dura 90 días.
+- Probado: ensayo de 9 pruebas en una copia local mínima; el juego en el navegador (terminar, salir a media partida y no tocar);
+  las cuentas del panel con su prueba. Sin probar en un teléfono con la base real.
+- Mientras la 090 no esté aplicada, el juego funciona igual y no se cuenta nada.
+
+---
+
+## 25. Android se cuenta aparte (pedido 27 dic 2026, 9:16 CDMX)
+
+Braulio: «¿Cómo saber cuántos se están yendo porque Android aún no tiene la aplicación?». No se podía: un teléfono Android abre la
+app web y se contaba junto con las computadoras. Elegido en tarjeta (27 dic, 10:01 CDMX): **«Solo contar los pasos»**, sin tocar
+ninguna pantalla. La otra opción, un botón «Avísame cuando esté en Google Play», queda para después si hace falta el motivo.
+
+- **091** (`supabase/migrations/091_android_aparte.sql`): `conteo_origen` admite `web_android` y `pagina_android`; `conteo_pasos`
+  admite la plataforma `web_android` y el paso `acceso_visto`. **Aplicada** por Braulio el 27 dic 2026,
+  ~15:05 CDMX: verificación toda en `true` y ensayo en producción 6 de 6. El sitio se publicó después.
+- **Sitio y app web**: `detalleDeVisita` y `viaDeAlta` (`packages/reglas/src/origen.ts`) deciden el detalle; un teléfono es «Android»
+  y «Mobile», como en `app-destino.ts`. Tabletas y computadoras siguen en `app_web`. Panel › Tablero gana el renglón «Vio el acceso».
+- **Cómo se lee**: visitas `web_android`, luego los pasos `acceso_visto`, `perfil_creado` y `primeros_tres` de `web_android`. Dice en
+  qué paso se van, no por qué; se compara con la web de computadora. La visita solo existe con `?r=`; los pasos, siempre. Quien
+  vuelve a entrar con su cuenta también suma en `acceso_visto`, y quien usa Google o Apple sin abrir el registro no suma ahí.
+- Sigue siendo un número por día, sin guardar quién.
+- Probado: ensayo 6 de 6 en copia local con las 001–091 (dos pasadas); en el navegador con agentes simulados de Android, tableta,
+  computadora e iPhone, cada visita y el paso `acceso_visto` con su detalle. Sin probar en un Android real.
+
+---
+
+## 26. Que no se pase quien pide entrar a la prueba de Android (pedido 28 dic 2026, 10:25 CDMX)
+
+Braulio: «En el panel pon una alerta cuando alguien se registre, y que me llegue un correo para que no se me pase. Me preparas 3 formas
+de enviar un correo para [esa persona] con las instrucciones, si quieres ármalo desde la app y sácalo por Resend». Se leyó «se
+registre» como «pida entrar a la prueba de Android», que es de lo que se hablaba; una cuenta nueva cualquiera no avisa.
+
+- **Alerta**: la campana y el menú del panel cuentan a quien espera en Panel › Android. Se quita al marcarlo. No necesita la 092.
+- **Correo a Braulio** (`packages/ingesta/src/prueba-android.ts`): en la tarea de cada 5 minutos, una vez por petición, a las
+  direcciones de `config.resumen_correo` (si no hay, a las cuentas que administran). Se marca después de que Resend lo acepta.
+- **092** (`supabase/migrations/092_avisar_prueba_android.sql`): `avisado_en` e `instrucciones_en`, y lo que el panel necesita para mandar
+  las instrucciones solo a quien ya está agregado.
+- **Instrucciones para la persona**: `95-correo-prueba-android.html`, **elegida la B, «Tres pasos con botones»** (28 dic 2026, 10:33 CDMX).
+  La plantilla vive en `apps/sitio/lib/correo-prueba-android.ts`; las respuestas van a ayuda@jaffett23.com.
+- **Panel › Android › Agregadas**: «Enviar instrucciones» por cuenta. El correo lo da la base, solo de quien ya está agregado, y se anota
+  después de que Resend lo acepta. Un doble toque lleva la misma llave de idempotencia. Se puede enviar otra vez.
+- **092 aplicada** por Braulio el 28 dic 2026 (seis `true`).
+- Probado: ensayo 11 de 11 en copia local, dos pasadas; pruebas del envío con respuestas simuladas; la campana y el botón a 1100 y 390 px,
+  con la base y Resend simulados. Sin probar: un envío real de instrucciones por Resend.
+
+### §24 · Último hilo: las 5 Chispas del día (28 dic 2026)
+
+Braulio, 11:02 CDMX, con la medición ya funcionando: «Listo, ya lo probe y funciona bien. Publicalo en tiendas y sigue con las
+chispas». El juego ya estaba en las tiendas desde el 26 (OTA `production` 2.1.0 y 2.0.0); no hizo falta mandar nada.
+
+- **Regla** (D7 y D13): 5 Chispas por la primera victoria del día de Ciudad de México, solo en «Tú la mueves» o «Tres tiros» y con
+  Pronos dentro. Un asiento `minijuego` por día; Postgres impide el segundo.
+- **093**: la base pone la semilla y anota la partida antes de jugar (`minijuego_empezar`); el teléfono manda solo sus toques a
+  `/api/minijuego`; el servidor la vuelve a jugar (`apps/sitio/lib/minijuego-victoria.ts`) y `minijuego_resolver`, que solo ejecuta
+  `service_role`, paga. No paga si terminó antes de lo que dura, a más de una hora de empezar, o con otro motor (`MOTOR_HILO`: se
+  sube cada vez que cambie algo que mueva una partida).
+- Lo que esto no impide: un programa que juegue bien solo. El tope de 5 al día es lo que lo hace poco interesante.
+- **Se ve** como en el artefacto 93: «5 hoy» en la tarjeta; al preparar, la misma píldora en la esquina, encendida si esa partida
+  paga y gris si no; al ganar, «+5». Al cobrar desaparece hasta el día siguiente.
+- La semilla llega antes del primer toque; si tarda, el toque se guarda hasta 1.5 s. Sin red se juega igual, sin Chispas.
+- La señal de «gana demasiado» del panel ya no cuenta los minijuegos: tienen tope propio.
+- **En prueba**: `config.minijuegos.solo` = `["brauliorobles23"]`. Se abre a todos con
+  `update public.config set valor = jsonb_set(valor, '{solo}', 'null') where clave = 'minijuegos';`
+- **Al abrirlo**: publicar los textos legales v9 (un renglón en Reglas y otro en Privacidad), que esperan en la rama
+  `claude/project-thread-hs7cv5`, y mandar la OTA `production`.
+- Probado: ensayo 11/11 en copia local; seis victorias en el navegador (dos en «Tú la mueves», cuatro en «Tres tiros») repetidas por
+  el servidor con el mismo resultado; primera llamada caída, semilla lenta y semilla que no llega. Sin probar: un teléfono real, que
+  es donde el motor corre en Hermes y no en V8.
+
+### §24 · Último hilo: quiénes jugaron, en el panel (28 dic 2026)
+
+Braulio, 17:18 CDMX: «Que en el panel al darle clic en jugaron "2", me lleve al degloce de quienes son y cuantas partidas cada uno».
+
+- «Jugaron» abre el mismo cajón que las demás tarjetas del Tablero (`?cajon=minijuegos`): quien más jugó primero, con sus partidas,
+  sus modos y su tiempo; cada renglón lleva a su ficha en Cuentas.
+- **096** `admin_minijuegos_gente()`: las mismas cuentas y los mismos 7 días que la tarjeta. Sin aplicarla, el cajón lo dice.
+- La 093 quedó aplicada ese mismo día (17:18 CDMX), con su ensayo 11/11 en producción.
+- Probado: ensayo 5/5 en copia local; en el navegador a 1280 y 390 px con una base simulada, junto con los otros cajones.
+
+### §24 · Último hilo: las 5 Chispas, abiertas a todos (29 dic 2026)
+
+Braulio, 10:16 CDMX: «Listo las 5 chispas de último hilo» (ganó en «Tres tiros»; un solo asiento de 5) y, en la tarjeta, «Sí, ábrelo a todos».
+
+- `config.minijuegos.solo` = `null`. Para volver a cerrarlo: poner la lista de cuentas, o `chispas` en 0.
+- Textos legales v9, cambio menor: un renglón en Reglas y otro en Privacidad.
+- OTA `production`: 2.1.0 (17857c94, desde main) y 2.0.0 (0eda9e0c). La 2.0.0 salió de 5b9aab5 más el premio y los textos, no de main:
+  main ya trae la compra de Coin, que esa versión no tiene en lo nativo.
+
+### §15 · Arreglo del 29 de diciembre de 2026: el botón de Android mandaba a la web
+Con la compilación 2.1.1 ya instalada, Braulio vio que el botón de la página `/g/…` seguía
+mandando a la web. Revisado: `app.json` de la 2.1.1 trae `associatedDomains` e `intentFilters`,
+`jaffett23.com` sirve los dos archivos, la CDN de Apple ya tiene el de iOS y Google verifica el de
+Android con la huella de Play. La causa era la página: en Android el botón principal era «Entrar al
+grupo» (la web) porque Play no estaba en producción, y un App Link no salta al tocar un enlace
+dentro del mismo sitio. Ahora el botón de Android es «Abrir en la app» con un `intent://` de Chrome
+(`intentDeGrupo`): abre la app si está instalada y, si no, cae a la app web del grupo (o a Google
+Play cuando `ANDROID_A_PLAY` se encienda). «Entrar desde la web» queda debajo.

@@ -34,9 +34,8 @@ import { Vitrina } from "@/campeones/Vitrina";
 import { AVISOS, AVISOS_CON_PANTALLA, type Yo as DatosYo, useCambiarAjustes, usePonerLiga, useYo, zonaDelAparato } from "@/yo/datos";
 import { fueraDisponible } from "@/fuera/base";
 import { useJalar } from "@/ui/recarga";
-import { useFuncion } from "@/ui/funciones";
-import { useMonedero } from "@/coin/datos";
 import { HojaMonedero, SaldoCoin } from "@/coin/Monedero";
+import { useCoin } from "@/coin/vende";
 
 
 function Losa({ rotulo, cifra, nota, testID }: { rotulo: string; cifra: string; nota?: string; testID?: string }) {
@@ -187,9 +186,7 @@ export default function Yo() {
   useEffect(() => { if (pedida === "amigos") setPestana("amigos"); }, [pedida]);
   const y = yo.data;
   const usuario = y?.usuario ?? perfil?.usuario ?? "";
-  const coinActiva = useFuncion("coin").activa;
-  const monedero = useMonedero(coinActiva);
-  const m = coinActiva && monedero.data?.activa ? monedero.data : null;
+  const { activa: coinActiva, vende, consulta: monedero, monedero: m } = useCoin();
   const [verMonedero, setVerMonedero] = useState(false);
   const jalar = useJalar(async () => { await Promise.all([yo.refetch(), coinActiva ? monedero.refetch() : null]); });
   return (
@@ -213,7 +210,7 @@ export default function Yo() {
                     <Text style={e.saldoCifra}>{y?.chispas ?? 0}</Text>
                     {m ? null : <Text style={e.saldoRotulo}>{t.yo.chispas}</Text>}
                   </View>
-                  {m ? <SaldoCoin saldo={m.saldo} alPulsar={() => setVerMonedero(true)} /> : null}
+                  {m ? <SaldoCoin saldo={m.saldo} vende={vende} alPulsar={() => setVerMonedero(true)} /> : null}
                 </View>
               </View>
             </View>

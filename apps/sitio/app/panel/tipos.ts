@@ -96,6 +96,11 @@ export type ImagenFila = {
   categorias: { marcadas?: string[]; cifras?: Record<string, number>; motivo?: string } | null; creado_en: string; rechazos_7d: number; vetada_hasta: string | null;
 };
 export type ImagenReportada = { grupo_id: string; grupo: string; publico: boolean; url: string | null; portada: string | null; reportes: number; ultimo: string; administra: string | null };
+/** Las cuentas que ya tienen Coin (admin_coin_cuentas, 095): por saldo, con quien debe y quien ya la gastó. */
+export type CoinCuentas = {
+  circulacion: number; con_saldo: number;
+  filas: { id: string; usuario: string; saldo: number; deuda: number; compras: number; comprado: number; de_prueba: number; ultima: string | null }[];
+};
 /** Coin de una cuenta (admin_coin, 051). */
 export type CoinCuenta = {
   id: string; usuario: string; saldo: number; deuda: number; reembolsos_90: number;
@@ -122,6 +127,19 @@ export type SemanaEmbudo = {
   juega_y_vuelve: number; segunda: number; gente: number; otro: number;
 };
 export type Embudo = { semanas: SemanaEmbudo[]; pasos: Record<string, number>; pasos_desde: string | null; visitas_desde: string | null };
+
+// ── Minijuegos (090) ────────────────────────────────────────────────────────
+/** Lo que contesta `admin_minijuegos()`: los últimos 7 días de Ciudad de México y los 7 anteriores. La serie es de 30 días. */
+export type Minijuegos = {
+  hoy: string; desde: string | null; personas: number; personas_antes: number; personas_hoy: number;
+  partidas: number; partidas_antes: number; segundos: number; segundos_antes: number; mediana: number; serie: number[];
+  modos: { modo: string; personas: number; partidas: number; terminadas: number; segundos: number }[];
+};
+/** Lo que contesta `admin_minijuegos_gente()` (096): las personas detrás de «Jugaron», quien más jugó primero. */
+export type GenteMinijuegos = {
+  hoy: string; total: number;
+  filas: { id: string; usuario: string; pais: string; partidas: number; segundos: number; ultimo: string; modos: { modo: string; partidas: number }[]; semilla: number | null; puestos: string[] }[];
+};
 
 // ── Seis mejoras del panel (078) ────────────────────────────────────────────
 export type Presupuesto = { gastado: number; tope: number; puede: boolean; pct: number };
@@ -166,4 +184,6 @@ export type PruebaAndroid = {
   estado: "prueba" | "tienda" | "apagado";
   agregadas: number;
   pendientes: { usuario_id: string; usuario: string; correo: string; pedido_en: string }[];
+  /** 092: quien ya está en la lista de Play y cuándo le salieron las instrucciones. */
+  agregadas_lista?: { usuario_id: string; usuario: string; correo: string; agregado_en: string; instrucciones_en: string | null }[];
 };

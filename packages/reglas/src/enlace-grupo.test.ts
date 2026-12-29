@@ -43,3 +43,9 @@ test("la sigla: primera y última palabra, y el mismo tono siempre", () => {
   assert.equal(siglaDeGrupo("Los 🦅").letras, "L🦅"); // el emoji entero, no media pareja
   assert.equal(siglaDeGrupo("👨‍👩‍👧 familia").letras, "👨‍👩‍👧F");
 });
+
+import { intentDeGrupo } from "./enlace-grupo.ts";
+test("el intent de Android abre la app o cae al respaldo", () => {
+  assert.equal(intentDeGrupo("AB12CD34", "https://jaffett23.com/app/g/AB12CD34"),
+    "intent://g/AB12CD34#Intent;scheme=jaffett23;package=com.jaffett23.app;S.browser_fallback_url=https%3A%2F%2Fjaffett23.com%2Fapp%2Fg%2FAB12CD34;end");
+});

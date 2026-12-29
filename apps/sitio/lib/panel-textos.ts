@@ -47,6 +47,10 @@ export const ERROR: Record<string, string> = {
   sin_dibujo: "Esa pieza no tiene dibujo propio.", orden_invalido: "El orden va de 0 a 999.", filtro_invalido: "Ese filtro no existe.",
   svg_no_es_svg: "El archivo no es un SVG.", svg_vacio: "El SVG no trae ninguna forma que se pueda dibujar.", svg_muy_grande: "El SVG pesa demasiado: debe quedar en 8 KB ya limpio.",
   svg_demasiadas_formas: "El SVG trae más de 300 formas: simplifícalo.", falta_archivo: "Elige el archivo SVG de la pieza.", sin_colores: "Cambia al menos un color.",
+  // 092 · las instrucciones de la prueba de Android
+  sin_agregar: "Primero márcala como agregada: antes, el enlace de Google Play no le funciona.", prueba_cerrada: "La prueba cerrada ya no está abierta.",
+  sin_correo_configurado: "Faltan RESEND_API_KEY o CORREO_REMITENTE en Vercel: no se envió nada.", correo_no_salio: "Resend no aceptó el correo: no se envió. Inténtalo de nuevo.",
+  enviado_sin_anotar: "El correo sí salió, pero no quedó anotado aquí. No lo mandes otra vez.",
 };
 export const errorDe = (codigo: string) => Object.entries(ERROR).find(([k]) => codigo.includes(k))?.[1] ?? "No se pudo. Inténtalo de nuevo.";
 
@@ -97,14 +101,14 @@ export const PIEZA: Record<string, string> = { ...{ gorra: "Gorra", banda: "Band
 export const RANURA: Record<string, string> = { cabeza: "Cabeza", cara: "Cara", cuello: "Cuello", mano: "Mano", marco: "Marco", efecto: "Efecto", fondo: "Fondo" };
 export const RAREZA: Record<string, string> = { comun: "Común", raro: "Raro", epico: "Épico", legendario: "Logro" };
 export const RETO: Record<string, string> = { ganale: "Gánale a Pronos", el_que_fallo: "El que él falló", cinco_resultados: "Cinco resultados", todo_a_tiempo: "Todo a tiempo", de_visita: "De visita · Último en pie" };
-export const MOVIMIENTO: Record<string, string> = { reto: "Reto", compra_articulo: "Compra en la tienda", compra_articulo_g: "Compra en la tienda", ajuste_admin: "Ajuste a mano" };
+export const MOVIMIENTO: Record<string, string> = { reto: "Reto", minijuego: "Último hilo", compra_articulo: "Compra en la tienda", compra_articulo_g: "Compra en la tienda", ajuste_admin: "Ajuste a mano" };
 export const cifra = new Intl.NumberFormat("es-MX", { useGrouping: "always" } as Intl.NumberFormatOptions);
 /** «+40», «−250»: un asiento con su signo. */
 export const conSigno = (n: number) => (n > 0 ? `+${cifra.format(n)}` : `−${cifra.format(-n)}`);
 
 /** Coin (051): qué dice cada asiento de su libro y de dónde vino cada compra. */
 export const MOVIMIENTO_COIN: Record<string, string> = {
-  compra_tienda: "Compra en la tienda", corazon: "Corazón de Último en pie", articulo: "Pieza de Coin", reembolso: "Reembolso de la tienda",
+  compra_tienda: "Compra en la tienda", corazon: "Corazón de Último en pie", articulo: "Pieza de Coin", fantasy_cambio: "Cambio extra en Fantasy", reembolso: "Reembolso de la tienda",
   retiro: "Retirado por un reembolso", deuda: "Cobro de lo pendiente", ajuste_admin: "Ajuste a mano",
 };
 export const TIENDA: Record<string, string> = { apple: "App Store", google: "Google Play" };
@@ -158,11 +162,35 @@ export const EMBUDO = {
   pasos: "Paso a paso · 28 días",
   piePasos: (d: string | null) => (d ? `Teléfonos, no cuentas: cada uno suma una vez por paso. Desde el ${enDia(d)}. Con Google o Apple no hay correo ni código.` : "Empieza a contarse con la próxima actualización de la app."),
   paso: {
-    registro_abierto: "Abrió el registro", correo_enviado: "Puso su correo", codigo_confirmado: "Confirmó el código", perfil_creado: "Creó su cuenta",
+    acceso_visto: "Vio el acceso", registro_abierto: "Abrió el registro", correo_enviado: "Puso su correo", codigo_confirmado: "Confirmó el código", perfil_creado: "Creó su cuenta",
     puerta_quiniela: "Tocó un partido", primeros_tres: "Guardó los primeros", puerta_uep: "Eligió Último en pie", puerta_fantasy: "Eligió Fantasy",
     avisos_abrir_si: "Avisos al abrir: sí", avisos_abrir_no: "Avisos al abrir: no", avisos_jornada_si: "Avisos con la jornada llena: sí", avisos_jornada_no: "Avisos con la jornada llena: no",
     recibo: "Vio su primer resultado", ver_todo: "Tocó «Ver todo»",
   } as Record<string, string>,
+};
+
+// ── Minijuegos (090) ────────────────────────────────────────────────────────
+/** 45 s · 12 min · 3 h 20 min */
+export const tiempo = (s: number) => {
+  if (Math.round(s) < 60) return `${Math.round(s)} s`;
+  const m = Math.round(s / 60);
+  return m < 60 ? `${m} min` : `${cifra.format(Math.floor(m / 60))} h${m % 60 ? ` ${m % 60} min` : ""}`;
+};
+export const MINIJUEGOS = {
+  titulo: "Último hilo · 7 días",
+  personas: "Jugaron", partidas: "Partidas", tiempo: "Tiempo jugado",
+  nPersonas: (n: number) => (n === 1 ? "1 persona" : `${cifra.format(n)} personas`),
+  piePersonas: (hoy: number) => `Hoy: ${cifra.format(hoy)}`,
+  piePartidas: (porPersona: string) => `${porPersona} por persona`,
+  pieTiempo: (mediana: number) => `La mitad jugó más de ${tiempo(mediana)}`,
+  nadie: "Nadie ha jugado en 7 días.",
+  gente: "Jugaron · 7 días",
+  nPartidas: (n: number) => (n === 1 ? "1 partida" : `${cifra.format(n)} partidas`),
+  primeras: (n: number, de: number) => `${cifra.format(n)} de ${cifra.format(de)}`,
+  falta: "Falta aplicar la 096 en la base.",
+  columnas: ["Modo", "Jugaron", "Partidas", "Terminadas", "Tiempo", "Por partida"],
+  modo: { mira: "Elige y mira", mueve: "Tú la mueves", tiros: "Tres tiros" } as Record<string, string>,
+  pie: (d: string | null) => (d ? `Desde el ${enDia(d)}. El tiempo cuenta solo durante la partida.` : "Empieza a contarse con la primera partida."),
 };
 
 // ── Seis mejoras del panel (078, artefacto 69, elegido el 18 dic 2026) ──────
@@ -173,7 +201,10 @@ export const tokens = (n: number) => (n >= 1_000_000 ? `${(n / 1_000_000).toFixe
 
 /** La campana (1 · B «El globo»): reportes y reclamos en magenta, Salud en ámbar. */
 export const CAMPANA = {
-  boton: (casos: number, salud: number) => (casos + salud === 0 ? "Pendientes: nada" : `Pendientes: ${plural(casos, "caso", "casos")} y ${plural(salud, "aviso", "avisos")} de Salud`),
+  boton: (casos: number, salud: number, android = 0) => (casos + salud + android === 0 ? "Pendientes: nada"
+    : `Pendientes: ${[plural(casos, "caso", "casos"), ...(android ? [`${plural(android, "persona", "personas")} por agregar en Android`] : []), `${plural(salud, "aviso", "avisos")} de Salud`].join(", ")}`),
+  android: (usuario: string) => `${usuario} quiere entrar a la prueba de Android`,
+  abrirAndroid: "Agregar en Android",
   nada: "Nada pendiente",
   bandeja: "Abrir la bandeja",
   salud: "Abrir Salud",

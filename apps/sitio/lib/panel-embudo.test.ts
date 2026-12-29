@@ -26,8 +26,8 @@ test("antes de contar visitas no se inventa quién volvió", () => {
 });
 test("los pasos salen todos, en orden y sin dividir entre cero", () => {
   const vacio = pasos(e([]));
-  assert.equal(vacio.length, 14);
+  assert.equal(vacio.length, 15);
   assert.ok(vacio.every((p) => p.n === 0 && p.ancho === 0));
-  const p = pasos(e([], { pasos: { registro_abierto: 40, perfil_creado: 10 } }));
-  assert.deepEqual([p[0]!.ancho, p[3]!.ancho], [100, 25]);
+  const p = pasos(e([], { pasos: { acceso_visto: 40, perfil_creado: 10 } }));
+  assert.deepEqual([p[0]!.ancho, p[4]!.ancho], [100, 25]);
 });

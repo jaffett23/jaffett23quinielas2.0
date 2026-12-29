@@ -1,0 +1,30 @@
+FICHA DE LA APP STORE · 2.1.1 — 28 de diciembre de 2026
+Solo lo que cambia contra ficha-2.0.0.txt. Lo demás se queda igual.
+
+===== NOVEDADES EN ESTA VERSIÓN · español (México) =====
+
+• Coin: una moneda opcional que compras en la App Store. Sirve para sumar un corazón en Último en pie, hasta dos por temporada, y para hacer hasta dos cambios más por jornada en Fantasy. No da puntos en la quiniela, no se apuesta y no se cambia por dinero. Todo lo demás sigue sin costo.
+• Los enlaces de invitación a un grupo abren directo en la app.
+• Descargar mis datos incluye tus compras.
+• Mejoras en los widgets y en la tarjeta del partido.
+
+===== NOVEDADES EN ESTA VERSIÓN · inglés =====
+
+• Coin: an optional currency you buy in the App Store. Use it to add a heart in Survivor, up to two per season, and to make up to two more transfers per matchday in Fantasy. It gives no points in the pools, cannot be wagered and cannot be exchanged for money. Everything else is still free.
+• Group invitation links open straight in the app.
+• Download my data includes your purchases.
+• Improvements to the widgets and the live match card.
+
+===== DESCRIPCIÓN · se agrega después de «CHISPAS Y TU BLOBATAR» =====
+
+COIN, SOLO SI QUIERES
+Coin es una moneda aparte que se compra en paquetes. Compra corazones extra en Último en pie y cambios extra en Fantasy, con un tope para todos. No da puntos en la quiniela, no entra a los pozos y no se cambia por dinero ni por premios. Puedes jugar todo sin comprar nada.
+
+===== TEXTO PROMOCIONAL · cambia «Gratis» por «Sin costo de entrada» =====
+
+Predice el marcador de la NFL, la Liga MX, LaLiga, la Premier, la Serie A y la Champions, y compite con tus amigos. Sin costo de entrada y sin apuestas.
+
+===== CÓMO SE PUBLICA =====
+
+Lanzamiento MANUAL («Lanzar esta versión manualmente»). El día que salga se encienden Coin y los textos legales
+nuevos (docs/etapa-6/45-coin-legal.md §4). Si se lanza sola, la ficha hablaría de Coin antes de que alguien la vea.

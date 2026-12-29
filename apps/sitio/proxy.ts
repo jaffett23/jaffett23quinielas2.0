@@ -6,20 +6,20 @@
  *     `conteo_origen` (080). Se cuenta, no se identifica (D1): una visita por origen, navegador y día
  *     (D5), el último enlace gana (D8) y los rastreadores que pintan la tarjeta no cuentan (D4). La
  *     suma va en segundo plano (`waitUntil`): la página no la espera y, si falla, no se entera.
+ *     Un teléfono Android se cuenta aparte (`web_android`, `pagina_android`, 091): mientras la app no
+ *     esté en Google Play juega en la web, y así se sabe cuántos llegan.
  *   · /panel: renueva la sesión de Supabase en cada visita al panel. Los componentes de servidor no
  *     pueden escribir cookies; aquí sí. No decide quién entra: eso lo hacen el layout del panel y,
  *     de verdad, Postgres.
  */
-import { COOKIE_ORIGEN, DIAS_COOKIE_ORIGEN, diaDeMexico, fichaConCampana, origenVigente, visitaConOrigen } from "@jaffett23/reglas";
+import { COOKIE_ORIGEN, DIAS_COOKIE_ORIGEN, type DestinoVisita, detalleDeVisita, type DetalleVisita, diaDeMexico, esTelefonoAndroid, fichaConCampana, origenVigente, visitaConOrigen } from "@jaffett23/reglas";
 import { createServerClient } from "@supabase/ssr";
 import { type NextFetchEvent, type NextRequest, NextResponse } from "next/server";
 import { destinoDeApp } from "./lib/app-destino";
 import { TIENDAS } from "./lib/portada-textos";
 
-type Detalle = "tienda_apple" | "tienda_google" | "app_web" | "pagina";
-
 /** Suma la visita con la llave publicable: `contar_origen` es de anon (080). Nunca lanza. */
-async function contarVisita(origen: string, detalle: Detalle): Promise<void> {
+async function contarVisita(origen: string, detalle: DetalleVisita): Promise<void> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL, llave = process.env.NEXT_PUBLIC_SUPABASE_LLAVE;
   if (!url || !llave) return;
   try {
@@ -33,7 +33,7 @@ async function contarVisita(origen: string, detalle: Detalle): Promise<void> {
 }
 
 /** La visita con `?r=`: cuenta si toca y deja la cookie en la respuesta. */
-function anotarOrigen(peticion: NextRequest, respuesta: NextResponse, evento: NextFetchEvent, detalle: Detalle): NextResponse {
+function anotarOrigen(peticion: NextRequest, respuesta: NextResponse, evento: NextFetchEvent, detalle: DestinoVisita): NextResponse {
   const visita = visitaConOrigen(
     peticion.nextUrl.searchParams.get("r"),
     peticion.cookies.get(COOKIE_ORIGEN)?.value,
@@ -44,7 +44,7 @@ function anotarOrigen(peticion: NextRequest, respuesta: NextResponse, evento: Ne
     // Sin httpOnly: la app web (mismo dominio) la lee al crear la cuenta para contar el alta (D6).
     respuesta.cookies.set(COOKIE_ORIGEN, visita.cookie, { maxAge: DIAS_COOKIE_ORIGEN * 86_400, path: "/", sameSite: "lax", secure: true });
   }
-  if (visita.cuenta && visita.origen) evento.waitUntil(contarVisita(visita.origen, detalle));
+  if (visita.cuenta && visita.origen) evento.waitUntil(contarVisita(visita.origen, detalleDeVisita(detalle, esTelefonoAndroid(peticion.headers.get("user-agent")))));
   return respuesta;
 }
 

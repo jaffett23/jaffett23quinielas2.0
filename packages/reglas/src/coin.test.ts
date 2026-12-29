@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { acreditar, faltaCoin, ganaLogroCorazon, paqueteQueAlcanza, PAQUETES, perdonAlComprar, planReembolso, precioCorazon, razonCorazon, vidasDe } from "./coin.ts";
+import { acreditar, alcanzaOCompra, ensenaCoin, faltaCoin, finDeCompra, ganaLogroCorazon, leerValidacion, paqueteQueAlcanza, PAQUETES, perdonAlComprar, pierdeAlBorrar, planReembolso, precioCorazon, razonCorazon, vidasDe } from "./coin.ts";
 
 const promo = { precio: 5, hasta: "2027-01-17T16:00:00Z" };
 
@@ -93,4 +93,39 @@ test("la deuda se cobra de la siguiente compra", () => {
   assert.deepEqual(acreditar(0, 8, 10), { saldo: 2, deuda: 0, cobrado: 8 });
   assert.deepEqual(acreditar(0, 0, 10), { saldo: 10, deuda: 0, cobrado: 0 });
   assert.deepEqual(acreditar(0, 25, 10), { saldo: 0, deuda: 15, cobrado: 10 });
+});
+
+test("solo un 200 cierra la compra; lo que no se sabe, espera", () => {
+  assert.equal(leerValidacion(200), "acreditada");
+  assert.equal(leerValidacion(202), "pendiente");
+  assert.equal(leerValidacion(403), "otra_cuenta");
+  assert.equal(leerValidacion(409), "anulada");
+  for (const e of [400, 401, 422, 429, 500, 502, 503]) assert.equal(leerValidacion(e), "espera", String(e));
+});
+
+test("cancelar no es un fallo, y con un pago posible se revisa antes de hablar", () => {
+  assert.equal(finDeCompra("user-cancelled"), "cancelada");
+  assert.equal(finDeCompra("deferred-payment"), "pendiente");
+  assert.equal(finDeCompra("already-owned"), "revisar");
+  assert.equal(finDeCompra("transaction-validation-failed"), "revisar");
+  assert.equal(finDeCompra("purchase-in-progress"), "sigue");
+  assert.equal(finDeCompra("network-error"), "fallo");
+  assert.equal(finDeCompra(undefined), "fallo");
+});
+
+test("antes de borrar la cuenta se avisa a quien tiene Coin y a quien ya la gastó", () => {
+  assert.deepEqual(pierdeAlBorrar({ saldo: 10, libro: [{}] }), { coin: 10 });
+  assert.deepEqual(pierdeAlBorrar({ saldo: 0, libro: [{}, {}] }), { coin: 0 });
+  assert.equal(pierdeAlBorrar({ saldo: 0, libro: [] }), null);
+  assert.equal(pierdeAlBorrar(null), null);
+});
+
+test("donde no se vende, Coin no se ofrece a quien no la tiene", () => {
+  assert.equal(ensenaCoin(true, { saldo: 0, libro: [] }), true);
+  assert.equal(ensenaCoin(false, { saldo: 0, libro: [] }), false);
+  assert.equal(ensenaCoin(false, { saldo: 0, libro: [{}] }), true);
+  assert.equal(ensenaCoin(false, { saldo: 5, libro: [{}] }), true);
+  assert.equal(alcanzaOCompra(false, 4, 5), false);
+  assert.equal(alcanzaOCompra(false, 5, 5), true);
+  assert.equal(alcanzaOCompra(true, 0, 5), true);
 });

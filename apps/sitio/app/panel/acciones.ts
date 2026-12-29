@@ -4,10 +4,12 @@
  * quien administra: el rol, el segundo factor, el motivo y la bitácora los pone
  * Postgres. Aquí solo se lee el formulario y se vuelve a pintar.
  */
+import { createHash } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { baseDelEntorno, correr, traerFeed } from "@jaffett23/ingesta";
 import { claveDesde, resanear, sanearSvg, SVG_SUBIDA_MAXIMA } from "@jaffett23/reglas";
+import { correoPruebaAndroid, RESPONDER_A, type Destino } from "../../lib/correo-prueba-android";
 import { deCampo } from "../../lib/panel-textos";
 import { ErrorPanel, llamar } from "../../lib/supabase-servidor";
 
@@ -201,4 +203,31 @@ export async function editarPieza(f: FormData) {
 export async function marcarAndroid(f: FormData) {
   const usuarios = f.getAll("usuario").map(String).filter((u) => /^[0-9a-f-]{36}$/i.test(u));
   return hacer(f, "admin_prueba_android_marcar", { p_usuarios: usuarios }, `${usuarios.length === 1 ? "Una cuenta marcada" : `${usuarios.length} cuentas marcadas`}: ya ven «Acepta la prueba».`);
+}
+
+/**
+ * Las instrucciones de la prueba de Android, por Resend (artefacto 95 · B, 28 dic 2026). La base
+ * da el destino y solo si esa cuenta ya está agregada; nunca se toma un correo del formulario.
+ * `vez` es la fecha del envío anterior: un doble toque lleva la misma llave y sale un solo correo.
+ */
+export async function enviarInstruccionesAndroid(f: FormData) {
+  const usuario = texto(f, "usuario");
+  const llave = process.env.RESEND_API_KEY, de = process.env.CORREO_REMITENTE;
+  let destino: string, enviado = false;
+  try {
+    if (!llave || !de) throw new ErrorPanel("sin_correo_configurado");
+    const d = await llamar<Destino>("admin_prueba_android_destino", { p_usuario: usuario });
+    const c = correoPruebaAndroid(d);
+    const unico = createHash("sha256").update(`${usuario}:${d.correo}:${texto(f, "vez")}`).digest("hex");
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST", headers: { Authorization: `Bearer ${llave}`, "Content-Type": "application/json", "Idempotency-Key": `android-instrucciones/${unico}` },
+      body: JSON.stringify({ from: de, to: [d.correo], reply_to: RESPONDER_A, subject: c.asunto, html: c.html, text: c.texto }),
+    });
+    if (!res.ok) throw new ErrorPanel("correo_no_salio");
+    enviado = true;
+    await llamar("admin_prueba_android_enviada", { p_usuario: usuario });
+    destino = `/panel/android?hecho=${encodeURIComponent(`Instrucciones enviadas a ${d.usuario}.`)}`;
+  } catch (e) { destino = `/panel/android?error=${enviado ? "enviado_sin_anotar" : encodeURIComponent(e instanceof ErrorPanel ? e.codigo : "correo_no_salio")}`; }
+  revalidatePath("/panel", "layout");
+  redirect(destino);
 }

@@ -8,7 +8,7 @@
 import { pedir } from "./apisports.ts";
 import { rpc, type Base } from "./base.ts";
 import { LIGAS } from "./ligas.ts";
-import { estatusAmericano, estatusFutbol, minutoFutbol, type Estatus } from "./mapeo.ts";
+import { estatusAmericano, estatusFutbol, minutoAmericano, minutoFutbol, type EstadoAmericano, type Estatus, type MarcadorAmericano } from "./mapeo.ts";
 
 export type FilaLigera = { id: string; estatus: Estatus; goles_local: number | null; goles_visitante: number | null; penales: "local" | "visitante" | null; minuto: string | null };
 
@@ -19,9 +19,9 @@ type FixtureVivo = {
   score: { penalty: { home: number | null; away: number | null } };
 };
 type JuegoVivo = {
-  game: { id: number; status: { short: string; timer?: string | null } };
+  game: { id: number; status: EstadoAmericano };
   league: { id: number };
-  scores: { home: { total: number | null }; away: { total: number | null } };
+  scores: MarcadorAmericano;
 };
 
 export function filaFutbol(f: FixtureVivo): FilaLigera {
@@ -37,12 +37,12 @@ export function filaFutbol(f: FixtureVivo): FilaLigera {
 }
 
 export function filaAmericano(g: JuegoVivo): FilaLigera {
-  const estatus = estatusAmericano(g.game.status.short);
+  const estatus = estatusAmericano(g.game.status, g.scores);
   const conMarcador = estatus === "final" || estatus === "en_curso";
   return {
     id: `americano:${g.game.id}`, estatus,
     goles_local: conMarcador ? g.scores.home.total : null, goles_visitante: conMarcador ? g.scores.away.total : null, penales: null,
-    minuto: estatus === "en_curso" ? [g.game.status.short, g.game.status.timer].filter(Boolean).join(" ") : null,
+    minuto: estatus === "en_curso" ? minutoAmericano(g.game.status, g.scores) : null,
   };
 }
 

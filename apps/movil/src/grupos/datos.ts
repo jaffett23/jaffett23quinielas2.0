@@ -66,7 +66,7 @@ async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
 export const useMisGrupos = () => useQuery({ queryKey: ["grupos", "mios"], refetchInterval: 60_000, queryFn: async () => (await rpc<MiGrupo[] | null>("mis_grupos")) ?? [] });
 export const useGruposPublicos = (activa: boolean) => useQuery({ queryKey: ["grupos", "publicos"], enabled: activa, queryFn: async () => (await rpc<GrupoPublico[] | null>("grupos_publicos")) ?? [] });
 export const useMisExpulsiones = () => useQuery({ queryKey: ["grupos", "expulsiones"], queryFn: async () => (await rpc<Expulsion[] | null>("mis_expulsiones")) ?? [] });
-export const useGrupo = (id: string) => useQuery({ queryKey: ["grupo", id], queryFn: () => rpc<Grupo | null>("grupo_abierto", { p_grupo: id }) });
+export const useGrupo = (id: string, activa = true) => useQuery({ queryKey: ["grupo", id], enabled: activa, queryFn: () => rpc<Grupo | null>("grupo_abierto", { p_grupo: id }) });
 export const useGrupoTabla = (id: string, activa: boolean) => useQuery({ queryKey: ["grupo", id, "tabla"], enabled: activa, refetchInterval: 60_000, queryFn: () => rpc<TablaGrupo | null>("grupo_tabla", { p_grupo: id }) });
 export const useGrupoJornada = (id: string, jornada: number | null, activa: boolean) =>
   useQuery({ queryKey: ["grupo", id, "jornada", jornada], enabled: activa && jornada != null, refetchInterval: 60_000, queryFn: () => rpc<JornadaGrupo | null>("grupo_jornada", { p_grupo: id, p_jornada: jornada }) });

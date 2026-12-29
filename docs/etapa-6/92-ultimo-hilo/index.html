@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Último hilo</title>
+<meta name="claude:search" content="Prototipo jugable del minijuego Último hilo: cuatro bolas con los colores de un equipo rebotan en un círculo, se cortan los hilos y gana la última que conserva uno. Trae tres formas de jugar, tres estilos de arena, tres formatos de video vertical, el plan por pasos y un tablero para elegir. Parecido a Flag Wars.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 92. Pedido por Braulio el 26 de diciembre de 2026. Colores de apps/movil/src/tema.ts. */
+:root{--mag:#EF3093;--magt:#C81F78;--tinta:#0C0B12;--t2:#5F5C6B;--lima:#D8FF5E;--limat:#24330A;--linea:rgba(20,10,40,.10);--velo:rgba(20,10,40,.07);--tit:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--txt:"DM Sans",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--tinta);font:16px/1.5 var(--txt);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+button:focus-visible,canvas:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.pag{max-width:1240px;margin:0 auto;padding:32px 16px 80px}
+h1,h2,h3{font-family:var(--tit);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,52px)}h2{font-size:clamp(27px,3.8vw,36px);margin:76px 0 0}h3{font-size:22px}
+p{margin:0}.ent{color:var(--t2);max-width:62ch;margin:12px 0 0}
+.mandos{position:sticky;top:0;z-index:9;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 0;margin:14px 0 14px;background:#fff}
+.con{display:flex;gap:2px;padding:4px;border-radius:99px;background:var(--velo);flex:none}
+.con button{flex:none;padding:0 15px;height:44px;border-radius:99px;font-size:14px;font-weight:600;color:var(--t2)}
+.con button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:26px}.mandos+.tres{margin-top:0}
+.var{display:flex;flex-direction:column;gap:12px}.vc{display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px}.vc i{font:800 22px var(--tit);color:var(--mag)}
+.rec{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--lima);color:var(--limat)}
+.idea{color:var(--t2);font-size:15px;min-height:4.6em}
+.pros{list-style:none;margin:4px auto 0;padding:0;max-width:380px;width:100%;display:grid;gap:7px;font-size:15px;color:var(--t2)}
+.pros li{padding-left:20px;position:relative}.pros li::before{content:"+";position:absolute;left:0;font-weight:700;color:#18A058}.pros .no::before{content:"–";color:#B42318}
+/* el teléfono */
+.tel{width:100%;max-width:380px;margin:0 auto;border-radius:44px;overflow:hidden;border:1px solid #E3DFE6;box-shadow:0 30px 60px -28px rgba(30,10,40,.32);padding:20px 14px 22px;display:flex;flex-direction:column;gap:14px;background:radial-gradient(90% 40% at 8% 6%,#FBC9E1 0,transparent 75%),radial-gradient(90% 50% at 100% 82%,#CFE5FF 0,transparent 75%),#fff}
+.cab{display:flex;align-items:center;justify-content:space-between;padding:0 4px}.cab strong{font:800 22px/1 var(--tit);letter-spacing:-.03em}
+.racha{font-size:13px;font-weight:700;padding:4px 11px;border-radius:99px;background:var(--lima);color:var(--limat)}
+.aro{position:relative}.aro canvas{display:block;width:100%;aspect-ratio:1;border-radius:50%;touch-action:none;cursor:crosshair}
+.fin{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;color:#fff;pointer-events:none;opacity:0;transform:scale(.94);transition:opacity .2s,transform .35s cubic-bezier(.22,1,.36,1)}
+.fin.si{opacity:1;transform:none;pointer-events:auto}.fin b{font:800 34px/1 var(--tit);letter-spacing:-.03em}.fin span{font-size:14px;font-weight:600;opacity:.85}
+.fin button{margin-top:8px;height:48px;padding:0 26px;border-radius:14px;background:var(--mag);color:#fff;font-weight:700}
+.mar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.eq{position:relative;display:grid;justify-items:center;gap:1px;padding:9px 2px 7px;border-radius:18px;background:rgba(255,255,255,.72);border:1.5px solid #fff;transition:opacity .3s}
+button.eq{min-height:44px}.eq svg{width:32px;height:32px}.eq b{font:800 23px/1.1 var(--tit);font-variant-numeric:tabular-nums}.eq small{font-size:13px;font-weight:600;color:var(--t2);line-height:1.2}
+.eq.yo{border-color:var(--mag)}.eq.yo small{color:var(--magt)}.eq.ya{opacity:.34}
+.eq em{position:absolute;top:-8px;font:700 13px/1 var(--txt);padding:3px 8px;border-radius:99px;background:var(--mag);color:#fff}.eq em+em{top:auto;bottom:-10px}.eq em.p{background:#262B5C}
+.pie{min-height:48px;display:grid;place-items:center;font-weight:600;font-size:15px;color:var(--tinta);text-align:center}
+.tiros{display:flex;gap:8px}.tiros i{width:34px;height:8px;border-radius:9px;background:var(--mag)}.tiros i.no{background:rgba(20,10,40,.12)}
+/* estilos */
+.est .tel{gap:16px}.crema{background:#F6EAD6!important}
+/* videos */
+.vid{width:100%;max-width:330px;margin:0 auto;border-radius:30px;overflow:hidden;background:#000;box-shadow:0 30px 60px -28px rgba(30,10,40,.5);position:relative}
+.vid canvas{display:block;width:100%;aspect-ratio:9/16;cursor:pointer}
+.guion{list-style:none;margin:4px auto 0;padding:0;max-width:380px;width:100%;font-size:15px;color:var(--t2)}
+.guion li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--linea)}.guion b{color:var(--tinta)}
+/* medido */
+.med{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:26px 56px;margin-top:26px}
+.bar{display:grid;gap:12px}.bar div{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;align-items:center;gap:10px;font-size:15px}
+.bar u{display:block;height:26px;border-radius:8px;background:#DAD6DF;text-decoration:none}.bar .m u{background:var(--mag)}.bar b{font:800 20px var(--tit)}
+.dat{display:grid;gap:16px}.dat p{color:var(--t2);font-size:15px}.dat b{display:block;font:800 34px/1 var(--tit);letter-spacing:-.03em;color:var(--tinta);margin-bottom:4px}
+/* plan */
+.plan{list-style:none;margin:26px 0 0;padding:0}.plan li{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:4px 22px;padding:18px 0;border-top:1px solid var(--linea)}
+.plan i{font:800 26px/1 var(--tit);color:#BDB8C6}.plan .ya i{color:var(--mag)}.plan p{color:var(--t2);font-size:15px}.plan h3{font-size:19px;line-height:1.15}
+/* decidir */
+.dec{margin:26px 0 0;border-top:1px solid var(--linea)}.dec section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:12px 32px;padding:18px 0;border-bottom:1px solid var(--linea)}
+.dec h3{font-size:19px;line-height:1.15}.dec p{color:var(--t2);font-size:15px;margin-top:4px}.ops{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+.ops button{min-height:44px;padding:8px 15px;border-radius:14px;border:1.5px solid var(--linea);font-size:15px;font-weight:600;text-align:left}.ops button[aria-pressed=true]{border-color:var(--mag);background:#FDEAF4;color:var(--magt)}
+.lle{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:22px}.lle button{height:48px;padding:0 24px;border-radius:14px;background:var(--mag);color:#fff;font-weight:700}.lle output{font-weight:600;color:var(--t2);overflow-wrap:anywhere}
+@media(max-width:1000px){.tres{grid-template-columns:minmax(0,1fr);gap:56px}.idea{min-height:0}}
+@media(max-width:760px){.med,.dec section{grid-template-columns:minmax(0,1fr)}.plan li{grid-template-columns:34px minmax(0,1fr)}.plan li p{grid-column:2}.bar div{grid-template-columns:118px minmax(0,1fr) 50px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main class="pag">
+<h1>Último hilo</h1>
+<p class="ent">Cuatro bolas, cincuenta hilos cada una. Al cruzar los hilos de otra, se los cortas; al tocar la pared, ganas dos. Gana la última que conserve uno. Los tres teléfonos se juegan aquí mismo.</p>
+<div class="mandos"><div class="con" id="ligas" role="group" aria-label="Liga"></div><div class="con"><button id="son" aria-pressed="false">Sonido</button></div></div>
+
+<section class="tres" id="juegos">
+<article class="var"><div class="vc"><i>A</i><h3>Elige y mira</h3></div><p class="idea">Escoges quién se queda con el último hilo; Pronos escoge a otro. Después solo miras.</p><div class="tel" id="jA"></div>
+<ul class="pros"><li>Se entiende sin explicar nada y es el video tal cual.</li><li>Es la más rápida de construir.</li><li class="no">Es suerte pura: no se puede mejorar.</li><li class="no">Pagar Chispas por atinarle al azar se parece demasiado a una apuesta.</li></ul></article>
+<article class="var"><div class="vc"><i>B</i><h3>Tú la mueves</h3><span class="rec">Recomendada</span></div><p class="idea">Tocas la arena y tu bola sale hacia tu dedo. Tarda un segundo en recargar. Pronos juega con la misma regla.</p><div class="tel" id="jB"></div>
+<ul class="pros"><li>Apuntar bien sí cambia el resultado, y eso da ganas de otra.</li><li>Puede pagar Chispas y tener tabla sin ser azar.</li><li>Pronos tiene un papel claro: es el rival que piensa.</li><li class="no">Hay que probarla con dedos reales en Android sencillos.</li></ul></article>
+<article class="var"><div class="vc"><i>C</i><h3>Tres tiros</h3></div><p class="idea">Arrastras para apuntar y sueltas, como en billar. La partida se detiene en los segundos 8 y 16 para tirar otra vez.</p><div class="tel" id="jC"></div>
+<ul class="pros"><li>Se juega con calma, también con una mano.</li><li>La línea punteada enseña los rebotes antes de tirar.</li><li class="no">Entre tiros no haces nada.</li><li class="no">Tres tiros pesan poco: apuntándolos no ganó más que el azar.</li></ul></article>
+</section>
+
+<h2>Tres estilos para la arena</h2>
+<p class="ent">Es la misma partida en los tres, cuadro por cuadro.</p>
+<section class="tres est">
+<article class="var"><div class="vc"><i>A</i><h3>Noche</h3><span class="rec">Recomendada</span></div><div class="tel" id="eA"></div><p class="idea">La arena es negra y el resto de la app sigue blanco, así que no abre un modo oscuro. Es donde más brillan los hilos y donde mejor se ve en un video.</p></article>
+<article class="var"><div class="vc"><i>B</i><h3>Cristal</h3></div><div class="tel" id="eB"></div><p class="idea">El material de la app. Es la más integrada, pero los hilos claros, como los de Pumas, tienen que cambiar a su segundo color.</p></article>
+<article class="var"><div class="vc"><i>C</i><h3>Muñequitos</h3></div><div class="tel crema" id="eC"></div><p class="idea">Crema y tinta, con ojos que miran a quien tienen más cerca. Hermana el juego con la serie de videos, pero sería la única pantalla crema de la app.</p></article>
+</section>
+
+<h2>Tres formatos de video</h2>
+<p class="ent">Verticales, sin tomas de Gemini ni voz: los dibuja el mismo motor del juego. Todos llevan «jaffett23.com · gratis» desde el segundo 12.</p>
+<section class="tres">
+<article class="var"><div class="vc"><i>A</i><h3>La guerra</h3><span class="rec">Para empezar</span></div><div class="vid"><canvas id="vA" width="540" height="960" tabindex="0" role="img" aria-label="Video de muestra: cuatro equipos se cortan los hilos hasta que queda uno"></canvas></div>
+<ul class="guion"><li><b>0 s</b><span>Ya están en movimiento; el título solo dice cómo se gana.</span></li><li><b>8 s</b><span>Sale el primero, con su nombre en grande.</span></li><li><b>21 s</b><span>Queda uno. Tres segundos con la dirección y vuelve a empezar.</span></li></ul>
+<p class="idea">El formato de tu referencia. No menciona el minijuego, así que se puede publicar antes de que exista.</p></article>
+<article class="var"><div class="vc"><i>B</i><h3>¿A quién le vas?</h3></div><div class="vid"><canvas id="vB" width="540" height="960" tabindex="0" role="img" aria-label="Video de muestra: tres segundos para elegir equipo y luego la partida"></canvas></div>
+<ul class="guion"><li><b>0 s</b><span>Los cuatro equipos y una cuenta de tres para escoger.</span></li><li><b>3 s</b><span>Arranca la partida.</span></li><li><b>18 s</b><span>El ganador y «¿Le atinaste?».</span></li></ul>
+<p class="idea">El que más comentarios pide. Los tres segundos quietos del inicio son su riesgo: ahí es donde hoy se va la gente.</p></article>
+<article class="var"><div class="vc"><i>C</i><h3>Tú contra Pronos</h3></div><div class="vid"><canvas id="vC" width="540" height="960" tabindex="0" role="img" aria-label="Video de muestra: una partida jugada con el dedo contra Pronos"></canvas></div>
+<ul class="guion"><li><b>0 s</b><span>Se ve el dedo: esto se juega.</span></li><li><b>16 s</b><span>Te queda un solo hilo.</span></li><li><b>21 s</b><span>Pronos fuera. «Ahora tú».</span></li></ul>
+<p class="idea">El que de verdad promociona el juego. Se publica cuando ya se pueda jugar, con partidas grabadas de la app.</p></article>
+</section>
+
+<h2>Apuntar bien gana más partidas</h2>
+<section class="med"><div class="bar" id="bar"></div>
+<div class="dat"><p><b>29 s</b>dura a la mitad de las partidas sin tocarlas; con las cuatro bolas en juego activo, 18 s.</p><p><b>8 s</b>tarda en salir la primera bola, a la mitad de las partidas. En tu video de referencia sale hacia el segundo 5.</p></div></section>
+<p class="ent">Mil partidas simuladas por renglón, contra Pronos y dos bolas sueltas. Lo parejo sería 25 %. «Apuntar» es un jugador automático sencillo, no una persona.</p>
+
+<h2>El proyecto, paso por paso</h2>
+<ol class="plan" id="plan"></ol>
+
+<h2>Lo que decides tú</h2>
+<p class="ent">Viene marcado lo que recomiendo. Cambia lo que quieras, copia y pégalo en el hilo.</p>
+<div class="dec" id="dec"></div>
+<div class="lle"><button id="copia">Copiar respuesta</button><output id="res"></output></div>
+</main>
+<script src="motor.js"></script>
+<script>{
+const H=window.Hilo,TAU=Math.PI*2,$=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// n nombre · a siglas · c1,c2,p la prenda de la base · d hilo sobre negro · l hilo sobre claro
+const LIGAS={
+ 'Liga MX':{dep:'f',eq:[{n:'América',a:'AME',c1:'#ffe600',c2:'#0a2d6e',p:'liso',d:'#FFE600',l:'#D9A900'},{n:'Chivas',a:'CHI',c1:'#ffffff',c2:'#d3132a',p:'rayas',d:'#FF3348',l:'#D3132A'},{n:'Cruz Azul',a:'CAZ',c1:'#0047ab',c2:'#003a8c',p:'liso',d:'#3D8BFF',l:'#0047AB'},{n:'Pumas',a:'PUM',c1:'#ffffff',c2:'#0b1e4b',p:'liso',d:'#FFFFFF',l:'#0B1E4B'}]},
+ 'NFL':{dep:'a',eq:[{n:'Packers',a:'GB',c1:'#ffb612',c2:'#203731',p:'liso',d:'#FFB612',l:'#D18F00'},{n:'Chiefs',a:'KC',c1:'#e31837',c2:'#ffffff',p:'liso',d:'#FF2F4E',l:'#E31837'},{n:'Seahawks',a:'SEA',c1:'#002244',c2:'#69be28',p:'liso',d:'#7BDC30',l:'#3F8F12'},{n:'Cowboys',a:'DAL',c1:'#869397',c2:'#041e42',p:'liso',d:'#C9D6DB',l:'#041E42'}]},
+ 'Champions':{dep:'f',eq:[{n:'Real Madrid',a:'RMA',c1:'#ffffff',c2:'#e6e6ec',p:'liso',d:'#FFFFFF',l:'#8E8B99'},{n:'Barcelona',a:'BAR',c1:'#a50044',c2:'#004d98',p:'rayas',d:'#FF2D7E',l:'#A50044'},{n:'Man. City',a:'MCI',c1:'#6cabdd',c2:'#5b9bd5',p:'liso',d:'#6CC0FF',l:'#2F86C8'},{n:'Dortmund',a:'BVB',c1:'#fde100',c2:'#111111',p:'liso',d:'#FDE100',l:'#D9A900'}]}};
+const PRONOS={n:'Pronos',a:'Pronos',robot:true,c1:'#262B5C',d:'#FF5FA8',l:'#C81F78'};
+let liga='Liga MX';
+const eqs=()=>LIGAS[liga].eq,conPronos=()=>{const e=eqs();return[e[0],e[1],PRONOS,e[2]]};
+
+/* ---- prendas, las mismas de ui/Prenda.tsx ---- */
+let ser=0;
+const JER='M11 4L3.5 8l2.7 6.3 3.3-1.3V28h13V13l3.3 1.3L28.5 8 21 4c-.9 2.1-2.7 3.1-5 3.1S11.9 6.1 11 4z',MAN='M3.5 8l2.7 6.3 3.3-1.3V8.2L11 4zM28.5 8l-2.7 6.3-3.3-1.3V8.2L21 4z',
+SH='M4.2 19.6L3.4 15.2C3.1 12.2 4.6 9 7.8 7.1 10 5.8 12.6 5.4 15.2 5.6c4 .3 6.9 2.4 8.4 5.8.3.6-.1 1.3-.8 1.4l-3.4.5c-.7.1-1.2.7-1.2 1.4L18 17.5c0 .7.5 1.3 1.2 1.5l3.2.8c.7.2 1.1.8.9 1.5l-.9 3.1c-.4 1.2-1.5 1.9-2.8 1.9h-5c-1.4 0-2.6-.7-3.3-1.9L9.8 21.9c-.4-.7-1.1-1.1-1.9-1.1l-2.5-.1c-.7 0-1.1-.5-1.2-1.1z',
+ST='M4.2 19.6L3.4 15.2C3.1 12.2 4.6 9 7.8 7.1 10 5.8 12.6 5.4 15.2 5.6c4 .3 6.9 2.4 8.4 5.8.3.6-.1 1.3-.8 1.4l-1.8.3c-1.2-3.2-3.4-4.8-6.1-5-3.7-.2-7.1 1.5-8.5 4.9-.6 1.5-.6 3-.3 4.7l.6 3h-1.3c-.7 0-1.1-.5-1.2-1.1z';
+function prenda(e){
+ if(e.robot)return '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 7V3" stroke="#8E96A3" stroke-width="1.6"/><circle cx="16" cy="3" r="2" fill="#EF3093"/><rect x="2" y="13" width="28" height="9" rx="3" fill="#EF3093"/><rect x="4" y="7" width="24" height="20" rx="7" fill="#262B5C"/><rect x="6.500" y="9.500" width="19" height="15" rx="5" fill="#12162F"/><path d="M12 14v4M20 14v4M13 21h6" stroke="#FF5FA8" stroke-width="2" stroke-linecap="round"/></svg>';
+ if(LIGAS.NFL.eq.includes(e))return `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${SH}" fill="${e.c1}"/><path d="${ST}" fill="${e.c2}"/><circle cx="14.200" cy="20.200" r="1.350" fill="${e.c2}"/><path d="${SH}" fill="none" stroke="#000" stroke-opacity=".2"/><path d="M18.800 15.300h8c.9 0 1.400.7 1.200 1.600l-1.200 6.400c-.2.7-.8 1.200-1.600 1.200h-4.600M21.400 19.900h6" fill="none" stroke="#6B6B76" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+ const id='p'+ser++,pa=e.p=='rayas'?`<path d="M9.500 0v32M16 0v32M22.500 0v32" stroke="${e.c2}" stroke-width="3.400"/>`:`<path d="${MAN}" fill="${e.c2}"/>`;
+ return `<svg viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="${id}"><path d="${JER}"/></clipPath></defs><g clip-path="url(#${id})"><rect width="32" height="32" fill="${e.c1}"/>${pa}</g><path d="${JER}" fill="none" stroke="rgba(10,0,20,.22)"/></svg>`}
+
+/* ---- sonido: una cuerda pulsada por hilo cortado ---- */
+let au=null,suena=false,foco=null,ult=0;
+function nota(f,v,d,tipo){const t=au.currentTime,o=au.createOscillator(),g=au.createGain();o.type=tipo||'triangle';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(au.destination);o.start();o.stop(t+d)}
+const ESC=[0,2,4,7,9];
+function oye(es,ev,e){if(!suena||foco!==es||!au)return;for(const v of ev){
+ if(v.t=='corte'){if(au.currentTime-ult<.028)continue;ult=au.currentTime;const k=Math.min(24,e.bolas[v.i].hilos.length);nota(1050*2**(-(12*Math.floor(k/5)+(12-ESC[k%5]))/24),.07,.22)}
+ else if(v.t=='pared')nota(150,.1,.09,'sine');else if(v.t=='fuera'){nota(196,.18,.5);nota(98,.2,.7,'sine')}
+ else if(v.t=='fin')[523,659,784,1047].forEach((f,i)=>setTimeout(()=>nota(f,.1,.5),i*90))}}
+
+/* ---- el dibujo ---- */
+const EST={
+ noche:{hilo:e=>e.d,an:.9,ga:1.5,ce:.32},
+ cristal:{hilo:e=>e.l,an:1.1,ga:1.25,ce:.36},
+ crema:{hilo:e=>e.l,an:1.5,ga:.95,ce:.75}};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(),memo={};
+const con=(h,a)=>`rgba(${memo[h]??=rgb(h)},${a})`;
+// (x,y,r) la arena en px; z cuánto engordan los trazos
+function pinta(c,e,eq,est,x,y,r,o){
+ const E=EST[est],z=r/165,X=v=>x+v*r,Y=v=>y+v*r;
+ c.save();c.lineCap='round';c.beginPath();c.arc(x,y,r-1.5*z,0,TAU);
+ if(est=='noche'){c.fillStyle='#0C0B12';c.fill()}
+ else if(est=='cristal'){const g=c.createLinearGradient(x-r,y-r,x+r,y+r);g.addColorStop(0,'#FFF1F8');g.addColorStop(.5,'#FFFFFF');g.addColorStop(1,'#E9F4FF');c.fillStyle=g;c.fill()}
+ else{c.fillStyle='#FFF8EA';c.fill()}
+ // los hilos: un solo trazo por equipo, más encendido junto a la bola
+ for(const b of e.bolas){if(!b.vivo)continue;const col=E.hilo(eq[b.i]),pocos=b.hilos.length<6,g=c.createRadialGradient(X(b.x),Y(b.y),0,X(b.x),Y(b.y),r*E.ga);
+  g.addColorStop(0,con(col,1));g.addColorStop(1,con(col,pocos?.8:E.ce));c.strokeStyle=g;c.lineWidth=(pocos?1.7:E.an)*z;c.beginPath();
+  for(const h of b.hilos){c.moveTo(X(b.x),Y(b.y));c.lineTo(X(h.x),Y(h.y))}c.stroke()}
+ // el aro
+ c.beginPath();c.arc(x,y,r-1.5*z,0,TAU);
+ if(est=='cristal'){const g=c.createLinearGradient(x-r,y-r,x+r,y+r);g.addColorStop(0,'#5CB0FF');g.addColorStop(1,'#EF3093');c.strokeStyle=g;c.lineWidth=3.5*z}
+ else if(est=='crema'){c.strokeStyle='#2A1E1A';c.lineWidth=4*z}else{c.strokeStyle='#fff';c.lineWidth=2*z}c.stroke();
+ for(const p of o.pol){const a=1-p.t/p.d,co=E.hilo(eq[p.i]);
+  if(p.onda){c.strokeStyle=con(co,a);c.lineWidth=3*z;c.beginPath();c.arc(X(p.x),Y(p.y),(.05+p.t*1.1)*r,0,TAU);c.stroke()}
+  else{c.fillStyle=con(co,a);const s=(est=='crema'?5:2.6)*z;c.fillRect(X(p.x)-s/2,Y(p.y)-s/2,s,s)}}
+ for(const b of e.bolas)if(b.vivo)bola(c,e,b,eq[b.i],est,X(b.x),Y(b.y),H.R*r*1.06,z);
+ c.restore()}
+function bola(c,e,b,q,est,x,y,r,z){
+ const col=EST[est].hilo(q);
+ if(est=='noche'){const g=c.createRadialGradient(x,y,r*.8,x,y,r*2.1);g.addColorStop(0,con(col,.6));g.addColorStop(1,con(col,0));c.fillStyle=g;c.beginPath();c.arc(x,y,r*2.1,0,TAU);c.fill()}
+ c.save();c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=q.robot?'#262B5C':q.c1;c.fill();c.clip();
+ if(q.robot){c.fillStyle='#EF3093';c.fillRect(x-r,y-r*.25,r*2,r*.6);c.fillStyle='#12162F';c.fillRect(x-r*.62,y-r*.58,r*1.24,r*1.16)}
+ else{c.fillStyle=q.c2;if(q.p=='rayas'){for(const k of[-.62,0,.62])c.fillRect(x+(k-.155)*r,y-r,r*.31,r*2)}else c.fillRect(x-r,y+r*.3,r*2,r*.36)}
+ c.restore();
+ if(est=='crema'||q.robot){let m=null,md=9;for(const o of e.bolas)if(o!==b&&o.vivo){const d=Math.hypot(o.x-b.x,o.y-b.y);if(d<md){md=d;m=o}}
+  const dx=m?(m.x-b.x)/md:0,dy=m?(m.y-b.y)/md:0;for(const s of[-1,1]){
+   if(q.robot){c.fillStyle='#FF5FA8';c.fillRect(x+s*r*.28-r*.09+dx*r*.1,y-r*.26+dy*r*.1,r*.18,r*.48)}
+   else{c.fillStyle='#fff';c.strokeStyle='#2A1E1A';c.lineWidth=1.2*z;c.beginPath();c.arc(x+s*r*.36,y-r*.2,r*.31,0,TAU);c.fill();c.stroke();c.fillStyle='#2A1E1A';c.beginPath();c.arc(x+s*r*.36+dx*r*.13,y-r*.2+dy*r*.13,r*.15,0,TAU);c.fill()}}}
+ c.beginPath();c.arc(x,y,r,0,TAU);c.strokeStyle=est=='crema'?'#2A1E1A':est=='cristal'?'rgba(12,11,18,.5)':con(col,1);c.lineWidth=(est=='crema'?2.6:1.6)*z;c.stroke()}
+
+/* ---- una partida en pantalla ---- */
+class Partida{
+ constructor(cv,eqf,quien,semilla){Object.assign(this,{cv,eqf,quien,pol:[],ac:0,ritmo:1,corre:false,visto:false});if(cv)this.c=cv.getContext('2d');this.nueva(semilla)}
+ nueva(s){this.semilla=s??(Math.random()*1e9|0);this.eq=this.eqf();this.e=H.crea({semilla:this.semilla,quien:this.quien});this.pol.length=0;this.ac=0;this.ritmo=1}
+ mide(){const w=this.cv.clientWidth,d=Math.min(2,devicePixelRatio||1),p=Math.round(w*d);if(p&&this.cv.width!==p)this.cv.width=this.cv.height=p}
+ tic(dt,antes){for(const p of this.pol){p.t+=dt;if(!p.onda){p.x+=p.vx*dt;p.y+=p.vy*dt}}this.pol=this.pol.filter(p=>p.t<p.d);
+  if(!this.corre)return;this.ac+=dt*this.ritmo;
+  while(this.ac>=H.DT){this.ac-=H.DT;if(antes&&antes(this.e)===false){this.ac=0;break}const ev=H.avanza(this.e);if(ev.length){this.hay(ev);oye(this,ev,this.e);this.avisa?.(ev)}if(this.e.fin)break}}
+ hay(ev){for(const v of ev){if(v.t=='corte')for(let k=0;k<4;k++){const a=Math.random()*TAU,s=.08+Math.random()*.3;this.pol.push({i:v.i,x:v.x,y:v.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:0,d:.45+Math.random()*.5})}
+  if(v.t=='fuera'){this.pol.push({i:v.i,x:v.x,y:v.y,t:0,d:.9,onda:true});for(let k=0;k<46;k++){const a=Math.random()*TAU,s=.1+Math.random()*.7;this.pol.push({i:v.i,x:v.x,y:v.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:0,d:.6+Math.random()*.8})}}}
+  if(this.pol.length>420)this.pol.splice(0,this.pol.length-420)}
+}
+const marcador=(eq,o={})=>eq.map((q,i)=>`<${o.boton?'button':'div'} class="eq ${o.yo===i?'yo':''}" data-i="${i}" style="--c:${q.d}">${o.yo===i?'<em>Tú</em>':''}${o.pr===i?'<em class="p">Pronos</em>':''}${prenda(q)}<b>50</b><small>${q.a}</small></${o.boton?'button':'div'}>`).join('');
+function cuenta(caja,e){e.bolas.forEach((b,i)=>{const d=caja.children[i];if(!d)return;const t=b.vivo?String(b.hilos.length):'Fuera',n=d.querySelector('b');if(n.textContent!==t){n.textContent=t;n.style.fontSize=b.vivo?'':'16px';d.classList.toggle('ya',!b.vivo)}})}
+const orden=['1.º','2.º','3.º','4.º'],escenas=[],semillaDe={A:10,B:19,C:4};
+
+function juego(id,modo){
+ const el=$('j'+modo);el.innerHTML='<div class="cab"><strong>Último hilo</strong><span class="racha">Racha 0</span></div><div class="aro"><canvas tabindex="0" role="application" aria-label="Arena"></canvas><div class="fin"><b></b><span></span><button>Otra</button></div></div><div class="mar"></div><div class="pie" aria-live="polite"></div>';
+ const cv=el.querySelector('canvas'),mar=el.querySelector('.mar'),pie=el.querySelector('.pie'),fin=el.querySelector('.fin'),ra=el.querySelector('.racha');
+ const S='solo',P=new Partida(cv,modo=='A'?eqs:conPronos,modo=='A'?[S,S,S,S]:['tu',S,'pronos',S],semillaDe[modo]);
+ let racha=0,mio=null,suyo=null,toque=null,mira=null,tiros=3,espera=false,cerro=false;
+ const di=t=>{pie.textContent=t};
+ const abre=s=>{P.nueva(s);P.corre=false;mio=suyo=mira=toque=null;tiros=3;espera=modo=='C';cerro=false;fin.classList.remove('si');
+  mar.innerHTML=marcador(P.eq,modo=='A'?{boton:true}:{yo:0});
+  if(modo=='A')di('¿Quién se queda con el último hilo?');else if(modo=='B')di('Toca la arena');else puntos()};
+ const puntos=()=>{pie.innerHTML=`<div class="tiros" role="img" aria-label="${tiros} tiros">${[0,1,2].map(i=>`<i class="${i<tiros?'':'no'}"></i>`).join('')}</div>`};
+ const acaba=(b,s,gane)=>{cerro=true;racha=gane?racha+1:0;ra.textContent='Racha '+racha;fin.querySelector('b').textContent=b;fin.querySelector('span').textContent=s;fin.classList.add('si')};
+ P.avisa=ev=>{for(const v of ev){
+   if(modo!='A'&&v.t=='fuera'&&v.i===0&&!cerro){const l=P.e.bolas.filter(b=>b.vivo).length;acaba(orden[l],'Te quedaste sin hilos',false);P.ritmo=3}
+   if(v.t=='fin'&&!cerro){const g=P.eq[v.i];if(modo=='A')acaba('Ganó '+g.n,v.i===mio?'Le atinaste':v.i===suyo?'Le atinó Pronos':'Nadie le atinó',v.i===mio);else acaba('¡Ganaste!',`Te quedaron ${P.e.bolas[0].hilos.length} hilos`,true)}}};
+ mar.onclick=ev=>{const b=ev.target.closest('button.eq');if(modo!='A'||mio!=null||!b)return;foco=P;mio=+b.dataset.i;const r=[0,1,2,3].filter(i=>i!==mio);suyo=r[P.semilla%3];
+  mar.innerHTML=marcador(P.eq,{yo:mio,pr:suyo});di('');P.corre=true};
+ fin.querySelector('button').onclick=()=>{foco=P;abre()};
+ const pos=ev=>{const q=cv.getBoundingClientRect();return[(ev.clientX-q.left)/q.width*2-1,(ev.clientY-q.top)/q.height*2-1]};
+ const lanza=(x,y)=>{const b=P.e.bolas[0];b.listo=0;if(H.impulso(P.e,0,x,y)){tiros--;espera=false;mira=null;puntos();P.corre=true}};
+ cv.onpointerdown=ev=>{foco=P;const[x,y]=pos(ev);
+  if(modo=='B'&&!P.e.fin&&P.e.bolas[0].vivo){if(!P.corre){P.corre=true;di('')}const ok=H.impulso(P.e,0,x,y);toque={x,y,t:0,ok}}
+  if(modo=='C'&&espera){mira=[x,y];try{cv.setPointerCapture(ev.pointerId)}catch{}}};
+ cv.onpointermove=ev=>{if(modo=='C'&&espera&&mira)mira=pos(ev)};
+ cv.onpointerup=ev=>{if(modo=='C'&&espera&&mira)lanza(...pos(ev))};
+ cv.onpointercancel=()=>{mira=null};
+ // con teclado: Intro apunta a la mitad de los hilos de quien más tiene
+ cv.onkeydown=ev=>{if(ev.key!='Enter'&&ev.key!=' ')return;ev.preventDefault();foco=P;const m=H.mira(P.e,P.e.bolas[0],0);if(!m)return;if(modo=='B'){P.corre=true;di('');H.impulso(P.e,0,...m)}else if(modo=='C'&&espera)lanza(...m)};
+ let antesPaso=-1;
+ P.cuadro=dt=>{P.tic(dt,modo=='C'?e=>{if((e.paso===960||e.paso===1920)&&antesPaso!==e.paso&&e.bolas[0].vivo&&tiros>0){antesPaso=e.paso;espera=true;P.corre=false;return false}}:null);
+  if(!P.e.paso)antesPaso=-1;
+  P.mide();const c=P.c,w=cv.width,r=w/2,z=r/165;c.clearRect(0,0,w,w);pinta(c,P.e,P.eq,'noche',r,r,r,P);
+  const b=P.e.bolas[0];if(modo!='A'&&b.vivo){const x=r+b.x*r,y=r+b.y*r,q=Math.max(0,Math.min(1,1-(b.listo-P.e.paso)/H.RECARGA));
+   c.lineWidth=3*z;c.strokeStyle='#D8FF5E';c.beginPath();c.arc(x,y,H.R*r*1.65,-TAU/4,-TAU/4+TAU*(modo=='B'?q:1));c.stroke();
+   if(modo=='C'&&espera){const m=mira||H.mira(P.e,b,0),p=H.camino(b,m[0],m[1]);c.setLineDash([2*z,8*z]);c.lineCap='round';c.lineWidth=3.4*z;c.globalAlpha=mira?1:.45+.3*Math.sin(performance.now()/260);c.beginPath();p.forEach(([a,d],i)=>c[i?'lineTo':'moveTo'](r+a*r,r+d*r));c.stroke();c.setLineDash([]);c.globalAlpha=1}}
+  if(toque){toque.t+=dt;if(toque.t<.4){c.strokeStyle=con(toque.ok?'#D8FF5E':'#FFFFFF',(1-toque.t/.4)*(toque.ok?1:.4));c.lineWidth=3*z;c.beginPath();c.arc(r+toque.x*r,r+toque.y*r,(10+toque.t*50)*z,0,TAU);c.stroke()}else toque=null}
+  if(modo=='B'&&!P.corre&&!P.e.paso){const t=performance.now()/1000%1.6/1.6;c.strokeStyle=con('#D8FF5E',1-t);c.lineWidth=3*z;c.beginPath();c.arc(r,r*1.02,(8+t*34)*z,0,TAU);c.stroke()}
+  if(cerro){c.fillStyle='rgba(12,11,18,.72)';c.beginPath();c.arc(r,r,r-2.5*z,0,TAU);c.fill()}
+  cuenta(mar,P.e)};
+ abre(semillaDe[modo]);P.abre=abre;escenas.push(P)}
+juego('jA','A');juego('jB','B');juego('jC','C');
+
+/* ---- los tres estilos: una sola partida ---- */
+{const ids=['A','B','C'],est=['noche','cristal','crema'];
+ for(const k of ids)$('e'+k).innerHTML=`<div class="aro"><canvas role="img" aria-label="La arena en estilo ${est[ids.indexOf(k)]}"></canvas></div><div class="mar"></div>`;
+ const cs=ids.map(k=>$('e'+k).querySelector('canvas')),ms=ids.map(k=>$('e'+k).querySelector('.mar')),P=new Partida(cs[0],eqs,Array(4).fill('solo'),21);let fuera=0;
+ P.abre=()=>{P.nueva(21);fuera=0;ms.forEach(m=>m.innerHTML=marcador(P.eq));P.corre=!quieto};P.cvs=cs;
+ cs.forEach(c=>{c.style.cursor='pointer';c.onclick=()=>{foco=P;P.corre=!P.corre}});
+ P.cuadro=dt=>{P.tic(dt);if(P.e.fin&&(fuera+=dt)>2.4)P.abre();
+  cs.forEach((cv,i)=>{P.cv=cv;P.mide();const c=cv.getContext('2d'),r=cv.width/2;c.clearRect(0,0,cv.width,cv.width);pinta(c,P.e,P.eq,est[i],r,r,r,P);cuenta(ms[i],P.e)})};
+ P.abre();escenas.push(P)}
+
+/* ---- los videos ---- */
+const imgs=new Map();
+function dibujo(q){if(!imgs.has(q)){const i=new Image();i.src='data:image/svg+xml,'+encodeURIComponent(prenda(q).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"'));imgs.set(q,i)}return imgs.get(q)}
+function letra(c,t,x,y,px,col,max=480){c.font=`800 ${px}px "Bricolage Grotesque","Arial Black",sans-serif`;c.textAlign='center';c.fillStyle=col;const w=c.measureText(t).width;if(w>max){c.font=c.font.replace(px+'px',px*max/w+'px')}c.fillText(t,x,y)}
+function video(k,sem,quien,eqf,pre){
+ const cv=$('v'+k),P=new Partida(cv,eqf,quien,sem),C=270,Y=418,R=218;let t=0,fuera=0,aviso=null,dedo=null;
+ P.abre=()=>{P.nueva(sem);t=fuera=0;aviso=dedo=null;P.corre=false;P.anda=!quieto};
+ P.avisa=ev=>{for(const v of ev)if(v.t=='fuera')aviso={q:P.eq[v.i],t:0}};
+ cv.onclick=()=>{foco=P;P.anda=!P.anda};cv.onkeydown=ev=>{if(ev.key==' '||ev.key=='Enter'){ev.preventDefault();cv.onclick()}};
+ P.cuadro=dt=>{const c=P.c;if(!P.anda)dt=0;t+=dt;P.corre=P.anda&&t>=pre&&!P.e.fin;
+  P.tic(dt,k=='C'?e=>{const b=e.bolas[0];if(b.vivo&&e.paso>b.listo+40){const m=H.mira(e,b,.3);if(m&&H.impulso(e,0,m[0],m[1]))dedo={x:m[0],y:m[1],t:0}}}:null);
+  if(P.e.fin&&(fuera+=dt)>3)return P.abre();
+  c.fillStyle='#000';c.fillRect(0,0,540,960);
+  pinta(c,P.e,P.eq,'noche',C,Y,R,P);
+  if(k=='C'&&P.e.bolas[0].vivo){const b=P.e.bolas[0];c.strokeStyle='#D8FF5E';c.lineWidth=4;c.beginPath();c.arc(C+b.x*R,Y+b.y*R,H.R*R*1.7,0,TAU);c.stroke()}
+  if(dedo){dedo.t+=dt;if(dedo.t<.45){const a=1-dedo.t/.45;c.fillStyle=`rgba(255,255,255,${a*.55})`;c.beginPath();c.arc(C+dedo.x*R,Y+dedo.y*R,20,0,TAU);c.fill();c.strokeStyle=con('#D8FF5E',a);c.lineWidth=4;c.beginPath();c.arc(C+dedo.x*R,Y+dedo.y*R,20+dedo.t*60,0,TAU);c.stroke()}}
+  // título y avisos, dentro de la zona que Instagram y TikTok dejan libre
+  if(aviso){aviso.t+=dt;if(aviso.t>1.7)aviso=null}
+  if(P.e.fin){const g=P.eq[P.e.gana];letra(c,k=='C'?'Pronos, fuera':'Ganó '+g.n,C,132,54,k=='C'?'#FF5FA8':g.d);letra(c,k=='A'?'con el último hilo':k=='B'?'¿Le atinaste?':'Ahora tú',C,172,30,'#fff')}
+  else if(aviso){letra(c,aviso.q.n+', fuera',C,150,52,con(aviso.q.d,Math.min(1,(1.7-aviso.t)*3)))}
+  else if(k=='A'){letra(c,'Último hilo',C,132,50,'#fff');letra(c,'Gana quien conserve uno',C,168,25,'#A6A2B2')}
+  else if(k=='B'){letra(c,'¿A quién le vas?',C,146,54,'#fff')}
+  else{letra(c,'Tú contra Pronos',C,132,52,'#fff');letra(c,'Quítale los hilos',C,168,25,'#A6A2B2')}
+  if(t<pre){const n=Math.ceil(pre-t),f=1-((pre-t)%1||1);c.save();c.translate(C,Y+38);c.scale(1.25-f*.25,1.25-f*.25);letra(c,String(n),0,0,118,'#fff');c.restore()}
+  P.eq.forEach((q,i)=>{const b=P.e.bolas[i],x=84+i*124,col=b.vivo?q.d:con(q.d,.35);c.globalAlpha=b.vivo?1:.3;const im=dibujo(q);if(im.complete&&im.naturalWidth)c.drawImage(im,x-27,660,54,54);c.globalAlpha=1;
+   letra(c,b.vivo?String(b.hilos.length):'Fuera',x,b.vivo?756:748,b.vivo?42:25,col);letra(c,k=='C'&&!i?'Tú':q.n,x,780,18,k=='C'&&!i?'#D8FF5E':'#A6A2B2',116)});
+  if(t>=12){const a=Math.min(1,(t-12)*3);c.globalAlpha=a;c.fillStyle='#EF3093';c.beginPath();c.roundRect(130,806,280,46,23);c.fill();letra(c,'jaffett23.com · gratis',C,838,24,'#fff');c.globalAlpha=1}
+  if(!P.anda){c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.moveTo(C-24,Y-34);c.lineTo(C+38,Y);c.lineTo(C-24,Y+34);c.fill()}};
+ P.abre();escenas.push(P)}
+const S4=Array(4).fill('solo');
+video('A',10,S4,eqs,0);video('B',155,S4,eqs,3);video('C',25,['tu','solo','pronos','solo'],conPronos,0);
+
+/* ---- el reloj: solo corre lo que se ve ---- */
+const ojo=new IntersectionObserver(l=>l.forEach(x=>{x.target._p._v??=new Set;x.target._p._v[x.isIntersecting?'add':'delete'](x.target);x.target._p.visto=x.target._p._v.size>0}),{threshold:.15});
+for(const p of escenas)for(const c of p.cvs||[p.cv]){c._p=p;ojo.observe(c)}
+let ant=0;const vuelta=n=>{const dt=Math.min(.05,(n-ant)/1000||0);ant=n;for(const p of escenas)if(p.visto)p.cuadro(dt);requestAnimationFrame(vuelta)};
+for(const p of escenas)p.cuadro(0);requestAnimationFrame(vuelta);
+document.fonts?.ready.then(()=>{for(const p of escenas)p.cuadro(0)});
+
+/* ---- mandos ---- */
+$('ligas').innerHTML=Object.keys(LIGAS).map(l=>`<button aria-pressed="${l==liga}">${l}</button>`).join('');
+$('ligas').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;liga=b.textContent;for(const x of $('ligas').children)x.setAttribute('aria-pressed',x===b);for(const p of escenas){p.abre();p.cuadro(0)}};
+$('son').onclick=()=>{suena=!suena;$('son').setAttribute('aria-pressed',suena);if(suena){try{au??=new(window.AudioContext||window.webkitAudioContext)();au.resume()}catch{suena=false}foco=escenas.find(p=>p.visto&&p.corre)||foco}};
+
+$('bar').innerHTML=[['No tocar nada',22],['Tocar al azar',25],['Apuntar a sus hilos',38,1]].map(([t,v,m])=>`<div class="${m?'m':''}"><span>${t}</span><u style="width:${v*2.5}%"></u><b>${v} %</b></div>`).join('');
+$('plan').innerHTML=[
+ ['Elegir','Este prototipo y las ocho respuestas de abajo.','Aquí estamos.',1],
+ ['El motor y el primer video','El motor pasa a packages/reglas con sus pruebas, y con él se exporta el video elegido a 1080 × 1920, con sonido. Uno para Instagram, Facebook y YouTube, y otro para TikTok.','Validas el video antes de publicarlo.'],
+ ['El juego en la web','jaffett23.com/hilo, sin cuenta: del video a jugar en un toque. Es también la prueba más barata de si gusta.','Lo juegas en tu teléfono.'],
+ ['El juego en la app','Con react-native-svg y Reanimated, que ya están instalados: llega por actualización, sin compilar. Si un Android sencillo no aguanta los 200 hilos, bajan a 30 por bola.','Lo pruebas en el iPhone y en la prueba cerrada de Android.'],
+ ['Marcas, tabla y Chispas','El teléfono manda la semilla y los toques; el servidor repite la partida y decide si ganaste. Nadie cobra con un puntaje inventado.','Validas las reglas antes de aplicar la migración.'],
+ ['Sonido en la app y videos con partidas reales','El sonido necesita una pieza nativa, así que espera a la siguiente compilación. La vibración ya está disponible desde el paso 4.','Eliges el ritmo de publicación con las métricas.']
+].map(([t,a,b,y],i)=>`<li class="${y?'ya':''}"><i>${i+1}</i><div><h3>${t}</h3><p>${a}</p></div><p>${b}</p></li>`).join('');
+
+const DEC=[
+ ['D1','Cómo se juega','',['A · Elige y mira','B · Tú la mueves','C · Tres tiros'],1],
+ ['D2','Estilo de la arena','',['A · Noche','B · Cristal','C · Muñequitos'],0],
+ ['D3','Primer formato de video','Los otros dos no se descartan; es con cuál empezamos.',['A · La guerra','B · ¿A quién le vas?','C · Tú contra Pronos'],0],
+ ['D4','Nombre','Último hilo se emparenta con Último en pie.',['Último hilo','Guerra de hilos','Corta hilos'],0],
+ ['D5','Dónde vive','El 4 de diciembre decidiste que los minijuegos ocuparían la pestaña de Pronos. Con uno solo, propongo no mover la barra todavía.',['Tarjeta en Inicio y web','Pestaña de Pronos ya'],0],
+ ['D6','Quiénes son las bolas','Llevan los colores y el patrón de cada prenda, sin escudos. Con banderas, la de México sin su escudo se confunde con la de Italia.',['Equipos de las ligas','Países','Los dos'],0],
+ ['D7','Chispas','Solo tendría sentido con B o C, donde cuenta la habilidad.',['5 por la primera victoria del día','Sin Chispas'],0],
+ ['D8','Cuándo','Minijuegos está en el lugar 12 de tu lista. El Fantasy del Clausura tiene fecha: 8 de enero.',['Video ya, juego después del 8 de enero','Todo ya','Solo videos por ahora'],0]];
+const el={};try{Object.assign(el,JSON.parse(localStorage.getItem('hilo92')||'{}'))}catch{}
+const res=()=>{const t=DEC.map(d=>`${d[0]} ${d[3][el[d[0]]??d[4]]}`);$('res').textContent=t.map((x,i)=>el[DEC[i][0]]!=null&&el[DEC[i][0]]!==DEC[i][4]?x:null).filter(Boolean).join(' · ')||'Todo como lo recomiendo';return t.join('\n')};
+$('dec').innerHTML=DEC.map(([k,t,p,o,r])=>`<section><div><h3>${k} · ${t}</h3>${p?`<p>${p}</p>`:''}</div><div class="ops" role="group" aria-label="${t}">${o.map((x,i)=>`<button data-k="${k}" data-i="${i}" aria-pressed="${(el[k]??r)===i}">${x}</button>`).join('')}</div></section>`).join('');
+$('dec').onclick=ev=>{const b=ev.target.closest('[data-k]');if(!b)return;el[b.dataset.k]=+b.dataset.i;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);try{localStorage.setItem('hilo92',JSON.stringify(el))}catch{}res()};
+$('copia').onclick=async()=>{const t=res();try{await navigator.clipboard.writeText(t);$('copia').textContent='Copiado'}catch{$('res').textContent=t}setTimeout(()=>$('copia').textContent='Copiar respuesta',1800)};
+res();
+}</script></body></html>

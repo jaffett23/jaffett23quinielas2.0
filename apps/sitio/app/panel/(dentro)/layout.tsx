@@ -7,7 +7,7 @@
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { llamar } from "../../../lib/supabase-servidor";
-import type { Campana as DatosCampana, Estado } from "../tipos";
+import type { Campana as DatosCampana, Estado, PruebaAndroid } from "../tipos";
 import { Campana } from "./Campana";
 import { Menu } from "./Menu";
 import "../panel.css";
@@ -29,12 +29,15 @@ export default async function Dentro({ children }: { children: ReactNode }) {
   }
   if (estado.aal !== "aal2") redirect("/panel/entrar");
   // La campana (078): si la lectura falla, el panel sigue sin ella.
-  let campana: DatosCampana | null = null;
-  try { campana = await llamar<DatosCampana>("admin_campana"); } catch { campana = null; }
+  // Quien pide entrar a la prueba de Android (28 dic 2026) también avisa: en la campana y en el menú.
+  const [campana, android] = await Promise.all([
+    llamar<DatosCampana>("admin_campana").catch(() => null),
+    llamar<PruebaAndroid>("admin_prueba_android").then((d) => d.pendientes).catch(() => []),
+  ]);
   return (
     <div className="panel">
-      <Menu usuario={estado.usuario} incidencias={estado.incidencias ?? 0} />
-      <main className="cuerpo"><div className="cabecera"><Campana d={campana} /></div>{children}</main>
+      <Menu usuario={estado.usuario} incidencias={estado.incidencias ?? 0} android={android.length} />
+      <main className="cuerpo"><div className="cabecera"><Campana d={campana} android={android} /></div>{children}</main>
     </div>
   );
 }
