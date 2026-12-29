@@ -2523,6 +2523,8 @@ la NFL, 1 en Liga MX, LaLiga y Champions, y ninguno en Premier ni Serie A.
 A las 12:06 CDMX pidió que **primero se vea el grupo y luego se entre**: tocarlo abre la pantalla del grupo
 que ya existe (`/grupo/[id]`, que a quien no es miembro le enseña tabla, jornada y miembros) con «Entrar al
 grupo» arriba. Al cerrarla se vuelve a Inicio, no a Grupos.
+A las 12:09 CDMX eligió **un grupo público de la casa en cada liga**: creados ese día en producción los seis
+«Jaffett23 ‹liga›», de quiniela, a nombre de su cuenta, con la portada del 23 y Pronos dentro.
 
 ## 20. Elegir equipo dentro de un grupo de Último en pie (pedido 22 dic 2026, 10:34 CDMX)
 
