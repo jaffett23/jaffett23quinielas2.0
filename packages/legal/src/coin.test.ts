@@ -33,7 +33,6 @@ test("con Coin ya no se promete que todo es gratis ni que no hay reembolsos", ()
   assert.doesNotMatch(JSON.stringify(con.en), /Today the service is free|no refunds to claim|free service|free game|free of charge/);
 });
 
-test("no están publicados: lo que enseñan la app y el sitio sigue sin Coin", () => {
-  // El día del encendido, esta prueba se cambia por su contraria.
-  assert.doesNotMatch(JSON.stringify(TEXTOS), /\bCoin\b/);
+test("están publicados: la app y el sitio enseñan los textos con Coin", () => {
+  assert.deepEqual(TEXTOS, con);
 });

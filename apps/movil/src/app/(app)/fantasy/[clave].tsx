@@ -42,6 +42,7 @@ import { textoDiaCorto, textoHora, llaveDia } from "@/liga/fechas";
 import { color, fuente, radio } from "@/tema";
 import { t } from "@/textos";
 import { Boton } from "@/ui/Boton";
+import { useCoin } from "@/coin/vende";
 import { Coin } from "@/ui/Coin";
 import { useFuncion } from "@/ui/funciones";
 import { Luces } from "@/ui/Luces";
@@ -84,7 +85,7 @@ function Pantalla({ clave }: { clave: string }) {
   const [aviso, setAviso] = useState<string | null>(null);
   // La jornada pasada que se mira (086); null: la de hoy.
   const [pasada, setPasada] = useState<number | null>(null);
-  const coinActiva = useFuncion("coin").activa;
+  const { puedePagar } = useCoin();
 
   const temporada = useTemporada(clave);
   const tid = temporada.data?.id;
@@ -322,7 +323,8 @@ function Pantalla({ clave }: { clave: string }) {
       const nuevos = ids(n).filter((x) => !antes.has(x)).length;
       const ex = Math.max(0, nuevos - FANTASY.cambiosGratis);
       if (ex > FANTASY.cambiosCoin) { setMercadoAbierto(false); setAviso(t.fantasy.err.sin_cambios!); return; }
-      if (ex > (d?.cambios.pagados ?? 0) && !coinActiva) { setMercadoAbierto(false); setAviso(t.fantasy.err.coin_apagado!); return; }
+      const porPagar = Math.max(0, ex - (d?.cambios.pagados ?? 0));
+      if (porPagar > 0 && !puedePagar(porPagar * (d?.cambio_coin ?? 0))) { setMercadoAbierto(false); setAviso(t.fantasy.err.coin_apagado!); return; }
     }
     editar(n);
     setMercadoAbierto(false);

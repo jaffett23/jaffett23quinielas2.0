@@ -110,6 +110,16 @@ export function acreditar(saldo: number, deuda: number, coin: number): { saldo: 
   return { saldo: total - cobrado, deuda: deuda - cobrado, cobrado };
 }
 
+/** Donde no se vende (web, 2.0.0, Android sin paquetes), Coin solo se enseña a quien tiene o tuvo. */
+export function ensenaCoin(vende: boolean, m: { saldo: number; libro: readonly unknown[] }): boolean {
+  return vende || m.saldo > 0 || m.libro.length > 0;
+}
+
+/** Ofrecer algo que cuesta Coin: o ya te alcanza, o aquí puedes comprar lo que falta. */
+export function alcanzaOCompra(vende: boolean, saldo: number, precio: number): boolean {
+  return vende || saldo >= precio;
+}
+
 /**
  * Qué se avisa antes de borrar la cuenta (términos de Coin: «la app te lo recuerda»). `null`: nunca
  * tuvo Coin. `coin: 0`: ya la gastó, y lo que compró también se pierde.

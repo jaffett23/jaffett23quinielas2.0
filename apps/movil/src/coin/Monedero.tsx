@@ -23,7 +23,6 @@ import { type Yo, useEquipar } from "@/yo/datos";
 import { EstadoCompra, Paquetes } from "./Paquetes";
 import { precioEnBoton } from "./precio";
 import { type ArticuloCoin, type AsientoCoin, codigoCoin, type Monedero, useComprarConCoin } from "./datos";
-import { tiendaDisponible } from "./tienda";
 
 export function Tienes({ saldo }: { saldo: number }) {
   return (
@@ -33,13 +32,13 @@ export function Tienes({ saldo }: { saldo: number }) {
   );
 }
 
-export function SaldoCoin({ saldo, alPulsar }: { saldo: number; alPulsar: () => void }) {
+export function SaldoCoin({ saldo, vende, alPulsar }: { saldo: number; vende: boolean; alPulsar: () => void }) {
   return (
     <Pressable onPress={alPulsar} accessibilityRole="button" accessibilityLabel={`${saldo} ${t.coin.nombre}. ${t.coin.abrir}`} hitSlop={6}
       style={[e.saldo, saldo === 0 && e.saldoVacio]} testID="yo-saldo-coin">
       <Coin tamano={16} />
       <Text style={e.saldoCifra}>{saldo}</Text>
-      {tiendaDisponible ? <View style={e.mas}><Text style={e.masTexto}>+</Text></View> : null}
+      {vende ? <View style={e.mas}><Text style={e.masTexto}>+</Text></View> : null}
     </Pressable>
   );
 }

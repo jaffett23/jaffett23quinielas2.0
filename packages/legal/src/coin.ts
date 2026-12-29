@@ -1,15 +1,7 @@
 /**
- * Los textos legales con Coin (docs/etapa-6/45-coin-legal.md). ESCRITOS, SIN PUBLICAR: ni la app
- * ni el sitio importan este archivo, así que nada de esto se ve hasta el día del encendido.
- *
- * No es una copia de los textos: son los cambios que se aplican encima de `es.ts` y `en.ts`. Así
- * esos dos se pueden seguir corrigiendo por su lado. Si alguien reescribe una frase que aquí se
- * reemplaza, `coin.test.ts` falla y dice cuál.
- *
- * El día que se encienda Coin, en `index.ts`:
- *   1. `TEXTOS = { es: conCoin(es, "es"), en: conCoin(en, "en") }`
- *   2. `VERSION` nueva, y `VIGENTE_DESDE` y `MATERIAL_DESDE` con la fecha (cambio material).
- *   3. En la base, `config.terminos_material_desde` con la misma fecha.
+ * Los textos legales con Coin (docs/etapa-6/45-coin-legal.md). No es una copia: son los cambios que
+ * `index.ts` aplica encima de `es.ts` y `en.ts`, que se siguen corrigiendo por su lado. Si alguien
+ * reescribe una frase que aquí se reemplaza, `coin.test.ts` falla y dice cuál.
  */
 import type { Bloque, Cual, Idioma, Seccion, TextoLegal } from "./tipos.ts";
 

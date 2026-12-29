@@ -24,6 +24,7 @@ import { BarraJornadas } from "@/liga/BarraJornadas";
 import { useGrupo } from "@/grupos/datos";
 import { type TableroGrupo, useElegirEnGrupo, useTableros } from "@/uep/datos-tableros";
 import { detalleFuera, Situacion } from "@/uep/Situacion";
+import { useCoin } from "@/coin/vende";
 import { HojaCorazon, Hueco, TarjetaVolver } from "@/coin/Corazon";
 import { useCorazon } from "@/coin/datos";
 import { Corazones } from "@/ui/Corazones";
@@ -57,10 +58,10 @@ function Pantalla({ clave, inicial }: { clave: string; inicial: string }) {
   // «De visita» de la jornada que se elige (048): los «+15» de los visitantes.
   const reto = useRetoUep(clave, d?.jornada?.id);
   // El corazón extra (Coin, 051): solo con Coin encendido y una jornada en juego.
-  const coinActiva = useFuncion("coin").activa;
+  const { activa: coinActiva, puedePagar } = useCoin();
   const corazon = useCorazon(clave, coinActiva && !!d?.jornada);
   const [hojaCorazon, setHojaCorazon] = useState(false);
-  const ofrece = coinActiva && !!d?.jornada && !!corazon.data?.puede;
+  const ofrece = coinActiva && !!d?.jornada && !!corazon.data?.puede && puedePagar(corazon.data.precio);
   // Los tableros (057): tu país y un tablero por cada grupo con elección propia de esta liga.
   const { tableros, generales, recargar: recargarTableros } = useTableros(clave);
   const elegirEnGrupo = useElegirEnGrupo(clave);

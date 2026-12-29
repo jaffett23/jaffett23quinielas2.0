@@ -273,8 +273,13 @@ de Braulio con su fecha, y entonces se construye.
       computadora) y Android 22 (en la nube, a pedido suyo). Revisadas por dentro: versión, canal
       `production`, dirección de la base, enlaces `/g/`, y en Android el permiso de cobro.
     - Textos: `marca/tienda-apple/notas-app-review-2.1.1.txt` y `ficha-2.1.1.txt`. Lanzamiento manual.
-    - Antes de mandar a revisión: Coin en la cuenta `revision_tiendas` (`funciones_cuentas`) y revisar
-      que ahí salga el «+♥»; la captura de los productos con los precios reales.
+    - **Aprobada por Apple el 29 de diciembre de 2026** con los tres paquetes (Coin 10, 20 y 30), el mismo día que se mandó.
+      `revision_tiendas` tuvo Coin encendido para la revisión (`funciones_cuentas`). Android 22, en la prueba cerrada.
+    - **Encendido preparado, sin publicar** (29 de diciembre): textos legales v10 con Coin (cambio material),
+      «Actualizamos los términos» explica Coin, y «Borrar mi cuenta» y la ayuda del sitio la mencionan.
+      Donde no se vende (web, 2.0.0, Android sin paquetes en Play) y la cuenta no tiene Coin, no salen ni el
+      saldo ni el «+♥» (`coin/vende.ts`, `ensenaCoin` y `alcanzaOCompra` en reglas). Los términos vigentes
+      prometen anunciar con antelación una función de pago: por eso se recomienda publicar y avisar un día antes.
 
 ## 4. Widgets y Live Activities
 

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { acreditar, faltaCoin, finDeCompra, ganaLogroCorazon, leerValidacion, paqueteQueAlcanza, PAQUETES, perdonAlComprar, pierdeAlBorrar, planReembolso, precioCorazon, razonCorazon, vidasDe } from "./coin.ts";
+import { acreditar, alcanzaOCompra, ensenaCoin, faltaCoin, finDeCompra, ganaLogroCorazon, leerValidacion, paqueteQueAlcanza, PAQUETES, perdonAlComprar, pierdeAlBorrar, planReembolso, precioCorazon, razonCorazon, vidasDe } from "./coin.ts";
 
 const promo = { precio: 5, hasta: "2027-01-17T16:00:00Z" };
 
@@ -118,4 +118,14 @@ test("antes de borrar la cuenta se avisa a quien tiene Coin y a quien ya la gast
   assert.deepEqual(pierdeAlBorrar({ saldo: 0, libro: [{}, {}] }), { coin: 0 });
   assert.equal(pierdeAlBorrar({ saldo: 0, libro: [] }), null);
   assert.equal(pierdeAlBorrar(null), null);
+});
+
+test("donde no se vende, Coin no se ofrece a quien no la tiene", () => {
+  assert.equal(ensenaCoin(true, { saldo: 0, libro: [] }), true);
+  assert.equal(ensenaCoin(false, { saldo: 0, libro: [] }), false);
+  assert.equal(ensenaCoin(false, { saldo: 0, libro: [{}] }), true);
+  assert.equal(ensenaCoin(false, { saldo: 5, libro: [{}] }), true);
+  assert.equal(alcanzaOCompra(false, 4, 5), false);
+  assert.equal(alcanzaOCompra(false, 5, 5), true);
+  assert.equal(alcanzaOCompra(true, 0, 5), true);
 });
