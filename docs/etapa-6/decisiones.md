@@ -2856,8 +2856,9 @@ que tienen scroll» y «mejor lo haga difuminado, o como yo le digo semitranspar
 - **Construida**: `VidrioEsmerilado` en `ui/Vidrio.tsx` y `ui/ConBarra.tsx`. En Android la barra se dibuja fuera del navegador de
   Expo Router, porque no puede estar dentro de la vista que desenfoca; una sola vista marcada para todas las pantallas. No pide
   compilación: `BlurTargetView` ya viene en el `expo-blur` 58 de las versiones instaladas.
-- En la web lleva más velo: Chromium a densidad 3 deja escapar texto nítido cerca del borde de abajo del desenfoque.
 - Probado en el navegador a 390 px, con el camino normal y con el de Android forzado: las cinco pestañas, el minijuego que esconde la
   barra y volver. Los paquetes de iOS y Android compilan. **Sin probar en un teléfono**, ni el desenfoque nativo ni su costo.
 - **A los probadores** (Braulio, 10:40 CDMX, «Sí, a los probadores»): OTA `production` solo Android 2.1.1, grupo 6d6d9433, desde la rama
-  `claude/project-thread-5d9z1z`. `preview` 2.1.0: b8a6e133. Falta su visto bueno para main (con eso llega a la web) y para iPhone.
+  `claude/project-thread-5d9z1z`. `preview` 2.1.0: b8a6e133. Falta su visto bueno para main.
+- **Solo Android** (Braulio, 10:44 CDMX: «el cambio en iphone no es necesario, o si?»; no lo es, ahí ya desenfocaba): iPhone y la
+  web conservan `Vidrio`. Lo publicado en Android no cambia.

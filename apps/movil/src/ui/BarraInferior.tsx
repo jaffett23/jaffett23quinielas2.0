@@ -4,7 +4,7 @@
  */
 import type { Tabs } from "expo-router";
 import { type ComponentProps, useEffect, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle, Defs, LinearGradient, Path, Rect, Stop } from "react-native-svg";
@@ -13,7 +13,7 @@ import { useMinijuegos } from "@/juegos/abierto";
 import { VEINTITRES_MARCO, VEINTITRES_PROPORCION, VEINTITRES_TRAZO } from "@/marca/veintitres";
 import { asentar, color, fuente } from "@/tema";
 import { t } from "@/textos";
-import { type Detras, VidrioEsmerilado } from "./Vidrio";
+import { type Detras, Vidrio, VidrioEsmerilado } from "./Vidrio";
 
 export type BottomTabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>["tabBar"]>>[0];
 
@@ -62,6 +62,9 @@ export function IconoPestana({ ruta, activo }: { ruta: Ruta | "juegos"; activo: 
   }
 }
 
+/** Solo Android estrena superficie: en iPhone y en la web el vidrio de siempre ya desenfoca. */
+const Superficie = Platform.OS === "android" ? VidrioEsmerilado : Vidrio;
+
 const ROTULO: Record<Ruta, string> = { vivo: t.nav.vivo, grupos: t.nav.grupos, index: t.nav.home, pronos: t.nav.pronos, yo: t.nav.yo };
 
 /** `detras`: la vista que pasa por detrás. Solo la usa Android, para desenfocarla (ui/ConBarra.tsx). */
@@ -94,7 +97,7 @@ export function BarraInferior({ state, navigateToTab, detras }: Pick<BottomTabBa
 
   return (
     <View style={[e.contenedor, { paddingBottom: 10 + margen.bottom }]} pointerEvents="box-none">
-      <VidrioEsmerilado style={e.barra} detras={detras}>
+      <Superficie style={e.barra} detras={detras}>
         <View style={e.fila} onLayout={(ev) => setAncho(ev.nativeEvent.layout.width)}>
           {tramo > 0 && (
             <Animated.View style={[e.lampara, { width: tramo }, lampara]} pointerEvents="none">
@@ -120,7 +123,7 @@ export function BarraInferior({ state, navigateToTab, detras }: Pick<BottomTabBa
             </Pressable>
           ))}
         </View>
-      </VidrioEsmerilado>
+      </Superficie>
       <View style={e.selloCapa} pointerEvents="box-none">
         <Pressable onPress={() => ir("index")} style={e.sello} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" testID="tab-home-sello">
           <Svg width={ANCHO_23} height={ANCHO_23 / VEINTITRES_PROPORCION} viewBox={VEINTITRES_MARCO}><Path d={VEINTITRES_TRAZO} fill="#fff" /></Svg>

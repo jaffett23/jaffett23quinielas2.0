@@ -11,7 +11,7 @@ import { color } from "@/tema";
 type Props = { children: ReactNode; style?: ViewStyle | ViewStyle[] };
 export type Detras = RefObject<ComponentRef<typeof View> | null>;
 
-export function Vidrio({ children, style }: Props) {
+export function Vidrio({ children, style }: Props & { detras?: Detras }) {
   return (
     <View style={[e.caja, style]}>
       <BlurView intensity={40} tint="light" style={StyleSheet.absoluteFill} />
@@ -21,18 +21,18 @@ export function Vidrio({ children, style }: Props) {
   );
 }
 
-const WEB = Platform.OS === "web";
 /** Desenfocar en vivo pide Android 12 (RenderEffect). Antes de eso, la barra va en blanco sólido. */
 export const DESENFOCA = Platform.OS !== "android" || Number(Platform.Version) >= 31;
 
-/** El vidrio de lo que flota sobre un contenido que se desplaza: más desenfoque y más velo. */
+/** La barra de abajo en Android: más desenfoque y más velo. En iPhone y en la web se queda `Vidrio`, que ahí ya
+ *  desenfoca (Braulio, 29 dic 2026). */
 export function VidrioEsmerilado({ children, style, detras }: Props & { detras?: Detras }) {
   return (
     <View style={[e.caja, e.flota, !DESENFOCA && e.solido, style]}>
       {DESENFOCA ? (
         <>
-          <BlurView intensity={90} tint="light" blurMethod="dimezisBlurViewSdk31Plus" blurTarget={detras} style={[StyleSheet.absoluteFill, WEB && e.sobraWeb]} />
-          <View style={[StyleSheet.absoluteFill, WEB ? e.veloWeb : e.veloFino]} />
+          <BlurView intensity={90} tint="light" blurMethod="dimezisBlurViewSdk31Plus" blurTarget={detras} style={StyleSheet.absoluteFill} />
+          <View style={[StyleSheet.absoluteFill, e.veloFino]} />
         </>
       ) : null}
       {children}
@@ -45,10 +45,6 @@ const e = StyleSheet.create({
   velo: { backgroundColor: "rgba(255,255,255,0.62)" },
   // El tinte claro de expo-blur a 90 ya pone 70 % de blanco; con este velo quedan 75 %.
   veloFino: { backgroundColor: "rgba(255,255,255,0.16)" },
-  // Chromium, en pantallas de densidad 3, deja pasar nítido lo que queda cerca del borde de abajo del desenfoque
-  // (medido el 29 dic 2026, también en una página vacía). La capa sobra por abajo y el velo tapa lo que se escapa.
-  sobraWeb: { bottom: -60 },
-  veloWeb: { backgroundColor: "rgba(255,255,255,0.58)" },
   flota: { boxShadow: "0px 12px 28px -12px rgba(30,10,40,0.26)" },
   solido: { backgroundColor: "#fff", borderColor: color.linea },
 });

@@ -78,9 +78,9 @@ En el sitio, los títulos van con interletra de −0.03 em e interlínea de 1.04
 blanco al 62 % encima y un borde blanco casi opaco de 1. En el sitio, un degradado blanco del
 86 al 56 % con desenfoque de 14 px y una sombra larga y suave.
 
-**La barra de abajo lleva `VidrioEsmerilado`** (artefacto 98 · C, 29 dic 2026): intensidad 90, blanco al 75 % en total y
-sombra. Es la única pieza con contenido que le pasa por detrás. En Android desenfoca desde la versión 12, con las
-pantallas dentro de un `BlurTargetView` (`ui/ConBarra.tsx`); antes de la 12 va en blanco sólido. En la web, 87 % de blanco.
+**En Android, la barra de abajo lleva `VidrioEsmerilado`** (artefacto 98 · C, 29 dic 2026): intensidad 90, blanco al 75 % en
+total y sombra. Desenfoca desde la versión 12, con las pantallas dentro de un `BlurTargetView` (`ui/ConBarra.tsx`); antes de la
+12 va en blanco sólido. En iPhone y en la web la barra sigue con `Vidrio`, que ahí ya desenfoca.
 
 El efecto Liquid Glass nativo de iOS (`expo-glass-effect`) solo donde exista; el material
 propio es el que se ve igual en Android y en la web.
