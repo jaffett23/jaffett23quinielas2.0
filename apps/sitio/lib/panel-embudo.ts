@@ -32,7 +32,7 @@ export function renglones(e: Embudo): Renglon[] {
     const nada: Celda = { texto: "—", parte: null };
     return {
       semana: s.semana, completa: s.completa,
-      celdas: [{ texto: cifra.format(s.nuevas), parte: null, nota: s.testers ? T.testers(s.testers) : undefined }, de(s.jugaron), de(s.pronto), sabe ? de(s.volvieron) : nada, sabe ? de(s.juega_y_vuelve) : nada, de(s.segunda), de(s.gente), de(s.otro)],
+      celdas: [{ texto: cifra.format(s.nuevas), parte: null, nota: T.etiquetas(s) || undefined }, de(s.jugaron), de(s.pronto), sabe ? de(s.volvieron) : nada, sabe ? de(s.juega_y_vuelve) : nada, de(s.segunda), de(s.gente), de(s.otro)],
     };
   });
 }

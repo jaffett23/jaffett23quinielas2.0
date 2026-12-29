@@ -55,7 +55,8 @@ export async function crearPerfil(d: DatosPerfil): Promise<ClaveAviso | null> {
 }
 
 /**
- * El alta en el conteo de origen (080, docs/etapa-6/73 · D6): de qué red llegó, nunca quién. En la
+ * El alta en el conteo de origen (080, docs/etapa-6/73 · D6): de qué red llegó, sin quién. Si la
+ * cuenta nace en la web, su red también se guarda con ella (099, aviso de privacidad v11). En la
  * web lo dice la cookie `jf_origen` que dejó el sitio; en la app instalada la cookie no cruza y va
  * como «directo» (eso lo cuentan las tiendas por campaña). La base solo lo acepta una vez por
  * cuenta y con el perfil recién creado. Nunca rompe el registro.
@@ -67,6 +68,8 @@ async function contarAlta(): Promise<void> {
     origen = leerCookieOrigen(crudo ? decodeURIComponent(crudo) : null)?.origen ?? ORIGEN_DIRECTO;
   }
   try { await supabase.rpc("contar_origen", { p_origen: origen, p_evento: "alta", p_detalle: viaDeAlta(Platform.OS, webEnAndroid()) }); } catch { /* contar no rompe nada */ }
+  if (Platform.OS !== "web") return;
+  try { await supabase.rpc("guardar_origen", { p_origen: origen }); } catch { /* tampoco */ }
 }
 
 export async function recuperar(correo: string): Promise<ClaveAviso | null> {

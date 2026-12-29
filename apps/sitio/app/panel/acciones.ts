@@ -33,8 +33,8 @@ export const renombrarGrupo = async (f: FormData) => hacer(f, "admin_grupo_cambi
 export const grupoAPrivado = async (f: FormData) => hacer(f, "admin_grupo_cambiar", { p_grupo: texto(f, "grupo"), p_motivo: texto(f, "motivo"), p_privado: true }, "Grupo pasado a privado.");
 export const suspender = async (f: FormData) => hacer(f, "admin_suspender", { p_usuario: texto(f, "usuario"), p_dias: texto(f, "dias") === "indefinido" ? null : Number(texto(f, "dias")), p_motivo: texto(f, "motivo") }, "Cuenta suspendida.");
 export const reactivar = async (f: FormData) => hacer(f, "admin_reactivar", { p_usuario: texto(f, "usuario"), p_motivo: texto(f, "motivo") }, "Cuenta reactivada.");
-/** Persona o Tester (098): cuenta igual en las métricas; solo cambia la etiqueta. */
-export const marcarTester = async (f: FormData) => hacer(f, "admin_marcar_tester", { p_usuario: texto(f, "usuario"), p_tester: texto(f, "tester") === "si" }, texto(f, "tester") === "si" ? "Marcada como tester." : "Ya no es tester.");
+/** Persona, tester, amigos o familia (098 y 099): cuenta igual en las métricas; solo cambia la etiqueta. */
+export const etiquetar = async (f: FormData) => hacer(f, "admin_etiquetar", { p_usuario: texto(f, "usuario"), p_etiqueta: texto(f, "etiqueta") || null }, "Etiqueta guardada.");
 
 // ── Entrega 2: operación ───────────────────────────────────────────────────
 const corto = (v: string) => (v === "" ? null : Number(v));

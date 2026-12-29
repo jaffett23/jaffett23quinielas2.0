@@ -2896,3 +2896,19 @@ separarlos y saber que no llegaron de las campañas en redes sociales».
 - El subtítulo de Cuentas ya no suma a Pronos: dice lo mismo que el filtro «Todas».
 - Probado: ensayo 8/8 en copia local; en el navegador a 1280 y 390 px contra esa copia, marcando y desmarcando.
   098 APLICADA por Braulio el 29 dic 2026, 17:35 CDMX; ensayo en producción 8/8: 38 cuentas, 5 testers.
+
+## 28. De qué red llegó cada cuenta, y las etiquetas «amigos» y «familia» (pedido 29 dic 2026, 17:37 y 17:42 CDMX)
+
+Braulio: «Igual identificar de donde viene cada usuario si es que se supo». En tarjeta eligió «Sí, en las cuentas nuevas».
+
+- **Aviso v11**: la red de llegada se guarda con la cuenta si se crea en la web. No se pide reaceptar: a las de antes no se
+  les guarda nada, y no se deduce su red cruzando el conteo con las fechas de alta. También nombra la etiqueta del panel.
+- **099**: `perfiles_privado.origen` y `guardar_origen` (una vez, en la primera hora, solo la llama la web nueva).
+  `cuenta_llegada` dice, en este orden: etiqueta, red, versión anterior, app de la tienda (por la visita del día del alta) o nada.
+- Quien se registra en la app de la tienda no trae red: la tienda no la dice.
+- Artefacto 100 (`100-de-que-red-llego.html`): A sello en cada cuenta, B reparto arriba (recomendada), C juntas por red.
+  D1 a D3 por responder; la vista no se construye hasta entonces. La base ya entrega `llegada` y `llegadas`.
+- **Etiquetas**: Braulio pasó a sus amigos y a su familia «para que los etiquetes así», igual que los testers: cuentan en
+  todo. Una cuenta lleva una sola (`admin_etiquetar`; `es_tester` sigue y `relacion` guarda amigo o familia). Mismo sello del
+  artefacto 99 · A, en verde y ámbar. Quién es quién no se escribe en el repositorio: se marca en la base.
+- Probado: ensayo 11/11 en copia local y el panel a 1280 y 390 px contra esa copia. Sin probar en producción hasta aplicar la 099.

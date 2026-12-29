@@ -7,7 +7,7 @@ export const ACCION: Record<string, string> = {
   reporte_atendido: "Atendió un caso", veto_levantado: "Levantó un veto", administracion_retirada: "Retiró la administración de un grupo",
   grupo_archivado: "Archivó un grupo", grupo_reabierto: "Reabrió un grupo", grupo_renombrado: "Renombró un grupo", grupo_a_privado: "Pasó un grupo a privado",
   cuenta_suspendida: "Suspendió una cuenta", cuenta_reactivada: "Reactivó una cuenta",
-  tester_marcado: "Marcó a un tester", tester_quitado: "Quitó la marca de tester",
+  tester_marcado: "Marcó a un tester", tester_quitado: "Quitó la marca de tester", cuenta_etiquetada: "Cambió la etiqueta de una cuenta",
   ingesta_manual: "Corrió la ingesta a mano", marcador_corregido: "Corrigió un marcador", marcador_soltado: "Soltó un marcador fijado",
   partido_movido: "Movió un partido de jornada", jornada_soltada: "Soltó la jornada de un partido",
   hora_corregida: "Corrigió la hora de un partido", hora_soltada: "Soltó la hora de un partido",
@@ -23,7 +23,7 @@ export const ACCION: Record<string, string> = {
 export const ERROR: Record<string, string> = {
   falta_motivo: "Escribe el motivo: al menos 10 caracteres.", dias_invalidos: "El veto va de 1 a 90 días.", ya_atendido: "Ese caso ya estaba atendido.", sin_veto: "Ese veto ya estaba levantado.",
   sin_quien_la_reciba: "No hay otro miembro que reciba la administración. Archiva el grupo.", es_admin: "A una cuenta que administra no se le suspende desde aquí.",
-  es_ia: "La cuenta de Pronos no se suspende.", pronos_no_es_tester: "Pronos no puede ser tester.", plazo_invalido: "El plazo es de 7 días, 30 días o indefinido.", nombre_invalido: "El nombre va de 3 a 40 letras.",
+  es_ia: "La cuenta de Pronos no se suspende.", pronos_no_es_tester: "Pronos no lleva etiqueta.", etiqueta_invalida: "Esa etiqueta no existe.", plazo_invalido: "El plazo es de 7 días, 30 días o indefinido.", nombre_invalido: "El nombre va de 3 a 40 letras.",
   no_suspendida: "Esa cuenta no está suspendida.", grupo_no_encontrado: "Ese grupo ya no existe.", cuenta_no_encontrada: "Esa cuenta ya no existe.",
   muy_pronto: "Esa liga ya se corrió hace menos de 5 minutos.", liga_no_encontrada: "Esa liga no existe.", partido_no_encontrado: "Ese partido ya no existe.",
   marcador_fuera_de_rango: "El marcador está fuera de rango para esa liga.", falta_marcador: "Un partido en juego o terminado lleva marcador.", penales_sin_empate: "Penales solo con un empate terminado.",
@@ -118,6 +118,10 @@ export const TIENDA: Record<string, string> = { apple: "App Store", google: "Goo
 const diaSemana = new Intl.DateTimeFormat("es-MX", { weekday: "long", timeZone: "UTC" });
 const diaMes = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short", timeZone: "UTC" });
 const diaLargo = new Intl.DateTimeFormat("es-MX", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+/** «5 testers · 7 amigos · 4 de familia»: nada si no hay ninguna. */
+const etiquetas = (r: { testers?: number; amigos?: number; familia?: number }) =>
+  [r.testers ? plural(r.testers, "tester", "testers") : "", r.amigos ? `${cifra.format(r.amigos)} de amigos` : "", r.familia ? `${cifra.format(r.familia)} de familia` : ""].filter(Boolean).join(" · ");
+
 /** Las fechas del tablero son días (AAAA-MM-DD) de Ciudad de México: se leen como UTC para no moverlas. */
 const comoDia = (d: string) => new Date(`${d}T12:00:00Z`);
 export const enDia = (d: string) => diaMes.format(comoDia(d)).replace(".", "");
@@ -129,7 +133,7 @@ export const TABLERO = {
   registradas: "Registradas", activasHoy: "Activas hoy", activasSemana: "Activas · 7 días", activasMes: "Activas · 30 días", vuelven: "Vuelven",
   predicciones: "Predicciones · 7 días", llenaron: "Llenaron la quiniela", grupos: "Grupos", juegos: "Juegos", avisos: "Con avisos",
   pieRegistradas: (v1: number, nuevas: number) => `${cifra.format(v1)} vienen de la v1 · ${nuevas === 1 ? "1 nueva" : `${cifra.format(nuevas)} nuevas`} en 7 días`,
-  testers: (n: number) => plural(n, "tester", "testers"),
+  etiquetas,
   paises: (p: { nombre: string; n: number }[]) => p.slice(0, 4).map((x) => `${x.nombre} ${cifra.format(x.n)}`).join(" · "),
   pieHoy: (hoy: string) => `contra el ${diaSemana.format(comoDia(hoy))} pasado`,
   pieSemana: (pct: number) => `${pct} % de las registradas`,
@@ -156,7 +160,7 @@ export const EMBUDO = {
   sinLema: "Aún no hay una semana completa para saber cuántas juegan y regresan",
   base: (n: number) => `Con ${cifra.format(n)} ${n === 1 ? "cuenta" : "cuentas"} de semanas completas`,
   columnas: ["Llegaron", "Nuevas", "Jugaron", "El primer día", "Volvieron", "Juega y vuelve", "Otra jornada", "Con gente", "Otro juego"],
-  testers: (n: number) => plural(n, "tester", "testers"),
+  etiquetas,
   semana: (d: string) => `Semana del ${enDia(d)}`,
   enCurso: "en curso",
   nadie: "Sin cuentas nuevas en ocho semanas.",
@@ -227,7 +231,7 @@ export const CAMPANA = {
 
 /** Cuentas (2 · B «Tarjetas»): los filtros son los mismos cortes del tablero. */
 export const FILTRO_CUENTAS: [string, string][] = [
-  ["todas", "Todas"], ["testers", "Testers"], ["nuevas_7", "Nuevas · 7 días"], ["activas_hoy", "Activas hoy"], ["activas_7", "Activas · 7 días"], ["activas_30", "Activas · 30 días"],
+  ["todas", "Todas"], ["r:tester", "Testers"], ["r:amigo", "Amigos"], ["r:familia", "Familia"], ["nuevas_7", "Nuevas · 7 días"], ["activas_hoy", "Activas hoy"], ["activas_7", "Activas · 7 días"], ["activas_30", "Activas · 30 días"],
   ["no_volvieron", "No volvieron"], ["sin_llenar", "Activas sin llenar"], ["uep", "Último en pie"], ["fantasy", "Fantasy"], ["sin_avisos", "Sin avisos"],
   ["suspendidas", "Suspendidas"], ["borrandose", "Borrándose"],
 ];
@@ -256,8 +260,9 @@ export const CUENTAS = {
   grupos: (n: number) => plural(n, "grupo", "grupos"),
   pagina: (p: number, de: number) => `Página ${p} de ${de}`,
   anterior: "← Anterior", siguiente: "Siguiente →",
-  ia: "IA", interna: "Interna", tester: "Tester", persona: "Persona", tipo: "Tipo de cuenta",
-  sinTesters: (n: number) => `${cifra.format(n)} sin los testers`, sinAvisos: "Sin avisos", suspendida: "Suspendida", borrandose: "Borrándose",
+  ia: "IA", interna: "Interna", persona: "Persona", tipo: "Etiqueta de la cuenta",
+  etiqueta: { tester: "Tester", amigo: "Amigos", familia: "Familia" },
+  sinEtiqueta: (n: number) => `${cifra.format(n)} sin etiqueta`, sinAvisos: "Sin avisos", suspendida: "Suspendida", borrandose: "Borrándose",
 };
 
 /** Lo que gasta Pronos (6 · A, en Salud). Precios por millón de tokens, en dólares. */

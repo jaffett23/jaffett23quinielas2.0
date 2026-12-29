@@ -19,8 +19,10 @@ export type Grupo = {
   imagenes: { id: string; estado: string; url: string | null; por: string | null; categorias: unknown; creado_en: string }[];
 };
 export type FilaCuenta = { id: string; usuario: string; correo: string | null; pais: string; alta: string; es_ia: boolean; suspendida_hasta: string | null; borrado: boolean };
+/** Una sola por cuenta (098 y 099): cuentan en todo, solo se distinguen de quien llegó por las redes. */
+export type Etiqueta = "tester" | "amigo" | "familia";
 export type Cuenta = {
-  id: string; usuario: string; correo: string | null; pais: string; alta: string; ultima_entrada: string | null; es_ia: boolean; es_admin: boolean; tester?: boolean;
+  id: string; usuario: string; correo: string | null; pais: string; alta: string; ultima_entrada: string | null; es_ia: boolean; es_admin: boolean; tester?: boolean; etiqueta?: Etiqueta | null; llegada?: string | null;
   suspendida_hasta: string | null; suspension_motivo: string | null; borrado_el: string | null; ligas: string[]; grupos: { id: string; nombre: string; administra: boolean }[];
   predicciones: number; reportes_hechos: number; reportes_recibidos: number; expulsiones_hechas: number; expulsiones_sufridas: number; bloqueada_por?: number; bloquea_a?: number;
 };
@@ -112,7 +114,7 @@ export type CoinCuenta = {
 /** Lo que contesta `admin_tablero()`. Las series son de 30 días de Ciudad de México, la última es hoy. */
 export type Tablero = {
   ahora: string; hoy: string;
-  registradas: { total: number; antes: number; nuevas_7d: number; de_v1: number; testers?: number; paises: { codigo: string; nombre: string; n: number }[]; serie: number[] };
+  registradas: { total: number; antes: number; nuevas_7d: number; de_v1: number; testers?: number; amigos?: number; familia?: number; paises: { codigo: string; nombre: string; n: number }[]; serie: number[] };
   activas: { hoy: number; hoy_antes: number; semana: number; semana_antes: number; mes: number; dia_promedio: number; vuelven: number; serie: number[]; con_visitas_desde: string | null };
   predicciones: { semana: number; semana_antes: number; llenaron: number; llenaron_antes: number; serie: number[] };
   grupos: { total: number; nuevos_7d: number; miembros_promedio: number | null };
@@ -123,7 +125,7 @@ export type Tablero = {
 // ── Quien llega (085) ───────────────────────────────────────────────────────
 /** Lo que contesta `admin_embudo()`: una fila por semana de llegada, la más nueva primero, y los pasos de 28 días. */
 export type SemanaEmbudo = {
-  semana: string; completa: boolean; nuevas: number; testers?: number; jugaron: number; pronto: number; volvieron: number;
+  semana: string; completa: boolean; nuevas: number; testers?: number; amigos?: number; familia?: number; jugaron: number; pronto: number; volvieron: number;
   juega_y_vuelve: number; segunda: number; gente: number; otro: number;
 };
 export type Embudo = { semanas: SemanaEmbudo[]; pasos: Record<string, number>; pasos_desde: string | null; visitas_desde: string | null };
@@ -153,12 +155,14 @@ export type Campana = {
 };
 export type FilaLista = {
   id: string; usuario: string; pais: string; alta: string; ultima: string | null; predicciones_30: number; grupos: number;
-  avisos: boolean; es_ia: boolean; interna: boolean; tester?: boolean; suspendida: boolean; borrado: boolean; semilla: number | null; puestos: string[];
+  avisos: boolean; es_ia: boolean; interna: boolean; tester?: boolean; etiqueta?: Etiqueta | null; llegada?: string | null; suspendida: boolean; borrado: boolean; semilla: number | null; puestos: string[];
 };
 /** Lo que contesta `admin_lista_cuentas()`: 48 por página, con los conteos de cada filtro. */
 export type ListaCuentas = {
   filtro: string; orden: string; pagina: number; por_pagina: number; buscar: string | null; total: number;
   conteos: Record<string, number>; filas: FilaLista[];
+  /** Por `llegada`: cuántas cuentas son y cuántas volvieron esta semana (099). */
+  llegadas?: Record<string, { n: number; semana: number }>;
 };
 export type ConsumoPronos = Presupuesto & {
   mes: { llamadas: number; entrada: number; salida: number; cache_lectura: number; cache_escritura: number };

@@ -24,6 +24,9 @@ los 2,000 pesos se toman a ojo. La v1 lo resolvió con su migración 065; la v2 
 
 ## Las decisiones
 
+> **Cambiada el 29 de diciembre de 2026** (`decisiones.md` §28): el conteo sigue sin nombres, pero la cuenta que se
+> crea en la web guarda su red (099, aviso v11).
+
 **D1 · Se cuenta, no se identifica.** Igual que la 065 de la v1: una tabla `conteo_origen` con día
 (de México), origen, evento, detalle y un número. **No guarda quién**: ni usuario, ni IP, ni aparato.
 Así no es un dato personal y no obliga a reaceptar términos. **Sí toca una línea del aviso:** la sección 7 dice que el sitio usa una sola cookie, la de la sesión, y la `jf_origen` sería la segunda. Va en el mismo cambio menor que la línea de WhatsApp (paso 1 en `75-whatsapp-aviso-paso-1.md`): propia, sin datos personales, 30 días. Lo que se

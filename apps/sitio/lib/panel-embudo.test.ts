@@ -32,10 +32,10 @@ test("los pasos salen todos, en orden y sin dividir entre cero", () => {
   assert.deepEqual([p[0]!.ancho, p[4]!.ancho], [100, 25]);
 });
 
-test("los testers se anotan junto a las nuevas, sin cambiar la cifra (098)", () => {
-  const e = { semanas: [semana({ nuevas: 10, testers: 4 }), semana({ nuevas: 10 })], pasos: {}, pasos_desde: null, visitas_desde: "2026-12-01" };
+test("testers, amigos y familia se anotan junto a las nuevas, sin cambiar la cifra (098, 099)", () => {
+  const e = { semanas: [semana({ nuevas: 10, testers: 4, amigos: 2, familia: 1 }), semana({ nuevas: 10 })], pasos: {}, pasos_desde: null, visitas_desde: "2026-12-01" };
   const [con, sin] = renglones(e);
   assert.equal(con!.celdas[0]!.texto, "10");
-  assert.equal(con!.celdas[0]!.nota, "4 testers");
+  assert.equal(con!.celdas[0]!.nota, "4 testers · 2 de amigos · 1 de familia");
   assert.equal(sin!.celdas[0]!.nota, undefined);
 });

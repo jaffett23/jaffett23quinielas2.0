@@ -212,9 +212,13 @@ se lleva a mano** (`appVersionSource: local`): antes de cada compilación de tie
 
 **Marketing** (`docs/etapa-6/decisiones.md` §14)
 
-- **Se cuenta, no se identifica** (080): `conteo_origen` guarda día, origen y número, nunca quién. El
+- **La red de una cuenta nueva se guarda con ella** (099, decidido el 29 de diciembre de 2026, §28): solo si
+  nace en la web y desde el aviso v11; de las de antes no se sabe ni se deduce.
+- **El conteo no lleva nombre** (080): `conteo_origen` guarda día, origen y número, nunca quién. El
   alta se suma una vez por cuenta (`perfiles_privado.origen_contado` dice que contó, no de dónde).
   Desde la 091, la web abierta en un teléfono Android va aparte (`web_android`).
+- **Testers, amigos y familia** llevan etiqueta en el panel (098, 099) y **cuentan en todas las métricas**;
+  solo `cuenta_interna` saca de ellas.
 - **El aviso de Android** (`config.aviso_android`: `prueba` | `tienda` | `apagado`) pide el Gmail
   para la prueba cerrada; Braulio lo agrega a mano desde Panel › Android. Al pasar a `tienda`, las
   peticiones se borran solas.
@@ -283,7 +287,7 @@ packages/reglas/           las reglas puras · puntos, tablas, Último en pie, P
 packages/ingesta/          API-Sports → base · detalle, noticias, Pronos, avisos, incidencias
 packages/datos/            el cliente de Supabase y los tipos de la base
 packages/legal/            términos, privacidad y reglas · español e inglés, versionados
-supabase/migrations/       001 a 098, se aplican en orden
+supabase/migrations/       001 a 099, se aplican en orden
 supabase/functions/        revisar-imagen · el filtro de la imagen de grupo
 supabase/migracion-v1/     los seis pasos del relevo desde la v1 y su LEEME
 scripts/                   apple-secreto.mjs · tienda-apple.mjs
