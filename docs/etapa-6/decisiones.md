@@ -2895,4 +2895,4 @@ separarlos y saber que no llegaron de las campañas en redes sociales».
   «Registradas» y junto a las nuevas de «Quien llega». Las visitas por red no llevan nombre: ahí no se separan.
 - El subtítulo de Cuentas ya no suma a Pronos: dice lo mismo que el filtro «Todas».
 - Probado: ensayo 8/8 en copia local; en el navegador a 1280 y 390 px contra esa copia, marcando y desmarcando.
-  Sin la 098 aplicada, el panel se ve como antes.
+  098 APLICADA por Braulio el 29 dic 2026, 17:35 CDMX; ensayo en producción 8/8: 38 cuentas, 5 testers.
