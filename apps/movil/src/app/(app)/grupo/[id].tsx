@@ -41,11 +41,12 @@ import { textoInvitacion } from "@/grupos/enlace";
 type Pestana = "tabla" | "jornada" | "miembros";
 
 export default function GrupoPantalla() {
-  const { id } = useLocalSearchParams<{ id: string }>();
-  return <Pantalla key={id} id={id} />;
+  const { id, desde } = useLocalSearchParams<{ id: string; desde?: string }>();
+  return <Pantalla key={id} id={id} aInicio={desde === "inicio"} />;
 }
 
-function Pantalla({ id }: { id: string }) {
+/** `aInicio`: se abrió desde el paso 3 de quien llega, y al cerrar se vuelve ahí. */
+function Pantalla({ id, aInicio }: { id: string; aInicio: boolean }) {
   const router = useRouter();
   const consultas = useQueryClient();
   const rollo = useRef<ComponentRef<typeof ScrollView>>(null), rodado = useRef(0), altoParrilla = useRef(0);
@@ -73,13 +74,13 @@ function Pantalla({ id }: { id: string }) {
   const enJuego = !!jornada.data?.partidos.some((p) => p.estatus === "en_curso");
   const pestana: Pestana = elegida ?? (enJuego ? "jornada" : "tabla");
   const recargar = () => Promise.all([grupo.refetch(), tabla.refetch(), jornada.refetch(), misPuntos.refetch(), pozo.refetch(), enPie.refetch(), enPieJornada.refetch(), g ? consultas.refetchQueries({ queryKey: ["uep", g.liga_clave], type: "active" }) : null]);
-  const volver = () => router.navigate("/grupos");
+  const volver = () => router.navigate(aInicio ? "/" : "/grupos");
 
   const jalar = useJalar(() => recargar());
   if (grupo.isPending) return <View style={e.pantalla}><Luces /><ActivityIndicator color={color.magenta} style={{ marginTop: margen.top + 80 }} /></View>;
   if (!g) return (
     <View style={e.pantalla}><Luces />
-      <View style={[e.sinGrupo, { marginTop: margen.top + 80 }]}><Text style={e.vacio}>{grupo.isError ? t.aviso.sinConexion : t.grupos.noExiste}</Text><Boton papel="claro" texto={t.nav.grupos} alPulsar={volver} /></View>
+      <View style={[e.sinGrupo, { marginTop: margen.top + 80 }]}><Text style={e.vacio}>{grupo.isError ? t.aviso.sinConexion : t.grupos.noExiste}</Text><Boton papel="claro" texto={aInicio ? t.nav.home : t.nav.grupos} alPulsar={volver} /></View>
     </View>
   );
 

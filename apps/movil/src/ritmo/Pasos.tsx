@@ -6,14 +6,16 @@
  *   PrimerResultado→ la tarjeta suelta, sin número de paso: sale cuando termina su primer partido,
  *                    vaya en el paso que vaya o con todo abierto, hasta que abre el recibo.
  */
-import { jornadaLlena, type PasoRitmo, ritmo } from "@jaffett23/reglas";
+import { gruposDelPaso, jornadaLlena, type PasoRitmo, ritmo } from "@jaffett23/reglas";
 import { usePathname, useRouter } from "expo-router";
-import { useEffect, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { type ReactNode, useEffect, useState } from "react";
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, { FadeIn, FadeInDown, useReducedMotion } from "react-native-reanimated";
 import { useInsistirAvisos } from "@/avisos/Avisos";
-import { useFavorito, useMisGrupos } from "@/grupos/datos";
+import { CaraGrupo } from "@/grupos/Cara";
+import { type GrupoPublico, useFavorito, useGruposPublicos, useMisGrupos } from "@/grupos/datos";
 import { FilaGrupo } from "@/grupos/Piezas";
+import Svg, { Path } from "react-native-svg";
 import { useAgregarLiga, useResumenHome } from "@/home/datos";
 import { FilaQuiniela } from "@/home/FilaLiga";
 import { useSesion } from "@/sesion/Sesion";
@@ -40,6 +42,7 @@ export function InicioPasos({ mio }: { mio: Activo }) {
   const grupos = useMisGrupos();
   const favorito = useFavorito();
   const r = ritmo(mio);
+  const publicos = useGruposPublicos(r.paso === 3);
 
   // Sin pasos por hacer, se abre todo. Una sola vez: el cambio se ve al instante.
   const acabo = r.paso === null;
@@ -58,7 +61,9 @@ export function InicioPasos({ mio }: { mio: Activo }) {
     1: () => ({ titulo: t.ritmo.primerosTres, nota: partidos, boton: t.ritmo.llenar, alTocar: aLiga }),
     2: () => ({ titulo: t.ritmo.completa, nota: partidos, boton: t.ritmo.llenar, alTocar: aLiga }),
     3: () => ({
-      titulo: t.ritmo.quienMas, boton: t.grupos.crearGrupo, alTocar: () => router.navigate({ pathname: "/grupos", params: { hoja: "crear" } }),
+      // Primero se ve el grupo por dentro y ahí se entra. Al cerrarlo se vuelve a Inicio, no a Grupos.
+      titulo: t.ritmo.entraGrupo,
+      dentro: <Publicos cargando={publicos.isPending} grupos={gruposDelPaso(publicos.data ?? [], mio.liga)} alAbrir={(id) => router.navigate({ pathname: "/grupo/[id]", params: { id, desde: "inicio" } })} />,
       otros: [{ texto: t.ritmo.tengoCodigo, alTocar: () => router.navigate({ pathname: "/grupos", params: { hoja: "codigo" } }), testID: "paso-codigo" }, saltar(3)],
     }),
     4: () => ({
@@ -88,10 +93,10 @@ export function InicioPasos({ mio }: { mio: Activo }) {
 type Otro = { texto: string; alTocar: () => void; testID: string };
 type PropsTarjeta = {
   lugar: number; total: number; faltan: number; titulo: string; nota?: string; icono?: boolean;
-  boton: string; ocupado?: boolean; alTocar: () => void; otros?: Otro[];
+  boton?: string; ocupado?: boolean; alTocar?: () => void; dentro?: ReactNode; otros?: Otro[];
 };
 
-function Tarjeta({ lugar, total, faltan, titulo, nota, icono, boton, ocupado, alTocar, otros }: PropsTarjeta) {
+function Tarjeta({ lugar, total, faltan, titulo, nota, icono, boton, ocupado, alTocar, dentro, otros }: PropsTarjeta) {
   return (
     <View style={e.tarjeta} testID={`paso-${lugar}`}>
       <View style={e.entre}>
@@ -108,12 +113,33 @@ function Tarjeta({ lugar, total, faltan, titulo, nota, icono, boton, ocupado, al
           {nota ? <Text style={e.nota}>{nota}</Text> : null}
         </View>
       </View>
-      <View style={e.fondoBoton}><Boton papel="claro" texto={boton} ocupado={ocupado} alPulsar={alTocar} testID="paso-boton" /></View>
+      {dentro}
+      {boton && alTocar ? <View style={e.fondoBoton}><Boton papel="claro" texto={boton} ocupado={ocupado} alPulsar={alTocar} testID="paso-boton" /></View> : null}
       {otros ? (
         <View style={e.otros}>
           {otros.map((o) => <Pressable key={o.testID} onPress={o.alTocar} style={e.otro} accessibilityRole="button" testID={o.testID}><Text style={e.otroTexto}>{o.texto}</Text></Pressable>)}
         </View>
       ) : null}
+    </View>
+  );
+}
+
+/** Los grupos públicos de su liga, dentro de la tarjeta (artefacto 97 · A). */
+function Publicos({ cargando, grupos, alAbrir }: { cargando: boolean; grupos: GrupoPublico[]; alAbrir: (id: string) => void }) {
+  if (cargando) return <ActivityIndicator color="#fff" style={e.cargando} />;
+  if (grupos.length === 0) return null;
+  return (
+    <View style={e.grupos}>
+      {grupos.map((g, i) => (
+        <Pressable key={g.id} onPress={() => alAbrir(g.id)} style={({ pressed }) => [e.grupo, i > 0 && e.grupoRaya, pressed && e.grupoTocado]} accessibilityRole="button" accessibilityLabel={g.nombre} testID={`paso-grupo-${g.id}`}>
+          <CaraGrupo g={g} tamano={46} />
+          <View style={e.textos}>
+            <Text style={e.grupoNombre} numberOfLines={1}>{g.nombre}</Text>
+            <Text style={e.grupoGente}>{g.miembros} {g.miembros === 1 ? t.grupos.miembro : t.grupos.miembros}</Text>
+          </View>
+          <Svg width={10} height={16} viewBox="0 0 10 16" fill="none"><Path d="M2 2l6 6-6 6" stroke={color.tinta3} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" /></Svg>
+        </Pressable>
+      ))}
     </View>
   );
 }
@@ -153,6 +179,13 @@ const e = StyleSheet.create({
   titulo: { fontFamily: fuente.titulo, fontSize: 25, lineHeight: 30, color: "#fff", letterSpacing: -0.6 },
   nota: { fontFamily: fuente.textoMedio, fontSize: 15, lineHeight: 20, color: "#fff", fontVariant: ["tabular-nums"] },
   fondoBoton: { borderRadius: radio.boton, backgroundColor: "#fff" },
+  cargando: { height: 66 },
+  grupos: { borderRadius: radio.boton, backgroundColor: "#fff", overflow: "hidden" },
+  grupo: { flexDirection: "row", alignItems: "center", gap: 12, paddingLeft: 10, paddingRight: 16, paddingVertical: 10 },
+  grupoRaya: { borderTopWidth: 1, borderTopColor: color.linea },
+  grupoTocado: { backgroundColor: color.velo },
+  grupoNombre: { fontFamily: fuente.titulo, fontSize: 16, lineHeight: 21, color: color.tinta, letterSpacing: -0.2 },
+  grupoGente: { fontFamily: fuente.texto, fontSize: 13, lineHeight: 17, color: color.tinta2, fontVariant: ["tabular-nums"] },
   otros: { flexDirection: "row", justifyContent: "space-around", marginVertical: -6 },
   otro: { minHeight: 44, paddingHorizontal: 12, alignItems: "center", justifyContent: "center" },
   otroTexto: { fontFamily: fuente.textoNegro, fontSize: 14, color: "#fff" },

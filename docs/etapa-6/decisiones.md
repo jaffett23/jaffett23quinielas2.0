@@ -2526,6 +2526,14 @@ grupo» arriba. Al cerrarla se vuelve a Inicio, no a Grupos.
 A las 12:09 CDMX eligió **un grupo público de la casa en cada liga**: creados ese día en producción los seis
 «Jaffett23 ‹liga›», de quiniela, a nombre de su cuenta, con la portada del 23 y Pronos dentro.
 
+**Elegido 29 dic 2026, 12:10 CDMX:** D1 **A** (tres a la vista), D2 un grupo de la casa por liga, D3 «Crear
+grupo» sale del paso (sigue en Grupos; se queda «Tengo un código»), D4 solo quiniela y solo de su liga.
+**Construido** el mismo día, sin tocar la base: `gruposDelPaso` en `packages/reglas/src/ritmo.ts` (con prueba)
+filtra y ordena lo que ya da `grupos_publicos`; `ritmo/Pasos.tsx` pinta la lista; `/grupo/[id]?desde=inicio`
+regresa a Inicio al cerrar. Sin grupos en su liga quedan «Tengo un código» y «Ahora no». Probado en el
+navegador a 390 y 360 px con respuestas simuladas: ver, cerrar sin entrar, entrar y pasar al paso 4. Sin
+probar en teléfono ni con una cuenta real.
+
 ## 20. Elegir equipo dentro de un grupo de Último en pie (pedido 22 dic 2026, 10:34 CDMX)
 
 - Braulio: «El botón de ahorita o no se entiende o no se ve». Paso 1 · artefacto
