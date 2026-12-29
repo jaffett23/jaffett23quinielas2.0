@@ -2520,6 +2520,9 @@ pruebas: el paso invita a crear un grupo a cualquiera que llega, en vez de unirs
 `97-paso-3-grupo-publico.html`: **A** tres a la vista (recomendada), **B** uno a la vez, **C** catálogo en
 hoja. Espera elección, y decidir qué pasa en las ligas sin grupo público: el 29 dic había de quiniela 2 en
 la NFL, 1 en Liga MX, LaLiga y Champions, y ninguno en Premier ni Serie A.
+A las 12:06 CDMX pidió que **primero se vea el grupo y luego se entre**: tocarlo abre la pantalla del grupo
+que ya existe (`/grupo/[id]`, que a quien no es miembro le enseña tabla, jornada y miembros) con «Entrar al
+grupo» arriba. Al cerrarla se vuelve a Inicio, no a Grupos.
 
 ## 20. Elegir equipo dentro de un grupo de Último en pie (pedido 22 dic 2026, 10:34 CDMX)
 
