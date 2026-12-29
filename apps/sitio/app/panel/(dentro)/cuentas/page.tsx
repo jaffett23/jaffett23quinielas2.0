@@ -2,14 +2,14 @@
  * Cuentas (artefacto 69 · 2 B «Tarjetas», elegido el 18 dic 2026): se recorren, no solo se
  * buscan. Cada persona es una tarjeta con su Blobatar; los filtros son los mismos cortes del
  * tablero y cuentan igual (`admin_lista_cuentas`, 078). La ficha y sus acciones no cambian:
- * suspender o reactivar. Nunca marcadores ni contraseñas.
+ * suspender o reactivar, y Persona o Tester (artefacto 99 · A, 098). Nunca marcadores ni contraseñas.
  */
 import Link from "next/link";
 import { CUENTAS as C, FILTRO_CUENTAS, ORDEN_CUENTAS, cuando, elDia, hasta } from "../../../../lib/panel-textos";
 import { blobDe, extrasDe, paginas, urlCuentas } from "../../../../lib/panel-piezas";
 import { llamar } from "../../../../lib/supabase-servidor";
 import { Accion } from "../../Accion";
-import { reactivar, suspender } from "../../acciones";
+import { marcarTester, reactivar, suspender } from "../../acciones";
 import type { Cuenta, ListaCuentas, PiezaBase } from "../../tipos";
 import { Resultado } from "../Resultado";
 
@@ -34,7 +34,7 @@ export default async function Cuentas({ searchParams }: { searchParams: Promise<
   return (
     <>
       <h1>{C.titulo}</h1>
-      <p className="sub">{C.personas(lista.total)}</p>
+      <p className="sub">{C.personas(filtro === "todas" && !buscar ? lista.conteos.todas ?? lista.total : lista.total)}{filtro === "todas" && !buscar && lista.conteos.testers ? ` · ${C.sinTesters((lista.conteos.todas ?? 0) - lista.conteos.testers)}` : null}</p>
       <Resultado hecho={q.hecho} error={q.error} />
       <form className="busca" role="search" action="/panel/cuentas">
         {filtro !== "todas" ? <input type="hidden" name="filtro" value={filtro} /> : null}
@@ -44,8 +44,8 @@ export default async function Cuentas({ searchParams }: { searchParams: Promise<
       </form>
       <div className="filtros-cuentas">
         <nav className="filtros" aria-label="Filtros">
-          {FILTRO_CUENTAS.map(([k, v]) => (
-            <Link key={k} href={urlCuentas({ filtro: k, orden, q: buscar })} aria-current={filtro === k ? "page" : undefined}>{v} <b>{lista.conteos[k] ?? 0}</b></Link>
+          {FILTRO_CUENTAS.filter(([k]) => k !== "testers" || lista.conteos.testers != null).map(([k, v]) => (
+            <Link key={k} className={k === "testers" ? "prueba" : undefined} href={urlCuentas({ filtro: k, orden, q: buscar })} aria-current={filtro === k ? "page" : undefined}>{v} <b>{lista.conteos[k] ?? 0}</b></Link>
           ))}
         </nav>
         <form className="orden" action="/panel/cuentas">
@@ -63,14 +63,15 @@ export default async function Cuentas({ searchParams }: { searchParams: Promise<
             <ul className="rejilla">
               {lista.filas.map((f) => (
                 <li key={f.id}>
-                  <Link className={`tarj${c?.id === f.id ? " elegida" : ""}`} href={urlCuentas({ ...aqui, cuenta: f.id })} aria-current={c?.id === f.id ? "true" : undefined}>
+                  <Link className={`tarj${f.tester ? " prueba" : ""}${c?.id === f.id ? " elegida" : ""}`} href={urlCuentas({ ...aqui, cuenta: f.id })} aria-current={c?.id === f.id ? "true" : undefined}>
                     <span className="blob" dangerouslySetInnerHTML={{ __html: blobDe(f, extras) }} />
                     <b>{f.usuario}</b>
                     <span className="tenue">{f.pais} · {C.ultima(f.ultima)}</span>
                     <span className="tenue">{C.predicciones(f.predicciones_30)}</span>
-                    {f.es_ia || f.interna || f.suspendida || f.borrado || !f.avisos ? (
+                    {f.es_ia || f.tester || f.interna || f.suspendida || f.borrado || !f.avisos ? (
                       <span className="marcas">
                         {f.es_ia ? <span className="chip reclamo">{C.ia}</span> : null}
+                        {f.tester ? <span className="chip prueba">{C.tester}</span> : null}
                         {f.interna ? <span className="chip">{C.interna}</span> : null}
                         {f.suspendida ? <span className="chip rojo">{C.suspendida}</span> : null}
                         {f.borrado ? <span className="chip alerta">{C.borrandose}</span> : null}
@@ -109,6 +110,13 @@ export default async function Cuentas({ searchParams }: { searchParams: Promise<
               </dl>
               {c.grupos.length ? <div><p className="tenue" style={{ margin: "0 0 4px" }}>Grupos</p><ul style={{ margin: 0, paddingLeft: 18 }}>{c.grupos.map((g) => <li key={g.id}><Link href={`/panel/grupos?grupo=${g.id}`}>{g.nombre}</Link>{g.administra ? " · administra" : ""}</li>)}</ul></div> : null}
             </div>
+            {c.tester != null && !c.es_ia ? (
+              <form action={marcarTester} className="tipo-cuenta" role="group" aria-label={C.tipo}>
+                <input type="hidden" name="volver" value={volver} /><input type="hidden" name="usuario" value={c.id} />
+                <button type="submit" name="tester" value="no" aria-pressed={!c.tester} disabled={!c.tester}>{C.persona}</button>
+                <button type="submit" name="tester" value="si" aria-pressed={c.tester} disabled={c.tester}>{C.tester}</button>
+              </form>
+            ) : null}
             <div className="acciones">
               {c.es_admin || c.es_ia ? <p className="tenue">{c.es_ia ? "La cuenta de Pronos no se suspende." : "Una cuenta que administra no se suspende desde aquí."}</p>
                 : c.suspendida_hasta ? <Accion titulo="Reactivar la cuenta" accion={reactivar} volver={volver} campos={{ usuario: c.id }} confirmar="Reactivar" />

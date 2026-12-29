@@ -48,7 +48,7 @@ export function Cajon({ clave, def, otro, titulo, lista, extras }: Props) {
             <li key={f.id}>
               <Link href={urlCuentas({ filtro: lista.filtro, cuenta: f.id })}>
                 <span className="mini" dangerouslySetInnerHTML={{ __html: blobDe(f, extras) }} />
-                <span><b>{f.usuario}</b>{f.es_ia ? <> <span className="chip reclamo">{C.ia}</span></> : null}<small>{f.pais} · {C.predicciones(f.predicciones_30)}</small></span>
+                <span><b>{f.usuario}</b>{f.es_ia ? <> <span className="chip reclamo">{C.ia}</span></> : null}{f.tester ? <> <span className="chip prueba">{C.tester}</span></> : null}<small>{f.pais} · {C.predicciones(f.predicciones_30)}</small></span>
                 <span className="tenue">{C.ultima(f.ultima)}</span>
               </Link>
             </li>

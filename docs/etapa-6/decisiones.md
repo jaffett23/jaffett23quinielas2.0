@@ -2887,4 +2887,12 @@ separarlos y saber que no llegaron de las campañas en redes sociales».
 - Un tester de Android **cuenta** en las métricas de uso: no lleva `cuenta_interna`, que además lo borra de la lista de Cuentas
   y lo deja sin coronación.
 - Artefacto 99 (`99-testers-en-el-panel.html`): A entre las demás con sello (recomendada), B franja aparte, C pestaña con tabla.
-  D2 en el Tablero, D3 marcarlos desde la ficha, D4 visitas por red. **Espera su elección; nada construido.**
+  D2 en el Tablero, D3 marcarlos desde la ficha, D4 visitas por red.
+- **Elegida la A** (29 dic, 17:25 CDMX: «Con la A esta bien»); D2 a D4, como se recomendaron.
+- **098**: `perfiles_privado.es_tester` es solo una etiqueta, ningún total cambia. Nace con cinco marcados: sergioclfonta,
+  davidtineo309, roedmad, zdevelop96 y luiggivalles. `admin_marcar_tester` no pide motivo y queda en Auditoría.
+- Se ve en Cuentas (sello, filtro, «N sin los testers» y Persona o Tester en la ficha), en el cajón del Tablero, en
+  «Registradas» y junto a las nuevas de «Quien llega». Las visitas por red no llevan nombre: ahí no se separan.
+- El subtítulo de Cuentas ya no suma a Pronos: dice lo mismo que el filtro «Todas».
+- Probado: ensayo 8/8 en copia local; en el navegador a 1280 y 390 px contra esa copia, marcando y desmarcando.
+  Sin la 098 aplicada, el panel se ve como antes.

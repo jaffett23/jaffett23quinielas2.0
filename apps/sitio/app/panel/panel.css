@@ -267,3 +267,11 @@ table.lista { width: 100%; border-collapse: collapse; }
 .embudo-pasos { list-style: none; margin: 0; padding: 12px 14px 0; display: grid; gap: 8px; }
 .embudo-pasos li { display: grid; grid-template-columns: minmax(0, 230px) minmax(56px, 1fr) 40px; gap: 12px; align-items: center; font-size: 14px; }
 .embudo-pasos b { text-align: right; font-variant-numeric: tabular-nums; }
+/* Los testers (098, artefacto 99 · A): cuentan igual, se distinguen en azul. */
+.chip.prueba { background: #E1EEFC; color: #0F5FAE; }
+.tarj.prueba:not(.elegida) { background: #F3F8FE; border: 1.5px dashed #1F86EA; }
+.filtros a.prueba:not([aria-current="page"]) { border: 1px dashed #1F86EA; color: #0F5FAE; }
+.filtros a.prueba:not([aria-current="page"]) b { color: inherit; }
+.tipo-cuenta { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tipo-cuenta button { font: inherit; font-weight: 700; min-height: 44px; border-radius: 12px; border: 1px solid var(--linea); background: #fff; color: var(--tinta); cursor: pointer; }
+.tipo-cuenta button[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: #fff; cursor: default; }

@@ -20,7 +20,7 @@ export function Embudo({ d }: { d: Datos }) {
               {filas.map((f) => (
                 <tr key={f.semana}>
                   <th scope="row">{T.semana(f.semana)}{f.completa ? null : <span className="tenue"> · {T.enCurso}</span>}</th>
-                  {f.celdas.map((c, i) => <td key={T.columnas[i + 1]}>{c.texto}{c.parte != null ? <span className="tenue"> {c.parte} %</span> : null}</td>)}
+                  {f.celdas.map((c, i) => <td key={T.columnas[i + 1]}>{c.texto}{c.parte != null ? <span className="tenue"> {c.parte} %</span> : null}{c.nota ? <span className="tenue"> · {c.nota}</span> : null}</td>)}
                 </tr>
               ))}
             </tbody>

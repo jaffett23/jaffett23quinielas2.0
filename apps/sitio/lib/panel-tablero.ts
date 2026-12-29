@@ -44,7 +44,7 @@ export function tarjetas(t: Tablero): Tarjeta[] {
   const adher = adherencia(a.dia_promedio, a.mes);
   const vuelven = pct(a.vuelven, a.semana_antes);
   return [
-    { clave: "registradas", rotulo: T.registradas, cifra: cifra.format(r.total), cambio: cambio(r.total, r.antes), grafico: barritas(r.serie, t.hoy, T.nRegistradas), pie: T.pieRegistradas(r.de_v1, r.nuevas_7d), pie2: T.paises(r.paises) },
+    { clave: "registradas", rotulo: T.registradas, cifra: cifra.format(r.total), cambio: cambio(r.total, r.antes), grafico: barritas(r.serie, t.hoy, T.nRegistradas), pie: T.pieRegistradas(r.de_v1, r.nuevas_7d) + (r.testers ? ` · ${T.testers(r.testers)}` : ""), pie2: T.paises(r.paises) },
     { clave: "hoy", rotulo: T.activasHoy, cifra: cifra.format(a.hoy), cambio: cambio(a.hoy, a.hoy_antes), grafico: barritas(a.serie, t.hoy, T.personas), pie: T.pieHoy(t.hoy) },
     { clave: "semana", rotulo: T.activasSemana, cifra: cifra.format(a.semana), cambio: cambio(a.semana, a.semana_antes), grafico: { tipo: "medidor", parte: pct(a.semana, r.total), tono: "azul" }, pie: T.pieSemana(pct(a.semana, r.total)) },
     { clave: "mes", rotulo: T.activasMes, cifra: cifra.format(a.mes), cambio: null, grafico: { tipo: "medidor", parte: adher, tono: "azul" }, pie: T.pieMes(adher, Math.round((adher / 100) * 30)) },

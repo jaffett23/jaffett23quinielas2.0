@@ -5,7 +5,7 @@
 import type { Embudo, SemanaEmbudo } from "../app/panel/tipos.ts";
 import { EMBUDO as T, cifra } from "./panel-textos.ts";
 
-export type Celda = { texto: string; parte: number | null };
+export type Celda = { texto: string; parte: number | null; nota?: string };
 export type Renglon = { semana: string; completa: boolean; celdas: Celda[] };
 
 /** El lunes de la semana de un día (AAAA-MM-DD). */
@@ -32,7 +32,7 @@ export function renglones(e: Embudo): Renglon[] {
     const nada: Celda = { texto: "—", parte: null };
     return {
       semana: s.semana, completa: s.completa,
-      celdas: [{ texto: cifra.format(s.nuevas), parte: null }, de(s.jugaron), de(s.pronto), sabe ? de(s.volvieron) : nada, sabe ? de(s.juega_y_vuelve) : nada, de(s.segunda), de(s.gente), de(s.otro)],
+      celdas: [{ texto: cifra.format(s.nuevas), parte: null, nota: s.testers ? T.testers(s.testers) : undefined }, de(s.jugaron), de(s.pronto), sabe ? de(s.volvieron) : nada, sabe ? de(s.juega_y_vuelve) : nada, de(s.segunda), de(s.gente), de(s.otro)],
     };
   });
 }
