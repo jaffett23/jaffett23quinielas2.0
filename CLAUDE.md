@@ -287,7 +287,7 @@ packages/reglas/           las reglas puras · puntos, tablas, Último en pie, P
 packages/ingesta/          API-Sports → base · detalle, noticias, Pronos, avisos, incidencias
 packages/datos/            el cliente de Supabase y los tipos de la base
 packages/legal/            términos, privacidad y reglas · español e inglés, versionados
-supabase/migrations/       001 a 099, se aplican en orden
+supabase/migrations/       001 a 100, se aplican en orden
 supabase/functions/        revisar-imagen · el filtro de la imagen de grupo
 supabase/migracion-v1/     los seis pasos del relevo desde la v1 y su LEEME
 scripts/                   apple-secreto.mjs · tienda-apple.mjs
@@ -331,7 +331,7 @@ docs/proveedores/          qué se puede pedir a API-Sports y qué tiene ESPN
 
 Y en el sitio (`apps/sitio/lib/`): `app-destino.ts` (a dónde manda `/app` según el aparato),
 `ligas-publicas.ts` (títulos y descripciones de las páginas por liga), la hora del panel
-(`deCampo`/`paraCampo`, Ciudad de México ↔ UTC) `panel-piezas.ts` (las piezas y el Blobatar en el panel), `panel-embudo.ts` («Quien llega»: juega y vuelve, semanas y pasos, a partir de `admin_embudo()`, 085), `panel-minijuegos.ts` (cuánta gente juega y cuánto tiempo, `admin_minijuegos()`, 090), `panel-correo.ts` (el correo de las 8:00, cron `/api/cron/resumen`) y `panel-tablero.ts` (las diez tarjetas del
+(`deCampo`/`paraCampo`, Ciudad de México ↔ UTC) `panel-piezas.ts` (las piezas y el Blobatar en el panel), `panel-llegadas.ts` (de qué red llegó cada cuenta, 099 y 100), `panel-embudo.ts` («Quien llega»: juega y vuelve, semanas y pasos, a partir de `admin_embudo()`, 085), `panel-minijuegos.ts` (cuánta gente juega y cuánto tiempo, `admin_minijuegos()`, 090), `panel-correo.ts` (el correo de las 8:00, cron `/api/cron/resumen`) y `panel-tablero.ts` (las diez tarjetas del
 Tablero: cambio en número, porcentajes y pies, a partir de `admin_tablero()`, 076).
 
 ## Skills instaladas

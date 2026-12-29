@@ -252,7 +252,7 @@ export const CAJON: Record<string, { filtro: string; titulo: string; otro?: { fi
 
 export const CUENTAS = {
   titulo: "Cuentas",
-  buscar: "Usuario o correo", buscarBoton: "Buscar", ordenar: "Ordenar",
+  buscar: "Usuario o correo", buscarBoton: "Buscar", ordenar: "Ordenar", aplicar: "Aplicar",
   cerrar: "Cerrar", enCuentas: "Abrir en Cuentas", nadie: "Nadie en esta lista.",
   personas: (n: number) => plural(n, "persona", "personas"),
   ultima: (iso: string | null) => haceMin(iso),
@@ -263,6 +263,19 @@ export const CUENTAS = {
   ia: "IA", interna: "Interna", persona: "Persona", tipo: "Etiqueta de la cuenta",
   etiqueta: { tester: "Tester", amigo: "Amigos", familia: "Familia" },
   sinEtiqueta: (n: number) => `${cifra.format(n)} sin etiqueta`, sinAvisos: "Sin avisos", suspendida: "Suspendida", borrandose: "Borrándose",
+};
+
+/** De dónde llegó una cuenta: las redes y, en las que tienen varios enlaces (docs/etapa-6/73), cuál. */
+export const LLEGADA = {
+  porCual: "Llegó por", opcion: (nombre: string, n: number) => `${nombre} (${cifra.format(n)})`,
+  redes: {
+    ig: "Instagram", fb: "Facebook", tt: "TikTok", wa: "WhatsApp", yt: "YouTube", pauta: "Anuncios", inv: "Invitación", qr: "Código QR",
+    directo: "Sin enlace", "app-iphone": "App de iPhone", "app-android": "App de Android", "version-anterior": "Versión anterior",
+    tester: "Testers", amigo: "Amigos", familia: "Familia", "sin-dato": "Sin dato",
+  } as Record<string, string>,
+  enlaces: {
+    ig: "perfil", igh: "historia", "igh-personal": "tu historia", fb: "página", fbg: "grupos de aficionados", "fb-personal": "tu cuenta", wa: "chats", wac: "canal",
+  } as Record<string, string>,
 };
 
 /** Lo que gasta Pronos (6 · A, en Salud). Precios por millón de tokens, en dólares. */

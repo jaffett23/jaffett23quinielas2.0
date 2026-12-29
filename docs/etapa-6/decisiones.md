@@ -2907,8 +2907,11 @@ Braulio: «Igual identificar de donde viene cada usuario si es que se supo». En
   `cuenta_llegada` dice, en este orden: etiqueta, red, versión anterior, app de la tienda (por la visita del día del alta) o nada.
 - Quien se registra en la app de la tienda no trae red: la tienda no la dice.
 - Artefacto 100 (`100-de-que-red-llego.html`): A sello en cada cuenta, B reparto arriba (recomendada), C juntas por red.
-  D1 a D3 por responder; la vista no se construye hasta entonces. La base ya entrega `llegada` y `llegadas`.
+  **Elegido** (29 dic, 17:51 CDMX): D1 **A**; D2 testers, amigos y familia dicen su etiqueta; D3 los enlaces de una red van
+  juntos y la ficha dice cuál fue. Construido en Cuentas: sello, menú «Llegó por» y renglón en la ficha.
+- **100**: `red_de` junta en el filtro los enlaces de una red (gemela de `redDe`). Sin ella, el menú solo halla el enlace exacto.
 - **Etiquetas**: Braulio pasó a sus amigos y a su familia «para que los etiquetes así», igual que los testers: cuentan en
   todo. Una cuenta lleva una sola (`admin_etiquetar`; `es_tester` sigue y `relacion` guarda amigo o familia). Mismo sello del
   artefacto 99 · A, en verde y ámbar. Quién es quién no se escribe en el repositorio: se marca en la base.
-- Probado: ensayo 11/11 en copia local y el panel a 1280 y 390 px contra esa copia. Sin probar en producción hasta aplicar la 099.
+- Probado: ensayo 11/11 en copia local y el panel a 1280 y 390 px contra esa copia. 099 APLICADA por Braulio el 29 dic 2026,
+  ~17:50 CDMX; ensayo en producción 11/11. Las 11 cuentas de amigos y familia, marcadas ese día.

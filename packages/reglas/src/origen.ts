@@ -101,3 +101,9 @@ export function detalleDeVisita(destino: DestinoVisita, android: boolean): Detal
 export function viaDeAlta(plataforma: string, telefonoAndroid = false): "web" | "web_android" | "app_ios" | "app_android" {
   return plataforma === "ios" ? "app_ios" : plataforma === "android" ? "app_android" : telefonoAndroid ? "web_android" : "web";
 }
+
+const FAMILIAS: [RegExp, string][] = [
+  [/^igh?(-|$)/, "ig"], [/^fbg?(-|$)/, "fb"], [/^wac?(-|$)/, "wa"], [/^tt(-|$)/, "tt"], [/^yt(-|$)/, "yt"], [/^pauta(-|$)/, "pauta"],
+];
+/** La red a la que pertenece un enlace: Instagram, Facebook y WhatsApp tienen varios. Gemela de `red_de` (100). */
+export const redDe = (llegada: string): string => FAMILIAS.find(([r]) => r.test(llegada))?.[1] ?? llegada;
