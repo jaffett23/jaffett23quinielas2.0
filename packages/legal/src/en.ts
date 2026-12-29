@@ -140,7 +140,7 @@ const privacidad: TextoLegal = {
         ["Log of notifications and your preferences", "Generated when they are sent and when you set them"],
         ["App diagnostics", "Only if you tap «Send diagnostics»: app and system versions and the update log"],
         ["The days you open the app and your first steps", "One is noted per day when you open it (the day, iPhone, Android or web, and the time), when you started playing, which steps you skipped and whether you have seen your first result: to guide you as you start and to count how many people play and how many come back"],
-        ["The minigames you play", "Added up per day and mode: how many games, how many you finish and for how long. It tells us how many people play them and helps us improve them"],
+        ["The minigames you play", "Added up per day and mode: how many games, how many you finish and for how long. It tells us how many people play them and helps us improve them. If a game can pay Chispas, how it started is also kept, to check the win, and deleted after 7 days"],
         ["Step count, without names", "How many phones reached each step of sign-up and the first pool, per day. It is a number: it does not store who, your IP address or an identifier"],
         ["Google email for the Android test", "Only if you ask to join the test from the web app on Android. It is used to add you to the Google Play testers list and is deleted when the app is released in the store"],
         ["IP address and technical data of your visits", "They stay in the server logs, as with any online service"],
@@ -358,7 +358,7 @@ const reglas: TextoLegal = {
       { p: "Fantasy has a ranking for the edition and for each round, in your country and with your friends. Equal points share the place, podium included (1, 1, 3): there is no tiebreak here. Someone else's squad becomes visible as their players lock, like pick'em predictions." },
     ] },
     { id: "chispas", titulo: "Challenges and Chispas", bloques: [
-      { p: "Weekly challenges and achievements pay Chispas, the game's currency. Chispas are used in your Blobatar's accessory store. They have no monetary value, cannot be bought, cannot be transferred —except through the payout of a Social Pot— and cannot be exchanged for anything outside the game. The amount of each challenge is published in the app and may change." },
+      { p: "Weekly challenges and achievements pay Chispas, the game's currency. So does your first win of the day in the Last Thread minigame, if you play it yourself and against Pronos. Chispas are used in your Blobatar's accessory store. They have no monetary value, cannot be bought, cannot be transferred —except through the payout of a Social Pot— and cannot be exchanged for anything outside the game. The amount of each challenge is published in the app and may change." },
     ] },
     { id: "cambios", titulo: "If these rules change", bloques: [
       { p: "These rules carry a version and date. A change affecting how points are earned is announced before it takes effect and is never applied retroactively: what has already been played stays as it was." },
