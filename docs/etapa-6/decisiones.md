@@ -2859,3 +2859,5 @@ que tienen scroll» y «mejor lo haga difuminado, o como yo le digo semitranspar
 - En la web lleva más velo: Chromium a densidad 3 deja escapar texto nítido cerca del borde de abajo del desenfoque.
 - Probado en el navegador a 390 px, con el camino normal y con el de Android forzado: las cinco pestañas, el minijuego que esconde la
   barra y volver. Los paquetes de iOS y Android compilan. **Sin probar en un teléfono**, ni el desenfoque nativo ni su costo.
+- **A los probadores** (Braulio, 10:40 CDMX, «Sí, a los probadores»): OTA `production` solo Android 2.1.1, grupo 6d6d9433, desde la rama
+  `claude/project-thread-5d9z1z`. `preview` 2.1.0: b8a6e133. Falta su visto bueno para main (con eso llega a la web) y para iPhone.
