@@ -82,7 +82,8 @@ nueva con «jalar para recargar», usa eso.
 30–60 s y el mercado no: con la pantalla abierta al pasar de la jornada 18 a la 19 de la Premier (30 de diciembre de 2026),
 la cancha ya decía «Jornada 19» con los candados y los ceros de la 18, y no dejaba cambiar a esos jugadores. La base
 estaba bien. *Desde entonces:* `useMercado` lleva la jornada en la llave y, mientras llega el nuevo, enseña los
-precios sin los cierres viejos.
+precios sin los cierres viejos. En production desde el 30 de diciembre de 2026 (2.1.1, 2.1.0 y 2.0.0; Android 2.1.1 = main
+más la barra de `claude/project-thread-5d9z1z`, que sigue fuera de main).
 
 **Dos llaves iguales en un `StyleSheet.create` no dan error: gana la última.** Pasó con
 `renglon` en `Avisos.tsx`.
