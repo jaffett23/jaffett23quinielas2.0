@@ -2925,4 +2925,7 @@ Braulio pidió una foto para los grupos públicos de quiniela de cada liga, con 
 Sin escudos, logotipos ni trofeos. 16:9 a 1280 × 720, con lo importante al centro porque el cuadro chico sale
 del centro de la misma imagen. A y B son renders de Blender (`fuente/a.py`, `b.py`, con `pip install bpy`);
 C es SVG (`fuente/c.py`). Vistas en una maqueta a 390 px con las medidas de la app, no en la app misma.
-**Espera elección.** Nada cambia en los grupos hasta entonces.
+**Elegida C, el cartel, 30 dic 2026, 13:55 CDMX.** Las seis fotos viven en `apps/sitio/public/fotos-grupos/` y se
+sirven desde el sitio: el grupo solo guarda la dirección (`imagen_url`, con `imagen_estado = 'aprobada'`), así que se
+ven en todas las versiones de la app sin actualizarla. No gastan el tope de fotos. Se deshace con la portada
+`veintitres`. Falta el sí de Braulio para ponerlas en los grupos.
