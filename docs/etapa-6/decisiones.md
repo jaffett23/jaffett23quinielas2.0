@@ -2910,6 +2910,7 @@ Braulio: «Igual identificar de donde viene cada usuario si es que se supo». En
   **Elegido** (29 dic, 17:51 CDMX): D1 **A**; D2 testers, amigos y familia dicen su etiqueta; D3 los enlaces de una red van
   juntos y la ficha dice cuál fue. Construido en Cuentas: sello, menú «Llegó por» y renglón en la ficha.
 - **100**: `red_de` junta en el filtro los enlaces de una red (gemela de `redDe`). Sin ella, el menú solo halla el enlace exacto.
+  APLICADA por Braulio el 29 dic 2026, ~18:04 CDMX; ensayo en producción 4/4.
 - **Etiquetas**: Braulio pasó a sus amigos y a su familia «para que los etiquetes así», igual que los testers: cuentan en
   todo. Una cuenta lleva una sola (`admin_etiquetar`; `es_tester` sigue y `relacion` guarda amigo o familia). Mismo sello del
   artefacto 99 · A, en verde y ámbar. Quién es quién no se escribe en el repositorio: se marca en la base.
