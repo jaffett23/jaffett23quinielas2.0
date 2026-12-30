@@ -2928,4 +2928,7 @@ C es SVG (`fuente/c.py`). Vistas en una maqueta a 390 px con las medidas de la a
 **Elegida C, el cartel, 30 dic 2026, 13:55 CDMX.** Las seis fotos viven en `apps/sitio/public/fotos-grupos/` y se
 sirven desde el sitio: el grupo solo guarda la dirección (`imagen_url`, con `imagen_estado = 'aprobada'`), así que se
 ven en todas las versiones de la app sin actualizarla. No gastan el tope de fotos. Se deshace con la portada
-`veintitres`. Falta el sí de Braulio para ponerlas en los grupos.
+`veintitres`. **Puestas en producción el 30 dic 2026, ~14:06 CDMX**, en los seis grupos públicos de
+quiniela con los que Braulio se quedó tras archivar los tres repetidos: «Liga Mx», «La Liga EA», «La Champions»,
+«Jaffett23 NFL», «Jaffett23 Serie A» y «Jaffett23 Premier League». Antes, «Liga Mx» y «La Champions» tenían fotos
+subidas por él (siguen en el almacén `grupos`), «La Liga EA» la portada `cancha` y los otros tres `veintitres`.
