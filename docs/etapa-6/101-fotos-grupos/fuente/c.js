@@ -1,0 +1,2 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:960,height:540},deviceScaleFactor:+process.argv[2]||1});
+for(const k of ['liga-mx','laliga','premier','serie-a','champions','nfl']){await p.setContent('<style>body{margin:0}svg{display:block}</style>'+fs.readFileSync(`/tmp/f/c-${k}.svg`,'utf8'));await p.screenshot({path:`/tmp/f/c-${k}.png`})}await b.close()})()

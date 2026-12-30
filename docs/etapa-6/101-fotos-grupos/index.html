@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotos de los grupos públicos</title>
+<meta name="claude:search" content="Artefacto de diseño de una app de quinielas: tres juegos de seis fotos para los grupos públicos de Liga MX, NFL, LaLiga, Premier League, Serie A y Champions League. Balón en la cancha, afición de personajes de gelatina y cartel ilustrado, cada uno probado en un teléfono a tamaño real.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap">
+<style>
+/* Etapa 6 · 101. Las fotos de los grupos públicos de la casa. Medidas de apps/movil:
+   portada 168 de alto, tarjeta del catálogo 74, cara de 46 en el paso 3 y de 42 en Grupos. */
+:root{--mag:#EF3093;--magt:#C81F78;--tinta:#0C0B12;--t2:#5F5C6B;--lima:#D8FF5E;--limat:#24330A;--linea:rgba(20,10,40,.1);--velo:rgba(20,10,40,.07);--t:"Bricolage Grotesque","Arial Black",sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--tinta);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid #1F86EA;outline-offset:3px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+main{max-width:1240px;margin:auto;padding:44px 16px 80px}
+h1{font:800 clamp(34px,5vw,54px)/1.03 var(--t);letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
+h2{font:800 clamp(28px,3.4vw,40px)/1.05 var(--t);letter-spacing:-.025em;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+h2 em{font:700 14px/1 "DM Sans",sans-serif;letter-spacing:0;background:var(--lima);color:var(--limat);padding:8px 12px;border-radius:99px}
+h3{font:800 21px/1.15 var(--t);margin:0 0 4px}
+p{margin:0;color:var(--t2);max-width:66ch}
+section{margin-top:64px}
+.op{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:40px;align-items:start;margin-top:22px}
+.seis{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.seis button{border-radius:20px;overflow:hidden;box-shadow:0 0 0 0 var(--mag);transition:box-shadow .15s}
+.seis button[aria-pressed=true]{box-shadow:0 0 0 4px var(--mag)}
+.seis span{display:block;aspect-ratio:16/9}
+.seis b{display:block;padding:9px 14px 11px;font-size:15px;background:#F7F5F8}
+.pc{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:7px;font-size:15.5px}
+.pc li{padding-left:20px;position:relative}
+.pc li:before{content:"";position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:50%;background:#18A058}.pc .c:before{background:#E5484D}
+.tel{border-radius:38px;padding:18px 14px 22px;display:grid;gap:14px;box-shadow:0 0 0 1px var(--linea),0 0 0 8px #F3F1F6,0 30px 60px -30px rgba(40,10,60,.45);background:radial-gradient(75% 30% at 0 4%,#FFC6E2,transparent),radial-gradient(70% 34% at 100% 90%,#C9E5FF,transparent),#fff}
+.port{position:relative;height:168px;border-radius:24px;overflow:hidden;color:#fff}
+.port:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,6,20,.28),transparent 38%,transparent 50%,rgba(8,6,20,.74))}
+.port div{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;font-size:13px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.port strong{display:block;font:800 24px/1.15 var(--t);letter-spacing:-.02em}
+.paso{background:var(--magt);color:#fff;border-radius:24px;padding:16px;display:grid;gap:12px}
+.paso>strong{font:800 22px/1.15 var(--t)}
+.gs{background:#fff;color:var(--tinta);border-radius:18px;overflow:hidden}
+.gr{display:flex;align-items:center;gap:12px;padding:9px 12px;width:100%}.gr+.gr{border-top:1px solid var(--linea)}
+.gr i{width:46px;height:46px;border-radius:14px;overflow:hidden;flex:none}
+.gr strong{display:block;font:800 16px/1.2 var(--t)}.gr small,.ct small{font-size:13px;color:var(--t2)}
+.cat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ct{background:#fff;border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--linea)}
+.ct i{display:block;height:74px}.ct div{padding:9px 10px 11px;line-height:1.35}.ct b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:960px){.op{grid-template-columns:minmax(0,1fr);gap:28px}.tel{width:100%;max-width:390px;margin:auto}}
+@media(max-width:480px){.seis{gap:10px}.seis button{border-radius:16px}.seis b{padding:8px 10px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Fotos de los grupos públicos</h1>
+<p>Tres juegos de seis fotos, una por liga. Toca una para verla como portada en el teléfono. Los nombres de los grupos son los reales; el número de miembros es de ejemplo.</p>
+<div id="ops"></div>
+</main>
+<script>
+{
+const L=[['liga-mx','Liga MX','Jaffett23 Liga MX'],['nfl','NFL','Jaffett23 NFL'],['laliga','LaLiga','Jaffett23 LaLiga'],['premier','Premier League','Jaffett23 Premier League'],['serie-a','Serie A','Jaffett23 Serie A'],['champions','Champions League','Jaffett23 Champions League']];
+const O=[{"id": "a", "t": "A · El balón en la cancha", "p": "Una foto de estadio, de noche y a ras de pasto. Cada liga cambia los colores del balón, la luz y lo que cae: confeti, lluvia o nieve.", "a": ["Balón verde, blanco y rojo sobre el pasto con confeti", "Balón de futbol americano de cuero sobre el pasto con nieve", "Balón rojo, blanco y amarillo con luz cálida", "Balón azul marino, blanco y rojo bajo la lluvia", "Balón azul y blanco con luz azul", "Balón azul marino y plata con confeti plateado"], "si": ["Es la que más parece una foto.", "Se lee como futbol al instante, a cualquier tamaño."], "no": ["En chico, cinco ligas comparten la misma forma: solo cambia el color."]}, {"id": "b", "r": 1, "t": "B · La afición", "p": "Los Blobatares en gelatina, con bufanda y algo propio de cada liga: sombrero, casco, lentes, gorro de lana, laurel o corona.", "a": ["Blobatar rosa con sombrero y bufanda verde, blanca y roja", "Blobatar azul con casco de futbol americano", "Blobatar rojo con lentes de sol y bufanda roja y amarilla", "Blobatar turquesa con gorro de lana y bufanda", "Blobatar naranja con laurel dorado y bufanda verde, blanca y roja", "Blobatar morado con corona dorada y bufanda azul"], "si": ["Solo puede ser de Jaffett23: son los personajes de la app y de los videos.", "Seis fondos y seis siluetas distintas: cada liga se reconoce en el cuadro chico."], "no": ["El futbol se entiende por la bufanda, no por un balón.", "En la portada, un nombre largo pasa por encima de la cara."]}, {"id": "c", "t": "C · El cartel", "p": "Un cartel ilustrado por liga, con un balón dentro de un lugar: pirámide y papel picado, arco de herradura, paraguas y lluvia, anfiteatro, estadio de noche y los postes.", "a": ["Balón sobre una pirámide con agaves y papel picado", "Balón de futbol americano entre los postes amarillos", "Balón dentro de un arco de herradura rojo y crema", "Balón bajo un paraguas rojo y blanco con lluvia", "Balón como sol detrás de un anfiteatro", "Balón como luna sobre un estadio de noche"], "si": ["Cada liga cuenta de dónde es.", "Colores planos, muy nítidos en la portada ancha."], "no": ["Tiene más detalle, y parte se pierde en el cuadro chico.", "Es otro estilo de dibujo, distinto al resto de la app."]}];
+const src=(o,l)=>`${o}-${l}.jpg`,m=i=>[24,18,15,12,9,21][i]+' miembros';
+document.getElementById('ops').innerHTML=O.map(o=>`<section id="${o.id}"><h2>${o.t}${o.r?'<em>Recomendada</em>':''}</h2><p>${o.p}</p><div class="op"><div>
+<div class="seis">${L.map((l,i)=>`<button data-o="${o.id}" data-i="${i}" aria-pressed="${!i}"><span><img src="${src(o.id,l[0])}" alt="${o.a[i]}"></span><b>${l[1]}</b></button>`).join('')}</div>
+<ul class="pc">${o.si.map(x=>`<li>${x}</li>`).join('')}${o.no.map(x=>`<li class="c">${x}</li>`).join('')}</ul></div>
+<div class="tel"><div class="port"><img id="im-${o.id}" src="${src(o.id,L[0][0])}" alt=""><div><strong id="no-${o.id}">${L[0][2]}</strong><span id="li-${o.id}">${L[0][1]} · Quiniela · ${m(0)}</span></div></div>
+<div class="paso"><strong>Entra a un grupo</strong><div class="gs">${L.map((l,i)=>`<div class="gr"><i><img src="${src(o.id,l[0])}" alt=""></i><span><strong>${l[2]}</strong><small>${m(i)}</small></span></div>`).join('')}</div></div>
+<div class="cat">${L.slice(0,4).map((l,i)=>`<div class="ct"><i><img src="${src(o.id,l[0])}" alt=""></i><div><b>${l[2]}</b><small>${m(i)}</small></div></div>`).join('')}</div></div></div></section>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const o=b.dataset.o,i=+b.dataset.i,l=L[i];
+document.querySelectorAll(`[data-o=${o}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));
+document.getElementById('im-'+o).src=src(o,l[0]);document.getElementById('no-'+o).textContent=l[2];document.getElementById('li-'+o).textContent=`${l[1]} · Quiniela · ${m(i)}`});
+}
+</script>
+</body>
+</html>

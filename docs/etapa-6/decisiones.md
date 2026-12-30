@@ -2916,3 +2916,13 @@ Braulio: «Igual identificar de donde viene cada usuario si es que se supo». En
   artefacto 99 · A, en verde y ámbar. Quién es quién no se escribe en el repositorio: se marca en la base.
 - Probado: ensayo 11/11 en copia local y el panel a 1280 y 390 px contra esa copia. 099 APLICADA por Braulio el 29 dic 2026,
   ~17:50 CDMX; ensayo en producción 11/11. Las 11 cuentas de amigos y familia, marcadas ese día.
+
+## 29. Una foto para el grupo público de cada liga (pedido 30 dic 2026, 13:33 CDMX)
+
+Braulio pidió una foto para los grupos públicos de quiniela de cada liga, con tres opciones. Artefacto
+`101-fotos-grupos/index.html`, seis fotos por opción (Liga MX, NFL, LaLiga, Premier, Serie A y Champions):
+**A** el balón en la cancha, **B** la afición de Blobatares (recomendada), **C** el cartel ilustrado.
+Sin escudos, logotipos ni trofeos. 16:9 a 1280 × 720, con lo importante al centro porque el cuadro chico sale
+del centro de la misma imagen. A y B son renders de Blender (`fuente/a.py`, `b.py`, con `pip install bpy`);
+C es SVG (`fuente/c.py`). Vistas en una maqueta a 390 px con las medidas de la app, no en la app misma.
+**Espera elección.** Nada cambia en los grupos hasta entonces.
