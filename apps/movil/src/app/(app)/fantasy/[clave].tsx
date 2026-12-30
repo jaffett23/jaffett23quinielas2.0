@@ -90,7 +90,7 @@ function Pantalla({ clave }: { clave: string }) {
   const temporada = useTemporada(clave);
   const tid = temporada.data?.id;
   const mia = useMiFantasy(tid);
-  const mercado = useMercado(tid);
+  const mercado = useMercado(tid, mia.isPending ? undefined : mia.data?.jornada?.id ?? null);
   const guardar = useGuardarPlantilla(tid);
   const d = mia.data;
   const umbral = d?.vivo?.cerrada ? d.vivo.retos.umbral ?? d.umbral ?? FANTASY.umbralReto : d?.umbral ?? FANTASY.umbralReto;

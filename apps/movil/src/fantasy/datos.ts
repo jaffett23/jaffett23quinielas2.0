@@ -119,10 +119,16 @@ export function useMiFantasy(temporada: number | undefined) {
   });
 }
 
-/** El mercado cambia poco (precios fijos toda la edición): solo los cierres. */
-export function useMercado(temporada: number | undefined) {
+/**
+ * El mercado cambia poco (precios fijos toda la edición): solo los cierres, y esos son DE UNA JORNADA. Por eso la
+ * jornada va en la llave (30 dic 2026): sin ella, con la pantalla abierta al pasar de la 18 a la 19, los candados
+ * de la 18 se quedaban puestos en la 19. Mientras llega el nuevo se ven los precios de antes, sin sus cierres.
+ * `jornada` es undefined hasta que contesta fantasy_mia, y null si no hay jornada.
+ */
+export function useMercado(temporada: number | undefined, jornada: number | null | undefined) {
   return useQuery({
-    queryKey: ["fantasy", temporada, "mercado"], enabled: !!temporada, staleTime: 60_000,
+    queryKey: ["fantasy", temporada, "mercado", jornada], enabled: !!temporada && jornada !== undefined, staleTime: 60_000,
+    placeholderData: (previo: JugadorMercado[] | undefined) => previo?.map((j) => ({ ...j, cerrado: false, estado: null })),
     queryFn: () => llamar<JugadorMercado[]>("fantasy_mercado", { p_temporada: temporada }),
   });
 }
@@ -157,6 +163,8 @@ export type MisJornadas = { jornadas: JornadaPasada[]; jugadores: JugadorPasado[
 export function useMisJornadas(temporada: number | undefined, activa: boolean) {
   return useQuery({
     queryKey: ["fantasy", temporada, "mis-jornadas"], enabled: !!temporada && activa, staleTime: 5 * 60_000,
+    // Con la pantalla abierta, la jornada que se acaba de cerrar entra sola a la fila.
+    refetchInterval: 5 * 60_000,
     queryFn: () => llamar<MisJornadas>("fantasy_mis_jornadas", { p_temporada: temporada }),
   });
 }
