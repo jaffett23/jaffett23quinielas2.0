@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { type HechosRitmo, jornadaLlena, ritmo, vecinos } from "./ritmo.ts";
+import { gruposDelPaso, type HechosRitmo, jornadaLlena, ritmo, vecinos } from "./ritmo.ts";
 
 const base: HechosRitmo = { marcadores: 0, faltan: 0, en_grupo: false, eligio_uep: false, uep: { liga_id: 1, clave: "liga-mx", nombre: "Liga MX" }, saltos: [] };
 const en = (h: Partial<HechosRitmo>) => ritmo({ ...base, ...h });
@@ -34,4 +34,11 @@ test("vecinos: cinco filas conmigo dentro, también en las orillas", () => {
   assert.deepEqual(vecinos(f(0)).map((x) => x.i), [0, 1, 2, 3, 4]);
   assert.deepEqual(vecinos(f(9)).map((x) => x.i), [5, 6, 7, 8, 9]);
   assert.deepEqual(vecinos(f(1, 2)).map((x) => x.i), [0, 1]);
+});
+test("el paso 3 ofrece solo quinielas de su liga, primero las de más gente y hasta tres", () => {
+  const g = (id: string, liga_clave: string, miembros: number, modalidad = "quiniela") => ({ id, liga_clave, miembros, modalidad });
+  const todos = [g("a", "nfl", 7), g("b", "nfl", 40, "ultimo_en_pie"), g("c", "premier", 30), g("d", "nfl", 12), g("e", "nfl", 1), g("f", "nfl", 3)];
+  assert.deepEqual(gruposDelPaso(todos, "nfl").map((x) => x.id), ["d", "a", "f"]);
+  assert.deepEqual(gruposDelPaso(todos, "serie-a"), []);
+  assert.deepEqual(gruposDelPaso(todos, null), []);
 });

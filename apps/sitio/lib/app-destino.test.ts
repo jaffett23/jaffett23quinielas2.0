@@ -17,9 +17,9 @@ test("una computadora abre la app web", () => { assert.deepEqual(destinoDeApp(MA
 test("sin agente abre la app web: un rastreador no se manda a una tienda", () => { assert.deepEqual(destinoDeApp(null), { tipo: "web" }); assert.deepEqual(destinoDeApp(""), { tipo: "web" }); });
 
 import { botonesDeGrupo } from "./app-destino.ts";
-test("enlace de grupo · iPhone: abrir la app y la App Store", () => assert.deepEqual(botonesDeGrupo(IPHONE), { principal: "app", tienda: "apple", abrirAparte: false }));
-test("enlace de grupo · Android sin Play: la web al grupo y abrir la app aparte", () => assert.deepEqual(botonesDeGrupo(PIXEL), { principal: "web", tienda: null, abrirAparte: true }));
-test("enlace de grupo · Android con Play: como el iPhone, con Google Play", () => assert.deepEqual(botonesDeGrupo(PIXEL, true), { principal: "app", tienda: "google", abrirAparte: false }));
+test("enlace de grupo · iPhone: abrir la app y la App Store", () => assert.deepEqual(botonesDeGrupo(IPHONE), { principal: "app", tienda: "apple", webAparte: false }));
+test("enlace de grupo · Android sin Play: abrir la app (intent) y la web aparte", () => assert.deepEqual(botonesDeGrupo(PIXEL), { principal: "intent", tienda: null, webAparte: true }));
+test("enlace de grupo · Android con Play: abrir la app (intent) y Google Play", () => assert.deepEqual(botonesDeGrupo(PIXEL, true), { principal: "intent", tienda: "google", webAparte: true }));
 test("enlace de grupo · computadora, tableta y rastreador: la web al grupo", () => {
-  for (const a of [MAC, WINDOWS, TABLETA, null]) assert.deepEqual(botonesDeGrupo(a), { principal: "web", tienda: null, abrirAparte: false });
+  for (const a of [MAC, WINDOWS, TABLETA, null]) assert.deepEqual(botonesDeGrupo(a), { principal: "web", tienda: null, webAparte: false });
 });

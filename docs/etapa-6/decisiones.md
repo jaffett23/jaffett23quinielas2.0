@@ -2500,7 +2500,7 @@ depende de cuándo se juegue su partido. Los pasos quedan en **cuatro** (tus pri
 jornada · tu gente · Último en pie) y ninguno espera al tiempo. El resultado sale aparte, sin número,
 cuando termina su partido, vaya en el paso que vaya o con todo abierto. El 89 quedó al día.
 
-**Construido el 22 dic 2026** (aplicado y encendido el mismo día, 13:20 CDMX; en la app web y en la OTA `preview`, sin publicar en `production`):
+**Construido el 22 dic 2026** (aplicado y encendido el mismo día, 13:20 CDMX; en la app web, en `preview` y en `production` desde las 13:28 CDMX: 2.1.0 `01a29f37`, 2.0.0 `01a29f39`):
 
 - **085** (`085_quien_llega.sql`): interruptor `ritmo` (nació apagado; **encendido el 22 dic 2026**), `ritmo_empezar` (solo cuentas
   de menos de una hora y sin jugar; quien ya juega no ve nada), `mi_ritmo`, `ritmo_partidos`,
@@ -2521,6 +2521,27 @@ cuando termina su partido, vaya en el paso que vaya o con todo abierto. El 89 qu
 reglas, ingesta, legal y sitio; el recorrido completo en el navegador a 390 y 360 px con respuestas
 simuladas (Premier y NFL), las dos puertas, las dos hojas de avisos e Inicio de quien ya juega con la
 085 apagada y sin aplicar. **Sin probar:** en un teléfono, con una cuenta real y en inglés a la vista.
+
+**El paso 3 deja de invitar a crear un grupo (pedido 29 dic 2026, 12:02 CDMX).** Braulio hizo una de las
+pruebas: el paso invita a crear un grupo a cualquiera que llega, en vez de unirse a uno público. Artefacto
+`97-paso-3-grupo-publico.html`: **A** tres a la vista (recomendada), **B** uno a la vez, **C** catálogo en
+hoja. Espera elección, y decidir qué pasa en las ligas sin grupo público: el 29 dic había de quiniela 2 en
+la NFL, 1 en Liga MX, LaLiga y Champions, y ninguno en Premier ni Serie A.
+A las 12:06 CDMX pidió que **primero se vea el grupo y luego se entre**: tocarlo abre la pantalla del grupo
+que ya existe (`/grupo/[id]`, que a quien no es miembro le enseña tabla, jornada y miembros) con «Entrar al
+grupo» arriba. Al cerrarla se vuelve a Inicio, no a Grupos.
+A las 12:09 CDMX eligió **un grupo público de la casa en cada liga**: creados ese día en producción los seis
+«Jaffett23 ‹liga›», de quiniela, a nombre de su cuenta, con la portada del 23 y Pronos dentro.
+
+**Elegido 29 dic 2026, 12:10 CDMX:** D1 **A** (tres a la vista), D2 un grupo de la casa por liga, D3 «Crear
+grupo» sale del paso (sigue en Grupos; se queda «Tengo un código»), D4 solo quiniela y solo de su liga.
+**Construido** el mismo día, sin tocar la base: `gruposDelPaso` en `packages/reglas/src/ritmo.ts` (con prueba)
+filtra y ordena lo que ya da `grupos_publicos`; `ritmo/Pasos.tsx` pinta la lista; `/grupo/[id]?desde=inicio`
+regresa a Inicio al cerrar. Sin grupos en su liga quedan «Tengo un código» y «Ahora no». Probado en el
+navegador a 390 y 360 px con respuestas simuladas: ver, cerrar sin entrar, entrar y pasar al paso 4. Sin
+probar en teléfono ni con una cuenta real. **En `production` desde las 13:06 CDMX** con el visto
+bueno de Braulio: 2.1.1 iOS `01a2c332`, 2.1.1 Android `01a2c330` (main más la barra de vidrio de la rama
+`claude/project-thread-5d9z1z`, que aún no está en main), 2.1.0 y 2.0.0 `01a2c332`.
 
 ## 20. Elegir equipo dentro de un grupo de Último en pie (pedido 22 dic 2026, 10:34 CDMX)
 
@@ -2854,3 +2875,67 @@ Braulio, 10:16 CDMX: «Listo las 5 chispas de último hilo» (ganó en «Tres ti
 - Textos legales v9, cambio menor: un renglón en Reglas y otro en Privacidad.
 - OTA `production`: 2.1.0 (17857c94, desde main) y 2.0.0 (0eda9e0c). La 2.0.0 salió de 5b9aab5 más el premio y los textos, no de main:
   main ya trae la compra de Coin, que esa versión no tiene en lo nativo.
+
+### §15 · Arreglo del 29 de diciembre de 2026: el botón de Android mandaba a la web
+Con la compilación 2.1.1 ya instalada, Braulio vio que el botón de la página `/g/…` seguía
+mandando a la web. Revisado: `app.json` de la 2.1.1 trae `associatedDomains` e `intentFilters`,
+`jaffett23.com` sirve los dos archivos, la CDN de Apple ya tiene el de iOS y Google verifica el de
+Android con la huella de Play. La causa era la página: en Android el botón principal era «Entrar al
+grupo» (la web) porque Play no estaba en producción, y un App Link no salta al tocar un enlace
+dentro del mismo sitio. Ahora el botón de Android es «Abrir en la app» con un `intent://` de Chrome
+(`intentDeGrupo`): abre la app si está instalada y, si no, cae a la app web del grupo (o a Google
+Play cuando `ANDROID_A_PLAY` se encienda). «Entrar desde la web» queda debajo.
+
+## 27. Los testers, separados en el panel (pedido 29 dic 2026, 17:21 CDMX)
+
+Braulio: «Ayudame a identificarlos en el panel entre las demas cuentas» y «No sacarlos de las metricas de uso, si no solo
+separarlos y saber que no llegaron de las campañas en redes sociales».
+
+- Un tester de Android **cuenta** en las métricas de uso: no lleva `cuenta_interna`, que además lo borra de la lista de Cuentas
+  y lo deja sin coronación.
+- Artefacto 99 (`99-testers-en-el-panel.html`): A entre las demás con sello (recomendada), B franja aparte, C pestaña con tabla.
+  D2 en el Tablero, D3 marcarlos desde la ficha, D4 visitas por red.
+- **Elegida la A** (29 dic, 17:25 CDMX: «Con la A esta bien»); D2 a D4, como se recomendaron.
+- **098**: `perfiles_privado.es_tester` es solo una etiqueta, ningún total cambia. Nace con cinco marcados: sergioclfonta,
+  davidtineo309, roedmad, zdevelop96 y luiggivalles. `admin_marcar_tester` no pide motivo y queda en Auditoría.
+- Se ve en Cuentas (sello, filtro, «N sin los testers» y Persona o Tester en la ficha), en el cajón del Tablero, en
+  «Registradas» y junto a las nuevas de «Quien llega». Las visitas por red no llevan nombre: ahí no se separan.
+- El subtítulo de Cuentas ya no suma a Pronos: dice lo mismo que el filtro «Todas».
+- Probado: ensayo 8/8 en copia local; en el navegador a 1280 y 390 px contra esa copia, marcando y desmarcando.
+  098 APLICADA por Braulio el 29 dic 2026, 17:35 CDMX; ensayo en producción 8/8: 38 cuentas, 5 testers.
+
+## 28. De qué red llegó cada cuenta, y las etiquetas «amigos» y «familia» (pedido 29 dic 2026, 17:37 y 17:42 CDMX)
+
+Braulio: «Igual identificar de donde viene cada usuario si es que se supo». En tarjeta eligió «Sí, en las cuentas nuevas».
+
+- **Aviso v11**: la red de llegada se guarda con la cuenta si se crea en la web. No se pide reaceptar: a las de antes no se
+  les guarda nada, y no se deduce su red cruzando el conteo con las fechas de alta. También nombra la etiqueta del panel.
+- **099**: `perfiles_privado.origen` y `guardar_origen` (una vez, en la primera hora, solo la llama la web nueva).
+  `cuenta_llegada` dice, en este orden: etiqueta, red, versión anterior, app de la tienda (por la visita del día del alta) o nada.
+- Quien se registra en la app de la tienda no trae red: la tienda no la dice.
+- Artefacto 100 (`100-de-que-red-llego.html`): A sello en cada cuenta, B reparto arriba (recomendada), C juntas por red.
+  **Elegido** (29 dic, 17:51 CDMX): D1 **A**; D2 testers, amigos y familia dicen su etiqueta; D3 los enlaces de una red van
+  juntos y la ficha dice cuál fue. Construido en Cuentas: sello, menú «Llegó por» y renglón en la ficha.
+- **100**: `red_de` junta en el filtro los enlaces de una red (gemela de `redDe`). Sin ella, el menú solo halla el enlace exacto.
+  APLICADA por Braulio el 29 dic 2026, ~18:04 CDMX; ensayo en producción 4/4.
+- **Etiquetas**: Braulio pasó a sus amigos y a su familia «para que los etiquetes así», igual que los testers: cuentan en
+  todo. Una cuenta lleva una sola (`admin_etiquetar`; `es_tester` sigue y `relacion` guarda amigo o familia). Mismo sello del
+  artefacto 99 · A, en verde y ámbar. Quién es quién no se escribe en el repositorio: se marca en la base.
+- Probado: ensayo 11/11 en copia local y el panel a 1280 y 390 px contra esa copia. 099 APLICADA por Braulio el 29 dic 2026,
+  ~17:50 CDMX; ensayo en producción 11/11. Las 11 cuentas de amigos y familia, marcadas ese día.
+
+## 29. Una foto para el grupo público de cada liga (pedido 30 dic 2026, 13:33 CDMX)
+
+Braulio pidió una foto para los grupos públicos de quiniela de cada liga, con tres opciones. Artefacto
+`101-fotos-grupos/index.html`, seis fotos por opción (Liga MX, NFL, LaLiga, Premier, Serie A y Champions):
+**A** el balón en la cancha, **B** la afición de Blobatares (recomendada), **C** el cartel ilustrado.
+Sin escudos, logotipos ni trofeos. 16:9 a 1280 × 720, con lo importante al centro porque el cuadro chico sale
+del centro de la misma imagen. A y B son renders de Blender (`fuente/a.py`, `b.py`, con `pip install bpy`);
+C es SVG (`fuente/c.py`). Vistas en una maqueta a 390 px con las medidas de la app, no en la app misma.
+**Elegida C, el cartel, 30 dic 2026, 13:55 CDMX.** Las seis fotos viven en `apps/sitio/public/fotos-grupos/` y se
+sirven desde el sitio: el grupo solo guarda la dirección (`imagen_url`, con `imagen_estado = 'aprobada'`), así que se
+ven en todas las versiones de la app sin actualizarla. No gastan el tope de fotos. Se deshace con la portada
+`veintitres`. **Puestas en producción el 30 dic 2026, ~14:06 CDMX**, en los seis grupos públicos de
+quiniela con los que Braulio se quedó tras archivar los tres repetidos: «Liga Mx», «La Liga EA», «La Champions»,
+«Jaffett23 NFL», «Jaffett23 Serie A» y «Jaffett23 Premier League». Antes, «Liga Mx» y «La Champions» tenían fotos
+subidas por él (siguen en el almacén `grupos`), «La Liga EA» la portada `cancha` y los otros tres `veintitres`.

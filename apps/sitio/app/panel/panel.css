@@ -209,7 +209,7 @@ table.lista { width: 100%; border-collapse: collapse; }
 .filtros a b { font-variant-numeric: tabular-nums; color: var(--tinta-2); font-weight: 700; }
 .filtros a[aria-current="page"] { background: var(--tinta); color: #fff; border-color: var(--tinta); }
 .filtros a[aria-current="page"] b { color: rgba(255, 255, 255, 0.75); }
-.orden { display: flex; gap: 6px; align-items: center; }
+.orden { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .orden select { width: auto; }
 .rejilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .tarj { height: 100%; background: #fff; border: 1px solid var(--linea); border-radius: 16px; padding: 14px 10px; display: grid; justify-items: center; align-content: start; gap: 3px; text-align: center; text-decoration: none; transition: border-color 150ms, box-shadow 150ms; }
@@ -267,3 +267,15 @@ table.lista { width: 100%; border-collapse: collapse; }
 .embudo-pasos { list-style: none; margin: 0; padding: 12px 14px 0; display: grid; gap: 8px; }
 .embudo-pasos li { display: grid; grid-template-columns: minmax(0, 230px) minmax(56px, 1fr) 40px; gap: 12px; align-items: center; font-size: 14px; }
 .embudo-pasos b { text-align: right; font-variant-numeric: tabular-nums; }
+/* Testers, amigos y familia (098 y 099, artefacto 99 · A): cuentan igual, cada etiqueta con su color. */
+.et-tester { --et: #1F86EA; --et-tinta: #0F5FAE; --et-fondo: #E1EEFC; --et-tarj: #F3F8FE; }
+.et-amigo { --et: #18A058; --et-tinta: var(--verde); --et-fondo: #DDF3E6; --et-tarj: #F3FAF6; }
+.et-familia { --et: #D99A1C; --et-tinta: var(--ambar); --et-fondo: var(--ambar-fondo); --et-tarj: #FEFAF0; }
+.chip.red { background: #FDEAF4; color: var(--magenta-tinta); }
+.chip[class*="et-"] { background: var(--et-fondo); color: var(--et-tinta); }
+.tarj.et:not(.elegida) { background: var(--et-tarj); border: 1.5px dashed var(--et); }
+.filtros a.et:not([aria-current="page"]) { border: 1px dashed var(--et); color: var(--et-tinta); }
+.filtros a.et:not([aria-current="page"]) b { color: inherit; }
+.tipo-cuenta { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tipo-cuenta button { font: inherit; font-weight: 700; min-height: 44px; border-radius: 12px; border: 1px solid var(--linea); background: #fff; color: var(--tinta); cursor: pointer; }
+.tipo-cuenta button[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: #fff; cursor: default; }

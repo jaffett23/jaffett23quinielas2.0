@@ -50,6 +50,14 @@ export function ritmo(h: HechosRitmo): Ritmo {
   return { paso: hechos[i]![0], lugar, total, faltan: total - lugar + 1 };
 }
 
+/**
+ * Los grupos que se ofrecen en el paso 3 (29 dic 2026): solo de quiniela y solo de su liga, primero
+ * los que tienen más gente. Último en pie no sale aquí porque se presenta en el paso siguiente.
+ */
+export function gruposDelPaso<T extends { liga_clave: string; modalidad: string; miembros: number }>(publicos: readonly T[], liga: string | null, cuantos = 3): T[] {
+  return publicos.filter((g) => g.modalidad === "quiniela" && g.liga_clave === liga).sort((a, b) => b.miembros - a.miembros).slice(0, cuantos);
+}
+
 /** La jornada quedó llena: es cuando se insiste con los avisos a quien dijo que no. */
 export const jornadaLlena = (h: Pick<HechosRitmo, "marcadores" | "faltan">): boolean => h.marcadores > 0 && h.faltan === 0;
 

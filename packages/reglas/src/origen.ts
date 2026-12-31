@@ -1,8 +1,9 @@
 /**
  * De dónde llega la gente (marketing, docs/etapa-6/73, D1–D9 validadas el 21 de diciembre de 2026).
  * Cada red enlaza con `?r=<origen>` (`jaffett23.com/app?r=tt`). El sitio guarda el origen en la
- * cookie `jf_origen` y suma una visita; la app suma el alta al crear el perfil. La base solo
- * guarda números (080, `conteo_origen`): nunca quién.
+ * cookie `jf_origen` y suma una visita; la app suma el alta al crear el perfil. El conteo
+ * solo guarda números (080, `conteo_origen`). Desde la 099, la cuenta creada en la web guarda además su
+ * red (`perfiles_privado.origen`, `guardar_origen`): decidido el 29 de diciembre de 2026, aviso v11.
  *
  * Lo usan el proxy del sitio (visita, cookie y campaña de la tienda) y la app web (el alta).
  * Puro: el día y el aparato llegan como argumentos.
@@ -100,3 +101,9 @@ export function detalleDeVisita(destino: DestinoVisita, android: boolean): Detal
 export function viaDeAlta(plataforma: string, telefonoAndroid = false): "web" | "web_android" | "app_ios" | "app_android" {
   return plataforma === "ios" ? "app_ios" : plataforma === "android" ? "app_android" : telefonoAndroid ? "web_android" : "web";
 }
+
+const FAMILIAS: [RegExp, string][] = [
+  [/^igh?(-|$)/, "ig"], [/^fbg?(-|$)/, "fb"], [/^wac?(-|$)/, "wa"], [/^tt(-|$)/, "tt"], [/^yt(-|$)/, "yt"], [/^pauta(-|$)/, "pauta"],
+];
+/** La red a la que pertenece un enlace: Instagram, Facebook y WhatsApp tienen varios. Gemela de `red_de` (100). */
+export const redDe = (llegada: string): string => FAMILIAS.find(([r]) => r.test(llegada))?.[1] ?? llegada;

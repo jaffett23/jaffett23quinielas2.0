@@ -10,6 +10,7 @@ export const GRUPO_ENLACE = {
   copiado: "Copiado",
   abrirApp: "Abrir en la app",
   entrar: "Entrar al grupo",
+  entrarWeb: "Entrar desde la web",
   lleno: "El grupo está lleno",
   noExiste: { titulo: "Ese grupo ya no existe", texto: "Pide un enlace nuevo a quien te invitó.", ir: "Ir a Jaffett23" },
   nota: "Jaffett23 no está afiliada a ninguna liga ni club. Sin costo, sin apuestas y sin premios.",
