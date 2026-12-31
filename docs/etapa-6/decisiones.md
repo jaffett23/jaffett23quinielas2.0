@@ -2949,5 +2949,7 @@ Braulio: «En vez de que diga "App de iPhone", ¿no podemos poner y saber de qu�
 - La App Store no entrega a la app el enlace que trajo a la persona. App Store Connect da el total por campaña (`ct`, ya puesto),
   sin nombres y desde 5. Apple prohíbe reconocer el aparato con sus señales. El portapapeles haría que iOS pida permiso para pegar.
 - Artefacto 102 (`102-donde-nos-viste.html`): preguntarlo con un toque. A en el registro (recomendada), B pantalla propia, C tarjeta en
-  Inicio. D1 a D4 por responder; nada construido. Pediría una migración, un cambio al aviso de privacidad y una OTA.
+  Inicio. **Descartado** (31 dic, 15:49 CDMX): Braulio no quiere preguntar, por la fricción y el margen de error. Nada construido.
+- Cruzar la hora del registro con la campaña activa tampoco: el conteo guarda el día y no la hora, varias redes corren a la vez y
+  sería adivinar la red de una persona. **Se queda «App de iPhone»**; el total por red se lee en App Store Connect.
 - Android, sin probar: `expo-application` (ya viene con las notificaciones) lee el enlace de instalación de Google Play.
