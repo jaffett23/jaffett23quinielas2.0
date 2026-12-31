@@ -2941,3 +2941,13 @@ ven en todas las versiones de la app sin actualizarla. No gastan el tope de foto
 quiniela con los que Braulio se quedó tras archivar los tres repetidos: «Liga Mx», «La Liga EA», «La Champions»,
 «Jaffett23 NFL», «Jaffett23 Serie A» y «Jaffett23 Premier League». Antes, «Liga Mx» y «La Champions» tenían fotos
 subidas por él (siguen en el almacén `grupos`), «La Liga EA» la portada `cancha` y los otros tres `veintitres`.
+
+## 30. De qué red llega quien se registra en el iPhone (pedido 31 dic 2026, 15:43 CDMX)
+
+Braulio: «En vez de que diga "App de iPhone", ¿no podemos poner y saber de qué campaña viene?».
+
+- La App Store no entrega a la app el enlace que trajo a la persona. App Store Connect da el total por campaña (`ct`, ya puesto),
+  sin nombres y desde 5. Apple prohíbe reconocer el aparato con sus señales. El portapapeles haría que iOS pida permiso para pegar.
+- Artefacto 102 (`102-donde-nos-viste.html`): preguntarlo con un toque. A en el registro (recomendada), B pantalla propia, C tarjeta en
+  Inicio. D1 a D4 por responder; nada construido. Pediría una migración, un cambio al aviso de privacidad y una OTA.
+- Android, sin probar: `expo-application` (ya viene con las notificaciones) lee el enlace de instalación de Google Play.

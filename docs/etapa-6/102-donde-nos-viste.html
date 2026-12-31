@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>¿Dónde nos viste?</title>
+<meta name="claude:search" content="Artefacto de diseño de una app de quinielas: tres formas tocables de preguntar a quien se registra en el teléfono por qué red llegó. Pastillas en el registro, pantalla propia y tarjeta en Inicio, más cómo se lee la respuesta en el panel y las decisiones por tomar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap">
+<style>
+:root{--mg:#EF3093;--mgt:#C81F78;--tinta:#0C0B12;--t2:#5F5C6B;--linea:rgba(20,10,40,.12);--velo:rgba(20,10,40,.06);--lima:#D8FF5E;--limat:#24330A;--t:"Bricolage Grotesque","Arial Black",sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}html{background:#fff}body{margin:0;color:var(--tinta);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}:focus-visible{outline:2px solid var(--mg);outline-offset:2px}
+main{max-width:1200px;margin:0 auto;padding:44px 16px 80px}h1{font:800 clamp(34px,5vw,52px)/1.03 var(--t);letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}h2{font:800 clamp(24px,3vw,32px)/1.1 var(--t);letter-spacing:-.02em;margin:64px 0 8px}
+.lead,.p{max-width:70ch;color:var(--t2);margin:0 0 18px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;margin-top:24px}article h3{font:800 21px/1.15 var(--t);margin:0 0 4px}article h3 em{font:700 12px/1 "DM Sans",sans-serif;background:var(--lima);color:var(--limat);padding:5px 9px;border-radius:99px;white-space:nowrap;vertical-align:3px}article>p{margin:0 0 16px;color:var(--t2);font-size:15px;min-height:4.5em}
+.tel{height:640px;max-width:350px;margin:0 auto;border-radius:38px;position:relative;overflow:hidden;box-shadow:0 0 0 1px var(--linea),0 0 0 8px #f3f1f6,0 30px 50px -28px rgba(40,10,60,.45);background:radial-gradient(60% 40% at 15% 12%,#ffc3e1,transparent),radial-gradient(60% 40% at 90% 20%,#c5e0ff,transparent),radial-gradient(70% 40% at 60% 45%,#efffc0,transparent),#fff}
+.m23{font:800 92px/1 var(--t);letter-spacing:-.07em;color:var(--mg);text-align:center;padding-top:60px}
+.hoja{position:absolute;left:12px;right:12px;bottom:14px;background:#fff;border-radius:28px;padding:20px 18px 18px;display:grid;gap:12px;box-shadow:0 20px 40px -14px rgba(30,10,50,.45)}.hoja h4,.cuerpo h4{font:800 22px/1.1 var(--t);letter-spacing:-.02em;margin:0}
+.campo{height:48px;border-radius:14px;background:var(--velo);display:flex;align-items:center;padding:0 14px;font-size:15px}.f3{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}.rot{font-weight:600;font-size:13px;color:var(--t2);margin-bottom:-6px}
+.pl{display:flex;flex-wrap:wrap;gap:7px}.pl button{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--linea);font-weight:600;font-size:14px;background:#fff}.pl button[aria-pressed=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.ac{height:52px;border-radius:14px;background:var(--mg);color:#0C0B12;font-weight:700;width:100%}.sal{font-weight:600;color:var(--t2);font-size:14px;min-height:44px;justify-self:center;padding:0 14px}
+.cuerpo{position:absolute;inset:0;background:#fff;padding:64px 20px 20px;display:flex;flex-direction:column;gap:18px}.cuerpo h4{font-size:32px}.gr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gr button{height:84px;border-radius:20px;background:var(--velo);font:700 17px/1.1 var(--t);text-align:left;padding:14px;display:flex;align-items:flex-end}.gr button:hover{background:#FDEAF4}
+.ini{position:absolute;inset:0;background:#F9F8FB;padding:54px 16px;display:grid;align-content:start;gap:12px}.ini h4{font:800 28px/1.1 var(--t);margin:0}.tar{background:#fff;border-radius:24px;padding:16px;border:1px solid var(--linea);display:grid;gap:10px}.tar b{font:700 18px/1.15 var(--t)}.cb{display:flex;justify-content:space-between;align-items:center;gap:8px}.eq{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-weight:600;font-size:14px}.eq span:last-child{text-align:right}.mk{background:var(--velo);border-radius:10px;padding:6px 12px;font-weight:700}.x{width:44px;height:44px;margin:-10px -10px -10px 0;color:var(--t2);font-size:20px}
+.hecho{display:inline-block;background:var(--lima);color:var(--limat);font-weight:700;border-radius:99px;padding:10px 16px;justify-self:center;align-self:center;margin:auto}.otra{font-size:13px;text-decoration:underline;color:var(--t2);display:block;margin:12px auto 0;min-height:44px}
+.saber{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px;margin-top:20px}.saber h3,.dec h3{font:800 19px/1.2 var(--t);margin:0 0 4px}.saber p,.dec p{margin:0;color:var(--t2);font-size:15.5px}.saber b,.dec b{color:var(--tinta)}
+.sellos{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px}.cta{border:1px solid var(--linea);border-radius:16px;padding:16px 18px;text-align:center;display:grid;gap:6px;justify-items:center;min-width:168px;font-size:13px;color:var(--t2)}.cta b{font-size:15px;color:var(--tinta)}.ch{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:#FDEAF4;color:var(--mgt)}.ch.d{background:#fff;box-shadow:inset 0 0 0 1px var(--mgt)}.ch.n{background:var(--velo);color:var(--tinta)}
+.dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 36px;margin-top:16px}
+@media(max-width:900px){.tres,.saber,.dec{grid-template-columns:minmax(0,1fr)}article>p{min-height:0}}
+</style></head><body><main>
+<h1>¿Dónde nos viste?</h1>
+<p class="lead">Quien toca tu enlace en un iPhone pasa por la App Store, y ahí se pierde de qué red venía. La forma de tenerlo en cada cuenta es preguntarlo con un toque. Aquí van tres lugares para hacerlo; las tres se pueden tocar.</p>
+<div class="tres">
+<article><h3>A · En el registro <em>La que recomiendo</em></h3><p>Una fila de pastillas en el último paso, junto al país. Quien no quiera contestar, sigue.</p><div class="tel" id="A"></div></article>
+<article><h3>B · Una pantalla propia</h3><p>Justo después de crear la cuenta. Un toque y entra.</p><div class="tel" id="B"></div></article>
+<article><h3>C · Una tarjeta en Inicio</h3><p>Aparece después de guardar sus primeros marcadores y se va al contestar.</p><div class="tel" id="C"></div></article>
+</div>
+<div class="saber" style="margin-top:32px">
+<div><h3>A</h3><p>La ven todas las cuentas nuevas, también las que nunca juegan. Alarga un poco el registro.</p></div>
+<div><h3>B</h3><p>La más clara y, creo, la que más contestarían. Suma una pantalla antes de jugar, junto a la del permiso de avisos.</p></div>
+<div><h3>C</h3><p>No estorba al entrar. Se pierde a quien se registra y no llena nada, como varias de las cuentas de estos días.</p></div>
+</div>
+<h2>Cómo se vería en el panel</h2>
+<p class="p">El sello lleno es un enlace medido. El de contorno es lo que dijo la persona.</p>
+<div class="sellos"><div class="cta"><b>Entró por la web</b><span class="ch">Instagram</span></div><div class="cta"><b>Contestó en el iPhone</b><span class="ch d">Instagram</span></div><div class="cta"><b>No contestó</b><span class="ch n">App de iPhone</span></div></div>
+<h2>Las otras formas de saberlo</h2>
+<div class="saber">
+<div><h3>Campañas de App Store Connect</h3><p>Ya funcionan: tus enlaces llevan la red. Dicen cuántas descargas trajo cada una, <b>nunca quién</b>, y solo aparecen con 5 o más.</p></div>
+<div><h3>Pasar la red por el portapapeles</h3><p>Daría el enlace exacto, pero el iPhone pregunta si la app puede pegar, justo al abrirla. Pide además una página intermedia y una compilación nueva. <b>No la recomiendo.</b></p></div>
+<div><h3>Reconocer el teléfono</h3><p>Comparar el aparato que tocó el enlace con el que abrió la app. <b>Apple lo prohíbe</b> y puede rechazar la app.</p></div>
+</div>
+<h2>Por decidir</h2>
+<div class="dec">
+<div><h3>D1 · ¿Dónde se pregunta?</h3><p><b>Recomiendo A.</b> Alcanza a todas las cuentas sin sumar una pantalla.</p></div>
+<div><h3>D2 · ¿Obligatoria?</h3><p><b>Recomiendo que no.</b> Obligar llena el panel de respuestas al azar.</p></div>
+<div><h3>D3 · ¿Qué opciones?</h3><p><b>Recomiendo</b> Instagram, Facebook, TikTok, YouTube, Un amigo y Otro. Las cuatro redes cambian de orden en cada registro, para que la primera no gane por ser la primera.</p></div>
+<div><h3>D4 · ¿También en la web y en Android?</h3><p><b>Recomiendo preguntar solo cuando no haya enlace.</b> Si la web ya sabe la red, no la pregunta. En Android, Google Play sí puede entregar la red del enlace; se revisa cuando la app salga a producción.</p></div>
+</div>
+</main><script>{
+const O=['Instagram','Facebook','TikTok','YouTube','Un amigo','Otro'],$=i=>document.getElementById(i),pl=s=>'<div class="pl">'+O.map(o=>'<button data-o="'+o+'" aria-pressed="'+(s===o)+'">'+o+'</button>').join('')+'</div>';
+const fin=x=>'<div class="cuerpo"><div class="hecho">'+(x||'Sin respuesta')+'</div><button class="otra" data-r>Otra vez</button></div>',e={A:{},B:{},C:{}};
+const V={
+A:s=>s.f?fin(s.o):'<div class="m23">23</div><div class="hoja"><h4>Un dato más</h4><div class="campo">marianagol</div><div class="rot">Fecha de nacimiento</div><div class="f3"><div class="campo">14</div><div class="campo">03</div><div class="campo">1996</div></div><div class="campo">México</div><div class="rot">¿Dónde nos viste?</div>'+pl(s.o)+'<button class="ac" data-f>Entrar</button></div>',
+B:s=>s.f?fin(s.o):'<div class="cuerpo"><h4>¿Dónde nos viste?</h4><div class="gr">'+O.map(o=>'<button data-o="'+o+'" data-f>'+o+'</button>').join('')+'</div><button class="sal" data-f style="align-self:center;margin-top:auto">Saltar</button></div>',
+C:s=>'<div class="ini"><h4>Inicio</h4>'+(s.f?'':'<div class="tar"><div class="cb"><b>¿Dónde nos viste?</b><button class="x" data-f aria-label="Cerrar">×</button></div>'+pl()+'</div>')+'<div class="tar"><div class="cb"><b>Liga MX</b><span class="mk">3 de 9</span></div>'+[['América','2 · 1','Toluca'],['Tigres','1 · 1','Pumas'],['Cruz Azul','2 · 0','León']].map(p=>'<div class="eq"><span>'+p[0]+'</span><span class="mk">'+p[1]+'</span><span>'+p[2]+'</span></div>').join('')+'</div>'+(s.f?'<button class="otra" data-r>Otra vez</button>':'')+'</div>'};
+for(const k in V){const p=()=>$(k).innerHTML=V[k](e[k]);$(k).addEventListener('click',x=>{const b=x.target.closest('button');if(!b)return;if('r' in b.dataset)e[k]={};else{if(b.dataset.o)e[k].o=e[k].o===b.dataset.o?'':b.dataset.o;if('f' in b.dataset||k==='C')e[k].f=1}p()});p()}
+}</script></body></html>
