@@ -159,8 +159,9 @@ se lleva a mano** (`appVersionSource: local`): antes de cada compilación de tie
   extra en Último en pie** (dos por temporada como mucho, de uno en uno), **cambios extra en
   Fantasy** (dos por jornada como mucho, 5 Coin cada uno) y **accesorios nuevos
   para tu avatar**, que se elegirán en su momento. Los accesorios de hoy son de Chispas y así
-  se quedan. Coin nunca entra a un pozo ni a una cuota de grupo. **Hoy no se enseña ni se
-  vende**: llega después del lanzamiento, y mientras tanto la vida extra está apagada.
+  se quedan. Coin nunca entra a un pozo ni a una cuota de grupo. **A la venta en
+  iPhone desde el 30 de diciembre de 2026** (`funciones_activas`, clave `coin`); donde no se puede
+  comprar (web, 2.0.0 y Android sin paquetes en Play) no se enseña a quien no tiene.
 - **La moneda es un libro contable:** asientos inmutables con una llave que impide pagar dos
   veces. Un ajuste es un asiento nuevo, de ±1,000 como mucho, y el saldo nunca baja de cero.
 - **Pozo Social:** solo en grupos de quiniela y por jornada. Cuota de 10 a 200 Chispas, de 10

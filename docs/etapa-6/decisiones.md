@@ -285,6 +285,8 @@ de Braulio con su fecha, y entonces se construye.
       barra de vidrio (§26, rama `claude/project-thread-5d9z1z`), que los probadores ya tenían y aún no está en main.
       La 2.0.0 sale otra vez de main: el código anterior enseñaría Coin ahí sin poder venderla. **Sin probar en un teléfono con 2.0.0.**
       Programado: `terminos_material_desde` el 29 a las 18:00 y `funciones_activas.coin` el 30 a las 18:00 (CDMX).
+      Los dos cambios se hicieron a su hora: **Coin está a la venta en iPhone desde el 30 de diciembre de 2026, 18:00**, con la 2.1.1 ya
+      pública en la App Store. Se apaga con `update funciones_activas set activa=false where clave='coin'`.
     - Límite conocido: una actualización se aplica en la segunda apertura. Quien abra una sola vez, o instale la 2.1.1 de cero, ve la
       primera vez los textos v9, sin Coin, que vienen dentro de la compilación. Se cierra con la siguiente compilación.
 
